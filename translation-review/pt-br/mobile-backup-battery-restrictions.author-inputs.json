@@ -1,0 +1,46 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "e7279d79b76773c57451f82f5d167e3821204dd7b915a01c2a6104e59600a88b",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 21,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/mobile-backup-battery-restrictions.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/mobile-backup-battery-restrictions.json",
+  "catalogsRead": [
+    "packages/i18n/mobile/en.catalog.json",
+    "packages/i18n/mobile/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/mobile/src/backup/policy.ts:10-45",
+    "apps/mobile/src/backup/settings.ts:29-48",
+    "apps/mobile/src/backup/background.ts:175-211",
+    "apps/mobile/app/backup-settings.tsx:165-192",
+    "apps/mobile/app/(tabs)/backup.tsx:360-377",
+    "apps/mobile/src/backup/transport/backgroundTransport.ts:190-200",
+    "apps/mobile/src/backup/ui/CoverageRing.tsx",
+    "apps/mobile/src/upload/pacing.ts"
+  ],
+  "catalogDecisions": [
+    "All protected labels use actual mobile catalog controls. Screenshot Backup settings remains English. OS control names are not invented; canonical instruction uses installed system labels."
+  ],
+  "sourceIssues": [
+    {
+      "field": "body14",
+      "sourceFile": "apps/mobile/src/backup/background.ts:191",
+      "canonicalClaim": "iOS gives the scheduled task an approximately 120-second staging budget.",
+      "evidence": "defineBackupTask passes deadlineMs: Date.now() + 120_000 to runBackupIfAllowed. This is an application-selected deadline, not proof of an iOS-guaranteed 120-second allowance. registerBackupTask asks minimumInterval:15 at line206.",
+      "issue": "Canonical attributes the 120-second allowance to iOS. Local source proves an app-chosen budget inside an OS-scheduled slot. Canonical meaning retained in Portuguese, pending source-owner review.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ],
+  "glossaryDecisions": [
+    "Current staging term preparação temporária used for bounded native staging. No new term required."
+  ]
+}

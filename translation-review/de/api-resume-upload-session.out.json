@@ -1,0 +1,51 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen unterbrochenen API-Upload fortsetzen",
+    "summary": "Setzen Sie Multipart-API-Uploads anhand gespeicherter Teilenummern fort. Wiederholen Sie fehlende Teile sicher und schließen Sie erst ab, wenn alle erwarteten Teile von 10 MiB vorliegen.",
+    "verification": "Am 2026-10-15 lokal anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007} geprüft. Produktion wurde nicht angesprochen.",
+    "keyword0": "API-Uploadsitzung fortsetzen",
+    "keyword1": "REST-API-Uploadsitzungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Sitzungsstatus laden, fehlende Teilenummern hochladen, wiederholten Teil sicher bestätigen und erst mit allen erwarteten Teilen abschließen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Fortsetzen eines unterbrochenen API-Uploads.",
+    "body0": "dosya wählt Multipart für Uploads über 50 MiB. Für kleinere nicht leere Dateien kann ein Client es mit {keep00008} anfordern. Multipart nutzt Teile von 10 MiB. Fortgesetzt wird anhand hochgeladener Teilenummern, nicht anhand eines Byteversatzes.",
+    "body2": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Vier Schritte: Sitzungsstatus laden, fehlende Teilenummern hochladen, wiederholten Teil sicher bestätigen und erst mit allen erwarteten Teilen abschließen. {keep00037}Screenshot in voller Größe öffnen{keep00038}.{keep00039}{keep00040}",
+    "body4": "## Vor dem Start",
+    "body6": "- Behalten Sie {keep00009}, Quelldatei, angegebene {keep00010} und einen vorhandenen Inhaltshash bis zum erfolgreichen Abschluss.\n- Melden Sie sich als dasselbe Mitglied von dosya im selben Workspace an und setzen Sie den Upload mit der ursprünglichen Sitzung und unveränderten Datei fort. Ein berechtigter Ersatz-API-Schlüssel ist ebenfalls zulässig. Es muss nicht der API-Schlüssel sein, der die Sitzung erstellt hat.\n- Eine nie gestartete ausstehende Sitzung kann nach 10 Minuten bereinigt werden. Multipart-Arbeit kann nach 24 Stunden ohne gespeicherten Teil stillgelegt werden. Der siebentägige Multipart-Lebenszyklus des Buckets dient als letzte Absicherung. Abgeschlossene oder gescheiterte Sitzungszeilen können nach sieben Tagen gelöscht werden. Maßgeblich ist der Status, keine zugesagte Gültigkeitsfrist.",
+    "body8": "## Schritte",
+    "body10": "1. Rufen Sie {keep00011} auf. Lesen Sie {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}, {keep00017}, {keep00018} und die beim Abschluss erzeugte {keep00019}.\n2. Meldet der Status bereits den Abschluss mit {keep00020}, prüfen Sie diese Datei, statt weiter hochzuladen. Ermitteln Sie bei aktiver Sitzung die fehlenden Teilnummern zwischen 1 und {keep00021}.\n3. Springen Sie in der lokalen Quelldatei zu {keep00022}. Laden Sie nur fehlende Teile mit {keep00023} hoch. Der letzte Teil darf kürzer als 10 MiB sein.\n4. Eine erfolgreiche Wiederholung mit {keep00024} bestätigt den Teil und erzeugt kein Duplikat. Lesen Sie nach Übertragungsfehlern den Status erneut. Der Server kann den Teil vor dem Verbindungsabbruch gespeichert haben.\n5. Senden Sie {keep00025} erst, wenn der Status alle erwarteten Teile nennt. Bei {keep00026} ermitteln Sie die fehlenden Teile erneut.\n6. Verlangen Sie die Datei-ID der Abschlussantwort. Rufen Sie Metadaten ab und vergleichen Sie die endgültig gemessene Größe oder den festgelegten Hash. Löschen Sie die lokalen Fortsetzungsdaten erst danach.",
+    "body12": "{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Einen unterbrochenen API-Upload fortsetzen“. {keep00046}Screenshot in voller Größe öffnen{keep00047}.{keep00048}{keep00049}",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der Status nennt jede erwartete Teilenummer. Die Abschlussantwort enthält die Angaben zur gespeicherten Datei. Ein Metadatenabruf zeigt das fertige Objekt. Das erneute Senden eines gespeicherten Teils fügt keinen zweiten Teil hinzu.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Status fehlt oder ist abgelaufen.** Starten Sie erst eine neue Sitzung, wenn feststeht, dass die alte nicht mehr fortsetzbar ist.",
+    "body22": "**Die lokale Quelldatei hat sich geändert.** Brechen Sie das Fortsetzen ab. Teilenummern einer Bytefolge können eine andere nicht sicher abschließen.",
+    "body24": "**Abschluss meldet fehlende Teile.** Verlassen Sie sich auf {keep00027}. Laden Sie nur fehlende Nummern hoch und schließen Sie erneut ab. Leiten Sie aus {keep00028} keinen Byteversatz zum Fortsetzen ab.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Über die API hochladen]({keep00050})\n- [REST-API-Schnellstart]({keep00051})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "The same Fortsetzen action is expressed with the German separable imperative setzen … fort, inflected fortgesetzt or the explicit noun Fortsetzungsdaten. The original unchanged-file and session requirements remain intact."
+    },
+    "body0": {
+      "term": "The same Fortsetzen action is expressed with the German separable imperative setzen … fort, inflected fortgesetzt or the explicit noun Fortsetzungsdaten. The original unchanged-file and session requirements remain intact."
+    },
+    "body6": {
+      "term": "The same Fortsetzen action is expressed with the German separable imperative setzen … fort, inflected fortgesetzt or the explicit noun Fortsetzungsdaten. The original unchanged-file and session requirements remain intact. The credential is the specific API key or its creating account in this whole-file-list context. The statement preserves the same access intersection and does not substitute a browser session.",
+      "sourceAccuracy": "See api-resume-upload-session.source-discrepancies.json. Preserve the source claim in this unpublished draft; coordinate source/locales before release."
+    },
+    "body10": {
+      "term": "The German imperative laden … hoch preserves the exact upload action; this is not a renamed Upload UI label. This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body16": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body24": {
+      "term": "The German imperative laden … hoch preserves the exact upload action; this is not a renamed Upload UI label."
+    }
+  }
+}

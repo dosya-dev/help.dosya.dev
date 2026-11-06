@@ -1,0 +1,52 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Vault lässt sich nicht entsperren: Ursachen prüfen",
+    "summary": "Prüfen Sie Fehler bei Verschlüsselungsstatus, Passphrase und Wiederherstellungsschlüssel, ohne Geheimnisse offenzulegen oder Vault versehentlich zu löschen.",
+    "verification": "Statusprüfung der Vault-Identität, allgemeine Passphrase-Fehler, Wiederherstellungsschlüssel-Fehler und Schutz vor versehentlichem endgültigem Neustart am 2026-10-12 lokal anhand aktueller Web-App und Zustand geprüft. Screenshot ohne echtes Geheimnis. Begrenzte Quellprüfung am 2026-10-23: Löschung nur eigener Identität, Freigaben und Mitgliedschaften sowie Erhalt gemeinsamer Daten in apps/api/src/pages/api/e2ee/user-keys.ts und user-keys.delete.unit.test.ts geprüft. Umfang endgültigen Zugriffsverlusts korrigiert. Kontopasswort-/TOTP-Bestätigung und ausdrückliche Ablehnung bei E-Mail-Code-2FA bestätigt. Ursprüngliches Datum der vollständigen Artikelprüfung beibehalten. Keine Vault-Aktion in Produktion.",
+    "keyword0": "Vault lässt sich nicht entsperren",
+    "keyword1": "falsche Vault-Passphrase",
+    "keyword2": "Wiederherstellungsschlüssel abgelehnt",
+    "keyword3": "Fehler beim Verschlüsselungsstatus",
+    "keyword4": "Vault-Fehlerbehebung",
+    "keyword5": "Warnung vor Vault-Löschung",
+    "alt9": "dosya-Vault-Wiederherstellungsmodus mit Schlüsselfeld, Entsperraktion und getrennt darunter der endgültigen Neueinrichtung.",
+    "body0": "Entsperrfehler betreffen meist eine von drei Stufen: dosya kann die Existenz der verschlüsselten Identität nicht prüfen, die Vault-Passphrase wird abgelehnt oder der Wiederherstellungsschlüssel wird abgelehnt. Bestimmen Sie zuerst die Stufe, bevor Sie etwas ändern.",
+    "body2": "## Vor dem Start",
+    "body4": "- Halten Sie jede bereits entsperrte Vault-Sitzung auf einem vertrauten Gerät offen.\n- Senden Sie weder Passphrase noch Wiederherstellungsschlüssel an Support. Geben Sie sie nur im Vault-Entsperrformular ein.\n- Prüfen Sie Tastaturlayout, Feststelltaste und Passwortmanager-Auswahl.\n- Behandeln Sie **Vault löschen und neu einrichten** als endgültigen Datenverlust.\n- Klären Sie einen unklaren Dienst- oder Verbindungsstatus, bevor Sie Geheimnisse wiederholt testen.",
+    "body6": "## Fehler eingrenzen und beheben",
+    "body8": "1. Öffnen Sie **Vault**. Lesen Sie Kartentitel und Fehlermeldung genau.\n2. Bei **Verschlüsselungsstatus nicht prüfbar.** prüfen Sie die Verbindung und wählen **Wiederholen**. Erstellen Sie keine neue Identität. Die App weiß noch nicht, ob die vorhandene existiert.\n3. Bei **Vault entsperren** geben Sie die eigene Vault-Passphrase ein. Ihr dosya-Kontopasswort ist ein anderes Zugangsmittel.\n4. Bei Ablehnung prüfen Sie Tastaturlayout und automatisches Ausfüllen. Tippen Sie die Passphrase einmal manuell. Die App meldet absichtlich einen allgemeinen Fehler statt Details zur verschlüsselten Identität.\n5. Fehlt die Passphrase, wählen Sie **Wiederherstellungsschlüssel nutzen**. Fügen Sie den ganzen bei Einrichtung gesicherten Wert ein. Leerzeichen und Bindestriche werden ignoriert.\n6. Öffnen oder laden Sie nach dem Entsperren mit dem Wiederherstellungsschlüssel eine bekannte Datei herunter. Prüfen Sie so, ob die richtige verschlüsselte Identität geöffnet wurde.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\"><img src=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\" alt=\"dosya-Vault-Wiederherstellungsmodus mit Schlüsselfeld, Entsperraktion und getrennt darunter der endgültigen Neueinrichtung.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Nutzen Sie den Wiederherstellungsmodus nur mit dem bei Einrichtung gesicherten Wert. Die Neueinrichtung ist endgültig und stellt keine verschlüsselten Dateien wieder her. <a href=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Erfolgreiches Entsperren per Passphrase oder Wiederherstellungsschlüssel öffnet vorhandene verschlüsselte Bereiche. Eine erfolgreiche erneute Statusprüfung zeigt die richtige Einrichtungs- oder Entsperransicht, ohne die vorhandene Identität zu überschreiben.",
+    "body16": "## Grenzen und endgültige Aktionen",
+    "body18": "- dosya kann die Vault-Passphrase nicht zurücksetzen und fehlende Wiederherstellungsschlüssel nicht rekonstruieren.\n- Das Zurücksetzen des Kontopassworts entschlüsselt keine Vault-Daten.\n- Meldet der aktuelle Build fehlendes Entsperren per Wiederherstellungsschlüssel, installieren Sie die aktuelle Version und versuchen Sie erneut. Löschen Sie Vault nicht, um einen Versionsfehler zu umgehen.\n- Identitätslöschung entzieht Ihnen endgültig Zugriff über diese Identität und löscht Ihre Freigaben und Bereichsmitgliedschaften. Identitäten und gemeinsamer Datenzugriff anderer Mitglieder bleiben erhalten. Wenn kein Mitglied übrig bleibt, kann niemand einen Bereich öffnen.\n- Der endgültige Neustart erfordert Kontopasswort, Bestätigung und bei aktivierter Authentifizierungs-App-2FA einen aktuellen Code. E-Mail-Code-2FA kann dies nicht abschließen. Wechseln Sie vorher zur Authentifizierungs-App. Diese Prüfungen autorisieren die Löschung. Sie entschlüsseln keine alten Daten.",
+    "body20": "## Fehlerbehebung bei einzelnen Meldungen",
+    "body22": "**Verschlüsselungsstatus nicht prüfbar.** Die Identitäts- oder Verbindungsprüfung belegt nicht, dass keine Identität existiert. Wählen Sie nach Verbindungsrückkehr **Wiederholen**.",
+    "body24": "**Passphrase falsch oder keine Identität gefunden.** Prüfen Sie eigene Vault-Passphrase, Tastaturlayout und Konto. Ist die Passphrase weiter nicht verfügbar, nutzen Sie den Wiederherstellungsschlüssel.",
+    "body26": "**Der Wiederherstellungsschlüssel entsperrt Ihren Vault nicht.** Kopieren Sie erneut aus der sicheren Originalaufzeichnung. Entfernen Sie äußere Leerzeichen. Prüfen Sie Anfang und Ende sowie die Zugehörigkeit zur Vault-Identität dieses Kontos.",
+    "body28": "**Entsperren per Wiederherstellungsschlüssel ist in dieser Version noch nicht verfügbar. Versuchen Sie es nach dem nächsten Update erneut.** Aktualisieren oder laden Sie den Client neu. Versuchen Sie später erneut. Erhalten Sie die Daten. Löschen Sie Vault deshalb nicht.",
+    "body30": "**Anderes Gerät noch entsperrt.** Halten Sie es online. Laden Sie wichtige Dateien herunter, bevor Sie etwas endgültig löschen.",
+    "body32": "**Beide Zugangsdaten fehlen.** Suchen Sie in Passwortmanager-Verlauf, Offline-Aufzeichnungen und vertrauten Geräten. Fehlt alles, kann Support die Verschlüsselung nicht umgehen. Beginnen Sie nur neu, wenn Sie jede alte verschlüsselte Datei aufgeben können.",
+    "body34": "## Weitere Anleitungen",
+    "body36": "- [Zugriff auf dosya Vault wiederherstellen](/files/vault-recovery)\n- [dosya Vault einrichten und entsperren](/files/vault-setup)\n- [dosya Vault verstehen](/files/vault-overview)\n- [Zwei-Faktor-Kontozugriff wiederherstellen](/account/two-factor-recovery)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body18": {
+      "term": "Shared data means common encrypted Space data, not the Freigaben navigation. The reset removes access only through the caller identity, leaving other members intact."
+    },
+    "body8": {
+      "term": "Download uses the separated imperative laden Sie … herunter. Credential here is the separate account password, rendered Zugangsmittel, not API/protocol credentials."
+    },
+    "body26": {
+      "term": "End means the last characters of a recovery key, not ending a support chat."
+    },
+    "body28": {
+      "term": "Path means the client recovery/unlock route, not a filesystem Pfad."
+    },
+    "body30": {
+      "term": "Download uses the separated imperative Laden Sie … herunter."
+    }
+  }
+}

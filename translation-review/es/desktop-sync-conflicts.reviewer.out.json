@@ -1,0 +1,84 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve conflictos de sincronización y conserva ambas copias",
+    "summary": "Reconoce una copia en conflicto automática, usa Conservar ambas si un conflicto sigue pendiente y comprueba las dos versiones antes de decidir qué guardar.",
+    "verification": "Se revisó el código actual de conciliación SQLite, seguridad del historial adoptado, nombres y resolución de conflictos el 2026-10-11. Pruebas nativas reales en macOS con API/D1/R2 aislados verificaron un error real de resolución por falta de permisos, Conservar ambas manual con éxito y Conservar ambas automático tras reiniciar. Las muestras manuales de 36/46 bytes y automáticas de 41/56 bytes coincidieron en local y al descargarlas de la nube: una sola copia conservada por original y tres ciclos solicitados sin problemas tras cada recuperación. No se probaron manualmente decisiones destructivas, reintentos durante transferencias activas, otros modos, Windows, Linux ni producción. Las correcciones de escritorio correspondientes deben distribuirse antes de publicar estas instrucciones.",
+    "keyword0": "conflicto de sincronización",
+    "keyword1": "conservar ambas",
+    "keyword2": "copia en conflicto",
+    "keyword3": "conservar copia local",
+    "keyword4": "conservar copia remota",
+    "keyword5": "sincronización completa",
+    "keyword6": "dos versiones",
+    "alt10": "Flujo de conflictos de sincronización de escritorio con el archivo original y una copia en conflicto con otro nombre.",
+    "alt11": "Problemas de escritorio con el aviso Mostrar ambas versiones tras conservarlas automáticamente, sin tarjeta de conflicto pendiente.",
+    "alt12": "Conflicto de sincronización pendiente: datos de Local y Remoto y botones Conservar la copia local, Conservar la copia remota y Conservar ambas.",
+    "body0": "Con **Conservar ambas copias**, la aplicación suele conservar las dos versiones automáticamente y avisar en **Sincronización → Problemas**. Renombra la versión local como **copia en conflicto** con fecha; la versión de la nube vuelve al nombre original en un ciclo posterior. Si queda una tarjeta pendiente, selecciona **Conservar ambas**, deja que finalice la sincronización y comprueba ambos archivos antes de borrar ninguno.",
+    "body2": "## Antes de empezar",
+    "body4": "- Selecciona el espacio de trabajo y el emparejamiento del archivo afectado. Comprueba la carpeta en la nube, la ruta local y el **Modo** en **Sincronización → Resumen**.\n- Estos pasos usan **Completa**, que transfiere cambios en ambos sentidos. Los [modos de un solo sentido](/desktop/sync-modes) tienen otras reglas de transferencia; no cambies el modo como primera respuesta a un conflicto.\n- Cierra el archivo en las aplicaciones que puedan seguir guardándolo mientras resuelves el conflicto. Pide a los colaboradores que terminen de editar antes de elegir una versión final.\n- Guarda copias aparte de las versiones importantes antes de elegir una acción que pueda reemplazarlas o eliminarlas. Si no sabes cuál guardar, conserva ambas.\n- Deja abierta la aplicación de escritorio, con la unidad conectada y una red operativa, para subir la copia renombrada y descargar el original.",
+    "body6": "## Por qué se produce un conflicto",
+    "body8": "Puede haber un conflicto si el mismo archivo cambia en este ordenador y en la nube antes de que ninguno reciba el cambio del otro. También si la misma ruta ya existe en ambos sitios sin un historial de sincronización compartido.",
+    "body10": "En un emparejamiento nuevo de sincronización Completa, el asistente elige **Conservar ambas copias** en **Resolución de conflictos**. Los existentes conservan su regla guardada. **Prevalece el último cambio** puede elegir una actualización por la fecha de modificación; no siempre crea una segunda copia. Una fecha posterior no demuestra qué versión contiene el trabajo que quieres.",
+    "body12": "## Pasos: busca una copia en conflicto automática",
+    "body14": "1. **Abre Sincronización → Problemas.** Busca el aviso de la carpeta afectada. Si indica que se han conservado ambas versiones, la aplicación ha resuelto el conflicto sin esperar una decisión manual. Puede aparecer sin tarjeta de resolución.\n2. **Selecciona Mostrar ambas versiones.** Se abre la carpeta local de sincronización. También puedes abrirla en **Resumen → menú de tres puntos de la fila → Abrir carpeta**. Busca junto al original un nombre con **conflict copy**, fecha, hora y nombre del dispositivo.\n3. **Deja que termine el siguiente ciclo.** La versión local se ha renombrado, así que el nombre original puede faltar temporalmente. En sincronización Completa, la versión de la nube vuelve a esa ruta en un ciclo posterior. Comprueba **Actividad** o usa **Sincronizar** en la fila si hace falta un ciclo nuevo. Busca archivos fallidos en Resumen si alguna transferencia no ha terminado.\n4. **Comprueba ambas versiones.** Abre tus archivos y verifica qué cambios contiene cada uno. La copia en conflicto es la versión local al renombrarla; el nombre original recibe la versión de la nube. Confirma que ambos archivos aparezcan también en la carpeta en la nube prevista antes de confiar en ese destino como copia.",
+    "body16": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-conflict-copies-verified-2026-10-11.webp\">\n    <img src=\"/screenshots/desktop-conflict-copies-verified-2026-10-11.webp\" alt=\"Flujo de conflictos de sincronización de escritorio con el archivo original y una copia en conflicto con otro nombre.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>La lista de ejemplo de Archivos muestra el <strong>nombre original y su copia en conflicto con fecha</strong>. Comprueba ambas versiones y los Problemas pendientes antes de borrar ninguna. <a href=\"/screenshots/desktop-conflict-copies-verified-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "body18": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-conflict-notice-verified-2026-10-11.webp\">\n    <img src=\"/screenshots/desktop-conflict-notice-verified-2026-10-11.webp\" alt=\"Problemas de escritorio con el aviso Mostrar ambas versiones tras conservarlas automáticamente, sin tarjeta de conflicto pendiente.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>Tras conservarlas automáticamente, <strong>Mostrar ambas versiones</strong> abre la carpeta local. El aviso puede seguir tras resolver el conflicto; comprueba también Resumen y las copias de destino. <a href=\"/screenshots/desktop-conflict-notice-verified-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "body20": "## Pasos: usa Conservar ambas en un conflicto pendiente",
+    "body22": "1. **Busca la tarjeta en Problemas.** Comprueba que su nombre de archivo y ruta local correspondan al emparejamiento. Incluye datos de **Local** y **Remoto** y tres botones: **Conservar la copia local**, **Conservar la copia remota** y **Conservar ambas**. Local es este ordenador; Remoto, la copia en la nube.\n2. **Comprueba que la carpeta local esté disponible.** Conecta su unidad y resuelve los errores de acceso. Si no se pudo crear la copia automática, corrige la causa antes de reintentar. Los tamaños y fechas ayudan a identificar las versiones; no demuestran cuál debe prevalecer.\n3. **Selecciona Conservar ambas.** Conserva la versión local con un nombre de copia en conflicto y la sube. En sincronización Completa, deja que un ciclo posterior descargue la versión de la nube con el nombre original. No elijas Conservar la copia local ni Conservar la copia remota solo para quitar la tarjeta.",
+    "body24": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-conflict-choices-verified-2026-10-11.webp\">\n    <img src=\"/screenshots/desktop-conflict-choices-verified-2026-10-11.webp\" alt=\"Conflicto de sincronización pendiente: datos de Local y Remoto y botones Conservar la copia local, Conservar la copia remota y Conservar ambas.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>En un conflicto pendiente, <strong>Conservar ambas</strong> guarda una copia aparte en lugar de elegir una versión que reemplace a la otra. Comprueba los archivos resultantes. <a href=\"/screenshots/desktop-conflict-choices-verified-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "body26": "4. **Confirma el resultado.** Vuelve a Resumen y Actividad, deja finalizar las transferencias y comprueba las carpetas local y en la nube. La tarjeta debería desaparecer tras resolver con éxito. Verifica que estén ambas versiones con los cambios previstos. El aviso **Conflicto resuelto** por sí solo no basta como prueba.",
+    "body28": "## Resultado esperado",
+    "body30": "Al estabilizarse la sincronización Completa, la carpeta contiene la versión de la nube con su nombre original y la local con un nombre como `notes (conflict copy 2026-10-11 09-30-00 from My Computer).txt`. La fecha, hora y dispositivo reales varían. Se conserva la extensión; un sufijo numérico puede distinguir copias creadas al mismo tiempo.",
+    "body32": "Ambas versiones deberían estar en los destinos previstos, sin conflictos pendientes ni entradas de archivos fallidos de sus transferencias. El aviso informativo de copia en conflicto puede seguir aunque ya no haya tarjeta. Abre y comprueba tus copias antes de dar por terminada la recuperación.",
+    "body34": "## Elige una versión final tras conservar ambas",
+    "body36": "Para comparar o combinar las versiones, pausa el emparejamiento en Resumen mientras trabajas con tus copias. Guarda una copia de seguridad aparte de ambos originales y crea la versión que quieras con la aplicación adecuada. Reanuda cuando quieras transferir los cambios resultantes y comprueba de nuevo la copia en la nube.",
+    "body38": "Borrar una copia en conflicto es opcional. En sincronización Completa, borrar un archivo local puede borrar su copia en la nube, y borrarlo en la nube puede eliminar la copia local. Conserva ambos hasta comprobar la versión final y no necesitar la otra.",
+    "body40": "## Qué hacen los otros botones",
+    "body42": "**Conservar la copia local** envía la versión local actual para reemplazar la de la nube. Úsalo solo tras confirmar que este ordenador contiene la versión que quieres. No conserva automáticamente una copia en conflicto aparte.",
+    "body44": "**Conservar la copia remota** elige la versión de la nube. Puede eliminar el archivo local registrado antes de descargarla. Primero intenta usar la papelera del sistema, pero puede eliminar el archivo local permanentemente si esta no está disponible. Guarda una copia local aparte antes de seleccionarlo si esa versión te importa.",
+    "body46": "Estas opciones no combinan ediciones. Si ya se reemplazó una versión, busca una anterior disponible en el [Historial de versiones](/files/version-history). Se aplican sus límites de disponibilidad y conservación; no des por hecho que todas las versiones reemplazadas sean recuperables.",
+    "body48": "## Limitaciones",
+    "body50": "Conservar ambas sirve para preservar archivos, no para decidir qué versión es correcta. Las copias necesitan suficiente almacenamiento en la nube, espacio en disco local y los permisos adecuados para transferirse. Si la copia o la subida falla, el conflicto puede seguir o volver.",
+    "body52": "Los tamaños y tiempos relativos de la tarjeta ayudan a identificar versiones. Los relojes, el tratamiento de las fechas y el último registro de sincronización pueden afectar a esos tiempos. No los uses como único motivo para descartar una versión.",
+    "body54": "La descarga con el nombre original descrita aquí corresponde a sincronización Completa. Los modos de solo subida o descarga se comportan de otra forma: Conservar ambas no convierte un emparejamiento de un sentido en un espejo de dos. Esta guía trata la sincronización de carpetas normal, no Vault.",
+    "body56": "## Solución de problemas",
+    "body58": "**Veo Mostrar ambas versiones, pero no Conservar ambas.** La regla predeterminada puede resolver el conflicto automáticamente. Usa el aviso para abrir la carpeta y comprobar las copias resultantes.",
+    "body60": "**Falta el nombre original tras Conservar ambas.** La versión local se ha renombrado. Deja la aplicación abierta para el siguiente ciclo de sincronización Completa, comprueba Actividad y busca archivos fallidos en Resumen. No borres la copia renombrada mientras esperas.",
+    "body62": "**El conflicto vuelve tras un aviso de éxito.** Comprueba los archivos y la lista de fallidos. Si ya existe una copia en conflicto con fecha, consérvala y verifica su transferencia antes de elegir Conservar ambas otra vez. La copia puede crearse antes de que falle su subida; repetir la acción puede afectar a otro archivo que ahora ocupe la ruta original. Recupera el acceso a la carpeta, la conexión o el almacenamiento disponible y usa los controles de recuperación de archivos fallidos para finalizar la transferencia de la copia conservada. Si no se creó ninguna copia y la versión local original sigue ahí, reintenta el conflicto pendiente tras corregir la causa. Nuevas ediciones en cualquiera de los dos sitios también pueden crear otro conflicto.",
+    "body64": "**No encuentro la copia en conflicto.** Abre la ruta local exacta del emparejamiento, no otra carpeta con el mismo nombre. Busca **conflict copy** en el nombre del archivo y comprueba la carpeta en la nube prevista. Usa [Problemas y Actividad](/desktop/sync-issues) para diagnosticar una transferencia incompleta.",
+    "body66": "**Siguen apareciendo más copias en conflicto.** Deja de editar en ambos sitios a la vez mientras resuelves las versiones. Coordínate con los colaboradores, pausa el emparejamiento al combinar tus copias y reanuda cuando la versión final esté lista. Si aparecen copias nuevas sin más ediciones, pausa el emparejamiento y usa **Ayuda → Informar de un problema…** para informar del nombre, modo y mensajes relevantes de Problemas/Actividad antes de borrar copias.",
+    "body68": "**Se reemplazó una actualización sin crear una copia.** El emparejamiento puede usar Prevalece el último cambio. Comprueba el Historial de versiones disponible y conserva la versión actual antes de restaurar una anterior. No recrees el emparejamiento para deshacer.",
+    "body70": "## Preguntas frecuentes",
+    "body72": "### ¿La versión local conserva el nombre original?",
+    "body74": "Con Conservar ambas, el motor actual renombra la versión local como copia en conflicto. En sincronización Completa, la versión de la nube vuelve al nombre original en un ciclo posterior.",
+    "body76": "### ¿Conservar ambas combina los cambios?",
+    "body78": "No. Conserva archivos separados para que compares o combines tus versiones en la aplicación adecuada.",
+    "body80": "### ¿Debo borrar la copia adicional?",
+    "body82": "No. Puedes conservar ambas. Si luego borras una, revisa cómo elimina archivos tu modo y guarda una copia de seguridad aparte si aún necesitas esa versión.",
+    "body84": "### ¿Todos los conflictos tienen una tarjeta con tres botones?",
+    "body86": "No. Conservar ambas copias suele resolver el conflicto automáticamente y dejar un aviso. Si sigue pendiente, una tarjeta ofrece las opciones manuales.",
+    "body88": "## Guías relacionadas",
+    "body90": "- [Diagnostica la sincronización de escritorio con Problemas y Actividad](/desktop/sync-issues)\n- [Elige un modo de sincronización de escritorio](/desktop/sync-modes)\n- [Usa el historial de versiones y restaura una versión anterior](/files/version-history)\n"
+  },
+  "terms": [
+    {
+      "en": "conflict copy",
+      "es": "copia en conflicto",
+      "pos": "noun f",
+      "where": "Desktop synchronization preserved alternative version. Actual generated filename substring conflict copy remains English byte-for-byte; actual UI prose uses copia en conflicto.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "keyword4": {
+      "term": "Remote describes the cloud copy choice, not the fixed rclone remote connection term."
+    },
+    "alt12": {
+      "term": "Remoto is the actual Desktop conflict-card label sync.label.remote, not a rclone connection."
+    },
+    "body22": {
+      "term": "Match is the correspondence instruction, not a search coincidence. Remoto is the exact Desktop counterpart label; no rclone connection is involved."
+    }
+  }
+}

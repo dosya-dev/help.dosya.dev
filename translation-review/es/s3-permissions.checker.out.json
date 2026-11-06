@@ -1,0 +1,61 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Restringe las credenciales S3 y verifica el acceso",
+    "summary": "Limita una credencial S3 por permiso, protocolo, espacio de trabajo, carpeta, dirección, horario y uso. Comprueba operaciones con objetos permitidas y rechazadas.",
+    "verification": "Código revisado el 14/10/2026. Se verificaron los controles de claves de API, creación de credenciales S3, controles de rol, carpetas de referencia, errores de ámbito, ajustes del punto de conexión y límites de solicitudes en ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧. Solo evidencias del repositorio local. Sin solicitudes a producción. Corrección específica comprobada el 22/10/2026 con ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧ y ⟦KEEPTOKENQ⟧: distinguir rechazos de uso XML de límites de solicitudes JSON separados, corregir el orden de controles de la pasarela y adaptar los reintentos al motivo del rechazo. Se conserva el alcance original de la fecha de revisión completa y capturas. No se hicieron solicitudes remotas.",
+    "keyword0": "permisos S3",
+    "keyword1": "error S3 AccessDenied",
+    "keyword2": "clave S3 restringida a una carpeta",
+    "keyword3": "clave S3 de solo lectura",
+    "keyword4": "credenciales S3 con mínimo privilegio",
+    "alt8": "Mínimo privilegio S3: permiso de clave de API y alcance de carpeta, prueba de objeto permitida y prueba rechazada fuera del límite.",
+    "alt9": "Crear clave API de dosya: protocolos, espacio de trabajo, alcance de carpeta y caducidad.",
+    "body0": "Cada solicitud S3 debe superar todos los límites de la credencial y el espacio de trabajo. El permiso de la clave de API limita la operación. ⟦KEEPTOKENBY⟧ debe admitir la pasarela S3. Los ajustes de espacio de trabajo y carpeta restringen la ubicación y el rol actual puede reducir más el acceso. Crear la credencial correctamente no anula cambios posteriores de rol o pertenencia.",
+    "body2": "## Pasos",
+    "body4": "dosya ofrece tres permisos de clave de API para S3:",
+    "body6": "| Permiso | Uso previsto de S3 | Operaciones rechazadas expresamente |\n| --- | --- | --- |\n| ⟦KEEPTOKENCX⟧ | Listar contenedores y objetos, revisar metadatos y descargar objetos. | Subir devuelve ⟦KEEPTOKENT⟧. Eliminar y copiar también exigen acceso completo. |\n| ⟦KEEPTOKENBZ⟧ | Añadir objetos nuevos sin exponer contenido guardado. | Listar devuelve ⟦KEEPTOKENU⟧. Leer devuelve ⟦KEEPTOKENV⟧. |\n| ⟦KEEPTOKENCA⟧ | Leer, subir, copiar, mover mediante operaciones admitidas del cliente y eliminar si el rol lo permite. | Se aplican permisos de rol, bloqueos, carpetas de referencia, límites de uso y política del espacio de trabajo. |",
+    "body8": "Eliminar un objeto S3 mueve el archivo a la papelera y devuelve 204. No libera almacenamiento de inmediato. La clave necesita ⟦KEEPTOKENCB⟧ y el rol, ⟦KEEPTOKENW⟧ o ⟦KEEPTOKENX⟧ para ese objeto. Trata ⟦KEEPTOKENY⟧ como acción destructiva aunque aún pueda recuperarse de la papelera.",
+    "body10": "## Crea una clave con acceso limitado",
+    "body12": "1. Inicia sesión en [Perfil → Claves API](⟦KEEPTOKENBU⟧) y selecciona ⟦KEEPTOKENCC⟧.\n2. En ⟦KEEPTOKENCD⟧, pon una etiqueta para ese cliente. Elige ⟦KEEPTOKENCY⟧, ⟦KEEPTOKENCE⟧ o ⟦KEEPTOKENCF⟧ en ⟦KEEPTOKENCG⟧\n3. Expande ⟦KEEPTOKENCH⟧ y abre ⟦KEEPTOKENCI⟧\n4. En ⟦KEEPTOKENCJ⟧, elige ⟦KEEPTOKENCK⟧ y marca ⟦KEEPTOKENCL⟧. Si no marcas S3, la activación muestra ⟦KEEPTOKENCM⟧ y la pasarela devuelve ⟦KEEPTOKENZ⟧.\n5. Selecciona el ⟦KEEPTOKENCN⟧ exacto. Elige ⟦KEEPTOKENCO⟧ si el cliente solo debe ver esa carpeta y sus descendientes. Con una credencial fijada a una carpeta, esta pasa a ser la raíz S3.\n6. Añade ⟦KEEPTOKENCP⟧, ⟦KEEPTOKENCQ⟧ o límites en ⟦KEEPTOKENCR⟧ si las necesidades son estables. Dejar el uso vacío no fija límites explícitos de clave. Aún se aplican los límites del plan y del rol.\n7. Elige caducidad, revisa la frase que describe la clave y selecciona ⟦KEEPTOKENCS⟧. Guarda el valor ⟦KEEPTOKENAA⟧ que se muestra una vez.\n8. Expande la nueva clave. Junto a ⟦KEEPTOKENCT⟧, selecciona ⟦KEEPTOKENCU⟧ y guarda ⟦KEEPTOKENAB⟧ y ⟦KEEPTOKENAC⟧ cuando se revelen. La clave secreta no se recupera después.",
+    "body14": "Las credenciales S3 heredan el ámbito, el alcance, las condiciones de origen, la caducidad y los límites de uso de la clave. Si ya existen, la activación devuelve ⟦KEEPTOKENAD⟧ No puedes editar claves de API creadas. Usa ⟦KEEPTOKENCV⟧, crea el reemplazo corregido, pruébalo y revoca después la clave antigua.",
+    "body16": "⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧⟦KEEPTOKENBF⟧⟦KEEPTOKENBG⟧Comprueba una operación S3 necesaria y una solicitud sin cambios fuera del límite declarado de la clave antes de mover datos de producción. ⟦KEEPTOKENBH⟧Abrir captura a tamaño completo⟦KEEPTOKENBI⟧.⟦KEEPTOKENBJ⟧⟦KEEPTOKENBK⟧",
+    "body18": "⟦KEEPTOKENBL⟧⟦KEEPTOKENBM⟧⟦KEEPTOKENBN⟧⟦KEEPTOKENBO⟧⟦KEEPTOKENBP⟧Elige la pasarela S3 expresamente y fija la credencial al menor espacio de trabajo o carpeta que necesite el cliente. ⟦KEEPTOKENBQ⟧Abrir captura a tamaño completo⟦KEEPTOKENBR⟧.⟦KEEPTOKENBS⟧⟦KEEPTOKENBT⟧",
+    "body20": "## Configura el cliente",
+    "body22": "Usa el punto de conexión ⟦KEEPTOKENAE⟧, región ⟦KEEPTOKENAF⟧ e ID del espacio de trabajo como nombre del contenedor. El nombre visible no identifica un contenedor.\n⟦KEEPTOKENR⟧",
+    "body24": "Con una clave fijada a una carpeta, las rutas empiezan ahí. No antepongas su ruta de la web: buscarías un descendiente con ese nombre dentro de la carpeta de referencia.",
+    "body26": "## Prueba ambos lados del límite",
+    "body28": "Usa un archivo no confidencial y comandos adecuados al ámbito elegido:\n⟦KEEPTOKENS⟧",
+    "body30": "Después, haz una solicitud sin cambios que deba fallar: listar con clave de solo subidas, subir con clave de solo lectura, usar otro ID con clave fijada a un espacio de trabajo o pedir una ruta hermana fuera de la carpeta de referencia. Espera un error XML S3 con HTTP 403 y ⟦KEEPTOKENAG⟧. Otro espacio de trabajo devuelve ⟦KEEPTOKENAH⟧.",
+    "body32": "El rol del espacio de trabajo debe incluir ⟦KEEPTOKENCW⟧. Listar objetos exige también acceso a la página de archivos. Descargar necesita ⟦KEEPTOKENAI⟧. Subir, ⟦KEEPTOKENAJ⟧. Crear automáticamente carpetas de ruta ausentes necesita ⟦KEEPTOKENAK⟧. Los rechazos incluyen ⟦KEEPTOKENAL⟧, ⟦KEEPTOKENAM⟧, ⟦KEEPTOKENAN⟧, ⟦KEEPTOKENAO⟧ y ⟦KEEPTOKENAP⟧.",
+    "body34": "Hay límites separados de 600 solicitudes/minuto por usuario y 1.200 por IP. Antes, la pasarela comprueba los límites explícitos de uso de solicitudes de clave y rol. Un rechazo de uso devuelve HTTP ⟦KEEPTOKENAQ⟧, XML ⟦KEEPTOKENAR⟧ y ⟦KEEPTOKENAS⟧. Los límites separados devuelven HTTP ⟦KEEPTOKENAT⟧, JSON ⟦KEEPTOKENAU⟧ y ⟦KEEPTOKENAV⟧. Lee el motivo y respeta ⟦KEEPTOKENAW⟧. Reduce la concurrencia si ese es el motivo. Esperar o sustituir una credencial válida no repone una cuota de bytes agotada.",
+    "body36": "## Caducidad, carpetas de referencia y revocación",
+    "body38": "Una clave de API caducada no autentica ni genera credenciales S3. Si se elimina o envía a la papelera la carpeta de referencia, las solicitudes fallan con ⟦KEEPTOKENAX⟧. Un miembro restringido después a otra carpeta no puede usar una carpeta de referencia de credencial fuera de la rama permitida.",
+    "body40": "Revocar la clave de API impide autenticar su token Bearer y la clave de acceso S3 asociada. No se puede deshacer. Actualiza el cliente S3 con un reemplazo probado antes de quitar la credencial de una copia de seguridad o automatización. Los archivos ya subidos siguen en dosya. Revocar no los elimina ni retira.",
+    "body42": "## Resultado esperado",
+    "body44": "La operación necesaria funciona dentro del contenedor y la carpeta elegidos. La solicitud prevista fuera de ellos o con ámbito incorrecto devuelve ⟦KEEPTOKENAY⟧. La fila muestra permiso, protocolo S3, alcance, caducidad y último uso para auditar y revocar la credencial por separado.",
+    "body46": "## Guías relacionadas",
+    "body48": "- [Conecta un cliente compatible con S3](⟦KEEPTOKENBV⟧)\n- [Elige permiso de lectura, subida o acceso completo](⟦KEEPTOKENBW⟧)\n- [Fija una clave a una carpeta](⟦KEEPTOKENBX⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed/source correction is local code provenance, not remote-import origen. All original paths, dates, XML-vs-JSON/order/retry corrections, capture scope and no-remote-call claim preserved."
+    },
+    "body18": {
+      "term": "Pin means restrict credential reach to a workspace/folder, not a personal group-item acceso."
+    },
+    "body40": {
+      "term": "Bearer token is token Bearer. This is server credential revocation, not restoring already uploaded files or a Vault access-key grant."
+    },
+    "body30": {
+      "term": "Issue is the verb make/send a request, not a support-rating problema. All four negative tests, 403 and raw AccessDenied responses remain explicit."
+    },
+    "body34": {
+      "decimal": "1.200 is the Spanish thousands grouping of unchanged 1200 requests per minute per IP, alongside 600 per user. It is not a decimal fraction."
+    },
+    "body48": {
+      "term": "Anchor is the verb fixing an API key to a folder, not the newly scoped file-comment referencia. The related guide remains Fija una clave a una carpeta."
+    }
+  }
+}

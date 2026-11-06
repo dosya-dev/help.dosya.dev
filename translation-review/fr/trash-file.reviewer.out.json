@@ -1,0 +1,41 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Placer un fichier dans les éléments supprimés",
+    "summary": "Placez un fichier dans Supprimé, incluez ou non son composant Live Photo associé, comprenez l’effet sur le stockage et vérifiez cette suppression réversible.",
+    "verification": "Vérification avec apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/folders/[id]/index.ts et apps/api/src/lib/files/purge.ts le 2026-10-14. Le comportement en production n’a pas été interrogé ; cette révision attend sa publication.",
+    "keyword0": "mettre un fichier à la corbeille",
+    "keyword1": "corbeille et restauration",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "keyword4": "gestion des fichiers",
+    "alt8": "Schéma clair et sombre du processus : Supprimer un fichier, vérifier nom et composant Live Photo facultatif, confirmer et ouvrir Supprimé.",
+    "alt9": "Vue Supprimé de dosya avec trois éléments et l’avertissement que la corbeille compte toujours dans le stockage.",
+    "body0": "Supprimer un fichier actif est réversible : sa ligne quitte le dossier ordinaire pour **Supprimé**, mais ses octets utilisent toujours le stockage de l’espace de travail jusqu’à la suppression définitive.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/trash-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/trash-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/trash-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/trash-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/trash-file-workflow-map-2026-10-14.webp\" alt=\"Schéma clair et sombre du processus : Supprimer un fichier, vérifier nom et composant Live Photo facultatif, confirmer et ouvrir Supprimé.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Le schéma présente la première suppression réversible, pas la purge définitive ultérieure. <a class=\"workflow-map-full\" href=\"/screenshots/trash-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/trash-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/trash-file-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Étapes",
+    "body6": "1. Dans **Fichiers**, trouvez le fichier actif précis et vérifiez son nom, son dossier et ses détails. Votre rôle doit avoir `delete_any_file`, ou `delete_own_files` si vous avez importé l’élément.\n2. Ouvrez le menu de la ligne ou de la visionneuse et choisissez **Supprimer**. Un fichier verrouillé, sous un dossier à déverrouiller ou dans une sauvegarde WordPress verrouillée est refusé.\n3. Dans **Supprimer le fichier ?**, vérifiez le nom. dosya indique que l’élément passe dans la corbeille et continue d’utiliser du stockage jusqu’à sa suppression définitive.\n4. Pour la photo d’une Live Photo, choisissez de garder ou non **Supprimer aussi [video name]** coché. Le composant associé est un fichier cloud distinct, même si la bibliothèque regroupe la paire.\n5. Choisissez **Supprimer** une seule fois et attendez **Supprimé — Suppression de [name] effectuée.** La confirmation est désactivée pendant la requête pour éviter qu’un second clic purge le fichier à peine supprimé.\n6. Ouvrez **Supprimé** et trouvez la ligne. Le dossier d’origine ne doit plus l’afficher ; Restaurer et Supprimer définitivement deviennent les actions disponibles dans cet état.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/deleted-items-2026-10-12.webp\"><img src=\"/screenshots/deleted-items-2026-10-12.webp\" alt=\"Vue Supprimé de dosya avec trois éléments et l’avertissement que la corbeille compte toujours dans le stockage.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La vue Supprimé permet de récupérer un fichier après une suppression ordinaire. <a href=\"/screenshots/deleted-items-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body10": "**Si la suppression est impossible.** L’API peut renvoyer `This file is locked and cannot be deleted`, `This file is inside a locked folder. Unlock the folder to delete it.` ou `You don't have permission to delete this file`. Résolvez ce refus plutôt que de confirmer en boucle.",
+    "body12": "## Résultat attendu",
+    "body14": "Le fichier choisi disparaît du dossier actif, apparaît dans les éléments supprimés et reste récupérable. Le stockage utilisé ne diminue pas à ce stade : les octets supprimés de façon réversible sont encore conservés.",
+    "body16": "## Guides associés",
+    "body18": "- [Restaurer un fichier depuis les éléments supprimés](/files/restore-deleted)\n- [Comprendre la suppression définitive irréversible](/files/permanently-delete-files)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "date": "Date de provenance exacte."
+    },
+    "body0": {
+      "term": "Bytes désigne les octets conservés, au pluriel sans unité abrégée."
+    },
+    "body6": {
+      "catalog": "Libellés exacts files.label.alsoDelete et common.feedback.deletetargetnameWasDeleted, exemple [name]/[video name] conservé.",
+      "term": "Restore est l’action de restauration d’un fichier supprimé, pas un autre type de restauration."
+    },
+    "body14": {
+      "term": "Bytes désigne les octets conservés, au pluriel sans unité abrégée."
+    }
+  }
+}

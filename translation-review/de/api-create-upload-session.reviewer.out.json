@@ -1,0 +1,44 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine REST-API-Uploadsitzung erstellen",
+    "summary": "Starten Sie einen REST-API-Upload mit richtigem Ziel, Größe, Berechtigung und Multipart-Einstellung. Prüfen Sie die gelieferte Sitzung, bevor Sie Bytes senden.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/upload/upload-page-gate.unit.test.ts; src/pages/developer/api.astro geprüft. Die neuen Sitzungsschritte sind noch nicht live geprüft.",
+    "keyword0": "API-Uploadsitzung erstellen",
+    "keyword1": "REST-API-Uploadsitzungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Felder: Workspace und Ordner wählen, Upload-Initialisierung senden, die 201-Sitzung prüfen und Einzel-PUT oder Multipart mit 10 MiB wählen.",
+    "alt8": "Referenz zur REST-API-Uploadsitzung: dosya-REST-API-Übersicht mit Links zu API-Schlüssel und SDKs.",
+    "body0": "Erstellen Sie eine Uploadsitzung erst, wenn Ziel und Grenzen der Zugangsdaten feststehen. Die REST-Basis ist `https://api.dosya.dev/api`. Anfragen nutzen `Authorization: Bearer dos_…`.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" alt=\"Vier Felder: Workspace und Ordner wählen, Upload-Initialisierung senden, die 201-Sitzung prüfen und Einzel-PUT oder Multipart mit 10 MiB wählen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Felder: Workspace und Ordner wählen, Upload-Initialisierung senden, die 201-Sitzung prüfen und Einzel-PUT oder Multipart mit 10 MiB wählen. <a class=\"workflow-map-full\" href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Voraussetzungen",
+    "body6": "Nutzen Sie einen API-Schlüssel mit **Nur Upload** oder **Vollzugriff** und aktivierter **REST API**. Eine Workspace-Bindung ist mit REST vereinbar, ein Ordneranker nicht. Ordnergebundene API-Schlüssel werden vor der Uploadroute abgelehnt.",
+    "body8": "Ein gewöhnlicher REST-Upload erfordert in der aktuellen Workspace-Rolle `upload_files` und `access_upload`. Nur beim SFTP-Gateway wird die Prüfung der Uploadseite umgangen, da dort stattdessen die Berechtigung `access_sftp` gilt. Fehlt eine REST-Berechtigung, kann dosya `You don't have upload permission in this workspace` oder `You don't have access to the upload page` antworten.",
+    "body10": "## Schritte",
+    "body12": "1. Wählen Sie den Ziel-Workspace. Soll die Datei in einen Ordner, notieren Sie dessen Kennung `fld_…`.\n2. Senden Sie `POST /api/upload/init` mit JSON aus `workspace_id`, `file_name` und `file_size` in Bytes. Fügen Sie `folder_id` nur für ein Ziel unterhalb des Stammordners hinzu.\n3. Ergänzen Sie den bekannten `mime_type`. Standard ist `application/octet-stream`. `file_id` und `expected_version` dienen gezieltem Versionsersatz. `force_multipart` muss ein boolescher Wert sein.\n4. Prüfen Sie die 201-Antwort: gleicher Workspace, bereinigter Dateiname, angegebene Größe, MIME-Typ, Erweiterung, Region und neue `session_id`.\n5. Lesen Sie `resumable`: Bei `null` senden Sie einen PUT an `upload_url`. Ein Objekt liefert `part_upload_url`, `complete_url` und `status_url`.\n6. Speichern Sie die Sitzungsdaten beim lokalen Übertragungszustand. Senden Sie erst Bytes, wenn geliefertes Ziel und Übertragungsart dem geplanten Upload entsprechen.",
+    "body14": "## Anfrageregeln und Grenzen",
+    "body16": "Der Dateiname wird vor der Prüfung bereinigt und darf höchstens 255 Zeichen enthalten. Geben Sie `file_size` als genaue Zahl an. Fehlt sie, gilt null. Negative Werte werden abgelehnt. `expected_version` muss, falls angegeben, eine nicht negative Ganzzahl sein. `force_multipart:true` verlangt mehr als null Bytes.",
+    "body18": "Dateien über 50 MiB nutzen automatisch Multipart. Kleinere können es mit `force_multipart:true` wählen. Multipart-Sitzungen nutzen Teile von 10 MiB und liefern `total_parts`. Kleinere gewöhnliche Sitzungen liefern `resumable:null`.",
+    "body20": "Die Initialisierung prüft auch Speicherkontingent, Dateigrößenlimit der Zugangsdaten, Workspace-Regeln für Erweiterungen und Größe, Speicher je Mitglied, Zielordner, Sperren und Parallelität. Dieser Endpunkt hat keinen eigenen `Idempotency-Key`-Header.",
+    "body22": "## Erwartetes Ergebnis",
+    "body24": "Die API liefert HTTP 201 mit `ok:true`, einer eindeutigen `session_id`, `upload_url`, normalisierten Dateiangaben und einem Multipart-Anweisungsobjekt oder `resumable:null`. Eine Sitzung allein bedeutet keinen fertigen Upload.",
+    "body26": "## Fehlerbehebung",
+    "body28": "`workspace_id is required`, `file_name is required` und `file_size must not be negative` melden fehlerhafte Eingaben. `force_multipart must be a boolean` und `force_multipart requires a file_size greater than 0` erklären Multipart-Einstellungsfehler. Ein 403 zum Ordneranker erfordert einen neuen API-Schlüssel ohne diese REST-unverträgliche Einschränkung.",
+    "body30": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zur REST-API-Uploadsitzung: dosya-REST-API-Übersicht mit Links zu API-Schlüssel und SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zur REST-API-Uploadsitzung: dosya-REST-API-Übersicht mit Links zu API-Schlüssel und SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body32": "## Weitere Anleitungen",
+    "body34": "- [Über die API hochladen](/developers/api-upload-file)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "This is an overview/SDK documentation entry point in a reference figure, not a renamed Ansehen permission or an Aufruf metric."
+    },
+    "body12": {
+      "term": "This is comparing metadata identity fields against the chosen record, not a text-search Treffer."
+    },
+    "body30": {
+      "term": "This is an overview/SDK documentation entry point in a reference figure, not a renamed Ansehen permission or an Aufruf metric."
+    }
+  }
+}

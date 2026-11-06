@@ -1,0 +1,36 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The negative folder-anchor probe does not guarantee an AccessDenied response: object keys and list prefixes are resolved relative to the anchor.",
+  "entries": [
+    {
+      "keys": ["body30", "body44"],
+      "sourceClaim": "Request a sibling path outside the folder anchor and expect HTTP 403 AccessDenied; the planned outside or wrong-scope request returns AccessDenied.",
+      "currentImplementation": "The workspace pin and API-scope refusals do return 403. An object key or list prefix, however, is resolved below ctx.rootFolderId. Naming a workspace sibling does not switch the logical root to that sibling. A missing GET resource returns 404 NoSuchKey, and an unresolved listing prefix can return a successful empty XML list. A relative name can also identify an allowed in-anchor object. These results do not imply access outside the anchor, and a generic outside-looking path is not a guaranteed harmless 403 probe.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/s3/[...path].ts",
+          "symbols": ["workspaceAllowed", "composeAnchors", "rootFolderId", "This API key is pinned to a different workspace"]
+        },
+        {
+          "file": "apps/api/src/lib/webdav/path-resolver.ts",
+          "symbols": ["resolvePath", "repo.listing.resolvePath({ rootFolderId, segments, viewer }, kv)"]
+        },
+        {
+          "file": "apps/api/src/lib/s3/operations/get-object.ts",
+          "symbols": ["handleGetObject", "ctx.rootFolderId", "NoSuchKey"]
+        },
+        {
+          "file": "apps/api/src/lib/s3/operations/list-objects.ts",
+          "symbols": ["prefixSegments", "ctx.rootFolderId", "keyCount: 0", "isTruncated: false"]
+        },
+        {
+          "file": "apps/help/src/content/articles/s3-connect.md",
+          "section": "Folder-restricted keys treat object keys relative to their anchor."
+        }
+      ],
+      "verificationScope": "Local source inspection only. No production request, credential, remote object, permission or application code changed.",
+      "resolution": "Correct the English negative-test and expected-result instructions, then affected locales together. Distinguish deliberate wrong-scope/wrong-workspace 403 tests from non-mutating anchor-relative absence/list checks. Do not present an arbitrary sibling-looking path as a guaranteed 403 probe. The unpublished German draft retains the supplied English meaning pending this coordinated correction."
+    }
+  ]
+}

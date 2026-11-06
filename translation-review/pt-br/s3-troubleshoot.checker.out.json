@@ -1,0 +1,88 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Resolva problemas de autenticação e acesso no S3 do dosya",
+    "summary": "Use o código de erro S3 para corrigir credenciais, configurações SigV4, restrição ao espaço de trabalho, permissões, limites de arquivo, cota ou limite de requisições.",
+    "verification": "Código-fonte revisado em 2026-10-14 com base em ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧. Nenhuma requisição S3 foi feita em produção.",
+    "keyword0": "erro SignatureDoesNotMatch no S3 do dosya",
+    "keyword1": "erro InvalidAccessKeyId no S3",
+    "keyword2": "erro AccessDenied no S3",
+    "keyword3": "erro SlowDown no S3",
+    "alt7": "Diagnóstico S3: validar o par de acesso DOSYA e SigV4 por caminho, listar o espaço de trabalho fixado e testar uma operação de objeto permitida.",
+    "alt8": "Formulário de restrições de nova chave de API do dosya: protocolo S3, espaço de trabalho fixado, alcance de pasta, validade e condições de uso.",
+    "body0": "Guarde o código e a mensagem S3 completos, o status HTTP e o horário da requisição antes de mudar o perfil do cliente. A autenticação é avaliada antes de permissão de protocolo, espaço de trabalho fixado, participação, pasta de acesso restrito, função e política de envio. Corrigir uma etapa pode revelar a recusa seguinte.",
+    "body2": "⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧Comece listando um bucket ou prefixo, só para leitura. Tente enviar ou excluir só após conferir identidade, espaço de trabalho e visibilidade. ⟦KEEPTOKENAQ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAR⟧.⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧",
+    "body4": "## Etapas",
+    "body6": "Copie os valores atuais de **Integrations → S3** e da linha da chave de API correspondente:",
+    "body8": "| Campo do cliente | Valor necessário |\n| --- | --- |\n| Endpoint | ⟦KEEPTOKENK⟧ |\n| Região | ⟦KEEPTOKENL⟧ |\n| Assinatura | AWS Signature Version 4 |\n| Endereçamento | Por caminho; ⟦KEEPTOKENM⟧ no AWS SDK para JavaScript |\n| Chave de acesso | ID gerado que começa com ⟦KEEPTOKENN⟧, não a chave de API ⟦KEEPTOKENO⟧ |\n| Chave secreta | Segredo S3 de 40 caracteres pareado com esse ID de acesso |\n| Bucket | ID exato do espaço de trabalho, como ⟦KEEPTOKENP⟧, não seu nome |",
+    "body10": "Não inclua o bucket no nome do host. Uma chave restrita a uma pasta mantém o ID do espaço de trabalho como bucket e usa chaves de objeto relativas à pasta de acesso restrito. Se ela for ⟦KEEPTOKENQ⟧, a chave de objeto ⟦KEEPTOKENR⟧ acessa ⟦KEEPTOKENS⟧. Repetir ⟦KEEPTOKENT⟧ procura no caminho aninhado errado.",
+    "body12": "O segredo S3 não pode ser recuperado depois. Se a linha mostrar ⟦KEEPTOKENBF⟧ e você perder o segredo salvo no cliente, crie uma nova chave e um novo par de credenciais. Atualize os clientes dependentes, confirme o novo par e revogue a chave antiga. A revogação é permanente, mas não exclui arquivos.",
+    "body14": "## Confira a resposta exata",
+    "body16": "| Resultado S3 | Causa a conferir | Como resolver |\n| --- | --- | --- |\n| ⟦KEEPTOKENU⟧ / **The access key ID does not exist** | ID de acesso errado, chave revogada/vencida ou chave ⟦KEEPTOKENV⟧ colada | Copie o ID de acesso ⟦KEEPTOKENW⟧ da linha correta. Crie outro par se a linha não estiver mais ativa. |\n| ⟦KEEPTOKENX⟧ / **The request signature does not match** | Segredo não corresponde ao ID de acesso ou cliente assinou outro endpoint/caminho/consulta | Informe o segredo pareado, endpoint, região e opção de caminho. Descarte a requisição que falhou e deixe o SDK assinar outra. |\n| ⟦KEEPTOKENY⟧ / **This API key is not permitted to use the S3 gateway** | Restrição de protocolo da chave exclui S3 | Crie ou substitua a chave com ⟦KEEPTOKENBG⟧ selecionado em Protocolos. |\n| **This API key is pinned to a different workspace** | Bucket diverge do espaço de trabalho fixado na chave | Use o ID do bucket do espaço fixado ou emita outra chave restrita ao espaço necessário. |\n| **This role is not permitted to use the S3 gateway** | Função do membro não permite acesso S3 | Peça ao proprietário ou administrador do espaço de trabalho para conceder permissão S3 à função. Ampliar a chave não contorna a função. |\n| ⟦KEEPTOKENZ⟧, objeto ausente ou listagem vazia inesperada | ID do espaço errado, caminho relativo à pasta, acesso restrito do membro, estado oculto/bloqueado ou lixeira | Liste o bucket/raiz permitido e monte o caminho pelos nomes retornados. Compare com os arquivos do dosya na conta do proprietário da chave. |\n| **Upload not allowed**, **Creating folders is not allowed** ou **Object is locked** | Escopo/função nega a operação ou destino bloqueado | Escolha operação/destino permitido. Confira a função do usuário antes de ampliar a chave. |\n| ⟦KEEPTOKENAA⟧ | Objeto excede política de tamanho ou limite ativo da chave/função | Leia a mensagem, use arquivo aceito ou peça a um administrador autorizado para alterar o limite real. |\n| ⟦KEEPTOKENAB⟧ | Falta armazenamento disponível no espaço de trabalho | Libere espaço ou amplie a capacidade antes de iniciar outro envio em várias partes. |\n| 429 XML ⟦KEEPTOKENAC⟧ | Regra explícita de requisição/transferência/bytes recusou a operação | Respeite ⟦KEEPTOKENAD⟧ quando houver. Reduza as transferências paralelas para respeitar os limites de simultaneidade. Cotas de bytes exigem renovação da cota ou mudança autorizada do limite. |\n| 429 JSON **Too many requests** | Limite de entrada de 600 requisições/minuto por usuário ou 1.200/minuto por IP | Aguarde ⟦KEEPTOKENAE⟧, reduza consultas/listagens e distribua no tempo os clientes que usam a mesma identidade ou endereço. |",
+    "body18": "Em uma requisição pré-assinada, ⟦KEEPTOKENAF⟧ deve ser um inteiro de 1 a 604.800 segundos. **Request has expired** indica fim da validade assinada. Gere outra URL, sem editar a consulta: alterar um parâmetro assinado invalida a assinatura.",
+    "body20": "## Resultado esperado",
+    "body22": "1. Liste o bucket exato do espaço de trabalho ou o prefixo permitido. Descobrir o bucket comprova visibilidade, não permissão de envio ou exclusão.\n2. Baixe um objeto conhecido e inofensivo para um novo caminho local. Compare o tamanho ou o SHA-256 com a origem.\n3. Se a chave e a função permitirem envio, envie bytes de teste com nome único para um prefixo autorizado e descartável. Aguarde HTTP 200, atualize ⟦KEEPTOKENBH⟧ e baixe o objeto para comparar.\n4. Aborte pelo cliente envios em várias partes que falharem. Cancelar localmente pode deixar partes incompletas.",
+    "body24": "A listagem retorna até 1.000 entradas por página. O cliente precisa seguir tokens de continuação. Números de parte vão de 1 a 10.000 e cada parte do protocolo pode ter até 5 GiB. Limites efetivos de objeto, armazenamento, credencial e função podem ser bem menores.",
+    "body26": "## Entenda mudanças bem-sucedidas, mas inesperadas",
+    "body28": "Enviar para um caminho existente no dosya cria outra versão do arquivo. Não é um ID de versão AWS. Regras de histórico/retenção continuam valendo. Excluir um objeto elegível o move à lixeira, revoga links de compartilhamento e pode retornar 204 mesmo se já ausente. A lixeira ocupa armazenamento até a remoção permanente, que não pode ser desfeita.",
+    "body30": "O gateway não oferece administração AWS IAM/ACL, regras de ciclo de vida, replicação, versionamento S3 ou Object Lock/retenção por ordem legal. Tentativas de gravar configurações de recursos incompatíveis retornam ⟦KEEPTOKENAG⟧. Se uma ferramenta exigir essas garantias, mudar credenciais não torna a operação compatível.",
+    "body32": "⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧Confira restrições de protocolo e espaço de trabalho na chave dona do par S3. Cada restrição continua valendo após conferir a assinatura. ⟦KEEPTOKENAZ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENBA⟧.⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧",
+    "body34": "## Peça ajuda sem expor credenciais",
+    "body36": "Se uma listagem mínima falhar, informe cliente/versão, endpoint, região, endereçamento, ID do bucket, método, prefixo do objeto, status HTTP, código/mensagem S3, horário aproximado e fuso e se a chave é restrita a espaço de trabalho/pasta. Oculte o ID de acesso se sua política exigir. Nunca envie chave secreta, cabeçalho ⟦KEEPTOKENAH⟧, parâmetros de consulta de uma URL pré-assinada ou caminho completo de objeto privado.",
+    "body38": "## Guias relacionados",
+    "body40": "- [Conecte o S3](⟦KEEPTOKENBD⟧)\n- [Restrinja permissões S3](⟦KEEPTOKENBE⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "presigned URL",
+      "pt-BR": "URL pré-assinada",
+      "pos": "noun f",
+      "where": "S3 request URL signed before use with fixed parameters and bounded lifetime",
+      "rejected": []
+    },
+    {
+      "en": "object key",
+      "pt-BR": "chave de objeto",
+      "pos": "noun f",
+      "where": "S3 bucket-relative object path, distinct credential access key",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body16": {
+      "catalog": "Exact English S3 XML/JSON diagnostics from s3/auth.ts and operations are returned without catalog lookup. Preserve raw messages for matching; surrounding causes/recovery translated.",
+      "term": "grant is ordinary conceder S3 permission, not a sealed cryptographic grant; new is ordinary outra for replacement credential; copy is imperative Copie; storage allowance means workspace capacity here, not in-progress temporary reserved bytes, so amplie a capacidade preserves the actual quota recovery.",
+      "decimal": "Brazilian thousands grouping, not decimal fraction: 1.200 requests/IP/minute,604.800 seconds,1.000 entries and10.000 parts retain exact source integer values."
+    },
+    "body18": {
+      "catalog": "Exact English S3 XML/JSON diagnostics from s3/auth.ts and operations are returned without catalog lookup. Preserve raw messages for matching; surrounding causes/recovery translated.",
+      "term": "new means another URL, not the Novo create menu. Gere outra URL preserves creating a replacement signed request.",
+      "decimal": "Brazilian thousands grouping, not decimal fraction: 1.200 requests/IP/minute,604.800 seconds,1.000 entries and10.000 parts retain exact source integer values."
+    },
+    "body6": {
+      "catalog": "Integrations → S3 is uncatalogued canonical combined path, retained English rather than inventing a localized combined label.",
+      "term": "copy is imperative Copie, not a filename suffix or noun cópia."
+    },
+    "alt8": {
+      "term": "new is ordinary inflected nova for a credential, not the Novo create menu."
+    },
+    "body10": {
+      "term": "anchor is member/key folder confinement, not a comment marker; pasta de acesso restrito preserves the relative base."
+    },
+    "body14": {
+      "term": "match is an imperative to compare a response, not a search-result noun; Confira a resposta exata preserves the diagnostic heading."
+    },
+    "body28": {
+      "term": "new means another file version, not the Novo create menu. cria outra versão retains distinct version semantics."
+    },
+    "body36": {
+      "term": "Redact is imperative Oculte o ID de acesso with exact object and condition retained, not an infinitive label ocultar dados sensíveis."
+    },
+    "body24": {
+      "decimal": "Brazilian thousands grouping, not decimal fraction: 1.200 requests/IP/minute,604.800 seconds,1.000 entries and10.000 parts retain exact source integer values."
+    },
+    "body12": {
+      "term": "Stored client secret means the credential previously saved in the client, rendered segredo salvo no cliente. It is not ZIP method0 sem compressão; the complete actual S3-secret-unretrievable UI message remains unchanged. This occurrence '* requires a new key and credential pair if the stored client secret is lost. Update dependent clients, confirm the replacement, then revoke the old key. ' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    }
+  }
+}

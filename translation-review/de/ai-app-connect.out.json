@@ -1,0 +1,93 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine KI-App mit dosya verbinden",
+    "summary": "Verbinden Sie einen KI-Client mit einem Workspace, den er lesen darf. Prüfen Sie Ziel und Berechtigungen und danach die gespeicherte Freigabe, bevor Sie private Dateien verwenden.",
+    "verification": "Am 2026-10-14 lokal anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010} und {keep00011} im Quellcode geprüft. UI-, OAuth- und Berechtigungsverträge im Repository geprüft, ohne Produktionsautorisierung anzufragen oder echte Zugangsdaten zu nutzen.",
+    "keyword0": "KI-App verbinden",
+    "keyword1": "ChatGPT-Verbindung",
+    "keyword2": "Claude-Verbindung",
+    "keyword3": "Cloud-Speicher",
+    "alt7": "KI-App-Verbindung: von der Clientanfrage über die Zustimmung zu Workspace und Berechtigungen zur gespeicherten dosya-Freigabe.",
+    "alt8": "dosya-API-Schlüsselbeschränkungen als separates Zugangssystem neben per OAuth verbundenen KI-Apps.",
+    "body0": "Ein KI-Client verbindet sich über OAuth unter {keep00012} mit dosya. Die Zustimmung erlaubt Lesezugriff auf einen Workspace. Die App erhält weder Ihr Passwort noch einen API-Schlüssel.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Starten Sie im KI-Client, erteilen Sie in dosya die Freigabe für einen zulässigen Workspace und prüfen Sie den Eintrag unter Verbundene KI-Apps. {keep00024}Screenshot in voller Größe öffnen{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Vor dem Verbinden",
+    "body6": "- Starten Sie im gewünschten Client und geben Sie dort die dosya-MCP-Server-URL ein. Ein bloßer Browseraufruf ist keine Verbindungsanfrage.\n- Melden Sie sich beim dosya-Konto des Ziel-Workspaces an. Die Zustimmungsanfrage gilt {keep00040}. Starten Sie abgelaufene Anfragen im KI-Client neu.\n- Ausgestellte Zugriffstoken gelten {keep00041}. Durch Token-Erneuerung bleibt eine Verbindung nur erhalten, wenn sie mindestens einmal alle {keep00042} genutzt wird. Jede Freigabe verlangt spätestens nach **180 Tagen** erneutes Verbinden.\n- Lesen Sie zuerst eine unkritische Datei. Das Trennen der Verbindung löscht keine Kopien, die eine externe App bereits gelesen hat.\n- Ein normaler Workspace steht Mitgliedern zur Auswahl. Ende-zu-Ende-verschlüsselte Bereiche fehlen, weil der Server ihre Dateien nicht lesen kann. Die Zustimmung erfordert keinen bezahlten Tarif und umgeht keine Mitgliedschaft.\n- Laut Quellkatalog hat jede Free-Verbindung pro UTC-Tag **100 Textdatei-Lesezugriffe** und **25 Bildkonvertierungen**. Für bezahlte Tarife sind beide Zähler derzeit standardmäßig unbegrenzt. Tarifänderungen greifen beim nächsten Aufruf.",
+    "body8": "## Schritte",
+    "body10": "1. Fügen Sie in Claude, ChatGPT oder einem anderen MCP-Client {keep00013} als Server hinzu und starten Sie die Verbindung.\n2. Melden Sie sich bei Aufforderung bei dosya an. Bei {keep00043} starten Sie im Client neu. Verwenden oder bearbeiten Sie die URL nicht erneut.\n3. Lesen Sie die Identitätsmarkierung. Claude und ChatGPT gelten nur als verifiziert, wenn der Autorisierungscode an einen bekannten Claude- oder ChatGPT-Hostnamen zurückgeht. Andere entfernte Clients zeigen {keep00056}. Bei Loopback-Zielen erscheint {keep00058}\n4. Wählen Sie unter {keep00044} den gewünschten Workspace. Gibt es nur einen zulässigen Workspace, wählt dosya ihn automatisch. Bei mehreren bleibt {keep00045} bis zur Wahl deaktiviert. Ohne zulässigen Workspace erscheint {keep00046}\n5. Prüfen Sie die Berechtigungen. {keep00057} ist Pflicht und nicht abwählbar. Bei angefragtem {keep00014} erscheint {keep00047} optional und vorausgewählt. Sie können diese Berechtigung abwählen.\n6. Prüfen Sie die Ausschlüsse: Die Freigabe darf nichts ändern, teilen oder löschen und weder andere Workspaces noch Ihren Vault öffnen.\n7. Wählen Sie {keep00059}. Mit {keep00048} beenden Sie die Anfrage ohne Freigabe. dosya sendet das Autorisierungsergebnis an den angezeigten Callback-Host.",
+    "body12": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Für die Zustimmung zur KI-App-Verbindung wird dieses API-Schlüsselformular nicht verwendet. Verwalten Sie die OAuth-Freigabe unter Verbundene KI-Apps, ohne ein wiederverwendbares API-Geheimnis zu erstellen oder offenzulegen. {keep00033}Screenshot in voller Größe öffnen{keep00034}.{keep00035}{keep00036}",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der Client fährt nach der Autorisierung fort und kann nur im gewählten Workspace Dateien finden und lesen. Öffnen Sie das Kontomenü und {keep00049} → {keep00050}. Der Eintrag zeigt Clientname, Workspace, Verbindungszeit und Berechtigungen wie {keep00051} und, falls gewährt, {keep00052}.",
+    "body18": "Lesen Sie probeweise ein nicht vertrauliches Element. Dateien anderer Workspaces, E2EE-Bereiche und Vault bleiben unzugänglich. Der Connector darf weder schreiben noch teilen oder löschen.",
+    "body20": "## Wenn die Verbindung scheitert",
+    "body22": "- {keep00053} bedeutet, dass die zehnminütige Zustimmungskennung nicht mehr verwendbar ist.\n- {keep00054} bezeichnet einen unerwarteten Client- oder Netzwerkfehler. Starten Sie im Client neu, wenn Wiederholen dieselbe Anfrage nicht fortsetzt.\n- {keep00055} bedeutet, dass der zurückgegebene Host von dem vor der Zustimmung gezeigten Host abweicht. Stoppen Sie und starten Sie neu. Folgen Sie keiner Ersatzadresse manuell.\n- {keep00015} führt während des Vorgangs zur dosya-Anmeldung. Zustimmen muss weiterhin dasselbe angemeldete Konto, das die Anfrage geöffnet hat.\n- {keep00060} meldet einen Ladefehler der Liste. Daraus folgt nicht, dass keine Freigabe besteht.",
+    "body24": "## Weitere Anleitungen",
+    "body26": "- [KI-App-Berechtigungen prüfen]({keep00037})\n- [KI-App trennen]({keep00038})\n- [Auf verdächtige Aktivitäten reagieren]({keep00039})\n"
+  },
+  "terms": [
+    {
+      "en": "AI app",
+      "de": "KI-App",
+      "pos": "noun f",
+      "where": "Help: external AI application connected to dosya through OAuth; controls follow their exact web catalog",
+      "rejected": []
+    },
+    {
+      "en": "AI client",
+      "de": "KI-Client",
+      "pos": "noun m",
+      "where": "Help: MCP client initiating an AI-app OAuth connection",
+      "rejected": []
+    },
+    {
+      "en": "OAuth grant",
+      "de": "OAuth-Freigabe",
+      "pos": "noun f",
+      "where": "Help: one saved AI-app authorization for a single workspace; distinct from API keys and Vault key grants",
+      "rejected": []
+    },
+    {
+      "en": "callback host",
+      "de": "Callback-Host",
+      "pos": "noun m",
+      "where": "Help: hostname receiving the OAuth authorization result; verification uses the exact hostname",
+      "rejected": []
+    },
+    {
+      "en": "Claude",
+      "de": "Claude",
+      "pos": "proper noun",
+      "where": "AI client brand; name stays exact",
+      "rejected": []
+    },
+    {
+      "en": "ChatGPT",
+      "de": "ChatGPT",
+      "pos": "proper noun",
+      "where": "AI client brand; name stays exact",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "Map means a workflow diagram, not the geographic photo Karte."
+    },
+    "alt8": {
+      "term": "Credential system is the separate API-Schlüssel access mechanism, distinct from a reusable credential itself."
+    },
+    "body6": {
+      "term": "Melden Sie sich … an is the separated imperative of anmelden. End is part of end-to-end encryption, not the end-chat beenden action.",
+      "drift": "The10-minute lifetime applies to the pending consent request/transaction, not to the granted OAuth authorization lifetime."
+    },
+    "body18": {
+      "term": "No write/share/delete permission is expressed as darf weder schreiben noch teilen oder löschen, preserving all prohibitions."
+    },
+    "body22": {
+      "term": "The listing failure is the exact untranslated server error. The explanatory sentence preserves that it does not establish absence of a grant."
+    },
+    "body10": {
+      "source-accuracy": "Source examples show the branded app-name approval button. Actual unverified clients render generic Zulassen. See ai-app-connect.source-discrepancies.json; unpublished draft pending source qualification."
+    }
+  }
+}

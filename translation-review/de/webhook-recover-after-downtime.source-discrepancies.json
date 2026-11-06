@@ -1,0 +1,24 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Auto-disable queue cleanup preserves existing delivery errors.",
+  "entries": [
+    {
+      "articles": [
+        "webhook-recover-after-downtime"
+      ],
+      "keys": [
+        "body8"
+      ],
+      "sourceClaim": "The health pass marks remaining pending rows failed with endpoint auto-disabled after sustained delivery failure.",
+      "currentImplementation": "DROP_QUEUE_SQL does set status=failed and next_attempt_at=NULL, but uses error=COALESCE(error, fallback). A pending row with a previous transport/validation error keeps that earlier error. Only a row whose error was null receives the quoted auto-disable reason. The source should not imply every terminated pending row receives that exact replacement error.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/webhooks/health.ts",
+          "symbol": "DROP_QUEUE_SQL error = COALESCE(error, endpoint auto-disabled fallback)"
+        }
+      ]
+    }
+  ],
+  "resolution": "Qualify English/locales that terminal queue cleanup preserves an existing error and supplies the quoted reason only if none existed, or change the error-recording contract. German retains supplied source meaning in unpublished drafts; no backend/source edits."
+}

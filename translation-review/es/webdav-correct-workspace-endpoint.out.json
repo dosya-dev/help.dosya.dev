@@ -1,0 +1,52 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Corrige el punto de conexión de un espacio de trabajo WebDAV",
+    "summary": "Sustituye una URL WebDAV incorrecta por el punto de conexión con ID y etiqueta de dosya. Verifica el ID del espacio de trabajo y evita montajes ambiguos por nombres visibles.",
+    "verification": "Revisión local del código el 14/10/2026: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} y {keep00005}. No se modificó ningún montaje en producción. Comprobación puntual del 23/10/2026: {keep00006} interpretPath y {keep00007}; un montaje limitado a una carpeta muestra directamente la carpeta permitida, sin la colección virtual All. Se precisó cómo verificar un elemento conocido en cada tipo de raíz. Se conserva la fecha de revisión original del artículo; sin montaje en producción.",
+    "keyword0": "corregir punto de conexión de espacio de trabajo WebDAV",
+    "keyword1": "Fiabilidad de conexiones WebDAV",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro pasos para copiar la URL WebDAV con etiqueta, cotejar su ID de espacio de trabajo, sustituir el punto de conexión guardado y comprobar la raíz real o limitada a una carpeta.",
+    "alt8": "Vista general de WebDAV en dosya con el patrón de conexión con etiqueta {keep00014}.",
+    "body0": "La dirección WebDAV preferida de dosya es {keep00008}. El ID {keep00009} determina el espacio de trabajo; la etiqueta final solo da nombre a la unidad en Finder y el Explorador. Renombrar el espacio de trabajo o editar la etiqueta no redirige el montaje a otro espacio de trabajo.",
+    "body2": "{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Cuatro pasos para copiar la URL WebDAV con etiqueta, cotejar su ID de espacio de trabajo, sustituir el punto de conexión guardado y comprobar la raíz real o limitada a una carpeta. {keep00025}Abrir captura a tamaño completo{keep00026}.{keep00027}{keep00028}",
+    "body4": "Las URL antiguas admiten como primer token un ID, un nombre exacto o un slug de espacio de trabajo. Si dos espacios de trabajo accesibles tienen el mismo nombre, dosya responde con 409 y ofrece URL con ID y etiqueta. Copia la URL del espacio de trabajo activo para evitar esa ambigüedad.",
+    "body6": "## Pasos",
+    "body8": "1. En la web, cambia al espacio de trabajo deseado y abre **Integraciones → WebDAV**. Copia la URL completa de {keep00040}, incluidos {keep00010}, {keep00011}, el ID {keep00012}, la etiqueta y la barra final.\n2. Coteja el segmento {keep00013} con el espacio de trabajo deseado. La etiqueta puede estar desactualizada o personalizada; no delimita el acceso. No sustituyas el ID por un nombre visible.\n3. Termina las escrituras pendientes, desconecta el montaje antiguo y edita o crea su perfil de conexión con la URL copiada. Mantén separados del punto de conexión el correo del propietario de la clave y la clave de API.\n4. Confirma que la clave de API permite WebDAV y que no está fijada a un espacio de trabajo, o lo está a este mismo. Si no coincide, devuelve **This API key is pinned to a different workspace**.\n5. Vuelve a conectar y revisa la raíz. Sin límite de carpeta, muestra {keep00041}, {keep00042}, {keep00043}, {keep00044}, {keep00045} y {keep00046}. Una clave limitada a una carpeta abre esa carpeta directamente y no tiene el espacio de nombres de vistas inteligentes.\n6. Sin límite de carpeta, abre {keep00047}; con él, usa la raíz que abre directamente la carpeta permitida. Localiza un elemento conocido y compáralo con {keep00048} de dosya en el mismo espacio de trabajo. Retira el montaje obsoleto cuando la unidad correcta supere esta comprobación.",
+    "body10": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Vista general de WebDAV en dosya con el patrón de conexión con etiqueta {keep00015}. {keep00034}Abrir captura a tamaño completo{keep00035}.{keep00036}{keep00037}",
+    "body12": "Los errores acotan el fallo del punto de conexión: **Workspace ID is required** indica que falta un token de montaje válido; **A labelled mount needs a name segment**, que falta la etiqueta; {keep00049}, que no se resolvió el ID, nombre o slug; **Multiple of your workspaces are named…** ofrece URL con ID válidas. Un 403 tras resolverlo apunta a la pertenencia, fijación de la clave, carpeta de referencia, rol o condición, no a la sintaxis de la URL.",
+    "body14": "Cambiar el punto de conexión solo crea o modifica un montaje en el cliente. No mueve archivos, ni renombra el espacio de trabajo ni modifica los datos guardados.",
+    "body16": "## Resultado esperado",
+    "body18": "La conexión guardada usa la URL con etiqueta para el ID {keep00016} deseado, abre el espacio de trabajo o la carpeta de referencia correspondiente y muestra un elemento conocido de esa ubicación. El montaje de la raíz errónea queda desconectado sin cambiar el contenido en la nube.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Conecta con WebDAV]({keep00038})\n- [Resuelve errores de bloqueo y permisos de WebDAV]({keep00039})\n"
+  },
+  "terms": [
+    {
+      "en": "mount (WebDAV)",
+      "es": "montaje",
+      "pos": "noun m",
+      "where": "WebDAV client network-volume connection; mount URL and saved mount, distinct from cloud file operations",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "source means local code review provenance, not remote-copy origen."
+    },
+    "body4": {
+      "term": "first token is a protocol path segment, not rclone authorize token label."
+    },
+    "body8": {
+      "term": "replace is endpoint substitution, not find-bar Reemplazar; matching root means corresponding workspace, not search-hit coincidencia."
+    },
+    "summary": {
+      "term": "replace means substitute the saved WebDAV endpoint, not the find-bar Reemplazar command."
+    },
+    "body12": {
+      "term": "pin means key restriction to one workspace (fijación), not a personal group item pointer/acceso."
+    }
+  }
+}

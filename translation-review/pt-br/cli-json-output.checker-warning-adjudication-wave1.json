@@ -1,0 +1,84 @@
+{
+  "article": "cli-json-output",
+  "wave": "checker-warning-review-wave1",
+  "adjudicator": "/root/pt_br_ui_author",
+  "glossarySha256": "9700bb5ebb8c6cfdab9e09956b364f1592c5781ecdfd890cf649b0adc3193e27",
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "9700bb5ebb8c6cfdab9e09956b364f1592c5781ecdfd890cf649b0adc3193e27",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "resultsSha256Before": "20019e885b9f76c8a5246ecad5817765109d9d418c8ed8288d67c09ceed4d433",
+  "resultsSha256After": "20019e885b9f76c8a5246ecad5817765109d9d418c8ed8288d67c09ceed4d433",
+  "resultTextUnchanged": true,
+  "expandedTargetUnchanged": true,
+  "warnings": [
+    {
+      "key": "body6",
+      "warning": "warn  body6: [term] 'stored' in source but none of [sem compressão] found in target",
+      "decision": "acknowledged-contextual-match",
+      "rationale": "In this field, '- `config get` redacts the stored API key, so its JSON is safe for diagnosis but cannot reproduce the credential.' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence.",
+      "source": "- Confirm the chosen command supports the fields your script needs by running it once against disposable or read-only data.\n- Capture stderr separately; warnings and debug information remain there even in JSON mode.\n- `config get` redacts the stored API key, so its JSON is safe for diagnosis but cannot reproduce the credential.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Use JSON output from the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "expandedTarget": "- Confirme que o comando oferece os campos necessários ao script. Execute uma vez com dados descartáveis ou em uma operação só de leitura.\n- Capture stderr à parte. Avisos e depuração continuam lá, mesmo em modo JSON.\n- `config get` oculta a chave de API salva. O JSON serve ao diagnóstico, sem permitir reproduzir a credencial.",
+      "scopedGlossaryEntries": [
+        {
+          "en": "stored (ZIP method 0)",
+          "pt-BR": "sem compressão",
+          "pos": "compression-method phrase",
+          "where": "ZIP storage method0 retains entry bytes without compression, distinct encrypted/unreadable entries.",
+          "rejected": []
+        }
+      ]
+    },
+    {
+      "key": "body10",
+      "warning": "warn  body10: [term] 'probe' in source but none of [verificação inicial, verificação de recuperação] found in target",
+      "decision": "acknowledged-contextual-match",
+      "rationale": "Read-only probe means a diagnostic query such as whoami, rendered consulta só de leitura. It is neither guarded remote-download discovery nor desktop session recovery.",
+      "source": "1. Run a read-only probe such as `dosya whoami --json`, redirecting stdout and stderr to separate files.\n2. Save the exit code before parsing. A nonzero command can leave empty or incomplete stdout even when stderr clearly explains the failure.\n3. Parse the actual top-level shape. For `whoami`, read user fields directly; for `ls`, inspect its listing wrapper rather than expecting the same keys.\n4. Select only required values with `jq -e` so a missing field makes the script fail. Avoid storing the entire account or file response when one ID is enough.\n5. Keep stderr with the job log and JSON stdout with the machine receipt. Never merge them with `2>&1` before a JSON parser.\n6. Validate the command result semantically, such as the intended workspace ID or returned file ID, before starting a dependent command.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Use JSON output from the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "expandedTarget": "1. Faça uma consulta só de leitura, como `dosya whoami --json`, redirecionando stdout e stderr para arquivos separados.\n2. Guarde o código de saída antes de interpretar. Um comando com saída diferente de zero pode deixar stdout vazio ou incompleto, mesmo se stderr explicar a falha.\n3. Interprete a estrutura real no nível superior. Em `whoami`, leia os campos de usuário diretamente. Em `ls`, confira o objeto que envolve a listagem, sem esperar as mesmas chaves.\n4. Selecione só valores obrigatórios com `jq -e` para que um campo ausente faça o script falhar. Evite guardar a resposta inteira de uma conta ou arquivo se um ID basta.\n5. Mantenha stderr no registro da tarefa e o JSON de stdout no comprovante de execução para o script. Nunca junte com `2>&1` antes de interpretar JSON.\n6. Valide o significado do resultado, como o ID do espaço de trabalho desejado ou o ID do arquivo retornado, antes de iniciar um comando dependente.",
+      "scopedGlossaryEntries": [
+        {
+          "en": "probe (remote download)",
+          "pt-BR": "verificação inicial",
+          "pos": "noun f",
+          "where": "Guarded initial GET Range bytes=0-0 checking source content type, size and download metadata before job creation",
+          "rejected": []
+        },
+        {
+          "en": "probe (desktop sync recovery)",
+          "pt-BR": "verificação de recuperação",
+          "pos": "noun f",
+          "where": "Periodic or reconnect-triggered workspace-region request establishing a usable desktop sync session, not a remote-download metadata probe.",
+          "rejected": []
+        }
+      ]
+    },
+    {
+      "key": "body10",
+      "warning": "warn  body10: [term] 'wrapper' in source but none of [programa intermediário] found in target",
+      "decision": "acknowledged-contextual-match",
+      "rationale": "Listing wrapper is the JSON object enclosing the listing, explicitly objeto que envolve a listagem, not a program executing AWS CLI.",
+      "source": "1. Run a read-only probe such as `dosya whoami --json`, redirecting stdout and stderr to separate files.\n2. Save the exit code before parsing. A nonzero command can leave empty or incomplete stdout even when stderr clearly explains the failure.\n3. Parse the actual top-level shape. For `whoami`, read user fields directly; for `ls`, inspect its listing wrapper rather than expecting the same keys.\n4. Select only required values with `jq -e` so a missing field makes the script fail. Avoid storing the entire account or file response when one ID is enough.\n5. Keep stderr with the job log and JSON stdout with the machine receipt. Never merge them with `2>&1` before a JSON parser.\n6. Validate the command result semantically, such as the intended workspace ID or returned file ID, before starting a dependent command.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Use JSON output from the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "expandedTarget": "1. Faça uma consulta só de leitura, como `dosya whoami --json`, redirecionando stdout e stderr para arquivos separados.\n2. Guarde o código de saída antes de interpretar. Um comando com saída diferente de zero pode deixar stdout vazio ou incompleto, mesmo se stderr explicar a falha.\n3. Interprete a estrutura real no nível superior. Em `whoami`, leia os campos de usuário diretamente. Em `ls`, confira o objeto que envolve a listagem, sem esperar as mesmas chaves.\n4. Selecione só valores obrigatórios com `jq -e` para que um campo ausente faça o script falhar. Evite guardar a resposta inteira de uma conta ou arquivo se um ID basta.\n5. Mantenha stderr no registro da tarefa e o JSON de stdout no comprovante de execução para o script. Nunca junte com `2>&1` antes de interpretar JSON.\n6. Valide o significado do resultado, como o ID do espaço de trabalho desejado ou o ID do arquivo retornado, antes de iniciar um comando dependente.",
+      "scopedGlossaryEntries": [
+        {
+          "en": "wrapper (command execution)",
+          "pt-BR": "programa intermediário",
+          "pos": "noun m",
+          "where": "Software invoking AWS CLI and potentially selecting a different profile or request settings",
+          "rejected": []
+        }
+      ]
+    }
+  ],
+  "canonicalExitCode": 0,
+  "canonicalSummary": "24 strings, 0 errors, 0 warnings",
+  "remainingWarnings": [],
+  "independentReviewProofsModified": false,
+  "nativeApproval": false
+}

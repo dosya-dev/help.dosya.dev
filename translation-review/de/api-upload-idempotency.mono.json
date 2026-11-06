@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Idempotenzschlüssel für API-Uploads verwenden",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Sichern Sie Einzeluploads mit einem UUID-v4-Idempotenzschlüssel ab. Unterscheiden Sie wiederholte von laufenden Anfragen und lehnen Sie Wiederverwendung für andere Bytes ab.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/upload/file.ts; apps/api/src/lib/upload/idempotency.ts; apps/api/src/lib/upload/idempotency.unit.test.ts geprüft. Keine Produktionsuploads erstellt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Upload-Idempotenz",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST-API-Uploadsitzungen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: UUID-v4-Idempotenzschlüssel binden, erste 201-Antwort behalten, identische Wiederholung erkennen und bei zweckfremder Wiederverwendung stoppen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zu Idempotenzschlüsseln für API-Uploads.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Die dosya-Idempotenz gilt für die Einzeluploadroute `PUT /api/upload/file`. Senden Sie eine UUID v4 in `X-Dosya-Idempotency-Key`. Multipart-Sitzungsrouten haben eigene Regeln zum Fortsetzen anhand von Teilenummern.",
+    "changed": true,
+    "why": "Der Artikel ergänzt „die“ als natürlichen Artikel und behält den festgelegten Fachbegriff bei."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: UUID-v4-Idempotenzschlüssel binden, erste 201-Antwort behalten, identische Wiederholung erkennen und bei zweckfremder Wiederverwendung stoppen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: UUID-v4-Idempotenzschlüssel binden, erste 201-Antwort behalten, identische Wiederholung erkennen und bei zweckfremder Wiederverwendung stoppen. <a class=\"workflow-map-full\" href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Erzeugen Sie je logischem Upload eine neue UUID v4. Speichern Sie sie mit dem Auftrag, bis das Ergebnis geprüft ist.\n- Lassen Sie Workspace, Ordner, rohen Dateinamen und `Content-Length` bei Wiederholungen unverändert. Diese Werte bilden den Anfragefingerabdruck.\n- Aktivieren Sie automatische Wiederholung erst, wenn sich der Anfrageinhalt erneut senden lässt.",
+    "changed": true,
+    "why": "„Lassen Sie ... unverändert“ ist flüssiger und vermeidet die doppelte Verwendung von „beibehalten“."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Erzeugen Sie eine UUID v4 wie `3fa85f64-5717-4562-b3fc-2c963f66afa6`. Ordnen Sie sie einem lokalen Quellpfad und dem geplanten Ziel zu.\n2. Senden Sie `PUT /api/upload/file?file_name=report.pdf&folder_id=folder_id` mit der genauen `Content-Length`, Bearer-Token, Inhalt und `X-Dosya-Idempotency-Key`.\n3. Speichern Sie bei HTTP 201 die gelieferte Dateiantwort. Der Server bewahrt abgeschlossene Idempotenzdatensätze 86.400 Sekunden auf. Eine passende Wiederholung kann die Antwort wieder abrufen.\n4. Wiederholen Sie nach unklarem Übertragungsfehler dieselbe Anfrage mit demselben Idempotenzschlüssel. HTTP 200 mit `X-Dosya-Idempotent-Replay: true` bedeutet, dass dosya das frühere Ergebnis ohne zweite Datei lieferte.\n5. Bei HTTP 409 mit `Retry-After: 5` läuft noch eine passende Anfrage. Warten Sie und wiederholen Sie. Nach 600 Sekunden kann ein verlassener laufender Anspruch übernommen werden.\n6. Stoppen Sie bei 409 mit Code `idempotency_key_reused`. Der Idempotenzschlüssel gehörte zu anderem Workspace, Ordner, rohem Dateinamen oder angegebener Länge. Erzeugen Sie nur für einen neuen Upload einen neuen.",
+    "changed": true,
+    "why": "Die Satzstellung ist flüssiger; „HTTP 200 mit ... bedeutet, dass“ vermeidet ein Satzfragment, während Antworten und Wartezeiten erhalten bleiben."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zu Idempotenzschlüsseln für API-Uploads.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Idempotenzschlüssel für API-Uploads verwenden“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Der erste angenommene Upload liefert 201. Eine identische Wiederholung liefert dasselbe logische Ergebnis mit Status 200 und Wiederholungsheader. Ein abweichender Fingerabdruck wird abgelehnt, statt uneindeutige Daten zu erzeugen.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Inhalt lässt sich nicht erneut senden.** Speichern Sie ihn vor der ersten Anfrage temporär als Datei oder deaktivieren Sie automatische Wiederholung.",
+    "changed": true,
+    "why": "Die neue Überschrift ist vollständiger und natürlicher."
+  },
+  "body22": {
+    "text": "**Antwort 409 ohne Wiederverwendungscode.** Beachten Sie `Retry-After: 5`. Erzeugen Sie keinen neuen Idempotenzschlüssel, solange die ursprüngliche Aktion noch laufen könnte.",
+    "changed": true,
+    "why": "„Solange die ursprüngliche Aktion noch laufen könnte“ formuliert die mögliche aktive Anfrage knapp und natürlich."
+  },
+  "body24": {
+    "text": "**Dateibytes geändert, Länge gleich.** Nutzen Sie `X-Dosya-Sha256` zur Integritätsprüfung und einen neuen Idempotenzschlüssel für den neuen logischen Upload.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Über die API hochladen](/developers/api-upload-file)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine Datei per API in den Papierkorb verschieben",
+    "summary": "Verschieben Sie eine Datei mit trash_only idempotent in den Papierkorb und prüfen Sie die Gelöscht-Liste. Wiederholen Sie keinen bloßen DELETE, der sonst alle Versionen endgültig löscht.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/files/delete-mode.ts; apps/api/src/pages/api/files/index.ts; apps/api/src/lib/access/rest-scope.ts geprüft. Keine Produktionsdaten gelöscht.",
+    "keyword0": "Datei per API in Papierkorb verschieben",
+    "keyword1": "REST-API-Änderungen absichern",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: nicht gelöschte Datei lesen, wiederherstellbar löschen, die sichere Antwort prüfen und dieselbe ID im Papierkorb finden.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Verschieben einer Datei in den Papierkorb.",
+    "body0": "Nutzen Sie `DELETE /api/files/:id?trash_only=1` für wiederherstellbares Löschen in Automatisierungen. So lässt sich der Aufruf idempotent wiederholen. Ein bloßer DELETE hängt vom Zustand ab: Er verschiebt eine nicht gelöschte Datei in den Papierkorb, löscht eine bereits dort liegende Datei aber endgültig.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: nicht gelöschte Datei lesen, wiederherstellbar löschen, die sichere Antwort prüfen und dieselbe ID im Papierkorb finden.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: nicht gelöschte Datei lesen, wiederherstellbar löschen, die sichere Antwort prüfen und dieselbe ID im Papierkorb finden. <a class=\"workflow-map-full\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Nutzen Sie einen API-Schlüssel mit Vollzugriff. Die Workspace-Rolle braucht `delete_own_files` für Dateien des Anfragenden oder `delete_any_file` für Dateien anderer Personen.\n- Notieren Sie Datei-ID, Name, Versionszahl und aktuellen Elternordner vor dem Löschen.\n- Gelöschte Elemente belegen bis zum endgültigen Löschen weiter Speicher. Endgültiges Löschen ist nicht rückgängig zu machen.",
+    "body8": "## Schritte",
+    "body10": "1. Lesen Sie die Zielmetadaten und prüfen Sie die ID im gewünschten Workspace. Stoppen Sie bei einer bereits gelöschten Datei, sofern der Auftrag diesen Zustand nicht ausdrücklich behandelt.\n2. Senden Sie `DELETE /api/files/file_id?trash_only=1` mit Bearer-Token. Lassen Sie `permanent=1` weg. Beide Flags dürfen nicht kombiniert werden.\n3. Akzeptieren Sie beim ersten Papierkorbverschieben `{ \"ok\": true, \"permanent\": false }`. Eine sichere Wiederholung kann `{ \"ok\": true, \"already_trashed\": true }` liefern.\n4. Fragen Sie `GET /api/files?deleted=1` ab und finden Sie dieselbe ID. Das Fehlen in der normalen Liste reicht nicht als Beleg. Filter und Seiten können Elemente ebenfalls verbergen.\n5. Speichern Sie die Papierkorbantwort beim Auftrag. Senden Sie keinen zweiten bloßen DELETE als allgemeine Wiederholung. Der Server würde den Papierkorbzustand als Anlass zum endgültigen Löschen werten.\n6. Senden Sie `DELETE /api/files/file_id?permanent=1` nur bei ausdrücklich genehmigtem endgültigem Entfernen. Prüfen Sie, ob die Datei aus der Gelöscht-Liste verschwunden ist. Diese Aktion und alle Versionen sind nicht wiederherstellbar.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Verschieben einer Datei in den Papierkorb.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine Datei per API in den Papierkorb verschieben“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Die sichere Anfrage verschiebt eine nicht gelöschte Datei in den Papierkorb. Wiederholung meldet `already_trashed` statt endgültigem Löschen. Die Speichernutzung sinkt erst nach separat angefordertem endgültigem Löschen.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Datei fehlt in der Gelöscht-Liste.** Prüfen Sie Seiten, Workspace und Antwortstatus vor einer Wiederholung.",
+    "body22": "**Anfrage liefert 403.** Prüfen Sie Vollzugriff, Berechtigung für eigene/fremde Dateien und Sperrregeln.",
+    "body24": "**Antwort auf bloßen DELETE verloren.** Prüfen Sie die normale und die Gelöscht-Liste, bevor Sie den Aufruf wiederholen. Wiederholen Sie ihn nur mit Absicherung, falls das Element bereits im Papierkorb liegen könnte.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Ordneraktionen verwenden](/developers/api-folder-operations)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body2": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body10": {
+      "term": "Interpreting trashed state as an instruction to purge is the bare-DELETE route contract, not an extra authorization grant. The same full API-key scope, ownership permission and lock requirements remain in Before you start. This is issuing/sending a DELETE request, not a support-chat rating Anliegen. This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg.",
+      "sourceAccuracy": "See api-trash-file.source-discrepancies.json: the source deleted=1 request omits required workspace_id. Preserve the exact request pending coordinated source/locales correction; German unpublished."
+    },
+    "body22": {
+      "term": "This is the permission for own versus other file uploads, not Workspace-Inhaberschaft. The explicit distinction between delete_own_files and delete_any_file remains."
+    }
+  }
+}

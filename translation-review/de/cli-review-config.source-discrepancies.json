@@ -1,0 +1,40 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Config output redaction formats and permission warnings are overstated in source help.",
+  "entries": [
+    {
+      "articles": [
+        "cli-review-config"
+      ],
+      "keys": [
+        "body8"
+      ],
+      "sourceClaim": "No-argument and JSON forms return api_key: \"<redacted>\" when a stored key exists.",
+      "currentImplementation": "Only JSON uses redact(config). Plain no-argument output prints the four supported config fields without any api_key field. Both avoid printing the secret.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/commands/config-cmd.ts",
+          "symbol": "configGet plain/JSON branches and redact"
+        }
+      ]
+    },
+    {
+      "articles": [
+        "cli-separate-profiles"
+      ],
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Loose existing modes produce a warning, after naming both config directory 0700 and file 0600.",
+      "currentImplementation": "ensureDir creates missing config directories with 0700 but neither checks nor repairs existing directory modes. warnIfLoosePermissions inspects CONFIG_FILE only, skips Windows, and warns for group/other permission bits.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/config.ts",
+          "symbol": "ensureDir and warnIfLoosePermissions"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate source/locales to distinguish JSON redaction from plain output and limit the existing-mode warning claim to the config file on Unix. Keep owner-only directory/file instructions. German retains source-faithful claims in unpublished drafts pending correction."
+}

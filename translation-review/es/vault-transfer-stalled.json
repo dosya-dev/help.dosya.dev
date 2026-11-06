@@ -1,0 +1,272 @@
+{
+  "batch": {
+    "target": "es",
+    "mode": "help",
+    "screen": "Complete help article flow: Diagnose a stalled Vault transfer. Diagnose Vault uploads and downloads that appear stalled, account for in-memory processing and sequential files, and retry without duplicating success.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Diagnose a stalled Vault transfer",
+        "context": "HELP MODE: Plain-text title metadata of the files guide; no Markdown formatting. Article flow: Diagnose a stalled Vault transfer. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Diagnose Vault uploads and downloads that appear stalled, account for in-memory processing and sequential files, and retry without duplicating success.",
+        "context": "HELP MODE: Plain-text summary metadata of the files guide; no Markdown formatting. Article flow: Diagnose a stalled Vault transfer. Preserve every limit, condition, permission and consequence.",
+        "max": 189
+      },
+      {
+        "key": "verification",
+        "source": "Reviewed against {keep00000}, {keep00001}, {keep00002}, and {keep00003} on 2026-10-14. Production behavior was not queried; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified {keep00004} fileDeps captures session/Space references for each async upload/download, while lock clears the active engine/store references without an abort signal; distinguished locking from guaranteed transfer cancellation. Original full-article review date retained; no production Vault action.",
+        "context": "HELP MODE: Plain-text verification metadata of the files guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 787
+      },
+      {
+        "key": "keyword0",
+        "source": "vault transfer stalled",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "Vault recovery and diagnostics",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "Dosya help",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "cloud storage",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Theme-aware four-step map for waiting on the Vault busy state, checking connectivity and storage, reading the exact error, and retrying one file.",
+        "context": "HELP MODE: Screenshot alternative text for Diagnose a stalled Vault transfer. Describe the shown English screen in Spanish (Spain); do not claim its controls are localized.",
+        "max": 182
+      },
+      {
+        "key": "body0",
+        "source": "The current Vault UI exposes one shared busy state rather than per-file progress. It reads each selected upload into browser memory, encrypts and uploads files sequentially, refreshes the folder, then shows one success or failure toast.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 295
+      },
+      {
+        "key": "body2",
+        "source": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}The map reflects the current single-busy-state transfer behavior rather than a nonexistent queue. {keep00016}Open full-size screenshot{keep00017}.{keep00018}{keep00019}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1520
+      },
+      {
+        "key": "body4",
+        "source": "## Steps",
+        "context": "HELP MODE: Section heading in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body6",
+        "source": "1. Keep the Vault tab open while the busy skeleton is visible. Reloading or clearing site data can interrupt the operation and provides no resume queue. Locking clears the active UI session but is not a transfer-cancel guarantee: work already holding its encryption state or a request already in flight can still complete. Unlock and refresh the destination before retrying.\n2. For a multi-file upload, allow earlier files to finish before assuming the last one is stuck. {keep00005} processes the selected list one file at a time and reports success only after a folder refresh.\n3. Check browser connectivity, active workspace storage, upload policy, and that the Space is associated with a live workspace. On a scope-required refusal, the web store attaches the Space to the active workspace and retries once.\n4. Read the red Vault error and toast. Upload failures use {keep00022} with a {keep00023} action; download failures use {keep00024}. The fallback messages are {keep00006} and {keep00007}\n5. Refresh the folder before retrying. A prior operation may have committed even if the final refresh or toast failed, so confirm whether the filename already exists.\n6. Retry one small file or download at a time. Vault chunks plaintext with a 4 MiB maximum chunk size, but the web store still holds the selected file or reconstructed download in memory.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1745
+      },
+      {
+        "key": "body8",
+        "source": "**Concurrency recovery.** The encrypted client can re-seal and retry a file commit up to five times when the workspace key rotates. A hot workspace that continues changing can eventually return an error instead of waiting forever.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 288
+      },
+      {
+        "key": "body10",
+        "source": "**No background guarantee.** The browser Vault flow does not promise continued transfer after the tab closes or the device sleeps. For large files, keep the browser active and avoid memory pressure from many simultaneous tabs.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 283
+      },
+      {
+        "key": "body12",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body14",
+        "source": "The retried item either appears once in the refreshed encrypted folder or produces a specific visible error that can be reported. You do not rely on a progress percentage or resumable queue the current Vault UI does not provide.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 285
+      },
+      {
+        "key": "body16",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body18",
+        "source": "- [Recover and reopen a Vault identity]({keep00020})\n- [Fix passphrase and recovery-key unlock problems]({keep00021})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 183
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-vault-transfer-stalled",
+      "locale": "en",
+      "revision": 6,
+      "title": "Diagnose a stalled Vault transfer",
+      "summary": "Diagnose Vault uploads and downloads that appear stalled, account for in-memory processing and sequential files, and retry without duplicating success.",
+      "category": "files",
+      "articleSlug": "vault-transfer-stalled",
+      "status": "published",
+      "lastReviewed": "2026-10-14",
+      "verification": "Reviewed against apps/web/src/stores/e2ee.ts, apps/web/src/components/e2ee/unlock-gate.tsx, apps/web/src/components/e2ee/encrypted-browser.tsx, and packages/e2ee-client/src/file.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified apps/web/src/stores/e2ee.ts fileDeps captures session/Space references for each async upload/download, while lock clears the active engine/store references without an abort signal; distinguished locking from guaranteed transfer cancellation. Original full-article review date retained; no production Vault action.",
+      "related": [
+        "hc-vault-recovery",
+        "hc-vault-unlock-troubleshooting"
+      ],
+      "keywords": [
+        "vault transfer stalled",
+        "Vault recovery and diagnostics",
+        "Dosya help",
+        "cloud storage"
+      ]
+    },
+    "body": "The current Vault UI exposes one shared busy state rather than per-file progress. It reads each selected upload into browser memory, encrypts and uploads files sequentially, refreshes the folder, then shows one success or failure toast.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" alt=\"Theme-aware four-step map for waiting on the Vault busy state, checking connectivity and storage, reading the exact error, and retrying one file.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>The map reflects the current single-busy-state transfer behavior rather than a nonexistent queue. <a class=\"workflow-map-full\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Steps\n\n1. Keep the Vault tab open while the busy skeleton is visible. Reloading or clearing site data can interrupt the operation and provides no resume queue. Locking clears the active UI session but is not a transfer-cancel guarantee: work already holding its encryption state or a request already in flight can still complete. Unlock and refresh the destination before retrying.\n2. For a multi-file upload, allow earlier files to finish before assuming the last one is stuck. `uploadFiles` processes the selected list one file at a time and reports success only after a folder refresh.\n3. Check browser connectivity, active workspace storage, upload policy, and that the Space is associated with a live workspace. On a scope-required refusal, the web store attaches the Space to the active workspace and retries once.\n4. Read the red Vault error and toast. Upload failures use **Upload failed** with a **Report** action; download failures use **Download failed**. The fallback messages are `Could not upload file.` and `Could not download file.`\n5. Refresh the folder before retrying. A prior operation may have committed even if the final refresh or toast failed, so confirm whether the filename already exists.\n6. Retry one small file or download at a time. Vault chunks plaintext with a 4 MiB maximum chunk size, but the web store still holds the selected file or reconstructed download in memory.\n\n**Concurrency recovery.** The encrypted client can re-seal and retry a file commit up to five times when the workspace key rotates. A hot workspace that continues changing can eventually return an error instead of waiting forever.\n\n**No background guarantee.** The browser Vault flow does not promise continued transfer after the tab closes or the device sleeps. For large files, keep the browser active and avoid memory pressure from many simultaneous tabs.\n\n## Expected result\n\nThe retried item either appears once in the refreshed encrypted folder or produces a specific visible error that can be reported. You do not rely on a progress percentage or resumable queue the current Vault UI does not provide.\n\n## Related guides\n\n- [Recover and reopen a Vault identity](/files/vault-recovery)\n- [Fix passphrase and recovery-key unlock problems](/troubleshooting/vault-unlock)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/web/src/stores/e2ee.ts",
+        "sourceValue": "apps/web/src/stores/e2ee.ts",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/web/src/components/e2ee/unlock-gate.tsx",
+        "sourceValue": "apps/web/src/components/e2ee/unlock-gate.tsx",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/web/src/components/e2ee/encrypted-browser.tsx",
+        "sourceValue": "apps/web/src/components/e2ee/encrypted-browser.tsx",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "packages/e2ee-client/src/file.ts",
+        "sourceValue": "packages/e2ee-client/src/file.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "apps/web/src/stores/e2ee.ts",
+        "sourceValue": "apps/web/src/stores/e2ee.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "`uploadFiles`",
+        "sourceValue": "`uploadFiles`",
+        "kind": "inline code"
+      },
+      "keep00006": {
+        "value": "`No se pudo subir el archivo.`",
+        "sourceValue": "`Could not upload file.`",
+        "kind": "catalog UI label"
+      },
+      "keep00007": {
+        "value": "`No se pudo descargar el archivo.`",
+        "sourceValue": "`Could not download file.`",
+        "kind": "catalog UI label"
+      },
+      "keep00008": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00009": {
+        "value": "<a class=\"workflow-map-link\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-link\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00010": {
+        "value": "<picture class=\"workflow-map\">",
+        "sourceValue": "<picture class=\"workflow-map\">",
+        "kind": "HTML tag"
+      },
+      "keep00011": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00012": {
+        "value": "<img src=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" alt=\"Theme-aware four-step map for waiting on the Vault busy state, checking connectivity and storage, reading the exact error, and retrying one file.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00013": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00014": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00015": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00016": {
+        "value": "<a class=\"workflow-map-full\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-full\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00017": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00018": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00019": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00020": {
+        "value": "/files/vault-recovery",
+        "sourceValue": "/files/vault-recovery",
+        "kind": "link destination"
+      },
+      "keep00021": {
+        "value": "/troubleshooting/vault-unlock",
+        "sourceValue": "/troubleshooting/vault-unlock",
+        "kind": "link destination"
+      },
+      "keep00022": {
+        "value": "**No se pudo subir**",
+        "sourceValue": "**Upload failed**",
+        "kind": "catalog UI label"
+      },
+      "keep00023": {
+        "value": "**Denunciar**",
+        "sourceValue": "**Report**",
+        "kind": "catalog UI label"
+      },
+      "keep00024": {
+        "value": "**No se pudo descargar**",
+        "sourceValue": "**Download failed**",
+        "kind": "catalog UI label"
+      }
+    },
+    "sourceHash": "65bc8c4cb4f22292e193f4d1909feef619d22c339191b344424e2da56121ce77",
+    "translationDate": "2026-10-28"
+  }
+}

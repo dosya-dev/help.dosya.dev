@@ -1,0 +1,6 @@
+{
+  "body6": {
+    "text": "1. Verifique a assinatura, deduplique pelo `id` do evento no nível superior e interprete `type`, `created`, `workspace_id` e `data`. IDs de eventos são opacos. Não os ordene.\n2. Guarde `created` do nível superior como horário da ocorrência em segundos Unix, não como sequência de ordem total. Eventos diferentes podem ter o mesmo segundo. Reenviar mantém os dados antigos, mas cria outra linha de entrega.\n3. Para `file.uploaded`, use `data.file_id` como chave de estado e compare o valor inteiro de `data.version`. Aplique uma versão maior, trate o mesmo ID de evento como duplicata e ignore uma versão menor que chegue após uma mais nova.\n4. Para `share.accessed`, use `data.accessed_at` como ocorrência do acesso e guarde todo ID distinto. Duas visualizações do mesmo link são eventos separados, mesmo com horários próximos.\n5. Para `file.deleted`, os dados atuais trazem `file_id`, `name` e `permanent`, sem versão do recurso. Reconcilie o estado atual do dosya com uma leitura independente e autorizada da API antes de disparar uma exclusão posterior irreversível.\n6. Teste atrasando um evento de envio antigo, processando primeiro uma versão maior do arquivo e liberando depois a requisição antiga. Confirme que a versão salva não regride e ambas as tentativas recebem confirmações deliberadas.",
+    "changed": false
+  }
+}

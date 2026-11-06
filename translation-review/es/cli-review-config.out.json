@@ -1,0 +1,68 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Revisa la configuración de la CLI de dosya",
+    "summary": "Localiza la configuración activa, revisa el punto de conexión de la API y el espacio de trabajo sin mostrar la clave guardada e identifica variables y opciones que los sustituyen.",
+    "verification": "Código revisado el 14/10/2026. Se verificaron las claves de configuración admitidas, ocultación de clave, ubicación del archivo, prioridad de URL base de la API y espacio de trabajo, ajustes de sincronización y avisos de permisos en {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; y {keep00006}. Solo evidencias del repositorio local. No se hizo ninguna solicitud a producción.",
+    "keyword0": "comando dosya config get",
+    "keyword1": "ruta de configuración de la CLI de dosya",
+    "keyword2": "variable DOSYA_API_BASE",
+    "keyword3": "ajuste {keep00086} del espacio de trabajo por defecto",
+    "keyword4": "configuración de la CLI",
+    "alt8": "Revisión de la CLI de dosya: ruta de configuración, valores ocultos, variables de entorno que prevalecen y comprobación de identidad sin cambios.",
+    "alt9": "Página de la CLI de dosya para confirmar instalación en producción y documentación de comandos tras revisar la configuración local.",
+    "body0": "Revisa la configuración de la CLI si la cuenta, el espacio de trabajo o el servidor no son los esperados. Estos comandos ocultan la clave de API guardada y muestran la URL base de la API, el espacio de trabajo por defecto y las opciones de sincronización que afectan a operaciones futuras.",
+    "body2": "## Pasos\n{keep00007}",
+    "body4": "{keep00011} muestra {keep00012}, salvo que {keep00013} lo redirija a {keep00014}. {keep00015} muestra estos valores admitidos:",
+    "body6": "- {keep00016}: servidor para solicitudes REST.\n- {keep00017}: espacio de trabajo que heredan los comandos sin contexto explícito.\n- {keep00018}: {keep00019} activa las subidas delta por bloques, opcionales, para cambios de sincronización aptos.\n- {keep00020}: transferencias de sincronización simultáneas, con 8 por defecto y máximo de 16.",
+    "body8": "Las formas sin argumentos y JSON nunca muestran el token. Devuelven {keep00021} si hay una clave guardada. Un nombre desconocido falla con {keep00022}.",
+    "body10": "{keep00065}{keep00066}{keep00067}{keep00068}{keep00069}Revisa los valores admitidos con comandos de la CLI y ten en cuenta qué variables de entorno y opciones prevalecen antes de probar el contexto efectivo. {keep00070}Abrir captura a tamaño completo{keep00071}.{keep00072}{keep00073}",
+    "body12": "## Determina el punto de conexión y la credencial efectivos",
+    "body14": "La URL base de la API por defecto es {keep00023}. Prioridad del punto de conexión efectivo:",
+    "body16": "1. {keep00024} en el entorno del proceso.\n2. El valor guardado de {keep00025}.\n3. El valor de producción integrado por defecto.",
+    "body18": "La prioridad de la credencial es distinta:",
+    "body20": "1. {keep00026} o {keep00027} en el comando.\n2. {keep00028} en el entorno.\n3. {keep00029} en el archivo de configuración.",
+    "body22": "Comprueba si el shell sustituye los valores guardados sin mostrar su contenido:\n{keep00008}",
+    "body24": "{keep00030} comprueba la credencial efectiva. Muestra la identidad de cuenta a la que acceden la clave y el punto de conexión que prevalecen. Un inicio de sesión guardado correcto no garantiza que otro shell lea ese archivo si cambia el directorio personal o {keep00031}.",
+    "body26": "## Revisa cómo se elige el espacio de trabajo\n{keep00009}",
+    "body28": "En referencias por ruta normales, {keep00032} prevalece sobre {keep00033}, y este sobre {keep00034}. El valor por defecto solo afecta a futuros comandos de la CLI, no al espacio de trabajo activo del navegador. Si no reconoces el listado, compara su {keep00035} en {keep00036} con el ID de {keep00037}.",
+    "body30": "## Cambia solo valores admitidos\n{keep00010}",
+    "body32": "{keep00038} exige configuración existente. Si no la hay, devuelve {keep00039}. Guarda los valores como cadenas. Tras cambiar el contexto, repite {keep00040} y un comando que no modifique datos. En scripts de despliegue, usa {keep00041} explícito si el destino debe permanecer fijo aunque cambie el valor por defecto del equipo.",
+    "body34": "No edites {keep00042} mediante {keep00043}. Se excluye expresamente de las claves admitidas. Usa {keep00044} para guardar la autenticación o {keep00045} para inyectar una clave secreta.",
+    "body36": "{keep00074}{keep00075}{keep00076}{keep00077}{keep00078}Compara la CLI instalada con la página actual de la CLI si la configuración local parece usar un punto de conexión o comando obsoleto. {keep00079}Abrir captura a tamaño completo{keep00080}.{keep00081}{keep00082}",
+    "body38": "## Protege el archivo de configuración",
+    "body40": "El archivo contiene la clave de API en texto sin cifrar. En sistemas Unix, el inicio de sesión lo crea con modo {keep00046} en un directorio {keep00047}. Si una copia de seguridad, otra copia o un archivo comprimido amplía esos permisos, la CLI avisa de la ruta y recomienda {keep00048}. Windows no usa esa comprobación.",
+    "body42": "No adjuntes el archivo original a una solicitud de soporte. Usa {keep00049}, {keep00050}, el comando sin su clave, el código de salida y el error sin datos sensibles. Los registros de depuración nunca deben incluir {keep00051} ni un valor literal de {keep00052}.",
+    "body44": "## Resuelve discrepancias",
+    "body46": "**{keep00053} indica que no hay configuración.** Comprueba el directorio personal actual y {keep00054}. Ejecuta {keep00055} para este entorno.",
+    "body48": "**{keep00056} muestra producción, pero las solicitudes llegan a otro servidor.** Revisa {keep00057}: prevalece sobre el archivo.",
+    "body50": "**{keep00058} muestra otra cuenta.** Quita la clave que se impone en el comando o comprueba qué {keep00059} heredó el proceso.",
+    "body52": "**La cuenta correcta lista otro espacio de trabajo.** Revisa el prefijo {keep00060} de la ruta y {keep00061} antes de cambiar el valor guardado por defecto.",
+    "body54": "**Cambiar {keep00062} rompe la autenticación.** Las claves de API pertenecen al servicio emisor. Restaura {keep00063}, salvo que un entorno de dosya de confianza te diera otro punto de conexión expresamente.",
+    "body56": "## Resultado esperado",
+    "body58": "Conoces la ruta de configuración y la clave sigue oculta. {keep00064} y un listado de solo lectura confirman el punto de conexión, la cuenta y el espacio de trabajo efectivos. Las variables de entorno y opciones que prevalecen son intencionadas o se retiran antes de ejecutar comandos en producción.",
+    "body60": "## Guías relacionadas",
+    "body62": "- [Autentícate sin mostrar un token]({keep00083})\n- [Elige y verifica un espacio de trabajo]({keep00084})\n- [Sube y descarga con la CLI]({keep00085})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is code evidence, not remote-import origen. All original verified concerns, seven paths, date and no-production scope retained."
+    },
+    "body10": {
+      "term": "Overrides are CLI/environment precedence, not the find-bar Reemplazar control. The target states which environment variables and options prevail."
+    },
+    "body22": {
+      "term": "Shell overriding is precedence over stored values, not find-bar Reemplazar. The complete immutable example remains exact, including the API-base print."
+    },
+    "body28": {
+      "term": "Override means precedence, not the find-bar Reemplazar button. All three workspace sources remain ordered explicitly."
+    },
+    "body40": {
+      "term": "Archive means archivo comprimido, plaintext is texto sin cifrar, and backup is copia de seguridad; all original permission mode literals remain immutable."
+    },
+    "body62": {
+      "term": "Sube is the tú imperative of fixed subir; related guide uses the same direct instructional voice, with descargar inflected descarga."
+    }
+  }
+}

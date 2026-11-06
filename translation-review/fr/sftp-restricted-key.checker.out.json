@@ -1,0 +1,42 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Connectez SFTP avec une clé restreinte",
+    "summary": "Créez une clé API dosya réservée à SFTP, connectez-vous au port 2222 avec l’adresse e-mail du compte et identifiez les restrictions qui bloquent l’authentification.",
+    "verification": "Revue locale des sources le 14/10/2026 : ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧, ⟦E⟧, ⟦F⟧ et ⟦G⟧. Aucune connexion SFTP de production tentée. Correction ciblée vérifiée le 23/10/2026 sur ⟦H⟧, ⟦I⟧, ⟦J⟧, ⟦K⟧ et ⟦L⟧. Durées de cache SFTP distinguées de la propagation des caches d’autorisation API. Latence de liste configurable et remplacement de version précisés si applicable. Date de revue complète et captures gardent leur portée initiale. Aucune action en production.",
+    "keyword0": "clé SFTP restreinte",
+    "keyword1": "clé API réservée à SFTP",
+    "keyword2": "connexion sftp.dosya.dev port 2222",
+    "keyword3": "transfert sécurisé de stockage cloud",
+    "alt7": "Processus SFTP : identifiant limité au protocole, restriction à un espace de travail facultative, connexion avec l’adresse e-mail, port 2222 et liste d’un espace autorisé.",
+    "alt8": "Intégration SFTP dosya : hôte sftp.dosya.dev, port 2222, adresse e-mail comme nom d’utilisateur et clé API comme mot de passe.",
+    "body0": "SFTP dosya utilise une clé API pour l’authentification par mot de passe, pas une clé privée SSH. Votre adresse e-mail dosya est le nom d’utilisateur et la clé API ⟦O⟧ complète se saisit à l’invite du mot de passe.",
+    "body2": "⟦AB⟧⟦AC⟧⟦AD⟧⟦AE⟧⟦AF⟧⟦AG⟧⟦AH⟧⟦AI⟧Limitez l’identifiant à SFTP, laissez désactivées les restrictions incompatibles de dossier et d’IP, puis vérifiez que l’espace de travail voulu peut être listé. ⟦AJ⟧Ouvrir la capture en taille réelle⟦AK⟧.⟦AL⟧⟦AM⟧",
+    "body4": "## Créez des restrictions compatibles",
+    "body6": "Dans ⟦AY⟧, créez un identifiant dédié et ouvrez ⟦AZ⟧ :",
+    "body8": "1. Sous ⟦BA⟧, choisissez ⟦BB⟧, puis cochez uniquement **SFTP**. Le formulaire précise que les protocoles non cochés refuseront la clé.\n2. Utilisez ⟦BC⟧ pour limiter l’identifiant à un espace de travail au besoin. Cette restriction à un espace de travail est acceptée en SFTP et empêche la clé d’atteindre les autres.\n3. Ne choisissez pas d’ancrage ⟦BD⟧. Les identifiants ancrés à un dossier ne fonctionnent que sur WebDAV et la passerelle S3. SFTP les refuse volontairement.\n4. Laissez ⟦BE⟧ vide. Le formulaire avertit **SFTP cesse de fonctionner avec cette clé**, car le serveur SFTP appelle l’API pour vous sans pouvoir présenter votre adresse client.\n5. **Horaires autorisés :** une plage hebdomadaire facultative s’applique à l’identifiant. Hors plage, attendez-vous à un refus d’authentification ou d’opération.\n6. Choisissez **Read only** pour lister et télécharger. Réservez ⟦BF⟧ aux clients devant importer, créer des dossiers, renommer, déplacer ou supprimer. Le rôle de l’espace de travail peut encore refuser ces actions.",
+    "body10": "Votre rôle dans chaque espace de travail visible doit autoriser ⟦P⟧. La page affiche ⟦BG⟧ si l’espace de travail actif le refuse. Le propriétaire ou un administrateur doit modifier le rôle. Une autre clé ne contourne pas ce droit.",
+    "body12": "## Étapes",
+    "body14": "1. Depuis un terminal, lancez la connexion ⟦Q⟧ documentée :\n⟦M⟧",
+    "body16": "2. Saisissez la clé API ⟦R⟧ à l’invite du mot de passe. Ne la mettez pas dans la commande : l’historique du terminal et les sorties de processus peuvent l’exposer.\n3. À l’invite ⟦S⟧, lancez ⟦T⟧ pour voir les racines autorisées par l’identifiant et vos appartenances aux espaces de travail.\n4. Entrez dans l’espace de travail imposé ou voulu, listez un chemin connu et téléchargez un fichier test sans risque avec ⟦U⟧.\n5. Si la clé est en accès total et que l’écriture est nécessaire, importez un petit fichier temporaire avec ⟦V⟧, vérifiez-le dans Fichiers dosya puis retirez le fichier test par une voie approuvée.",
+    "body18": "Pour enregistrer un raccourci OpenSSH, utilisez :\n⟦N⟧",
+    "body20": "Lancez ensuite ⟦W⟧ et saisissez la clé API à l’invite.",
+    "body22": "⟦AN⟧⟦AO⟧⟦AP⟧⟦AQ⟧⟦AR⟧Reprenez exactement les valeurs SFTP : hôte ⟦X⟧, port ⟦Y⟧, adresse e-mail du propriétaire de la clé comme nom d’utilisateur et clé API complète comme mot de passe. ⟦AS⟧Ouvrir la capture en taille réelle⟦AT⟧.⟦AU⟧⟦AV⟧",
+    "body24": "## Dépannage",
+    "body26": "- Un refus immédiat du mot de passe peut indiquer une clé invalide/révoquée, un nom d’utilisateur différent de l’adresse e-mail du propriétaire, SFTP exclu, un ancrage de dossier, une restriction d’IP ou une plage horaire inactive.\n- Cinq échecs d’authentification depuis une adresse en **1 minute** déclenchent un blocage IP temporaire de **15 minutes**. Corrigez l’identifiant sans multiplier les essais.\n- Une connexion réussie puis un chemin d’espace de travail refusé indique un espace non autorisé par la restriction de la clé, hors du périmètre autorisé par votre appartenance ou où votre rôle n’autorise pas SFTP.\n- Une clé en lecture seule se connecte et télécharge mais refuse l’écriture. ⟦BH⟧ ne contourne ni les droits d’importation/suppression de l’espace de travail ni les verrous.\n- dosya n’expose que le sous-système SFTP. L’accès au shell et l’exécution distante sont refusés : ⟦Z⟧ n’est pas un test de connexion pris en charge.\n- SFTP garde les connexions réussies en cache jusqu’à **60 secondes**, avec des caches d’autorisation API distincts. Ce n’est pas un délai total garanti de révocation. Après propagation, vérifiez le refus par une nouvelle connexion et une opération sans risque. Les opérations existantes revérifient aussi l’accès à l’espace de travail aux points sensibles.",
+    "body28": "Révoquer ou laisser expirer la clé API coupe les accès futurs, sans supprimer les fichiers transférés. Une suppression effectuée dans une session autorisée en accès total modifie réellement le cloud. Sa récupération dépend du mécanisme de conservation dosya applicable, s’il existe.",
+    "body30": "## Résultat attendu",
+    "body32": "Le client s’authentifie sur ⟦AA⟧, ne liste que les espaces de travail autorisés par la restriction de clé et l’accès actuel du membre, et ne permet que les opérations autorisées par le périmètre de la clé API et le rôle.",
+    "body34": "## Guides associés",
+    "body36": "- [Connectez-vous avec WebDAV](⟦AW⟧)\n- [Limitez l’accès aux protocoles](⟦AX⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "body8": {
+      "term": "Libellés Horaires autorisés et avertissement SFTP copiés du catalogue profile.label.activeHours et profile.error.commaSeparatedRequestsFromAnywhereElseAreRefusedSftpStopsWorkingOn."
+    },
+    "body26": {
+      "term": "match décrit la correspondance avec l’adresse e-mail, pas une occurrence de recherche."
+    }
+  }
+}

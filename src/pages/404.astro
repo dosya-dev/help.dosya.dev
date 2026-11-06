@@ -1,4 +1,10 @@
 ---
+import {localeFromPath,localePath} from '../lib/locales';
+import {translator} from '../lib/i18n';
+const locale=localeFromPath(Astro.url.pathname);
+const t=translator(locale);
+const l=(path:string)=>localePath(path,locale);
+
 import HelpLayout from '../layouts/HelpLayout.astro';
 ---
-<HelpLayout title="Guide not found" description="This help guide is unavailable." canonicalPath="/404" noindex><div class="page-wrap"><h1>Guide not found</h1><p>This guide may have moved or may still be under review.</p><a class="button" href="/">Browse the help center</a></div></HelpLayout>
+<HelpLayout title={t("Guide not found")} description={t("This help guide is unavailable.")} canonicalPath="/404" noindex><div class="page-wrap"><h1>{t("Guide not found")}</h1><p>{t("This guide may have moved or may still be under review.")}</p><a class="button" href={l("/")}>{t("Browse the help center")}</a></div></HelpLayout>

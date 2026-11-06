@@ -1,0 +1,56 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Retome um envio interrompido pela API",
+    "summary": "Retome envios em várias partes pela API usando os números registrados. Reenvie partes faltantes com segurança e conclua só depois que todas as partes esperadas de 10 MiB forem recebidas.",
+    "verification": "Revisado localmente em 2026-10-15 com base em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧ e ⟦KEEPTOKENH⟧. A produção não foi exercitada.",
+    "keyword0": "retomar sessão de envio pela API",
+    "keyword1": "sessões de envio da API REST",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis do fluxo de trabalho: carregar status, enviar partes faltantes, aceitar com segurança uma parte repetida e concluir após todas as partes esperadas.",
+    "alt8": "Visão geral para desenvolvedores do dosya com acessos à API e aos SDKs para retomar um envio interrompido pela API.",
+    "body0": "O dosya usa envio em várias partes acima de 50 MiB. O cliente pode pedir isso para um arquivo menor não vazio com ⟦KEEPTOKENI⟧. Essas sessões usam partes de 10 MiB e retomam pelo número da parte enviada, não por uma posição absoluta em bytes.",
+    "body2": "⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧O diagrama mostra como carregar o status da sessão, enviar partes faltantes, aceitar com segurança uma parte repetida e concluir após todas as partes esperadas. ⟦KEEPTOKENAL⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAM⟧.⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧",
+    "body4": "## Antes de começar",
+    "body6": "- Guarde ⟦KEEPTOKENJ⟧, o arquivo de origem, ⟦KEEPTOKENK⟧ declarado e qualquer hash do conteúdo até concluir com sucesso.\n- Retome como o mesmo usuário do dosya no mesmo espaço de trabalho, com a sessão original e o arquivo inalterado. A credencial pode ser outra chave de API autorizada. Não precisa ser a chave que inicializou a sessão.\n- Uma sessão pendente não iniciada pode entrar na limpeza após 10 minutos. Um envio em partes pode ser encerrado após 24 horas sem receber uma parte. O ciclo de vida de sete dias do bucket é só um último recurso. Registros de sessões concluídas ou com falha podem ser removidos após sete dias. Consulte o status, sem presumir um prazo de validade garantido.",
+    "body8": "## Etapas",
+    "body10": "1. Chame ⟦KEEPTOKENL⟧. Leia ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧, ⟦KEEPTOKENQ⟧, ⟦KEEPTOKENR⟧, ⟦KEEPTOKENS⟧ e ⟦KEEPTOKENT⟧, se a conclusão já produziu um.\n2. Se o status já indicar conclusão e houver ⟦KEEPTOKENU⟧, verifique esse arquivo em vez de enviar mais. Para sessão ativa, calcule os inteiros faltantes de 1 até ⟦KEEPTOKENV⟧.\n3. Posicione a leitura da origem local em ⟦KEEPTOKENW⟧ e envie só cada parte faltante a ⟦KEEPTOKENX⟧. A última pode ter menos de 10 MiB.\n4. Trate uma resposta bem-sucedida de parte repetida com ⟦KEEPTOKENY⟧ como confirmação, não duplicação. Releia o status após falhas de transporte, pois o servidor pode ter salvo a parte antes de a conexão cair.\n5. Envie ⟦KEEPTOKENZ⟧ só quando o status listar todas as partes esperadas. Se disser ⟦KEEPTOKENAA⟧, volte a calcular as partes faltantes.\n6. Exija o ID do arquivo na confirmação de conclusão. Busque os metadados e compare o tamanho final medido ou o hash configurado. Exclua o registro local de retomada só após essa verificação.",
+    "body12": "⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧A visão geral para desenvolvedores fornece os acessos à API e aos SDKs citados em “Retome um envio interrompido pela API”. ⟦KEEPTOKENAU⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAV⟧.⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧",
+    "body14": "## Resultado esperado",
+    "body16": "Todos os números de partes esperados aparecem no status. A conclusão retorna a confirmação do arquivo armazenado, e uma leitura dos metadados mostra o objeto concluído. Reenviar uma parte registrada não adiciona outra parte.",
+    "body18": "## Solução de problemas",
+    "body20": "**O status está ausente ou expirou.** Inicie outra sessão só após confirmar que não é possível retomar a anterior.",
+    "body22": "**O arquivo de origem mudou localmente.** Abandone a retomada. Números de partes de uma sequência de bytes não podem concluir outra com segurança.",
+    "body24": "**A conclusão informa partes faltantes.** Confie em ⟦KEEPTOKENAB⟧, envie só as partes de números ausentes e chame a conclusão de novo. Não use ⟦KEEPTOKENAC⟧ como posição em bytes para retomar.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Envie pela API](⟦KEEPTOKENAY⟧)\n- [Início rápido da API REST](⟦KEEPTOKENAZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Status here is that of the session established by the article flow; caption and diagram retain that session."
+    },
+    "alt8": {
+      "term": "Acessos are API/SDK entry points, distinct archive entrada."
+    },
+    "body0": {
+      "term": "Consultar/chamar/buscar is the actual imperative request action here."
+    },
+    "body10": {
+      "term": "Confirmação is the API completion result, not billing checkout recibo."
+    },
+    "body12": {
+      "term": "Acessos are API/SDK entry points, distinct archive entrada."
+    },
+    "body16": {
+      "term": "Confirmação is the API completion result, not billing checkout recibo."
+    },
+    "body20": {
+      "term": "Nova/outra is correctly inflected for the version/session; glossary Novo only names the creation menu."
+    },
+    "body24": {
+      "term": "Byte-offset resume is explicitly posição em bytes para retomar, preserving the prohibition. The glossary deslocamento entry is scoped to SFTP byte offsets, not this REST multipart warning."
+    }
+  }
+}

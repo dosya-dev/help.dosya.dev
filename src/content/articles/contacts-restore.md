@@ -2,14 +2,14 @@
 {
   "articleId": "hc-contacts-restore",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Restore contacts to a phone",
   "summary": "Restore a chosen or latest vCard additively, understand duplicate and partial-failure behavior, and safely verify exact added counts on the phone.",
   "category": "files",
   "articleSlug": "contacts-restore",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/mobile/app/contacts.tsx, apps/mobile/src/contacts/restoreContacts.ts, apps/mobile/src/contacts/vcard.ts, and apps/mobile/app/(tabs)/(files)/file/[id].tsx on 2026-10-14; production address books were not modified.",
+  "verification": "Verified locally against apps/mobile/app/contacts.tsx, apps/mobile/src/contacts/restoreContacts.ts, apps/mobile/src/contacts/vcard.ts, and apps/mobile/app/(tabs)/(files)/file/[id].tsx on 2026-10-14; production address books were not modified. Narrow restore-folder lookup recheck on 2026-10-22: apps/mobile/src/backup/folders.ts searches this installation, its legacy device name, then other device folders; apps/mobile/app/contacts.tsx chooses the latest created_at .vcf only within the first Contacts folder found.",
   "related": [
     "hc-mobile-permissions",
     "hc-mobile-backup-settings"
@@ -28,7 +28,7 @@ Contact restore adds records from a Dosya vCard. It never merges with existing p
 
 ## Choose a source
 
-**Restore from latest backup** searches the active workspace's **Mobile Backup** > current device name > **Contacts** path. It requests up to 500 items, keeps .vcf files, and picks greatest created_at. Missing content reports **No contacts backup found**. This path requires a downloadable URL.
+**Restore from latest backup** searches the active workspace's **Mobile Backup** folders: this installation first, then its legacy device name, then other device folders by name. It uses the first device folder containing **Contacts**, requests up to 500 items there, keeps .vcf files, and picks greatest created_at within that folder. It does not compare backup dates across devices. Missing content reports **No contacts backup found**. This path requires a downloadable URL.
 
 For a specific vCard, open it in mobile Files and select **Restore to phone**. The action appears for a .vcf extension or text/vcard MIME type. View-only preview bytes can restore even when saving a copy is disabled; unlock a full lock first.
 

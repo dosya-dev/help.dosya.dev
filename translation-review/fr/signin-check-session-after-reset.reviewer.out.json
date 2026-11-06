@@ -1,0 +1,39 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Vérifiez vos sessions après la réinitialisation du mot de passe",
+    "summary": "Confirmez que le nouveau mot de passe et le second facteur fonctionnent, puis vérifiez que la réinitialisation a supprimé toutes les anciennes sessions web et mobiles.",
+    "verification": "Vérification du formulaire web de réinitialisation du mot de passe, de l’API associée, de la révocation des identifiants web et mobiles, du parcours à deux facteurs et de la page Sessions à partir du code source local et des tests pertinents le 2026-10-14. Captures réalisées avec un compte isolé. Correction ciblée vérifiée le 2026-10-23 dans apps/api/src/pages/api/auth/reset-password.ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/lib/kv-cache.ts, apps/web/src/pages/profile/sessions.tsx, apps/api/src/lib/totp.ts et src/pages/contact.astro. Précisions sur la propagation dans les caches et la conservation des identifiants liés à l’appelant, selon le cas. Consignes de révocation web et de contact hors connexion harmonisées. Distinction entre la fenêtre TOTP de trois pas de temps et la tolérance au décalage d’horloge. La date de revue de l’article complet et les captures conservent leur portée initiale. Aucune action effectuée sur un compte de production.",
+    "keyword0": "sessions après réinitialisation du mot de passe",
+    "keyword1": "déconnecter les appareils après un changement de mot de passe",
+    "keyword2": "sécuriser le compte dosya",
+    "keyword3": "révocation des sessions par réinitialisation du mot de passe",
+    "keyword4": "récupération du compte",
+    "alt8": "Page dosya en anglais pour saisir et confirmer un nouveau mot de passe.",
+    "body0": "La réinitialisation du mot de passe dosya révoque les anciens identifiants web et mobiles du compte et lance l’invalidation des caches. Une autre instance de traitement isolée active ou un cache en périphérie peut brièvement conserver une autorisation. Sans second facteur, le navigateur utilisé pour la réinitialisation reçoit une nouvelle session. Avec l’authentification à deux facteurs, vous devez d’abord terminer la vérification.",
+    "body2": "## Avant de commencer",
+    "body4": "- Utilisez le dernier e-mail de réinitialisation et terminez la procédure sur un appareil de confiance.\n- Ne transmettez jamais le lien, le nouveau mot de passe ou le code à deux facteurs à autrui.\n- Gardez accès à l’adresse e-mail du compte et au facteur configuré : application d’authentification ou e-mail.\n- Si vous n’avez pas demandé la réinitialisation, arrêtez et sécurisez le compte e-mail avant de continuer.",
+    "body6": "## Étapes : terminez la réinitialisation et vérifiez la session actuelle",
+    "body8": "1. Ouvrez le lien de réinitialisation et saisissez deux fois le nouveau mot de passe. Respectez les règles de l’indicateur de robustesse.\n2. Sélectionnez **Réinitialiser le mot de passe** une seule fois. Le lien est à usage unique. Si vous le réutilisez après la réinitialisation, un message indique qu’il a déjà servi.\n3. Si dosya ouvre la page à deux facteurs, saisissez le code attendu. Le mot de passe a déjà changé. Le code conditionne la nouvelle session.\n4. Si dosya indique que le mot de passe a changé mais que le code n’a pas pu être envoyé, revenez à la connexion. Utilisez le nouveau mot de passe pour relancer la vérification.\n5. Une fois l’accès rétabli, ouvrez **Profil → Sessions**.\n6. Vérifiez que la session actuelle, créée après la réinitialisation, est présente et que les anciens navigateurs ou téléphones sont absents. La réinitialisation les révoque automatiquement.\n7. Une fois l’invalidation des caches propagée, testez une nouvelle requête authentifiée sur un autre appareil encore sous votre contrôle. Son ancien identifiant doit imposer une nouvelle connexion, et non maintenir l’accès authentifié.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-password-reset-2026-10-12.webp\"><img src=\"/screenshots/account-password-reset-2026-10-12.webp\" alt=\"Page dosya en anglais pour saisir et confirmer un nouveau mot de passe.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Terminez la réinitialisation sur un appareil de confiance. Sa validation invalide les anciens identifiants web et mobiles. <a href=\"/screenshots/account-password-reset-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body12": "## Résultat attendu",
+    "body14": "Le nouveau mot de passe fonctionne, toute vérification à deux facteurs requise aboutit et la page **Sessions** ne contient que des sessions créées après la réinitialisation. Une fois l’invalidation des caches propagée, tout ancien identifiant web ou mobile doit imposer une nouvelle connexion à la prochaine requête.",
+    "body16": "## Limites et points importants",
+    "body18": "- La réinitialisation révoque les sessions web et les jetons de renouvellement mobiles, même sur les appareils hors ligne à ce moment-là.\n- Un compte à deux facteurs ne reçoit de session complète qu’après validation du second facteur.\n- Changer le mot de passe ne renouvelle ni les clés API ni les identifiants des intégrations tierces. Vérifiez-les séparément s’ils ont pu être exposés.\n- Le libellé d’appareil ou de lieu d’une session peut être approximatif. Tenez compte des horaires et de votre activité.",
+    "body20": "## Dépannage",
+    "body22": "**Le nouveau mot de passe fonctionne, mais dosya demande un code.** C’est normal si l’authentification à deux facteurs est activée. Terminez la vérification avec la méthode configurée.",
+    "body24": "**Un ancien appareil affiche encore du contenu en cache.** Une fois l’invalidation des caches propagée, actualisez l’affichage et tentez une nouvelle action authentifiée. L’identifiant révoqué doit être refusé, même si l’ancien écran reste visible.",
+    "body26": "**Une nouvelle session inconnue reste visible.** Révoquez-la immédiatement, sécurisez le compte e-mail et le second facteur, puis contactez l’assistance en privé avec des horodatages et des libellés d’appareils non secrets.",
+    "body28": "## Guides associés",
+    "body30": "- [Réinitialisez votre mot de passe](/account/reset-password)\n- [Vérifiez les sessions actives](/account/sessions)\n- [Utilisez l’authentification à deux facteurs](/account/two-factor)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "process": "Les vérifications du code source et les dates décrites sont celles du texte fourni, non des vérifications effectuées pendant cette traduction. Sans outils, aucune sous-revue indépendante ni exécution du vérificateur de lot n’a été réalisée."
+    },
+    "body0": {}
+  },
+  "generator": "codex4everyone/gpt-6.1-sol#medium",
+  "translationReviewedAt": "2026-10-28"
+}

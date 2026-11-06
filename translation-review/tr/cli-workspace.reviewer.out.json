@@ -1,0 +1,70 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "dosya.dev CLI çalışma alanını seçip doğrulayın",
+    "summary": "Çalışma alanı kimliklerini listeleyin. CLI varsayılanını ayarlayın veya geçersiz kılın. Yol önceliğini öğrenin. Yükleme, taşıma veya silmeden önce hedefi doğrulayın.",
+    "verification": "2026-10-14 tarihinde kaynak incelemesi yapıldı. apps/cli/src/commands/workspace.ts; apps/cli/src/commands/config-cmd.ts; apps/cli/src/commands/ls.ts; apps/cli/src/resolver.ts; apps/cli/src/config.ts; apps/cli/tests/integration/workspace.test.ts; apps/cli/tests/unit/resolver.test.ts; ve apps/cli/README.md üzerinden çalışma alanı listeleme/seçme komutları, kayıtlı ayarlar, çözümleme önceliği, yol sözdizimi, listeleme davranışı ve tam eksik bağlam hataları doğrulandı. Yalnız yerel kaynak kanıtları kullanıldı. Üretim isteği gönderilmedi.",
+    "keyword0": "dosya.dev CLI çalışma alanı",
+    "keyword1": "dosya workspace use komutu",
+    "keyword2": "default_workspace ayarı",
+    "keyword3": "CLI çalışma alanı kimliği",
+    "keyword4": "çalışma alanı yol ön eki",
+    "alt8": "Kimlik listeleme, varsayılan veya tek komutluk bağlam ve zararsız hedef kontrolüyle dosya.dev CLI çalışma alanı seçimi.",
+    "alt9": "Anahtarın erişimini CLI çalışma alanı seçimiyle karşılaştırmak için dosya.dev API anahtarı listesi.",
+    "body0": "Çoğu CLI yolu bir çalışma alanına göredir. Rutin komutlar için varsayılan ayarlayın. Tek komutluk değişiklikte `--workspace` verin. Yol kendi alanını belirtmeliyse `ws_ID:` ön eki kullanın. Yükleme, taşıma, kopyalama veya silmeden önce oluşan bağlamı doğrulayın.",
+    "body2": "## Adımlar",
+    "body4": "Önce kimlik doğrulayın. Sonra erişim bilgisinin görebildiği tüm çalışma alanlarını listeleyin:\n\n```bash\ndosya workspace list\n```",
+    "body6": "Tabloda **ID**, **NAME** ve **STORAGE** görünür. `ws_` ile başlayan değeri kullanın. Görünen adlar çalışma alanı kimliği olarak kabul edilmez. Betiklerde `dosya workspace list --json`, `workspaces` dizisi içeren sunucu yanıtını döndürür.",
+    "body8": "Çalışma alanına bağlı API anahtarı yalnız o alanı gösterebilir. Hesap geneli anahtar da yalnız sahibinin üye kaldığı alanları görür. Beklenen satır yoksa varsayılan seçmeden anahtarın **Erişim** değerini, mevcut üyeliği ve adresi kontrol edin.",
+    "body10": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" alt=\"Kimlik listeleme, varsayılan veya tek komutluk bağlam ve zararsız hedef kontrolüyle dosya.dev CLI çalışma alanı seçimi.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dönen çalışma alanı kimliğini kopyalayın. Komutta nasıl belirtileceğini seçin. Veri yazmadan bilinen klasörü karşılaştırın. <a class=\"workflow-map-full\" href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body12": "## Varsayılanı ayarlayıp inceleyin",
+    "body14": "Seçilen kimliği kaydedin:\n\n```bash\ndosya workspace use ws_REPLACE_ME\ndosya config get default_workspace\ndosya ls\n```",
+    "body16": "`workspace use`, CLI ayarlarına `default_workspace` yazar. `Default workspace set to …` çıktısı verir. API ile iletişime geçmez, kimliğin varlığını doğrulamaz. Ardından `dosya ls` belirleyici kontroldür. Bilinen kök klasör veya dosyayı web uygulamasındaki aynı alanla karşılaştırın.",
+    "body18": "Etkin dosyayı bulmak için `dosya config path` kullanın. Normalde `~/.dosya/config.json` veya `$XDG_CONFIG_HOME/dosya/config.json` olur. Yeniden oturum açmak doğrulama değerlerini dosyayla birleştirir. Varsayılan çalışma alanını korur.",
+    "body20": "## Varsayılanı bilinçli olarak geçersiz kılın",
+    "body22": "Yolları çözümleyen komutlarda çalışma alanı önceliği:",
+    "body24": "1. Başvurudaki açık `ws_ID:path/to/item` ön eki.\n2. Komuttaki `--workspace ws_ID` veya `-w ws_ID`.\n3. Kayıtlı `default_workspace`.",
+    "body26": "Örnekler:\n\n```bash\n# Uses the saved default.\ndosya info reports/q3.pdf\n\n# Overrides the default for this command.\ndosya info reports/q3.pdf --workspace ws_OTHER\n\n# The prefix belongs to the reference and wins over --workspace.\ndosya info ws_EXPLICIT:reports/q3.pdf --workspace ws_OTHER\n```",
+    "body28": "`file_…` gibi ham dosya kimlikleri genel olarak adreslenebilir. Aramada çalışma alanı gerektirmez. Çalışma alanı isteyen komutlarda ham klasör kimlikleri ve adlar yine bağlam isteyebilir. Yolda bağlam yoksa çözümleyici `No workspace for \"PATH\". Use ws_id:path, --workspace <id>, or set a default workspace.` bildirir.",
+    "body30": "`dosya ls` kendi konumsal biçimine sahiptir. `dosya ls ws_ID`, ilk argümanı `--workspace` ve kayıtlı varsayılandan önce seçer. Her komutta tek bağlam yöntemi kullanın. Böylece inceleyen kişi çakışan değerleri çözmek zorunda kalmaz.",
+    "body32": "## Yazma veya silmeden önce kontrol edin",
+    "body34": "Kullanacağınız aynı bağlamla zararsız okuma çalıştırın:\n\n```bash\nTARGET_WORKSPACE='ws_REPLACE_ME'\ndosya ls --workspace \"$TARGET_WORKSPACE\" --json > workspace-check.json\n```",
+    "body36": "`workspace_id`, bilinen klasör adları ve dönen dosya kimliklerini inceleyin. Sonra aynı `--workspace` değerini yazmaya iletin:\n\n```bash\ndosya upload ./sample.txt --workspace \"$TARGET_WORKSPACE\" --folder fld_REPLACE_ME\n```",
+    "body38": "Otomasyonda açık `--workspace` veya `ws_ID:` ön ekini denetlemek, değişebilen makine varsayılanını kullanmaktan kolaydır. Varsayılan değişince sonraki yol tabanlı komutlar etkilenir. Mevcut dosyalar taşınmaz. Web uygulamasının etkin alanı değişmez.",
+    "body40": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-listed-2026-10-10.webp\"><img src=\"/screenshots/api-key-listed-2026-10-10.webp\" alt=\"Anahtarın erişimini CLI çalışma alanı seçimiyle karşılaştırmak için dosya.dev API anahtarı listesi.\" width=\"1160\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>CLI çalışma alanı API anahtarının kayıtlı erişimini genişletemez. Beklenen alan yoksa veya reddediliyorsa ikisini de kontrol edin. <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body42": "## Beklenmedik bağlam sorunları",
+    "body44": "**`Workspace ID required.`** `dosya ls ws_ID` sağlayın, `--workspace ws_ID` ekleyin veya `default_workspace` ayarlayın.",
+    "body46": "**Yol yanlış çalışma alanında çözümleniyor.** Önce `ws_ID:` ön ekini, sonra komut bayraklarını, sonra `dosya config get default_workspace` kontrol edin.",
+    "body48": "**Varsayılan kabul edildi ama listeleme çalışmıyor.** `workspace use` doğrulamadan yerel metin saklar. Güncel kimliği `dosya workspace list` içinden kopyalayıp yeniden ayarlayın.",
+    "body50": "**Çalışma alanı listede ama işlem 403 döndürüyor.** Seçim başarılıdır. Denenen işlem için anahtar izni, protokol erişimi, alan rolü, klasör sınırı, kilitler ve kaynak koşullarını karşılaştırın.",
+    "body52": "**İki çalışma alanında aynı dosya yolu var.** Tekrarlanabilir betiklerde `ws_ID:path` veya ham dosya kimliği kullanın. Yalnız klasör ve dosya adları hesap geneli kimlik değildir.",
+    "body54": "## Beklenen sonuç",
+    "body56": "Zararsız liste ve web uygulaması aynı çalışma alanını ve bilinen içeriği gösterir. Sonraki komutlar hedef alanı açıkça taşır veya doğrulanmış varsayılanı kullanır. Görünen adla belirsiz arama yapılmaz.",
+    "body58": "## İlgili rehberler",
+    "body60": "- [CLI kimlik doğrulama](/developers/cli-authenticate)\n- [CLI adresini ve ayarlarını inceleme](/developers/cli-review-config)\n- [Web uygulamasında çalışma alanı değiştirme](/account/switch-workspaces)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "free": "ID/NAME/STORAGE, apps/cli/src/commands/workspace.ts içindeki printTable çağrısının gerçek İngilizce sütun başlıklarıdır. Web kataloğu etiketleri bu CLI çıktısına uygulanmaz. Yalnız bu üç protectedValues kaydı kaynak literaline döndürüldü."
+    },
+    "keyword1": {
+      "term": "dosya workspace use değişmez CLI komutudur."
+    },
+    "keyword2": {
+      "term": "default_workspace değişmez ayar anahtarıdır."
+    },
+    "body16": {
+      "term": "Çalışma alanı adı kodda bulunur. Contact sunucuyla iletişim kurmaktır, kişi etiketi değildir."
+    },
+    "body34": {
+      "term": "Plan burada kullanılacak bağlamı seçmektir, ödeme planı değildir."
+    },
+    "body38": {
+      "term": "Alan aynı bağlamda çalışma alanıdır; kod yer tutucuları değişmedi."
+    },
+    "body50": {
+      "term": "İzni çekimli biçimi korunur."
+    }
+  }
+}

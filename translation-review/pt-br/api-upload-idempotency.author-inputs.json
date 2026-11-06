@@ -1,0 +1,46 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "c6d8a52a7481c64cacd36831fac5bfbdde5004185252936c2b75931c4d5a9dad",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 24,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/api-upload-idempotency.json",
+  "contextRead": [
+    "apps/api/src/pages/api/upload/file.ts:1-220",
+    "apps/api/src/lib/upload/idempotency.ts",
+    "apps/api/src/lib/upload/body-pipeline.ts:size/hash/response",
+    "apps/api/src/lib/upload/init-gates.ts:188-345"
+  ],
+  "author": "/root",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "sourceIssues": [
+    {
+      "fields": [
+        "body10"
+      ],
+      "sourceClaim": "The example PUT path omits workspace_id while describing a complete upload call.",
+      "evidence": [
+        "apps/api/src/pages/api/upload/file.ts:workspaceId requires query workspace_id and answers workspace_id is required if missing.",
+        "Canonical protected URL PUT /api/upload/file?file_name=report.pdf&folder_id=folder_id lacks the workspace query parameter."
+      ],
+      "handling": "Preserve the exact canonical protected example URL; source owner must reconcile before publication.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "fields": [
+        "body10"
+      ],
+      "sourceClaim": "Completed idempotency record is retained for 86,400 seconds.",
+      "evidence": [
+        "apps/api/src/lib/upload/idempotency.ts:sweepIdempotencyKeys expires by created_at from initial claim/takeover; completion does not reset created_at."
+      ],
+      "handling": "Preserve canonical duration; clarify origin of retention timer with source owner before publication.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ]
+}

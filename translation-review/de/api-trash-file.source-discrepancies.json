@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Deleted-list verification request omits the required workspace_id query parameter.",
+  "entries": [
+    {
+      "articles": [
+        "api-trash-file"
+      ],
+      "keys": [
+        "body10"
+      ],
+      "sourceClaim": "Query GET /api/files?deleted=1 and locate the same ID.",
+      "currentImplementation": "GET /api/files reads workspace_id and rejects a missing value with workspace_id is required before either normal or deleted listing. deleted=1 alone cannot execute the documented verification. The earlier step records the intended workspace, but the supplied route does not include it.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/files/index.ts",
+          "symbol": "workspace_id parsing and required guard before folderListingCore"
+        },
+        {
+          "file": "apps/help/src/content/articles/api-list-files.md",
+          "section": "workspace_id is required"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales to include workspace_id=WORKSPACE_ID alongside deleted=1, then retain pagination/ID verification. German keeps the exact source request in an unpublished draft pending this source correction."
+}

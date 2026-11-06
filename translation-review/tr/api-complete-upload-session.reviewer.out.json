@@ -1,0 +1,84 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "REST API yükleme oturumları",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "API yüklemesini tamamlayıp doğrulayın",
+    "summary": "Tüm parçaları yükleyip oturumu bir kez tamamlayın. Kayıp yanıtı durumdan alın. Dönen dosya kaydını güvenle doğrulayın.",
+    "verification": "2026-10-15 tarihinde apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].ts, apps/api/src/lib/upload/stale-multiparts.ts ve apps/api/src/pages/api/billing/cron.ts üzerinden yerel inceleme yapıldı. Üretim durumu: yenilenen tamamlama akışı canlı ortamda henüz yeniden kontrol edilmedi.",
+    "keyword0": "API yükleme oturumu tamamlama",
+    "alt7": "Dört panelde yüklenen parça numaraları kontrol edilir. Çok parçalı tamamlama gönderilir. Kayıp yanıt durumdan alınır. Dönen dosya kimliği ve bayt sayısı doğrulanır.",
+    "alt8": "API yüklemesi tamamlama başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.",
+    "body0": "Çok parçalı tamamlama yüklenen parçaları dosya kaydına dönüştürür. Yalnız oturum oluşturma null olmayan `resumable` nesnesi döndürdüyse uygulanır. Küçük tek PUT yüklemesi kendi yükleme URL adresinde tamamlanır.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14.webp\" alt=\"Dört panelde yüklenen parça numaraları kontrol edilir. Çok parçalı tamamlama gönderilir. Kayıp yanıt durumdan alınır. Dönen dosya kimliği ve bayt sayısı doğrulanır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde yüklenen parça numaraları kontrol edilir. Çok parçalı tamamlama gönderilir. Kayıp yanıt durumdan alınır. Dönen dosya kimliği ve bayt sayısı doğrulanır. <a class=\"workflow-map-full\" href=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-complete-upload-session-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Tamamlamadan önce",
+    "body6": "Parçaları `PUT /api/upload/:sessionId/part/:partNumber` adresine yükleyin. Numaralar 1 ile başlar, `total_parts` değerini aşamaz. Sonuncu dışındaki her gövde, dönen `part_size` ile tam aynı boyutta olsun. Son gövde boş olamaz, daha kısa olabilir. Güncel parça boyutu 10 MiB olur. Hiçbir gövde bunu aşamaz. Kabul edilmiş parça numarası tekrarlanırsa baytlar yeniden gönderilmez. Saklanan ETag ile `already_uploaded:true` döner.",
+    "body8": "`GET /api/upload/:sessionId/status`; `status`, `size_bytes`, `part_size`, `total_parts`, `bytes_uploaded`, sayısal `uploaded_parts` dizisi ve `has_multipart` bildirir. `file_id`, tamamlama başarılı olana kadar null kalır.",
+    "body10": "## Adımlar",
+    "body12": "1. Oturum durumunu alıp `uploaded_parts` dizisini 1 ile `total_parts` arasındaki tüm sayılarla karşılaştırın.\n2. Yalnız eksik parçaları yeniden gönderin. Sonuncu dışındaki `part_size` boyutunu tam koruyun. `already_uploaded:true` değerini önceki denemenin başarısı sayın.\n3. Gereken tüm parçalar mevcutsa JSON gövdesi olmadan `POST /api/upload/:sessionId/complete` çağırın.\n4. HTTP 201 yanıtındaki `file.id`, gerçek `size_bytes`, `version`, `etag`, ad, uzantı, MIME türü, bölge ve oluşturma zamanını kaydedin.\n5. Tamamlama yanıtı kaybolursa tekrar denemeden durum uç noktasını isteyin. `status:\"complete\"` ve null olmayan `file_id` sonucu geri verir.\n6. Okuma izinli anahtarla `GET /api/files/:fileId` alın veya sonucu dosya.dev üzerinde doğrulayın. Hedefi, dosya adını ve gerçek bayt sayısını karşılaştırın.",
+    "body14": "## Tamamlama yanıtları",
+    "body16": "Başarılı çok parçalı tamamlama `content_hash:null` ve `hash_verified:false` döndürür. Bu Boolean, birleştirilen parçaların istemci özetiyle karşılaştırılmadığı anlamına gelir. Sağlama toplamı uyuşmazlığı olduğunu göstermez.",
+    "body18": "dosya.dev bilinmeyen oturumu `Upload session not found` ile reddeder. Depolamada çok parçalı yükleme yoksa `No multipart upload in progress - upload at least one part first`, küme eksikse `Only X of Y parts uploaded. Upload remaining parts before completing.` döndürür. Tekrarlı tamamlama 409 `Upload session is already complete` döndürür. Güncelliğini yitirmiş tamamlama talebi `Upload session is no longer active - start the upload again` yanıtını alabilir.",
+    "body20": "Bekleyen, yüklenmekte olan veya başarısız çok parçalı oturum 24 saat etkinlik olmazsa eski oturum temizliğine uygun olur. Bu kesin tarama saati değildir. Sonraki yükleme başlatma temizliği planlayabilir. Saatlik faturalandırma işi D1 tabanlı çalışma alanlarında sınırlı tarama yapar. Durable Object tabanlı oturumlar sonraki üye etkinliğine bağlıdır. Son güvence olarak depolama yaşam döngüsü başlangıçtan yedi gün sonra bitmemiş çok parçalı durumu iptal eder.",
+    "body22": "D1 tabanlı çalışma alanlarında faturalandırma işi tamamlanan ve başarısız oturum satırlarını yedi gün sonra kaldırır. Kayıp tamamlama yanıtını durumdan alma bu saklama süresiyle sınırlıdır. Belirtilen temizleme yolu Durable Object tabanlı oturumlarda aynı saklama süresini kanıtlamaz. Durum yolu çözümleniyorken kayıp yanıtı hızla alın. Temizlik yollarında bekleyen satırlar için ayrı 600 saniyelik eskime sınırı vardır. Yenilenmeyen anahtar aktarım kontenjanı 15 dakika sonra kendiliğinden serbest kalır. Tamamlama kontenjanı bırakır. Son depolama ve veritabanı yazma işlemi yükleme oturumundan geri alınamaz. Sonraki kaldırma normal dosyayı çöpe taşıma ve kalıcı silme akışını kullanır.",
+    "body24": "Aynı adlı mevcut dosyaya yeni sürüm eklenebilir. Ayrı dosya gerekiyorsa benzersiz hedef adı kullanın.",
+    "body26": "## Beklenen sonuç",
+    "body28": "Bir HTTP 201 yanıtı tamamlanan dosyayı tanımlar. Yüklenen parçalardan sayılan baytları bildirir. Sonraki durum isteği `status:\"complete\"` ve aynı dosya kimliğini döndürür.",
+    "body30": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"API yüklemesi tamamlama başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“API yüklemesini tamamlayıp doğrulayın” için başvuru: Get API Key ve View SDKs bağlantılarını gösteren dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body32": "## İlgili rehberler",
+    "body34": "- [API ile yükleme](/developers/api-upload-file)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [
+    {
+      "en": "content hash",
+      "tr": "içerik özeti",
+      "pos": "noun",
+      "where": "cryptographic digest used to verify byte identity",
+      "rejected": []
+    },
+    {
+      "en": "checksum",
+      "tr": "sağlama toplamı",
+      "pos": "noun",
+      "where": "integrity-check value; a missing check is distinct from a mismatch",
+      "rejected": []
+    },
+    {
+      "en": "multipart upload",
+      "tr": "çok parçalı yükleme",
+      "pos": "noun",
+      "where": "upload session split into numbered parts",
+      "rejected": []
+    },
+    {
+      "en": "one-shot upload",
+      "tr": "tek istekle yükleme",
+      "pos": "noun",
+      "where": "file sent in one upload request, distinct from resumable multipart sessions",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt8": {
+      "free": "Get API Key ve View SDKs kaynak başvuru ekranı etiketleri katalogda yok; korundu.",
+      "term": "Get API Key ve View SDKs katalogda olmayan kaynak etiketleridir."
+    },
+    "body30": {
+      "free": "Get API Key ve View SDKs kaynak başvuru ekranı etiketleri katalogda yok; korundu.",
+      "term": "Get API Key katalogda olmayan kaynak etikettir."
+    },
+    "body6": {
+      "term": "Build parça gövdesi hazırlamaktır, yazılım derlemesi değildir."
+    },
+    "body18": {
+      "term": "Depolamada çok parçalı yükleme storage durumudur, hesap kotası değildir."
+    },
+    "body22": {
+      "term": "Çöpe taşıma çöp kutusu işlemidir."
+    },
+    "body24": {
+      "term": "Live silinmemiş mevcut dosyadır."
+    }
+  }
+}

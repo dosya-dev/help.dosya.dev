@@ -1,0 +1,177 @@
+{
+  "title": {
+    "text": "rclone aktarımında dosyaları filtreleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "rclone kurallarıyla dosyaları dışlayın, seçilen yolları inceleyin, dosya.dev WebDAV kopyasını önizleyin. Kazara sync silmesi olmadan baytları doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde yerel kaynak uygulaması ve testleri incelendi. Yerel kanıtlar: src/pages/developer/rclone.astro; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/pages/integrations/webdav.tsx; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/delete.ts; apps/api/src/lib/versioned-write.ts. Resmî kaynaklar: https://rclone.org/filtering/; https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_check/; https://rclone.org/docs/; https://rclone.org/commands/rclone_obscure/. Dış komutlar kaynaktan türetildi ve belirtilenlerde geçici yerel test ortamında kontrol edildi. Üretim erişim bilgileri veya buluta yazma kullanılmadı. Mevcut görüntüler asıl doğrulama kapsamını korur. İnceleme düzeltmesi: eski görsel yerine güncel rehbere uygun, kaynaktan türetilen süreç şeması kondu. İki 1200x675 temada metin kesilmesi ve dar sayfa/tam boyut davranışı incelendi. Şemalar uydurma uygulama arayüzü değil, komut aşamalarını gösterir.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "rclone aktarımdan dosya dışlama",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "rclone filter-from filtresi",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dahil etme dışlama kuralları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "WebDAV yükleme",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Süreç şeması: transfer.rules ile seçilen yolları listeleme, aynı filtreli kopyayı önizleyip çalıştırma, seçili hedef baytlarını karşılaştırma.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Yedek dosyalarını, geçici klasörleri veya istenmeyen uzantıları aktarım dışında tutmak için rclone filtreleri kullanın. Önce seçilen yolları listeleyin. Aynı kurallarla **copy** önizleyin. Filtre istemci komutunu daraltır, çalınan dosya.dev erişim bilgisinin ulaşabildiği yerleri sınırlamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"process-diagram-link\" href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14-dark.webp\"><picture class=\"process-diagram\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" alt=\"Süreç şeması: transfer.rules ile seçilen yolları listeleme, aynı filtreli kopyayı önizleyip çalıştırma, seçili hedef baytlarını karşılaştırma.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Süreç şeması: transfer.rules ile seçilen yolları listeleme, aynı filtreli kopyayı önizleyip çalıştırma, seçili hedef baytlarını karşılaştırma. <a class=\"process-diagram-full\" href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Örnekler `./sample-source` klasörünün **içeriğini**, `dosya-webdav` adlı WebDAV bağlantısıyla mevcut `filter-checks` klasörüne yükler. `report.pdf`, `draft.bak`, `tmp/cache.txt` ve `photos/photo.jpg` içeren zararsız kaynak ağacı oluşturun. Önemli dosya içermeyen hedef seçin.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Yeni bağlantı için **Profil → API anahtarları → Yeni API anahtarı** içinde anahtar oluşturun. **Tam erişim** ve **Çalışma alanı** seçip **Kısıtlamalar ve geçerlilik süresi → Protokoller → Yalnızca seçtiklerim** altında **WebDAV** izni verin. Üretirken tam `dos_…` anahtarını saklayın. **Entegrasyonlar → WebDAV** içinde tam HTTPS bağlama URL adresini kopyalayın. `rclone config` çalıştırıp yeni `webdav` bağlantısı, Vendor `other`, bu URL, User için anahtar sahibinin e-postası ve gizli Password isteminde API anahtarı girin. Ayarı özel tutun. rclone tarafından gizlenen parola geri çözülebilir.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body10": {
+    "text": "Normal bağlantı altı koleksiyon listeler. `Images` gibi akıllı görünüm değil, `All` üzerinden yazın. Klasöre sabitlenen anahtarda seçili klasörün alt öğeleri zaten köktür. Aşağıda `dosya-webdav:All/filter-checks` yerine `dosya-webdav:filter-checks` kullanın. Hedefi önce Dosyalar veya `rclone mkdir` ile oluşturun. Anahtar izinleri ve alan rolünüz WebDAV ile aktarıma izin vermelidir. Tam erişim seçmek rolünüzü genişletmez.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Adımlar: dosyaları dışlayıp aktarımı önizleyin",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. **İki yolu doğrulayın.** İlk copy bağımsız değişkeni kaynaktır, ikincisi dosyaları alır. İndirmede ters çevirip boş yerel hedef seçin. Örnekler asla `sync` kullanmaz.\n2. **Seçili kaynak dosyalarını listeleyin.** Tekrarlanan `--exclude` ayarları her yerde `.bak` dosyalarını ve üst düzey `tmp` alt ağacını dışlar:\n\n```sh\nrclone lsf ./sample-source --recursive --files-only --exclude '*.bak' --exclude '/tmp/**'\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Örnek ağaçtan `report.pdf` ve `photos/photo.jpg` bekleyin. `draft.bak` veya `tmp/cache.txt` görünmemelidir. Baştaki `/`, kuralı **kaynak bağımsız değişkeninin köküne** sabitler. `/tmp/**`, `photos/tmp/cache.txt` yolunu dışlamaz. `**` dizin ayırıcılarını geçer, `*` tek yol parçasında kalır. Her platformda desenlerde eğik çizgi kullanın. Bilerek `--ignore-case` eklemedikçe eşleşme büyük/küçük harfe duyarlıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "3. **Yazmadan önizleyin.** Filtreler aynen kalsın:\n\n```sh\nrclone copy ./sample-source dosya-webdav:All/filter-checks --exclude '*.bak' --exclude '/tmp/**' --dry-run -vv\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Planlanan yolları ve hataları okuyun. Önizleme hedefe bağlanıp listeleyebilir ama planlanan dosyaları yüklemez. Benzetilmiş aktarım sayaçları baytların ulaştığını kanıtlamaz. Beklenmeyen ad seçildiyse kuralı düzeltip listeleme ve önizlemeyi tekrarlayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "4. **Kontrol edilen kopyayı çalıştırın.** Yalnızca `--dry-run` kaldırın. Yollar/kurallar kalsın:\n\n```sh\nrclone copy ./sample-source dosya-webdav:All/filter-checks --exclude '*.bak' --exclude '/tmp/**' --progress\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Kabuk joker karakteri rclone uygulamasına iletsin diye desenleri tırnak içine alın. POSIX ve PowerShell üzerinde bu örnekler için tek tırnak çalışır. Windows Command Prompt üzerinde çift tırnak kullanın. Filtre yerine `dosya-webdav:*.pdf` yazmayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Seçili türleri dahil edin veya karma kuralları sıralayın",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "Yalnızca PDF için dahil etme ailesini tek başına kullanın:\n\n```sh\nrclone lsf ./sample-source --recursive --files-only --include '*.pdf'\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "`--include` örtük olarak son bir tümünü dışlama kuralı ekler. İzinli türler ve istisnalar birlikte gerekiyorsa `--include`, `--exclude` ve `--filter` karıştırmak yerine **yalnızca** filtre ailesini kullanın. Kaynak ağacın dışında şu içerikle `transfer.rules` oluşturun:\n\n```text\n# Drop private and temporary material before allowing document types.\n- /private/**\n- *.bak\n+ *.pdf\n+ *.jpg\n- **\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "Kurallar yukarıdan aşağı çalışır, ilk eşleşme geçerlidir. Tek başına `+ *.pdf` diğer her şeyi reddetmez. Açık son `- **` burada zorunludur. Tam satır `#` ve `;` yorumları desteklenir. Satır içi yorum desenin parçası olur. Akış boyunca aynı dosyayı tutun:\n\n```sh\nrclone lsf ./sample-source --recursive --files-only --filter-from ./transfer.rules\nrclone copy ./sample-source dosya-webdav:All/filter-checks --filter-from ./transfer.rules --dry-run -vv --dump filters\nrclone copy ./sample-source dosya-webdav:All/filter-checks --filter-from ./transfer.rules --progress\nrclone check ./sample-source dosya-webdav:All/filter-checks --filter-from ./transfer.rules --one-way --download\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "Örnek ağaçta bu kural dosyası `report.pdf` ve `photos/photo.jpg` seçer. `check --download` karşılaştırmak için baytları okur ve indirme kotası kullanır. `--one-way`, hedefte ek dosya bulunmamasını şart koşmadan kaynağın seçtiği dosyaları kontrol eder. Sıfır çıkış, beklenen aday listesi ve başarılı bayt kontrolü bu filtreli kopyanın sonucunu doğrular. Sıfır dışı durum araştırılmalıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## Beklenen sonuç ve silme riskleri",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "Yalnızca kontrol ettiğiniz kuralların seçtiği dosyalar kopyalanır. Dışlanan yerel dosyalar bilgisayarınızda kalır. Normal **copy** yalnızca hedefteki nesneleri silmez. rclone aktarım gerektiğine karar verirse eşleşen hedef adları değiştirilebilir. dosya.dev, kalıcı kurtarma garantisi yerine sınırlı geçmiş saklama süresiyle yeni sürüm yazar.",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "Komutu **sync** yaparsanız seçili kapsamındaki hedef dosyaları kaynakla aynı olmak için silinebilir. Normalde dışlanan hedef yolları sync silmesinden korunur. `--delete-excluded` bu korumayı kaldırır, filtrelerin gizlediği dosyaları silebilir. `rclone purge` filtreleri yok sayar. Bu testi temizlemek için kısayol olarak kullanmayın. Bulutta silme uygun dosyaları çöp kutusuna taşır, paylaşım bağlantılarını geçersiz kılar. Yerel hedef silmesi dosya.dev Çöp kutusundan kurtarılamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "**Hiçbir şey seçilmiyor.** Köke göre eğik çizgiyi, ad harflerini kontrol edin. Yanlışlıkla dosyalar (`/photos/**`) yerine yalnızca dizin (`/photos/`) eşleştirmediğinizden emin olun. `--dump filters -vv` uygulanan kuralları gösterir. Desenleri düzeltirken aktarım yönünü değiştirmeyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "**İstisna yok sayılıyor.** Filtre dosyasında dışlama kuralını geniş kapsamlı dahil etme kuralından önce koyun. Filtre ailelerini karıştırmak görünen komut satırı sırasını korumaz. Komutu tek `--filter-from` dosyasına dönüştürün.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body48": {
+    "text": "**403, Locked veya kota reddi.** Filtreler rol/anahtar kısıtı, kilitli hedef, engelli uzantı veya depolama alanı kotasını aşmaz. WebDAV yüklemesi Content-Length ve mevcut üst klasör gerektirir. 429 durumunda Retry-After süresine uyup istemci eşzamanlılığını azaltın. İndirmede çoklu GET aralık akışları, `--transfers 1` yanında `--multi-thread-streams 0` de gerektirebilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "- [dosya.dev rclone bağlantısı ayarlayın](/integrations/rclone)\n- [Copy ve sync silme farkını anlayın](/integrations/rclone-copy-vs-sync)\n- [Resmî rclone filtre kuralları](https://rclone.org/filtering/)\n",
+    "changed": false,
+    "why": ""
+  }
+}

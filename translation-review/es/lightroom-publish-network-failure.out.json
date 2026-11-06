@@ -1,0 +1,32 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve fallos de red al publicar desde Lightroom",
+    "summary": "Recupérate del bloqueo tras tres fallos de red seguidos al publicar desde Lightroom. Conserva subidas completas y reintenta de forma segura solo las fotos en cola.",
+    "verification": "Revisado frente a {keep00000}, {keep00001}, {keep00002} el 14/10/2026. No se consultó el comportamiento en producción; esta revisión está pendiente de publicación.",
+    "keyword0": "lightroom fallo de red al publicar",
+    "keyword1": "problemas de conexión y publicación Lightroom",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Publicación desde Lightroom. Cuatro fases: anota los recuentos de fotos publicadas, fallidas y no intentadas con sus motivos exactos; mantén publicadas las fotos completadas, sin retirarlas y volver a añadirlas; revisa ambas colas para identificar las fotos fallidas y no intentadas; publica tras recuperar la conexión y reduce la concurrencia si sigue inestable.",
+    "body0": "El publicador cuenta fallos consecutivos clasificados como errores de red. Una subida correcta reinicia el contador. Tres fallos de red seguidos detienen el lote para que todas las fotos restantes no repitan los mismos reintentos.",
+    "body2": "{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}El esquema empieza con «Anota los recuentos de fotos publicadas, fallidas y no intentadas con sus motivos exactos» y acaba con «Publica tras recuperar la conexión y reduce la concurrencia si sigue inestable». {keep00013}Abrir captura a tamaño completo{keep00014}.{keep00015}{keep00016}",
+    "body4": "## Pasos",
+    "body6": "1. Lee el diálogo final y anota {keep00003} y cada motivo agrupado de fallo antes de cerrarlo.\n2. Busca {keep00004} Identifica la parada deliberada del lote.\n3. Conserva las fotos completadas en la colección publicada. No las retires y vuelvas a añadir: las copias generadas correctamente ya tienen ID remotos de archivo y siguen publicadas.\n4. Restablece Internet, DNS, TLS o acceso al proxy y usa **File > Plug-in Manager > dosya.dev > Check connection** para verificar la clave guardada.\n5. Reabre la colección y revisa **Modified Photos to Re-Publish** y **New Photos to Publish**. Contienen fotos fallidas y sin intentar de la ejecución parcial.\n6. Pulsa **Publish** otra vez y contrasta los recuentos nuevos. Si la conexión sigue inestable, reduce **Uploads at once** a un valor próximo a 1 en los ajustes del servicio de publicación antes de reintentar.",
+    "body8": "**Otras causas de parada.** Autenticación, conexión, cuota y ciertas condiciones de solicitudes o servidor pueden parar el lote de inmediato, sin esperar tres fallos de red. Usa el mensaje agrupado exacto: reconectar no resuelve un rechazo por cuota.",
+    "body10": "**Reintentos con idempotencia.** El gestor de subidas usa ID remotos estables y claves de idempotencia. Reintentar la cola de Lightroom es más seguro que subir copias generadas a mano: la relación de publicación puede crear una versión del archivo correcto y recuperar su registro en la galería.",
+    "body12": "## Resultado esperado",
+    "body14": "Las fotos ya completadas siguen publicadas. Solo el trabajo en cola continúa al recuperar la conexión y la ejecución final no deja fotos fallidas o no intentadas cuyo estado quede sin explicar.",
+    "body16": "## Guías relacionadas",
+    "body18": "- [Conecta Lightroom]({keep00017})\n- [Publica una galería de Lightroom]({keep00018})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "remote refers to server file IDs, not a named rclone conexión remota."
+    },
+    "body10": {
+      "term": "remote refers to stable server file IDs, not rclone connection."
+    }
+  }
+}

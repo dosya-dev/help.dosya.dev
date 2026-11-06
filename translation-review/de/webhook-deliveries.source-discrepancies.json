@@ -1,0 +1,38 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Response-body read failures after a 2xx response do not always count as failed webhook attempts.",
+  "entries": [
+    {
+      "articles": [
+        "webhook-deliveries",
+        "webhook-create",
+        "webhook-redeliver-event",
+        "webhook-troubleshoot",
+        "webhook-acknowledge-promptly",
+        "webhook-retry-idempotency"
+      ],
+      "keys": [
+        "webhook-deliveries:body16",
+        "webhook-create:body42",
+        "webhook-redeliver-event:body18",
+        "webhook-troubleshoot:body12",
+        "webhook-acknowledge-promptly:body6",
+        "webhook-retry-idempotency:body8"
+      ],
+      "sourceClaim": "A receiver that does not finish within ten seconds, or a timeout in general, counts as a failed attempt.",
+      "currentImplementation": "deliverOne assigns responseOk from the HTTP status before reading the response body. It then uses await res.text().catch(() => \"\") and classifies using the retained responseOk. If 2xx headers arrive and reading the body later rejects (including abort by the ten-second timer), the body-read error is swallowed and the attempt can still be recorded as success. Fetch failures before response headers still count as failures. The timeout thus does not guarantee that every incomplete response body is a failed attempt.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/webhooks/deliver.ts",
+          "symbol": "responseStatus and responseOk before res.text().catch; classifyResult(responseOk, attemptsAfter, now)"
+        },
+        {
+          "file": "apps/api/src/lib/webhooks/retry.ts",
+          "symbol": "classifyResult success branch uses responseOk"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English/locales to distinguish response-header success from response-body read completion, or change delivery classification so the documented complete-response timeout behavior is true. German retains source meaning in unpublished drafts. No receiver contacted or API behavior changed."
+}

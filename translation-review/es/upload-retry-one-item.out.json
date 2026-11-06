@@ -1,0 +1,45 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Reintenta la subida de un archivo con error",
+    "summary": "Reintenta una fila con error mientras la pestaña conserve el archivo, o vuelve a elegir el original con el mismo nombre y tamaño tras recargar, sin alterar lo completado.",
+    "verification": "Código revisado localmente el 2026-10-15; no se probó el comportamiento en producción para esta revisión. Verificado con: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}.",
+    "keyword0": "reintentar la subida de un archivo",
+    "keyword1": "detalles de recuperación de subidas",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "subida de archivos",
+    "alt7": "Mapa de reintento de subida en cuatro pasos: revisar el error, corregirlo, pasar las filas sin bytes a interrumpidas tras recargar y verificar la reanudación de una fila.",
+    "alt8": "Cola de subida de dosya con recovery-example.txt en estado de error por un error de red y una acción para reintentar esa fila.",
+    "body0": "Usa {keep00034} en la fila de un elemento con {keep00035} mientras esta pestaña conserve los bytes del archivo. Solo esa fila vuelve a la cola. Las completadas siguen igual y el error anterior se borra durante el nuevo intento. {keep00036} es una acción aparte para el lote.",
+    "body2": "Tras recargar, una fila con {keep00037} conserva ese estado, pero pierde los bytes del archivo y su botón Reintentar queda desactivado. {keep00038} procesa todas las filas con Error: las que no tienen bytes pasan a {keep00039} y las que los conservan vuelven a la cola. Solo entonces aparece {keep00040} en cada fila interrumpida. Una sesión multiparte conserva las partes registradas por el servidor. Una subida con un solo PUT empieza desde cero.",
+    "body4": "{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}Corrige primero la causa. Tras recargar, usa {keep00013}Reintentar los fallidos{keep00014} para pasar de Error a Interrumpido y después {keep00015}Reanudar{keep00016} solo en la fila prevista. {keep00017}Abrir captura a tamaño completo{keep00018}.{keep00019}{keep00020}",
+    "body6": "## Pasos",
+    "body8": "1. Despliega {keep00041} y lee todo el mensaje de la fila con error antes de decidir si otro intento puede funcionar.\n2. Corrige la causa: recupera la conexión, libera almacenamiento, cambia el archivo a una extensión permitida, desbloquea el destino u obtén el permiso necesario.\n3. Si la fila aún ofrece {keep00042}, pulsa ese control una vez. Solo esta opción permite reintentar una única fila con Error antes de recargar.\n4. Si Reintentar está desactivado tras recargar, elige {keep00043}, teniendo en cuenta que afecta a todas las filas con Error. Las filas sin bytes pasan a {keep00044}. Después, elige {keep00045} en la fila prevista y selecciona el archivo local con el mismo nombre y tamaño en bytes.\n5. Descarta cualquier archivo parecido que provoque {keep00046} Comprueba que la fila reanudada pasa por {keep00047} y muestra el porcentaje, mientras las completadas siguen en {keep00048}.\n6. Cuando llegue a {keep00049}, elige {keep00050} o {keep00051} y compara el nombre del destino y el tamaño mostrado con el original.",
+    "body10": "{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}El control {keep00026}Reintentar{keep00027} junto al archivo con error permite recuperar solo ese intento. {keep00028}Abrir captura a tamaño completo{keep00029}.{keep00030}{keep00031}",
+    "body12": "## Resultado esperado",
+    "body14": "Reintentar en una fila devuelve a la cola solo la fila seleccionada. Tras recargar, la recuperación del lote puede devolver a la cola todas las filas con error que conserven bytes y deja los demás en Interrumpido. Reanudar actúa entonces sobre una sola fila. Un intento correcto llega a {keep00052} sin reiniciar las transferencias ya completadas.",
+    "body16": "El cliente espera tres segundos y reintenta automáticamente hasta cinco veces cuando se rechaza la subida por el límite de simultaneidad del espacio de trabajo. Después muestra el error. No pulses Reintentar repetidamente durante esa espera en cola. Cancelar detiene las solicitudes activas y marca la fila como {keep00053}; quitarla solo borra la entrada de la cola. Un reintento con el mismo nombre puede crear otra versión si ya hay un elemento con ese nombre en el destino.",
+    "body18": "## Guías relacionadas",
+    "body20": "- [Soluciona una subida con error]({keep00032})\n- [Cancela una subida de forma segura]({keep00033})\n"
+  },
+  "terms": [
+    {
+      "en": "multipart upload",
+      "es": "subida multiparte",
+      "pos": "noun f",
+      "where": "upload recovery; transfer split into separately tracked parts",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body4": {
+      "free": "HTML strong labels from web/es.json common.tooltip.retryAllFailed and common.tooltip.resume, actual upload page/dock."
+    },
+    "body10": {
+      "free": "HTML strong Retry uses common.retry in web/es.json, uploads.tsx row action."
+    },
+    "verification": {
+      "term": "Source-reviewed describes code inspection, not remote-import origin."
+    }
+  }
+}

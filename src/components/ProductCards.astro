@@ -1,4 +1,10 @@
 ---
+import {localeFromPath,localePath} from '../lib/locales';
+import {translator} from '../lib/i18n';
+const locale=localeFromPath(Astro.url.pathname);
+const t=translator(locale);
+const l=(path:string)=>localePath(path,locale);
+
 import {helpProducts} from '../lib/home-navigation';
 
 const icons = {
@@ -16,21 +22,21 @@ const icons = {
 };
 ---
 <section class="product-directory" aria-labelledby="products-heading">
-  <h2 id="products-heading">Choose an app or integration</h2>
+  <h2 id="products-heading">{t("Choose an app or integration")}</h2>
   <ul class="help-product-grid">
     {helpProducts.map(product=>(
       <li>
-        <a class="help-product-card" data-product={product.id} href={product.href} aria-describedby={'requiresSignIn' in product?'product-sign-in':undefined}>
+        <a class="help-product-card" data-product={product.id} href={l(product.href)} aria-describedby={'requiresSignIn' in product?'product-sign-in':undefined}>
           <span class="help-product-icon" aria-hidden="true">
             {'image' in product
               ? <img src={product.image} alt="" width="40" height="40" />
               : <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={icons[product.icon]} />}
           </span>
-          <span class="help-product-name">{product.title}</span>
-          <span class="help-product-summary">{product.summary}</span>
+          <span class="help-product-name">{t(product.title)}</span>
+          <span class="help-product-summary">{t(product.summary)}</span>
         </a>
       </li>
     ))}
   </ul>
-  <p class="product-directory-note" id="product-sign-in">For “Setup in Dosya”, sign in first, then open <strong>Integrations</strong> in the sidebar and choose <strong>OneDrive</strong> or <strong>Dropbox</strong>.</p>
+  <p class="product-directory-note" id="product-sign-in">{t("For “Setup in Dosya”, sign in first, then open")} <strong>{t("Integrations")}</strong> {t("in the sidebar and choose")} <strong>OneDrive</strong> {t("or")} <strong>Dropbox</strong>.</p>
 </section>

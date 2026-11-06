@@ -1,0 +1,66 @@
+{
+  "target": "tr",
+  "generator": "agent",
+  "results": {
+    "title": "Ödeme makbuzunu indirin",
+    "summary": "Tamamlanan ödemenin Stripe fatura PDF belgesini indirin. Kaydetmeden önce dönemini, tutarını ve durumunu ilgili dosya.dev satırıyla eşleştirin.",
+    "verification": "apps/web/src/pages/billing.tsx, apps/api/src/pages/api/billing/status.ts, apps/api/src/pages/api/billing/receipt.ts ve apps/web/src/pages/checkout-success.tsx üzerinden yerelde incelendi ve karşılaştırıldı. Stripe sisteminden veya üretim hesabından fatura alınmadı.",
+    "keyword0": "ödeme makbuzu indirme",
+    "keyword1": "Stripe fatura PDF",
+    "keyword2": "dosya.dev faturalandırma fatura",
+    "keyword3": "bulut depolama makbuzu",
+    "alt7": "Ödenmiş dönemi seçip mevcut Stripe PDF indirmesini açmaya yönelik Faturalar kartı akışı.",
+    "alt8": "Tamamlanan faturayı seçmeden önce hesabı ve aboneliği belirlemek için kullanılan dosya.dev faturalandırma planı örneği.",
+    "body0": "**Faturalar** kartı oturum açan hesabın son **12** Stripe faturasını alır. Sonra taslak ve iptal edilmiş kayıtları çıkarır. Kalan her satır dönemin başlangıç ve bitiş tarihini, tutarı ve durumu gösterir. Stripe fatura PDF adresi sağladıysa indirme simgesi de görünür.",
+    "body2": "**upcoming** satırı tahmindir ve PDF bağlantısı yoktur. Ödeme belgesi gerektiğinde tamamlanan, normalde **paid** işaretli satırı kullanın. İndirilen dosya sağlayıcının fatura PDF belgesidir. dosya.dev içeriğini üretmez veya yeniden yazmaz.",
+    "body4": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14.webp\" alt=\"Ödenmiş dönemi seçip mevcut Stripe PDF indirmesini açmaya yönelik Faturalar kartı akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>İndirme simgesi olan tamamlanmış fatura satırını seçin. <strong>upcoming</strong> tahmini makbuz PDF belgesi üretemez. <a class=\"workflow-map-full\" href=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/billing-download-receipt-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body6": "## Adımlar",
+    "body8": "1. Ödemeyi yapan hesapta **Faturalandırma** bölümünü açın.\n2. **Faturalar** bölümüne inip dönemi ve tutarı tahsilatla eşleşen satırı bulun.\n3. Durumu denetleyin. **upcoming** satırını ödeme kanıtı olarak kullanmayın.\n4. PDF adresi bulunan satırda araç ipucu **PDF indir** olan indirme simgesini seçin. Belge yeni tarayıcı sekmesinde açılır veya tarayıcının PDF indirme tercihine göre işlenir.\n5. Faturalandırma bilgileri içeriyorsa PDF belgesini izin verilen konumda saklayın.\n6. PDF belgesini dosya.dev satırıyla karşılaştırın. Dönem tarihleri, tahsil edilen tutar, belgedeki para birimi, fatura durumu ve fatura kesilen müşteri bilgileri amaçlanan ödemeye ait olmalıdır.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/free-plan-at-a-glance-2026-10-12.webp\"><img src=\"/screenshots/free-plan-at-a-glance-2026-10-12.webp\" alt=\"Tamamlanan faturayı seçmeden önce hesabı ve aboneliği belirlemek için kullanılan dosya.dev faturalandırma planı örneği.\" width=\"704\" height=\"657\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Tamamlanan faturayı eşleştirmeden önce Faturalandırma bölümünde aboneliği doğrulayın. Fatura erişimi çalışma alanı rolüne değil, oturum açan hesaba aittir. <a href=\"/screenshots/free-plan-at-a-glance-2026-10-12.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body12": "## PDF simgesi eksikse",
+    "body14": "Stripe `invoice_pdf` adresi sağlamazsa dosya.dev simge yerini boş gösterir. Yapay **upcoming** tahmininde bu normaldir. Taslak veya iptal edilmiş fatura listede hiç gösterilmez.",
+    "body16": "Sağlayıcının fatura geçmişini incelemek için **Faturalar** başlığında **Stripe portalını aç** seçin. Ödeme tamamlanmışken dosya.dev satırında PDF bağlantısı yoksa da desteklenen alternatif portaldır.",
+    "body18": "Stripe bilgileri döndürürse satın alma başarı sayfası ödenen tutarı, para birimini, fatura numarasını, ödeme zamanını, faturalandırma e-postasını ve kart markasıyla son dört hanesini gösterebilir. Bunlar onay ayrıntılarıdır. Kalıcı indirilebilir belge yine Stripe üzerinden sunulan fatura PDF belgesi veya çevrimiçi faturadır.",
+    "body20": "## Sorun giderme",
+    "body22": "Faturalandırma **Faturalandırma bilgileri yüklenemedi.** diyorsa oturum açılan e-postayı doğrulayıp yeniden yükleyin. Fatura alma işlemi sağlayıcıya yapılan 10 saniyelik istekle sınırlıdır. Sağlayıcıdaki geçici sorun, aboneliği değiştirmeden listeyi boş bırakabilir.",
+    "body24": "Yanlış müşteri veya tutar görünüyorsa sağlayıcı verisini düzenlemek yerine durup dosya.dev uygulamasına dönün. Hangi dosya.dev hesabında oturum açıldığını tekrar denetleyin. Faturalandırma etkin çalışma alanıyla değişmez.",
+    "body26": "## Beklenen sonuç",
+    "body28": "Amaçlanan tamamlanmış ödemenin PDF belgesi elinizdedir. Dönemi, tutarı, durumu, para birimi ve müşteri bilgileri faturalandırma kaydıyla eşleşir.",
+    "body30": "## İlgili kılavuzlar",
+    "body32": "- [Faturaları ve ödemeleri inceleyin](/account/invoices-and-payment)\n- [Plan seçin veya değiştirin](/account/choose-plan)"
+  },
+  "terms": [],
+  "notes": {
+    "body2": {
+      "catalog": "billing.tsx397–398 renders invoice.status verbatim. paid here is not translated checkout-success.label.paid. upcoming is likewise raw Stripe status.",
+      "term": "Contents means document content, not a table of contents heading."
+    },
+    "summary": {
+      "term": "Billing modifies invoice/payment periods; Turkish uses the unambiguous fatura/dönem wording where a full Faturalandırma page label is not quoted."
+    },
+    "alt7": {
+      "term": "Billing modifies invoice/payment periods; Turkish uses the unambiguous fatura/dönem wording where a full Faturalandırma page label is not quoted."
+    },
+    "alt8": {
+      "term": "Subscription uses canonical abonelik in natural inflected forms; plan remains plan when the source names the pricing tier. The checker may not match inflected forms."
+    },
+    "body0": {
+      "term": "Son 12 invoices means the latest12 records, not final/old records. Billing modifies invoice/payment periods; Turkish uses the unambiguous fatura/dönem wording where a full Faturalandırma page label is not quoted."
+    },
+    "body8": {
+      "term": "Save means retain the PDF at an approved location, not a Kaydet button. Details refers to financial customer/tax information, expressed as bilgi, not a UI Ayrıntılar heading."
+    },
+    "body10": {
+      "term": "Subscription uses canonical abonelik in natural inflected forms; plan remains plan when the source names the pricing tier. The checker may not match inflected forms."
+    },
+    "body14": {
+      "term": "Empty icon space is a blank UI position, not storage capacity."
+    },
+    "body22": {
+      "term": "Leave the list empty is a result of provider failure, not leaving a workspace. Subscription uses canonical abonelik in natural inflected forms; plan remains plan when the source names the pricing tier. The checker may not match inflected forms."
+    },
+    "body28": {
+      "term": "Details refers to financial customer/tax information, expressed as bilgi, not a UI Ayrıntılar heading."
+    }
+  }
+}

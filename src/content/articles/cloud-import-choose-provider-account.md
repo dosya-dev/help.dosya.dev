@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cloud-import-choose-provider-account",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Choose the correct cloud-provider account",
   "summary": "Identify the exact connected provider account by email, switch without carrying stale state, and confirm the intended source before starting import.",
   "category": "integrations",
   "articleSlug": "cloud-import-choose-provider-account",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/cloud-import/connected-accounts-card.tsx, apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/web/src/api/cloud-import.ts, apps/api/src/pages/api/cloud/accounts/index.ts. Production behavior for “Choose the correct cloud-provider account” was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/cloud-import/connected-accounts-card.tsx, apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/web/src/api/cloud-import.ts, apps/api/src/pages/api/cloud/accounts/index.ts. Production behavior for “Choose the correct cloud-provider account” was not exercised; this revision is awaiting publication. Narrow import-control label recheck on 2026-10-22 against apps/web/src/pages/integrations/google.tsx, apps/web/src/pages/integrations/onedrive.tsx, apps/web/src/pages/integrations/dropbox.tsx and apps/web/src/components/cloud-import/connected-accounts-card.tsx: provider pages use provider-specific import labels; account rows use Import. The full-article lastReviewed date is unchanged.",
   "related": [
     "hc-cloud-import-connect",
     "hc-cloud-import-browse-provider"
@@ -30,7 +30,7 @@ Dosya stores each linked Google Drive, OneDrive, or Dropbox identity as a separa
 
 1. Open the provider setup page and inspect **Connected accounts**, where each row shows its provider email and relative connection time.
 2. Use the **Import** button on the intended row when available; that row’s account ID is preselected in the picker.
-3. If you opened the general **Import files** button, choose the matching email from the picker’s account selector.
+3. If you used the provider page’s general import button rather than an account-row **Import** button, choose the matching email from the picker’s account selector.
 4. After switching, verify the breadcrumb returned to **Home**, the list reloaded, and the selected count reset instead of carrying another account’s folder IDs.
 5. Within the chosen cloud-provider email, browse one identifying folder or filename, then select only the required import roots.
 6. Choose **Import** and confirm the **Import started** toast says **From** followed by the same email you reviewed.

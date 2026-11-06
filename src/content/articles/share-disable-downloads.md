@@ -2,14 +2,14 @@
 {
   "articleId": "hc-share-disable-downloads",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Disable downloads on a sharing link",
   "summary": "Replace an active sharing URL with a view-only link, confirm file and folder download controls are blocked, and send recipients the new address.",
   "category": "sharing",
   "articleSlug": "share-disable-downloads",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/components/share-modal.tsx, apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/api/src/lib/share/access.ts, apps/api/src/lib/share/lock-gate.ts, apps/api/src/lib/share/view-only-image.ts, apps/api/src/lib/share/view-only-image.unit.test.ts, apps/api/src/lib/share/download-session.ts, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts, apps/api/src/pages/api/share/[token]/download-all.ts and focused share download tests. Verified creation-only web control, immediate terminal revocation, effective target view-only behavior, preview-family enforcement, format-specific derivative, passthrough and refusal behavior for View-only images, folder ZIP refusal, preview byte-session counting, persistent recipient grants, separate link-result and email-send completion paths and the distinction between configured locks and personal unlocks. The real Advanced options capture remains accurate.",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/components/share-modal.tsx, apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/api/src/lib/share/access.ts, apps/api/src/lib/share/lock-gate.ts, apps/api/src/lib/share/view-only-image.ts, apps/api/src/lib/share/view-only-image.unit.test.ts, apps/api/src/lib/share/download-session.ts, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts, apps/api/src/pages/api/share/[token]/download-all.ts and focused share download tests. Verified creation-only web control, immediate terminal revocation, effective target view-only behavior, preview-family enforcement, format-specific derivative, passthrough and refusal behavior for View-only images, folder ZIP refusal, preview byte-session counting, persistent recipient grants, separate link-result and email-send completion paths and the distinction between configured locks and personal unlocks. The real Advanced options capture remains accurate. Narrow source correction checked 2026-10-23 against apps/web/src/components/share-modal.tsx, apps/api/src/pages/api/files/share-bundle.ts, apps/api/src/lib/share/create.ts, apps/api/src/pages/api/share/[token]/download-all.ts and src/components/share/ShareShell.astro. Corrected current bundle creation fields and ZIP behavior; qualified generic download-policy instructions to avoid promising ignored bundle controls or universal image derivatives. Existing full-article review date and captures retain their original scope. No production sharing action was performed.",
   "related": [
     "hc-create-link",
     "hc-folder-link",
@@ -26,7 +26,7 @@
   ]
 }
 ---
-The web app sets **View only** when a link is created. To remove downloads from an existing URL, revoke that link and create a replacement for the same target with **View only** selected. The replacement has a different address, so every recipient needs the new URL.
+The web app sets **View only** when a link is created. To remove downloads from an existing URL, revoke that link and create a replacement for the same target with **View only** selected. The replacement has a different address, so every recipient needs the new URL. Use this creation workflow for a single file or folder: the current bundle endpoint ignores the dialog’s view-only field. For a bundle, set and verify view-only through the mobile link editor before delivery.
 
 ## Before you start
 
@@ -40,7 +40,7 @@ The web app sets **View only** when a link is created. To remove downloads from 
 1. Open **Shared**, stay on **By me**, and locate the link whose downloads should stop.
 2. Open its detail page and confirm **Downloads** currently reads **Allowed**. Copy the target name, not the URL, for reference.
 3. Return to the list, select **Revoke**, and confirm the warning. The old token immediately returns **This share link has been revoked** and can never be restored.
-4. Open **Files**, find that same file, bundle or folder, and choose **Share**.
+4. Open **Files**, find that same file or folder, and choose **Share**.
 5. Select **By link** for a public URL. Use **By email** and leave **Only these people can open it.** selected when named addresses must verify access.
 6. Review **Expires in**, expand **Advanced options**, then select **View only.** It blocks ordinary attachment downloads. The dialog summarizes images as lower-resolution previews, but the exact byte behavior depends on format as described below.
 7. Re-enter the old delivery’s required password, expiry, named-recipient mode and metadata choice from its **Shared** detail; none of those controls migrate automatically.

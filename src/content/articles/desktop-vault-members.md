@@ -2,13 +2,13 @@
 {
   "articleId": "hc-desktop-vault-members",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Review Vault members in the desktop app",
   "summary": "Review Vault membership, invite an existing Dosya user, revoke access with key rotation, and understand the permissions and limits involved.",
   "category": "desktop",
   "articleSlug": "desktop-vault-members",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-10-23",
   "verification": "Verified locally against apps/desktop/src/renderer/components/vault/VaultMembers.tsx, apps/desktop/src/renderer/lib/vault/engine.ts, packages/e2ee-client/src/workspace.ts and apps/api/src/pages/api/e2ee/role-gates.unit.test.ts. Production behavior was not tested and no production action was performed.",
   "related": [
     "hc-vault-overview",

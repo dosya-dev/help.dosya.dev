@@ -1,0 +1,54 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Simula una sincronización con rclone",
+    "summary": "Previsualiza una réplica unidireccional con rclone sync --dry-run. Revisa las transferencias y eliminaciones previstas antes de ejecutar el comando real.",
+    "verification": "Código revisado localmente el 15/10/2026 con {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; y {keep00005}. Se revisaron la configuración nativa, la alternativa S3 y los ejemplos de simulación. No se ejecutó ninguna sincronización en producción.",
+    "keyword0": "simular sincronización rclone",
+    "keyword1": "previsualizar réplica de almacenamiento en la nube",
+    "keyword2": "plan de eliminación rclone",
+    "keyword3": "conexión remota rclone de dosya",
+    "alt7": "Cuatro pasos para comprobar la réplica rclone: elige el proveedor dosya integrado o la alternativa S3, guarda ambos árboles, revisa la simulación sync y aprueba el comando real aparte.",
+    "alt8": "Integración rclone de dosya: proveedor dosya integrado, campos de configuración de conexión remota, alternativa S3 y comandos de ejemplo.",
+    "body0": "{keep00014} iguala la segunda ruta a la primera. Puede eliminar archivos que solo existen en el destino. Confirma siempre el sentido y previsualiza el par exacto. {keep00015} pide a rclone informar del trabajo previsto sin copiar, sustituir ni eliminar.",
+    "body2": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}Configura el adaptador disponible en tu compilación de rclone, guarda ambas listas y aprueba cada eliminación prevista antes de quitar {keep00040}--dry-run{keep00041}. {keep00042}Abrir captura a tamaño completo{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Configura rclone sin una versión derivada",
+    "body6": "Las versiones actuales de rclone incluyen el adaptador de dosya. No instales una versión derivada específica de dosya. Ejecuta el comando de configuración estándar:\n{keep00006}",
+    "body8": "Crea una clave de API con los permisos para el sentido elegido. Un destino en la nube con subidas y eliminaciones necesita {keep00060} y los permisos correspondientes del rol del espacio de trabajo. Un origen en la nube solo para descargar en local puede usar **Solo lectura**. No expongas la clave en el historial de consola ni en registros compartidos.",
+    "body10": "Crea una conexión remota llamada {keep00016} y elige **dosya** en la lista de proveedores de almacenamiento. Introduce el ID del espacio de trabajo y la clave de API deseados cuando se pidan. Confirma la conexión nativa antes de planear una réplica:\n{keep00007}",
+    "body12": "Si **dosya** no está en la lista, actualiza rclone o configura el adaptador S3 estándar como alternativa, según la [documentación rclone de dosya]({keep00057}):\n{keep00008}",
+    "body14": "Los demás comandos usan la ruta nativa {keep00017}. Con la alternativa S3, usa {keep00018}: el ID del espacio de trabajo es el contenedor.",
+    "body16": "## Pasos",
+    "body18": "1. Ejecuta {keep00019}, elige el proveedor **dosya** integrado y confirma que {keep00020} funciona. Si no aparece el proveedor, configura la alternativa S3 y lista {keep00021}.\n2. Crea un origen local pequeño y conocido, como {keep00022}, y un destino en la nube aislado, como {keep00023}. Haz una copia de seguridad de lo que ya contenga.\n3. Lista el origen local y el destino {keep00024} de forma recursiva y guarda la salida:\n{keep00009}",
+    "body20": "4. Ejecuta la previsualización con líneas de operaciones detalladas:\n{keep00010}",
+    "body22": "5. Revisa cada ruta marcada para copiar, sustituir o eliminar. **Skipped copy as --dry-run is set** confirma la simulación. Si debe conservarse un archivo que solo está en el destino, detente y usa {keep00025} o muévelo fuera de la réplica.\n6. Repite la previsualización si cambias filtros, contenido de origen, directorio actual o destino. Solo tras esa segunda revisión, ejecuta el comando real quitando tú mismo {keep00026}:\n{keep00011}",
+    "body24": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}Las versiones actuales de rclone incluyen el proveedor nativo {keep00051}dosya:{keep00052}. La pasarela S3 sigue disponible si una compilación anterior no lo muestra. {keep00053}Abrir captura a tamaño completo{keep00054}.{keep00055}{keep00056}",
+    "body26": "## Reglas de eliminación y recuperación",
+    "body28": "Un origen vacío o equivocado hace que todas las entradas de destino puedan eliminarse. Los filtros redefinen el conjunto replicado. {keep00027} permite eliminar contenido de destino excluido. rclone normalmente evita eliminar en destino tras errores de transferencia. {keep00028} relaja esa protección. No añadas ninguna opción para sortear un plan que no entiendas.",
+    "body30": "Invertir las rutas cambia el riesgo. Este comando iguala una carpeta local a dosya y puede eliminar archivos que solo estén en local:\n{keep00012}",
+    "body32": "dosya no puede restaurar datos borrados solo de tu ordenador. Conserva una copia de seguridad local independiente antes de aprobar ese sentido. Una sincronización real al destino nativo {keep00029} elimina cada elemento dos veces: la primera solicitud lo mueve a la papelera de dosya y la segunda lo depura definitivamente para liberar almacenamiento. La papelera no puede recuperar elementos que solo estaban en destino y este adaptador eliminó. Conserva una copia independiente antes de aprobar el comando real.",
+    "body34": "La simulación es reversible porque no escribe nada. El comando real no es transaccional: pueden completarse transferencias antes de un error posterior. Reintentar no revierte los cambios anteriores.",
+    "body36": "## Verifica la ejecución real",
+    "body38": "Guarda el código de salida del comando, lista otra vez el destino y compara bytes sin modificar ninguno de los dos lados:\n{keep00013}",
+    "body40": "El código de salida {keep00030} indica que el comando no notificó errores pendientes. No prueba que se transfirieran archivos. Un resultado distinto de cero puede dejar trabajo completado. Examina la carpeta de dosya y compárala con la lista previa antes de reintentar. Las eliminaciones del adaptador nativo ya se depuraron de la papelera.",
+    "body42": "## Resultado esperado",
+    "body44": "La simulación muestra el plan exacto de réplica unidireccional sin cambiar ningún árbol. Si después se ejecuta la sincronización real aprobada, el destino coincide con el origen, incluida la eliminación intencionada de entradas exclusivas del destino, y {keep00031} no encuentra diferencias de contenido.",
+    "body46": "## Guías relacionadas",
+    "body48": "- [Copia con rclone]({keep00058})\n- [Descarga con rclone]({keep00059})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed denotes code provenance, not remote-import origen."
+    },
+    "summary": {
+      "term": "sync --dry-run is exact rclone syntax, not a desktop sync label."
+    },
+    "body0": {
+      "term": "Match means make paths identical, not text-editor search-hit coincidencia."
+    },
+    "body30": {
+      "term": "Match means make source/destination identical, not text-editor search-hit coincidencia."
+    }
+  }
+}

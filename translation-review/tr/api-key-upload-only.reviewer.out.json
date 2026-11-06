@@ -1,0 +1,60 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "API anahtarı işlemleri",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "Yalnızca yükleme için dosya.dev API anahtarı oluşturun",
+    "summary": "Yalnızca yükleme REST anahtarıyla listeleme izni olmadan dosya aktarımını başlatıp tamamlayın. Yanıtla veya ayrı güvenilir görünümle sonucu doğrulayın.",
+    "verification": "2026-10-15 tarihinde apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts ve apps/web/src/lib/api-keys.ts üzerinden yerel inceleme yapıldı. Üretim durumu: Yalnızca yükleme işlemi ve ret kontrolleri canlı ortamda henüz tekrarlanmadı.",
+    "keyword0": "yalnızca yükleme API anahtarı",
+    "alt7": "Dört panelde Yalnızca yükleme REST anahtarı oluşturulur. Benzersiz adlı aktarım başlatılır. Tamamlama yanıtı saklanır. GET files isteğinin reddedildiği doğrulanır.",
+    "alt8": "Yalnızca yükleme API anahtarı başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.",
+    "body0": "**Yalnızca yükleme** REST erişim bilgisi klasör oluşturabilir. Durum isteği dahil yükleme işlemini yürütebilir. Sonrasında aynı anahtarla dosyayı listeleyemez.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" alt=\"Dört panelde Yalnızca yükleme REST anahtarı oluşturulur. Benzersiz adlı aktarım başlatılır. Tamamlama yanıtı saklanır. GET files isteğinin reddedildiği doğrulanır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde Yalnızca yükleme REST anahtarı oluşturulur. Benzersiz adlı aktarım başlatılır. Tamamlama yanıtı saklanır. GET files isteğinin reddedildiği doğrulanır. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Uyumlu ayarlar",
+    "body6": "İzin kartında **Yeni dosya ekler. Mevcut dosyaları okuyamaz veya silemez.** yazar. **REST API** protokolünü seçin. Mümkünse çalışma alanıyla sınırlayın. Kök klasör seçmek REST erişimini tümüyle engeller. Hedefi bunun yerine her yükleme başlatma gövdesinde `folder_id` ile seçin.",
+    "body8": "Normal REST yüklemesi çalışma alanı rolünde hem `upload_files` hem `access_upload` gerektirir. Yalnız SFTP `access_upload` denetimini atlar. O ağ geçidini `access_sftp` yönetir. Hedef klasör oluşturmak ayrıca `create_folders` gerektirir.",
+    "body10": "## Adımlar",
+    "body12": "1. **Profil → API anahtarları** açıp **Yeni API anahtarı** seçin. Veri alma işini adlandırıp **Yalnızca yükleme** seçin.\n2. **Kısıtlamalar ve geçerlilik süresi** altında **REST API** etkinleştirin. Hedef çalışma alanıyla sınırlayın. Kök klasör seçmeyin.\n3. Bir kez gösterilen gizli anahtarı oluşturun. `POST /api/upload/init` ve hedef `folder_id` ile küçük, benzersiz adlı bir deneme başlatın.\n4. Baytları dönen tek PUT veya çok parçalı URL adresleriyle gönderin. Tamamlama yanıtındaki `file.id` ve gerçek `size_bytes` değerlerini saklayın.\n5. Yükleme anahtarıyla `GET /api/files?workspace_id=wks_…` deneyin. Liste yerine kapsam reddi dönmesini doğrulayın.\n6. Yeni dosyayı tamamlama yanıtından, dosya.dev arayüzünden veya ayrı güvenilir okuma anahtarından doğrulayın. Geçici deneme anahtarıysa sonra geçersiz kılın.",
+    "body14": "## İzinli ve reddedilen işlemler",
+    "body16": "`/api/upload` ön ekinin tamamı, GET durum yolu dahil yazma işlemi sayılır. Böylece oturumu oluşturan anahtar onu sürdürebilir. `POST /api/folders` de yazma işlemidir. Normal okumalar, taşıma, silme ve yönetim değişiklikleri Yalnızca yükleme kapsamı dışındadır.",
+    "body18": "Reddedilen listeleme `This credential's scope is 'upload' and cannot perform GET /api/files` döndürür. Protokol, çalışma alanı bağı, rol, boyut, kota, uzantı, kilit ve eşzamanlılık kuralları yüklemeyi daha önce kendi mesajlarıyla reddedebilir.",
+    "body20": "Tamamlama sırasında aynı adlı mevcut dosyaya yeni sürüm eklenebilir. Yalnız yeni dosya oluşturmak için benzersiz hedef adı kullanın. Tamamlama depolamayı ve dosya üstverisini kalıcı olarak kaydeder. Sonucu sonra kaldırmak normal çöp kutusu akışını gerektirir.",
+    "body22": "## Beklenen sonuç",
+    "body24": "Yükleme yanıtı saklanan dosyayı tanımlar. Hedef ayrı bir görünümden doğrulanır. Aynı anahtar çalışma alanı dosyalarını listelemeyi deneyince 403 alır.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Yalnızca yükleme API anahtarı başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“Yalnızca yükleme için dosya.dev API anahtarı oluşturun” için başvuru: Get API Key ve View SDKs bağlantılarını gösteren dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body28": "## İlgili rehberler",
+    "body30": "- [API anahtarı oluşturma](/developers/api-key)\n- [Anahtar izin kapsamı seçme](/developers/api-key-scopes)\n"
+  },
+  "terms": [
+    {
+      "en": "folder anchor (API key)",
+      "tr": "kök klasör",
+      "pos": "noun",
+      "where": "folder made the visible root by a WebDAV/S3 folder-restricted API key; prose may describe binding access to a folder",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt8": {
+      "free": "Get API Key ve View SDKs kaynak ekran etiketleri katalogda yok; korundu.",
+      "term": "View SDKs kaynak ekran etiketidir."
+    },
+    "body26": {
+      "free": "Get API Key ve View SDKs kaynak ekran etiketleri katalogda yok; korundu."
+    },
+    "body6": {
+      "term": "Pin çalışma alanıyla sınırlamadır, harita işaretçisi değildir."
+    },
+    "body12": {
+      "term": "Pin çalışma alanıyla sınırlamadır; kapsam reddi API işlem izni sınırıdır."
+    },
+    "body18": {
+      "term": "Pin çalışma alanı bağıdır, harita işaretçisi değildir."
+    },
+    "body20": {
+      "term": "Storage kalıcı depolamaya kaydetmektir, hesap kotası değil. Live silinmemiş mevcut dosyadır."
+    }
+  }
+}

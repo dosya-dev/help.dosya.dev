@@ -2,14 +2,14 @@
 {
   "articleId": "hc-share-export-analytics-details",
   "locale": "en",
-  "revision": 5,
-  "title": "Export sharing analytics for review",
+  "revision": 6,
+  "title": "Capture sharing analytics for review",
   "summary": "Review the available 7-, 30-, or 90-day analytics and capture the visible 25-event table while recognizing that web CSV export is unavailable.",
   "category": "sharing",
   "articleSlug": "share-export-analytics-details",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: apps/web/src/pages/share-analytics.tsx, apps/api/src/pages/api/shares/[id]/analytics.ts.",
+  "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: apps/web/src/pages/share-analytics.tsx, apps/api/src/pages/api/shares/[id]/analytics.ts. Narrow source check on 2026-10-23 against apps/web/src/pages/share-analytics.tsx and apps/api/src/pages/api/shares/[id]/analytics.ts: there is no per-link export action; the title now describes manual recording or capture of the limited visible evidence. Body instructions and original full-article review date retained; no production export attempted.",
   "related": [
     "hc-share-analytics",
     "hc-link-activity"

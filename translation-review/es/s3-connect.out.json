@@ -1,0 +1,78 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Conecta un cliente compatible con S3",
+    "summary": "Configura S3 con direccionamiento por ruta, el contenedor del espacio de trabajo y credenciales S3 generadas. Verifica transferencias y conoce las operaciones admitidas y los límites.",
+    "verification": "Revisado el 14/10/2026 frente al código y pruebas locales. Evidencia: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}; {keep00022}; {keep00023}; {keep00024}. Los comandos externos proceden del código y se comprobaron con datos temporales locales cuando se indica. No se usaron credenciales de producción ni escrituras remotas. Las capturas conservan su alcance original de verificación. Visibilidad: {keep00025}; {keep00026}. Respuestas a límites de solicitudes: {keep00027}; {keep00028}.",
+    "keyword0": "conectar cliente S3 a almacenamiento compatible",
+    "keyword1": "punto de conexión S3",
+    "keyword2": "direccionamiento por ruta",
+    "keyword3": "contenedor del espacio de trabajo",
+    "keyword4": "credenciales S3",
+    "alt8": "Conecta un cliente compatible con S3: crea una clave restringida que permita S3, descarga y compara la muestra y revoca la clave de prueba.",
+    "alt9": "Referencia de «Conecta un cliente compatible con S3»: diálogo Crear clave API con Protocolos, Espacio de trabajo y caducidad.",
+    "body0": "Conecta tu cliente S3 a {keep00029} con **direccionamiento por ruta**, región {keep00030} y el par de credenciales S3 asociado a una clave de API de dosya. El contenedor es el ID del espacio de trabajo, no su nombre visible. La pasarela muestra archivos normales. No admite administración de contenedores AWS ni sus funciones de inmutabilidad.",
+    "body2": "{keep00066}{keep00067}{keep00068}{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}Conecta un cliente compatible con S3: crea una clave restringida que permita S3, descarga y compara la muestra y revoca la clave de prueba. {keep00074}Abrir captura a tamaño completo{keep00075}.{keep00076}{keep00077}",
+    "body4": "## Antes de empezar",
+    "body6": "Elige el espacio de trabajo y abre **Integraciones → S3**. {keep00090} muestra Endpoint, Region y Bucket del espacio actual. Si aparece {keep00091}, pide acceso S3 al propietario o administrador antes de configurar el cliente. Los permisos del rol para listar, subir, descargar y borrar se aplican por separado.",
+    "body8": "Puedes usar S3 con el plan gratuito dentro de sus cuotas de almacenamiento y descarga. Los usuarios considerados gratuitos pueden crear hasta tres claves de API. El máximo general es 20. Los límites explícitos de clave o rol pueden reducir tamaño de archivo, bytes de descarga diarios, solicitudes por minuto o transferencias activas. El protocolo evita los máximos de solicitudes y concurrencia del plan, pero conserva restricciones explícitas y límites de transferencia de salida.",
+    "body10": "## Pasos: genera el par de credenciales correcto",
+    "body12": "1. Abre {keep00092}. Pon un nombre en {keep00093}. Para probar listado, subida y descarga, elige {keep00094}. **Solo lectura** permite explorar y descargar, pero rechaza subidas. {keep00095} no permite listar ni descargar objetos.\n2. En {keep00096}, elige {keep00097} para {keep00098}, marca {keep00099} y fija el {keep00100} previsto. Elige una caducidad corta y revisa direcciones, horario y límites de uso adecuados. {keep00101} puede hacer de una carpeta la raíz del cliente.\n3. Pulsa {keep00102}. Guarda la clave de API {keep00031} completa si también la necesitas: solo se muestra al crearla. S3 necesita otro par, no ese valor.\n4. Despliega la fila guardada. En {keep00103}, pulsa {keep00104}. En el diálogo {keep00105}, copia {keep00106}, {keep00107}, {keep00108} y {keep00109} antes de {keep00110}. El ID empieza por {keep00032} y la clave secreta tiene 40 caracteres. Guárdala en el almacén protegido de credenciales del cliente.",
+    "body14": "{keep00078}{keep00079}{keep00080}{keep00081}{keep00082}Referencia de «Conecta un cliente compatible con S3»: diálogo Crear clave API con Protocolos, Espacio de trabajo y caducidad. {keep00083}Abrir captura a tamaño completo{keep00084}.{keep00085}{keep00086}",
+    "body16": "La captura muestra las restricciones de la clave de API, no el diálogo posterior de la clave secreta S3. {keep00111} permite ver otra vez el ID, pero sustituye la clave secreta por {keep00112}. Activar dos veces la misma clave devuelve **S3 credentials already exist for this API key. Delete and recreate to regenerate.** Si pierdes la clave secreta, crea otra clave de API y otro par S3. Actualiza clientes y revoca la antigua. La revocación es irreversible y rechaza la clave y su par S3. No borra archivos guardados.",
+    "body18": "## Pasos: introduce los ajustes de conexión",
+    "body20": "| Campo del cliente | Valor de dosya |\n| --- | --- |\n| Punto de conexión S3 compatible / URL del servicio | {keep00033} |\n| Región | {keep00034} |\n| Firma / autenticación | AWS Signature Version 4 |\n| Clave de acceso | ID de acceso {keep00035} generado |\n| Clave secreta | Clave secreta S3 asociada, nunca la clave de API {keep00036} |\n| Direccionamiento | Por ruta ({keep00037} en AWS SDK para JavaScript) |\n| Contenedor | ID exacto del espacio de trabajo de Integraciones → S3, como {keep00038} |",
+    "body22": "No pongas el contenedor en el servidor. El objeto con clave {keep00039} está en {keep00040} y aparece como {keep00041} dentro de {keep00042} en Archivos. S3 no añade la colección {keep00043} de WebDAV. {keep00044} sería una carpeta normal. Copia los ID exactos aunque cambie el nombre del espacio de trabajo.",
+    "body24": "Una clave limitada a carpeta conserva el ID de contenedor del espacio de trabajo, pero resuelve cada clave de objeto **desde su carpeta de referencia**. Si esta es {keep00045}, {keep00046} accede a {keep00047}. No antepongas otra vez {keep00048}. Se combinan los límites de pertenencia y clave: esta no accede a una rama más amplia que la del miembro, a otro espacio fijado ni a una carpeta de referencia en la papelera. Se excluyen elementos ocultos al propietario de la clave o su rol, salvo que el rol tenga **hide_files**, que permite verlos. La clave no evita esas reglas de visibilidad por sí sola.",
+    "body26": "## Pasos: demuestra una transferencia de prueba",
+    "body28": "1. Lista el contenedor elegido, mejor por su ID directo. El descubrimiento puede filtrar espacios de trabajo permitidos. Descubrirlo no demuestra permiso para subir.\n2. Elige un nombre de muestra nuevo bajo un prefijo prescindible autorizado, como {keep00049}. Sube bytes inocuos y espera el resultado del cliente. Una ruta nueva anidada puede crear carpetas si tu rol permite crearlas.\n3. Actualiza {keep00113} en dosya. Comprueba ruta real del espacio o carpeta de referencia, nombre y tamaño en bytes. Descarga esa clave exacta a otro archivo local y compara contenido o SHA-256 calculado en local.\n4. Decide qué hacer con {keep00050}: conservarlo para inspección o borrar ese objeto exacto desde el cliente. Para retirar la conexión de prueba, pulsa {keep00114} en su fila dedicada de {keep00115}. Borrar solo el perfil local conserva muestra y clave en la nube.",
+    "body30": "PutObject devuelve HTTP 200 con ETag tras guardar. GET devuelve bytes o un intervalo. El listado es XML con hasta 1.000 entradas por página. Sigue los tokens de continuación. ETag no es una huella universal de archivo: los objetos multiparte usan ETag multiparte. No se crea una URL pública para compartir. Usa las funciones de compartir de dosya si el destinatario necesita acceso sin tus credenciales.",
+    "body32": "## Operaciones admitidas y consecuencias",
+    "body34": "El enrutador admite listar contenedores y objetos, HEAD, subir, descargar, copiar, borrar, borrar por lotes, marcadores de directorio y subida multiparte: iniciar, subir parte, copiar parte, listar, completar y abortar. El borrado por lotes admite hasta 1.000 claves con errores por clave. Los números de parte van de 1 a 10.000 y cada parte admite un máximo de 5 GiB. Tus límites de objeto y almacenamiento pueden ser mucho menores. Si falla una subida multiparte, puede quedar abierta. Usa abortar en el cliente sin suponer que cancelar en local borró las partes.",
+    "body36": "Los contenedores son espacios de trabajo existentes. CreateBucket sobre uno accesible puede devolver 200 por compatibilidad, pero no crea un espacio. No se admiten borrar contenedores, IAM/ACL de AWS, reglas de ciclo de vida, CORS configurable, replicación, versiones S3 de AWS ni Object Lock, retención o retención legal. Escribir configuraciones devuelve 501 **NotImplemented**. Algunas lecturas devuelven configuración vacía o un error de ausencia concreto. No uses este punto de conexión con software que exija inmutabilidad S3 o garantías de retención legal.",
+    "body38": "Sobrescribir una ruta crea otra **versión de archivo de dosya**, no un ID de versión AWS. El historial del espacio de trabajo admite 10 por defecto. Un máximo positivo configurado depura el exceso y las versiones antiguas de propietarios gratuitos se revisan para depurarlas a los siete días. Conserva los originales para poder recuperarlos. Borrar un objeto apto devuelve 204 aunque ya no exista. El archivo existente va a la papelera y se revocan sus enlaces para compartir. La papelera ocupa almacenamiento hasta purgarse, con retención según el plan efectivo del propietario: siete días en gratuito y 30 en los demás. Reconectar no recupera bytes purgados ni credenciales revocadas.",
+    "body40": "## Solución de problemas",
+    "body42": "| Resultado | Comprobación o acción |\n| --- | --- |\n| {keep00051} / {keep00052} | Confirma el ID de acceso S3. Se rechazan claves caducadas, revocadas o inválidas. |\n| {keep00053} / {keep00054} | Revisa la clave secreta asociada y punto de conexión y ruta exactos firmados. Descarta la solicitud antigua y deja que el cliente firme otra. |\n| {keep00055} / {keep00056} | Crea una clave cuyos protocolos incluyan S3. |\n| {keep00057} | Usa el ID de contenedor copiado que coincida con el espacio fijado en la clave. |\n| {keep00058} | El propietario o administrador debe revisar el acceso S3 del rol. |\n| {keep00059}, {keep00060} o {keep00061} | Ajusta la operación a permisos del rol y estado del destino. |\n| {keep00062} o {keep00063} | Revisa tamaño máximo de archivo, almacenamiento del espacio de trabajo y límites explícitos de clave y rol. |\n| 429 XML {keep00064} | Los límites de uso de clave o rol rechazaron la solicitud o transferencia. Lee su campo Message y respeta Retry-After si se facilita. Reduce paralelismo si se rechazó por concurrencia. Una cuota de bytes necesita reiniciarse o un cambio autorizado del límite. |\n| 429 JSON {keep00065} | Se alcanzó el límite independiente de acceso: 600 solicitudes/minuto por usuario o 1.200 por IP. Espera Retry-After, reduce frecuencia y escalona tareas del mismo usuario o IP. |",
+    "body44": "La autenticación precede a los controles de protocolo, condiciones de clave, uso, espacio de trabajo fijado, miembro, carpeta de referencia y rol. Corregir un rechazo puede revelar otro. No amplíes una clave restringida para ocultar el fallo de otra operación.",
+    "body46": "## Resultado esperado",
+    "body48": "El cliente accede al contenedor del espacio de trabajo copiado con solicitudes SigV4 por ruta. El destino de la muestra está visible en Archivos y los bytes descargados aparte coinciden con el original. Guardar un nombre de conexión o iniciar sesión sin comprobarlo deja la configuración incompleta.",
+    "body50": "## Guías relacionadas",
+    "body52": "- [Ejecuta la muestra de AWS CLI con un perfil aislado]({keep00087})\n- [Resuelve errores de firma y hora de solicitud]({keep00088})\n- [Restringe los protocolos de una clave]({keep00089})\n"
+  },
+  "terms": [
+    {
+      "en": "legal hold (S3)",
+      "es": "retención legal",
+      "pos": "noun f",
+      "where": "AWS S3 legal-hold immutability concept, unsupported by dosya S3 gateway; distinct from workspace folder locks and ordinary Trash/version retention.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-derived describes code provenance, remote writes are server writes rather than rclone conexión remota; scope is verification coverage."
+    },
+    "body36": {
+      "term": "S3 retention/legal hold refer to AWS immutability semantics, outside WordPress backup conservación scope."
+    },
+    "body38": {
+      "term": "Trash/version retention is outside WordPress backup conservación scope."
+    },
+    "body12": {
+      "term": "Pin is fix API-key reach to a workspace, not a group-item acceso."
+    },
+    "body30": {
+      "decimal": "1.000 is Spanish thousands for source1,000, not a decimal."
+    },
+    "body34": {
+      "decimal": "1.000 and10.000 are Spanish thousands separators for1000/10000, not decimals."
+    },
+    "body42": {
+      "decimal": "1.200 is Spanish thousands for1200, not a decimal.",
+      "term": "Match operation means ajustar operation/role, not a text-editor coincidencia."
+    },
+    "body44": {
+      "term": "Pin means workspace restriction on API key, not group-item acceso."
+    }
+  }
+}

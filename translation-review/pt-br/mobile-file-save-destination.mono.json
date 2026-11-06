@@ -1,0 +1,98 @@
+{
+  "title": {
+    "text": "Salve um arquivo na pasta escolhida no celular",
+    "changed": true,
+    "why": "Usa uma instrução direta e evita sugerir que o arquivo de origem já está no celular."
+  },
+  "summary": {
+    "text": "Salve um arquivo do dosya no destino correto conforme tipo e plataforma. Entenda o limite de 64 MiB para gravação direta no Android e os estados de cancelamento.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Código revisado localmente em 2026-10-14: apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/files/saveToDevice.ts, apps/mobile/src/files/downloadModel.ts, apps/mobile/src/files/downloadControl.ts. O comportamento em produção não foi testado. Esta revisão aguarda publicação. Rótulo do rodapé conferido em 2026-10-23: apps/mobile/src/viewer/ViewerActions.tsx:61 usa ringLabel de apps/mobile/src/files/downloadModel.ts:171. A ação em repouso é Baixar, diferente da alternativa Salvar da prévia de vídeo. Comportamento inalterado.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "celular arquivo salvar destino",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "Detalhes de operações com arquivos no celular",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "Ajuda do dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "armazenamento em nuvem",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Fluxo de trabalho de salvamento no celular: progresso do download, gravação concluída em Gallery ou pasta do Android, envio ao painel do sistema para arquivos que não são mídia no iOS ou no Android acima de 64 MiB e conferência externa.",
+    "changed": false
+  },
+  "body0": {
+    "text": "A ação **Baixar** do visualizador baixa primeiro o arquivo completo para o cache do dosya. Depois, escolhe um destino no dispositivo conforme o tipo, a plataforma e o tamanho do arquivo.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14.webp\" alt=\"Fluxo de trabalho de salvamento no celular: progresso do download, gravação concluída em Gallery ou pasta do Android, envio ao painel do sistema para arquivos que não são mídia no iOS ou no Android acima de 64 MiB e conferência externa.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Fluxo de trabalho de salvamento no celular: inicie **Download**, siga o caminho da plataforma, diferencie a gravação concluída em Gallery ou pasta do Android do envio ao painel do sistema e confira a cópia externa. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-file-save-destination-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "Fotos e vídeos vão para a biblioteca de mídia nas duas plataformas. Outros arquivos de até 64 MiB usam o seletor de pastas do Android. Arquivos maiores no Android e arquivos que não são mídia no iOS usam o painel de compartilhamento do sistema.",
+    "changed": false
+  },
+  "body6": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body8": {
+    "text": "1. Abra o arquivo e confira nome, tamanho, tipo e indicador de bloqueio.\n2. Toque em **Baixar** na linha de ações. Arquivos apenas para visualização mantêm esse controle desativado.\n3. Acompanhe o círculo nas fases de preparo, download e salvamento. Toque no círculo ativo para reabrir o progresso, sem iniciar outra transferência.\n4. Para imagens ou vídeos, permita o acesso à biblioteca de fotos e procure em Fotos ou Galeria.\n5. Para outro arquivo, escolha a pasta do Android, se oferecida, ou **Save to Files** ou outro destino no painel do iOS/sistema.\n6. Confira os salvamentos concluídos fora do dosya. Se aparecer **Escolha onde salvar**, conclua o painel do sistema antes de conferir o destino.",
+    "changed": true,
+    "why": "Usa uma construção mais natural para o acesso limitado à visualização."
+  },
+  "body10": {
+    "text": "### O limite de 64 MiB no Android",
+    "changed": false
+  },
+  "body12": {
+    "text": "A gravação pelo Storage Access Framework do Android exige manter uma representação base64 na memória JavaScript. Para evitar uma falha por falta de memória, arquivos acima de 64 × 1024 × 1024 bytes pulam a gravação direta em pasta e abrem o painel de compartilhamento com transmissão em fluxo com **É grande demais para salvar diretamente. Escolha onde colocá-lo.**",
+    "changed": true,
+    "why": "Explicita de forma mais natural o uso da transmissão em fluxo."
+  },
+  "body14": {
+    "text": "No salvamento direto do Android, cancelar o seletor de pastas retorna **Sem pasta escolhida.** e limpa a linha da transferência. Ao salvar mídia, negar permissão retorna **O dosya precisa de permissão para adicionar fotos à sua galeria.**",
+    "changed": false
+  },
+  "body16": {
+    "text": "### Controles da transferência",
+    "changed": false
+  },
+  "body18": {
+    "text": "Cancelar durante o download dos bytes interrompe a tarefa registrada. Toque no controle em estado de erro para reiniciar a transferência. O estado concluído aparece por pouco tempo e dá lugar à ação normal **Baixar**. Um arquivo sem restrições já em cache pode dispensar outra busca pela rede.",
+    "changed": true,
+    "why": "Faz a interação se referir ao controle e melhora a descrição da mudança de estado."
+  },
+  "body20": {
+    "text": "A cópia exportada é independente do item no espaço de trabalho. Renomeá-la, editá-la ou excluí-la no dispositivo não atualiza o dosya. Mover o arquivo na nuvem para a lixeira não remove a cópia exportada.",
+    "changed": false
+  },
+  "body22": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body24": {
+    "text": "A mídia selecionada chega à galeria, ou um arquivo no Android de até 64 MiB chega à pasta escolhida. Para arquivos que não são mídia no iOS e arquivos acima de 64 MiB no Android, o dosya só confirma o envio ao painel do sistema. Confira a conclusão no destino externo. O original na nuvem fica inalterado e disponível conforme as permissões do espaço de trabalho.",
+    "changed": false
+  },
+  "body26": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body28": {
+    "text": "- [Navegar pelos arquivos no celular](/files/mobile-browse-files)\n- [Baixar um arquivo no celular](/files/mobile-download-file)\n",
+    "changed": false
+  }
+}

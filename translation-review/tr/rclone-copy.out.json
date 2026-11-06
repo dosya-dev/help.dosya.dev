@@ -1,0 +1,196 @@
+{
+  "target": "tr",
+  "translationReviewedAt": "2026-10-22",
+  "results": {
+    "title": "WebDAV üzerinden rclone ile dosya kopyalayın",
+    "summary": "Çalışma alanı API anahtarıyla rclone WebDAV kurun, örnek kopyalamayı önizleyip yüklemeleri doğrulayın. Kök yollarını ve değiştirme sınırlarını öğrenin.",
+    "verification": "2026-10-14 kaynak incelemesi: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}. Resmî dış kaynaklar: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/{keep00014}. 2026-10-11 doğrulaması korundu: resmî rclone 1.75.2 macOS ARM64 sağlama toplamı ve yerel kurulum, HTTPS ile yalıtılmış güncel kaynak test ortamı, altı kök koleksiyon, gerçek 56 baytlık yükleme ve yalnızca buluttaki dosyanın korunması, kaynak baytlarıyla eşleşen ayrı indirme, önizlemede sıfır çıkış/değişiklik yok. Görseller bu örneği korur. Kaynaktan incelenen sınır/değiştirme kuralları eklendi. Sync silmesi ve üretim doğrulanmadı. İnceleme düzeltmesi: GET başına kullanım yuvası edinimi {keep00015} içinde, paralel dosyalar ve dosya başına aralık akışları https://rclone.org/docs/#multi-thread-streams-int ve #multi-thread-cutoff-sizesuffix ile kontrol edildi. Seri indirme komutunun bayrak ayrıştırması ve içeriği üretim bağlantısında değil, geçici yerel test ortamında doğrulandı.",
+    "keyword0": "rclone WebDAV kurulumu",
+    "keyword1": "rclone kopyalama",
+    "keyword2": "dosya.dev bağlantısı",
+    "keyword3": "WebDAV API anahtarı",
+    "keyword4": "All koleksiyonu",
+    "keyword5": "önizleme",
+    "keyword6": "bulut depolamaya yükleme",
+    "alt10": "WebDAV protokolü seçili, rclone help samples çalışma alanına sabitlenmiş örnek rclone API anahtarı formu.",
+    "alt11": "Örnek alanın tam bağlama adresi ve hesap e-postası/API anahtarı bilgileriyle WebDAV entegrasyon sayfası.",
+    "alt12": "rclone erişim bilgilerini gizleyerek WebDAV bağlantısını ve altı dosya.dev kök koleksiyonunu gösteren gerçek Terminal çıktısı.",
+    "alt13": "56 baytlık örneğin dry-run ayarı nedeniyle kopyalanmadığını açıkça belirten gerçek rclone önizleme çıktısı.",
+    "alt14": "Sıfır çıkışla tamamlanan, yüklenen örneği ve önceden yalnızca bulutta bulunan dosyayı listeleyen gerçek rclone copy.",
+    "alt15": "56 baytlık yüklenen örnek ve korunan existing-remote-only.txt ile rclone-checks içindeki dosya.dev Dosyalar.",
+    "alt16": "Alan test klasöründen sample-download içine iki aktarımla ve sıfır çıkışla tamamlanan gerçek rclone indirmesi.",
+    "body0": "**WebDAV**, alanınızdan kopyalanan HTTPS adresi, hesap e-postanız ve API anahtarıyla rclone bağlantısı oluşturun. Normal alan bağlantısında ilk örneği {keep00155} veya alt klasörüne gönderin. {keep00021} ile önizleyin, {keep00022} çalıştırın. Sonra hedefi ve ayrı indirilen kopyayı kontrol edin.",
+    "body2": "## Başlamadan önce",
+    "body4": "- İşletim sisteminize uygun rclone sürümünü [resmî indirme sayfasından]({keep00139}) kurun. Terminalde {keep00023} çalıştığını doğrulayın. Bu akış macOS üzerinde 1.75.2 ile kontrol edildi. İstemler sürüme göre değişebilir.\n- dosya.dev üzerinde oturum açıp amaçlanan alanı seçin. Rolünüz WebDAV ve kullanacağınız işlemlere izin vermelidir.\n- {keep00024} adlı yerel klasöre zararsız, boş olmayan, benzersiz adlı tek örnek koyun. Aslını tutun. Komutları bu klasörün bulunduğu dizinden çalıştırın veya gerçek kaynak yolunuzu kullanın.\n- Ayrı test hedefi seçin. Rehber mevcut {keep00025} alan klasörünü kullanır. Gerekirse {keep00156} içinde oluşturun.\n- Bu akış normal alan dosyalarına erişir. Vault ayrı akış kullanır.",
+    "body6": "## Adımlar: anahtarı ve adresi hazırlayın",
+    "body8": "1. **Profil → API anahtarları altında özel anahtar oluşturun.** **rclone on this Mac** gibi tanınabilir etiket verin. Yükleme akışı için {keep00157} seçin. Bu izin hesabınızın erişebildiği yerde taşıma ve silmeye de izin verir. Listeleme ve indirmeye **Salt okunur** yeterlidir. {keep00158} klasörlere göz atamaz.\n2. **Erişimini sınırlayın.** {keep00159} açın, {keep00161} altında {keep00160} seçip **WebDAV** işaretleyin. Amaçlanan {keep00162} seçin. Anahtarı üretmeden önce diğer sınırları inceleyin.",
+    "body10": "{keep00062}\n  {keep00063}{keep00064}{keep00065}\n  {keep00066}Bu WebDAV bağlantısı için {keep00067}WebDAV{keep00068} ve amaçlanan alanı seçin. İzin, protokol ve alan kısıtlamaları ayrı ayarlardır. {keep00069}Ekran görüntüsünü tam boyutta açın{keep00070}.{keep00071}\n{keep00072}",
+    "body12": "3. **Tam anahtarı özel olarak saklayın.** {keep00163} seçip sonuç penceresini kapatmadan kopyalayın. rclone parola istemine gireceksiniz. Etiket veya kayıtlı önek istemcinin kimliğini doğrulayamaz. [API anahtarı yönetimine]({keep00140}) bakın.\n4. **Alanın WebDAV adresini kopyalayın.** **Entegrasyonlar → WebDAV** açıp {keep00164} altındaki tam URL adresini alın. Bağlama yolunu, kodlanmış boşlukları ve sondaki eğik çizgiyi de alın.",
+    "body14": "{keep00073}\n  {keep00074}{keep00075}{keep00076}\n  {keep00077}Geçerli alanın {keep00078}Entegrasyonlar → WebDAV{keep00079} adresini kopyalayın. Kullanıcı adınız hesap e-postası, parolanız API anahtarıdır. {keep00080}Ekran görüntüsünü tam boyutta açın{keep00081}.{keep00082}\n{keep00083}",
+    "body16": "## Adımlar: bağlantıyı ayarlayın",
+    "body18": "1. **Kurulum sihirbazını başlatın.** {keep00026} çalıştırın, **New remote** seçip {keep00027} adını verin. Ad varsa yenisini seçin ve aşağıdaki komutlarda tutarlı kullanın.\n2. **Arka uç ve erişim bilgilerini seçin.** Ekran görüntüsünden sağlayıcı numarası kopyalamak yerine metin değerlerini yazın. Numaralar değişebilir. [rclone WebDAV kurulumu]({keep00141}) için şu değerleri kullanın:",
+    "body20": "| İstem | Girilecek değer |\n| --- | --- |\n| Storage | {keep00028} |\n| URL | Kopyaladığınız tam dosya.dev HTTPS bağlama adresi |\n| Vendor | {keep00029} |\n| User | API anahtarının ait olduğu hesabın e-postası |\n| Password | Kendi parolanızı girme seçimini yapıp tam API anahtarını girin ve doğrulayın |\n| Bearer token | Boş bırakın |\n| Edit advanced config? | İlk bağlantı için hayır |\n| Keep this remote? | Evet, ardından sihirbazdan çıkın |",
+    "body22": "Gizli parola istemlerini kullanın. Oluşan ayar dosyasını özel tutun. rclone parolayı geri çözülebilir biçimde gizler, dosyayı şifreli gizli bilgi kasası olarak korumaz. [rclone gizleme açıklamasına]({keep00142}) bakın. Anahtarı komut bağımsız değişkenine, paylaşılan ayar parçasına veya ekran görüntüsüne koymayın.",
+    "body24": "3. **Bağlantı ve klasör listesini kontrol edin.** Çalıştırın:\n{keep00016}",
+    "body26": "Normal alan bağlantısında {keep00165}, {keep00166}, {keep00167}, {keep00168}, {keep00169} ve {keep00170} beklenir. İki nokta bağlantı adını yolundan ayırır. Klasör kısıtlı anahtarın kökü farklıdır. Aşağıdaki sınırlara bakın.",
+    "body28": "{keep00084}\n  {keep00085}{keep00086}{keep00087}\n  {keep00088}Gerçek istemci altı koleksiyon listeler. Tanılama görüntüsü kullanıcı adı ve parolayı gizleyen {keep00089}rclone config redacted{keep00090} kullanır. Yerel örnek URL yerine kopyaladığınız dosya.dev HTTPS adresini koyun. {keep00091}Ekran görüntüsünü tam boyutta açın{keep00092}.{keep00093}\n{keep00094}",
+    "body30": "## Adımlar: örneği önizleyip kopyalayın",
+    "body32": "1. **İki yolu kontrol edin.** Yerel {keep00030} klasörü terminalin geçerli dizininde bulunmalıdır. {keep00031}, yazılabilir {keep00171} koleksiyonu altındaki {keep00032} klasörüdür. Boşluk içeren yolu tırnak içine alın.\n2. **İşlemi önizleyin.** Çalıştırın:\n{keep00017}",
+    "body34": "Dosya adlarını ve yönü inceleyin. Önizleme planlanan toplamı veya %100 ilerleme gösterebilir. **Skipped copy as --dry-run is set** mesajını arayın. Bu önizlemedir, dosyanın ulaştığının kanıtı değildir.",
+    "body36": "{keep00095}\n  {keep00096}{keep00097}{keep00098}\n  {keep00099}{keep00100}Skipped copy as --dry-run is set{keep00101} önizlemeyi belirtir. Örnek planda listelenir ama bu komutla yüklenmemiştir. {keep00102}Ekran görüntüsünü tam boyutta açın{keep00103}.{keep00104}\n{keep00105}",
+    "body38": "3. **Kopyalamayı çalıştırın.** Yollar ve önizleme doğruysa {keep00033} kaldırın:\n{keep00018}",
+    "body40": "Komutun bitmesini bekleyip hataları inceleyin. {keep00034} eşleşen hedef dosya adlarını güncelleyebilir ama diğer hedef dosyalarını silmez. {keep00035} içindeki dosyaları seçilen hedefe koyar, oraya bir {keep00036} klasörü daha eklemez. [rclone copy kaynağı]({keep00143}) bu davranışı açıklar.",
+    "body42": "{keep00106}\n  {keep00107}{keep00108}{keep00109}\n  {keep00110}Tamamlanan örnek kopyadan sonra hedef listelenir. {keep00111}existing-remote-only.txt{keep00112} yeni örneğin yanında durur. {keep00113}Ekran görüntüsünü tam boyutta açın{keep00114}.{keep00115}\n{keep00116}",
+    "body44": "4. **dosya.dev üzerinde doğrulayın.** Aynı alanda **Dosyalar → rclone-checks** açıp gerekirse yenileyin. Örneğin adını ve boyutunu doğrulayın. WebDAV {keep00172} koleksiyonu Dosyalar içindeki normal alan ağacına karşılık gelir.",
+    "body46": "{keep00117}\n  {keep00118}{keep00119}{keep00120}\n  {keep00121}Örnek, amaçlanan alan klasöründe 56 baytlık {keep00122}rclone-upload-check.txt{keep00123} olarak görünür. Mevcut bulut dosyası yanında kalır. {keep00124}Ekran görüntüsünü tam boyutta açın{keep00125}.{keep00126}\n{keep00127}",
+    "body48": "5. **Ayrı indirilen kopyayı kontrol edin.** Yeni, boş yerel klasör seçip buluttan oraya kopyalayın:\n{keep00019}",
+    "body50": "Bu yön bulut klasöründeki dosyaları indirir. İndirdiğiniz örneği açıp beklediğiniz dosya olduğunu doğrulayın. Kontrol ederken asıl kaynağı tutun.",
+    "body52": "{keep00128}\n  {keep00129}{keep00130}{keep00131}\n  {keep00132}Kaynak artık bulut klasörü, hedef ayrı yerel dizindir. Örnek, {keep00133}rclone-checks{keep00134} içindeki iki dosyayı indirir. {keep00135}Ekran görüntüsünü tam boyutta açın{keep00136}.{keep00137}\n{keep00138}",
+    "body54": "## Beklenen sonuç",
+    "body56": "Amaçlanan örnek rclone hedef listesinde ve dosya.dev {keep00173} sayfasında görünür. Kaynakta olmayan mevcut hedef dosyaları {keep00037} sonrası kalır. İndirdiğiniz örnek aslıyla eşleşir.",
+    "body58": "## Sınırlar ve başka işlem seçimi",
+    "body60": "- **Copy ve sync farklı etki yapar.** {keep00038}, gerektiğinde silme dahil hedefi kaynakla aynı yapar. Seçmeden önce önizleyip yönü ve hedefi inceleyin. Rehber {keep00039} kullanır. Tam kopya çalıştırmadan [sync kaynağına]({keep00144}) bakın.\n- **Normal kök bir koleksiyon dizinidir.** {keep00174} veya alt klasörüne yükleyin. Bağlantı kökü ve {keep00175}, {keep00176}, {keep00177}, {keep00178}, {keep00179} salt okunur görünümlerdir.\n- **Klasör kısıtlı kökler farklıdır.** Sabitlenen anahtarda izinli klasörün alt öğeleri doğrudan görünür, {keep00180} koleksiyonu yoktur. {keep00040} önekini körü körüne eklemeyin. [WebDAV klasör kısıtlarına]({keep00145}) bakın.\n- **Üstveri desteği değişir.** {keep00041} sağlayıcısıyla rclone düz WebDAV kullanır. Tam sağlama toplamı/değişiklik zamanı karşılaştırmaları yoktur. dosya.dev dosya tarihlerini, ETag ve varsa kayıtlı SHA-256 özelliğini sunar. Ancak arka ucun bunları tam içerik kontrolünde kullandığı anlamına gelmez. Tekrar aktarım kararlarına güvenmeden indirilen örneği karşılaştırın.\n- **Diğer arka uçların ayarları farklıdır.** dosya.dev **Entegrasyonlar → rclone** sayfası yerleşik arka uç kurulumunu anlatır. Rehber {keep00042} seçer. {keep00043}, S3 veya SFTP bağlantısı farklı erişim bilgisi/ayar ve yollar kullanır.\n- **Kopya komutu kendini zamanlamaz.** Otomatik işler, sürücü bağlama ve çift yönlü senkronizasyon ayrıca ayarlanır. Bu akış masaüstü klasör senkronizasyonu eşlemesi kurmaz.",
+    "body62": "## Çalışma alanı kuralları, sınırlar ve değiştirmeler",
+    "body64": "Anahtar üyeliğinizde olmayan izinleri veremez. Listeleme dosya erişimi, indirme ayrıca indirme izni gerektirir. Yükleme ve klasör oluşturma ayrı rol izinleri gerektirir. Anahtar ve rol **WebDAV** protokolüne izin vermelidir. Alan sabitlemesiyle başka alana erişilemez. Klasör sabitlemesi bağlantıyı o alt ağaçla sınırlar. Normal rol izni olsa da kilitli dosya veya üst klasör HTTP **423 Locked** döndürebilir.",
+    "body66": "Klasör kısıtlı bağlantıda önce {keep00044} kullanın. {keep00045} bu kökün alt öğesiyse {keep00047} olmadan {keep00046} yolunu kullanın. Doğrudan test klasörüne köklenen anahtar içeriğe {keep00048} ile erişir. Normal bağlantıdaki akıllı koleksiyonlar sanal görünümdür. Köklerini yazılabilir dosya sistemi olarak senkronize etmeyin.",
+    "body68": "Aktarılan dosya seçilen gerçek klasörde zaten varsa, mevcut içeriği **o dosyanın yeni sürümüyle** değiştirir. Eski sürümler depolama alanı kullanır ve geçmiş sınırlarına tabidir. Alan sınırı varsayılan **10 sürümdür**. Sıfır veya negatif değer sayı sınırını kaldırır. Ücretsiz plan sahiplerinin eski sürümleri {keep00181} sonra da temizlenebilir, en yenisi kalır. Copy yalnızca buluttaki öğeler için tam kopyadan güvenlidir ama eşleşen adların dokunulmadan kalmasını garanti etmez.",
+    "body70": "Uzantı kuralları, alanın en büyük dosya boyutu, erişim bilgisi/rol boyut sınırları ve boş depolama alanı WebDAV için geçerlidir. İstek {keep00049} taşımalıdır. Boyutu bilinmeyen akış deneyen istemci kullanılabilir yükleme yerine **Content-Length header is required** alabilir. İndirmeler günlük dışa aktarım kotası da kullanır. Yerleşik ücretsiz plan yedek sınırı **günde 100 GiB**. Etkin plan kataloğu veya belirlenen anahtar/rol sınırları farklı üst sınır getirebilir. WebDAV trafiğine planın çağrı/eşzamanlılık sınırları uygulanmasa da belirlenen istek ve aktarım eşzamanlılık kısıtları sürer.",
+    "body72": "rclone varsayılan **4 dosyayı paralel** aktarır. {keep00050} dosya sayısını azaltır ama tek başına büyük indirmeyi sıraya koymaz. Varsayılan **256 MiB** çoklu iş parçacığı eşiği üzerindeki buluttan yerele dosyalarda istemci **bir dosya için 4 aralık akışı** açabilir. dosya.dev her akış GET isteğine aktarım yuvası ayırır. Tek dosya bir yuvalı anahtar/rol sınırını aşabilir. Kontrollü indirme tekrarı için dosya içi çoklu iş parçacığını da kapatın:\n{keep00020}",
+    "body74": "[rclone paralel dosya ayarına]({keep00146}) ve [dosya başına akış ayarına]({keep00147}) bakın. Bunlar eşzamanlı indirmeyi azaltır, istek sıklığı veya dışa aktarım sınırını aşmaz. Kullanım politikası sağlıyorsa HTTP **429** yeniden deneme ipucu içerir. Doğrulama için buluttaki dosyayı yeniden okumak daha fazla dışa aktarım kotası kullanır. Örneği küçük tutun.",
+    "body76": "Kopya sonrası komutun çıkış durumunu hemen kontrol edin: POSIX kabuğunda {keep00051}, PowerShell üzerinde {keep00052}. **0** komut hatası kalmadığını belirtir. Aktarım gerekmemiş de olabilir. Sıfır dışı durumda zamanlanmış işi tamamlanmış saymadan hata kaydı incelenmelidir. [rclone çıkış kodlarına]({keep00148}) ve [aktarım denetimlerine]({keep00149}) bakın.",
+    "body78": "## Sorun giderme",
+    "body80": "**Komut bulunamadı.** Resmî kurulum yönergeleriyle çalıştırılabilir dosyanın kurulumunu ve PATH değerini kontrol edin. PATH değiştiyse yeni terminal açın.",
+    "body82": "**Bilinmeyen bağlantı veya ayar dosyası bulunamadı.** Komutu çalıştıran aynı hesap/ortamda {keep00053} ve {keep00054} çalıştırın. Seçili adı, iki noktayı ve özel {keep00055} yolunu kontrol edin. Başka kabuk, zamanlanmış iş veya kapsayıcı farklı ayar kullanabilir.",
+    "body84": "**Kaynak dizin bulunamadı.** Terminalin geçerli dizinini ve yerel klasör yolunu doğrulayın. {keep00056} gibi göreli yol geçerli dizine göre çözülür. Boşluklu yolları tırnak içine alın.",
+    "body86": "**Yetkisiz veya tekrarlanan kimlik doğrulama hatası.** Sihirbazın parola isteminde anahtar sahibinin e-postasını ve tam API anahtarını kullanın. Geçerlilik süresini/geçersiz kılınmayı kontrol edin. Anahtar değiştiyse bağlantıyı güncelleyin. Ham anahtarı ayardaki {keep00057} alanına yapıştırmak parola istemini tamamlamakla aynı değildir.",
+    "body88": "**Yasak veya yükleme reddi.** **This API key is not permitted to use WebDAV**, **This role is not permitted to use WebDAV**, **Upload not allowed** ve **API key scope 'read' cannot upload files** farklı engelleri belirtir. Çalışan parolayı değiştirmek yerine ilgili ayarı kontrol edin. Normal bağlantıda akıllı görünüm yerine {keep00182} kullanın. Adres, zamanlama, kullanım ve hedef kısıtları sürer.",
+    "body90": "**Sertifika hatası.** Kopyalanan HTTPS adresi ve amaçlanan sunucuyu kontrol edin. Açıklanamayan üretim hatasını kaldırmak için sertifika kontrolünü kapatmayın. Hatayı desteğe özel olarak iletin.",
+    "body92": "**Önizleme %100 diyor ama dosya yok.** Önizleme aktarımı planladı. İncelenen kopyayı {keep00058} olmadan çalıştırıp gerçek hedefi doğrulayın.",
+    "body94": "Sorun sürerse [özel destek kanalına]({keep00150}) rclone sürümü, arka uç, işlem ve hatayı gönderin. Tanılama bilgilerinden erişim bilgilerini ve özel yolları çıkarın. Gizlenmiş ayarı bile paylaşmadan yeniden kontrol edin.",
+    "body96": "## Sık sorulan sorular",
+    "body98": "### WebDAV yerleşik dosya.dev arka ucuyla aynı mı?",
+    "body100": "Farklı rclone arka uçlarıdır. Rehber {keep00059}, alanın WebDAV adresi ve normal kökte {keep00183} yolunu kullanır.",
+    "body102": "### Copy yalnızca dosya.dev üzerinde olan dosyaları kaldırır mı?",
+    "body104": "{keep00060} diğer hedef dosyalarını yerinde bırakır. Eşleşen dosya adını yine de güncelleyebilir. {keep00061} silme yapar. Bu işlemi ayrıca inceleyin.",
+    "body106": "### All yoksa nereye yüklemeliyim?",
+    "body108": "Anahtar veya alan üyeliğinin klasör kısıtlı olup olmadığını kontrol edin. İzinli klasör köktür, alt öğeleri doğrudan görünür.",
+    "body110": "## İlgili rehberler",
+    "body112": "- [WebDAV ile dosya.dev bağlantısı kurun]({keep00151})\n- [API anahtarlarını yönetin]({keep00152})\n- [Dosya ve klasör yükleyin]({keep00153})\n- [Masaüstü senkronizasyonunu kurun]({keep00154})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "decimal": "1.75.2 is the exact release identifier, not a decimal.",
+      "term": "sync/copy are literal CLI operations in preserved test provenance."
+    },
+    "keyword2": {
+      "term": "Remote means an rclone connection configuration, not the remote side of a sync conflict."
+    },
+    "alt11": {
+      "term": "Alan is çalışma alanı; mount address is a WebDAV bağlama adresi, not mount-drive action; bilgiler refers to the email/API-key credential pair."
+    },
+    "alt12": {
+      "term": "The CLI remote is an rclone connection; credential redaction is described as hiding access information."
+    },
+    "alt14": {
+      "term": "rclone copy is the exact command illustrated, not an app Copy button."
+    },
+    "alt15": {
+      "term": "Remote-only is represented by the literal sample filename existing-remote-only.txt; the caption describes the preserved cloud item."
+    },
+    "alt16": {
+      "term": "Alan test klasörü is the çalışma alanı test folder, not a Vault Space."
+    },
+    "body0": {
+      "term": "Remote is the configured rclone connection. All remains the exact WebDAV collection name."
+    },
+    "body4": {
+      "decimal": "1.75.2 is the exact software version, not a decimal.",
+      "term": "Operations you plan to use means intended operations, not the billing plan."
+    },
+    "body10": {
+      "term": "Alan means çalışma alanı; this WebDAV remote is a named connection configuration."
+    },
+    "body12": {
+      "term": "Alan is çalışma alanı; save means keep the full secret privately, not a Save button; mount address is a WebDAV bağlama adresi."
+    },
+    "body14": {
+      "term": "Geçerli alan is the current çalışma alanı from which the address is copied."
+    },
+    "body16": {
+      "term": "Remote is the named rclone connection, bağlantı."
+    },
+    "body20": {
+      "term": "Leave empty is boş bırakın, not workspace ayrıl; the URL is a protocol bağlama adresi, not a mounted drive action."
+    },
+    "body24": {
+      "term": "Remote and listing refer to the configured connection and its folder tree."
+    },
+    "body26": {
+      "term": "Alan is çalışma alanı; remote name is connection name, not the cloud sync-copy label."
+    },
+    "body28": {
+      "term": "Kullanıcı adı is the CLI authentication username, not workspace member."
+    },
+    "body40": {
+      "term": "copy in the link is the literal rclone command; narrative uses updating and placing file contents."
+    },
+    "body42": {
+      "term": "Remote-only identity is preserved in exact existing-remote-only.txt filename."
+    },
+    "body44": {
+      "term": "Alan is çalışma alanı; Files is copied from the catalog as Dosyalar."
+    },
+    "body46": {
+      "term": "Alan is çalışma alanı; the sample is already uploaded, shown as the existing 56-byte sample in its intended folder."
+    },
+    "body60": {
+      "term": "Remote means configured connection; compound erişim bilgisi is singular for the backend credential pair. All/Documents/etc are immutable protocol collection names."
+    },
+    "body64": {
+      "term": "Alan is çalışma alanı; pin is an access constraint, sabitleme, not a map işaretçi."
+    },
+    "body66": {
+      "term": "Contents means file contents, içerik, not book içindekiler. Mount is the WebDAV connection root, not a local drive action."
+    },
+    "body68": {
+      "term": "Alan sınırı is çalışma alanı version-history cap."
+    },
+    "body70": {
+      "term": "Alan is çalışma alanı in the quota and maximum-file-size context."
+    },
+    "body72": {
+      "term": "Retry is another download attempt, indirme tekrarı, not the Retry button."
+    },
+    "body74": {
+      "term": "Per-file stream setting is dosya başına akış ayarı; stream is the data-stream sense."
+    },
+    "body76": {
+      "term": "Error log is hata kaydı, the application log record sense, not a UI label."
+    },
+    "body86": {
+      "term": "Remote means the rclone connection that stores the replaced API-key credential."
+    },
+    "body90": {
+      "term": "Share with support means privately iletmek; no share link is being created."
+    },
+    "body94": {
+      "term": "Remove means strip secrets from diagnostic text, expressed as çıkarın."
+    },
+    "body100": {
+      "term": "Alan is çalışma alanı in a WebDAV root address."
+    },
+    "body102": {
+      "term": "Copy is the literal CLI command being asked about."
+    },
+    "body104": {
+      "term": "In place means yerinde, not a family-plan slot/kontenjan."
+    },
+    "body108": {
+      "term": "Alan üyeliği is çalışma alanı membership; allowed folder is the remote root."
+    },
+    "body8": {
+      "catalog": "Read only in the article is the profile API-key scope control rendered by profile.label.readOnly (English Read-only); use exact Turkish catalog Salt okunur."
+    }
+  }
+}

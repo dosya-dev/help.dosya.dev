@@ -1,0 +1,212 @@
+{
+  "title": {
+    "text": "dosya.dev CLI ayarlarını inceleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Etkin ayar dosyasını bulun. Anahtarı açığa çıkarmadan API adresi ve çalışma alanını inceleyin. Komuttan önce ortam veya bayrakların önceliğini belirleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde kaynak incelemesi yapıldı. apps/cli/src/commands/config-cmd.ts; apps/cli/src/config.ts; apps/cli/src/resolver.ts; apps/cli/src/commands/auth.ts; apps/cli/tests/integration/config.test.ts; apps/cli/tests/unit/resolver.test.ts; ve apps/cli/README.md üzerinden desteklenen ayar anahtarları, gizleme, dosya konumu, API adresi ve çalışma alanı önceliği, senkronizasyon ayarları ve izin uyarıları doğrulandı. Yalnız yerel kaynak kanıtları kullanıldı. Üretim isteği gönderilmedi.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "dosya config get komutu",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "dosya.dev CLI ayar dosyası yolu",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "DOSYA_API_BASE ortam değişkeni",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "default_workspace ayarı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "CLI ayarları",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Ayar yolu, gizlenmiş değerler, ortam öncelikleri ve zararsız kimlik kontrolü içeren dosya.dev CLI ayar incelemesi.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Yerel ayarlar incelendikten sonra üretim kurulumu ve komut belgelerini doğrulamak için dosya.dev CLI genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Beklenmedik hesap, çalışma alanı veya sunucuyu araştırmadan CLI ayarlarını inceleyin. Güvenli komutlar kayıtlı API anahtarını gizler. Sonraki işlemleri etkileyen API temel adresi, varsayılan çalışma alanı ve senkronizasyon seçeneklerini gösterir.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## Adımlar\n\n```bash\ndosya config path\ndosya config get\ndosya config get --json\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "`XDG_CONFIG_HOME` konumu `$XDG_CONFIG_HOME/dosya/config.json` olarak değiştirmedikçe `config path`, `~/.dosya/config.json` yazdırır. `config get` şu desteklenen değerleri gösterir:",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- `api_base`: REST isteklerinin sunucusu.\n- `default_workspace`: açık bağlam verilmeyen komutların kullandığı çalışma alanı.\n- `sync_delta`: `true`, uygun senkronizasyon değişikliklerinde isteğe bağlı blok düzeyinde fark yüklemeyi açar.\n- `sync_parallel`: eşzamanlı senkronizasyon aktarımları. Varsayılan 8, en fazla 16 olur.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Bağımsız değişkensiz ve JSON biçimleri belirteci asla yazdırmaz. Kayıtlı anahtar varsa `api_key: \"<redacted>\"` döndürür. Tanınmayan ad `Unknown config key: NAME. Available keys: api_base, default_workspace, sync_delta, sync_parallel` hatası verir.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\" alt=\"Ayar yolu, gizlenmiş değerler, ortam öncelikleri ve zararsız kimlik kontrolü içeren dosya.dev CLI ayar incelemesi.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Desteklenen değerleri CLI komutlarıyla inceleyin. Gerçek bağlamı sınamadan ortam ve komut satırı önceliklerini hesaba katın. <a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Gerçek adresi ve erişim bilgisini belirleyin",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Varsayılan API temel adresi `https://api.dosya.dev` olur. Gerçek adresin öncelik sırası:",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "1. İşlem ortamındaki `DOSYA_API_BASE`.\n2. Kayıtlı `api_base` değeri.\n3. Yerleşik üretim varsayılanı.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Erişim bilgisi önceliği farklıdır:",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "1. Komuttaki `--key` veya `-k`.\n2. Ortamdaki `DOSYA_API_KEY`.\n3. Ayar dosyasındaki `api_key`.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "Değerleri yazdırmadan kabuğun kayıtlı ayarların önüne geçip geçmediğini kontrol edin:\n\n```bash\nif test -n \"${DOSYA_API_KEY+x}\"; then echo 'DOSYA_API_KEY is set'; else echo 'DOSYA_API_KEY is not set'; fi\nif test -n \"${DOSYA_API_BASE+x}\"; then printf 'DOSYA_API_BASE=%s\\n' \"$DOSYA_API_BASE\"; else echo 'DOSYA_API_BASE is not set'; fi\ndosya whoami\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "`dosya whoami` gerçek erişim bilgisi testidir. Öncelikli anahtar ve adresin ulaştığı hesap kimliğini yazdırır. Kayıtlı oturum açmanın başarılı olması, farklı ev dizini veya `XDG_CONFIG_HOME` kullanan sonraki kabuğun bu dosyayı okuyacağını kanıtlamaz.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body26": {
+    "text": "## Çalışma alanının nasıl seçildiğini inceleyin\n\n```bash\ndosya config get default_workspace\ndosya ls\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "Normal yol başvurularında `ws_ID:path`, `--workspace` değerinden önceliklidir. O da `default_workspace` değerinden önceliklidir. Varsayılan yalnız sonraki CLI komutlarını etkiler. Tarayıcıdaki etkin alanı değiştirmez. Liste tanıdık değilse `dosya ls --json` içindeki `workspace_id` değerini `dosya workspace list` yanıtındaki kimlikle karşılaştırın.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "## Yalnız desteklenen değerleri değiştirin\n\n```bash\ndosya config set default_workspace ws_REPLACE_ME\ndosya config set api_base https://api.dosya.dev\ndosya config set sync_delta true\ndosya config set sync_parallel 12\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "`config set` mevcut ayar dosyası gerektirir. Yoksa `Not authenticated. Run: dosya auth login` döndürür. Değerler metin olarak yazılır. Bağlam değişince `config get KEY` ve zararsız komut çalıştırın. Makine varsayılanı değişse de hedef sabit kalacaksa dağıtım betiklerinde açık `--workspace` kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "`config set` üzerinden `api_key` elle düzenlemeyin. Bilerek izinli anahtarların dışında tutulur. Kayıtlı doğrulama için `dosya auth login`, sağlanan gizli değer için `DOSYA_API_KEY` kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Yerel ayarlar incelendikten sonra üretim kurulumu ve komut belgelerini doğrulamak için dosya.dev CLI genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Yerel ayarlar eski adres veya komut kullanıyor görünüyorsa kurulu CLI davranışını güncel CLI genel bakışıyla karşılaştırın. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "## Ayar dosyasını koruyun",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "Dosya, kayıtlı API anahtarını düz metin olarak içerir. Unix benzeri sistemde oturum açma, `0700` klasöründe `0600` izinli dosya oluşturur. Yedek, kopya veya arşiv izni gevşetirse CLI yol ve önerilen `chmod 600` düzeltmesiyle uyarır. Windows bu izin kontrolünü kullanmaz.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body42": {
+    "text": "Ham dosyayı destek isteğine eklemeyin. `dosya config get --json`, `dosya whoami --json`, anahtarı çıkarılmış komut satırı, çıkış kodu ve hassas bilgileri temizlenmiş hata çıktısını kullanın. Hata ayıklama günlükleri `DOSYA_API_KEY` veya doğrudan `--key` değeri içermesin.",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "## Uyuşmazlıkları çözün",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "**`config get` ayar dosyası yok diyor.** Mevcut ev dizinini ve `XDG_CONFIG_HOME` kontrol edin. Bu ortam için `dosya auth login` çalıştırın.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body48": {
+    "text": "**Görünen `api_base` üretim ama istek başka sunucuya gidiyor.** Dosyadan öncelikli `DOSYA_API_BASE` kontrol edin.",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "**`whoami` başka hesap gösteriyor.** Komut satırı anahtarını kaldırın veya işlemin aldığı `DOSYA_API_KEY` değerini kontrol edin.",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "**Doğru hesap yanlış çalışma alanını listeliyor.** Kayıtlı varsayılanı değiştirmeden `ws_ID:` yol ön eki ve `--workspace` inceleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body54": {
+    "text": "**`api_base` değişince kimlik doğrulama bozuluyor.** API anahtarı onu veren hizmete aittir. Güvenilir dosya.dev ortamı açıkça başka adres vermediyse `https://api.dosya.dev` geri yükleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body56": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body58": {
+    "text": "Ayar yolu bilinir. Anahtar gizli kalır. `dosya whoami` ve salt okunur listeleme gerçek adresi, hesabı ve çalışma alanını doğrular. Üretim komutlarından önce ortam/komut satırı öncelikleri bilinçli seçilmiş veya kaldırılmıştır.",
+    "changed": false,
+    "why": ""
+  },
+  "body60": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body62": {
+    "text": "- [Belirteci açığa çıkarmadan kimlik doğrulama](/developers/cli-authenticate)\n- [Çalışma alanı seçip doğrulama](/developers/cli-workspace)\n- [CLI ile yükleme ve indirme](/developers/cli-transfer)\n",
+    "changed": false,
+    "why": ""
+  }
+}

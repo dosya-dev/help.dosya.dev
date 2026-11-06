@@ -1,0 +1,172 @@
+{
+  "title": {
+    "text": "Sube y descarga archivos con la CLI de dosya",
+    "changed": true,
+    "why": "Uso el imperativo de tú propio de las instrucciones de ayuda."
+  },
+  "summary": {
+    "text": "Transfiere un archivo de prueba con espacio de trabajo y rutas explícitos. Entiende la reanudación, la concurrencia y la sobrescritura y verifica los datos descargados.",
+    "changed": true,
+    "why": "Completo los artículos de la enumeración."
+  },
+  "verification": {
+    "text": "Código revisado el 2026-10-14. Se verificaron opciones, resolución de rutas, filtrado de subidas, reintentos, umbrales multiparte, reanudación con archivos asociados, descarga por segmentos, renovación de URL, confirmaciones de sobrescritura, verificación ETag, JSON y salidas en apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/commands/download.ts; apps/cli/src/resolver.ts; apps/cli/tests/integration/upload.test.ts; apps/cli/tests/integration/download.test.ts; apps/cli/tests/unit/multipart.test.ts y apps/cli/README.md. Solo se usaron pruebas del repositorio local. No se hizo ninguna solicitud a producción. Corrección de unidades revisada localmente el 22/10/2026 con apps/api/src/pages/api/upload/init.ts y apps/api/src/lib/upload/body-pipeline.ts: el umbral multiparte es de 50 × 1024 × 1024 bytes, por lo que ahora se usa MiB. No se hizo ninguna solicitud a producción.",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "keyword0": {
+    "text": "subir con CLI de dosya",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "keyword1": {
+    "text": "descargar con CLI de dosya",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "keyword2": {
+    "text": "subida reanudable de archivos",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "transferir archivos por línea de comandos",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "subida de archivos",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Archivo de ida y vuelta con la CLI de dosya: espacio de trabajo explícito, resultado de subida, ruta de descarga aparte y comparación de tamaño o integridad.",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "alt9": {
+    "text": "Configuración de dosya en Zapier, independiente de los comandos y la clave de API de la CLI de dosya.",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "body0": {
+    "text": "Empieza con un archivo no confidencial, un espacio de trabajo explícito y rutas locales de origen y descarga distintas. Una subida correcta crea contenido guardado en dosya. Una descarga con `--force` puede sustituir un archivo local. Comprueba la ida y vuelta antes de automatizar los comandos.",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "body2": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "Elige un espacio de trabajo y, si quieres, un ID de carpeta de destino:\n\n```bash\nDOSYA_WORKSPACE_ID='ws_REPLACE_ME'\nDOSYA_FOLDER_ID='fld_REPLACE_ME'\n\nprintf 'Dosya CLI transfer check\\n' > cli-transfer-check.txt\ndosya upload ./cli-transfer-check.txt \\\n  --workspace \"$DOSYA_WORKSPACE_ID\" \\\n  --folder \"$DOSYA_FOLDER_ID\"\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Omite `--folder` para subir a la raíz del espacio de trabajo. Si no hay `--workspace` ni valor predeterminado guardado, se detiene con `Workspace ID required. Use -w <id> or set default: dosya workspace use <id>`. Una ruta local ausente produce `File not found: …`. Se rechaza un directorio sin `--recursive` en vez de aplanarlo sin avisar.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "La CLI lee las reglas de subida actuales del espacio de trabajo antes de transferir si ese punto de conexión está disponible. Las extensiones bloqueadas y los archivos mayores del máximo se rechazan localmente con la regla del servidor. Un total mayor que el almacenamiento libre genera un aviso, pero el servidor decide la cuota final. Tanto el rol como la clave deben permitir subir.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Los archivos de más de **50 MiB** usan subida multiparte. Se reintentan partes individuales y un archivo asociado `<filename>.dosya-upload` guarda la sesión reanudable. Repite el comando tras una interrupción: solo se usa si coinciden el tamaño y la hora de modificación, y se borra al completarse. Los archivos menores usan una solicitud de flujo único, con esperas de 1, 3 y 8 segundos ante fallos reintentables.",
+    "changed": true,
+    "why": "Completo los artículos de la coordinación."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" alt=\"Archivo de ida y vuelta con la CLI de dosya: espacio de trabajo explícito, resultado de subida, ruta de descarga aparte y comparación de tamaño o integridad.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Conserva el archivo original, realiza una subida, descarga con otro nombre y compara antes de ampliar el uso del comando. <a class=\"workflow-map-full\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "body14": {
+    "text": "## Obtén el ID del archivo subido",
+    "changed": true,
+    "why": "Uso el imperativo de tú en el encabezado de instrucciones."
+  },
+  "body16": {
+    "text": "En scripts, usa JSON en vez de analizar el texto de progreso:\n\n```bash\ndosya upload ./cli-transfer-check.txt \\\n  --workspace \"$DOSYA_WORKSPACE_ID\" \\\n  --folder \"$DOSYA_FOLDER_ID\" \\\n  --json > upload-result.json\n\nDOSYA_FILE_ID=$(python3 -c 'import json; print(json.load(open(\"upload-result.json\"))[\"file\"][\"id\"])')\nprintf '%s\\n' \"$DOSYA_FILE_ID\"\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "La respuesta de un archivo contiene `file.id` y `file.name`. Conserva `upload-result.json` solo si necesitas sus metadatos. No contiene la clave de API. Para subir expresamente un sustituto como versión nueva, usa `--version-of` con el ID o la ruta de un archivo existente:\n\n```bash\ndosya upload ./report-v2.pdf --workspace \"$DOSYA_WORKSPACE_ID\" --version-of reports/report.pdf\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Subir una versión cambia la versión actual del archivo guardado. Conserva el origen local hasta que aparezca la nueva en dosya. No uses `--version-of` para crear un archivo aparte.",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "body22": {
+    "text": "## Descarga a otra ruta local",
+    "changed": true,
+    "why": "Uso el imperativo de tú en el encabezado de instrucciones."
+  },
+  "body24": {
+    "text": "Indica el archivo por el ID devuelto o una ruta relativa al espacio de trabajo:\n\n```bash\nmkdir -p ./dosya-transfer-check\ndosya download \"$DOSYA_FILE_ID\" --output ./dosya-transfer-check/received.txt\ncmp ./cli-transfer-check.txt ./dosya-transfer-check/received.txt\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "Si `--output` indica un directorio, se usa dentro el nombre del servidor. Sin esa opción, se usa el directorio actual. Si ya existe el destino, un terminal interactivo pide confirmación. En JSON o sin interacción, se detiene con `already exists. Use --force to overwrite.` `--force` sustituye esa ruta local sin otra confirmación.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "Las descargas usan una conexión con archivos pequeños y hasta **8 conexiones paralelas por defecto** con los grandes. `--connections` admite 1–16. Las descargas segmentadas interrumpidas guardan `<output>.dosya-download`. Repite el comando con el mismo archivo y ruta para continuar los rangos completados. Las URL temporales caducadas se renuevan hasta tres veces.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "Tras transferir, la CLI comprueba el contenido guardado con un ETag de origen reconocido: MD5 normal o el compuesto multiparte de dosya. Omite formatos desconocidos en vez de adivinarlos. `--no-verify` desactiva la comprobación: resérvalo para una incompatibilidad diagnosticada. El tamaño por sí solo no detecta todos los casos de corrupción.",
+    "changed": true,
+    "why": "Uso una expresión natural para el límite de la comprobación por tamaño."
+  },
+  "body32": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Configuración de dosya en Zapier, independiente de los comandos y la clave de API de la CLI de dosya.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La CLI usa su propia clave de API con REST habilitado. Los controles de invitación y configuración de Zapier no configuran transferencias del terminal. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "body34": {
+    "text": "## Transfiere carpetas y varios archivos",
+    "changed": true,
+    "why": "Uso el imperativo de tú en el encabezado de instrucciones."
+  },
+  "body36": {
+    "text": "Sube un directorio con `--recursive`. Por defecto, dosya crea una carpeta superior con su nombre local. Añade `--contents` para colocar solo su contenido en el destino elegido:\n\n```bash\ndosya upload ./project --recursive --workspace \"$DOSYA_WORKSPACE_ID\" --parallel 3\ndosya upload ./project --recursive --contents --workspace \"$DOSYA_WORKSPACE_ID\"\n```",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "body38": {
+    "text": "La concurrencia de subida predeterminada es 3, con un máximo de 16, y se reduce si el espacio de trabajo permite menos subidas simultáneas. Para descargar una carpeta remota, sigue el proceso recursivo específico. Para varios archivos concretos en un archivo comprimido, usa `dosya download --zip FILE... -o bundle.zip`.",
+    "changed": true,
+    "why": "Completo el artículo y la preposición para expresar el límite."
+  },
+  "body40": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "La subida devuelve un ID de archivo concreto en el espacio de trabajo y la carpeta previstos. Descargar ese ID a otra ruta local acaba sin ambigüedad de sobrescritura. `cmp` o la comprobación de integridad confirma que los datos recibidos coinciden con el origen.",
+    "changed": true,
+    "why": "Completo los artículos de la coordinación."
+  },
+  "body44": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "- [Elige el espacio de trabajo correcto de la CLI](/developers/cli-workspace)\n- [Descarga toda una rama de carpetas](/developers/cli-download-folder)\n- [Sube archivos desde la web](/uploading/files-and-folders)\n",
+    "changed": true,
+    "why": "Uso el imperativo de tú en el enlace de ayuda."
+  }
+}

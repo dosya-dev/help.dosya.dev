@@ -1,0 +1,33 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Listez les dossiers et préfixes via S3",
+    "summary": "Listez un espace de travail dosya par préfixe et séparateur /, parcourez chaque page de 1 000 clés et distinguez les objets fichiers des préfixes communs de dossiers.",
+    "verification": "Vérification locale le 14/10/2026 du guide « Listez les dossiers et préfixes via S3 » sur l’implémentation publiée : `{keep00000}`, `{keep00001}`, `{keep00002}`. La version de production reste desservie par `{keep00003}` et les gestionnaires API associés. Aucun comportement non publié n’est décrit.",
+    "keyword0": "s3 lister préfixes",
+    "keyword1": "opérations des clients compatibles S3",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration de stockage cloud",
+    "alt7": "Processus en quatre étapes pour lister les dossiers et préfixes via S3 : utiliser l’ID exact de l’espace de travail comme compartiment, pas son nom d’affichage. Lister avec le séparateur / et au plus 1 000 clés par page. Cibler un préfixe enfant en respectant sa casse et son / final. Suivre les jetons de continuation page par page jusqu’à ce que le champ IsTruncated vaille false.",
+    "alt8": "Référence pour lister les dossiers et préfixes via S3 : présentation de l’accès dosya compatible S3.",
+    "body0": "dosya associe chaque espace de travail à un compartiment S3 nommé par son ID. Les noms de fichiers et dossiers deviennent des clés. Le séparateur / renvoie les fichiers immédiats comme objets et les dossiers immédiats dans {keep00004}.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Ce schéma décrit le processus de listage des dossiers et préfixes via S3 : « Utilisez l’ID exact de l’espace de travail comme compartiment, pas son nom d’affichage. », puis « Listez avec le séparateur / et au plus 1 000 clés par page. », « Ciblez un préfixe enfant en respectant sa casse et son / final. » et enfin « Suivez les jetons de continuation page par page jusqu’à ce que le champ IsTruncated vaille false. ». {keep00024}Ouvrir la capture en taille réelle{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Avant de commencer",
+    "body6": "Utilisez une clé API autorisant la lecture ou l’accès total, avec S3 autorisé. Une clé limitée à l’importation peut lister les compartiments pour établir la connexion du client, mais le listage d’objets renvoie {keep00039}. Le rôle du membre doit autoriser S3 et l’accès aux fichiers.",
+    "body8": "Une clé avec ancrage de dossier prend ce dossier comme racine logique. Les préfixes sont relatifs à l’ancrage : n’ajoutez pas le chemin parent masqué.",
+    "body10": "## Étapes",
+    "body12": "1. Listez les compartiments et choisissez la valeur {keep00005} exacte de l’espace de travail, jamais son nom d’affichage.\n2. Interrogez la racine avec {keep00006} et {keep00007} inférieur ou égal à {keep00008}.\n3. Séparez les entrées {keep00009} des {keep00010}. Un préfixe commun finit par {keep00011} et représente un dossier dosya.\n4. Choisissez un préfixe enfant, comme {keep00012}, et relancez le listage avec cette casse exacte et le / final.\n5. Si {keep00013} vaut true, transmettez {keep00014} à la requête V2 suivante. Les clients V1 doivent poursuivre avec {keep00015}.\n6. Arrêtez-vous seulement lorsque la dernière page n’est plus tronquée. Comparez alors l’ensemble complet au dossier autorisé dans dosya.",
+    "body14": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Référence pour lister les dossiers et préfixes via S3 : présentation de l’accès dosya compatible S3. {keep00033}Ouvrir la capture en taille réelle{keep00034}.{keep00035}{keep00036}",
+    "body16": "## Résultat attendu",
+    "body18": "Le client parcourt l’arborescence dosya accessible sans omettre d’entrées après les 1 000 premiers résultats. Un préfixe de fichier exact renvoie ce seul fichier. Un préfixe de nom partiel filtre les éléments du même niveau. Un préfixe inexistant donne un résultat vide, sans élargir la recherche à la racine du compartiment.",
+    "body20": "Si le compartiment apparaît sans son contenu, vérifiez la portée de la clé API, les droits de fichiers du rôle du membre, les règles des fichiers masqués et tout ancrage de dossier. Une clé restreinte à un espace de travail ne liste que celui-ci.",
+    "body22": "## Guides associés",
+    "body24": "- [Connectez un client S3]({keep00037})\n- [Restreignez les droits S3]({keep00038})"
+  },
+  "terms": [],
+  "notes": {
+    "body12": {
+      "term": "issue est ici le verbe émettre une requête, rendu par relancez le listage, pas un problème."
+    }
+  }
+}

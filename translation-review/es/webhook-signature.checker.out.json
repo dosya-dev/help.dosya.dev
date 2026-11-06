@@ -1,0 +1,56 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Verifica las firmas de webhooks de dosya",
+    "summary": "Valida la marca de tiempo y el HMAC de X-Dosya-Signature con el cuerpo original. Rechaza solicitudes repetidas y renueva con seguridad las claves secretas expuestas.",
+    "keyword0": "cabecera X-Dosya-Signature",
+    "keyword1": "verificar firma de webhook",
+    "keyword2": "HMAC SHA-256 de webhooks",
+    "keyword3": "clave secreta de firma de webhook",
+    "keyword4": "protección contra repetición de webhooks",
+    "alt8": "Verificación: conserva los bytes del webhook de dosya, comprueba su marca de tiempo, calcula HMAC-SHA256 y solo entonces analiza el evento.",
+    "alt9": "Página de Zapier de dosya, separada de la clave secreta de firma de un punto de conexión de webhook personalizado.",
+    "body0": "Verifica cada webhook antes de analizar el JSON o iniciar trabajo. dosya firma el cuerpo exacto con la clave secreta ⟦KEEPTOKENJ⟧ del punto de conexión y envía el resultado en ⟦KEEPTOKENK⟧. Una firma válida demuestra que se posee esa clave. No sustituye las comprobaciones de autorización que necesite la tarea posterior.",
+    "body2": "## Contrato de firma",
+    "body4": "La cabecera tiene este formato exacto:\n⟦KEEPTOKENH⟧",
+    "body6": "Calcula ⟦KEEPTOKENL⟧ y compara el resumen de 32 bytes con ⟦KEEPTOKENM⟧ en tiempo constante. ⟦KEEPTOKENN⟧ son los bytes HTTP sin modificar. Analizar y serializar de nuevo el JSON, cambiar espacios, normalizar Unicode o convertir saltos de línea genera otro resumen.",
+    "body8": "Usa ⟦KEEPTOKENO⟧ para evitar repeticiones. La referencia de API de dosya recomienda rechazar una firma cuya marca de tiempo difiera en más de **300 segundos** de la hora actual del receptor. Sincroniza sus relojes y comprueba la marca de tiempo antes de poner el evento en cola. Tu receptor aplica la comprobación de cinco minutos. dosya no sabe si la has aplicado.",
+    "body10": "⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧Conserva primero los bytes, rechaza marcas de tiempo antiguas, compara resúmenes de longitud fija y analiza el JSON solo tras autenticar. ⟦KEEPTOKENAI⟧Abrir captura a tamaño completo⟦KEEPTOKENAJ⟧.⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧",
+    "body12": "## Pasos",
+    "body14": "Configura la ruta para obtener un ⟦KEEPTOKENP⟧ con el cuerpo original. El middleware JSON suele consumirlo o transformarlo. Aplica el tratamiento del cuerpo original a esta ruta antes del analizador JSON global.\n⟦KEEPTOKENI⟧",
+    "body16": "Pasa un ⟦KEEPTOKENQ⟧, no un objeto ya analizado, como ⟦KEEPTOKENR⟧. Tras devolver ⟦KEEPTOKENS⟧, analiza el JSON y exige ⟦KEEPTOKENT⟧, ⟦KEEPTOKENU⟧, ⟦KEEPTOKENV⟧, ⟦KEEPTOKENW⟧ y ⟦KEEPTOKENX⟧ en el nivel superior. Guarda el ID de evento en un registro que impida duplicarlo. Devuelve 2xx tras esa aceptación persistente. dosya reintenta respuestas distintas de 2xx y tiempos de espera agotados. Aunque autentique bien, el receptor puede recibir el mismo evento otra vez.",
+    "body18": "## Prueba los casos válidos e inválidos",
+    "body20": "1. Abre [**Integraciones → Webhooks**](⟦KEEPTOKENAV⟧) para un punto de conexión controlado y selecciona ⟦KEEPTOKENAZ⟧.\n2. Confirma que el receptor acepta la solicitud firmada y registra ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧, tipo de evento y marca de tiempo. No registres la firma ni la clave secreta.\n3. En local, cambia un byte del cuerpo capturado y conserva la cabecera. La verificación debe fallar antes de procesar el JSON.\n4. Prueba otra clave secreta, una cabecera ausente, hexadecimal incorrecto y una marca de tiempo 301 segundos fuera de la ventana permitida. Ninguno debe poner trabajo en cola.\n5. Reenvía el evento válido y demuestra que la restricción de ID único impide duplicar una acción posterior.",
+    "body22": "La etiqueta ⟦KEEPTOKENBA⟧ significa que tu punto de conexión devolvió 2xx. No prueba que haya verificado la firma. La prueba del receptor con casos válidos e inválidos es la evidencia decisiva.",
+    "body24": "## Diagnostica firmas que no coinciden",
+    "body26": "| Síntoma | Solución |\n| --- | --- |\n| Todos los envíos fallan tras desplegar | Haz que la ruta reciba bytes antes del middleware JSON o de formularios y use la clave secreta de este punto de conexión exacto. |\n| Solo fallan datos no ASCII o con formato | Quita la decodificación de texto y la serialización del cálculo HMAC. Calcula el hash de los bytes recibidos. |\n| Se marca tráfico válido como antiguo | Sincroniza el reloj y compara segundos Unix, no milisegundos. |\n| Las solicitudes capturadas antiguas siguen pasando | Añade la ventana de 300 segundos y guarda IDs de evento de forma persistente. |\n| Los fallos empezaron tras ⟦KEEPTOKENBB⟧ | Instala la clave secreta recién mostrada. La anterior deja de validar nuevos envíos de inmediato. |",
+    "body28": "La clave secreta aparece en ⟦KEEPTOKENBC⟧ solo al crear o renovar. Si la pierdes, necesitas ⟦KEEPTOKENBD⟧. La anterior deja de funcionar sin periodo de solapamiento. La ruta de renovación admite 10 llamadas por usuario y hora y devuelve el valor nuevo una vez. Si llega al repositorio, registros, capturas o chat, renuévala. No basta con borrar la copia expuesta.",
+    "body30": "⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧La clave secreta del punto de conexión personalizado se muestra desde ⟦KEEPTOKENBE⟧. Una clave de API de Zapier es otra credencial. No la uses para verificar HMAC. ⟦KEEPTOKENAR⟧Abrir captura a tamaño completo⟦KEEPTOKENAS⟧.⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧",
+    "body32": "## Resultado esperado",
+    "body34": "Se acepta una solicitud actual, sin modificar y firmada con la clave secreta guardada. Se rechazan antes de cambiar el estado las solicitudes con firma ausente o mal formada, caducadas, alteradas o mal firmadas. Se confirma un evento válido repetido sin repetir su efecto en la aplicación.",
+    "body36": "## Guías relacionadas",
+    "body38": "- [Crea y prueba el punto de conexión](⟦KEEPTOKENAW⟧)\n- [Inspecciona estados y reintentos de envío](⟦KEEPTOKENAX⟧)\n- [Renueva una clave secreta de firma](⟦KEEPTOKENAY⟧)\n",
+    "verification": "Código revisado el 14/10/2026. Verificados formato de cabecera, entrada HMAC, salida SHA-256, clave secreta mostrada una vez, envío del cuerpo original y comportamiento de renovación en ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧. Solo evidencias locales del repositorio. No se hicieron solicitudes de producción."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed refers to implementation evidence, not a remote import origin. Historical review date and local-only/no-production scope are retained."
+    },
+    "body10": {
+      "term": "Resúmenes is the normal plural inflection of fixed cryptographic resumen, with the written accent required by Spanish. Both fixed-length HMAC outputs are still compared before parsing."
+    },
+    "body0": {
+      "term": "Replace means substitute downstream authorization checks, not the find-bar Reemplazar control. «No sustituye» preserves the explicit limit of a valid signature."
+    },
+    "body8": {
+      "term": "Away is timestamp distance from current receiver time, not support-chat Ausente. The exact300second window remains symmetric."
+    },
+    "body28": {
+      "term": "Source control is a repository, not a remote-import origen. Endpoint here names the rotation route («ruta de renovación»), not the configured receiving endpoint entity."
+    },
+    "body34": {
+      "term": "The saved endpoint signing secret is expressed as «clave secreta guardada» in this endpoint-specific verification flow. All signature rejection conditions and no duplicate effects remain explicit."
+    }
+  }
+}

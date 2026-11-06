@@ -1,0 +1,68 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "b0da9de5512711ad7d47ded307c97f9a22af393831bcc9580cd2b20e7cc91e69",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 23,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/browse-folder-tree.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/browse-folder-tree.json",
+  "catalogsRead": [
+    "packages/i18n/web/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/web/src/components/folder-picker-dialog.tsx",
+    "apps/web/src/components/folder-tree.tsx",
+    "apps/web/src/lib/folders.ts",
+    "apps/web/src/pages/files.tsx:1729-1737,2359-2384",
+    "apps/web/src/components/archive-viewer/archive-viewer.tsx:382-389"
+  ],
+  "catalogDecisions": [
+    "Root uses actual common.action.root, not picked-name rootTopLevel.",
+    "Dynamic new-folder buttons and ready-to-use toast expanded from actual web ICU labels with source name example retained.",
+    "No-folders-match message uses actual common.label.noFoldersMatchSearchtrim with source query example retained.",
+    "Screenshot controls remain English. Move here is absent from actual web catalog; precise English override preserves canonical source."
+  ],
+  "sourceIssues": [
+    {
+      "sourceField": "body6",
+      "issue": "Canonical bold Move here does not name the actual web picker confirmation button.",
+      "evidence": [
+        {
+          "sourceFile": "apps/web/src/pages/files.tsx",
+          "lines": "2367-2368,2381-2382",
+          "finding": "Single and bulk move pickers pass files.action.move, whose EN value is Move and pt-BR is Mover."
+        },
+        {
+          "sourceFile": "apps/web/src/components/archive-viewer/archive-viewer.tsx",
+          "lines": "382-388",
+          "finding": "Save picker passes common.action.saveHere, which is an actual label."
+        }
+      ],
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "sourceField": "body10",
+      "issue": "Canonical step 3 tells the reader to expand Root, but the current root row is a selection button, with roots loaded when picker opens.",
+      "evidence": [
+        {
+          "sourceFile": "apps/web/src/components/folder-picker-dialog.tsx",
+          "lines": "132-138",
+          "finding": "Root onClick only setPicked(null); no expansion toggle."
+        },
+        {
+          "sourceFile": "apps/web/src/lib/folders.ts",
+          "lines": "68-76",
+          "finding": "Opening the picker loads root children automatically; expansion toggle is for folder IDs."
+        }
+      ],
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ]
+}

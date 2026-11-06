@@ -1,0 +1,69 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve problemas de autenticación y transferencias de la CLI de dosya",
+    "summary": "Usa códigos de salida y la depuración CLI para aislar fallos de instalación, URL base de la API, credenciales, espacio de trabajo, permisos, tiempo de espera, cuota y subida.",
+    "verification": "Código revisado el 14/10/2026: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}. No se ejecutaron comandos con credenciales de producción.",
+    "keyword0": "fallo de autenticación de la CLI de dosya",
+    "keyword1": "códigos de salida de la CLI de dosya",
+    "keyword2": "subida fallida en la CLI",
+    "keyword3": "variable DOSYA_API_BASE",
+    "alt7": "Diagnóstico CLI: confirma el ejecutable y el origen de la API, ejecuta whoami, lista espacios de trabajo, elige uno explícito y reintenta una transferencia.",
+    "alt8": "Lista de claves de API de dosya para identificar por nombre la credencial de la CLI antes de revisarla, sustituirla o revocarla.",
+    "body0": "Ejecuta un comando de solo lectura antes de reintentar. La CLI distingue fallos de uso, autenticación, red, permisos y mantenimiento mediante códigos de salida. Conserva el mensaje y {keep00014}/{keep00015}; no crees otra clave ante cada rechazo.",
+    "body2": "{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}{keep00057}Si {keep00016} funciona, confirma la credencial y el origen de la API. Listar espacios de trabajo permite distinguir el contexto de una política propia de la transferencia. {keep00058}Abrir captura a tamaño completo{keep00059}.{keep00060}{keep00061}",
+    "body4": "## Pasos",
+    "body6": "Ejecuta en este orden:\n{keep00012}",
+    "body8": "Si falla {keep00017}, falta el ejecutable, está bloqueado o no está en {keep00018}. Si funciona {keep00019}, pero no {keep00020}, el ejecutable arranca: revisa la configuración, la red o la autorización. {keep00021} muestra nombre, correo, ID de cuenta y número de espacios de trabajo. Verifica la identidad antes de escribir.",
+    "body10": "{keep00022} muestra método, URL, intento y estado HTTP en stderr. No imprime la clave de API a propósito, pero revisa la salida antes de compartirla: comandos, rutas y mensajes pueden revelar nombres privados. {keep00023} mantiene los resultados para máquinas en stdout y los diagnósticos en stderr.",
+    "body12": "## Corrige credenciales y origen de la API",
+    "body14": "Se usa primero la credencial {keep00024}, después {keep00025} y, por último, la configuración guardada. Una variable antigua puede imponerse al inicio de sesión recién guardado. Revisa el entorno y repite {keep00026} sin valores que lo sobrescriban por accidente.",
+    "body16": "La URL base de la API habitual es {keep00027}. {keep00028} prevalece sobre la configuración guardada y el valor predeterminado. Si apunta a la web de presentación u otro punto de conexión HTML, un 4xx incluye **the API returned a non-JSON response - check DOSYA_API_BASE** y el origen configurado.",
+    "body18": "Usa {keep00029} para introducir la clave sin mostrarla, o pásala por una tubería con {keep00030}. El valor literal en {keep00031} queda expuesto en el historial y la lista de procesos. Las claves empiezan por {keep00032}; créalas en {keep00033}.",
+    "body20": "| Mensaje / salida | Significado | Acción |\n| --- | --- | --- |\n| **Not authenticated. Run: dosya auth login** / salida 3 | No hay clave en argumento, entorno ni configuración | Autentícate o define {keep00034} para el proceso. |\n| **Authentication failed. Run 'dosya auth login' to re-authenticate.** / salida 3 | El servidor devuelve 401: clave inválida, caducada o revocada | Sustituye la credencial y prueba {keep00035}. |\n| Mensaje de permisos del servidor / salida 5 | 403: la credencial es válida, pero la rechazan ámbito, protocolo, regla IP/horaria, pertenencia o rol | Corrige esa restricción. Reautenticar con los mismos permisos repetirá el fallo. |\n| **Cannot reach … Check your internet connection.** / salida 4 | Fallo DNS, conectividad o transporte | Revisa la red y la URL base de la API. Reintenta en solo lectura. |\n| **Request timed out after …s.** / salida 4 | Se agotó el tiempo de espera | Confirma el estado de la red y del servicio. Aumenta {keep00036} solo si se espera que la operación tarde más. |\n| **The dosya CLI is paused for maintenance.** / salida 75 | Un interruptor administrativo desactivó las solicitudes CLI | No se subió ni cambió nada. Consulta {keep00037} y repite más tarde. |",
+    "body22": "{keep00038} muestra la ruta de configuración. En macOS/Linux suele estar en {keep00039} o {keep00040}, con modo 0600. Si avisa de que otros usuarios pueden leer el archivo, aplica el comando {keep00041} mostrado y renueva una clave que pueda haberse expuesto.",
+    "body24": "## Corrige el espacio de trabajo",
+    "body26": "Ejecuta {keep00042} y copia el ID del espacio de trabajo previsto. {keep00043} guarda un valor predeterminado sin validarlo con el servidor. Confírmalo con:\n{keep00013}",
+    "body28": "Al diagnosticar, un {keep00044} explícito es más seguro que un valor antiguo. **Workspace ID required** sale con código 2 sin hacer solicitudes. Un 403 tras elegir un espacio de trabajo real indica pertenencia/rol o alcance de la clave. Un 404 puede indicar que el recurso o ruta ya no existe o no es visible.",
+    "body30": "## Diagnostica fallos de subida",
+    "body32": "Antes de reintentar, compara nombre y tamaño del archivo local y su destino con las reglas de subida del espacio de trabajo y el almacenamiento disponible. La CLI comprueba extensiones permitidas/bloqueadas, tamaño máximo y espacio restante si ese punto de conexión está disponible. El servidor tiene la última palabra.",
+    "body34": "{keep00045} usa tres subidas simultáneas por defecto, admite {keep00046} hasta 16 y respeta el máximo activo del espacio de trabajo. Si no hay hueco, espera 0,5; 1,5; 3; 5 y 8 segundos antes de devolver el rechazo del servidor. Otros dispositivos y sesiones pendientes comparten esa capacidad.",
+    "body36": "Las subidas pequeñas por flujo reintentan fallos de transporte/5xx tres veces, tras 1, 3 y 8 segundos, recreando el flujo cada vez. Sobre el umbral multiparte se guarda un archivo asociado {keep00047} para reanudar partes al repetir el mismo origen. Consérvalo junto al archivo sin cambios hasta completar la subida. Cambiar tamaño u origen de la API invalida la sesión guardada.",
+    "body38": "Los metadatos tienen un tiempo de espera de 30 segundos por defecto. Subidas y descargas usan plazos más largos según la operación, como 10 minutos para subir un archivo entero, salvo que los sustituya un {keep00048} global explícito. Un 4xx rechaza la política o entrada; repetir bytes idénticos no lo corrige.",
+    "body40": "El cliente HTTP reintenta GET, HEAD y PUT tras fallos 5xx/de transporte aptos, con pausas de 1, 3 y 8 segundos. No repite POST a ciegas porque puede duplicar recursos, ni DELETE porque repetirlo puede causar una eliminación definitiva. Tras un error de escritura incierto, revisa dosya antes de repetir.",
+    "body42": "## Resultado esperado",
+    "body44": "1. Confirma que {keep00049} indique la cuenta prevista.\n2. Lista el destino con un ID explícito de espacio de trabajo.\n3. Reintenta un archivo inocuo de nombre único con la menor concurrencia práctica.\n4. Abre {keep00074} en dosya, revisa el nombre, el tamaño y la carpeta, y descarga y compara la muestra cuando importe la integridad.",
+    "body46": "{keep00062}{keep00063}{keep00064}{keep00065}{keep00066}Nombra las claves de la CLI según la máquina o automatización. Así puedes renovar la credencial que falle sin revocar clientes ajenos al problema. {keep00067}Abrir captura a tamaño completo{keep00068}.{keep00069}{keep00070}",
+    "body48": "Si falla el mismo comando mínimo, facilita a soporte privado la versión de la CLI, el sistema, el comando exacto sin secretos, el código de salida, la hora aproximada y zona horaria, el ID del espacio de trabajo, el tamaño y la depuración o error sin datos sensibles. Excluye claves completas, volcados de entorno, archivos de configuración y bytes confidenciales.",
+    "body50": "## Guías relacionadas",
+    "body52": "- [Instala la CLI]({keep00071})\n- [Autentica la CLI]({keep00072})\n- [Selecciona un espacio de trabajo]({keep00073})\n"
+  },
+  "terms": [
+    {
+      "en": "exit code",
+      "es": "código de salida",
+      "pos": "noun m",
+      "where": "CLI process result consumed by shell scripts; distinct from HTTP status",
+      "rejected": []
+    },
+    {
+      "en": "API base",
+      "es": "URL base de la API",
+      "pos": "noun f",
+      "where": "CLI configured API origin used to construct requests; DOSYA_API_BASE remains exact identifier",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed es revisión del código, no origen de importación."
+    },
+    "body20": {
+      "free": "Mensajes de CLI ingleses exactos; esta superficie no consulta el catálogo web. Salidas 3/4/5/75 y estados HTTP se conservan.",
+      "term": "Replace es sustituir una credencial, no el botón Reemplazar de la búsqueda del editor de texto."
+    },
+    "body34": {
+      "free": "Las pausas originales 0.5/1.5/3/5/8 se escriben con coma decimal española; no se cambia la duración."
+    }
+  }
+}

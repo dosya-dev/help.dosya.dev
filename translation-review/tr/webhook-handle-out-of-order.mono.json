@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Sırası değişen web kancası olaylarını işleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Eski web kancası işini reddetmek için olay oluşma alanlarını ve dosya sürümlerini kullanın. Sıralama alanı yoksa mevcut durumu yeniden doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde apps/api/src/lib/webhooks/emit.ts, apps/api/src/lib/webhooks/retry.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/share/[token].ts kaynaklarıyla yerel olarak incelendi. “Sırası değişen web kancası olaylarını işleyin” üretimde denenmedi; bu revizyon yayımlanmayı bekliyor.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "sırası değişen web kancası olaylarını işleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Web kancası alıcı güvenilirliği",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panel: olay oluşma verilerini karşılaştırma, eski dosya sürümünü reddetme, sürümsüz silmeyi doğrulama ve en yeni kabul edilmiş durumu kaydetme.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Olay sırası için Get API Key ve View SDKs bağlantılarıyla dosya.dev REST API genel bakış sayfası.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Web kancalarının geliş sırası, durum değişikliklerinin sırasını garanti etmez. Yeniden deneme gecikmesi ve elle teslimat eski yükü yeni olaydan sonra getirebilir. Teslimat satırının oluşma saati asıl iş değişikliğini değil denemeyi kaydeder.",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve teknik ifadelerin dil bilgisi düzeltildi."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" alt=\"Dört panel: olay oluşma verilerini karşılaştırma, eski dosya sürümünü reddetme, sürümsüz silmeyi doğrulama ve en yeni kabul edilmiş durumu kaydetme.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panel: oluşma verilerini karşılaştırın, eski sürümü reddedin, sürümsüz silmeyi doğrulayın ve en yeni kabul edilmiş durumu kaydedin. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. İmzayı doğrulayın, üst düzey olay `id` değeriyle tekrarları eleyin. `type`, `created`, `workspace_id`, `data` alanlarını ayrıştırın. Olay kimliklerinin dışarıdan anlamı çıkarılamaz; bunları sıralamayın.\n2. Üst düzey `created` değerini tam sıra dizisi değil, olayın Unix saniyesiyle oluşma saati olarak saklayın. Ayrı olaylar aynı saniyeyi paylaşabilir. Yeniden teslimat yeni satır alsa da eski yükü korur.\n3. `file.uploaded` için durumu `data.file_id` ile anahtarlayıp tam sayı `data.version` değerini karşılaştırın. Yüksek sürümü uygulayın, aynı olay kimliğini tekrar sayın. Yeni sürümden sonra gelen düşük sürümü yok sayın.\n4. `share.accessed` için erişim zamanı olarak `data.accessed_at` kullanıp her farklı olay kimliğini tutun. Aynı bağlantının iki görüntülenmesi birbirine yakın zamanlarda olsa bile ayrı olaydır.\n5. `file.deleted` yükleri `file_id`, `name`, `permanent` sağlar ama kaynak sürümü sağlamaz. Geri alınamayan sonraki silmeyi tetiklemeden mevcut dosya.dev durumunu bağımsız yetkili API okumasıyla doğrulayın.\n6. Eski yükleme olayını geciktirin, yüksek sürümü önce işleyip eski isteği sonra bırakın. Kayıtlı sürümün gerilemediğini ve iki denemeye de bilinçli onay döndüğünü doğrulayın.",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve teknik ifadelerin dil bilgisi düzeltildi."
+  },
+  "body8": {
+    "text": "Gönderen olaylar veya uç noktalar arasında sıralama sözleşmesi sunmaz. Güvenilir alan varsa kaynak başına gerilemeyen durum tutun. Yoksa mevcut durumla karşılaştırarak doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Olay sırası için Get API Key ve View SDKs bağlantılarıyla dosya.dev REST API genel bakış sayfası.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“Sırası değişen web kancası olaylarını işleyin” başvurusu: Get API Key ve View SDKs bağlantılarıyla dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Alıcı bilinen en yeni dosya sürümüne ulaşır, farklı paylaşım erişimlerini tutar. Rastgele kimlik veya teslimat saatinden silme sırası çıkarmayı reddeder. Geç denemeler sonraki durumu geriye alamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**İki olayın `created` değeri aynı.** Kaynağa özel alanı kullanın veya mevcut durumu doğrulayın. Zarf zamanı bir saniye hassasiyetindedir.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "**Silme mevcut durumla doğrulanamıyor.** Olayı operatör incelemesi için karantinaya alın. Geri alınamaz geçişi tahmin etmek yerine alıcının yeniden deneme ilkesine göre yanıt verin.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Web kancası imzalarını doğrulayın](/developers/webhook-signatures)\n- [Teslimatları inceleyin](/developers/webhook-deliveries)\n",
+    "changed": false,
+    "why": ""
+  }
+}

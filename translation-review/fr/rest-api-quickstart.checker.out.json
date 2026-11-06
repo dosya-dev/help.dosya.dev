@@ -1,0 +1,40 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Premiers pas avec l’API REST de stockage cloud",
+    "summary": "Créez une clé REST en lecture seule, listez espaces de travail et fichiers avec curl, puis diagnostiquez authentification, accès et reprises sans modifier les données stockées.",
+    "verification": "Sources vérifiées le 14/10/2026. Éléments examinés : ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧ ; ⟦M⟧ ; ⟦N⟧ ; ⟦O⟧ ; ⟦P⟧ ; ⟦Q⟧. Contrats et tests du dépôt vérifiés localement. Aucune requête ni aucun identifiant de production utilisés.",
+    "keyword0": "API REST",
+    "keyword1": "premiers pas API",
+    "keyword2": "jeton au porteur",
+    "keyword3": "intégration API",
+    "keyword4": "requête HTTP",
+    "keyword5": "stockage cloud",
+    "alt9": "Processus « Connecter une petite intégration à l’API REST » : stockez le secret dans une variable d’environnement ou un gestionnaire de secrets. Testez une opération connue comme interdite, puis révoquez la clé jetable.",
+    "body0": "Utilisez l’API REST de stockage cloud à ⟦T⟧ pour lister vos espaces de travail, choisir une destination et lire ses fichiers. Ce guide envoie des requêtes de lecture authentifiées sans modifier les fichiers stockés. L’API utilise ⟦U⟧ : n’ajoutez ni ⟦V⟧ ni ⟦W⟧.",
+    "body2": "## Créez l’identifiant de test",
+    "body4": "1. Connectez-vous sur [Profil → Clés API](⟦BE⟧) et choisissez ⟦BJ⟧.\n2. Saisissez un nom reconnaissable dans ⟦BK⟧ et choisissez **Read only** sous ⟦BL⟧\n3. Dépliez ⟦BM⟧. Sous ⟦BN⟧, choisissez ⟦BO⟧ et cochez ⟦BP⟧. Sélectionnez l’⟦BQ⟧ voulu si l’intégration doit se limiter à un espace de travail. Laissez ⟦BR⟧ vide : les clés ordinaires avec ancrage de dossier sont refusées via REST.\n4. Choisissez ⟦BS⟧, vérifiez le résumé, puis sélectionnez ⟦BT⟧. Copiez le jeton ⟦X⟧ complet dans la boîte **La clé … est prête** avant de choisir ⟦BU⟧. La liste des clés ne pourra plus le révéler.",
+    "body6": "Un compte gratuit accepte trois clés API, et les autres forfaits au plus 20 pour tout le compte. Les clés expirées comptent aussi. Les droits d’une clé restreignent l’accès de votre compte, sans vous accorder d’appartenance à un espace de travail ni de droit de rôle manquant.",
+    "body10": "## Étapes : envoyez la première requête",
+    "body12": "Les exemples exigent un shell, curl et Python 3. Définissez ⟦Y⟧ via un gestionnaire de secrets ou une invite interactive. Ne remplacez jamais la variable par un vrai jeton dans une commande enregistrée. Voici une option interactive pour Bash :\n⟦R⟧",
+    "body14": "Une requête réussie renvoie HTTP **200**, avec ⟦Z⟧ et un tableau ⟦AA⟧. Utilisez un ID d’espace de travail renvoyé, pas son nom d’affichage. Une clé limitée à un espace de travail ne voit que celui-ci. Un tableau vide ne prouve pas que le compte n’a aucun espace de travail : vérifiez le périmètre de la clé et votre appartenance actuelle.",
+    "body16": "Listez les fichiers du dossier racine d’un espace de travail :\n⟦S⟧",
+    "body18": "La liste contient 100 éléments par page par défaut et accepte ⟦AB⟧ de 10 à 500. Fournissez ⟦AC⟧ pour un sous-dossier connu. Les ID de fichiers renvoyés servent aux routes de métadonnées et de téléchargement. Votre rôle dans l’espace de travail doit autoriser l’accès à la page des fichiers. Les contenus masqués et restrictions de dossiers peuvent limiter la liste.",
+    "body20": "## Vérifiez les erreurs avant d’ajouter l’écriture",
+    "body22": "| Réponse | Action |\n| --- | --- |\n| **401**, ⟦AD⟧ | Utilisez le jeton complet, vérifiez expiration et révocation, et gardez l’en-tête exact ⟦AE⟧. |\n| **403**, ⟦AF⟧ | Incluez API REST dans les protocoles de l’identifiant. |\n| **403**, ⟦AG⟧ | Générez une clé REST limitée à un espace de travail, sans ancrage de dossier. |\n| **403**, ⟦AH⟧ | Envoyez depuis une adresse autorisée, sans falsifier les en-têtes de transfert. |\n| **403**, ⟦AI⟧ | Vérifiez le fuseau horaire, les jours et la plage hebdomadaire choisis. |\n| **429** avec ⟦AJ⟧ | Attendez le nombre de secondes indiqué. Ralentissez les requêtes simultanées plutôt que de réessayer en boucle. |\n| **503**, ⟦AK⟧ | Gardez l’identifiant et réessayez après les cinq secondes indiquées. Cette erreur de recherche d’authentification ne justifie pas de remplacer la clé. |",
+    "body24": "Après l’authentification, les protocoles, l’adresse et l’horaire, l’ancrage de dossier, les droits et la restriction d’espace de travail sont vérifiés avant de débiter le compteur de requêtes. Une clé **Read only** peut lister et télécharger. Toute écriture est refusée par un message indiquant les droits, la méthode et le chemin. Ne testez pas cette limite sur des données précieuses avec une clé à accès total.",
+    "body26": "Le statut HTTP et le champ JSON ⟦AL⟧ identifient l’erreur. Beaucoup de réponses JSON ont ⟦AM⟧, mais la route d’URL de téléchargement renvoie ⟦AN⟧, ⟦AO⟧, ⟦AP⟧ et ⟦AQ⟧ sans champ ⟦AR⟧. Validez la réponse propre à la route, sans supposer un format universel. Conservez le statut, l’erreur et tout identifiant de requête fourni, en masquant l’en-tête d’autorisation.",
+    "body28": "## Résultat attendu et nettoyage du test",
+    "body30": "Comparez les ID d’espaces de travail et noms de fichiers à ceux affichés dans l’application connectée. La consultation de la liste n’importe ni ne supprime de fichier, ne crée aucun lien de partage et n’envoie aucun fichier à un destinataire. Ne conservez que les métadonnées autorisées.",
+    "body32": "À la fin du test, revenez à ⟦BV⟧, dépliez la clé de test, choisissez ⟦BW⟧, puis confirmez avec ⟦BX⟧. La révocation est irréversible : les intégrations utilisant cet identifiant ne peuvent plus s’authentifier. Créer, lister et supprimer les clés par ID exige une session connectée : un jeton au porteur ne peut créer ni administrer d’autres clés. En production, séparez les identifiants de lecture, d’importation et de gestion. Vérifiez le résultat d’une écriture incertaine avant de renvoyer la requête.",
+    "body34": "## Guides associés",
+    "body36": "- [Créer et gérer les clés API](⟦BF⟧)\n- [Importer les octets d’un fichier et reprendre les transferts multipart](⟦BG⟧)\n- [Télécharger via une URL signée temporaire](⟦BH⟧)\n- [Enregistrer et vérifier un récepteur de webhook](⟦BI⟧)\n",
+    "body8": "⟦AS⟧⟦AT⟧⟦AU⟧⟦AV⟧⟦AW⟧⟦AX⟧⟦AY⟧⟦AZ⟧Processus « Connecter une petite intégration à l’API REST » : stockez le secret dans une variable d’environnement ou un gestionnaire de secrets. Testez une opération connue comme interdite, puis révoquez la clé jetable. ⟦BA⟧Ouvrir la capture en taille réelle⟦BB⟧.⟦BC⟧⟦BD⟧"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "free": "Read only reste sans traduction exacte au catalogue. Le fragment is ready correspond à profile.heading.createddraftnameIsReady : La clé {createdDraftName} est prête. Les points de suspension représentent le nom choisi."
+    }
+  }
+}

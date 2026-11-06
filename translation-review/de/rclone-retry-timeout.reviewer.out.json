@@ -1,0 +1,34 @@
+{
+  "target": "de",
+  "results": {
+    "title": "rclone-Wiederholungen und Zeitüberschreitungen beheben",
+    "summary": "Ordnen Sie rclone-WebDAV-Fehler bei Anmeldung, Sperren, Anfragelimits und Zeitüberschreitungen ein. Begrenzen Sie Wiederholungen und prüfen Sie vor dem Neustart, was fertig sein könnte.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/auth.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/backup-lock.unit.test.ts, apps/help/src/content/articles/rclone-copy.md im Quellcode geprüft. Nur lokale Fehlerverträge geprüft. Keine Produktionswiederholung oder -übertragung erprobt.",
+    "keyword0": "rclone Wiederholung Zeitüberschreitung",
+    "keyword1": "Fortgeschrittene rclone-Dateiabläufe",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: ausführlichen Fehler festhalten, endgültige Ablehnungen beheben, Retry-After beachten und das Ziel vor erneuter Ausführung prüfen.",
+    "alt8": "Referenz zu „rclone-Wiederholungen und Zeitüberschreitungen beheben“: dosya-Übersichtsseite zu rclone.",
+    "body0": "Trennen Sie zuerst endgültige WebDAV-Ablehnungen von vorübergehenden Fehlern. Anmeldung, API-Schlüsselumfang, Berechtigungen, Pfad und Sperren müssen korrigiert werden. `429` und bestimmte Dienstfehler können eine verzögerte, begrenzte Wiederholung rechtfertigen.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: ausführlichen Fehler festhalten, endgültige Ablehnungen beheben, Retry-After beachten und das Ziel vor erneuter Ausführung prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: ausführlichen Fehler festhalten, endgültige Ablehnungen beheben, Retry-After beachten und das Ziel vor erneuter Ausführung prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Schritte",
+    "body6": "1. Führen Sie den fehlerhaften Befehl einmal mit `-vv --log-file /protected/path/rclone.log` erneut aus. Notieren Sie den ersten HTTP-Status und die Meldung, ohne Zugangsdaten offenzulegen.\n2. Wiederholen Sie `401 Unauthorized`, `403`, `404 Resource not found` oder `423 Locked` nicht weiter. Korrigieren Sie zuerst den API-Schlüssel oder die E-Mail-Adresse, die Protokoll- oder Rollenberechtigung, den Pfad oder die dosya-Sperre.\n3. Beachten Sie bei `429` `Retry-After`. Prüfen Sie, dass keine weitere geplante Instanz läuft. Senken Sie `--transfers` und `--checkers`, wenn parallele Anfragen die Grenze auslösten.\n4. Nutzen Sie für Transportzeitüberschreitungen oder vorübergehende Serverfehler endliche Werte wie `--retries 3 --low-level-retries 3 --timeout 1m`. Behalten Sie Protokoll und abschließenden Rückgabecode.\n5. Listen Sie das Ziel vor erneutem Schreiben auf. Ein WebDAV-Ersetzungsvorgang kann bereits eine neue Dateiversion erstellt haben, obwohl der Client keine Antwort erhalten hat.\n6. Wiederholen Sie nur die kleinste gescheiterte Auswahl. Vergleichen Sie dann Namen, Größen und repräsentative Bytes. Ein später erfolgreiches Element allein belegt keinen fertigen Auftrag.",
+    "body8": "dosya antwortet mit `503` und `Retry-After: 5`, wenn eine WebDAV-Änderung das Wiederholungsbudget für ein belegtes Repository ausschöpft. `429` kann eine Anfrage-, Übertragungs- oder Egress-Richtlinie betreffen. Eine längere Client-Zeitgrenze behebt weder abgelaufene API-Schlüssel noch Sperren oder verbrauchtes Tageskontingent.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Referenz zu „rclone-Wiederholungen und Zeitüberschreitungen beheben“: dosya-Übersichtsseite zu rclone.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu „rclone-Wiederholungen und Zeitüberschreitungen beheben“: dosya-Übersichtsseite zu rclone. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Der korrigierte Durchlauf nutzt begrenzte Wiederholungen, beachtet Serverfristen und vermeidet eng getaktete parallele Wiederholungen. Er endet mit geprüften Zielinhalten. Wiederholen Sie endgültige Ablehnungen erst, wenn sich ihre Ursache geändert hat.",
+    "body16": "Auch nach einem erfolglosen Durchlauf können frühere Dateien oder Versionen gespeichert sein. Mehrdateiaktionen sind keine Transaktion. Behalten Sie Protokolle und prüfen Sie das Ziel vor einem erneuten Versuch, besonders nach einer PUT-Zeitüberschreitung.",
+    "body18": "## Weitere Anleitungen",
+    "body20": "- [Mit rclone kopieren](/integrations/rclone)\n- [Mit rclone herunterladen](/integrations/rclone-download)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body8": {
+      "term": "Repository busy-retry is the storage mutation retry budget, not a version-control repository lock that the user is asked to alter."
+    },
+    "body16": {
+      "term": " Leave here means retaining state/visibility, not leaving a workspace."
+    }
+  }
+}

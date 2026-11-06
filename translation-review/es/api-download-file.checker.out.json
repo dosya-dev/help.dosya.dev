@@ -1,0 +1,107 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Descarga un archivo con la API REST",
+    "summary": "Obtén una URL firmada de descarga REST, elige su validez o la versión del archivo, descarga y verifica bytes y resuelve fallos de bloqueo, permisos y uso.",
+    "verification": "Código revisado el 14/10/2026. Evidencias: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧; ⟦KEEPTOKENN⟧. Contratos y pruebas del repositorio verificados en local. No se usaron solicitudes ni credenciales de producción.",
+    "keyword0": "API REST",
+    "keyword1": "descarga de archivos",
+    "keyword2": "almacenamiento en la nube",
+    "keyword3": "URL firmada de descarga",
+    "keyword4": "autenticación de API",
+    "alt8": "Flujo de descarga de un archivo por API REST: solicita la URL autorizada, úsala pronto y verifica que los bytes descargados coincidan con el archivo de origen.",
+    "body0": "Descarga un archivo guardado por API REST en dos solicitudes: obtén una URL temporal autorizada de ⟦KEEPTOKENP⟧ y úsala para descargar del almacenamiento. La autorización devuelve JSON, no bytes ni redirección. Mantén la URL privada: cualquiera que la tenga puede descargar el objeto autorizado hasta que caduque.",
+    "body2": "## Elige un archivo que puedas descargar",
+    "body4": "Usa una clave de API ⟦KEEPTOKENBO⟧ o ⟦KEEPTOKENBL⟧ con ⟦KEEPTOKENBM⟧ habilitada. Créala en ⟦KEEPTOKENBN⟧ si hace falta y guarda el token completo antes de cerrar la vista que lo muestra una sola vez. Fijar un espacio de trabajo puede restringir la clave. Este protocolo rechaza claves normales ancladas a carpetas.",
+    "body6": "Usa ⟦KEEPTOKENQ⟧ para buscar un ID de archivo. Añade ⟦KEEPTOKENR⟧ si buscas en una carpeta concreta. El archivo debe estar en un espacio de trabajo al que pertenezcas, dentro de cualquier restricción de carpeta del miembro, ser visible para ti y permitir descargas. Tu rol necesita acceso a la página de archivos y **download_files**. Poder previsualizarlo no basta.",
+    "body8": "⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧Flujo de descarga de un archivo por API REST: solicita la URL autorizada, úsala pronto y verifica que los bytes descargados coincidan con el archivo de origen. ⟦KEEPTOKENBF⟧Abrir captura a tamaño completo⟦KEEPTOKENBG⟧.⟦KEEPTOKENBH⟧⟦KEEPTOKENBI⟧",
+    "body10": "## Pasos: solicita y usa la autorización de descarga",
+    "body12": "Define ⟦KEEPTOKENS⟧ en privado y sustituye el identificador de archivo de ejemplo. Este ejemplo de Bash usa curl y Python 3, guarda la autorización de descarga con permisos de archivo privados y no muestra su URL firmada:\n⟦KEEPTOKENO⟧",
+    "body14": "Detente si falla la autorización de descarga en vez de leer un archivo JSON anterior. El ejemplo exige Python **3.8 o posterior**. Escribe en ⟦KEEPTOKENT⟧. Elige otro nombre de salida local antes de repetirlo si necesitas conservar una descarga anterior.",
+    "body16": "Una autorización **200** contiene los campos necesarios: ⟦KEEPTOKENU⟧, ⟦KEEPTOKENV⟧ en bytes, ⟦KEEPTOKENW⟧ y ⟦KEEPTOKENX⟧. Esta ruta no incluye ⟦KEEPTOKENY⟧. Descarga de ⟦KEEPTOKENZ⟧ tal como se devuelve, con todos los parámetros de firma, sin enviar la clave de API de dosya al almacenamiento. La autorización comprueba tus derechos. El almacenamiento usa la firma de la URL.",
+    "body18": "Contrasta el tamaño descargado con ⟦KEEPTOKENAA⟧. Para verificar mejor la integridad, compara un SHA-256 local con una suma de comprobación fiable del origen. Coincidir en nombre o tamaño no prueba que el contenido sea idéntico. Guarda la identidad del archivo y versión elegidos junto al resultado.",
+    "body20": "## Validez de la URL, versiones y consumo",
+    "body22": "| Parámetro de consulta | Comportamiento admitido |\n| --- | --- |\n| ⟦KEEPTOKENAB⟧ | Segundos enteros. Por defecto, **300 segundos (5 minutos)**. Los valores positivos se limitan a **3.600 segundos (1 hora)**. Si falta, es inválido o no positivo, usa 300. |\n| ⟦KEEPTOKENAC⟧ | Un número de versión positivo elige esa revisión guardada. Omítelo para el archivo actual. Una versión válida inexistente devuelve **404** ⟦KEEPTOKENAD⟧. |\n| ⟦KEEPTOKENAE⟧ | Región esperada opcional. Si no coincide, devuelve **404** ⟦KEEPTOKENAF⟧. No redirige el archivo a otra ubicación. |\n| ⟦KEEPTOKENAG⟧ | Token de desbloqueo válido de este usuario para su archivo con bloqueo completo, si se exige. No evita controles de rol ni visibilidad. |",
+    "body24": "Por ejemplo, ⟦KEEPTOKENAH⟧ solicita la primera versión con una URL válida una hora. Se admite la inicial de un archivo nunca editado aunque no exista una entrada de versión anterior. Usa enteros positivos explícitos. Un ⟦KEEPTOKENAI⟧ mal formado no elige una revisión de forma fiable.",
+    "body26": "La caducidad afecta a solicitudes Range posteriores y al primer GET. Para descargas o reproducción largas, pide validez suficiente hasta el máximo de una hora. Si el almacenamiento rechaza una URL caducada, obtén otra autorización con una credencial aún válida. Editar los parámetros de caducidad de la URL anterior invalida su firma.",
+    "body28": "La cuota de bytes de descarga aplicable a la credencial o plan se consume según el tamaño completo de la versión elegida **al emitir la autorización**, aunque nunca descargues o solo leas un rango. Repetirla puede consumirla varias veces. Reutiliza una autorización privada sin caducar dentro de la tarea prevista en vez de pedir URL por fragmento. El evento de auditoría registra la emisión. No prueba que un destinatario recibiera todos los bytes.",
+    "body30": "## Diagnostica una descarga no disponible",
+    "body32": "| Estado y error | Significado y solución |\n| --- | --- |\n| **401**, ⟦KEEPTOKENAJ⟧ | Sustituye el token ausente, revocado o caducado antes de pedir otra autorización. |\n| **403**, ⟦KEEPTOKENAK⟧ | No eres miembro del espacio de trabajo del archivo. |\n| **403**, ⟦KEEPTOKENAL⟧ | La restricción de carpeta del miembro excluye este archivo. |\n| **403**, ⟦KEEPTOKENAM⟧ | Pide a un administrador el permiso de descarga. Previsualizar no lo sustituye. |\n| **403**, ⟦KEEPTOKENAN⟧ | Respeta su bloqueo de solo lectura. Este punto de conexión no dará bytes descargables. |\n| **403**, ⟦KEEPTOKENAO⟧ | Obtén un token de desbloqueo válido por el flujo autorizado y envía ⟦KEEPTOKENAP⟧. |\n| **403**, ⟦KEEPTOKENAQ⟧ | Repite el desbloqueo autorizado. El token anterior ya no vale. |\n| **404**, ⟦KEEPTOKENAR⟧ | Revisa ID y región opcional. Contenido oculto y carpetas superiores bloqueadas usan deliberadamente la respuesta de contenido ausente. |\n| **429** con ⟦KEEPTOKENAS⟧ | Espera los segundos indicados. El límite de solicitudes o bytes de descarga de la clave puede rechazar la autorización antes de crear una URL. |\n| **500**, ⟦KEEPTOKENAT⟧ | Falló la firma de URL. Guarda el error sin datos sensibles y reintenta más tarde. No publiques datos del almacenamiento ni credenciales en registros. |",
+    "body34": "Puedes desbloquear un archivo con bloqueo completo mediante ⟦KEEPTOKENAU⟧ y JSON ⟦KEEPTOKENAV⟧. El ⟦KEEPTOKENAW⟧ devuelto vale **una hora**, pertenece a quien solicita y no quita el bloqueo. Ese POST exige ámbito completo: una clave REST de solo lectura no puede llamarlo. Usa otra credencial de acceso completo autorizada o la aplicación con sesión iniciada para ese paso de contraseña. Mantén el token privado. Evita adivinar contraseñas repetidamente. El desbloqueo tiene límite de solicitudes.",
+    "body36": "Antes de firmar la URL se comprueban pertenencia al espacio de trabajo, acceso a la página de archivos, restricción, permiso de descarga, ocultación y bloqueos superiores, bloqueo del propio archivo, versión y cuota de bytes. La caducidad de la autorización no elimina el archivo guardado. Descargar no crea un enlace para compartir ni avisa a un destinatario elegido.",
+    "body38": "## Protege la copia descargada y la URL",
+    "body40": "Revocar la clave de API impide obtener nuevas autorizaciones autenticadas. No revoca una URL de almacenamiento ya emitida. Deja que caduque pronto. No incluyas URL firmadas en capturas, informes, registros de consultas ni analíticas. No ejecutes comandos con trazado del intérprete mientras haya secretos.",
+    "body42": "El archivo local es una copia independiente que controlas. Eliminar o cambiar el archivo de la nube no la quita. Elimina el archivo temporal de autorización tras usarlo y guarda los datos descargados con los permisos que exija su contenido.",
+    "body44": "## Resultado esperado",
+    "body46": "Tu archivo local tiene la versión elegida y el tamaño que indica la autorización. El archivo guardado sigue en su espacio de trabajo. La URL temporal da acceso solo mientras es válida y la copia descargada sigue disponible con independencia de ese plazo.",
+    "body48": "## Guías relacionadas",
+    "body50": "- [Autentícate y lista espacios de trabajo por API REST](⟦KEEPTOKENBJ⟧)\n- [Gestiona la credencial de las autorizaciones de descarga](⟦KEEPTOKENBK⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "download grant",
+      "es": "autorización de descarga",
+      "pos": "noun f",
+      "where": "REST download URL issuance: JSON response authorizing a temporary storage URL, distinct from Vault access grants, OAuth permission and share links",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "free": "Historical local source-review date and no production requests are preserved. Examples were read, never executed.",
+      "term": "Source-reviewed means reviewed implementation code, not the remote-import source covered by origen. «Código revisado» preserves the historical verification."
+    },
+    "body0": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body10": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body12": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance. replace is an instruction to substitute an example identifier, not the find-bar button Reemplazar."
+    },
+    "body14": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance.",
+      "decimal": "3.8 is the exact Python release identifier, not a decimal number. It must not become 3,8."
+    },
+    "body16": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body26": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body28": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body32": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance. replace is credential substitution, not the find-bar button Reemplazar. membership folder confinement is expressed naturally as «restricción de carpeta del miembro», preserving the member boundary without a forced noun."
+    },
+    "body36": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body40": {
+      "term": "issue reports means diagnostic reports, not the support-chat rating noun problema. «informes» retains the reports concept."
+    },
+    "body42": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body46": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "body50": {
+      "term": "grant here is a temporary REST download authorization, not the scoped Vault sealed access grant. «autorización» preserves the specific download issuance."
+    },
+    "alt8": {
+      "term": "match here is a verb comparing downloaded contents with the trusted source, not a text-editor search-hit noun covered by coincidencia. «coincidan» preserves the action."
+    },
+    "body8": {
+      "term": "match here is a verb comparing downloaded contents with the trusted source, not a text-editor search-hit noun covered by coincidencia. «coincidan» preserves the action."
+    },
+    "body4": {
+      "term": "workspace pin fixes the API key to one workspace, not the personal group-item pointer covered by acceso. «Fijar un espacio de trabajo» preserves this restriction."
+    },
+    "body22": {
+      "decimal": "3.600 is the integer maximum 3600 seconds with Spain thousands separator, not a decimal number."
+    }
+  }
+}

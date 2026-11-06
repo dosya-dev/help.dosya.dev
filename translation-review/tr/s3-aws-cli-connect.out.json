@@ -1,0 +1,99 @@
+{
+  "target": "tr",
+  "translationReviewedAt": "2026-10-22",
+  "results": {
+    "title": "AWS CLI’yi dosya.dev S3’e bağlama",
+    "summary": "dosya.dev’in yol tabanlı S3 uç noktası için ayrı AWS CLI profili ayarlayın. Tek örneği güvenle listeleyin, yükleyin, indirin, karşılaştırın ve temizleyin.",
+    "verification": "2026-10-14 tarihinde yerel kod tabanı uygulaması ve testlerle incelendi. Yerel kanıtlar: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}. Resmî kaynaklar: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/list-objects-v2.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.html. AWS CLI dış komutları kaynaktan türetildi ve belirtilen yerlerde geçici yerel test verileriyle kontrol edildi. Üretim erişim bilgisi veya uzaktan yazma kullanılmadı. Mevcut görseller asıl doğrulama kapsamını korur. Ek resmî kaynak kontrolü: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. İnceleme düzeltmesi: Önceki çizim, güncel kılavuzu izleyen kaynaktan türetilmiş akış şemasıyla değiştirildi. İki 1200x675 tema, metin kırpılması ve dar sayfa/tam boyut davranışı açısından incelendi. Şemalar komut aşamalarını gösterir, uydurma uygulama arayüzü değildir. İstek sınırlama yanıtı kanıtları: {keep00020}; {keep00021}.",
+    "keyword0": "AWS CLI S3 uyumlu uç nokta",
+    "keyword1": "AWS profili",
+    "keyword2": "yol tabanlı adresleme",
+    "keyword3": "dosya.dev S3 yüklemesi",
+    "alt7": "Akış şeması: ayrı AWS profili ayarlama, çalışma alanı kovasını listeleme, yeni örneği yükleyip inceleme, indirip baytlarını karşılaştırma.",
+    "body0": "Normal AWS erişim bilgilerinizi değiştirmeden dosya.dev S3’ü denemek için ayrı adlandırılmış AWS CLI profili kullanın. Bu akış bir çalışma alanını listeler, benzersiz adlı metin dosyası yükleyip indirir ve baytlarını kontrol eder. Küçük dosya testini kolay incelemek için doğrudan {keep00027} çağrıları kullanır.",
+    "body2": "{keep00061}{keep00062}{keep00063}{keep00064}{keep00065}{keep00066}{keep00067}{keep00068}Akış şeması: ayrı AWS profili ayarlama, çalışma alanı kovasını listeleme, yeni örneği yükleyip inceleme, indirip baytlarını karşılaştırma. {keep00069}Ekran görüntüsünü tam boyutta açın{keep00070}.{keep00071}{keep00072}",
+    "body4": "## Başlamadan önce",
+    "body6": "[AWS’nin platform kurulum yönergeleriyle]({keep00073}) AWS CLI v2 kurup {keep00028} çalıştırın. Aşağıdaki örnekler macOS/Linux POSIX söz dizimidir. {keep00029} komutları PowerShell’de de çalışır. Yerel {keep00030}, {keep00031} ve {keep00032} kontrollerini karşılıklarıyla değiştirin.",
+    "body8": "İlgili dosya.dev çalışma alanında **Entegrasyonlar → S3** açıp **Bucket** kimliğini kopyalayın. Uç nokta {keep00033}, bölge {keep00034}, adresleme **path** şeklindedir. WebDAV {keep00035} öneki yoktur. Kök klasöre bağlı anahtarda nesne anahtarları kökün altından başlar. İçine yazmak için {keep00037} değil {keep00036} kullanın.",
+    "body10": "{keep00078} yolundan erişim bilgisi hazırlayın. Üç test için {keep00079}, ilgili {keep00080} ve {keep00082} altında {keep00081} seçin. Oluşturup satırı genişletin, {keep00083} seçin. Kutudan {keep00084} ve {keep00085} kopyalayın. {keep00038} belirteci AWS CLI sırrı değildir. S3 sırrı yalnızca oluşturulurken gösterilir. {keep00086} sırrı sonradan getiremez. Kaybolursa anahtarı/çifti değiştirip istemcileri geçirin, sonra eskiyi geçersiz kılın.",
+    "body12": "Rolünüz S3, dosya listeleme, yükleme ve indirmeye izin vermeli. Yeni iç içe önek, klasör oluşturmayı da gerektirir. Ücretsiz plan hakları içinde kullanılabilir. Ücretsiz hesapta üç, genel olarak 20 API anahtarı sınırı vardır. Açık erişim/kullanım kısıtları her komutta geçerlidir.",
+    "body14": "## Adımlar: ayrı bir özel profil ayarlayın",
+    "body16": "1. **Henüz bulunmayan profil seçin.** Burada {keep00039} kullanılır. Önce {keep00040} kontrol edin. Profil zaten bir bağlantıya aitse başka adı her yerde tutarlı kullanın.\n2. **Çifti etkileşimli girin.** Çalıştırın:\n{keep00022}",
+    "body18": "İstemlerde oluşan S3 erişim kimliğini, S3 sırrını, {keep00041} ve {keep00042} girin. Bilgileri komut argümanı olarak yapıştırmayın. Oluşan dosyaları depoya göndermeyin. İstem, sırrı komut geçmişine yazmayı önler ama kayıt alınan terminal oturumunda çalıştırmayın. AWS CLI ayarlaması istemin gizleneceğini garanti etmez.",
+    "body20": "AWS CLI çifti varsayılan olarak {keep00043}, ayarları {keep00044} içinde saklar. Windows’ta da kullanıcı ana dizininizdedir. Bunlar şifreli parola kasası değil yerel dosyalardır. Özel Unix hesabında ayarladıktan sonra erişimlerini kısıtlayın:\n{keep00023}",
+    "body22": "3. **Bu profilde S3 yol tabanlı adreslemeyi ayarlayın.** Yalnızca bu profilin ayarı değişir:\n{keep00024}",
+    "body24": "{keep00045} ve {keep00046} bekleyin. Aşağıdaki her uzak komut {keep00047} değerini açıkça verir. Atlarsanız istek dosya.dev yerine AWS’ye gidebilir. Bu bilgileri doğrulamak için STS kimlik komutu çalıştırmayın. dosya.dev AWS STS değil, S3 ağ geçidi sunar.",
+    "body26": "4. **Seçili kaynakları özel olarak kontrol edin.** {keep00048} çalıştırın. Bu açık adlandırılmış profil akışında erişim bilgileri ortak erişim dosyasından, bölge profil ayarından gelmeli. {keep00049} kullanmayan komutlar başka çözümleme yoluyla ortam erişim bilgilerini seçebilir. Her testte profil seçeneği kalsın. Liste çoğu karakteri gizlese de çıktısı özel tanılama bilgisidir. [AWS erişim bilgisi önceliğine]({keep00074}) bakın.",
+    "body28": "## Adımlar: örneği listeleyin, yükleyin ve indirin",
+    "body30": "Her yerde {keep00050} yerine kopyalanan çalışma alanı kimliğini yazın. {keep00051} yerine kullanılmadığını doğruladığınız yeni ad koyun. Geçici yerel klasörden çalıştırın. Önemli mevcut anahtar seçmeyin. PUT, içeriğini yeni dosya.dev sürümüyle değiştirebilir.\n{keep00025}",
+    "body32": "{keep00052} tek küçük liste sayfası ister. İzinli boş kökte Contents bulunmaması geçerlidir. Bu, başka sayfa olmadığını kanıtlamaz. Büyük listelerde sayfalama izlenmeli. Ağ geçidi bir sayfayı 1.000 kayıtla sınırlar.",
+    "body34": "PUT genelde **ETag** içeren JSON verir. HEAD **ContentLength** içerir. GET hedef dosyayı yazıp yanıt üstverisini gösterir. Yukarıdaki örnek satır, yeni satırla 31 bayttır. Yeni indirme adı da seçin. Mevcut yerel çıktı üzerine yazılabilir. {keep00053} aynı dosyalarda çıktı vermez, sıfırla çıkar. PowerShell’de {keep00054} ile {keep00055} karşılaştırın. Her yerel AWS komutundan hemen sonra {keep00056} inceleyin. POSIX’te hemen {keep00057} kullanın. Sonraki komut durumu değiştirir.",
+    "body36": "dosya.dev {keep00087} bölümünde aynı ad ve boyutu seçili çalışma alanında veya anahtar kökünde doğrulayın. Sıfır CLI çıkışı ve eşleşen indirilen baytlar bağlantı testidir. Çok parçalı ETag’ler sıradan MD5 özetleri değildir. Bu işlem hiçbir alıcıya herkese açık bağlantı vermez.",
+    "body38": "## Beklenen sonuç ve bilinçli temizlik",
+    "body40": "Doğrudan kova listelemesi çalışan, örneğin indirilen baytlarının doğrulandığı ayrı profiliniz olur. Profili yalnızca kullanacaksanız, erişim dosyaları özel kalacak şekilde saklayın.",
+    "body42": "**Yalnızca bu bilinen örneği** kaldırmak için kova/anahtarı tekrar inceleyip çalıştırın:\n{keep00026}",
+    "body44": "DeleteObject, var olmayan anahtarda da 204 döndürür. Sessiz sonucu nesnenin önceden var olduğuna kanıt saymayın. Gerçek silme dosyayı dosya.dev çöp kutusuna taşıyıp paylaşımları geçersiz kılar. Hemen depolama alanı boşaltmaz. Kalıcı temizlik, sahibin etkin planında ücretsiz yedi, ücretli 30 gün saklama süresini izler. Kalıcı silme kurtarılabilir baytları yok eder.",
+    "body46": "Bağlantıyı kaldırmak için ayrı API anahtarında {keep00088} kullanın. Geri alınamaz, S3 çiftini de kapatır ama bulut verinizi kaldırmaz. Doğru profili düzenlediğinizi kontrol edip yerel erişim dosyasından yalnızca {keep00058}, ayarlardan {keep00059} bloğunu kaldırın. Ortak AWS ayar dosyalarını silmeyin. Yerel örnekleri gereken incelemelerden sonra silin.",
+    "body48": "## Sorun giderme",
+    "body50": "**AccessDenied: listeleme veya indirmede.** Yalnızca yükleme yetmez. Anahtarın izin kapsamını, S3 protokolünü, bağlı çalışma alanını, üye rolünü, adres ve etkin saat kısıtlarını kontrol edin. S3 kök listelemesi WebDAV koleksiyon adları değil normal dosya yollarını kullanır.",
+    "body52": "**SignatureDoesNotMatch.** Kimlik ve sırrın aynı S3 kutusundan geldiğini doğrulayın. İstemci, gerçekten gönderdiği uç nokta, bölge ve yolu imzalamalı. Vekil yol değişimi veya sarmalayıcının başka profil seçmesi, doğru kayıtlı profili de hataya düşürebilir.",
+    "body54": "**Kullanım veya giriş sıklığı sınırı.** 429 XML **SlowDown**, anahtar/rol kullanım denetiminden gelir. Message alanındaki mesajı okuyun. Varsa Retry-After süresine uyun. Eşzamanlılık reddinde paralel aktarımı azaltın. Yeniden denemek bayt hakkını yenilemez. Ayrı giriş sınırı, kişi başına 600 veya IP başına 1.200 istek/dakika bütçesi bitince Retry-After ile 429 JSON **{\"ok\":false,\"error\":\"Too many requests\"}** döndürür. Süreyi bekleyin. Çok istek yapan işleri farklı zamanlara yayın. Çalışma alanı depolama/dosya ilkeleri ve günlük veri çıkışı ayrı sınırlardır.",
+    "body56": "**Yedekleme istemcisi kova sürümleme veya Object Lock istiyor.** Bu AWS ayarları burada desteklenmez. Yol tabanlı adresleme bunları sağlamaz. Aynı adlı yüklemeler AWS S3 sürüm kimliklerini değil dosya.dev geçmişini kullanır. Varsayılan 10 sürüm, fazlayı silme ve ücretsiz sahiplerde yedi günlük eski sürüm saklaması geçerlidir. Bağımsız asılları koruyun.",
+    "body58": "Tam erişim bilgilerini, imzalı istek URL’lerini veya gizlenmemiş {keep00060} çıktısını herkese açık sorun kaydına koymayın. Saat ve ön imzalamaya özel retler için ilgili imza-zaman kılavuzuna bakın.",
+    "body60": "## İlgili kılavuzlar",
+    "body62": "- [S3 ayarları, işlem desteği ve izin hataları]({keep00075})\n- [S3 istek imzalama ve geçerlilik süresi sorunlarını çözme]({keep00076})\n- [AWS CLI ayarları başvuru kaynağı]({keep00077})"
+  },
+  "terms": [
+    {
+      "en": "path-style addressing",
+      "tr": "yol tabanlı adresleme",
+      "pos": "noun",
+      "where": "S3 URL bucket in path, not hostname",
+      "rejected": []
+    },
+    {
+      "en": "bucket (S3)",
+      "tr": "kova",
+      "pos": "noun",
+      "where": "S3-compatible workspace bucket",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body8": {
+      "catalog": "Bucket ve path S3 bağlantı örneğinin yerelleştirilmemiş kod alanı/değeridir. Menü Entegrasyonlar → S3 gerçek web kataloğundan."
+    },
+    "body34": {
+      "catalog": "ETag ve ContentLength ham yanıt alan adlarıdır."
+    },
+    "body54": {
+      "catalog": "SlowDown ve JSON hata yanıtı protokol düzeyinde aynen korunur. Retry-After ve Message teknik alan adlarıdır.",
+      "decimal": "1.200 bin iki yüz istek anlamında Türkçe binlik ayıracıdır, ondalık değildir."
+    },
+    "verification": {
+      "term": "Resmî URL’lerdeki install/latest/configure teknik yol metinleri çevrilmez. Remote uzaktan yazmadır, senkronizasyonun bulut tarafı değil. Erişim bilgisi çekimli; scope görsellerin doğrulama kapsamıdır, OAuth izin kapsamı değil."
+    },
+    "body10": {
+      "term": "Erişim bilgisi burada tekil tamlama biçimidir; çoğul sözlük karşılığının aynı anlamı."
+    },
+    "body24": {
+      "term": "Remote uzak komuttur; identity AWS STS kimlik sorgusudur, profil bilgileri değil. Bunları doğrulamak erişim bilgilerine gönderme yapar."
+    },
+    "body32": {
+      "term": "Contents ham AWS yanıt alanıdır, kitabın içindekiler bölümü değil.",
+      "decimal": "1.000 bin kayıt anlamında Türkçe binlik ayıracıdır, ondalık değildir."
+    },
+    "body46": {
+      "term": "Yerel erişim dosyası önceki erişim bilgileri dosyalarının kısa karşılığıdır."
+    },
+    "body50": {
+      "term": "Pin çalışma alanına bağlama kısıtıdır, harita işaretçisi değil."
+    },
+    "body56": {
+      "term": "Object Lock değişmez AWS özellik adıdır; Türkçe kilitle komutu değil."
+    },
+    "body58": {
+      "term": "Never burada paylaşmama yasağıdır, süresiz ayarı değildir."
+    }
+  }
+}

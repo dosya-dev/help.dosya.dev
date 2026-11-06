@@ -2,14 +2,14 @@
 {
   "articleId": "hc-wordpress-plugin-install",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Install the Dosya WordPress backup plug-in",
   "summary": "Install dosya Backup from its official ZIP, review the default schedule, connect your workspace and verify the first cloud backup before relying on it.",
   "category": "integrations",
   "articleSlug": "wordpress-plugin-install",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14; no production account or native client installation performed. Product claims checked against src/lib/wordpress-integration.ts; src/pages/integration/wordpress.astro; apps/wordpress/dosya-backup.php; apps/wordpress/bin/build; apps/wordpress/src/Wp/Plugin.php; apps/wordpress/src/Wp/SettingsSchema.php; apps/wordpress/src/Wp/Scheduler.php; apps/wordpress/src/Wp/Connector.php; apps/wordpress/src/Wp/SiteKeyStore.php; apps/wordpress/src/Wp/Admin/ViewModel/ConnectCard.php; apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php; apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php; apps/wordpress/src/Wp/Admin/templates/partials/status-card.php; apps/wordpress/src/Wp/Admin/AdminPage.php; apps/wordpress/assets/js/backups.js; apps/api/src/lib/wp/connect.ts; apps/api/src/lib/wp/site-auth.ts; apps/api/src/lib/plans.ts; apps/api/src/pages/api/wp/connect/authorize.ts; apps/wordpress/tests/unit/Wp/ConnectorPkceTest.php; apps/wordpress/tests/unit/Wp/SettingsSchemaTest.php; apps/wordpress/src/Wp/Admin/Ajax.php; apps/wordpress/src/Wp/Admin/Connect.php; apps/api/src/pages/api/wp/connect/exchange.ts; apps/wordpress/src/Wp/Admin/ViewModel/RunningCard.php. External client procedure checked against https://wordpress.org/documentation/article/manage-plugins/; https://developer.wordpress.org/plugins/cron/. Light/dark process diagrams depict documented controls and outcomes, not captured UI.",
+  "verification": "Source-reviewed 2026-10-14; no production account or native client installation performed. Product claims checked against src/lib/wordpress-integration.ts; src/pages/integration/wordpress.astro; apps/wordpress/dosya-backup.php; apps/wordpress/bin/build; apps/wordpress/src/Wp/Plugin.php; apps/wordpress/src/Wp/SettingsSchema.php; apps/wordpress/src/Wp/Scheduler.php; apps/wordpress/src/Wp/Connector.php; apps/wordpress/src/Wp/SiteKeyStore.php; apps/wordpress/src/Wp/Admin/ViewModel/ConnectCard.php; apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php; apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php; apps/wordpress/src/Wp/Admin/templates/partials/status-card.php; apps/wordpress/src/Wp/Admin/AdminPage.php; apps/wordpress/assets/js/backups.js; apps/api/src/lib/wp/connect.ts; apps/api/src/lib/wp/site-auth.ts; apps/api/src/lib/plans.ts; apps/api/src/pages/api/wp/connect/authorize.ts; apps/wordpress/tests/unit/Wp/ConnectorPkceTest.php; apps/wordpress/tests/unit/Wp/SettingsSchemaTest.php; apps/wordpress/src/Wp/Admin/Ajax.php; apps/wordpress/src/Wp/Admin/Connect.php; apps/api/src/pages/api/wp/connect/exchange.ts; apps/wordpress/src/Wp/Admin/ViewModel/RunningCard.php. External client procedure checked against https://wordpress.org/documentation/article/manage-plugins/; https://developer.wordpress.org/plugins/cron/. Light/dark process diagrams depict documented controls and outcomes, not captured UI. Narrow source check on 2026-10-23: apps/wordpress/src/Wp/SiteKeyStore.php::seal returns a plain: value when sodium_crypto_secretbox is unavailable; apps/wordpress/src/Wp/Admin/templates/dosya.php exposes the unencrypted-key warning. Key-storage wording now preserves that condition; original full-review date retained.",
   "related": [
     "hc-wordpress-connect",
     "hc-wordpress-backups"
@@ -24,6 +24,7 @@
   ]
 }
 ---
+
 Install **dosya Backup 0.3.0** using its official ZIP in WordPress, then connect the site to Dosya if you want off-server backup copies. Installation, authorization and the first backup are separate checks. You can make local backups without a Dosya account; cloud upload requires the site connection.
 
 ## Check the site and download
@@ -49,7 +50,7 @@ Two activation errors are **dosya Backup needs 64-bit PHP.** and **dosya Backup 
 
 1. In **dosya Backup → dosya**, click **Connect to dosya**. Sign in on the Dosya browser page and review the site URL/name and workspace.
 2. Pick a workspace in which your Dosya membership can **create folders** and **upload files**. Folder-confined memberships cannot create the site folder at the workspace root. A local/private site address is not a valid cloud-connected site URL.
-3. Approve the site and return to wp-admin. The authorization uses a one-time code protected by the site's PKCE challenge; you do not paste an account API key into WordPress. The site stores its dedicated credential encrypted using the site's security keys.
+3. Approve the site and return to wp-admin. The authorization uses a one-time code protected by the site's PKCE challenge; you do not paste an account API key into WordPress. When PHP sodium is available, the site encrypts its dedicated credential using its security keys. Without sodium, the plug-in stores the key unencrypted and warns about that state.
 4. Confirm **Connected to dosya**, the account/workspace and **Folder** on the connection card. **Open in dosya ↗** lets you inspect that destination.
 
 The WordPress side keeps the pending connection for **15 minutes**; once approved, the exchange code lives **5 minutes** and is single-use. If the flow is interrupted, restart from Connect to dosya rather than resubmitting the old callback. Dosya receives the site's address, its name and backups you make. Backups can include database content and site files; configure exclusions or encryption before storing data you do not intend to upload.

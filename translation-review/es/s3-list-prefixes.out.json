@@ -1,0 +1,45 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Lista carpetas y prefijos por S3",
+    "summary": "Lista un espacio de trabajo de dosya con prefijo y barra delimitadora. Recorre todas las páginas de 1.000 claves y distingue objetos de archivo y prefijos de carpeta.",
+    "verification": "Revisión local de «Lista carpetas y prefijos por S3» frente a la implementación publicada el 14/10/2026: `{keep00000}`, `{keep00001}`, `{keep00002}`. La interfaz de producción sigue enrutada por `{keep00003}` y los manejadores API correspondientes. No se describe comportamiento sin publicar.",
+    "keyword0": "listar prefijos S3",
+    "keyword1": "operaciones de clientes compatibles con S3",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Lista carpetas por S3. Cuatro pasos: usa el ID exacto del espacio de trabajo como contenedor, no su nombre visible. Lista con barra delimitadora y máximo de 1.000 claves por página. Acota a un prefijo hijo respetando mayúsculas y barra final. Sigue tokens de continuación página a página hasta que IsTruncated sea false.",
+    "alt8": "Referencia de «Lista carpetas y prefijos por S3»: página general de acceso S3 compatible de dosya.",
+    "body0": "dosya asigna a cada espacio de trabajo un contenedor S3 con su ID como nombre. Los nombres de archivos y carpetas forman las claves. La barra delimitadora devuelve archivos directos como objetos y carpetas directas como {keep00004}.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}El esquema S3 recorre «Usa el ID exacto del espacio de trabajo como contenedor, no su nombre visible», «Lista con barra delimitadora y máximo de 1.000 claves por página» y «Acota a un prefijo hijo respetando mayúsculas y barra final». Termina en «Sigue tokens de continuación página a página hasta que IsTruncated sea false». {keep00024}Abrir captura a tamaño completo{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Antes de empezar",
+    "body6": "Usa una clave de API con lectura o acceso completo y S3 permitido. Una clave de solo subidas puede listar contenedores para conectar el cliente, pero listar objetos devuelve **AccessDenied: API key scope 'upload' cannot list files**. El rol del miembro debe permitir S3 y acceso a archivos.",
+    "body8": "Una clave limitada a una carpeta empieza en ella como raíz lógica. Los prefijos parten de esa carpeta de referencia. No añadas delante la ruta superior oculta.",
+    "body10": "## Pasos",
+    "body12": "1. Lista los contenedores y elige el valor {keep00005} exacto del espacio de trabajo. No lo sustituyas por su nombre visible.\n2. Solicita la raíz con {keep00006} y {keep00007} igual o inferior a {keep00008}.\n3. Separa las entradas {keep00009} de {keep00010}. Un prefijo común acaba en {keep00011} y representa una carpeta de dosya.\n4. Elige un prefijo hijo, como {keep00012}, y vuelve a listar respetando mayúsculas y barra final.\n5. Si {keep00013} es true, pasa {keep00014} a la siguiente solicitud V2. Los clientes V1 continúan con {keep00015}.\n6. Para solo cuando la última página indique que no está truncada. Compara el conjunto completo con la carpeta permitida en dosya.",
+    "body14": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Referencia de «Lista carpetas y prefijos por S3»: página general de acceso S3 compatible de dosya. {keep00033}Abrir captura a tamaño completo{keep00034}.{keep00035}{keep00036}",
+    "body16": "## Resultado esperado",
+    "body18": "El cliente recorre el árbol accesible de dosya sin omitir entradas tras los primeros 1.000 resultados. Un prefijo de archivo exacto devuelve solo ese archivo. Uno parcial filtra los elementos del mismo nivel. Un prefijo inexistente devuelve un resultado vacío, sin ampliar a la raíz del contenedor.",
+    "body20": "Si aparece el contenedor pero no su contenido, revisa ámbito de la clave de API, permiso de archivos del rol del miembro, reglas de archivos ocultos y carpeta de referencia. Una clave fijada solo lista su espacio de trabajo.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Conecta un cliente S3]({keep00037})\n- [Restringe los permisos S3]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "decimal": "1.000 is Spanish thousands formatting for source 1,000 keys, not a decimal."
+    },
+    "alt7": {
+      "decimal": "1.000 is Spanish thousands formatting for source 1,000 keys, not a decimal."
+    },
+    "body2": {
+      "decimal": "1.000 is Spanish thousands formatting for source 1,000 keys, not a decimal."
+    },
+    "body18": {
+      "decimal": "1.000 is Spanish thousands formatting for source 1,000 keys, not a decimal."
+    },
+    "body12": {
+      "term": "Issue the next listing means request/solicitar, not support issue/problema."
+    }
+  }
+}

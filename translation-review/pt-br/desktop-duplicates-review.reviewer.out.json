@@ -1,0 +1,74 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Revise arquivos duplicados no app para computador",
+    "summary": "Revise grupos de conteúdo idêntico por caminho, idade, quantidade de cópias e bytes recuperáveis antes de escolher os arquivos que devem ficar em cada espaço de trabalho.",
+    "verification": "Agrupamento e visibilidade conferidos em `apps/desktop/src/renderer/pages/DuplicatesPage.tsx`, `renderer/lib/duplicates.ts` e API `duplicates.ts`/`lib/duplicates/group.ts` em 2026-10-14. Não houve amostragem do estado da verificação em produção.",
+    "keyword0": "revisar duplicatas no computador",
+    "keyword1": "computador mapa duplicatas e mídia",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem no computador",
+    "alt7": "Fluxo de trabalho para revisar grupos de conteúdo idêntico, caminhos de pastas, marcas newest e bytes recuperáveis.",
+    "alt8": "Interface do dosya no computador para entrar em Duplicates no espaço de trabalho ativo e conferir os locais dos arquivos.",
+    "body0": "Abra **Duplicatas** para revisar arquivos não excluídos com o mesmo hash de conteúdo. O agrupamento compara conteúdo, não nome. Assim, nomes diferentes podem ficar no mesmo grupo, enquanto nomes iguais com bytes diferentes ficam separados.",
+    "body2": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\" alt=\"Fluxo de trabalho para revisar grupos de conteúdo idêntico, caminhos de pastas, marcas newest e bytes recuperáveis.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Confira cada grupo de conteúdo idêntico e abra os links das pastas antes de decidir qual cópia manter. <a href=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>\n</figure>",
+    "body4": "## Antes de começar",
+    "body6": "- Selecione o espaço de trabalho correto. Os resultados nunca juntam arquivos de espaços de trabalho diferentes.\n- Você precisa de acesso à página de arquivos. Membros restritos a uma pasta só veem duplicatas na subárvore autorizada. Itens ocultos que não podem visualizar são removidos antes de formar os grupos.\n- Espere o indicador de verificação estabilizar antes de concluir que não há duplicatas. O cálculo de hash lê o conteúdo e termina de forma assíncrona.\n- Considere o contexto profissional, jurídico e do fluxo de trabalho. Bytes iguais não significam que dois caminhos tenham a mesma finalidade.",
+    "body8": "## Etapas",
+    "body10": "1. Escolha **Duplicatas** na navegação do app. O subtítulo diz **Arquivos idênticos pelo conteúdo, não pelo nome**.\n2. Se o aviso disser **Ainda estamos verificando N arquivos. A lista será preenchida aos poucos.**, deixe a página aberta. O app atualiza a cada **15 segundos** enquanto há candidatos pendentes.\n3. Leia o resumo: **N grupos de duplicatas · X recuperáveis**. O total recuperável considera manter uma cópia de cada grupo de conteúdo idêntico. Os grupos são ordenados pelo maior valor recuperável. A página mostra no máximo **100 grupos**, mas os totais abrangem todos os resultados.\n4. Em cada cartão, compare a quantidade de cópias e os bytes recuperáveis. As cópias vêm da mais recente para a mais antiga. A primeira tem a marca **Mais recente**. Mais recente se refere à criação, não à correção do conteúdo nem à pasta preferida.\n5. Selecione um caminho mostrado, como **Raiz do espaço de trabalho**, para abrir o arquivo no painel de detalhes de Arquivos. Confirme o nome, quem enviou, o caminho e o uso pretendido antes de marcar a caixa.\n6. Se for adequado, escolha **Selecionar os mais antigos**. Isso seleciona todas as cópias após a mais recente de cada grupo exibido. Revise cada linha selecionada. Use **Limpar** para descartar a seleção sem alterar arquivos.",
+    "body12": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"Interface do dosya no computador para entrar em Duplicates no espaço de trabalho ativo e conferir os locais dos arquivos.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Confirme o espaço de trabalho ativo na interface do computador. Os grupos se limitam aos arquivos visíveis para o membro nesse espaço. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>\n</figure>",
+    "body14": "Arquivos maiores que **256 MiB** são marcados como grandes demais pelo cálculo de hash atual e não recebem hash nesta versão. O cálculo deixa de tentar processar um candidato após **3 tentativas**. Esses limites podem explicar por que arquivos que você considera idênticos não aparecem juntos.",
+    "body16": "## Resultado esperado",
+    "body18": "Cada cartão visível tem dois ou mais arquivos não excluídos com o mesmo hash, locais das pastas, idades e valor recuperável calculado. Sua seleção contém só cópias que você revisou pessoalmente. Nenhum arquivo muda até usar **Excluir** e confirmar o diálogo da lixeira.",
+    "body20": "**Nenhuma duplicata** significa que nenhum grupo de conteúdo idêntico foi retornado agora para o escopo visível deste membro. A verificação de duplicatas precisa ser ativada por espaço de trabalho, mas a página atual não exibe o indicador `scan_enabled` da API. Assim, uma verificação desativada pode aparecer como um resultado vazio. Se estiver pendente, desativada, tiver esgotado tentativas ou ignorado um arquivo acima do limite de hash, não trate a tela vazia como prova de que todo objeto armazenado foi comparado.",
+    "body22": "## Solução de problemas",
+    "body24": "**A página diz “Não foi possível verificar se há duplicatas.”** Selecione **Repetir**. Confirme que o espaço de trabalho existe, sua sessão está ativa e sua função tem acesso a arquivos.",
+    "body26": "**Uma cópia oculta não aparece.** A API aplica as mesmas regras de visibilidade de itens ocultos de Arquivos antes de agrupar. Peça a um administrador autorizado do espaço de trabalho que a revise. A página de duplicatas não revela caminhos ocultos.",
+    "body28": "**Selecionar os mais antigos escolheu a cópia errada para manter.** Escolha **Limpar** e selecione linhas individuais. A marca de mais recente usa `created_at`. O ID só desempata de forma estável.",
+    "body30": "**O resumo supera o que aparece na tela.** Só os primeiros 100 grupos são retornados, por bytes recuperáveis. Faça a limpeza dos grupos já revisados e atualize para ver os resultados seguintes.",
+    "body32": "## Guias relacionados",
+    "body34": "- [Revise duplicatas exatas](/files/review-duplicates)\n- [Restaure arquivos excluídos](/files/restore-deleted)\n"
+  },
+  "terms": [
+    {
+      "en": "reclaimable bytes (duplicates)",
+      "pt-BR": "bytes recuperáveis",
+      "pos": "plural noun phrase",
+      "where": "Calculated duplicate-group estimate based on preserving one copy, sorted by wasted_bytes; not proof that deleting to trash instantly frees enforced storage allowance.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "newest is the exact English badge on the illustrated workflow; other text describes the review process."
+    },
+    "alt8": {
+      "term": "Duplicates identifies the English screenshot page label."
+    },
+    "body6": {
+      "term": "Subtree is the authorized subárvore of member access. Hashing uses the fixed cálculo de hash. Workflow uses fluxo de trabalho."
+    },
+    "body10": {
+      "term": "Both full actual desktop scanning and summary messages are copied with documentary N and X values. Newest creation order is mais recente, not a Novo action; group selection uses exact Selecionar os mais antigos control. Entry refers to the newest file copy in a duplicate group, not an archive entrada."
+    },
+    "body14": {
+      "term": "Hash scanner is described as the current cálculo de hash process. Exact256MiB/3attempt caps retained."
+    },
+    "body20": {
+      "term": "Stored means persistent cloud object armazenado, not the distinct ZIP stored-method sem compressão scope."
+    },
+    "body24": {
+      "term": "Full actual desktop duplicate-check error copied including terminal period. Role is função."
+    },
+    "body28": {
+      "term": "Newest compares creation times as mais recente, not a Novo control. created_at stays immutable."
+    },
+    "verification": {
+      "term": "Renderer occurs only in exact immutable implementation filenames, not a prose reference to processo da interface."
+    },
+    "body26": {
+      "term": "Item is naturally inflected as itens ocultos in the precise visibility rule, not a quoted singular item control."
+    }
+  }
+}

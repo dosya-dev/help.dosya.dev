@@ -2,14 +2,14 @@
 {
   "articleId": "hc-revoke-other-sessions",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Revoke every other signed-in session",
   "summary": "Use Revoke all other sessions to end browser and mobile access on every other device while preserving the credential on your current device.",
   "category": "account",
   "articleSlug": "revoke-other-sessions",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified by tracing apps/web/src/pages/profile/sessions.tsx, apps/api/src/pages/api/me/sessions/index.ts, apps/api/src/lib/auth/credential-revocation.ts, and packages/test-harness/tests/me-sessions.int.test.ts. No production account, notification channel, or external provider was contacted.",
+  "verification": "Verified by tracing apps/web/src/pages/profile/sessions.tsx, apps/api/src/pages/api/me/sessions/index.ts, apps/api/src/lib/auth/credential-revocation.ts, and packages/test-harness/tests/me-sessions.int.test.ts. No production account, notification channel, or external provider was contacted. Narrow revocation-cache correction checked 2026-10-23 against apps/api/src/pages/api/me/sessions/index.ts and apps/api/src/lib/kv-cache.ts: invalidation clears the current isolate and requests KV deletion, while another warm isolate or edge cache can briefly retain cached authorization. Verify refusal on a fresh controlled-device request after invalidation settles. Existing full-article review date and captures retain their original scope. No production session was revoked.",
   "related": [
     "hc-profile-settings",
     "hc-sessions"
@@ -35,13 +35,13 @@ The **Active sessions** list combines browser and mobile access. Browser rows ca
 3. Review the other rows. If more than one session exists, the web page shows **Revoke all other sessions** beneath the list.
 4. Select **Revoke all other sessions**. The web action runs immediately; it does not open a confirmation dialog.
 5. Wait for **Sessions revoked — You are now signed out everywhere else.**
-6. Let the page reload and confirm that the current device remains. A controlled browser or app on another device should require sign-in on its next authenticated request.
+6. Let the page reload and confirm that the current device remains. After cache invalidation settles, a controlled browser or app on another device should require sign-in on a fresh authenticated request.
 
 <figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Profile navigation reference for reaching the account-level Active sessions security page." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Session revocation belongs to the signed-in account shown in Profile; switching workspaces does not change which devices are ended. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## What gets revoked
 
-The operation removes other browser sessions and marks other mobile tokens revoked, then clears their authentication caches so access stops immediately rather than waiting for cache expiry. Linked Files extension credentials created by a revoked device are revoked with that device. Linked credentials belonging to the current browser or mobile session are preserved because they represent the machine you chose to keep.
+The operation removes other browser sessions and marks other mobile tokens revoked, then starts invalidation of their authentication caches. Another worker isolate or edge cache can briefly retain cached authorization; verify that a controlled device being revoked is refused on a fresh authenticated request after invalidation settles. Linked Files extension credentials created by a revoked device are revoked with that device. Linked credentials belonging to the current browser or mobile session are preserved because they represent the machine you chose to keep.
 
 The action succeeds even when no other session remains. The button is hidden in the web interface when the list contains only one entry.
 
@@ -55,7 +55,7 @@ If the current device disappears from the list or is signed out, sign back in an
 
 ## Expected result
 
-Only the requesting device and its directly linked local credential remain usable; every other listed browser or mobile device must authenticate again.
+After cache invalidation settles, only the requesting device and its directly linked local credentials remain usable; every other listed browser or mobile device must authenticate again.
 
 ## Related guides
 

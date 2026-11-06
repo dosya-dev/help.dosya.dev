@@ -1,0 +1,44 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Corrige las letras que no coinciden con el audio",
+    "summary": "Corrige el resaltado de letras: comprueba sintaxis de tiempos, marcas ordenadas, posición de reproducción y alternativa sin tiempos en el reproductor web.",
+    "verification": "Verificado localmente con packages/audio-player/src/lyrics/lrc.ts, apps/web/src/components/audio/use-lyrics.ts, apps/web/src/components/audio/lyrics-panel.tsx y sus pruebas unitarias. No se repitieron pruebas de sincronización de letras en producción.",
+    "keyword0": "solucionar tiempos de letras de audio",
+    "keyword1": "Solucionar problemas de reproducción de audio",
+    "keyword2": "Ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Corrección de tiempos de letras: compara la reproducción con marcas válidas, examina la sintaxis admitida, sube una prueba corregida aparte y desplázate a ambos lados de las marcas.",
+    "body0": "El reproductor web resalta la última marca de letras analizada cuyo tiempo sea anterior o igual a la posición actual. La desplaza hacia el centro, o la mueve de inmediato si está activado el movimiento reducido.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" alt=\"Corrección de tiempos de letras: compara la reproducción con marcas válidas, examina la sintaxis admitida, sube una prueba corregida aparte y desplázate a ambos lados de las marcas.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Corrección de tiempos de letras: compara la reproducción con marcas válidas, examina la sintaxis admitida, sube una prueba corregida aparte y desplázate a ambos lados de las marcas. <a class=\"workflow-map-full\" href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "### Sintaxis de tiempos admitida",
+    "body6": "Una línea con tiempos debe empezar por `[mm:ss]`, `[mm:ss.xx]` o `[mm:ss:xx]`. Los minutos usan de uno a tres dígitos y los segundos, exactamente dos. Puede haber varios tiempos antes de una línea; dosya crea una marca para cada uno y las ordena por tiempo. En cuanto se interpreta alguna marca, se omiten del resultado las líneas sin tiempo inicial válido y las cabeceras de metadatos.",
+    "body8": "## Pasos",
+    "body10": "1. Abre el MP3 en el navegador y elige **Letras**. Inicia la reproducción en una línea fácil de identificar.\n2. Compara el tiempo transcurrido con la letra activa. Ir justo antes y después de la marca ayuda a distinguir un tiempo incorrecto de un retraso en la codificación de audio.\n3. Examina la trama de letras integrada en una copia local. Busca corchetes ausentes, segundos de un dígito, campos de horas no admitidos, comas decimales o tiempos después del texto.\n4. Verifica que las letras estén en una trama ID3 `USLT`/`ULT` compatible o una descripción `TXXX`/`TXX` aprobada y sean accesibles en los primeros 256 KiB.\n5. Corrige los tiempos localmente y sube un archivo de prueba aparte. Ábrelo y desplázate a ambos lados de varias marcas antes de sustituir la versión original.",
+    "body12": "### Resultados sin tiempos o desplazados",
+    "body14": "La alternativa sin tiempos se aplica a todo o nada. Si no se interpreta ninguna marca, cada línea original no vacía aparece en tiempo cero sin resaltado, incluidas las mal formadas o similares a cabeceras. Si se interpreta al menos una, solo se muestran marcas válidas; las líneas sin tiempos no las acompañan. El analizador ordena las marcas desordenadas; no deduce un desplazamiento global ni compensa el silencio codificado antes de la música.",
+    "body16": "Si todas las marcas se adelantan o retrasan por igual, ajusta sus tiempos en las letras originales. dosya no tiene editor de letras integrado. Subir el audio corregido cambia los bytes en la nube y puede afectar a enlaces que usen el archivo actual; conserva el original hasta verificar la prueba.",
+    "body18": "## Resultado esperado",
+    "body20": "Con tiempos, cada marca válida se activa al llegar a su posición y no aparecen líneas sin marcas. Sin ninguna marca válida, todas las líneas no vacías se pueden leer sin sincronización. Probar y desplazarse por la reproducción no cambia el audio almacenado.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Muestra letras sincronizadas](/files/audio-lyrics)\n- [Soluciona la falta de letras](/files/audio-lyrics-troubleshoot)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Match describes lyric/playback correspondence, rendered coinciden, not search-result coincidencia."
+    },
+    "alt7": {
+      "term": "Sube is the tú imperative of subir; supported syntax is admitted timestamp syntax."
+    },
+    "body2": {
+      "term": "Sube is the tú imperative of subir in the workflow caption."
+    },
+    "body10": {
+      "term": "Sube is the tú imperative of subir; ordinary replacement is sustituir, not the editor Reemplazar label."
+    },
+    "body16": {
+      "term": "Source lyrics means original embedded lyric text, not remote-import origen."
+    }
+  }
+}

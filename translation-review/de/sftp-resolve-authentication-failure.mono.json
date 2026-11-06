@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Einen SFTP-Authentifizierungsfehler beheben",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Beheben Sie dosya-SFTP-Passwortfehler. Prüfen Sie genaue E-Mail, API-Schlüssel-Beschränkungen, vorübergehende IP-Sperren und die zwingende Passwortauthentifizierung.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts und apps/ftp-server/src/config.ts geprüft. Es wurde keine Produktionsauthentifizierung versucht.",
+    "changed": true,
+    "why": "Die Formulierung wird grammatisch klarer und natürlicher."
+  },
+  "keyword0": {
+    "text": "SFTP Authentifizierungsfehler beheben",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "SFTP-Clients und zuverlässige Verbindungen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: SFTP-Passwortanmeldung prüfen, genaue Inhaber-E-Mail verwenden, unvereinbare Beschränkungen entfernen und eine 15-Minuten-Sperre abwarten.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-SFTP-Seite: Get API Key und danach der Befehl mit E-Mail und Host auf Port 2222.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya SFTP akzeptiert nur Passwortauthentifizierung. Der Anmeldename muss genau der E-Mail-Adresse des Inhabers entsprechen. Das Passwort ist der vollständige API-Schlüssel `dos_…`. Kontopasswort, privater SSH-Schlüssel, Anmeldung mit öffentlichem SSH-Schlüssel, Workspace-Name oder E-Mail eines anderen Mitglieds werden abgelehnt.",
+    "changed": true,
+    "why": "„Anmeldename“ klingt natürlicher; das API-Schlüsselbeispiel bleibt exakt erhalten."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: SFTP-Passwortanmeldung prüfen, genaue Inhaber-E-Mail verwenden, unvereinbare Beschränkungen entfernen und eine 15-Minuten-Sperre abwarten.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: SFTP-Passwortanmeldung prüfen, genaue Inhaber-E-Mail verwenden, unvereinbare Beschränkungen entfernen und eine 15-Minuten-Sperre abwarten. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "Trennen Sie Anmeldefehler von späteren Pfadablehnungen. Anmeldung kann gelingen, während ein Workspace wegen fehlendem SFTP-Rollenzugriff verborgen bleibt oder **Permission denied** liefert. Ein anderer Client umgeht keine Workspace-Prüfung.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. Prüfen Sie SFTP unter `sftp.dosya.dev`, Port `2222`, Passwortauthentifizierung und keine ausschließliche Anmeldung mit öffentlichem SSH-Schlüssel. Port 22 und FTP gehören nicht zu diesem Dienst.\n2. Finden Sie den API-Schlüssel unter **Profil → API-Schlüssel** nach Name oder sichtbarem Präfix. Er darf weder abgelaufen noch widerrufen sein. Geben Sie die Inhaber-E-Mail mit genau derselben Groß-/Kleinschreibung wie in dosya ein.\n3. Prüfen Sie Beschränkungen: **Protokolle** muss SFTP erlauben. **Ordner**-Anker oder ausgefüllte **Erlaubte IP-Bereiche** sind unvereinbar. Eine Workspace-Bindung muss den gewünschten Workspace nennen.\n4. Prüfen Sie aktive Zeiten und Nutzungsbedingungen. Das Geheimnis muss der volle einmal sichtbare Wert `dos_…` sein, nicht das später verdeckte Präfix. Schreiben Sie API-Schlüssel nie in Terminalargumente oder Diagnoseprotokolle.\n5. Stoppen Sie wiederholtes Raten nach mehreren Fehlern. Fünf abgelehnte Versuche einer Adresse in einer Minute sperren sie für 15 Minuten. Korrigieren Sie das Profil und warten Sie die volle Frist ab.\n6. Verbinden Sie einmal erneut. Nach Erfolg nutzen Sie `ls` und betreten den Workspace. Nach erneutem Fehler notieren Sie Zeit und Zeitüberschreitung oder Passwortablehnung. Widerrufen und ersetzen Sie den eigenen API-Schlüssel, statt weiterzuraten.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"dosya-SFTP-Seite: Get API Key und danach der Befehl mit E-Mail und Host auf Port 2222.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>dosya-SFTP-Seite: Get API Key und danach der Befehl mit E-Mail und Host auf Port 2222. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "Der Server beendet Authentifizierungsversuche nach 30 Sekunden ohne Abschluss. Backend-Zeitüberschreitungen oder 5xx können die Sitzung ebenfalls ablehnen. Sie zählen nicht als falsche Zugangsdatenversuche. Späterer Versuch kann gelingen. API 401 und unvereinbare API-Schlüssel mit 403 zählen zur Adresssperre.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Nach Anmeldung bedeutet **access to that workspace is not permitted for this credential** fehlende Mitgliedschaft oder `access_sftp`. Bitten Sie Inhaber oder Admin um Rollenprüfung, statt einen anderen API-Schlüssel auszuweiten.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Eine korrigierte Verbindung authentifiziert mit genauer E-Mail und API-Schlüssel und listet nur durch API-Schlüssel und Rolle erlaubte Workspaces. Bleibt Authentifizierung unmöglich, unterscheiden die gesicherten Angaben Zugangsdatenablehnung, vorübergehende Sperre und Dienst-Zeitüberschreitung, ohne das Geheimnis offenzulegen.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Einen SFTP-Client verbinden](/integrations/sftp-connect)\n- [SFTP-Fehler beheben](/troubleshooting/sftp)\n",
+    "changed": false,
+    "why": ""
+  }
+}

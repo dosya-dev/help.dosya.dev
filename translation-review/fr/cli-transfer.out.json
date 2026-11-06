@@ -1,0 +1,48 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Importer et télécharger des fichiers avec le CLI dosya",
+    "summary": "Transférez un fichier test avec espace de travail et chemins explicites, comprenez reprise, transferts simultanés et remplacement, puis vérifiez les octets téléchargés sans risque.",
+    "verification": "Sources examinées le 2026-10-14. Vérification des options de commande, résolution des chemins, contrôles d’importation, seuils de reprise et multipart, reprise par fichier compagnon, segmentation des téléchargements, renouvellement des URL, confirmations de remplacement, vérification ETag, sortie JSON et codes de sortie dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}. Preuves du dépôt local uniquement ; aucune requête de production. Correction d’unité vérifiée localement le 2026-10-22 dans {keep00009} et {keep00010} : le seuil multipart vaut 50 × 1024 × 1024 octets, donc le texte utilise désormais les Mio. Aucune requête de production.",
+    "keyword0": "importation avec le CLI dosya",
+    "keyword1": "téléchargement avec le CLI dosya",
+    "keyword2": "importation de fichiers avec reprise",
+    "keyword3": "transfert de fichiers en ligne de commande",
+    "keyword4": "importation de fichiers",
+    "alt8": "Aller-retour de fichier via CLI dosya : espace de travail explicite, résultat d’importation, chemin de téléchargement distinct, contrôle de taille ou d’intégrité.",
+    "alt9": "Page de configuration dosya pour Zapier, distincte des commandes du terminal et de la clé API du CLI dosya.",
+    "body0": "Commencez avec un fichier non confidentiel, un espace de travail explicite et des chemins locaux distincts pour la source et le téléchargement. Une importation réussie stocke du contenu dans dosya ; un téléchargement avec {keep00016} peut remplacer un fichier local. Vérifiez l’aller-retour avant d’automatiser l’une ou l’autre commande.",
+    "body2": "## Étapes",
+    "body4": "Choisissez un espace de travail et, si besoin, un ID de dossier de destination :\n{keep00011}",
+    "body6": "Omettez {keep00017} pour importer à la racine de l’espace de travail. Sans {keep00018} ni choix enregistré par défaut, la commande s’arrête avec {keep00019}. Un chemin local absent produit {keep00020}. Sans {keep00021}, un dossier est refusé pour éviter d’aplatir son arborescence par surprise.",
+    "body8": "Le CLI lit les règles d’importation actuelles de l’espace de travail avant le transfert si ce point de terminaison est disponible. Les extensions bloquées et fichiers dépassant la taille maximale sont refusés localement selon la règle du serveur. Si le total dépasse le stockage restant, un avertissement s’affiche ; le serveur garde le dernier mot sur le quota. Le rôle et la clé doivent tous deux autoriser l’importation.",
+    "body10": "Au-delà de **50 Mio**, les fichiers utilisent l’importation multipart. Chaque partie est retentée et un fichier compagnon {keep00022} enregistre la session reprenable. Relancez la même commande après interruption. Le fichier compagnon ne sert que si la taille et la date de modification concordent encore ; il est supprimé après réussite. Les fichiers plus petits passent par une requête unique en flux, avec des attentes de 1, 3 et 8 secondes avant chaque nouvelle tentative en cas d’échec admissible.",
+    "body12": "{keep00038}{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}Conservez le fichier original, importez-le une fois, téléchargez-le sous un nouveau nom et comparez le résultat avant d’étendre l’usage de la commande. {keep00046}Voir la capture en taille réelle{keep00047}.{keep00048}{keep00049}",
+    "body14": "## Récupérez l’ID du fichier importé",
+    "body16": "Dans les scripts, utilisez JSON au lieu d’analyser le texte de progression :\n{keep00012}",
+    "body18": "La réponse pour un seul fichier contient {keep00023} et {keep00024}. Conservez {keep00025} seulement si ses métadonnées sont utiles ; il ne contient pas la clé API. Pour importer volontairement une nouvelle version de remplacement, utilisez {keep00026} avec son ID ou son chemin existant :\n{keep00013}",
+    "body20": "Importer une version modifie la version actuelle du fichier stocké. Gardez la source locale jusqu’à l’apparition de la nouvelle version dans dosya. N’utilisez pas {keep00027} pour créer un fichier distinct.",
+    "body22": "## Téléchargez vers un nouveau chemin local",
+    "body24": "Désignez le fichier par l’ID renvoyé ou un chemin relatif à l’espace de travail :\n{keep00014}",
+    "body26": "Si {keep00028} désigne un dossier, le fichier y prend le nom fourni par le serveur. Sans option de sortie, le dossier courant est utilisé. Si la destination existe, un terminal interactif demande confirmation avant remplacement ; en JSON ou sans interaction, l’exécution s’arrête avec {keep00029} L’option {keep00030} remplace ce fichier local sans autre confirmation.",
+    "body28": "Les petits fichiers se téléchargent sur une connexion ; les plus gros utilisent **jusqu’à 8 connexions parallèles par défaut**. {keep00031} accepte de 1 à 16. Un téléchargement segmenté interrompu conserve {keep00032}. Relancez la même commande avec le même fichier et chemin pour reprendre en tenant compte des plages terminées. Les URL temporaires expirées sont renouvelées jusqu’à trois fois.",
+    "body30": "Après transfert, le CLI vérifie le contenu enregistré avec un ETag d’origine reconnu : MD5 ordinaire ou forme composite multipart de dosya. Les formats ETag inconnus sont ignorés, sans supposition. {keep00033} désactive ce contrôle d’intégrité ; réservez cette option à un problème de compatibilité diagnostiqué. La taille seule ne détecte pas toute corruption.",
+    "body32": "{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}Le CLI utilise sa propre clé API avec accès REST. L’invitation et les commandes de configuration Zapier ne règlent pas les transferts du terminal. {keep00055}Voir la capture en taille réelle{keep00056}.{keep00057}{keep00058}",
+    "body34": "## Transférez des dossiers et plusieurs fichiers",
+    "body36": "Importez un dossier avec {keep00034}. Par défaut, dosya crée un dossier de premier niveau portant le nom du dossier local. Ajoutez {keep00035} pour placer uniquement son contenu dans la destination choisie :\n{keep00015}",
+    "body38": "Le nombre d’importations simultanées vaut 3 par défaut, au plus 16. Il est réduit si la limite de l’espace de travail est inférieure. Pour télécharger un dossier distant, utilisez le processus récursif dédié. Pour réunir plusieurs fichiers précis dans une archive, utilisez {keep00036}.",
+    "body40": "## Résultat attendu",
+    "body42": "L’importation renvoie un ID de fichier précis dans l’espace de travail et le dossier voulus. Télécharger cet ID vers un nouveau chemin local évite toute ambiguïté de remplacement. {keep00037} ou le contrôle d’intégrité du CLI confirme que les octets reçus correspondent à la source.",
+    "body44": "## Guides associés",
+    "body46": "- [Choisir le bon espace de travail dans le CLI]({keep00059})\n- [Télécharger toute une arborescence de dossiers]({keep00060})\n- [Importer des fichiers dans l’application web]({keep00061})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "term": "Match est le verbe concorder entre taille et date, pas une occurrence de recherche."
+    },
+    "body42": {
+      "term": "Match est le verbe correspondre entre les octets reçus et la source, pas une occurrence de recherche."
+    }
+  }
+}

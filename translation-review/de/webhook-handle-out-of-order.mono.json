@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Verspätete Webhook-Ereignisse richtig verarbeiten",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Erkennen Sie veraltete Arbeit anhand von Ereigniszeit und Dateiversion. Gleichen Sie den aktuellen Zustand ab, wenn kein Feld die Reihenfolge bestimmt.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/api/src/lib/webhooks/emit.ts; apps/api/src/lib/webhooks/retry.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts; apps/api/src/pages/api/upload/[sessionId]/complete.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/pages/api/share/[token].ts quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Webhook-Ereignisse außerhalb der Reihenfolge",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Webhook-Empfänger zuverlässig betreiben",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit Get API Key und View SDKs.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Die Empfangsreihenfolge garantiert keine Zustandsreihenfolge. Wiederholungszeiten und manuelle Neuzustellung können alte Nutzdaten nach neuen Ereignissen liefern. Die Anlagezeit einer Zustellungszeile erfasst den Versuch, nicht die ursprüngliche fachliche Änderung.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Prüfen Sie die Signatur und deduplizieren Sie nach äußerer Ereignis-`id`. Parsen Sie `type`, `created`, `workspace_id` und `data`. Ereignis-IDs sind nicht interpretierbare Werte. Sortieren Sie nicht danach.\n2. Speichern Sie die äußere `created` als Ereigniszeit in Unix-Sekunden, nicht als vollständige Reihenfolge. Mehrere Ereignisse können dieselbe Sekunde haben. Neuzustellung behält alte Nutzdaten und erhält eine neue Zustellungszeile.\n3. Ordnen Sie bei `file.uploaded` den Zustand nach `data.file_id` zu. Vergleichen Sie ganzzahliges `data.version`. Übernehmen Sie höhere Versionen, werten Sie dieselbe Ereignis-ID als Duplikat und ignorieren Sie nachträglich eintreffende niedrigere Versionen.\n4. Nutzen Sie bei `share.accessed` die Zugriffszeit `data.accessed_at` und behalten Sie jede eigene Ereignis-ID. Zwei Linkaufrufe sind getrennte Ereignisse, auch bei nahen Zeitstempeln.\n5. `file.deleted` liefert derzeit `file_id`, `name` und `permanent`, keine Ressourcenversion. Lesen Sie dosyas aktuellen Zustand mit unabhängig berechtigter API-Anfrage, bevor Sie endgültiges Löschen im Folgesystem auslösen.\n6. Verzögern Sie zum Test ein altes Upload-Ereignis. Verarbeiten Sie zuerst eine höhere Version, dann geben Sie die alte Anfrage frei. Die gespeicherte Version darf nicht zurückfallen. Bestätigen Sie beide Versuche bewusst.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Übernehmen Sie je Ressource nur einen neueren Zustand, wenn ein verlässliches Feld die Reihenfolge bestimmt. Andernfalls gleichen Sie den aktuellen Zustand ab.",
+    "changed": true,
+    "why": "Macht den Satz idiomatischer und bewahrt die Ablauflogik und Fachbegriffe."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit Get API Key und View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit Get API Key und View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Der Empfänger erreicht die neueste bekannte Dateiversion und behält getrennte Freigabezugriffe. Er leitet keine Löschreihenfolge aus zufälligen IDs oder Zustellungszeiten ab. Späte Wiederholungen setzen den Folgezustand nicht zurück.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**Zwei Ereignisse haben denselben `created`-Wert.** Nutzen Sie ein ressourcenspezifisches Feld oder gleichen Sie den aktuellen Zustand ab. Der äußere Zeitstempel ist sekundengenau.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "**Eine Löschung lässt sich nicht abgleichen.** Speichern Sie das Ereignis getrennt zur manuellen Prüfung. Antworten Sie gemäß der Wiederholungsregel Ihres Empfängers, statt einen endgültigen Zustandswechsel zu erraten.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Webhook-Signaturen prüfen](/developers/webhook-signatures)\n- [Zustellungen prüfen](/developers/webhook-deliveries)\n",
+    "changed": false,
+    "why": ""
+  }
+}

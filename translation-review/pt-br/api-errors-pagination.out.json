@@ -1,0 +1,32 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Trate erros e paginação da API REST",
+    "summary": "Processe páginas numéricas sem pular arquivos, classifique falhas da API do dosya pelo status e corpo e repita apenas operações que possam ser repetidas com segurança.",
+    "verification": "Revisado localmente em 2026-10-15 com base em {keep00000}, {keep00001}, {keep00002} e {keep00003}. Status em produção: o fluxo reescrito de erros e paginação ainda não foi comparado com respostas ao vivo.",
+    "keyword0": "erros e paginação da API",
+    "keyword1": "fluxos de trabalho de arquivos da API REST",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem",
+    "alt7": "Quatro painéis: pedir página 1, avançar por total_pages, classificar erro com cabeçalhos e conferir IDs únicos dos arquivos após novas tentativas seguras.",
+    "alt8": "Referência para tratar erros e paginação da API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração.",
+    "body0": "Um cliente confiável diferencia o estado da paginação, as falhas de autenticação, as recusas de autorização, os conflitos e os limites temporários. O dosya não usa token de continuação para listas de arquivos.",
+    "body2": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}Quatro painéis: pedir página 1, avançar por total_pages, classificar erro com cabeçalhos e conferir IDs únicos dos arquivos após novas tentativas seguras. {keep00039}Abrir captura de tela em tamanho original{keep00040}.{keep00041}{keep00042}",
+    "body4": "## Modelo de resposta",
+    "body6": "O JSON de sucesso normalmente inclui {keep00004}. Falhas normalmente usam {keep00005}. Erros estruturados, como {keep00006}, podem adicionar campos. Guarde o status HTTP e o corpo completo do erro em registros sem dados sensíveis.",
+    "body8": "{keep00007} usa {keep00008} e {keep00009}. O objeto {keep00010} da resposta fornece {keep00011}, {keep00012}, {keep00013} e {keep00014}.",
+    "body10": "## Etapas",
+    "body12": "1. Peça a página 1 com o espaço de trabalho, a pasta, o filtro, a ordenação e {keep00015} fixos. Mantenha esses valores de consulta durante a execução.\n2. Processe cada arquivo por {keep00016}, salve a página numérica atual e leia {keep00017} da mesma resposta.\n3. Incremente {keep00018} até a página processada ser igual a {keep00019}. Não procure cursor, continuação nem campo {keep00020}.\n4. Se a resposta não for de sucesso, registre o status, {keep00021}, {keep00022} e os cabeçalhos de limite de requisições sem guardar a chave Bearer.\n5. Após respostas 429 e 503 que aceitem nova tentativa, repita a requisição respeitando {keep00023}. Repita requisições GET, HEAD ou tentativas documentadas de envio de uma parte em um envio em várias partes. Inspecione o estado antes de repetir uma alteração.\n6. Confira os IDs de arquivos processados ao final. Mantenha falhas não resolvidas visíveis em vez de marcar toda a página como concluída.",
+    "body14": "## Regras de status e espera",
+    "body16": "401 {keep00024} exige investigar a credencial ou a validade. Já uma falha temporária na consulta de autenticação retorna 503 {keep00025} com {keep00026}. Um 403 pode vir de escopo, protocolo, espaço de trabalho fixado, função, bloqueio ou outra regra de acesso. Um 404 pode ocultar de propósito um recurso oculto ou restrito a uma pasta. Um 409 informa conflito de estado. O corpo de 429 diz {keep00027}.",
+    "body18": "A maioria das respostas da API expõe {keep00028}, {keep00029} e {keep00030}. Consultas periódicas autenticadas à lista de arquivos têm limite de 600 por minuto por usuário e ainda passam pelo controle de 600 por 60 segundos por IP. O tráfego REST geral e o início de envio têm limite de 300 por minuto por usuário. Um limite inferior do plano ou da chave pode ser atingido antes.",
+    "body20": "Como a paginação usa deslocamento, inserções e exclusões durante o percurso podem mudar páginas posteriores. Pause alterações simultâneas para uma exportação estável e elimine duplicatas pelo ID do arquivo se não for possível pausar.",
+    "body22": "## Resultado esperado",
+    "body24": "Cada página numérica é tratada no máximo uma vez na execução, e cada ID de arquivo é conferido. Nas respostas que aceitam nova tentativa, o cliente aguarda o prazo do servidor. Recusas permanentes ficam visíveis para resolução.",
+    "body26": "{keep00043}{keep00044}{keep00045}{keep00046}{keep00047}Referência para tratar erros e paginação da API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração. {keep00048}Abrir captura de tela em tamanho original{keep00049}.{keep00050}{keep00051}",
+    "body28": "## Guias relacionados",
+    "body30": "- [Início rápido da API REST]({keep00052})\n- [Escopos de chaves de API]({keep00053})\n"
+  },
+  "terms": [],
+  "notes": {}
+}

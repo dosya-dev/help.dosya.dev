@@ -1,0 +1,54 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Início rápido da API REST de armazenamento na nuvem",
+    "summary": "Crie uma chave REST só de leitura, liste espaços de trabalho e arquivos com curl e investigue falhas de autenticação e acesso ou pedidos de nova tentativa, sem alterar dados armazenados.",
+    "verification": "Código-fonte revisado em 2026-10-14. Evidências: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}. Contratos e testes do repositório verificados localmente. Nenhuma requisição ou credencial de produção foi usada.",
+    "keyword0": "API REST",
+    "keyword1": "início rápido da API",
+    "keyword2": "token Bearer",
+    "keyword3": "integração com API",
+    "keyword4": "requisição HTTP",
+    "keyword5": "armazenamento na nuvem",
+    "alt9": "Fluxo de trabalho para conectar uma pequena integração à API REST: guardar o segredo em variável de ambiente ou gerenciador de segredos, testar uma operação sabidamente recusada e revogar a chave descartável.",
+    "body0": "Use a API REST de armazenamento na nuvem em {keep00019} para listar seus espaços de trabalho, escolher um destino e ler seus arquivos. Este guia faz requisições autenticadas de leitura sem alterar arquivos armazenados. A API usa {keep00020}. Não adicione {keep00021} nem {keep00022}.",
+    "body2": "## Crie a credencial de teste",
+    "body4": "1. Entre em [Perfil → Chaves de API]({keep00056}) e selecione {keep00061}.\n2. Informe um nome reconhecível em {keep00062} e escolha **Somente leitura** em {keep00063}\n3. Expanda {keep00064}. Em {keep00065}, escolha {keep00066} e marque {keep00067}. Selecione o {keep00068} desejado se a integração só deve alcançar um espaço de trabalho. Não defina {keep00069}: chaves comuns restritas a uma pasta são recusadas por REST.\n4. Escolha {keep00070}, confira o resumo e selecione {keep00071}. Copie o token {keep00023} completo do diálogo **is ready** antes de selecionar {keep00072}. A lista de chaves não pode mostrá-lo depois.",
+    "body6": "Uma conta gratuita pode ter três chaves de API. Nos outros planos, o limite de toda a conta é 20. Chaves vencidas contam para esses totais. As permissões da chave restringem o acesso da conta. Não concedem participação em espaços de trabalho nem permissões de função que você não tem.",
+    "body8": "{keep00044}{keep00045}{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}{keep00051}Fluxo de trabalho para conectar uma pequena integração à API REST: guardar o segredo em variável de ambiente ou gerenciador de segredos, testar uma operação sabidamente recusada e revogar a chave descartável. {keep00052}Abrir captura de tela em tamanho original{keep00053}.{keep00054}{keep00055}",
+    "body10": "## Etapas: envie a primeira requisição",
+    "body12": "Os exemplos exigem um shell, curl e Python 3. Defina {keep00024} pelo gerenciador de segredos ou por uma entrada interativa. Nunca substitua a variável por um token real em um comando salvo. Esta é uma opção interativa para Bash:",
+    "body16": "Uma requisição bem-sucedida retorna HTTP **200**, com {keep00025} e um array {keep00026}. Use um ID de espaço de trabalho retornado, não o nome exibido. Uma chave fixada em um espaço de trabalho só vê esse espaço. Um array vazio não prova que a conta toda está sem espaços: confira o alcance da chave e sua participação atual.",
+    "body18": "Leia arquivos da pasta raiz de um espaço de trabalho:",
+    "body22": "A listagem retorna 100 itens por página por padrão e aceita {keep00027} de 10 a 500. Informe {keep00028} para listar uma subpasta conhecida. Os IDs retornados são usados nas rotas de metadados e download. Sua função no espaço de trabalho precisa permitir a página de arquivos. Conteúdo oculto e restrição a uma pasta podem limitar a listagem.",
+    "body24": "## Confira falhas antes de adicionar gravações",
+    "body26": "| Resposta | O que mudar |\n| --- | --- |\n| **401**, {keep00029} | Use o token completo, confira a validade e a revogação e mantenha o cabeçalho {keep00030} exato. |\n| **403**, {keep00031} | Inclua API REST na seleção de protocolos da credencial. |\n| **403**, {keep00032} | Gere uma chave REST fixada em um espaço de trabalho, sem pasta de acesso restrito. |\n| **403**, {keep00033} | Envie de um endereço permitido. Não falsifique cabeçalhos de encaminhamento. |\n| **403**, {keep00034} | Confira o fuso horário, os dias da semana e o intervalo semanal selecionados. |\n| **429** com {keep00035} | Aguarde os segundos indicados. Reduza as requisições simultâneas em vez de tentar de novo continuamente. |\n| **503**, {keep00036} | Mantenha a credencial e tente de novo após os cinco segundos indicados na resposta. Essa falha na consulta de autenticação não é motivo para substituir uma chave. |",
+    "body28": "Após autenticar, o servidor verifica protocolo, endereço/horário, pasta de acesso restrito, escopo e espaço de trabalho fixado antes de contabilizar a requisição no contador da chave. Uma chave **Somente leitura** permite listar e baixar, mas uma tentativa de gravação é recusada com mensagem que cita escopo, método e caminho. Não teste esse limite em dados valiosos com uma chave de acesso total.",
+    "body30": "O status HTTP e {keep00037} no JSON identificam uma falha. Muitas respostas JSON incluem {keep00038}, mas o endpoint de URL de download retorna {keep00039}, {keep00040}, {keep00041} e {keep00042}, sem o campo {keep00043}. Valide a resposta real do endpoint, sem presumir um formato universal. Guarde o status, o erro e qualquer identificador de requisição fornecido, ocultando o cabeçalho de autorização.",
+    "body32": "## Resultado esperado e limpeza segura do teste",
+    "body34": "Compare os IDs dos espaços de trabalho e os nomes dos arquivos retornados com o app conectado à conta. Listar não envia, exclui nem cria link de compartilhamento, e nenhum destinatário recebe um arquivo por essas requisições. Salve apenas metadados que você tem permissão para guardar.",
+    "body36": "Ao terminar o teste, volte a {keep00073}, expanda a chave de teste, escolha {keep00074} e confirme {keep00075} de novo. A revogação é irreversível. Integrações que usam essa credencial deixam de autenticar. Criar, listar e excluir chaves por ID exige uma sessão autenticada, então uma chave Bearer não pode criar nem administrar outras chaves. Em produção, use credenciais separadas para leitura, envio e administração. Esclareça resultados incertos de gravação antes de repetir uma requisição.",
+    "body38": "## Guias relacionados",
+    "body40": "- [Crie e gerencie chaves de API]({keep00057})\n- [Envie bytes de arquivos e retome transferências em várias partes]({keep00058})\n- [Baixe por uma URL assinada temporária]({keep00059})\n- [Registre e verifique um receptor de webhook]({keep00060})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied. Documentary is ready fragment retained pending full parameterized-title source-owner review.",
+      "term": "Copy is the verb copie for copying credentials, not the file-name suffix cópia."
+    },
+    "body28": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied. Documentary is ready fragment retained pending full parameterized-title source-owner review.",
+      "term": "Anchor denotes API folder confinement, using scoped pasta de acesso restrito, not comment-position marcador."
+    },
+    "body6": {
+      "term": "Grant is a capability verb concedem, not the cryptographic access-grant noun."
+    },
+    "summary": {
+      "term": "This occurrence 'on, access and retry responses without changing stored data.' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    },
+    "body0": {
+      "term": "This occurrence 'es authenticated read requests without changing stored files. The API uses `/api`; do not add `/v1` or `/v2`.' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    }
+  }
+}

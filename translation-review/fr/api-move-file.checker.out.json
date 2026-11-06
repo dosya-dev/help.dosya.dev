@@ -1,0 +1,33 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Déplacez un fichier avec l’API REST en toute sécurité",
+    "summary": "Déplacez un fichier de façon atomique via l’API REST. Gérez portée, verrou et conflits de nom, puis vérifiez son ID stable et son parent par les lectures propres à chaque route.",
+    "verification": "Vérifié localement le 2026-10-15 à partir des fichiers ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧, ⟦E⟧ et ⟦F⟧. La production n’a été ni modifiée ni sollicitée.",
+    "keyword0": "déplacer un fichier par API",
+    "keyword1": "protections des mutations de l’API REST",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre volets du processus : relever les ID du fichier et de destination, construire le corps du déplacement, interpréter le code 200 ou le refus, puis vérifier le parent renvoyé.",
+    "alt8": "Vue développeur de dosya : accès à l’API et au SDK pour déplacer un fichier avec l’API REST en toute sécurité.",
+    "body0": "⟦G⟧ change le parent d’un fichier sans modifier son ID ni ses versions. Envoyez l’ID du dossier de destination dans ⟦H⟧, ou ⟦I⟧ pour la racine de l’espace de travail. Ajoutez ⟦J⟧ uniquement pour renommer aussi le fichier dans cette même requête atomique.",
+    "body2": "⟦AB⟧⟦AC⟧⟦AD⟧⟦AE⟧⟦AF⟧⟦AG⟧⟦AH⟧⟦AI⟧Le schéma montre comment relever les ID du fichier et de destination, construire le corps du déplacement, interpréter le code 200 ou le refus, puis retrouver le même ID de fichier sous le parent renvoyé. ⟦AJ⟧Ouvrir la capture en taille réelle⟦AK⟧.⟦AL⟧⟦AM⟧",
+    "body4": "## Avant de commencer",
+    "body6": "- Utilisez une clé API REST avec accès complet. Les clés en lecture seule ou réservées à l’importation ne peuvent pas déplacer de fichiers.\n- Votre rôle dans l’espace de travail doit inclure ⟦K⟧. Une requête qui fournit aussi ⟦L⟧ exige ⟦M⟧.\n- Notez l’ID du fichier, son dossier actuel et le dossier de destination. Testez l’automatisation avec un fichier sans valeur.\n- La destination doit appartenir au même espace de travail et être visible pour l’appelant.",
+    "body8": "## Étapes",
+    "body10": "1. Lisez d’abord le fichier et la destination. Notez l’ID du fichier, son parent actuel et l’ID exact de destination avant d’envoyer la mutation.\n2. Préparez le JSON de destination : ⟦N⟧. Utilisez ⟦O⟧ pour la racine, ou ajoutez ⟦P⟧ pour déplacer et renommer ensemble.\n3. Envoyez ⟦Q⟧ avec ⟦R⟧ et ⟦S⟧. Ne réessayez pas à l’aveugle si la réponse se perd.\n4. Exigez le code HTTP 200 et lisez ⟦T⟧. Un code 400 peut indiquer que le fichier est déjà dans ce dossier, 403 un refus lié aux permissions ou à un verrou, 404 une ressource indisponible masquée, et 409 un conflit de nom dans le même dossier.\n5. Envoyez ⟦U⟧. Vérifiez que le même ID indique le ⟦V⟧ voulu et, le cas échéant, le nouveau nom. Transmettez ⟦W⟧ si la mutation en a renvoyé un. Il ordonne seulement les lectures reposant sur D1 ; les métadonnées du contenu du fichier peuvent venir du référentiel de l’espace de travail.\n6. Listez l’ancien parent et la destination si la suite du traitement dépend de leur contenu. Ne continuez que lorsque l’ID est absent de l’ancien parent et présent dans la destination.",
+    "body12": "⟦AN⟧⟦AO⟧⟦AP⟧⟦AQ⟧⟦AR⟧La vue développeur fournit les accès à l’API et au SDK cités dans « Déplacez un fichier avec l’API REST en toute sécurité ». ⟦AS⟧Ouvrir la capture en taille réelle⟦AT⟧.⟦AU⟧⟦AV⟧",
+    "body14": "## Résultat attendu",
+    "body16": "L’API renvoie 200 avec ⟦X⟧. Une lecture des métadonnées propre à la route montre l’ID initial du fichier sous le parent choisi. En cas de renommage associé, ce résultat vérifié indique le nom fourni.",
+    "body18": "## Dépannage",
+    "body20": "**La requête renvoie 409.** Choisissez un autre ⟦Y⟧, ou résolvez le conflit avec l’élément existant dans la destination avant de réessayer.",
+    "body22": "**La requête renvoie 403.** Vérifiez ⟦Z⟧, ajoutez ⟦AA⟧ pour renommer aussi le fichier et contrôlez le verrou. Modifier la portée de la clé API ne contourne ni le rôle dans l’espace de travail ni un verrou.",
+    "body24": "**La réponse s’est perdue.** Lisez le fichier avant toute nouvelle mutation. La route de déplacement n’a pas de clé d’idempotence. Une destination vérifiée signifie que la première requête a déjà été validée.",
+    "body26": "## Guides associés",
+    "body28": "- [Utiliser les opérations sur les dossiers](⟦AW⟧)\n- [Démarrage rapide de l’API REST](⟦AX⟧)\n"
+  },
+  "terms": [],
+  "notes": {},
+  "generator": "codex:/root native-session",
+  "translationReviewedAt": "2026-10-28"
+}

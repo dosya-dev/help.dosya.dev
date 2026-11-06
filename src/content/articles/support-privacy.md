@@ -2,14 +2,14 @@
 {
   "articleId": "hc-support-privacy",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Share diagnostics with Dosya support safely",
   "summary": "Prepare reproducible steps, timestamps, client details, IDs, redacted logs, and screenshots without exposing credentials, private links, or file content.",
   "category": "troubleshooting",
   "articleSlug": "support-privacy",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14 against apps/web/src/pages/support.tsx; apps/web/src/pages/support-ticket.tsx; apps/web/src/components/support/attach-images.tsx; apps/web/src/components/support/report-problem-dialog.tsx; apps/api/src/pages/api/support/tickets/index.ts; apps/api/src/pages/api/support/tickets/[id]/reply.ts; apps/api/src/lib/support.ts; apps/help/src/content/articles/contact-support.md; apps/help/src/content/articles/suspicious-activity.md. No ticket was submitted. Local repository evidence only; no production request was made.",
+  "verification": "Source-reviewed 2026-10-14 against apps/web/src/pages/support.tsx; apps/web/src/pages/support-ticket.tsx; apps/web/src/components/support/attach-images.tsx; apps/web/src/components/support/report-problem-dialog.tsx; apps/api/src/pages/api/support/tickets/index.ts; apps/api/src/pages/api/support/tickets/[id]/reply.ts; apps/api/src/lib/support.ts; apps/help/src/content/articles/contact-support.md; apps/help/src/content/articles/suspicious-activity.md. No ticket was submitted. Local repository evidence only; no production request was made. Narrow source check on 2026-10-23: attach-images.tsx uses MAX_BYTES = 5 * 1024 * 1024 and rejects only sizes above it; the inclusive 5 MiB limit is distinct from the form’s “under 5 MB” wording. Original full-review date retained.",
   "related": [
     "hc-contact-support",
     "hc-suspicious-activity",
@@ -23,6 +23,7 @@
   ]
 }
 ---
+
 Support needs enough detail to reproduce and correlate a failure, but it does not need an authentication secret or an entire private file. Build the report around one action, one time window and the smallest evidence that shows the result.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/support-privacy-workflow-map-2026-10-14.webp" data-light-href="/screenshots/support-privacy-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/support-privacy-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/support-privacy-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/support-privacy-workflow-map-2026-10-14.webp" alt="Safe support-report workflow: reproduce once, record time and environment, copy a redacted exact error, crop attachments, review for secrets, and keep the ticket ID." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Correlatable timestamps and nonsecret identifiers are more useful than broad logs; review every field and attachment before creating the ticket. <a class="workflow-map-full" href="/screenshots/support-privacy-workflow-map-2026-10-14.webp" data-light-href="/screenshots/support-privacy-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/support-privacy-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
@@ -55,7 +56,7 @@ If a credential was already posted, rotate or revoke it immediately, then tell s
 
 Include only lines around the failing request. Preserve the exact error, status, operation, timestamp and nonsecret ID, while removing environment dumps, authorization headers, local usernames, home-directory paths, unrelated filenames, email addresses and payload/file contents.
 
-The ticket attachment control accepts PNG, JPEG, WebP and GIF. Each image must be under 5 MB, and one message can contain at most three images. Crop to the relevant control and error before uploading. A screen recording, archive, document or arbitrary failing source file is not accepted by that image control; describe it and wait for an approved private transfer method.
+The ticket attachment control accepts PNG, JPEG, WebP and GIF. Each image may be up to 5 MiB (5,242,880 bytes), and one message can contain at most three images. The form labels the limit as “under 5 MB”. Crop to the relevant control and error before uploading. A screen recording, archive, document or arbitrary failing source file is not accepted by that image control; describe it and wait for an approved private transfer method.
 
 <figure class="help-screenshot"><a href="/screenshots/workspace-policy-security-2026-10-12.webp"><img src="/screenshots/workspace-policy-security-2026-10-12.webp" alt="Dosya workspace security settings example containing workspace-specific controls that should be cropped and redacted before attachment to a support ticket." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Workspace settings can expose names, policies and access choices; keep only the control needed to explain the problem and hide unrelated values. <a href="/screenshots/workspace-policy-security-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
 
@@ -65,7 +66,7 @@ The ticket attachment control accepts PNG, JPEG, WebP and GIF. Each image must b
 2. Select **New ticket** and the closest category, such as **Technical issue**.
 3. Use a subject naming the action and result. The subject limit is 200 characters.
 4. Enter the reproduction and evidence. The description limit is 10,000 characters.
-5. Attach at most three redacted supported images, each below 5 MB.
+5. Attach at most three redacted supported images, each up to 5 MiB (5,242,880 bytes).
 6. Read the complete draft again, including filenames and visible browser address bars, then select **Create ticket** once.
 
 The created conversation appears under **Open**. Add later evidence to the same ticket so timestamps and replies remain together; do not create duplicates merely to ask for an update. **Report a bug** is a separate structured-diagnostics flow. Review what it will send before submission, and use **New ticket** for an account-specific support conversation.

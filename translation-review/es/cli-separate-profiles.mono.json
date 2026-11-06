@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Separa perfiles de la CLI de dosya",
+    "changed": true,
+    "why": "Uso el imperativo de tú y mantengo coherente el título citado en la guía."
+  },
+  "summary": {
+    "text": "Aísla credenciales con raíces XDG distintas o claves de entorno y verifica la cuenta y el espacio de trabajo de destino antes de cada tarea de la CLI.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Revisado localmente el 15/10/2026 con apps/cli/src/config.ts, apps/cli/src/parse-args.ts, apps/cli/src/commands/config-cmd.ts y apps/cli/src/commands/whoami.ts. No se cambiaron perfiles en producción.",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "keyword0": {
+    "text": "separar perfiles de CLI",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "automatización con la CLI de dosya",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "keyword2": {
+    "text": "ayuda de dosya",
+    "changed": true,
+    "why": "Adapto la grafía de dosya o el formato de las fechas a la guía de estilo."
+  },
+  "keyword3": {
+    "text": "API de almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Cuatro paneles: crea raíces XDG privadas, inicia sesión sin una opción de perfil inexistente, comprueba whoami y fija el espacio de trabajo.",
+    "changed": true,
+    "why": "Uso instrucciones directas de tú coherentes con la guía."
+  },
+  "alt8": {
+    "text": "Vista general de la CLI de dosya con instalación y comandos para separar perfiles.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "La CLI no guarda perfiles con nombre ni tiene la opción `--profile`. Aísla identidades con directorios `XDG_CONFIG_HOME` distintos o inyecta valores `DOSYA_API_KEY` diferentes en cada proceso.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" alt=\"Cuatro paneles: crea raíces XDG privadas, inicia sesión sin una opción de perfil inexistente, comprueba whoami y fija el espacio de trabajo.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>El diagrama muestra cómo crear raíces XDG privadas, iniciar sesión sin una opción de perfil inexistente, comprobar whoami y fijar el espacio de trabajo. <a class=\"workflow-map-full\" href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Mantengo el texto alternativo idéntico al revisado por separado."
+  },
+  "body4": {
+    "text": "## Antes de empezar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- El archivo XDG habitual es `$XDG_CONFIG_HOME/dosya/config.json`. Sin configuración XDG, se usa `~/.dosya/config.json`.\n- La prioridad de claves es `--key`, después `DOSYA_API_KEY` y luego la configuración. La URL base del entorno tiene prioridad sobre el valor guardado y el predeterminado.\n- La CLI crea su directorio con modo 0700 y el archivo con 0600. Los permisos existentes demasiado amplios generan un aviso.",
+    "changed": true,
+    "why": "Uso la expresión habitual para los permisos de archivos."
+  },
+  "body8": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Crea una raíz privada por identidad, como `~/.config/dosya-work` y `~/.config/dosya-personal`, y restringe cada directorio superior al propietario de la cuenta.\n2. Define `XDG_CONFIG_HOME` para la identidad deseada y guarda su clave mediante stdin, no como argumento literal. No inventes `--profile`: el analizador no la admite.\n3. Ejecuta `XDG_CONFIG_HOME=… dosya whoami --json` y comprueba el ID de cuenta esperado antes de modificar datos.\n4. Indica el espacio de trabajo expresamente en comandos que lo admitan o verifica el actual devuelto por la lectura correspondiente. Aislar la configuración no elige un espacio de trabajo.\n5. En tareas efímeras, usa preferentemente `DOSYA_API_KEY` del almacén de secretos del planificador y una raíz XDG vacía y aislada. Recuerda que `--key` tiene prioridad sobre ambas fuentes.\n6. Registra la etiqueta no secreta del perfil, la raíz, el ID de cuenta verificado y el ID del espacio de trabajo. Impide la ejecución si algún valor difiere de la definición de la tarea.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Vista general de la CLI de dosya con instalación y comandos para separar perfiles.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La vista general de la CLI ofrece instalación y referencias de comandos para «Separa perfiles de la CLI de dosya». <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Uso el imperativo de tú y mantengo coherente el título citado en la guía."
+  },
+  "body14": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Cada proceso obtiene la clave prevista de una raíz privada o del entorno, verifica la cuenta y actúa solo en el espacio de trabajo comprobado expresamente. No necesita una opción de perfiles inexistente.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Solución de problemas",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Aparece otra cuenta.** Busca un `--key` o `DOSYA_API_KEY` con mayor prioridad antes de editar el archivo de configuración.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**La CLI avisa de permisos.** Restaura 0700 en el directorio y 0600 en `config.json`. Comprueba después quién es el propietario.",
+    "changed": true,
+    "why": "Aclaro que se debe comprobar el propietario del archivo."
+  },
+  "body24": {
+    "text": "**Dos tareas siguen interfiriendo.** Usa valores `XDG_CONFIG_HOME` distintos y evita exportar una clave compartida en el shell superior.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Autentica la CLI de dosya](/developers/cli-authenticate)\n- [Usa la salida JSON de la CLI](/developers/cli-json-output)\n",
+    "changed": true,
+    "why": "Uso el imperativo de tú en el enlace de ayuda."
+  }
+}

@@ -5,6 +5,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {locales} from './localization.mjs';
 
 export const TEMPLATE_VERSION='a2';
 
@@ -31,7 +32,7 @@ export function ogEntries(root='.'){
   const mobile=parseCategory(readFileSync(join(root,'src/lib/mobile-guides.ts'),'utf8'),'mobileCategory');
   const articles=JSON.parse(readFileSync(join(root,'generated/catalog.json'),'utf8')).filter(a=>a.status==='published'&&a.locale==='en');
   const count=id=>articles.filter(a=>a.category===id).length;
-  return [
+  const english=[
     entry('/','home.jpg',{eyebrow:'Help Center',title:'Cloud storage, file sharing and upload help',
       description:`${articles.length} step-by-step guides for the web, desktop and mobile apps, integrations and the API.`,
       url:'help.dosya.dev',meta:`${articles.length} guides`}),
@@ -41,4 +42,18 @@ export function ogEntries(root='.'){
       eyebrow:categories[a.category]?.title??a.category,title:a.title,description:a.summary,
       url:`help.dosya.dev/${a.category}/${a.articleSlug}`,meta:reviewed(a.lastReviewed)})),
   ];
+  const catalog=JSON.parse(readFileSync(join(root,'generated/catalog.json'),'utf8'));
+  const translations=locales.filter(locale=>locale!=='en').flatMap(locale=>{
+    const translated=catalog.filter(a=>a.status==='published'&&a.locale===locale);
+    if(!translated.length)return [];
+    const dictionary=JSON.parse(readFileSync(join(root,`src/data/locales/${locale}.json`),'utf8'));
+    const t=source=>dictionary[source]??source;
+    const local=(path,file,fields)=>entry(path,file,{...fields,locale});
+    return [
+      local(`/${locale}`,`${locale}/home.jpg`,{eyebrow:t('Dosya Help'),title:t('Cloud storage, file sharing and upload help'),description:t('Step-by-step Dosya cloud storage help for uploading files and folders, organizing online storage, sharing files securely, and collecting client uploads.'),url:`help.dosya.dev/${locale}`,meta:t('{count} guides').replace('{count}',String(translated.length))}),
+      ...Object.entries({...categories,mobile}).filter(([id])=>translated.some(a=>id==='mobile'?/^(mobile-|contacts-|carplay-)/.test(a.articleSlug):a.category===id)).map(([id,c])=>local(`/${locale}/${id}`,`${locale}/${id}.jpg`,{eyebrow:t('Dosya Help'),title:t(c.title),description:t(c.summary),url:`help.dosya.dev/${locale}/${id}`,meta:t('Browse the guides')})),
+      ...translated.map(a=>local(`/${locale}/${a.category}/${a.articleSlug}`,`${locale}/${a.category}/${a.articleSlug}.jpg`,{eyebrow:t(categories[a.category]?.title??a.category),title:a.title,description:a.summary,url:`help.dosya.dev/${locale}/${a.category}/${a.articleSlug}`,meta:`${t('Last reviewed')} ${new Date(`${a.lastReviewed}T00:00:00Z`).toLocaleDateString({tr:'tr-TR',de:'de-DE',fr:'fr-FR',es:'es-ES','pt-br':'pt-BR'}[locale],{timeZone:'UTC'})}`})),
+    ];
+  });
+  return [...english,...translations];
 }

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-webdav-clear-stale-credentials",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Clear stale WebDAV credentials",
   "summary": "Remove a stale Dosya WebDAV login from the client or operating-system credential store, then reconnect with the correct email and API key safely.",
   "category": "integrations",
   "articleSlug": "webdav-clear-stale-credentials",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/webdav.tsx, apps/web/src/lib/integrations.ts, apps/api/src/lib/webdav/auth.ts, apps/api/src/pages/webdav/[...path].ts, and apps/web/src/components/api-keys/api-keys-section.tsx. Operating-system credential dialogs and production authentication were not exercised.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/webdav.tsx, apps/web/src/lib/integrations.ts, apps/api/src/lib/webdav/auth.ts, apps/api/src/pages/webdav/[...path].ts, and apps/web/src/components/api-keys/api-keys-section.tsx. Operating-system credential dialogs and production authentication were not exercised. Narrow source check on 2026-10-23: Verified apps/api/src/lib/webdav/views.ts interpretPath and apps/api/src/lib/webdav/methods/propfind.ts: an anchored mount exposes its permitted folder directly, without the virtual All collection. Qualified the known-item verification step for each root type. Original full-article review date retained; no production mount.",
   "related": [
     "hc-webdav-connect",
     "hc-webdav-lock-permission-errors"
@@ -35,7 +35,7 @@ Before deleting credentials, copy the current endpoint from **Integrations → W
 3. Search for `api.dosya.dev`, the WebDAV endpoint, or the saved account email. Delete only the stale Internet/network credential or clear the password in the specific client profile; do not remove unrelated browser or system sign-ins.
 4. In Dosya **Profile → API keys**, confirm the replacement key is active, includes **WebDAV**, reaches the endpoint's workspace, and is owned by the email you will enter. Generate a new dedicated key if the full old secret is no longer available.
 5. Reconnect with the labelled URL copied from the integration page, enter the key-owner email as username, and enter the full API key as password. Refuse any prompt that asks for your normal Dosya account password.
-6. Open **All** and list a known folder. Download a harmless file, then perform a disposable write only when the key scope and role allow it; this distinguishes successful authentication from a later permission refusal.
+6. For an unanchored mount, open **All**; for a folder-anchored mount, use the permitted folder that opens as the root. List a known folder inside that available tree. Download a harmless file, then perform a disposable write only when the key scope and role allow it; this distinguishes successful authentication from a later permission refusal.
 
 <figure class="help-screenshot"><a href="/screenshots/developer-webdav-overview-2026-10-13.webp"><img src="/screenshots/developer-webdav-overview-2026-10-13.webp" alt="Dosya WebDAV overview with Get API Key, the labelled mount URL, and Browse stages used after clearing a saved login." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Dosya WebDAV overview with Get API Key, the labelled mount URL, and Browse stages used after clearing a saved login. <a href="/screenshots/developer-webdav-overview-2026-10-13.webp">Open full-size screenshot</a>.</figcaption></figure>
 

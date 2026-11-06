@@ -1,0 +1,981 @@
+{
+  "batch": {
+    "target": "es",
+    "mode": "help",
+    "screen": "Complete help article flow: Upload a file with the REST API. Initialize a REST upload, send single or resumable multipart bytes, verify the stored file, and recover safely from limits, conflicts and lost responses.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Upload a file with the REST API",
+        "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Upload a file with the REST API. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Initialize a REST upload, send single or resumable multipart bytes, verify the stored file, and recover safely from limits, conflicts and lost responses.",
+        "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Upload a file with the REST API. Preserve every limit, condition, permission and consequence.",
+        "max": 192
+      },
+      {
+        "key": "verification",
+        "source": "Source-reviewed on 2026-10-14. Evidence: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}; {keep00022}; {keep00023}; {keep00024}; {keep00025}; {keep00026}; {keep00027}; {keep00028}; {keep00029}; {keep00030}. Repository contracts and tests verified locally; no production requests or credentials used.",
+        "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 2073
+      },
+      {
+        "key": "keyword0",
+        "source": "REST API",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload a file with the REST API.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "file upload",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload a file with the REST API.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "cloud storage",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload a file with the REST API.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "multipart upload",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload a file with the REST API.",
+        "max": 80
+      },
+      {
+        "key": "keyword4",
+        "source": "API authentication",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload a file with the REST API.",
+        "max": 80
+      },
+      {
+        "key": "alt8",
+        "source": "Workflow for “Upload a file with the REST API”: create the upload, transfer bytes and complete it; verify that the returned file appears in the target folder.",
+        "context": "HELP MODE: Screenshot alternative text for Upload a file with the REST API. Describe the shown English screen in Spanish (Spain); do not claim its controls are localized.",
+        "max": 198
+      },
+      {
+        "key": "body0",
+        "source": "Upload a file with the REST API by opening an upload session, sending its bytes and reading the final file response. An initialization response reserves a transfer; it does **not** mean a stored file is ready. Small files finish with one PUT; multipart uploads need a separate completion call.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 367
+      },
+      {
+        "key": "body2",
+        "source": "## Credential and destination",
+        "context": "HELP MODE: Section heading in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body4",
+        "source": "Open [Profile → API keys]({keep00127}), select {keep00130}, choose {keep00131}, then open {keep00132}, choose {keep00133} and check {keep00134}. Save the one-time token from {keep00135} privately. A workspace pin is supported; a folder anchor on an ordinary key is not supported over REST.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 458
+      },
+      {
+        "key": "body6",
+        "source": "You need the destination's {keep00035} and, for a subfolder, {keep00036}. An upload-only key can open and poll upload sessions but cannot list ordinary files or workspaces. Obtain IDs with a separately authorized read credential or from the signed-in app's requests. Do not temporarily broaden a production upload key just to discover its destination.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 443
+      },
+      {
+        "key": "body8",
+        "source": "To discover IDs with an authorized read key, supply it privately as {keep00037} and request the workspace list:\n{keep00031}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 339
+      },
+      {
+        "key": "body10",
+        "source": "Copy the intended workspace's {keep00038} from {keep00039}. Then request {keep00040} with the same read authorization to inspect its root listing; copy a destination folder's ID from the returned folders. To inspect a nested folder, also supply {keep00041}. Use those IDs with the upload credential; human-readable names are not API IDs.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 447
+      },
+      {
+        "key": "body12",
+        "source": "Your workspace membership must permit **upload_files** and access to the upload page. The destination must lie inside any member confinement, be visible to that member and permit new content. A folder lock, file lock, extension rule, owner storage quota, member storage cap or workspace concurrency setting can stop the transfer.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 412
+      },
+      {
+        "key": "body14",
+        "source": "{keep00115}{keep00116}{keep00117}{keep00118}{keep00119}{keep00120}{keep00121}{keep00122}Workflow for “Upload a file with the REST API”: create the upload, transfer bytes and complete it; verify that the returned file appears in the target folder. {keep00123}Open full-size screenshot{keep00124}.{keep00125}{keep00126}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1543
+      },
+      {
+        "key": "body16",
+        "source": "## Steps: upload a small test file with curl",
+        "context": "HELP MODE: Section heading in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body18",
+        "source": "Supply {keep00042} privately, and replace the workspace placeholder with a real authorized ID. This example needs curl and Python 3. It creates a **12-byte** file and uploads it to the workspace root:\n{keep00032}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1487
+      },
+      {
+        "key": "body20",
+        "source": "Stop if initialization fails; do not run the PUT with a stale path from a previous attempt. Add {keep00043} to the initialization JSON for a known destination folder. Names are sanitized to remove path separators, traversal and control characters, then checked against the **255-character** filename limit. Send actual integer bytes in {keep00044}, not MB or a formatted string.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 508
+      },
+      {
+        "key": "body22",
+        "source": "Initialization returns **201** with {keep00045}, {keep00046}, {keep00047}, {keep00048}, {keep00049}, {keep00050}, {keep00051}, {keep00052} and {keep00053}. For a file of at most **52,428,800 bytes (50 MiB)**, {keep00054} is null unless {keep00055} was requested. Region comes from the workspace; a client-supplied region does not move the file.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 448
+      },
+      {
+        "key": "body24",
+        "source": "The PUT's **201** response contains {keep00056} and {keep00057}, including {keep00058}, {keep00059}, {keep00060}, {keep00061}, {keep00062}, {keep00063}, {keep00064} and {keep00065}. Check {keep00066} against the local file and retain the ID. An upload-only key can verify completion through session status; use the signed-in file list or a read key to inspect the resulting file independently. Uploading alone does not create a public link or email a recipient.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 553
+      },
+      {
+        "key": "body26",
+        "source": "## Multipart transfer and resume",
+        "context": "HELP MODE: Section heading in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body28",
+        "source": "Above 50 MiB, use the returned {keep00067} values. Parts are **10,485,760 bytes (10 MiB)**, except the shorter final part. {keep00068} is the declared size divided by the part size, rounded up. A positive-size file may also request {keep00069}; zero-byte forced multipart is rejected.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 373
+      },
+      {
+        "key": "body30",
+        "source": "For a larger local file, build a fresh initialization body from its actual size instead of keeping the 12-byte test values. This Python command replaces {keep00070} using the already selected workspace; change {keep00071} and add a known {keep00072} if needed:\n{keep00033}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 775
+      },
+      {
+        "key": "body32",
+        "source": "Run the earlier {keep00073} with that body, save its response to {keep00074}, and use the same unchanged local file in the resumable program below. Keep the successful initialization JSON so an interrupted run can resume the same session. The following Python 3 program sends missing parts sequentially and completes them. Save it as {keep00075}, set the private {keep00076} environment variable, and run {keep00077}. It requires an initialization whose {keep00078} is non-null:\n{keep00034}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 2455
+      },
+      {
+        "key": "body34",
+        "source": "Keep the local file unchanged; equal size does not guarantee equal content. A part number is one-based and must not exceed {keep00079}. Retrying an already-recorded part returns its saved ETag with {keep00080}; it does not replace that part's bytes. HTTP **413** with {keep00081} means the chunk is too large. Empty parts are refused as {keep00082}.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 492
+      },
+      {
+        "key": "body36",
+        "source": "A completion request is {keep00083} to {keep00084}; parts are already tracked by the server, so no client ETag array is required. A missing-part response says {keep00085} Poll status, send the missing numbers and complete again. Do not replay initialization as an idempotent operation: it opens another session, and no {keep00086} header protects this endpoint.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 532
+      },
+      {
+        "key": "body38",
+        "source": "## Timeouts, conflicts and safe recovery",
+        "context": "HELP MODE: Section heading in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body40",
+        "source": "{keep00087} returns {keep00088}, {keep00089}, {keep00090}, {keep00091}, {keep00092}, {keep00093} and {keep00094}. {keep00095} is null until completion. After losing a final response, check this endpoint first: a {keep00096} session and its ID let you recover without uploading another version.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 409
+      },
+      {
+        "key": "body42",
+        "source": "A never-started pending session can be retired after {keep00136} without activity. Started multipart sessions are eligible for retirement after {keep00137} without a landed write; cleanup timing is not an exact expiry promise. Restart a retired session using new initialization and resend all parts. An abandoned credential concurrency slot expires after {keep00138} without renewal; part requests renew an active upload's slot.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 544
+      },
+      {
+        "key": "body44",
+        "source": "| Error | Recovery |\n| --- | --- |\n| **403**, {keep00097} | Ask the workspace administrator to grant the required action, or select an allowed destination. |\n| **403**, {keep00098} | The role needs page access as well as upload permission for REST uploads. |\n| **404**, {keep00099} | Confirm the ID belongs to this workspace and is visible; do not substitute a folder name. |\n| **403**, {keep00100} | Resolve the destination lock with an authorized administrator before retrying. |\n| **400**, {keep00101} | Use a smaller file or have the administrator change that workspace rule. |\n| **413** for a credential file-size limit | Replace the key only if a larger cap is authorized; the server also checks actual received bytes. |\n| **400** with {keep00102} | Finish or cancel other transfers; inspect {keep00103} in the response. |\n| **409**, {keep00104} | Poll status and recover the stored file ID. |\n| **429** or retryable **503** | Honor {keep00105}; retain multipart state and retry missing parts rather than opening parallel replacement sessions. |",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1568
+      },
+      {
+        "key": "body46",
+        "source": "Storage, size/extension, per-member and concurrent-upload checks precede destination/version validation. Completion rechecks applicable limits against received bytes, so passing initialization is not a promise that finalization will succeed.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 302
+      },
+      {
+        "key": "body48",
+        "source": "A same-name upload may become a new version of an existing file when your access permits it; uploading is not always create-only. For a deliberate replacement, send {keep00106} and the last-seen {keep00107} at initialization. A stale version produces **409** {keep00108}; refresh and decide whether to replace the newer data. Use a unique test filename to avoid accidental version changes. The workspace’s max_versions retention rule can permanently prune old version objects after a successful replacement; the default is **10 retained version entries** when that setting is absent. Save any older revision you need before replacing a file, rather than assuming every upload preserves unlimited history.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 895
+      },
+      {
+        "key": "body50",
+        "source": "To abandon an unfinished session, send {keep00109} with the same authorization. It aborts partial storage and retires the session; absent or failed sessions return {keep00110} with {keep00111}. Completed sessions return **409** and are not deleted by this cancellation endpoint. Cancellation discards unsaved transfer progress; it does not undo a completed file or version.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 504
+      },
+      {
+        "key": "body52",
+        "source": "For the single PUT path, optionally send {keep00112} containing exactly 64 hex characters of the expected SHA-256. A matching digest sets {keep00113}; mismatch is **400** {keep00114}, with expected and received hashes. Without that header, false means no client digest was supplied, not failed verification. Multipart completion does not provide this same one-shot hash guarantee; verify downloaded bytes separately when integrity is essential.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 579
+      },
+      {
+        "key": "body54",
+        "source": "Keep tokens out of debug traces and store session metadata privately. A lost token cannot be recovered from its masked list row. Revoke compromised credentials; do not send upload authorization headers to support.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 267
+      },
+      {
+        "key": "body56",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body58",
+        "source": "A completed session names a durable file in the selected workspace and folder. Its returned byte count reflects the received body; an existing same-name target can instead have a new version. Confirm the ID, size and version before marking the transfer successful.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 330
+      },
+      {
+        "key": "body60",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body62",
+        "source": "- [Create a scoped API credential]({keep00128})\n- [Verify file bytes by downloading them]({keep00129})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload a file with the REST API. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 162
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-api-upload-file",
+      "locale": "en",
+      "revision": 6,
+      "title": "Upload a file with the REST API",
+      "summary": "Initialize a REST upload, send single or resumable multipart bytes, verify the stored file, and recover safely from limits, conflicts and lost responses.",
+      "category": "developers",
+      "articleSlug": "api-upload-file",
+      "status": "published",
+      "lastReviewed": "2026-10-14",
+      "verification": "Source-reviewed on 2026-10-14. Evidence: src/pages/developer/api.astro; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/pages/api/upload/init.ts; apps/api/src/pages/api/upload/init.force-multipart.unit.test.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/upload/extension-policy.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/upload/content-hash.ts; apps/api/src/lib/upload/stale-multiparts.ts; apps/api/src/lib/upload/stale-multiparts.unit.test.ts; apps/api/src/lib/usage/durable-object.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/pages/api/upload/[sessionId].ts; apps/api/src/pages/api/upload/[sessionId].abort.unit.test.ts; apps/api/src/pages/api/upload/[sessionId].content-hash.unit.test.ts; apps/api/src/pages/api/upload/[sessionId]/status.ts; apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].ts; apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].capped-body.unit.test.ts; apps/api/src/pages/api/upload/[sessionId]/complete.ts; apps/api/src/pages/api/upload/[sessionId]/complete.response-integrity.unit.test.ts; apps/api/src/lib/validation-policy.generated.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/lib/versioned-write.unit.test.ts; apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/versioned-write.allowance.unit.test.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/middleware.ts; apps/api/src/lib/upload/begin.ts. Repository contracts and tests verified locally; no production requests or credentials used.",
+      "related": [
+        "hc-rest-api-connect",
+        "hc-api-key-scopes"
+      ],
+      "keywords": [
+        "REST API",
+        "file upload",
+        "cloud storage",
+        "multipart upload",
+        "API authentication"
+      ]
+    },
+    "body": "Upload a file with the REST API by opening an upload session, sending its bytes and reading the final file response. An initialization response reserves a transfer; it does **not** mean a stored file is ready. Small files finish with one PUT; multipart uploads need a separate completion call.\n\n## Credential and destination\n\nOpen [Profile → API keys](https://app.dosya.dev/profile/api), select **New API key**, choose **Upload only**, then open **Restrictions and expiry → Protocols**, choose **Only the ones I pick** and check **REST API**. Save the one-time token from **Generate key** privately. A workspace pin is supported; a folder anchor on an ordinary key is not supported over REST.\n\nYou need the destination's `workspace_id` and, for a subfolder, `folder_id`. An upload-only key can open and poll upload sessions but cannot list ordinary files or workspaces. Obtain IDs with a separately authorized read credential or from the signed-in app's requests. Do not temporarily broaden a production upload key just to discover its destination.\n\nTo discover IDs with an authorized read key, supply it privately as `DOSYA_READ_API_KEY` and request the workspace list:\n\n```bash\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/workspaces' \\\n  -H \"Authorization: Bearer $DOSYA_READ_API_KEY\"\n```\n\nCopy the intended workspace's `id` from `workspaces`. Then request `GET /api/files?workspace_id=THAT_ID` with the same read authorization to inspect its root listing; copy a destination folder's ID from the returned folders. To inspect a nested folder, also supply `folder_id`. Use those IDs with the upload credential; human-readable names are not API IDs.\n\nYour workspace membership must permit **upload_files** and access to the upload page. The destination must lie inside any member confinement, be visible to that member and permit new content. A folder lock, file lock, extension rule, owner storage quota, member storage cap or workspace concurrency setting can stop the transfer.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" alt=\"Workflow for “Upload a file with the REST API”: create the upload, transfer bytes and complete it; verify that the returned file appears in the target folder.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Workflow for “Upload a file with the REST API”: create the upload, transfer bytes and complete it; verify that the returned file appears in the target folder. <a class=\"workflow-map-full\" href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Steps: upload a small test file with curl\n\nSupply `DOSYA_API_KEY` privately, and replace the workspace placeholder with a real authorized ID. This example needs curl and Python 3. It creates a **12-byte** file and uploads it to the workspace root:\n\n```bash\nset -e\nprintf 'Hello dosya\\n' > dosya-api-test.txt\nDOSYA_WORKSPACE_ID='REPLACE_WITH_WORKSPACE_ID'\npython3 - \"$DOSYA_WORKSPACE_ID\" <<'PYTHON' > upload-request.json\nimport json, sys\nprint(json.dumps({\"workspace_id\": sys.argv[1],\n                  \"file_name\": \"dosya-api-test.txt\", \"file_size\": 12,\n                  \"mime_type\": \"text/plain\"}))\nPYTHON\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/upload/init' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  --data-binary @upload-request.json -o upload-init.json\nDOSYA_UPLOAD_PATH=$(python3 -c 'import json; print(json.load(open(\"upload-init.json\"))[\"upload_url\"])')\ncurl --fail-with-body --silent --show-error --request PUT \\\n  \"https://api.dosya.dev$DOSYA_UPLOAD_PATH\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: text/plain' \\\n  --data-binary @dosya-api-test.txt -o upload-result.json\npython3 -m json.tool upload-result.json\n```\n\nStop if initialization fails; do not run the PUT with a stale path from a previous attempt. Add `\"folder_id\": \"REPLACE_WITH_FOLDER_ID\"` to the initialization JSON for a known destination folder. Names are sanitized to remove path separators, traversal and control characters, then checked against the **255-character** filename limit. Send actual integer bytes in `file_size`, not MB or a formatted string.\n\nInitialization returns **201** with `session_id`, `upload_url`, `workspace_id`, `file_name`, `file_size`, `mime_type`, `extension`, `region` and `resumable`. For a file of at most **52,428,800 bytes (50 MiB)**, `resumable` is null unless `force_multipart: true` was requested. Region comes from the workspace; a client-supplied region does not move the file.\n\nThe PUT's **201** response contains `ok: true` and `file`, including `id`, `name`, `size_bytes`, `version`, `region`, `content_hash`, `hash_verified` and `etag`. Check `size_bytes` against the local file and retain the ID. An upload-only key can verify completion through session status; use the signed-in file list or a read key to inspect the resulting file independently. Uploading alone does not create a public link or email a recipient.\n\n## Multipart transfer and resume\n\nAbove 50 MiB, use the returned `resumable` values. Parts are **10,485,760 bytes (10 MiB)**, except the shorter final part. `total_parts` is the declared size divided by the part size, rounded up. A positive-size file may also request `force_multipart: true`; zero-byte forced multipart is rejected.\n\nFor a larger local file, build a fresh initialization body from its actual size instead of keeping the 12-byte test values. This Python command replaces `upload-request.json` using the already selected workspace; change `path` and add a known `folder_id` if needed:\n\n```bash\npython3 - \"$DOSYA_WORKSPACE_ID\" <<'PYTHON' > upload-request.json\nimport json, sys\nfrom pathlib import Path\npath = Path(\"REPLACE_WITH_LOCAL_FILE_PATH\")\nprint(json.dumps({\"workspace_id\": sys.argv[1], \"file_name\": path.name,\n                  \"file_size\": path.stat().st_size,\n                  \"mime_type\": \"application/octet-stream\"}))\nPYTHON\n```\n\nRun the earlier `POST /api/upload/init` with that body, save its response to `upload-init.json`, and use the same unchanged local file in the resumable program below. Keep the successful initialization JSON so an interrupted run can resume the same session. The following Python 3 program sends missing parts sequentially and completes them. Save it as `resume-upload.py`, set the private `DOSYA_API_KEY` environment variable, and run `python3 resume-upload.py PATH_TO_UNCHANGED_FILE upload-init.json`. It requires an initialization whose `resumable` is non-null:\n\n```python\nimport json, os, sys\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nbase = \"https://api.dosya.dev\"\ninit = json.loads(Path(sys.argv[2]).read_text())\nr = init[\"resumable\"]\nif r is None:\n    raise SystemExit(\"Use the single PUT flow for this session\")\nfile = Path(sys.argv[1])\nif file.stat().st_size != init[\"file_size\"]:\n    raise SystemExit(\"Local size changed; open a new upload session\")\nheaders = {\"Authorization\": \"Bearer \" + os.environ[\"DOSYA_API_KEY\"]}\n\ndef call(path, method=\"GET\", body=None):\n    req = Request(base + path, data=body, method=method,\n                  headers={**headers, \"Content-Type\": \"application/octet-stream\"})\n    with urlopen(req) as response:\n        return json.load(response)\n\nstate = call(r[\"status_url\"])\nif state[\"status\"] == \"complete\":\n    print(\"Already complete; file:\", state[\"file_id\"])\n    raise SystemExit(0)\nif state[\"status\"] == \"failed\":\n    raise SystemExit(\"Session failed; open a fresh session and resend the file\")\ndone = set(state[\"uploaded_parts\"])\nwith file.open(\"rb\") as stream:\n    for number in range(1, r[\"total_parts\"] + 1):\n        chunk = stream.read(r[\"part_size\"])\n        if number not in done:\n            call(r[\"part_upload_url\"] + \"/\" + str(number), \"PUT\", chunk)\nresult = call(r[\"complete_url\"], \"POST\", b\"\")\nprint(\"Stored file:\", result[\"file\"][\"id\"], \"bytes:\", result[\"file\"][\"size_bytes\"])\n```\n\nKeep the local file unchanged; equal size does not guarantee equal content. A part number is one-based and must not exceed `total_parts`. Retrying an already-recorded part returns its saved ETag with `already_uploaded: true`; it does not replace that part's bytes. HTTP **413** with `Part exceeds the 10 MB part size` means the chunk is too large. Empty parts are refused as `Empty part data`.\n\nA completion request is `POST` to `complete_url`; parts are already tracked by the server, so no client ETag array is required. A missing-part response says `Only N of M parts uploaded. Upload remaining parts before completing.` Poll status, send the missing numbers and complete again. Do not replay initialization as an idempotent operation: it opens another session, and no `Idempotency-Key` header protects this endpoint.\n\n## Timeouts, conflicts and safe recovery\n\n`GET /api/upload/{session_id}/status` returns `status`, `bytes_uploaded`, `uploaded_parts`, `part_size`, `total_parts`, `has_multipart` and `file_id`. `file_id` is null until completion. After losing a final response, check this endpoint first: a `complete` session and its ID let you recover without uploading another version.\n\nA never-started pending session can be retired after **10 minutes** without activity. Started multipart sessions are eligible for retirement after **24 hours** without a landed write; cleanup timing is not an exact expiry promise. Restart a retired session using new initialization and resend all parts. An abandoned credential concurrency slot expires after **15 minutes** without renewal; part requests renew an active upload's slot.\n\n| Error | Recovery |\n| --- | --- |\n| **403**, `You don't have upload permission in this workspace` | Ask the workspace administrator to grant the required action, or select an allowed destination. |\n| **403**, `You don't have access to the upload page` | The role needs page access as well as upload permission for REST uploads. |\n| **404**, `Destination folder not found` | Confirm the ID belongs to this workspace and is visible; do not substitute a folder name. |\n| **403**, `folder_locked` | Resolve the destination lock with an authorized administrator before retrying. |\n| **400**, `File exceeds the … GB size limit for this workspace` | Use a smaller file or have the administrator change that workspace rule. |\n| **413** for a credential file-size limit | Replace the key only if a larger cap is authorized; the server also checks actual received bytes. |\n| **400** with `error_code: concurrent_upload_limit` | Finish or cancel other transfers; inspect `max_concurrent_uploads` in the response. |\n| **409**, `Upload session is already complete` | Poll status and recover the stored file ID. |\n| **429** or retryable **503** | Honor `Retry-After`; retain multipart state and retry missing parts rather than opening parallel replacement sessions. |\n\nStorage, size/extension, per-member and concurrent-upload checks precede destination/version validation. Completion rechecks applicable limits against received bytes, so passing initialization is not a promise that finalization will succeed.\n\nA same-name upload may become a new version of an existing file when your access permits it; uploading is not always create-only. For a deliberate replacement, send `file_id` and the last-seen `expected_version` at initialization. A stale version produces **409** `version_conflict`; refresh and decide whether to replace the newer data. Use a unique test filename to avoid accidental version changes. The workspace’s max_versions retention rule can permanently prune old version objects after a successful replacement; the default is **10 retained version entries** when that setting is absent. Save any older revision you need before replacing a file, rather than assuming every upload preserves unlimited history.\n\nTo abandon an unfinished session, send `DELETE /api/upload/{session_id}` with the same authorization. It aborts partial storage and retires the session; absent or failed sessions return `ok: true` with `already_gone: true`. Completed sessions return **409** and are not deleted by this cancellation endpoint. Cancellation discards unsaved transfer progress; it does not undo a completed file or version.\n\nFor the single PUT path, optionally send `X-Dosya-Sha256` containing exactly 64 hex characters of the expected SHA-256. A matching digest sets `hash_verified: true`; mismatch is **400** `hash_mismatch`, with expected and received hashes. Without that header, false means no client digest was supplied, not failed verification. Multipart completion does not provide this same one-shot hash guarantee; verify downloaded bytes separately when integrity is essential.\n\nKeep tokens out of debug traces and store session metadata privately. A lost token cannot be recovered from its masked list row. Revoke compromised credentials; do not send upload authorization headers to support.\n\n## Expected result\n\nA completed session names a durable file in the selected workspace and folder. Its returned byte count reflects the received body; an existing same-name target can instead have a new version. Confirm the ID, size and version before marking the transfer successful.\n\n## Related guides\n\n- [Create a scoped API credential](/developers/api-key)\n- [Verify file bytes by downloading them](/developers/api-download-file)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}\n\n{text_body24}\n\n{text_body26}\n\n{text_body28}\n\n{text_body30}\n\n{text_body32}\n\n{text_body34}\n\n{text_body36}\n\n{text_body38}\n\n{text_body40}\n\n{text_body42}\n\n{text_body44}\n\n{text_body46}\n\n{text_body48}\n\n{text_body50}\n\n{text_body52}\n\n{text_body54}\n\n{text_body56}\n\n{text_body58}\n\n{text_body60}\n\n{text_body62}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "src/pages/developer/api.astro",
+        "sourceValue": "src/pages/developer/api.astro",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/web/src/components/api-keys/create-key-dialog.tsx",
+        "sourceValue": "apps/web/src/components/api-keys/create-key-dialog.tsx",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/api/src/pages/api/upload/init.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/init.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/api/src/pages/api/upload/init.force-multipart.unit.test.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/init.force-multipart.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "apps/api/src/lib/upload/open.ts",
+        "sourceValue": "apps/api/src/lib/upload/open.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "apps/api/src/lib/upload/init-gates.ts",
+        "sourceValue": "apps/api/src/lib/upload/init-gates.ts",
+        "kind": "source file path"
+      },
+      "keep00006": {
+        "value": "apps/api/src/lib/upload/extension-policy.ts",
+        "sourceValue": "apps/api/src/lib/upload/extension-policy.ts",
+        "kind": "source file path"
+      },
+      "keep00007": {
+        "value": "apps/api/src/lib/upload/body-pipeline.ts",
+        "sourceValue": "apps/api/src/lib/upload/body-pipeline.ts",
+        "kind": "source file path"
+      },
+      "keep00008": {
+        "value": "apps/api/src/lib/upload/finalize-session.ts",
+        "sourceValue": "apps/api/src/lib/upload/finalize-session.ts",
+        "kind": "source file path"
+      },
+      "keep00009": {
+        "value": "apps/api/src/lib/upload/content-hash.ts",
+        "sourceValue": "apps/api/src/lib/upload/content-hash.ts",
+        "kind": "source file path"
+      },
+      "keep00010": {
+        "value": "apps/api/src/lib/upload/stale-multiparts.ts",
+        "sourceValue": "apps/api/src/lib/upload/stale-multiparts.ts",
+        "kind": "source file path"
+      },
+      "keep00011": {
+        "value": "apps/api/src/lib/upload/stale-multiparts.unit.test.ts",
+        "sourceValue": "apps/api/src/lib/upload/stale-multiparts.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00012": {
+        "value": "apps/api/src/lib/usage/durable-object.ts",
+        "sourceValue": "apps/api/src/lib/usage/durable-object.ts",
+        "kind": "source file path"
+      },
+      "keep00013": {
+        "value": "apps/api/src/lib/access/rest-scope.ts",
+        "sourceValue": "apps/api/src/lib/access/rest-scope.ts",
+        "kind": "source file path"
+      },
+      "keep00014": {
+        "value": "apps/api/src/pages/api/upload/[sessionId].ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId].ts",
+        "kind": "source file path"
+      },
+      "keep00015": {
+        "value": "apps/api/src/pages/api/upload/[sessionId].abort.unit.test.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId].abort.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00016": {
+        "value": "apps/api/src/pages/api/upload/[sessionId].content-hash.unit.test.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId].content-hash.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00017": {
+        "value": "apps/api/src/pages/api/upload/[sessionId]/status.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId]/status.ts",
+        "kind": "source file path"
+      },
+      "keep00018": {
+        "value": "apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].ts",
+        "kind": "source file path"
+      },
+      "keep00019": {
+        "value": "apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].capped-body.unit.test.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].capped-body.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00020": {
+        "value": "apps/api/src/pages/api/upload/[sessionId]/complete.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId]/complete.ts",
+        "kind": "source file path"
+      },
+      "keep00021": {
+        "value": "apps/api/src/pages/api/upload/[sessionId]/complete.response-integrity.unit.test.ts",
+        "sourceValue": "apps/api/src/pages/api/upload/[sessionId]/complete.response-integrity.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00022": {
+        "value": "apps/api/src/lib/validation-policy.generated.ts",
+        "sourceValue": "apps/api/src/lib/validation-policy.generated.ts",
+        "kind": "source file path"
+      },
+      "keep00023": {
+        "value": "apps/api/src/lib/versioned-write.ts",
+        "sourceValue": "apps/api/src/lib/versioned-write.ts",
+        "kind": "source file path"
+      },
+      "keep00024": {
+        "value": "apps/api/src/lib/versioned-write.unit.test.ts",
+        "sourceValue": "apps/api/src/lib/versioned-write.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00025": {
+        "value": "apps/api/src/pages/api/files/index.ts",
+        "sourceValue": "apps/api/src/pages/api/files/index.ts",
+        "kind": "source file path"
+      },
+      "keep00026": {
+        "value": "apps/api/src/lib/listing/folder-listing-core.ts",
+        "sourceValue": "apps/api/src/lib/listing/folder-listing-core.ts",
+        "kind": "source file path"
+      },
+      "keep00027": {
+        "value": "apps/api/src/lib/versioned-write.allowance.unit.test.ts",
+        "sourceValue": "apps/api/src/lib/versioned-write.allowance.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00028": {
+        "value": "apps/api/src/lib/access/rest-scope.unit.test.ts",
+        "sourceValue": "apps/api/src/lib/access/rest-scope.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00029": {
+        "value": "apps/api/src/middleware.ts",
+        "sourceValue": "apps/api/src/middleware.ts",
+        "kind": "source file path"
+      },
+      "keep00030": {
+        "value": "apps/api/src/lib/upload/begin.ts",
+        "sourceValue": "apps/api/src/lib/upload/begin.ts",
+        "kind": "source file path"
+      },
+      "keep00031": {
+        "value": "\n```bash\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/workspaces' \\\n  -H \"Authorization: Bearer $DOSYA_READ_API_KEY\"\n```",
+        "sourceValue": "\n```bash\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/workspaces' \\\n  -H \"Authorization: Bearer $DOSYA_READ_API_KEY\"\n```",
+        "kind": "fenced code"
+      },
+      "keep00032": {
+        "value": "\n```bash\nset -e\nprintf 'Hello dosya\\n' > dosya-api-test.txt\nDOSYA_WORKSPACE_ID='REPLACE_WITH_WORKSPACE_ID'\npython3 - \"$DOSYA_WORKSPACE_ID\" <<'PYTHON' > upload-request.json\nimport json, sys\nprint(json.dumps({\"workspace_id\": sys.argv[1],\n                  \"file_name\": \"dosya-api-test.txt\", \"file_size\": 12,\n                  \"mime_type\": \"text/plain\"}))\nPYTHON\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/upload/init' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  --data-binary @upload-request.json -o upload-init.json\nDOSYA_UPLOAD_PATH=$(python3 -c 'import json; print(json.load(open(\"upload-init.json\"))[\"upload_url\"])')\ncurl --fail-with-body --silent --show-error --request PUT \\\n  \"https://api.dosya.dev$DOSYA_UPLOAD_PATH\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: text/plain' \\\n  --data-binary @dosya-api-test.txt -o upload-result.json\npython3 -m json.tool upload-result.json\n```",
+        "sourceValue": "\n```bash\nset -e\nprintf 'Hello dosya\\n' > dosya-api-test.txt\nDOSYA_WORKSPACE_ID='REPLACE_WITH_WORKSPACE_ID'\npython3 - \"$DOSYA_WORKSPACE_ID\" <<'PYTHON' > upload-request.json\nimport json, sys\nprint(json.dumps({\"workspace_id\": sys.argv[1],\n                  \"file_name\": \"dosya-api-test.txt\", \"file_size\": 12,\n                  \"mime_type\": \"text/plain\"}))\nPYTHON\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/upload/init' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  --data-binary @upload-request.json -o upload-init.json\nDOSYA_UPLOAD_PATH=$(python3 -c 'import json; print(json.load(open(\"upload-init.json\"))[\"upload_url\"])')\ncurl --fail-with-body --silent --show-error --request PUT \\\n  \"https://api.dosya.dev$DOSYA_UPLOAD_PATH\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: text/plain' \\\n  --data-binary @dosya-api-test.txt -o upload-result.json\npython3 -m json.tool upload-result.json\n```",
+        "kind": "fenced code"
+      },
+      "keep00033": {
+        "value": "\n```bash\npython3 - \"$DOSYA_WORKSPACE_ID\" <<'PYTHON' > upload-request.json\nimport json, sys\nfrom pathlib import Path\npath = Path(\"REPLACE_WITH_LOCAL_FILE_PATH\")\nprint(json.dumps({\"workspace_id\": sys.argv[1], \"file_name\": path.name,\n                  \"file_size\": path.stat().st_size,\n                  \"mime_type\": \"application/octet-stream\"}))\nPYTHON\n```",
+        "sourceValue": "\n```bash\npython3 - \"$DOSYA_WORKSPACE_ID\" <<'PYTHON' > upload-request.json\nimport json, sys\nfrom pathlib import Path\npath = Path(\"REPLACE_WITH_LOCAL_FILE_PATH\")\nprint(json.dumps({\"workspace_id\": sys.argv[1], \"file_name\": path.name,\n                  \"file_size\": path.stat().st_size,\n                  \"mime_type\": \"application/octet-stream\"}))\nPYTHON\n```",
+        "kind": "fenced code"
+      },
+      "keep00034": {
+        "value": "\n```python\nimport json, os, sys\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nbase = \"https://api.dosya.dev\"\ninit = json.loads(Path(sys.argv[2]).read_text())\nr = init[\"resumable\"]\nif r is None:\n    raise SystemExit(\"Use the single PUT flow for this session\")\nfile = Path(sys.argv[1])\nif file.stat().st_size != init[\"file_size\"]:\n    raise SystemExit(\"Local size changed; open a new upload session\")\nheaders = {\"Authorization\": \"Bearer \" + os.environ[\"DOSYA_API_KEY\"]}\n\ndef call(path, method=\"GET\", body=None):\n    req = Request(base + path, data=body, method=method,\n                  headers={**headers, \"Content-Type\": \"application/octet-stream\"})\n    with urlopen(req) as response:\n        return json.load(response)\n\nstate = call(r[\"status_url\"])\nif state[\"status\"] == \"complete\":\n    print(\"Already complete; file:\", state[\"file_id\"])\n    raise SystemExit(0)\nif state[\"status\"] == \"failed\":\n    raise SystemExit(\"Session failed; open a fresh session and resend the file\")\ndone = set(state[\"uploaded_parts\"])\nwith file.open(\"rb\") as stream:\n    for number in range(1, r[\"total_parts\"] + 1):\n        chunk = stream.read(r[\"part_size\"])\n        if number not in done:\n            call(r[\"part_upload_url\"] + \"/\" + str(number), \"PUT\", chunk)\nresult = call(r[\"complete_url\"], \"POST\", b\"\")\nprint(\"Stored file:\", result[\"file\"][\"id\"], \"bytes:\", result[\"file\"][\"size_bytes\"])\n```",
+        "sourceValue": "\n```python\nimport json, os, sys\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nbase = \"https://api.dosya.dev\"\ninit = json.loads(Path(sys.argv[2]).read_text())\nr = init[\"resumable\"]\nif r is None:\n    raise SystemExit(\"Use the single PUT flow for this session\")\nfile = Path(sys.argv[1])\nif file.stat().st_size != init[\"file_size\"]:\n    raise SystemExit(\"Local size changed; open a new upload session\")\nheaders = {\"Authorization\": \"Bearer \" + os.environ[\"DOSYA_API_KEY\"]}\n\ndef call(path, method=\"GET\", body=None):\n    req = Request(base + path, data=body, method=method,\n                  headers={**headers, \"Content-Type\": \"application/octet-stream\"})\n    with urlopen(req) as response:\n        return json.load(response)\n\nstate = call(r[\"status_url\"])\nif state[\"status\"] == \"complete\":\n    print(\"Already complete; file:\", state[\"file_id\"])\n    raise SystemExit(0)\nif state[\"status\"] == \"failed\":\n    raise SystemExit(\"Session failed; open a fresh session and resend the file\")\ndone = set(state[\"uploaded_parts\"])\nwith file.open(\"rb\") as stream:\n    for number in range(1, r[\"total_parts\"] + 1):\n        chunk = stream.read(r[\"part_size\"])\n        if number not in done:\n            call(r[\"part_upload_url\"] + \"/\" + str(number), \"PUT\", chunk)\nresult = call(r[\"complete_url\"], \"POST\", b\"\")\nprint(\"Stored file:\", result[\"file\"][\"id\"], \"bytes:\", result[\"file\"][\"size_bytes\"])\n```",
+        "kind": "fenced code"
+      },
+      "keep00035": {
+        "value": "`workspace_id`",
+        "sourceValue": "`workspace_id`",
+        "kind": "inline code"
+      },
+      "keep00036": {
+        "value": "`folder_id`",
+        "sourceValue": "`folder_id`",
+        "kind": "inline code"
+      },
+      "keep00037": {
+        "value": "`DOSYA_READ_API_KEY`",
+        "sourceValue": "`DOSYA_READ_API_KEY`",
+        "kind": "inline code"
+      },
+      "keep00038": {
+        "value": "`id`",
+        "sourceValue": "`id`",
+        "kind": "inline code"
+      },
+      "keep00039": {
+        "value": "`workspaces`",
+        "sourceValue": "`workspaces`",
+        "kind": "inline code"
+      },
+      "keep00040": {
+        "value": "`GET /api/files?workspace_id=THAT_ID`",
+        "sourceValue": "`GET /api/files?workspace_id=THAT_ID`",
+        "kind": "inline code"
+      },
+      "keep00041": {
+        "value": "`folder_id`",
+        "sourceValue": "`folder_id`",
+        "kind": "inline code"
+      },
+      "keep00042": {
+        "value": "`DOSYA_API_KEY`",
+        "sourceValue": "`DOSYA_API_KEY`",
+        "kind": "inline code"
+      },
+      "keep00043": {
+        "value": "`\"folder_id\": \"REPLACE_WITH_FOLDER_ID\"`",
+        "sourceValue": "`\"folder_id\": \"REPLACE_WITH_FOLDER_ID\"`",
+        "kind": "inline code"
+      },
+      "keep00044": {
+        "value": "`file_size`",
+        "sourceValue": "`file_size`",
+        "kind": "inline code"
+      },
+      "keep00045": {
+        "value": "`session_id`",
+        "sourceValue": "`session_id`",
+        "kind": "inline code"
+      },
+      "keep00046": {
+        "value": "`upload_url`",
+        "sourceValue": "`upload_url`",
+        "kind": "inline code"
+      },
+      "keep00047": {
+        "value": "`workspace_id`",
+        "sourceValue": "`workspace_id`",
+        "kind": "inline code"
+      },
+      "keep00048": {
+        "value": "`file_name`",
+        "sourceValue": "`file_name`",
+        "kind": "inline code"
+      },
+      "keep00049": {
+        "value": "`file_size`",
+        "sourceValue": "`file_size`",
+        "kind": "inline code"
+      },
+      "keep00050": {
+        "value": "`mime_type`",
+        "sourceValue": "`mime_type`",
+        "kind": "inline code"
+      },
+      "keep00051": {
+        "value": "`extension`",
+        "sourceValue": "`extension`",
+        "kind": "inline code"
+      },
+      "keep00052": {
+        "value": "`region`",
+        "sourceValue": "`region`",
+        "kind": "inline code"
+      },
+      "keep00053": {
+        "value": "`resumable`",
+        "sourceValue": "`resumable`",
+        "kind": "inline code"
+      },
+      "keep00054": {
+        "value": "`resumable`",
+        "sourceValue": "`resumable`",
+        "kind": "inline code"
+      },
+      "keep00055": {
+        "value": "`force_multipart: true`",
+        "sourceValue": "`force_multipart: true`",
+        "kind": "inline code"
+      },
+      "keep00056": {
+        "value": "`ok: true`",
+        "sourceValue": "`ok: true`",
+        "kind": "inline code"
+      },
+      "keep00057": {
+        "value": "`file`",
+        "sourceValue": "`file`",
+        "kind": "inline code"
+      },
+      "keep00058": {
+        "value": "`id`",
+        "sourceValue": "`id`",
+        "kind": "inline code"
+      },
+      "keep00059": {
+        "value": "`name`",
+        "sourceValue": "`name`",
+        "kind": "inline code"
+      },
+      "keep00060": {
+        "value": "`size_bytes`",
+        "sourceValue": "`size_bytes`",
+        "kind": "inline code"
+      },
+      "keep00061": {
+        "value": "`version`",
+        "sourceValue": "`version`",
+        "kind": "inline code"
+      },
+      "keep00062": {
+        "value": "`region`",
+        "sourceValue": "`region`",
+        "kind": "inline code"
+      },
+      "keep00063": {
+        "value": "`content_hash`",
+        "sourceValue": "`content_hash`",
+        "kind": "inline code"
+      },
+      "keep00064": {
+        "value": "`hash_verified`",
+        "sourceValue": "`hash_verified`",
+        "kind": "inline code"
+      },
+      "keep00065": {
+        "value": "`etag`",
+        "sourceValue": "`etag`",
+        "kind": "inline code"
+      },
+      "keep00066": {
+        "value": "`size_bytes`",
+        "sourceValue": "`size_bytes`",
+        "kind": "inline code"
+      },
+      "keep00067": {
+        "value": "`resumable`",
+        "sourceValue": "`resumable`",
+        "kind": "inline code"
+      },
+      "keep00068": {
+        "value": "`total_parts`",
+        "sourceValue": "`total_parts`",
+        "kind": "inline code"
+      },
+      "keep00069": {
+        "value": "`force_multipart: true`",
+        "sourceValue": "`force_multipart: true`",
+        "kind": "inline code"
+      },
+      "keep00070": {
+        "value": "`upload-request.json`",
+        "sourceValue": "`upload-request.json`",
+        "kind": "inline code"
+      },
+      "keep00071": {
+        "value": "`path`",
+        "sourceValue": "`path`",
+        "kind": "inline code"
+      },
+      "keep00072": {
+        "value": "`folder_id`",
+        "sourceValue": "`folder_id`",
+        "kind": "inline code"
+      },
+      "keep00073": {
+        "value": "`POST /api/upload/init`",
+        "sourceValue": "`POST /api/upload/init`",
+        "kind": "inline code"
+      },
+      "keep00074": {
+        "value": "`upload-init.json`",
+        "sourceValue": "`upload-init.json`",
+        "kind": "inline code"
+      },
+      "keep00075": {
+        "value": "`resume-upload.py`",
+        "sourceValue": "`resume-upload.py`",
+        "kind": "inline code"
+      },
+      "keep00076": {
+        "value": "`DOSYA_API_KEY`",
+        "sourceValue": "`DOSYA_API_KEY`",
+        "kind": "inline code"
+      },
+      "keep00077": {
+        "value": "`python3 resume-upload.py PATH_TO_UNCHANGED_FILE upload-init.json`",
+        "sourceValue": "`python3 resume-upload.py PATH_TO_UNCHANGED_FILE upload-init.json`",
+        "kind": "inline code"
+      },
+      "keep00078": {
+        "value": "`resumable`",
+        "sourceValue": "`resumable`",
+        "kind": "inline code"
+      },
+      "keep00079": {
+        "value": "`total_parts`",
+        "sourceValue": "`total_parts`",
+        "kind": "inline code"
+      },
+      "keep00080": {
+        "value": "`already_uploaded: true`",
+        "sourceValue": "`already_uploaded: true`",
+        "kind": "inline code"
+      },
+      "keep00081": {
+        "value": "`Part exceeds the 10 MB part size`",
+        "sourceValue": "`Part exceeds the 10 MB part size`",
+        "kind": "inline code"
+      },
+      "keep00082": {
+        "value": "`Empty part data`",
+        "sourceValue": "`Empty part data`",
+        "kind": "inline code"
+      },
+      "keep00083": {
+        "value": "`POST`",
+        "sourceValue": "`POST`",
+        "kind": "inline code"
+      },
+      "keep00084": {
+        "value": "`complete_url`",
+        "sourceValue": "`complete_url`",
+        "kind": "inline code"
+      },
+      "keep00085": {
+        "value": "`Only N of M parts uploaded. Upload remaining parts before completing.`",
+        "sourceValue": "`Only N of M parts uploaded. Upload remaining parts before completing.`",
+        "kind": "inline code"
+      },
+      "keep00086": {
+        "value": "`Idempotency-Key`",
+        "sourceValue": "`Idempotency-Key`",
+        "kind": "inline code"
+      },
+      "keep00087": {
+        "value": "`GET /api/upload/{session_id}/status`",
+        "sourceValue": "`GET /api/upload/{session_id}/status`",
+        "kind": "inline code"
+      },
+      "keep00088": {
+        "value": "`status`",
+        "sourceValue": "`status`",
+        "kind": "inline code"
+      },
+      "keep00089": {
+        "value": "`bytes_uploaded`",
+        "sourceValue": "`bytes_uploaded`",
+        "kind": "inline code"
+      },
+      "keep00090": {
+        "value": "`uploaded_parts`",
+        "sourceValue": "`uploaded_parts`",
+        "kind": "inline code"
+      },
+      "keep00091": {
+        "value": "`part_size`",
+        "sourceValue": "`part_size`",
+        "kind": "inline code"
+      },
+      "keep00092": {
+        "value": "`total_parts`",
+        "sourceValue": "`total_parts`",
+        "kind": "inline code"
+      },
+      "keep00093": {
+        "value": "`has_multipart`",
+        "sourceValue": "`has_multipart`",
+        "kind": "inline code"
+      },
+      "keep00094": {
+        "value": "`file_id`",
+        "sourceValue": "`file_id`",
+        "kind": "inline code"
+      },
+      "keep00095": {
+        "value": "`file_id`",
+        "sourceValue": "`file_id`",
+        "kind": "inline code"
+      },
+      "keep00096": {
+        "value": "`complete`",
+        "sourceValue": "`complete`",
+        "kind": "inline code"
+      },
+      "keep00097": {
+        "value": "`You don't have upload permission in this workspace`",
+        "sourceValue": "`You don't have upload permission in this workspace`",
+        "kind": "inline code"
+      },
+      "keep00098": {
+        "value": "`You don't have access to the upload page`",
+        "sourceValue": "`You don't have access to the upload page`",
+        "kind": "inline code"
+      },
+      "keep00099": {
+        "value": "`Destination folder not found`",
+        "sourceValue": "`Destination folder not found`",
+        "kind": "inline code"
+      },
+      "keep00100": {
+        "value": "`folder_locked`",
+        "sourceValue": "`folder_locked`",
+        "kind": "inline code"
+      },
+      "keep00101": {
+        "value": "`File exceeds the … GB size limit for this workspace`",
+        "sourceValue": "`File exceeds the … GB size limit for this workspace`",
+        "kind": "inline code"
+      },
+      "keep00102": {
+        "value": "`error_code: concurrent_upload_limit`",
+        "sourceValue": "`error_code: concurrent_upload_limit`",
+        "kind": "inline code"
+      },
+      "keep00103": {
+        "value": "`max_concurrent_uploads`",
+        "sourceValue": "`max_concurrent_uploads`",
+        "kind": "inline code"
+      },
+      "keep00104": {
+        "value": "`Upload session is already complete`",
+        "sourceValue": "`Upload session is already complete`",
+        "kind": "inline code"
+      },
+      "keep00105": {
+        "value": "`Retry-After`",
+        "sourceValue": "`Retry-After`",
+        "kind": "inline code"
+      },
+      "keep00106": {
+        "value": "`file_id`",
+        "sourceValue": "`file_id`",
+        "kind": "inline code"
+      },
+      "keep00107": {
+        "value": "`expected_version`",
+        "sourceValue": "`expected_version`",
+        "kind": "inline code"
+      },
+      "keep00108": {
+        "value": "`version_conflict`",
+        "sourceValue": "`version_conflict`",
+        "kind": "inline code"
+      },
+      "keep00109": {
+        "value": "`DELETE /api/upload/{session_id}`",
+        "sourceValue": "`DELETE /api/upload/{session_id}`",
+        "kind": "inline code"
+      },
+      "keep00110": {
+        "value": "`ok: true`",
+        "sourceValue": "`ok: true`",
+        "kind": "inline code"
+      },
+      "keep00111": {
+        "value": "`already_gone: true`",
+        "sourceValue": "`already_gone: true`",
+        "kind": "inline code"
+      },
+      "keep00112": {
+        "value": "`X-Dosya-Sha256`",
+        "sourceValue": "`X-Dosya-Sha256`",
+        "kind": "inline code"
+      },
+      "keep00113": {
+        "value": "`hash_verified: true`",
+        "sourceValue": "`hash_verified: true`",
+        "kind": "inline code"
+      },
+      "keep00114": {
+        "value": "`hash_mismatch`",
+        "sourceValue": "`hash_mismatch`",
+        "kind": "inline code"
+      },
+      "keep00115": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00116": {
+        "value": "<a class=\"workflow-map-link\" href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-link\" href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00117": {
+        "value": "<picture class=\"workflow-map\">",
+        "sourceValue": "<picture class=\"workflow-map\">",
+        "kind": "HTML tag"
+      },
+      "keep00118": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00119": {
+        "value": "<img src=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" alt=\"{text_alt8}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" alt=\"Workflow for “Upload a file with the REST API”: create the upload, transfer bytes and complete it; verify that the returned file appears in the target folder.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00120": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00121": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00122": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00123": {
+        "value": "<a class=\"workflow-map-full\" href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-full\" href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00124": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00125": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00126": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00127": {
+        "value": "https://app.dosya.dev/profile/api",
+        "sourceValue": "https://app.dosya.dev/profile/api",
+        "kind": "link destination"
+      },
+      "keep00128": {
+        "value": "/developers/api-key",
+        "sourceValue": "/developers/api-key",
+        "kind": "link destination"
+      },
+      "keep00129": {
+        "value": "/developers/api-download-file",
+        "sourceValue": "/developers/api-download-file",
+        "kind": "link destination"
+      },
+      "keep00130": {
+        "value": "**Crear clave API**",
+        "sourceValue": "**New API key**",
+        "kind": "catalog UI label"
+      },
+      "keep00131": {
+        "value": "**Solo subidas**",
+        "sourceValue": "**Upload only**",
+        "kind": "catalog UI label"
+      },
+      "keep00132": {
+        "value": "**Restricciones y caducidad → Protocolos**",
+        "sourceValue": "**Restrictions and expiry → Protocols**",
+        "kind": "catalog UI label"
+      },
+      "keep00133": {
+        "value": "**Solo los que elija**",
+        "sourceValue": "**Only the ones I pick**",
+        "kind": "catalog UI label"
+      },
+      "keep00134": {
+        "value": "**API REST**",
+        "sourceValue": "**REST API**",
+        "kind": "catalog UI label"
+      },
+      "keep00135": {
+        "value": "**Generar clave**",
+        "sourceValue": "**Generate key**",
+        "kind": "catalog UI label"
+      },
+      "keep00136": {
+        "value": "**10 minutos**",
+        "sourceValue": "**10 minutes**",
+        "kind": "localized duration"
+      },
+      "keep00137": {
+        "value": "**24 horas**",
+        "sourceValue": "**24 hours**",
+        "kind": "localized duration"
+      },
+      "keep00138": {
+        "value": "**15 minutos**",
+        "sourceValue": "**15 minutes**",
+        "kind": "localized duration"
+      }
+    },
+    "sourceHash": "a86e962ffe2d04610cc22e3e78d6f39b3d4d9c75aa9f5e9de100de7a310a2b5b",
+    "translationDate": "2026-10-28"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "title": {
+    "text": "Selecione e verifique um espaço de trabalho na CLI do dosya",
+    "changed": false
+  },
+  "summary": {
+    "text": "Liste IDs de espaços de trabalho, defina o padrão da CLI ou escolha outro, entenda a prioridade dos caminhos e verifique o destino antes de enviar, mover ou excluir.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Fontes revisadas em 2026-10-14. Comandos workspace list/use de espaços de trabalho, configuração salva, prioridade da resolução, sintaxe de caminhos, comportamento da listagem e erros exatos de contexto ausente verificados em apps/cli/src/commands/workspace.ts, apps/cli/src/commands/config-cmd.ts, apps/cli/src/commands/ls.ts, apps/cli/src/resolver.ts, apps/cli/src/config.ts, apps/cli/tests/integration/workspace.test.ts, apps/cli/tests/unit/resolver.test.ts e apps/cli/README.md. Só evidências locais do repositório. Nenhuma requisição em produção.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "espaço de trabalho na CLI do dosya",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "espaço de trabalho: dosya workspace use",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "espaço de trabalho padrão default_workspace",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "ID do espaço de trabalho na CLI",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "prefixo de caminho do espaço de trabalho",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Seleção de espaço de trabalho na CLI do dosya: liste IDs, use padrão ou contexto de um comando e verifique o destino sem alterações.",
+    "changed": false
+  },
+  "alt9": {
+    "text": "Lista de chaves de API do dosya para comparar o alcance da credencial com o espaço de trabalho selecionado na CLI.",
+    "changed": false
+  },
+  "body0": {
+    "text": "A maioria dos caminhos da CLI é relativa a um espaço de trabalho. Defina um padrão para comandos de rotina, passe `--workspace` para escolher outro numa execução ou use o prefixo `ws_ID:` se a referência deve identificar seu próprio espaço. Confira o contexto resultante antes de enviar, mover, copiar ou excluir.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body4": {
+    "text": "Autentique primeiro. Depois, liste os espaços de trabalho visíveis à credencial:",
+    "changed": false
+  },
+  "body8": {
+    "text": "A tabela mostra **ID**, **NAME** e **STORAGE**. Use o valor que começa com `ws_`. Nomes de exibição não são aceitos como identificadores de espaço de trabalho. Para scripts, `dosya workspace list --json` retorna a resposta do servidor com um array `workspaces`.",
+    "changed": false
+  },
+  "body10": {
+    "text": "Uma chave de API restrita a um espaço de trabalho só pode mostrar esse espaço. Uma chave de toda a conta ainda só vê espaços onde o proprietário é membro. Se faltar a linha esperada, confira **Alcance** da chave, participação atual e endpoint antes de definir o padrão.",
+    "changed": false
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" alt=\"Seleção de espaço de trabalho na CLI do dosya: liste IDs, use padrão ou contexto de um comando e verifique o destino sem alterações.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Copie um ID de espaço de trabalho retornado, escolha quão explícito será no comando e compare uma pasta conhecida antes de gravar dados. <a class=\"workflow-map-full\" href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Defina e confira o padrão",
+    "changed": false
+  },
+  "body16": {
+    "text": "Salve o ID escolhido:",
+    "changed": false
+  },
+  "body20": {
+    "text": "`workspace use` grava `default_workspace` na configuração da CLI e mostra `Default workspace set to …`. Não consulta a API nem valida se o ID existe. O próximo `dosya ls` é a verificação decisiva. Compare uma pasta ou arquivo conhecido da raiz com o mesmo espaço de trabalho no app web.",
+    "changed": false
+  },
+  "body22": {
+    "text": "Use `dosya config path` para localizar a configuração ativa. Normalmente é `~/.dosya/config.json` ou `$XDG_CONFIG_HOME/dosya/config.json`. Entrar de novo combina os valores de autenticação com esse arquivo e mantém o espaço de trabalho padrão.",
+    "changed": false
+  },
+  "body24": {
+    "text": "## Escolha outro contexto de propósito",
+    "changed": false
+  },
+  "body26": {
+    "text": "Em comandos que interpretam caminhos, a prioridade do espaço de trabalho é:",
+    "changed": false
+  },
+  "body28": {
+    "text": "1. Prefixo `ws_ID:path/to/item` explícito na referência.\n2. `--workspace ws_ID` ou `-w ws_ID` no comando.\n3. `default_workspace` salvo.",
+    "changed": false
+  },
+  "body30": {
+    "text": "Exemplos:",
+    "changed": false
+  },
+  "body34": {
+    "text": "IDs brutos de arquivo, como `file_…`, podem ser endereçados globalmente e não exigem espaço de trabalho para consulta. IDs brutos de pasta e nomes em comandos que precisam de um espaço ainda podem exigir contexto. Se um caminho não tiver contexto, o resolvedor informa `No workspace for \"PATH\". Use ws_id:path, --workspace <id>, or set a default workspace.`",
+    "changed": false
+  },
+  "body36": {
+    "text": "`dosya ls` tem forma posicional própria. `dosya ls ws_ID` dá prioridade ao primeiro argumento sobre `--workspace` e o padrão salvo. Prefira um mecanismo de contexto por comando para evitar que quem revisa precise comparar valores concorrentes.",
+    "changed": true,
+    "why": "Descreve a prioridade do argumento posicional com uma construção mais natural."
+  },
+  "body38": {
+    "text": "## Confira antes de gravar ou excluir",
+    "changed": false
+  },
+  "body40": {
+    "text": "Faça uma leitura sem alterações com o mesmo contexto que pretende usar:",
+    "changed": false
+  },
+  "body44": {
+    "text": "Confira `workspace_id`, nomes de pastas conhecidas e IDs de arquivo retornados. Passe o mesmo valor `--workspace` para a gravação:",
+    "changed": false
+  },
+  "body48": {
+    "text": "Na automação, usar `--workspace` explícito ou o prefixo `ws_ID:` é mais fácil de auditar que herdar um padrão mutável da máquina. Mudar o padrão afeta comandos futuros por caminho, sem mover arquivos existentes nem mudar o espaço de trabalho ativo do app web.",
+    "changed": true,
+    "why": "Ajusta a construção que compara o contexto explícito com o padrão herdado."
+  },
+  "body50": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-listed-2026-10-10.webp\"><img src=\"/screenshots/api-key-listed-2026-10-10.webp\" alt=\"Lista de chaves de API do dosya para comparar o alcance da credencial com o espaço de trabalho selecionado na CLI.\" width=\"1160\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>O espaço de trabalho da CLI não amplia o alcance salvo da chave de API. Confira ambos se um espaço esperado não aparecer ou for recusado. <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body52": {
+    "text": "## Resolva contextos inesperados",
+    "changed": false
+  },
+  "body54": {
+    "text": "**`Workspace ID required.`** Forneça `dosya ls ws_ID`, adicione `--workspace ws_ID` ou defina `default_workspace`.",
+    "changed": false
+  },
+  "body56": {
+    "text": "**Um caminho aponta para o espaço de trabalho errado.** Confira primeiro o prefixo `ws_ID:`, depois as opções do comando e `dosya config get default_workspace`.",
+    "changed": false
+  },
+  "body58": {
+    "text": "**O padrão foi aceito, mas a listagem falha.** `workspace use` salva texto localmente, sem validar. Copie o ID atual de `dosya workspace list` e defina-o de novo.",
+    "changed": true,
+    "why": "Explicita que o ID copiado deve ser definido novamente."
+  },
+  "body60": {
+    "text": "**O espaço de trabalho é listado, mas uma operação retorna 403.** A seleção funcionou. Compare permissão da chave, acesso ao protocolo, função no espaço, restrição a pasta, bloqueios e condições de origem para a operação tentada.",
+    "changed": false
+  },
+  "body62": {
+    "text": "**Dois espaços têm o mesmo caminho de arquivo.** Use `ws_ID:path` ou um ID bruto de arquivo em scripts repetíveis. Nomes de pasta e arquivo não são identificadores de toda a conta.",
+    "changed": false
+  },
+  "body64": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body66": {
+    "text": "A listagem sem alterações e o app web identificam o mesmo espaço de trabalho e conteúdo conhecido. Comandos posteriores passam o espaço desejado explicitamente ou herdam um padrão verificado, sem consulta ambígua por nome de exibição.",
+    "changed": false
+  },
+  "body68": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body70": {
+    "text": "- [Autentique a CLI](/developers/cli-authenticate)\n- [Revise endpoint e configuração da CLI](/developers/cli-review-config)\n- [Troque de espaço de trabalho no app web](/account/switch-workspaces)\n",
+    "changed": false
+  }
+}

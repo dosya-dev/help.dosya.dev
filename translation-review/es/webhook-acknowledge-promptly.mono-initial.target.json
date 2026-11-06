@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Confirma la recepción de un webhook a tiempo"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 178,
+    "text": "Verifica la firma del webhook de dosya con el cuerpo original, guarda el evento de forma persistente y responde con 2xx antes del tiempo de espera de diez segundos."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 624,
+    "text": "Código revisado localmente el 14/10/2026 con apps/api/src/lib/webhooks/sign.ts, apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/deliver.unit.test.ts, apps/api/src/lib/webhooks/retry.ts, apps/cron/src/index.ts, apps/help/src/content/articles/webhook-signature.md, apps/help/src/content/articles/webhook-create.md, apps/web/src/pages/integrations/webhooks.tsx. No se probó en producción «Confirma la recepción de un webhook a tiempo». Esta revisión está pendiente de publicación."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "confirmar recepción de webhook a tiempo"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "fiabilidad del receptor de webhooks"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ayuda de dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API de almacenamiento en la nube"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 197,
+    "text": "Cuatro paneles: comprobar la marca de tiempo con margen de 300 segundos y la firma del cuerpo original, guardar el trabajo, responder con 2xx en diez segundos y confirmar Correcto."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 154,
+    "text": "Referencia de «Confirma la recepción de un webhook a tiempo»: página de la API REST de dosya con enlaces Get API Key y View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 257,
+    "text": "dosya considera correcta cualquier respuesta HTTP 2xx. El receptor tiene diez segundos para verificar y confirmar la solicitud. Guarda el evento de forma persistente al recibirla y deja las tareas lentas para después."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1680,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" alt=\"Cuatro paneles: comprobar la marca de tiempo con margen de 300 segundos y la firma del cuerpo original, guardar el trabajo, responder con 2xx en diez segundos y confirmar Correcto.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Cuatro paneles: comprobar la marca de tiempo con margen de 300 segundos y la firma del cuerpo original, guardar el trabajo, responder con 2xx en diez segundos y confirmar Correcto. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Pasos"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1574,
+    "text": "1. Lee los bytes de la solicitud sin modificarlos y la cabecera `X-Dosya-Signature` antes de analizar el JSON. Separa sus valores `t=<unix-seconds>,v1=<hex>` y calcula HMAC-SHA256 de `${t}.${rawBody}` con la clave secreta de firma del punto de conexión.\n2. Interpreta `t` como entero seguro y recházalo si difiere del reloj del receptor en más de 300 segundos. Compara el resumen calculado con `v1` en tiempo constante. No pongas los datos del evento en cola si la firma es antigua, tiene formato incorrecto o no coincide.\n3. Recoge `X-Dosya-Event-Id`, `X-Dosya-Delivery-Id` y `X-Dosya-Event-Type`. Confirma una escritura persistente del evento original verificado y de su registro de idempotencia por ID de evento.\n4. Responde con un 2xx vacío o sin datos sensibles en cuanto se confirme la transacción. Ejecuta después en un proceso de trabajo las llamadas a otras API, el tratamiento multimedia, las notificaciones y demás tareas lentas.\n5. Completa la solicitud en menos de diez segundos. Se registra un intento fallido si se agota la espera, hay un error de red, queda un 3xx tras la única redirección permitida o se recibe cualquier estado distinto de 2xx.\n6. En **Integraciones → Webhooks**, abre **Envíos**. Verifica **Correcto**, el estado de respuesta y un intento. dosya guarda hasta 500 caracteres de respuesta. No devuelvas secretos ni datos privados del evento en la confirmación."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 253,
+    "text": "Tras el primer fallo, el siguiente intento puede hacerse a los 30 segundos. Siguen esperas de 2 minutos, 10 minutos, 1 hora y 6 horas. La tarea de reintentos pasa cada diez minutos, así que un intento puede ocurrir después de su primer momento previsto."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 752,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referencia de «Confirma la recepción de un webhook a tiempo»: página de la API REST de dosya con enlaces Get API Key y View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referencia de «Confirma la recepción de un webhook a tiempo»: página de la API REST de dosya con enlaces Get API Key y View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 258,
+    "text": "Un envío válido se guarda de forma persistente una sola vez y recibe un 2xx antes de diez segundos. **Envíos recientes** muestra **Correcto**. El procesamiento lento sigue por separado sin provocar reintentos."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 220,
+    "text": "**Se agota la espera en solicitudes válidas.** Guarda la cola antes del trabajo y revisa la espera del proxy o la plataforma. Añadir trabajo no cambia el límite de diez segundos de dosya."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 195,
+    "text": "**La firma no coincide.** Calcula el hash de los bytes exactos recibidos, incluidos los espacios. No vuelvas a serializar el JSON. Verifica con la clave secreta actual del punto de conexión."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guías relacionadas"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 147,
+    "text": "- [Verifica firmas de webhooks](/developers/webhook-signatures)\n- [Inspecciona los envíos](/developers/webhook-deliveries)\n"
+  }
+]

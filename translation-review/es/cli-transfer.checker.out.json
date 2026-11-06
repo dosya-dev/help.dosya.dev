@@ -1,0 +1,60 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Sube y descarga archivos con la CLI de dosya",
+    "summary": "Transfiere un archivo de prueba con espacio de trabajo y rutas explícitos. Entiende la reanudación, la concurrencia y la sobrescritura y verifica los datos descargados.",
+    "verification": "Código revisado el 2026-10-14. Se verificaron opciones, resolución de rutas, filtrado de subidas, reintentos, umbrales multiparte, reanudación con archivos asociados, descarga por segmentos, renovación de URL, confirmaciones de sobrescritura, verificación ETag, JSON y salidas en ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧ y ⟦KEEPTOKENI⟧. Solo se usaron pruebas del repositorio local. No se hizo ninguna solicitud a producción. Corrección de unidades revisada localmente el 22/10/2026 con ⟦KEEPTOKENJ⟧ y ⟦KEEPTOKENK⟧: el umbral multiparte es de 50 × 1024 × 1024 bytes, por lo que ahora se usa MiB. No se hizo ninguna solicitud a producción.",
+    "keyword0": "subir con CLI de dosya",
+    "keyword1": "descargar con CLI de dosya",
+    "keyword2": "subida reanudable de archivos",
+    "keyword3": "transferir archivos por línea de comandos",
+    "keyword4": "subida de archivos",
+    "alt8": "Archivo de ida y vuelta con la CLI de dosya: espacio de trabajo explícito, resultado de subida, ruta de descarga aparte y comparación de tamaño o integridad.",
+    "alt9": "Configuración de dosya en Zapier, independiente de los comandos y la clave de API de la CLI de dosya.",
+    "body0": "Empieza con un archivo no confidencial, un espacio de trabajo explícito y rutas locales de origen y descarga distintas. Una subida correcta crea contenido guardado en dosya. Una descarga con ⟦KEEPTOKENQ⟧ puede sustituir un archivo local. Comprueba la ida y vuelta antes de automatizar los comandos.",
+    "body2": "## Pasos",
+    "body4": "Elige un espacio de trabajo y, si quieres, un ID de carpeta de destino:\n⟦KEEPTOKENL⟧",
+    "body6": "Omite ⟦KEEPTOKENR⟧ para subir a la raíz del espacio de trabajo. Si no hay ⟦KEEPTOKENS⟧ ni valor predeterminado guardado, se detiene con ⟦KEEPTOKENT⟧. Una ruta local ausente produce ⟦KEEPTOKENU⟧. Se rechaza un directorio sin ⟦KEEPTOKENV⟧ en vez de aplanarlo sin avisar.",
+    "body8": "La CLI lee las reglas de subida actuales del espacio de trabajo antes de transferir si ese punto de conexión está disponible. Las extensiones bloqueadas y los archivos mayores del máximo se rechazan localmente con la regla del servidor. Un total mayor que el almacenamiento libre genera un aviso, pero el servidor decide la cuota final. Tanto el rol como la clave deben permitir subir.",
+    "body10": "Los archivos de más de **50 MiB** usan subida multiparte. Se reintentan partes individuales y un archivo asociado ⟦KEEPTOKENW⟧ guarda la sesión reanudable. Repite el comando tras una interrupción: solo se usa si coinciden el tamaño y la hora de modificación, y se borra al completarse. Los archivos menores usan una solicitud de flujo único, con esperas de 1, 3 y 8 segundos ante fallos reintentables.",
+    "body12": "⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧Conserva el archivo original, realiza una subida, descarga con otro nombre y compara antes de ampliar el uso del comando. ⟦KEEPTOKENAU⟧Abrir captura a tamaño completo⟦KEEPTOKENAV⟧.⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧",
+    "body14": "## Obtén el ID del archivo subido",
+    "body16": "En scripts, usa JSON en vez de analizar el texto de progreso:\n⟦KEEPTOKENM⟧",
+    "body18": "La respuesta de un archivo contiene ⟦KEEPTOKENX⟧ y ⟦KEEPTOKENY⟧. Conserva ⟦KEEPTOKENZ⟧ solo si necesitas sus metadatos. No contiene la clave de API. Para subir expresamente un sustituto como versión nueva, usa ⟦KEEPTOKENAA⟧ con el ID o la ruta de un archivo existente:\n⟦KEEPTOKENN⟧",
+    "body20": "Subir una versión cambia la versión actual del archivo guardado. Conserva el origen local hasta que aparezca la nueva en dosya. No uses ⟦KEEPTOKENAB⟧ para crear un archivo aparte.",
+    "body22": "## Descarga a otra ruta local",
+    "body24": "Indica el archivo por el ID devuelto o una ruta relativa al espacio de trabajo:\n⟦KEEPTOKENO⟧",
+    "body26": "Si ⟦KEEPTOKENAC⟧ indica un directorio, se usa dentro el nombre del servidor. Sin esa opción, se usa el directorio actual. Si ya existe el destino, un terminal interactivo pide confirmación. En JSON o sin interacción, se detiene con ⟦KEEPTOKENAD⟧ ⟦KEEPTOKENAE⟧ sustituye esa ruta local sin otra confirmación.",
+    "body28": "Las descargas usan una conexión con archivos pequeños y hasta **8 conexiones paralelas por defecto** con los grandes. ⟦KEEPTOKENAF⟧ admite 1–16. Las descargas segmentadas interrumpidas guardan ⟦KEEPTOKENAG⟧. Repite el comando con el mismo archivo y ruta para continuar los rangos completados. Las URL temporales caducadas se renuevan hasta tres veces.",
+    "body30": "Tras transferir, la CLI comprueba el contenido guardado con un ETag de origen reconocido: MD5 normal o el compuesto multiparte de dosya. Omite formatos desconocidos en vez de adivinarlos. ⟦KEEPTOKENAH⟧ desactiva la comprobación: resérvalo para una incompatibilidad diagnosticada. El tamaño por sí solo no detecta todos los casos de corrupción.",
+    "body32": "⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧La CLI usa su propia clave de API con REST habilitado. Los controles de invitación y configuración de Zapier no configuran transferencias del terminal. ⟦KEEPTOKENBD⟧Abrir captura a tamaño completo⟦KEEPTOKENBE⟧.⟦KEEPTOKENBF⟧⟦KEEPTOKENBG⟧",
+    "body34": "## Transfiere carpetas y varios archivos",
+    "body36": "Sube un directorio con ⟦KEEPTOKENAI⟧. Por defecto, dosya crea una carpeta superior con su nombre local. Añade ⟦KEEPTOKENAJ⟧ para colocar solo su contenido en el destino elegido:\n⟦KEEPTOKENP⟧",
+    "body38": "La concurrencia de subida predeterminada es 3, con un máximo de 16, y se reduce si el espacio de trabajo permite menos subidas simultáneas. Para descargar una carpeta remota, sigue el proceso recursivo específico. Para varios archivos concretos en un archivo comprimido, usa ⟦KEEPTOKENAK⟧.",
+    "body40": "## Resultado esperado",
+    "body42": "La subida devuelve un ID de archivo concreto en el espacio de trabajo y la carpeta previstos. Descargar ese ID a otra ruta local acaba sin ambigüedad de sobrescritura. ⟦KEEPTOKENAL⟧ o la comprobación de integridad confirma que los datos recibidos coinciden con el origen.",
+    "body44": "## Guías relacionadas",
+    "body46": "- [Elige el espacio de trabajo correcto de la CLI](⟦KEEPTOKENBH⟧)\n- [Descarga toda una rama de carpetas](⟦KEEPTOKENBI⟧)\n- [Sube archivos desde la web](⟦KEEPTOKENBJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed significa código revisado, no origen de importación."
+    },
+    "body0": {
+      "term": "Replace se refiere a sustituir un archivo local, no al botón Reemplazar del editor."
+    },
+    "body36": {
+      "term": "Sube es el imperativo de subir. Place significa colocar contenido en un destino, no una plaza familiar."
+    },
+    "body38": {
+      "term": "Remote folder es una carpeta de Dosya en el servidor, no una conexión remota de rclone."
+    },
+    "title": {
+      "term": "Sube is the tú imperative of fixed subir, as required for help titles."
+    },
+    "body46": {
+      "term": "Sube is the tú imperative of fixed subir in the related web upload guide title."
+    }
+  }
+}

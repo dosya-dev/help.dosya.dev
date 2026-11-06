@@ -1,0 +1,11 @@
+# Brazilian Portuguese Help
+
+Translate every current English Help article directly into Brazilian Portuguese using `.claude/skills/dosya-translate`, plus the complete Help interface. The user selected Portuguese (Brazil, pt-BR). Scope is 787 articles and 285 interface strings; another language is not an intermediate translation source.
+
+Reuse the established article-by-article drafting and independent review workflow. English remains default. Internal Help locale and canonical URL prefix are `pt-br` / `/pt-br`; glossary, app catalogs, checker target and HTML/hreflang language tag are `pt-BR`. Open Graph uses `pt_BR`. Regional vocabulary and register follow the existing approved pt-BR voice guide (você, third-person instructions).
+
+The existing published English, Turkish, German, French and Spanish content, canonical app catalogs and release approvals are protected. Work is isolated on `feat/help-portuguese`, based on production `5b7a6a632`. Unrelated production checkout edits are outside scope. Portuguese drafts are available in development but excluded from production HTML, public navigation, search, sitemap, discovery and immutable published history. Native human approval and publication remain separate. No deployment, database/API writes, push or merge is requested.
+
+The skill requires all four guidance inputs for every batch; fixed scoped terms and real platform UI labels; independent source-blind fluency and whole-article bilingual fidelity passes accepting identical final text; every correction re-reviewed; checker errors and unexplained warnings resolved; first-language native reviewer packets. Code, protocol literals, URLs, placeholders, dimensions and assets stay exact; embedded image alternatives agree with their separately reviewed fields. English source/UI discrepancies are documented separately.
+
+The chosen approach extends existing locale support and contextual translation tooling. It avoids a new translation service or runtime machine translation. Infrastructure and copy work have exclusive file ownership; independent flow/category translation batches may run in parallel under the user's established multi-agent workflow. Glossary additions use a lock. Reviewers never receive English during fluency review, including inherited controller history.

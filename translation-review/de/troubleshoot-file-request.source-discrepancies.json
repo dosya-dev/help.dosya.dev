@@ -1,0 +1,49 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The older public-upload troubleshooting guide retains manual staging and cancellation claims after automatic-start behavior changed.",
+  "entries": [
+    {
+      "keys": [
+        "alt10",
+        "body10",
+        "body16",
+        "body38"
+      ],
+      "sourceClaim": "The page enables Upload N files; the accepted file remains staged; Cancel all leaves a staged item available to send again.",
+      "currentImplementation": "addFiles starts accepted rows automatically. The renderer has no final Upload N files control. Cancellation removes active rows and Cancel all removes waiting rows; re-add only after checking server receipt/history. Earlier staged/ready captures do not document the current controls.",
+      "evidence": [
+        {
+          "file": "src/pages/upload-request/[token].astro",
+          "symbol": "addFiles/start/render and Cancel all handler"
+        },
+        {
+          "file": "apps/help/src/content/articles/request-upload.md",
+          "symbol": "2026-10-22 automatic-upload correction and no separate Upload button"
+        },
+        {
+          "file": "apps/help/src/content/articles/request-uploader-stage-files.md",
+          "symbol": "Cancellation removes active rows and Cancel all removes waiting rows"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "body0"
+      ],
+      "sourceClaim": "A retry only helps after a connection failure.",
+      "currentImplementation": "Retry can also be appropriate after transient service/storage failure recovers, provided the receipt/history confirms the file was not already received. The failed-submission source describes this recovery.",
+      "evidence": [
+        {
+          "file": "apps/help/src/content/articles/request-failed-submission.md",
+          "symbol": "Failed to finalize upload in storage / Failed to record file require a new attempt after service recovery"
+        },
+        {
+          "file": "src/pages/upload-request/[token].astro",
+          "symbol": "failed rows expose Retry after different upload errors"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales with automatic-start controls and cancellation behavior, and replace or remove obsolete staged-state captures. German preserves source fidelity and remains unpublished."
+}

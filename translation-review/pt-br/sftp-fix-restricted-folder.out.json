@@ -1,0 +1,50 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Corrigir acesso SFTP a uma pasta restrita",
+    "summary": "Diagnostique uma restrição de caminho SFTP, distinga vínculos a espaço de trabalho de restrições de pasta incompatíveis e restaure o acesso sem ampliar a chave de novo.",
+    "verification": "Código revisado localmente em 2026-10-14 contra {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} e {keep00005}. Nenhuma restrição de produção foi alterada.",
+    "keyword0": "SFTP corrigir pasta restrita",
+    "keyword1": "detalhes de confiabilidade da conexão SFTP",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Fluxo de quatro etapas: inspecionar restrições da chave, identificar uma pasta de acesso restrito incompatível, criar uma chave SFTP vinculada ao espaço de trabalho e testar o caminho pretendido.",
+    "alt8": "Visão geral SFTP do dosya com Get API Key e etapas de conexão na porta 2222 usadas após substituir uma credencial incompatível.",
+    "body0": "O SFTP não implementa credenciais do dosya restritas a uma pasta. Uma chave vinculada a uma pasta é recusada de propósito na autenticação, pois este gateway não consegue impor esse limite. O SFTP respeita o vínculo a um espaço de trabalho, a participação atual nele, a decisão {keep00006} da função e suas permissões comuns de arquivo.",
+    "body2": "{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}Fluxo de quatro etapas: inspecionar restrições da chave, identificar uma pasta de acesso restrito incompatível, criar uma chave SFTP vinculada ao espaço de trabalho e testar o caminho pretendido. {keep00019}Abrir captura de tela em tamanho original{keep00020}.{keep00021}{keep00022}",
+    "body4": "Essa distinção evita uma solução perigosa: remover todas as restrições para conseguir login exporia mais espaços de trabalho do que a tarefa exige. Substitua só a parte incompatível da credencial. Mantenha protocolo SFTP selecionado, validade, horários ativos, escopo e alcance por espaço de trabalho tão restritos quanto possível.",
+    "body6": "## Etapas",
+    "body8": "1. Abra {keep00034}, encontre a credencial do cliente que falha e expanda sua configuração. Registre {keep00035}, {keep00036}, {keep00037}, validade, horários ativos e prefixo da chave, sem expor o segredo.\n2. Se {keep00038} indicar uma pasta, pare de tentar essa chave no SFTP. O formulário de criação informa que uma chave restrita a uma pasta funciona em WebDAV ou no gateway S3. O SFTP a recusa, em vez de ignorar silenciosamente a pasta de acesso restrito.\n3. Crie uma chave substituta para o mesmo cliente. Inclua **SFTP**, vincule-a ao {keep00039} necessário, deixe {keep00040} sem definir e o campo {keep00041} vazio, pois o gateway não encaminha o endereço original do cliente.\n4. Escolha **Somente leitura** para listar e baixar ou {keep00042} para gravar. Salve o segredo exibido só uma vez. Confirme que a função do usuário nesse espaço de trabalho permite SFTP e a ação de arquivo pretendida.\n5. Troque a senha no cliente, mantendo {keep00007}, porta {keep00008} e email exato da conta. Conecte-se em {keep00009}, onde o servidor lista raízes de espaços de trabalho permitidos, não uma pasta de acesso restrito.\n6. Entre no espaço de trabalho vinculado e liste a pasta de destino. Teste uma operação de leitura conhecida ou uma gravação descartável não vazia. Após o sucesso, revogue a chave antiga incompatível para impedir seu reuso em WebDAV ou S3.",
+    "body10": "{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}Visão geral SFTP do dosya com Get API Key e etapas de conexão na porta 2222 usadas após substituir uma credencial incompatível. {keep00028}Abrir captura de tela em tamanho original{keep00029}.{keep00030}{keep00031}",
+    "body12": "{keep00043} num caminho de espaço de trabalho significa que a função ou a chave não pode usar esse espaço. **No such file or directory** indica que a árvore visível não tem o segmento informado. Nomes e slugs dos espaços diferenciam maiúsculas e minúsculas no caminho. Mover ou renomear uma pasta em outro local pode invalidar um favorito antigo do cliente, mesmo com a chave correta.",
+    "body14": "Uma substituição bem-sucedida restringe o acesso ao espaço de trabalho escolhido, não a uma subpasta. Se precisar impor um limite por pasta, use WebDAV com a pasta de acesso restrito. O SFTP não oferece esse limite.",
+    "body16": "## Resultado esperado",
+    "body18": "A chave substituta se autentica por SFTP, {keep00010} expõe só os espaços de trabalho permitidos e o caminho pretendido funciona nesse espaço. A credencial SFTP não tem pasta de acesso restrito incompatível nem lista de IPs permitidos.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Conectar um cliente SFTP]({keep00032})\n- [Resolver problemas de SFTP]({keep00033})\n"
+  },
+  "terms": [
+    {
+      "en": "bookmark (SFTP client path)",
+      "pt-BR": "favorito",
+      "pos": "noun m",
+      "where": "Saved client-side SFTP directory path, invalidated if a remote folder is moved/renamed; distinct reader marker or D1 session bookmark",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is código revisado with exact files/date, not import origem or attribution fonte."
+    },
+    "body0": {
+      "term": "Workspace pin is vínculo a espaço de trabalho, a credential reach restriction, not a map pin marcador."
+    },
+    "body8": {
+      "term": "Pin is the verb vincule setting the credential workspace restriction, not a map pin marcador."
+    },
+    "body12": {
+      "term": "Bookmark is the scoped saved SFTP-client path favorito, not an ebook reader marker or D1 session bookmark. Folder move/rename invalidation despite correct key remains explicit."
+    }
+  }
+}

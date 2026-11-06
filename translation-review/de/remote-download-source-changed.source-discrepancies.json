@@ -1,0 +1,31 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "A source-changed terminal error does not guarantee complete temporary-object cleanup.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Dosya cleans up the partial object.",
+      "currentImplementation": "TerminalJobError(source_changed) reaches failJob then cleanupR2. abortMultipart and orphan-object deletion deliberately swallow teardown errors. The valid promise is no registered or visible partial file, while teardown is best-effort.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/remote-download/durable-object.ts",
+          "symbols": [
+            "processNextRangePart",
+            "handleFailure",
+            "failJob",
+            "cleanupR2",
+            "abortMultipart"
+          ]
+        },
+        {
+          "file": "apps/api/src/lib/remote-download/chunks.ts",
+          "symbol": "readFixedParts"
+        }
+      ],
+      "resolution": "Qualify English cleanup wording and affected locales together. Preserve no mixed-revision file and no registered partial-file behavior without promising every storage cleanup call succeeded. German preserves the current source."
+    }
+  ]
+}

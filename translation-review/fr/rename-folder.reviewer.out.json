@@ -1,0 +1,42 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Renommer un dossier sans perdre son contenu",
+    "summary": "Renommez un dossier dosya sans déplacer ni réimporter son contenu. Respectez les limites de nom et résolvez les conflits de nom ou d’autorisation.",
+    "verification": "Vérification locale de apps/web/src/pages/files.tsx, apps/mobile/src/files/mutations.ts, apps/desktop/src/renderer/pages/FileBrowserPage.tsx, apps/api/src/pages/api/folders/[id]/rename.ts, packages/shared/src/validation/policy.ts et des tests de conflits de renommage. Le fonctionnement en production n’a pas été testé lors de cette mise à jour de la documentation.",
+    "keyword0": "renommer un dossier",
+    "keyword1": "gestion des dossiers",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Boîte de renommage dosya : changement du nom d’un dossier sans modifier son parent ni son arborescence.",
+    "alt8": "Arborescence dosya montrant le dossier renommé sous le même parent.",
+    "body0": "Renommer change le nom d’un dossier sous son parent actuel. Son identifiant, ses descendants, les octets de ses fichiers et le stockage utilisé dans l’espace de travail restent identiques.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rename-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rename-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rename-folder-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rename-folder-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rename-folder-workflow-map-2026-10-14.webp\" alt=\"Boîte de renommage dosya : changement du nom d’un dossier sans modifier son parent ni son arborescence.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Le renommage inscrit un nouveau nom dans le même enregistrement de dossier et actualise les listes fondées sur le chemin de son parent. <a class=\"workflow-map-full\" href=\"/screenshots/rename-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rename-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rename-folder-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Avant de commencer",
+    "body6": "- Le rôle actuel doit inclure `rename_folders`. Sans ce droit, les applications web, mobile et sur ordinateur masquent **Renommer**.\n- Un nom de dossier est un segment de chemin de 1 à 100 caractères après retrait des espaces aux extrémités. `/`, `\\`, les caractères de contrôle, `.` et `..` sont interdits.\n- Vérifiez qu’aucun dossier actif de même nom n’existe sous le parent actuel. Le serveur refuse les conflits au lieu de fusionner les dossiers.\n- Un dossier dans une sauvegarde WordPress verrouillée ou contenant une relation de sauvegarde protégée ne peut être renommé tant que le verrou de sauvegarde ne le permet pas.",
+    "body8": "## Étapes",
+    "body10": "1. Ouvrez le menu contextuel ou d’actions du dossier et choisissez **Renommer**.\n2. Dans la boîte **Renommer**, remplacez le nom. Ne saisissez pas de chemin imbriqué. Pour changer de parent, utilisez **Déplacer vers…**.\n3. Cliquez sur **Renommer** ou appuyez sur Entrée.\n4. Attendez **Renommé** ou **Le dossier a été renommé.**\n5. Actualisez le parent actuel et ouvrez le dossier renommé.\n6. Examinez son fil d’Ariane et un fichier imbriqué pour vérifier que l’arborescence reste accessible.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/move-file-picker-2026-10-12.webp\"><img src=\"/screenshots/move-file-picker-2026-10-12.webp\" alt=\"Arborescence dosya montrant le dossier renommé sous le même parent.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Le dossier renommé reste au même niveau de l’arborescence. Seul son segment de chemin change pour la synchronisation et les clients de protocoles. <a href=\"/screenshots/move-file-picker-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body14": "## Résultat attendu",
+    "body16": "Le même identifiant de dossier apparaît sous le même parent avec le nouveau nom. Les sous-dossiers et fichiers ne sont pas réécrits. Le partage par identifiant reste lié au même dossier. L’ancien chemin doit être actualisé pour WebDAV, S3, la synchronisation sur ordinateur ou les signets locaux qui l’utilisent.",
+    "body18": "## Dépannage",
+    "body20": "- **« Saisissez un nom »** Saisissez au moins un caractère autre qu’une espace.\n- **« Le nom dépasse 100 caractères. »** Raccourcissez le nom du dossier. La limite s’applique après retrait des espaces aux extrémités.\n- **« Le nom contient des caractères non valides »** Retirez les séparateurs, les caractères de contrôle ou les valeurs `.` ou `..` occupant tout le nom.\n- **« A folder with this name already exists in this folder. »** Choisissez un nom unique parmi les dossiers du même parent. Le refus laisse le nom et le contenu d’origine inchangés.\n- **« You don’t have permission to rename folders. »** Demandez le droit `rename_folders` à un administrateur de l’espace de travail.\n- **L’ancien nom reste affiché sur un autre appareil.** Actualisez le dossier ou attendez le prochain état de synchronisation du client. Ne créez pas un second dossier tant que la liste affichée est périmée.",
+    "body22": "## Guides associés",
+    "body24": "- [Organiser les fichiers](/files/organize-files)\n- [Déplacer et renommer des fichiers](/files/move-and-rename)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "term": "Octets désigne les données des fichiers stockés, sans unité abrégée octet (o)."
+    },
+    "body10": {
+      "free": "Le dossier a été renommé. reprend files.feedback.theRenametargettypeHasBeenRenamed, où le type est dossier. Les deux contrôles de succès sont du même catalogue web."
+    },
+    "body16": {
+      "term": "Les signets locaux concernent des chemins de fichiers, avec la même traduction nominale signet. Synchronisation traduit sync."
+    },
+    "body20": {
+      "free": "Les trois refus de nom suivent les clés françaises common.error.nameIsRequired, nameTooLongMaxMax et nameContainsInvalidCharacters. Les refus de collision et de permission sans équivalent au catalogue restent les citations anglaises fournies, ponctuation comprise."
+    }
+  }
+}

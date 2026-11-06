@@ -1,0 +1,56 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Ordner mit einem Passwort sperren",
+    "summary": "Setzen Sie ein Ordnerpasswort mit mindestens acht Zeichen. Prüfen Sie geerbte Zugriffsgrenzen und die persönliche Entsperrfreigabe für eine Stunde, ohne das Geheimnis weiterzugeben.",
+    "verification": "Am 2026-10-14 Quellcode anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010} und {keep00011} geprüft. Bestätigt: Bezeichnungen, acht Zeichen Mindestlänge nach dem Entfernen äußerer Leerzeichen, lock_files-Berechtigung, getrennte Isolat- und dauerhafte Anfragelimits, geerbte vollständige Sperren, einstündiges Betrachtertoken sowie Freigabe- und Synchronisierungsfolgen. Nur lokaler Quellcode und gezielte Tests. Kein Ordner im Produktivbetrieb gesperrt.",
+    "keyword0": "Ordner sperren",
+    "keyword1": "Datei- und Ordnerschutz",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "keyword4": "Dateiverwaltung",
+    "alt8": "Ordnerpasswort in dosya: Menü Lock, Modus Password, mindestens acht Zeichen und persönliche Entsperrfreigabe für eine Stunde.",
+    "alt9": "dosya-Dialog Lock folder mit Unlocked, View only, Password und Feldern zur Passworteingabe.",
+    "body0": "Ein Ordnerpasswort schützt Ordner und Unterelemente vor Mitgliedern, die diesen übergeordneten Ordner nicht entsperrt haben. Workspace-Mitgliedschaft, Rollenberechtigungen, Ordnerbeschränkung und Verbergung gelten weiter. Das Passwort schafft weder Mitgliedschaft noch fehlende Rollenberechtigungen.",
+    "body2": "{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Wenden Sie {keep00042} auf einen bekannten Ordner an. Prüfen Sie den blockierten Zugriff und die persönliche einstündige Entsperrfreigabe, bevor Sie sich auf diese Grenze verlassen. {keep00027}Screenshot in voller Größe öffnen{keep00028}.{keep00029}{keep00030}",
+    "body4": "## Schritte",
+    "body6": "1. Klicken Sie unter {keep00043} mit der rechten Maustaste auf den Zielordner und wählen Sie {keep00044}. Das Menü erscheint nur, wenn die Liste eine Sperrberechtigung Ihrer Rolle meldet. Die API verlangt **Dateien und Ordner sperren** und meldet sonst {keep00012}.\n2. Prüfen Sie die Ordnerkennzeichnung unter {keep00045} mit dem Namen, der Dateianzahl und der bekannten Gesamtgröße. Bei bestehender Sperre erscheint {keep00046} oder das Mitglied samt relativer Zeit der Einrichtung.\n3. Wählen Sie {keep00047}. Die Beschreibung nennt diese Folgen: Öffnen nur mit Passwort, keine neuen Inhalte im gesperrten Ordner, blockierte Freigabelinks zu Inhalten und eine Stunde Zugriff nach Entsperren.\n4. Das Passwort muss nach dem Entfernen führender und nachgestellter Leerzeichen mindestens acht Zeichen haben. Innere Leerzeichen zählen mit. Der Client zeigt **Verwenden Sie mindestens 8 Zeichen.** Die API lehnt kürzere bereinigte Werte mit {keep00013} ab.\n5. Speichern Sie das Sperrpasswort in einem zugelassenen Passwortmanager und wählen Sie {keep00048}. Bei Erfolg erscheint {keep00049} mit dem Hinweis, dass der Ordner zum Öffnen nun ein Passwort benötigt.\n6. Verlassen und öffnen Sie den Ordner erneut. Es erscheinen **„_Ordner_“ ist gesperrt** oder {keep00050}, das Feld {keep00051}, {keep00052} und {keep00053}.\n7. Geben Sie das richtige Passwort ein. Dieses Mitglied erhält ein persönliches Zugriffstoken für 3.600 Sekunden. Prüfen Sie den Zugriff eines zweiten Mitglieds gesondert. Das Token einer anderen Person öffnet ihm den Ordner nicht.",
+    "body8": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}Derselbe Dialog bietet {keep00054} zum Durchsuchen und Ansehen ohne Downloads sowie {keep00055} zum Aufheben der Sperre. {keep00036}Screenshot in voller Größe öffnen{keep00037}.{keep00038}{keep00039}",
+    "body10": "Eine vollständige Ordnersperre gilt für alle Unterordner. Bis die anfragende Person den gesperrten übergeordneten Ordner entsperrt, werden gewöhnliche Dateizugriffe, Metadatenaktionen, Verschieben, Löschen und neue Inhalte im Unterbaum geprüft. Aktuelle Synchronisierungsabbilder lassen sowohl passwortgesperrte Unterbäume als auch solche mit reinem Ansichtszugriff aus. Öffentliche Freigaben nutzen das persönliche Entsperrtoken eines Mitglieds weder beim Erstellen noch beim Zugriff. Links zu geschützten Unterelementen bleiben daher blockiert, solange die übergeordnete Passwortsperre besteht.",
+    "body12": "Mit der Berechtigung **Dateien und Ordner sperren** dürfen Mitglieder den Schutz im Sperrdialog ohne bisheriges Passwort ändern. Erneutes Wählen von {keep00056} bei bestehender Passwortsperre erfordert {keep00057} und {keep00058}. Der neue Wert ersetzt den alten. {keep00059} setzt den gespeicherten Modus auf {keep00060}. Das ist eine andere Aktion als die Passworteingabe für temporären Zugriff.",
+    "body14": "Der Entsperr-Endpunkt begrenzt zuerst je Worker-Isolat Anfragen für denselben Ordner und dieselbe IP auf fünf in 900 Sekunden. Diese einfache Schicht kann {keep00014} mit HTTP 429 und dem Header {keep00015} zurückgeben. Ihre Zähler gelten nicht über mehrere Isolate hinweg und sind vom folgenden gespeicherten Sperrzähler getrennt.",
+    "body16": "Jedes falsche Passwort erhöht zusätzlich den gespeicherten Ordner-Fehlversuchszähler, unabhängig von IP-Adresse und Zeit zwischen Versuchen. Das fünfte falsche Passwort setzt eine Sperre von 900 Sekunden. Die Antwort auf diesen Versuch lautet noch {keep00016}. Spätere Anfragen, die diese gespeicherte Prüfung erreichen, erhalten {keep00017} Ein richtiges Passwort, ein Passwortwechsel oder das Aufheben der Sperre setzt den Zähler zurück. {keep00018} kann auch bedeuten, dass der Ordner außerhalb Ihres zugewiesenen Unterbaums liegt oder vor Ihnen verborgen ist.",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Der Ordner behält den Modus {keep00061}. Mitglieder ohne gültige Entsperrfreigabe gelangen nicht in seinen Unterbaum. Ein richtiges Passwort öffnet ihn nur für das anfragende Mitglied für eine Stunde. Aufheben oder Ersetzen der Sperre bleibt eine eigene ausdrückliche Aktion.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Dateien sperren und verbergen]({keep00040})\n- [Workspace-Richtlinien]({keep00041})"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "catalog": "Lock files names the lock_files role permission. Its actual settings/role-create catalog label is Dateien und Ordner sperren. The dynamic lock title lowercases ordner and includes its catalog question mark.",
+      "decimal": "German 3.600 is thousands notation for the unchanged 3,600-second token lifetime, not a decimal quantity."
+    },
+    "body12": {
+      "catalog": "Lock files denotes lock_files, whose actual German role permission label is Dateien und Ordner sperren."
+    },
+    "alt8": {
+      "term": "Personal/member-specific unlock is rendered as persönlich, retaining the one-member-only scope."
+    },
+    "alt9": {
+      "term": "The screenshot contains the English Lock folder label; its alt does not claim localized controls. Lock is part of the English screenshot control Lock file/Lock folder, retained to identify the shown UI. View only is the English mode visible in the screenshot, retained in its alt/caption; actual German controls elsewhere use Nur ansehen."
+    },
+    "body2": {
+      "term": "Personal/member-specific unlock is rendered as persönlich, retaining the one-member-only scope."
+    },
+    "body10": {
+      "term": "View means a UI view or view-only prose (Ansicht/Ansichtszugriff), not a role permission or share-link Aufruf; exact catalog Nur ansehen is preserved in controls. Viewer means the requesting file viewer/client or person (Vorschau/anfragende Person), not the workspace Betrachter role."
+    },
+    "body14": {
+      "term": "Counters not shared across isolates means counters do not apply across them, not the Freigaben navigation."
+    },
+    "body20": {
+      "term": "The specific credential here is a password, rendered precisely as Passwort, not a new broad credential type."
+    }
+  }
+}

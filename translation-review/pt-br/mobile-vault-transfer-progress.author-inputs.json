@@ -1,0 +1,53 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "b14beb08b1dfe53acdbe22843966bec6086a29e88955cb4c8f42441f40fe1c40",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 18,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/mobile-vault-transfer-progress.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/mobile-vault-transfer-progress.json",
+  "catalogsRead": [
+    "packages/i18n/mobile/en.catalog.json",
+    "packages/i18n/mobile/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/mobile/src/vault/ui/TransferBar.tsx",
+    "apps/mobile/src/vault/store.ts:416–534,270–281",
+    "apps/mobile/app/(tabs)/vault/space/[id]/[folderId].tsx:79–122",
+    "apps/mobile/app/(tabs)/vault/file.tsx:130–156",
+    "apps/mobile/src/vault/fileSource.ts"
+  ],
+  "catalogDecisions": [
+    "Actual Repetir/Dispensar and complete error templates verified.",
+    "Immutable inline-code example _done_ of _total_ stays exact even though actual BR common.label.sentOfTotal is {sent} de {total}.",
+    "No new terms."
+  ],
+  "sourceIssues": [
+    {
+      "field": "body0",
+      "issue": "Canonical calls progress bytes written for all transfers. Upload done actually increments on local source.read before upload commit, so it does not prove remote bytes written. Kept canonical wording.",
+      "evidence": [
+        "apps/mobile/src/vault/store.ts:444–452 tracked.read increments done and publishes progress after source.read; engine.uploadFile is awaited later at455.",
+        "apps/mobile/src/vault/ui/TransferBar.tsx:31–32 displays tr.done/tr.total."
+      ],
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "field": "body8",
+      "issue": "Canonical download failure step asks Dismiss before returning to folder. On file viewer failure, failed||error renders StageMessage with Back only, hiding TransferBar/Dismiss. Dismiss remains available after returning to folder where all transfers render. Canonical order retained.",
+      "evidence": [
+        "apps/mobile/app/(tabs)/vault/file.tsx:130–142 error branch StageMessage actions only common.back.",
+        "apps/mobile/app/(tabs)/vault/file.tsx:146–156 TransferBar is only the non-error loading branch.",
+        "apps/mobile/app/(tabs)/vault/space/[id]/[folderId].tsx:191–195 TransferBar renders all transfers."
+      ],
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ]
+}

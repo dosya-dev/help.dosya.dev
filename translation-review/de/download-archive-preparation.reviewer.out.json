@@ -1,0 +1,55 @@
+{
+  "target": "de",
+  "results": {
+    "title": "ZIP-Download als Datenstrom starten",
+    "summary": "Starten Sie in Dateien einen ZIP-Datenstrom. Geben Sie dem Browser Zeit, den Download anzunehmen, und prüfen Sie dessen Beginn, ohne doppelte Archivanfragen auszulösen.",
+    "verification": "Quelltext am 2026-10-15 lokal geprüft. Produktivverhalten für diese Revision nicht erprobt. Geprüfte Quellen: apps/web/src/pages/files.tsx; apps/web/src/lib/archive-download.ts; apps/api/src/pages/api/files/download-archive.ts; apps/api/src/lib/archive-stream.ts. Gezielte Quellprüfung am 2026-10-23: apps/api/src/pages/api/files/download-archive.ts, apps/api/src/lib/archive-entries.ts und apps/api/src/lib/workspace-do/repo/gates.ts geprüft. ZIP berücksichtigt persönliche Freigaben übergeordneter Ordner, schließt aber Dateien mit eigenem view_only/full_lock-Modus immer aus. Das Entsperren einer Dateivorschau ändert diesen gespeicherten Modus nicht. Ursprünglicher Prüftermin des vollständigen Artikels beibehalten; kein produktiver Download.",
+    "keyword0": "Download-Archiv vorbereiten",
+    "keyword1": "Download-Vorbereitung und Prüfung",
+    "keyword2": "Dosya-Hilfe",
+    "keyword3": "Datei hochladen",
+    "alt7": "Ablaufkarte mit vier Schritten zum Archivstart: Download ZIP, direkte Streaming-Antwort, dosya-download.zip im Browser und abschließende ZIP-Prüfung.",
+    "alt8": "Dosya-Liste Files mit zwei ausgewählten Zeilen und Download ZIP in der Auswahlleiste.",
+    "body0": "Dosya erstellt keinen Archivauftrag mit separater Anzeige nach Fertigstellung. **ZIP herunterladen** führt den Browser zu einer Archivantwort als Datenstrom. Im Bereich Dateien erscheint sofort **Download gestartet** mit **Ihr ZIP-Archiv wird vom Browser vorbereitet.** Lassen Sie den neuen Archiv-Tab oder Browser-Download aktiv, während der Datenstrom startet.",
+    "body2": "Eine Anfrage darf höchstens 10.000 Dateien und 5 GiB Quelldaten umfassen. Das Archiv heißt `dosya-download.zip`. Sie benötigen Zugriff auf Dateien und die Berechtigung `download_files`. Bei einer Rolle ohne diese Berechtigung erscheint **You don't have download permission**.",
+    "body4": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14.webp\" alt=\"Ablaufkarte mit vier Schritten zum Archivstart: Download ZIP, direkte Streaming-Antwort, dosya-download.zip im Browser und abschließende ZIP-Prüfung.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Prüfen Sie <strong>Download ZIP</strong>, starten Sie einen direkten Datenstrom, prüfen Sie <code>dosya-download.zip</code> im Browser und die Namen auf oberster Ebene im Archiv. <a class=\"workflow-map-full\" href=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/download-archive-preparation-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body6": "## Schritte",
+    "body8": "1. Öffnen Sie **Dateien** im Workspace mit den Quelldateien und prüfen Sie, ob für Ihre Rolle Download-Aktionen verfügbar sind.\n2. Wählen Sie die benötigten Dateien oder Ordner. Die Auswahlleiste zeigt die Anzahl und **ZIP herunterladen**.\n3. Wählen Sie einmal **ZIP herunterladen**. Für ein Archiv öffnet Dosya den Streaming-Endpunkt in einem neuen Tab und zeigt **Download gestartet**.\n4. Lassen Sie Tab oder Browser-Übertragung offen, während der Server die Ordner durchläuft und den ZIP-Datenstrom startet. Es gibt keine Dosya-Fortschrittskarte, auf die Sie warten müssten.\n5. Suchen Sie `dosya-download.zip` in der Download-Liste des Browsers. Eine sichtbare JSON-Fehlerseite bedeutet, dass das Archiv vor dem Download abgelehnt wurde.\n6. Öffnen Sie nach Abschluss das ZIP und vergleichen Sie die Namen auf dessen oberster Ebene mit der Auswahl, bevor Sie Originale löschen oder verschieben.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/download-multi-select-2026-10-12.webp\"><img src=\"/screenshots/download-multi-select-2026-10-12.webp\" alt=\"Dosya-Liste Files mit zwei ausgewählten Zeilen und Download ZIP in der Auswahlleiste.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Auswahlleiste in Files zeigt die genaue Aktion <strong>Download ZIP</strong> für ein gemeinsames Archiv. <a href=\"/screenshots/download-multi-select-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Der Browser startet einen Download namens `dosya-download.zip`. Dosya erfasst die Archivübertragung vor dem Streaming. Die Originaldateien und -ordner bleiben unverändert.",
+    "body16": "Meldet der neue Tab **Too many files to archive at once (max 10000)** oder **Archive too large (max 5 GiB)**, verkleinern Sie Ordner oder Auswahl und starten Sie getrennte Archive. **This folder is empty - there's nothing to download** bedeutet, dass der Ordner keine herunterladbaren Dateien enthält. Das neutrale **No items found** kann auch heißen, dass alle Kandidaten verborgen oder gesperrt sind. Prüfen Sie in Dateien Sichtbarkeit, eigene Dateisperren und übergeordnete Ordner. Das Entsperren eines zulässigen passwortgesperrten übergeordneten Ordners kann helfen. Der eigene Modus **Passwort** oder **Nur ansehen** einer Datei muss für die Aufnahme ins ZIP von einer berechtigten verwaltenden Person gezielt entfernt werden. Wenn Sie nur die Dateivorschau entsperren, wird die Datei nicht ins Archiv aufgenommen.",
+    "body18": "## Verwandte Anleitungen",
+    "body20": "- [Dateien und Ordner für einen Archivdownload wählen](/uploading/download-files)\n- [Heruntergeladenes Dosya-ZIP-Archiv prüfen](/uploading/verify-downloaded-archive)\n"
+  },
+  "terms": [
+    {
+      "en": "streamed ZIP archive",
+      "de": "ZIP-Datenstrom",
+      "pos": "noun m",
+      "where": "help: ZIP bytes streamed directly to the browser without a stored archive job",
+      "rejected": []
+    },
+    {
+      "en": "archive request",
+      "de": "Archivanfrage",
+      "pos": "noun f",
+      "where": "help: one request for a streamed archive subject to file-count and source-size limits",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "„duplicate requests“ sind doppelte Anfragen, keine Datei-Duplikate."
+    },
+    "verification": {
+      "term": "view_only/full_lock sind unveränderte technische Modusnamen; „view“ ist hier keine Ansehen-Schaltfläche."
+    },
+    "body2": {
+      "decimal": "10.000 ist die deutsche Tausendergruppierung der unveränderten Dateigrenze 10000."
+    },
+    "body8": {
+      "term": "„Leave … open“ bedeutet offen lassen, keine Aktion zum Verlassen eines Workspaces."
+    }
+  }
+}

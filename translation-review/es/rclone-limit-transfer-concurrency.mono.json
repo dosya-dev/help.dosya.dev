@@ -1,0 +1,102 @@
+{
+  "title": {
+    "text": "Limita las transferencias simultáneas de rclone",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Reduce archivos y flujos de descarga paralelos de rclone, prueba una copia WebDAV controlada y usa los datos de Retry-After para elegir una concurrencia estable.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Código revisado en local el 14/10/2026: apps/help/src/content/articles/rclone-copy.md, apps/help/src/content/articles/rclone-download.md, apps/api/src/pages/webdav/[...path].usage-placement.unit.test.ts y apps/api/src/lib/webdav/methods/get.ts. No se hicieron pruebas de carga en producción.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "limitar transferencias simultáneas de rclone",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "automatización con rclone",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "ayuda de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "integración de almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Cuatro pasos: comprueba la dirección con una simulación, limita transferencias y comprobaciones, desactiva flujos multihilo y conserva Retry-After.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referencia de «Limita las transferencias simultáneas de rclone»: página de rclone en dosya.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "rclone suele transferir cuatro archivos en paralelo. Al descargar archivos grandes de la nube al ordenador, puede abrir además cuatro flujos por intervalos al superar 256 MiB. `--transfers 1` por sí solo no garantiza una sola descarga activa de dosya.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" alt=\"Cuatro pasos: comprueba la dirección con una simulación, limita transferencias y comprobaciones, desactiva flujos multihilo y conserva Retry-After.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Cuatro pasos: comprueba la dirección con una simulación, limita transferencias y comprobaciones, desactiva flujos multihilo y conserva Retry-After. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Empieza con una carpeta sin información confidencial. Anota comando, versión de rclone, dirección y límites de transferencia de clave de API o rol.\n2. Simula las mismas rutas con `--dry-run`. Cambiar la concurrencia no corrige un origen y un destino invertidos.\n3. Para subidas o copias normales, empieza con `--transfers 1 --checkers 2`. Aumenta un valor cada vez, solo tras una ejecución medida sin errores.\n4. Al descargar de dosya a local, añade `--multi-thread-streams 0` si cada archivo debe usar un solo flujo por intervalos: `rclone copy dosya-webdav:All/sample ./sample-download --transfers 1 --multi-thread-streams 0 --progress`.\n5. Busca HTTP `429` y conserva `Retry-After`. Reducir la concurrencia no evita límites diarios de transferencia de salida, almacenamiento, solicitudes ni tamaño por archivo.\n6. Registra tiempo transcurrido, errores finales y código de salida. Conserva los ajustes mínimos que cumplen el plazo de la tarea sin alcanzar repetidamente el límite de solicitudes.",
+    "changed": true,
+    "why": "Reformula una construcción verbal forzada."
+  },
+  "body8": {
+    "text": "Cada GET WebDAV en flujo continuo, incluidos los intervalos, ocupa su propia plaza de uso. El tráfico de protocolo evita los máximos de llamadas y concurrencia impuestos por el plan, pero respeta los límites explícitos de clave y rol. Las subidas siguen sujetas a almacenamiento y políticas de archivos.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Referencia de «Limita las transferencias simultáneas de rclone»: página de rclone en dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referencia de «Limita las transferencias simultáneas de rclone»: página de rclone en dosya. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "La transferencia termina sin `429`, tiempos de espera agotados o rechazos de plaza sin explicar. Las opciones registradas limitan archivos paralelos y, al descargar, los flujos internos de un archivo grande.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Si el servidor indica una espera, respétala sin iniciar ejecuciones solapadas. Una muestra correcta con baja concurrencia seguida de fallos al aumentarla indica que debes volver al último valor estable, no añadir reintentos ilimitados.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- [Usa rclone con dosya](/integrations/rclone)\n- [Simula una sincronización con rclone](/integrations/rclone-sync-dry-run)\n",
+    "changed": false,
+    "why": ""
+  }
+}

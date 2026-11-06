@@ -1,0 +1,61 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Elige y verifica un espacio de trabajo en la CLI de dosya",
+    "summary": "Lista los ID de espacios de trabajo, fija o sustituye el valor por defecto de la CLI, revisa la prioridad de las rutas y verifica el destino antes de subir, mover o eliminar.",
+    "verification": "Código revisado el 14/10/2026. Se verificaron los comandos para listar/elegir espacio de trabajo, configuración guardada, prioridad del resolutor, sintaxis de rutas, listados y errores exactos por falta de contexto en apps/cli/src/commands/workspace.ts; apps/cli/src/commands/config-cmd.ts; apps/cli/src/commands/ls.ts; apps/cli/src/resolver.ts; apps/cli/src/config.ts; apps/cli/tests/integration/workspace.test.ts; apps/cli/tests/unit/resolver.test.ts; y apps/cli/README.md. Solo evidencias del repositorio local. Sin solicitudes a producción.",
+    "keyword0": "espacio de trabajo de la CLI de dosya",
+    "keyword1": "comando dosya workspace use",
+    "keyword2": "ajuste default_workspace",
+    "keyword3": "ID del espacio de trabajo de la CLI",
+    "keyword4": "prefijo de ruta del espacio de trabajo",
+    "alt8": "Espacio de trabajo en la CLI de dosya: lista los ID, fija el valor por defecto o el contexto de un comando y comprueba el destino sin cambios.",
+    "alt9": "Lista de claves de API de dosya para comparar el alcance de la credencial con el espacio de trabajo elegido en la CLI.",
+    "body0": "La mayoría de rutas de la CLI son relativas a un espacio de trabajo. Fija uno por defecto para uso habitual, pasa `--workspace` para un comando o antepón `ws_ID:` a la ruta para indicar su propio espacio de trabajo. Verifica el contexto antes de subir, mover, copiar o eliminar.",
+    "body2": "## Pasos",
+    "body4": "Autentícate y lista todos los espacios de trabajo visibles para la credencial:\n\n```bash\ndosya workspace list\n```",
+    "body6": "La tabla muestra **ID**, **NAME** y **STORAGE**. Usa el valor que empieza por `ws_`. No se admiten nombres visibles como ID de espacio de trabajo. Para scripts, `dosya workspace list --json` devuelve la respuesta del servidor con el array `workspaces`.",
+    "body8": "Una clave de API fijada a un espacio de trabajo solo muestra ese espacio de trabajo. Una clave de toda la cuenta solo ve aquellos donde su propietario siga siendo miembro. Si falta la fila prevista, revisa **Alcance**, la pertenencia actual y el punto de conexión antes de fijar un valor por defecto.",
+    "body10": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" alt=\"Espacio de trabajo en la CLI de dosya: lista los ID, fija el valor por defecto o el contexto de un comando y comprueba el destino sin cambios.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Copia un ID de espacio de trabajo devuelto, elige cómo lo indicará el comando y compara una carpeta conocida antes de escribir datos. <a class=\"workflow-map-full\" href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workspace-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body12": "## Fija y revisa el valor por defecto",
+    "body14": "Guarda el ID elegido:\n\n```bash\ndosya workspace use ws_REPLACE_ME\ndosya config get default_workspace\ndosya ls\n```",
+    "body16": "`workspace use` escribe `default_workspace` en la configuración de la CLI y muestra `Default workspace set to …`. No contacta con la API ni valida si existe el ID. La comprobación decisiva es el `dosya ls` siguiente: compara una carpeta o un archivo conocidos de la raíz con el mismo espacio de trabajo en la web.",
+    "body18": "Usa `dosya config path` para localizar la configuración activa, normalmente `~/.dosya/config.json` o `$XDG_CONFIG_HOME/dosya/config.json`. Iniciar sesión de nuevo combina la autenticación con ese archivo y conserva el espacio de trabajo por defecto.",
+    "body20": "## Sustituye el valor por defecto a propósito",
+    "body22": "Para comandos que aceptan rutas, la prioridad del espacio de trabajo es:",
+    "body24": "1. Prefijo explícito `ws_ID:path/to/item` en la referencia.\n2. `--workspace ws_ID` o `-w ws_ID` en el comando.\n3. El `default_workspace` guardado.",
+    "body26": "Ejemplos:\n\n```bash\n# Uses the saved default.\ndosya info reports/q3.pdf\n\n# Overrides the default for this command.\ndosya info reports/q3.pdf --workspace ws_OTHER\n\n# The prefix belongs to the reference and wins over --workspace.\ndosya info ws_EXPLICIT:reports/q3.pdf --workspace ws_OTHER\n```",
+    "body28": "Los ID de archivo como `file_…` se resuelven globalmente sin espacio de trabajo para buscarlos. Los ID de carpeta y nombres en comandos que necesitan espacio de trabajo pueden exigir contexto. Si la ruta no lo tiene, el resolutor indica `No workspace for \"PATH\". Use ws_id:path, --workspace <id>, or set a default workspace.`",
+    "body30": "`dosya ls` tiene su propia forma posicional: `dosya ls ws_ID` toma el primer argumento antes que `--workspace` y el valor guardado por defecto. Usa un único mecanismo de contexto por comando para facilitar la revisión.",
+    "body32": "## Comprueba antes de escribir o eliminar",
+    "body34": "Haz una lectura sin cambios con el mismo contexto que vayas a usar:\n\n```bash\nTARGET_WORKSPACE='ws_REPLACE_ME'\ndosya ls --workspace \"$TARGET_WORKSPACE\" --json > workspace-check.json\n```",
+    "body36": "Revisa `workspace_id`, nombres de carpetas conocidas e ID de archivos devueltos. Pasa el mismo valor `--workspace` a la escritura:\n\n```bash\ndosya upload ./sample.txt --workspace \"$TARGET_WORKSPACE\" --folder fld_REPLACE_ME\n```",
+    "body38": "Para automatizar, es más fácil auditar `--workspace` o el prefijo `ws_ID:` explícitos que heredar un valor por defecto mutable del equipo. Cambiarlo afecta a futuros comandos por ruta, pero no mueve archivos ni cambia el espacio de trabajo activo de la web.",
+    "body40": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-listed-2026-10-10.webp\"><img src=\"/screenshots/api-key-listed-2026-10-10.webp\" alt=\"Lista de claves de API de dosya para comparar el alcance de la credencial con el espacio de trabajo elegido en la CLI.\" width=\"1160\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La elección de espacio de trabajo en la CLI no amplía el alcance guardado de la clave de API. Revisa ambos si falta o se rechaza un espacio de trabajo. <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body42": "## Resuelve un contexto inesperado",
+    "body44": "**`Workspace ID required.`** Proporciona `dosya ls ws_ID`, añade `--workspace ws_ID` o fija `default_workspace`.",
+    "body46": "**Una ruta se resuelve en otro espacio de trabajo.** Revisa primero el prefijo `ws_ID:`, después las opciones y por último `dosya config get default_workspace`.",
+    "body48": "**Se aceptó el valor por defecto, pero falla el listado.** `workspace use` guarda texto localmente sin validarlo. Copia el ID actual de `dosya workspace list` y fíjalo de nuevo.",
+    "body50": "**El espacio de trabajo aparece, pero una operación devuelve 403.** Se eligió correctamente. Revisa el permiso de la clave, el acceso al protocolo, el rol, la restricción a carpetas, los bloqueos y las condiciones de origen de esa operación.",
+    "body52": "**Dos espacios de trabajo tienen la misma ruta de archivo.** Usa `ws_ID:path` o un ID de archivo en scripts repetibles. Los nombres de archivos y carpetas no son ID válidos para toda la cuenta.",
+    "body54": "## Resultado esperado",
+    "body56": "El listado sin cambios y la web identifican el mismo espacio de trabajo y contenido conocido. Los comandos posteriores lo indican expresamente o heredan un valor por defecto verificado, sin buscar por nombres visibles ambiguos.",
+    "body58": "## Guías relacionadas",
+    "body60": "- [Autentica la CLI](/developers/cli-authenticate)\n- [Revisa el punto de conexión y la configuración de la CLI](/developers/cli-review-config)\n- [Cambia de espacio de trabajo en la web](/account/switch-workspaces)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is code verification provenance, not remote-import origen. Exact paths, date, tested resolution topics and no-production scope preserved."
+    },
+    "body6": {
+      "term": "NAME/STORAGE are exact raw CLI headers without Spanish resources, not web UI labels. Their corresponding web labels are not borrowed."
+    },
+    "body8": {
+      "term": "Pinned means fixed API-key workspace boundary, not a personal group-item acceso. Current membership and endpoint checks remain explicit."
+    },
+    "body38": {
+      "term": "Default inheritance and explicit overrides are CLI resolution rules, not the find-bar Reemplazar control."
+    }
+  }
+}

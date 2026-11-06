@@ -1,0 +1,100 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Résoudre les problèmes d’une automatisation Zapier dosya",
+    "summary": "Suivez un Zap en échec : invitation, connexion du compte, restrictions de clé, abonnement du déclencheur, données témoins, champs associés, importation et relance.",
+    "verification": "Sources examinées le 14/10/2026 : {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}. Aucun Zap réel publié ni relancé. Vérification locale du dépôt uniquement. Aucune requête en production.",
+    "keyword0": "échec de dosya dans Zapier",
+    "keyword1": "erreur d’authentification Zapier",
+    "keyword2": "New File ne se déclenche pas dans Zapier",
+    "keyword3": "délai dépassé pour Upload File dans Zapier",
+    "alt7": "Diagnostic Zapier : confirmer l’invitation privée et la connexion du compte, examiner la première tâche en échec, corriger la portée ou les données associées, puis tester un échantillon avant publication.",
+    "alt8": "Page Intégrations Zapier de dosya, avec aide sur la clé API et Ouvrir l’invitation Zapier pour rétablir une connexion à l’application privée absente.",
+    "body0": "Ouvrez l’exécution en échec dans l’historique du Zap et repérez la première étape dosya sans la sortie attendue. Notez l’heure, le nom du compte connecté, les champs d’entrée, le statut et la réponse expurgée. Un déclencheur absent, une action en échec et une action terminée avec de mauvais champs associés exigent des corrections différentes.",
+    "body2": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}L’historique du Zap permet de savoir si dosya n’a rien déclenché, a refusé l’authentification, reçu une mauvaise valeur ou terminé une opération avant qu’un dépassement de délai rende le résultat incertain. {keep00028}Ouvrir la capture en taille réelle{keep00029}.{keep00030}{keep00031}",
+    "body4": "## Étapes",
+    "body6": "dosya est actuellement une application Zapier privée. Connectez-vous au compte propriétaire du Zap, ouvrez **Intégrations → Zapier** dans dosya, choisissez {keep00044} et acceptez avec ce même compte. La recherche publique ne trouve pas cette intégration privée. Une organisation peut exiger l’approbation d’un admin.",
+    "body8": "Le compte connecté utilise une clé API {keep00012} complète de {keep00045}. Elle doit avoir {keep00046}, autoriser {keep00047} et ne pas avoir d’ancrage de dossier. Vous pouvez la restreindre à un espace de travail. Zapier affiche l’adresse e-mail du propriétaire : comparez-la avant tout remplacement.",
+    "body10": "Suivez le message renvoyé :",
+    "body12": "- Un 401 demande à Zapier de renouveler l’authentification. Remplacez la clé expirée, révoquée ou incorrecte et retestez la connexion.\n- **This key has « … » scope. dosya needs a key with full scope to subscribe to file events. Create a full-scope key and reconnect.** indique que les clés de lecture ou d’importation seule ne créent pas l’abonnement du déclencheur.\n- **This dosya API key is anchored to a folder, which cannot be used over the REST API. Create a key with no folder anchor and full scope, then reconnect.** signale un ancrage de dossier de type WebDAV/S3 incompatible.\n- Un autre 403 peut venir du protocole, de la restriction à un espace de travail, des horaires, des IP, de l’adhésion ou du rôle. Corrigez la restriction indiquée au lieu de reconnecter sans cesse.\n- Un 429 devient une erreur de limitation de fréquence Zapier et utilise {keep00013} ou 60 secondes. Attendez au lieu de relancer plusieurs exécutions.",
+    "body14": "Si le Zap doit rester disponible, créez une clé dédiée de remplacement avant de révoquer l’ancienne. Supprimer la connexion Zapier ou révoquer sa clé arrête les requêtes futures, sans supprimer les fichiers ou liens de partage déjà créés.",
+    "body16": "## Si New File ne se déclenche pas",
+    "body18": "Activer un Zap crée un point de terminaison webhook dosya pour ce Zap et cet événement. L’abonnement exige l’accès total et le droit **manage_settings** de l’espace de travail. Un plafond de points de terminaison ou un refus de rôle peut donc survenir à l’activation malgré un test de connexion réussi.",
+    "body20": "Confirmez {keep00048} du déclencheur. Pour **New File in Folder**, confirmez aussi {keep00049}. Si ce champ est vide, le déclencheur surveille seulement la racine de l’espace de travail. Importez ensuite un fichier réellement nouveau au nom unique et attendez la fin de l’importation dosya.",
+    "body22": "{keep00014} et {keep00015} ignorent volontairement un écrasement ou une nouvelle version ({keep00016}). Réimporter au même chemin ne teste pas valablement le déclencheur. Les échantillons peuvent inclure des fichiers récents préexistants. Publier ne rejoue pas ces anciens échantillons.",
+    "body24": "Si **Test trigger** ne fournit rien d’utile, ajoutez un fichier nouveau sans risque dans la portée choisie et redemandez des échantillons. Le parcours de l’espace de travail recueille au plus 25 fichiers récents à la racine et dans jusqu’à 12 dossiers. Un ancien élément peut donc manquer même si les futurs événements réels fonctionnent.",
+    "body26": "## Si une action cible le mauvais élément",
+    "body28": "Examinez **Data in** de l’étape en échec. Associez **File ID** ({keep00017}/{keep00018}) ou **Folder ID** de la sortie du déclencheur/de la recherche, pas le nom visible. Des dossiers différents peuvent contenir le même nom. Un Folder ID null indique la racine, un emplacement réel et non une donnée absente.",
+    "body30": "Pour **Create Share Link**, choisissez **Share a → File** ou {keep00050} et associez l’ID correspondant. **Choose a file to share.** ou **Choose a folder to share.** indique un ID requis vide. Le test crée un vrai lien de partage public. Vérifiez sa cible et son expiration dans dosya, puis révoquez tout lien de test indésirable. Avec **Access code**, vous pouvez protéger l’accès par un code. Ce n’est pas le mot de passe du compte dosya.",
+    "body32": "## Si Upload File échoue ou dépasse le délai",
+    "body34": "{keep00051} doit être un objet fichier Zapier ou une URL directement téléchargeable. Une page d’aperçu/connexion peut renvoyer HTTP 200 et être importée comme HTML : vérifiez les octets enregistrés. Renseignez explicitement {keep00052}. À défaut, le nom actuel est {keep00019}.",
+    "body36": "**Upload File** accepte au plus 52 428 800 octets (50 Mio), avec le délai d’action Zapier de 30 secondes. Suivez le résultat exact :",
+    "body38": "| Échec | Correction |\n| --- | --- |\n| **Could not fetch the file: the source at … answered with status …** | Actualisez ou autorisez la référence en amont. Les identifiants dosya ne sont pas envoyés à cet hôte tiers. |\n| {keep00053} | Utilisez **Upload File From URL** avec une source HTTPS publique. dosya effectue cette importation de façon asynchrone. |\n| **The app did not respond in-time. It may or may not have completed successfully.** | Vérifiez le dossier cible et l’historique du Zap avant de relancer. La première importation peut déjà avoir été validée. |\n| Fichier enregistré comme page web | Remplacez l’URL d’aperçu/connexion par une sortie de téléchargement direct, avec un nouveau nom de test. |\n| Refus de stockage, d’extension ou de droits | Corrigez la règle réelle de l’espace de travail, de la clé ou du rôle, puis retestez un petit élément. |",
+    "body40": "Une même exécution de Zap dérive une clé d’idempotence stable pour Upload File : la réessayer peut récupérer son résultat. Une nouvelle exécution a une autre identité. Importer un même nom visible dans un dossier crée une version dosya. Utilisez un nom propre à l’événement si vous voulez des fichiers distincts.",
+    "body42": "**Upload File From URL** attend le rappel de dosya à Zapier. Un rappel en échec apparaît comme {keep00054}. Notez l’ID de tâche et le code d’erreur. Un test pendant le chargement des champs témoins par Zapier renvoie un échantillon sans lancer de vrai téléchargement long. Vérifiez donc séparément une exécution publiée/réelle.",
+    "body44": "## Relancez sans effets en double",
+    "body46": "Avant de relancer, cherchez dans dosya la valeur renvoyée : File ID, Share ID, ID de requête ou nom exact propre à l’événement. Si la ressource attendue existe, reprenez à l’étape suivante en échec si Zapier le permet. Réexécuter une création peut ajouter une version de fichier, un lien, un dossier ou une demande.",
+    "body48": "Après correction, testez la seule étape dosya avec un élément non confidentiel. Confirmez les ID, examinez la ressource réelle, puis activez le Zap et déclenchez un événement nouveau. Gardez-le désactivé pendant la correction de champs associés pouvant affecter des fichiers ou destinataires de production.",
+    "body50": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Revenez à l’invitation actuelle si dosya manque dans le sélecteur Zapier. Les erreurs de connexion et de tâche s’examinent dans Zapier après ajout de l’application. {keep00037}Ouvrir la capture en taille réelle{keep00038}.{keep00039}{keep00040}",
+    "body52": "Pour un échec non résolu, envoyez en privé à l’assistance le nom d’étape du Zap, l’opération, l’heure et le fuseau, le nom du compte, l’ID d’espace de travail, les champs associés, le statut/l’erreur et les ID non secrets de ressource/tâche. Masquez les clés API, les URL de partage privées, les codes d’accès, les URL de fichiers signées externes et le contenu des fichiers.",
+    "body54": "## Résultat attendu",
+    "body56": "Le Zap corrigé utilise le compte et l’espace de travail dosya prévus, traite un élément témoin contrôlé et laisse un seul résultat correspondant dans Task history et dosya.",
+    "body58": "## Guides associés",
+    "body60": "- [Connecter Zapier]({keep00041})\n- [Choisir les droits d’une clé]({keep00042})\n- [Révoquer une clé]({keep00043})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword2": {
+      "term": "New File est le nom réel du déclencheur Zapier."
+    },
+    "keyword3": {
+      "term": "Upload File est le nom réel de l’action Zapier."
+    },
+    "body8": {
+      "term": "Supported décrit la possibilité de restreindre la clé à un espace de travail, pas l’assistance."
+    },
+    "body12": {
+      "free": "Messages anglais de l’intégration conservés, guillemets adaptés à la voix française.",
+      "term": "File fait partie du message anglais exact transmis par l’intégration Zapier."
+    },
+    "body16": {
+      "term": "New File est le nom réel du déclencheur Zapier."
+    },
+    "body30": {
+      "term": "Create Share Link et les messages sont les libellés externes exacts Zapier."
+    },
+    "body32": {
+      "term": "Upload File est le nom réel de l’action Zapier."
+    },
+    "body34": {
+      "term": "Bytes est rendu par octets en prose sans symbole."
+    },
+    "body36": {
+      "term": "Upload File est le nom réel de l’action. Bytes est rendu par octets sans symbole."
+    },
+    "body38": {
+      "nbsp": "Le deux-points sans espace appartient au message anglais exact Could not fetch the file: …."
+    },
+    "body44": {
+      "term": "Duplicate side effects désigne des effets en double, pas des fichiers en doublon."
+    },
+    "body56": {
+      "term": "Matching décrit la correspondance du résultat, pas une occurrence de recherche."
+    },
+    "body18": {
+      "term": "manage_settings est le nom technique exact du droit, sans traduction ni espace."
+    },
+    "body20": {
+      "term": "Folder appartient au nom réel du déclencheur New File in Folder. Le champ Folder est protégé comme contrôle anglais Zapier."
+    },
+    "body28": {
+      "term": "File ID est le libellé anglais exact du champ Zapier."
+    },
+    "body40": {
+      "term": "Reclaim signifie ici récupérer le résultat idempotent enregistré, pas la récupération liée au cycle des fenêtres de bureau."
+    },
+    "body42": {
+      "term": "Upload File From URL est le nom exact de l’action Zapier. Le message de rappel est un littéral anglais protégé."
+    }
+  }
+}

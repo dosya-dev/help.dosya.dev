@@ -1,0 +1,89 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "WordPress source readiness/version claims; German preserves English pending coordinated correction.",
+  "affectedArticles": [
+    "wordpress-plugin-install",
+    "wordpress-connect",
+    "wordpress-connect-workspace",
+    "wordpress-plugin-update"
+  ],
+  "entries": [
+    {
+      "keys": [
+        "wordpress-plugin-install:body0,body4,keyword2",
+        "wordpress-connect:body6",
+        "wordpress-connect-workspace:body6",
+        "wordpress-plugin-update:body0,body6"
+      ],
+      "sourceClaim": "English installation/connection/update guides name plugin0.3.0 and WordPress6.0 minimum.",
+      "currentImplementation": "Current plugin header and version constant identify0.3.1, with Requires at least6.9 and PHP7.4. Use current package requirements in the English and all affected translated instructions.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/dosya-backup.php",
+          "lines": [
+            3,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "wordpress-plugin-install:body6"
+      ],
+      "sourceClaim": "Official ZIP top-level directory is dosya-backup.",
+      "currentImplementation": "bin/build creates dosya-backup-restore-migration and zips that directory into dosya-backup.zip. Plugin::BASENAME uses dosya-backup-restore-migration/dosya-backup.php.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/bin/build",
+          "lines": [
+            1,
+            13
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Plugin.php",
+          "lines": [
+            28,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "wordpress-plugin-install:body16",
+        "wordpress-plugin-update:body6"
+      ],
+      "sourceClaim": "Unsupported architecture/database or job-table activation errors deactivate the plugin and stop with wp_die.",
+      "currentImplementation": "activate() returns quietly for unsupported platforms or table errors. init() records initError and leaves the plugin idle for that request; it exposes notices/admin content rather than deactivating or dying. Current unsupportedReason messages are longer and name the idle state.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/src/Wp/Plugin.php",
+          "lines": [
+            46,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "wordpress-plugin-install:body40"
+      ],
+      "sourceClaim": "Plugin admin session error is quoted as Session expired.",
+      "currentImplementation": "AdminPage::uiStrings uses Your session expired. Reload the page to continue. Align English quoted label with current plugin copy before translating affected locales.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/src/Wp/Admin/AdminPage.php",
+          "lines": [
+            79,
+            86
+          ]
+        }
+      ]
+    }
+  ],
+  "resolution": "Correct English and affected locales together before publication. German drafts preserve the current English source and exact source quotes; AI fidelity acceptance does not establish source accuracy or native approval."
+}

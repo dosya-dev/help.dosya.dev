@@ -2,14 +2,14 @@
 {
   "articleId": "hc-comments-reply-to-thread",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Reply to a file comment",
   "summary": "Reply beneath a top-level file comment, use mentions within current limits, and recover safely when access changes or the post request fails.",
   "category": "files",
   "articleSlug": "comments-reply-to-thread",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-verified locally on 2026-10-14 with apps/web/src/components/comments/comments-panel.tsx, mention-composer.tsx, api.ts, apps/mobile/app/comments.tsx, apps/mobile/src/comments/api.ts, apps/api/src/pages/api/comments/index.ts, apps/api/src/lib/comments/gate.ts, and comment route tests. Production comments were not posted.",
+  "verification": "Source-verified locally on 2026-10-14 with apps/web/src/components/comments/comments-panel.tsx, mention-composer.tsx, api.ts, apps/mobile/app/comments.tsx, apps/mobile/src/comments/api.ts, apps/api/src/pages/api/comments/index.ts, apps/api/src/lib/comments/gate.ts, and comment route tests. Production comments were not posted. Narrow deletion-confirmation recheck on 2026-10-22: apps/mobile/app/comments.tsx shows ConfirmDialog with the replies-deleted warning, while apps/web/src/components/comments/comments-panel.tsx and apps/web/src/pages/comments.tsx delete directly without confirmation. The full-article lastReviewed date is unchanged.",
   "related": [
     "hc-file-comments",
     "hc-preview-files"
@@ -51,7 +51,7 @@ Replies cannot carry a time or PDF-page anchor. The server trims surrounding whi
 
 The accepted response appears once with the signed-in author and its parent relationship. A browser reply sits under the root comment; the mobile row quotes the parent author and excerpt.
 
-Posting is reversible by deleting your reply. Be careful when deleting a top-level parent: the confirmation warns that its replies are deleted too, and the server removes that subtree.
+Posting is reversible by deleting your reply. Be careful when deleting a top-level parent: the mobile confirmation warns that its replies are deleted too, while the web delete controls do not ask for confirmation. The server removes that subtree.
 
 ## Troubleshooting
 

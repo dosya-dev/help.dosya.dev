@@ -1,0 +1,36 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Sitzungen nach dem Zurücksetzen des Passworts prüfen",
+    "summary": "Prüfen Sie das neue Passwort und den zweiten Faktor. Vergewissern Sie sich dann, dass das Zurücksetzen alle früheren Browser- und Mobilsitzungen entfernt hat.",
+    "verification": "Am 2026-10-14 anhand lokaler Produktquellen und relevanter Tests geprüft: aktuelles Webformular zum Zurücksetzen, Passwort-Reset-API, Widerruf von Browser- und Mobilzugangsdaten, Zwei-Faktor-Abfrage und Sitzungsseite. Screenshots nutzen ein isoliertes Konto. Eng begrenzte Quellkorrektur am 2026-10-23 anhand von apps/api/src/pages/api/auth/reset-password.ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/lib/kv-cache.ts, apps/web/src/pages/profile/sessions.tsx, apps/api/src/lib/totp.ts und src/pages/contact.astro geprüft. Cache-Verteilung und gegebenenfalls Erhalt der mit dem Aufrufer verknüpften Zugangsdaten präzisiert, Webwiderruf und Kontaktanweisungen im abgemeldeten Zustand angeglichen sowie das TOTP-Fenster mit drei Zeitschritten von der tolerierten Uhrzeitabweichung unterschieden. Bestehendes Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Umfang. Keine Aktion an einem produktiven Konto durchgeführt.",
+    "keyword0": "Sitzungen nach Passwortzurücksetzung",
+    "keyword1": "Geräte nach Passwortänderung abmelden",
+    "keyword2": "Dosya-Konto absichern",
+    "keyword3": "Sitzungswiderruf bei Passwortzurücksetzung",
+    "keyword4": "Kontowiederherstellung",
+    "alt8": "Dosya-Seite Set a new password mit Feldern für Passwort und Bestätigung.",
+    "body0": "Das Zurücksetzen des Dosya-Passworts widerruft frühere Browser- und Mobilzugangsdaten des Kontos und startet die Cache-Invalidierung. Ein anderes bereits laufendes Worker-Isolat oder ein Edge-Cache kann die zwischengespeicherte Autorisierung kurz beibehalten. Ohne eingerichteten zweiten Faktor erhält der Browser eine neue Sitzung. Mit Zwei-Faktor-Authentifizierung muss zuerst die Bestätigungsabfrage abgeschlossen werden.",
+    "body2": "## Bevor Sie beginnen",
+    "body4": "- Nutzen Sie die neueste E-Mail zum Zurücksetzen und schließen Sie den Vorgang auf einem vertrauten Gerät ab.\n- Geben Sie Zurücksetz-URL, neues Passwort und Zwei-Faktor-Code niemals weiter.\n- Behalten Sie Zugriff auf die Konto-E-Mail und die eingerichtete Authentifizierungs-App oder den E-Mail-Faktor.\n- Haben Sie das Zurücksetzen nicht angefordert, unterbrechen Sie den Vorgang und sichern Sie zuerst das E-Mail-Konto.",
+    "body6": "## Schritte: Zurücksetzen und aktuelle Sitzung prüfen",
+    "body8": "1. Öffnen Sie den Zurücksetzlink. Geben Sie das neue Passwort zweimal ein und beachten Sie alle Regeln der Passwortstärkeanzeige.\n2. Wählen Sie **Zurücksetzen** einmal. Der Link ist nur einmal nutzbar. Nach erfolgreicher Nutzung meldet ein weiterer Versuch, dass er bereits verwendet wurde.\n3. Öffnet Dosya die Zwei-Faktor-Seite, geben Sie den erwarteten Code ein. Das Passwort ist bereits geändert. Der Code entscheidet über die neue Anmeldesitzung.\n4. Meldet Dosya, das Passwort sei geändert, der Bestätigungscode aber nicht versendet worden, kehren Sie zur Anmeldung zurück. Starten Sie mit dem neuen Passwort eine neue Abfrage.\n5. Öffnen Sie nach wiederhergestelltem Zugriff **Profil → Sitzungen**.\n6. Prüfen Sie, ob die aktuelle Sitzung nach dem Zurücksetzen vorhanden ist und frühere Browser oder Telefone fehlen. Sie werden automatisch widerrufen.\n7. Testen Sie nach abgeschlossener Cache-Invalidierung eine neue authentifizierte Anfrage auf einem anderen Gerät unter Ihrer Kontrolle. Mit den alten Zugangsdaten sollte eine erneute Anmeldung nötig und kein weiterer authentifizierter Zugriff möglich sein.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-password-reset-2026-10-12.webp\"><img src=\"/screenshots/account-password-reset-2026-10-12.webp\" alt=\"Dosya-Seite Set a new password mit Feldern für Passwort und Bestätigung.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Schließen Sie das Zurücksetzen auf einem vertrauenswürdigen Gerät ab. Das Absenden macht frühere Browser- und Mobilzugangsdaten ungültig. <a href=\"/screenshots/account-password-reset-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Das neue Passwort funktioniert, die erforderliche Zwei-Faktor-Prüfung ist abgeschlossen und **Sitzungen** enthält nur danach erstellte Sitzungen. Nach abgeschlossener Cache-Invalidierung erfordern neue Anfragen mit allen älteren Browser- und Mobilzugangsdaten eine erneute Authentifizierung.",
+    "body16": "## Grenzen und wichtige Details",
+    "body18": "- Das Zurücksetzen widerruft Browsersitzungen und mobile Zugangsdaten zur Erneuerung, auch für währenddessen nicht verbundene Geräte.\n- Ein Konto mit Zwei-Faktor-Authentifizierung erhält erst nach erfolgreichem zweiten Faktor eine vollständige Sitzung.\n- Eine Passwortänderung ersetzt keine API-Schlüssel oder Zugangsdaten externer Integrationen. Prüfen Sie diese gesondert bei möglicher Offenlegung.\n- Gerätebezeichnung oder geografische Angabe einer Sitzung können ungenau sein. Beziehen Sie Zeitpunkt und eigene Aktivitäten ein.",
+    "body20": "## Fehlerbehebung",
+    "body22": "**Das neue Passwort funktioniert, doch Dosya verlangt einen Code.** Bei eingerichteter Zwei-Faktor-Authentifizierung ist das vorgesehen. Schließen Sie die Abfrage mit der eingerichteten Methode ab.",
+    "body24": "**Ein altes Gerät zeigt noch Inhalte aus dem Cache.** Laden Sie nach abgeschlossener Cache-Invalidierung neu und versuchen Sie eine neue authentifizierte Aktion. Die widerrufenen Zugangsdaten sollten trotz alter sichtbarer Ansicht abgewiesen werden.",
+    "body26": "**Eine unbekannte neue Sitzung bleibt sichtbar.** Widerrufen Sie sie sofort. Sichern Sie E-Mail-Konto und Zwei-Faktor-Methode. Kontaktieren Sie den Support vertraulich mit nicht geheimen Zeitangaben und Gerätebezeichnungen.",
+    "body28": "## Weitere Anleitungen",
+    "body30": "- [Passwort zurücksetzen](/account/reset-password)\n- [Aktive Sitzungen prüfen](/account/sessions)\n- [Zwei-Faktor-Authentifizierung nutzen](/account/two-factor)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Challenge path meint den Ablauf der Zwei-Faktor-Abfrage, keinen Datei- oder Netzwerkpfad. Die sieben Quellenpfade bleiben durch Keep-Tokens unverändert."
+    }
+  }
+}

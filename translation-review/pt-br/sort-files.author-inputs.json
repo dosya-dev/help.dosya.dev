@@ -1,0 +1,50 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "999eaae0932787f8e94cbde91f2e3bc9947519befc6438e6de06e46731032c17",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 21,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/sort-files.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/sort-files.json",
+  "catalogsRead": [
+    "packages/i18n/web/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/web/src/pages/files.tsx:97-105,1635-1658,1745-1758,2038-2055",
+    "apps/web/src/lib/list-sort.ts",
+    "apps/api/src/lib/list-sort.ts",
+    "apps/web/src/lib/file-columns.tsx"
+  ],
+  "catalogDecisions": [
+    "Six presets use actual common.option keys. Name A-Z / Nome A-Z and Name Z-A / Nome Z-A use catalog hyphens rather than source typography dashes.",
+    "Column labels, including synthetic Quem enviou ↑, come from actual web file-columns.tsx keys.",
+    "Deleted column requires explicit common.label.deleted → Excluídos annotation; raw extraction had unrelated Excluído.",
+    "Screenshot Files, Newest and Created labels remain English."
+  ],
+  "sourceIssues": [
+    {
+      "sourceField": "body4,body8",
+      "issue": "Canonical general statements cover Deleted view but say newest-created first and all supported column sorts, while the current trash sorter gives created key deletion time and uploader key a deletion-order fallback. Canonical English meaning retained for source-owner review.",
+      "evidence": [
+        {
+          "sourceFile": "apps/api/src/lib/list-sort.ts",
+          "lines": "274-281",
+          "finding": "trashFileOrderBy maps uploader to deleted_at DESC, and created to deleted_at in chosen direction."
+        },
+        {
+          "sourceFile": "apps/api/src/lib/list-sort.ts",
+          "lines": "289-305",
+          "finding": "trashFolderComparator likewise maps created and uploader to deletion date."
+        }
+      ],
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ]
+}

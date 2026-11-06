@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Einen API-Download auf Datenträger streamen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Folgen Sie der geprüften Downloadweiterleitung von dosya, ohne den API-Schlüssel weiterzugeben. Schreiben Sie Speicherbytes auf den Datenträger und prüfen Sie die Datei anhand ihrer Metadaten.",
+    "changed": true,
+    "why": "Die Umstellung vermeidet das schwer lesbare Kompositum „API-Schlüsselweitergabe“."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/pages/api/files/[id]/download.ts; apps/api/src/pages/api/files/[id]/download-url.ts; apps/api/src/pages/api/files/[id]/raw.ts; apps/api/src/lib/download-ttl.ts geprüft. Kein Download aus Produktion durchgeführt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Download streamen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST-API-Leseabläufe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Dateimetadaten erfassen, geprüfte 302-URL lesen, ohne dosya-Zugangsdaten streamen und Bytezahl prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Streamen eines API-Downloads auf Datenträger.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Die Standardroute für Downloads prüft die Berechtigung und liefert HTTP 302 zu einer fünf Minuten gültigen vorsignierten Speicher-URL. Die Raw-Route liefert die Bytes direkt von dosya und unterstützt Bytebereiche. Das sind unterschiedliche Verträge. Eine 302-Antwort allein ist kein Dateistream.",
+    "changed": true,
+    "why": "„Bleibt bei dosya“ ist keine idiomatische Beschreibung der Raw-Route; die neue Formulierung erhält den Gegensatz und nennt ihre Ausgabe."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Dateimetadaten erfassen, geprüfte 302-URL lesen, ohne dosya-Zugangsdaten streamen und Bytezahl prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Dateimetadaten erfassen, geprüfte 302-URL lesen, ohne dosya-Zugangsdaten streamen und Bytezahl prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Ein API-Schlüssel mit Leseberechtigung reicht. Die Workspace-Rolle muss aber die Dateiseite freigeben und `download_files` enthalten.\n- Halten Sie die Datei-ID bereit. Ergänzen Sie `version=N` für frühere Versionen oder `ut=token` nur bei erhaltenem Entsperrtoken.\n- Schreiben Sie an einen temporären lokalen Pfad, damit ein Abbruch keine bekanntermaßen intakte Datei ersetzt.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Rufen Sie zuerst Metadaten ab und notieren Sie erwarteten Namen und Größe. Lehnen Sie den Auftrag ab, wenn gewählte Version oder Entsperrkontext nicht der Absicht des Anfragenden entsprechen.\n2. Fordern Sie `GET /api/files/file_id/download` ohne automatische Weiterleitung an. Verlangen Sie 302 und lesen Sie `Location`. Die signierte URL endet normalerweise nach 300 Sekunden.\n3. Rufen Sie `Location` separat ohne `Authorization` oder dosya-API-Schlüssel ab. Schreiben Sie Antwortteile fortlaufend in die temporäre Datei, statt das ganze Objekt zu puffern.\n4. Alternativ liefert `GET /api/files/file_id/download-url` JSON mit `url`, `size`, `name` und `region`. TTL hat 300 Sekunden als Standard und 3600 als Obergrenze.\n5. Nutzen Sie für fortsetzbare Bytes `GET /api/files/file_id/raw` mit `Range: bytes=start-`. Erwarten Sie 206 und `Accept-Ranges`. Ein Bereich außerhalb des Objekts liefert 416.\n6. Vergleichen Sie nach Streamende geschriebene Bytes mit Metadaten oder Download-URL-`size`. Benennen Sie die temporäre Datei erst nach Prüfung zum endgültigen Ziel um.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Streamen eines API-Downloads auf Datenträger.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Einen API-Download auf Datenträger streamen“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Der Client speichert das gesamte Objekt, ohne seine API-Zugangsdaten dem Speicherhost offenzulegen. Ein vollständiger Download entspricht der erwarteten Bytezahl. Eine fortgesetzte Raw-Anfrage liefert den richtigen verbleibenden Bereich.",
+    "changed": true,
+    "why": "„Vollständig“ ist hier natürlicher als „voll“ für einen Download; die Aussage bleibt unverändert."
+  },
+  "body18": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Die erste Antwort ist 302.** Das ist der Erfolg der Standardroute. Folgen Sie `Location` mit einer Anfrage ohne Zugangsdaten.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Signierte URL abgelaufen.** Fordern Sie nach erneuter Autorisierung eine neue an. Ändern Sie ihre Abfrage nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Raw-Anfrage liefert 416.** Vergleichen Sie lokale Teilgröße und aktuelle entfernte Größe. Starten Sie neu, wenn die Teildatei größer ist oder zu einer anderen Version gehört.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Dateien über die API auflisten](/developers/api-list-files)\n- [API-Fehler behandeln](/developers/api-errors-pagination)\n",
+    "changed": false,
+    "why": ""
+  }
+}

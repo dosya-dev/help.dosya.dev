@@ -1,0 +1,41 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Diagnostica un montaje WebDAV de solo lectura",
+    "summary": "Revisa por qué el montaje WebDAV de dosya es de solo lectura: ámbito de la clave de API, rol en el espacio de trabajo, vista inteligente, carpeta de referencia y bloqueos.",
+    "verification": "Código revisado en local el 14/10/2026: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} y {keep00006}. No se intentaron escrituras en producción.",
+    "keyword0": "webdav diagnosticar solo lectura",
+    "keyword1": "fiabilidad de conexión WebDAV",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro fases: registra la acción WebDAV rechazada, compara el ámbito y la operación, prueba bajo All o la rama de referencia y revisa los bloqueos del producto.",
+    "alt8": "Página de WebDAV de dosya: tras conectar el montaje, la fase de exploración indica abrir, editar y guardar archivos.",
+    "body0": "Un montaje puede listar archivos y rechazar cambios por motivos independientes. La clave de API puede ser **Solo lectura**; el rol del espacio de trabajo carecer de permisos de subida, creación, cambio de nombre, movimiento o borrado; el destino ser una vista de solo lectura; o un archivo, carpeta superior, Vault o copia de seguridad de WordPress estar bloqueados.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Cuatro fases: registra la acción WebDAV rechazada, compara el ámbito y la operación, prueba bajo All o la rama de referencia y revisa los bloqueos del producto. {keep00016}Abrir captura a tamaño completo{keep00017}.{keep00018}{keep00019}",
+    "body4": "En un montaje sin carpeta de referencia, {keep00031} es el árbol real editable. {keep00032}, {keep00033}, {keep00034}, {keep00035} y {keep00036} son vistas planas de solo lectura, aunque puedas cambiar el mismo archivo por {keep00037}. Un montaje limitado a una carpeta no reserva vistas inteligentes: una carpeta real llamada Documents es normal.",
+    "body6": "## Pasos",
+    "body8": "1. Reproduce una operación inocua con una carpeta vacía de nombre único o un archivo pequeño y registra el estado HTTP o el texto del cliente. Anota si falló listar, descargar, subir, crear carpeta, renombrar, mover o borrar.\n2. En {keep00038}, revisa {keep00039} de la credencial. **Solo lectura** no permite PUT, MKCOL, MOVE, DELETE ni LOCK; {keep00040} permite subir, pero no descargar; MOVE/renombrar y DELETE exigen {keep00041}.\n3. Confirma WebDAV, el acceso al espacio de trabajo o carpeta de referencia y las condiciones de IP, horario, uso, tamaño y concurrencia de la clave. Confirma después que el rol permite WebDAV y la acción exacta.\n4. Si la ruta empieza por una vista inteligente, repite en {keep00042}, en la carpeta real del archivo. Leer desde {keep00043} o {keep00044} no prueba que la vista admita escrituras.\n5. Revisa bloqueos del destino y su carpeta superior. dosya devuelve 423 para archivos bloqueados, antecesores sellados, copias de seguridad protegidas o destinos que no admiten contenido nuevo. Desbloquea con el proceso del producto correspondiente, no con un token LOCK WebDAV.\n6. Corrige la causa y reintenta una vez. Actualiza el cliente y Archivos de dosya. Borra la prueba solo tras confirmar que la creación o subida se guardó.",
+    "body10": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Página de WebDAV de dosya: tras conectar el montaje, la fase de exploración indica abrir, editar y guardar archivos. {keep00025}Abrir captura a tamaño completo{keep00026}.{keep00027}{keep00028}",
+    "body12": "Los mensajes exactos habituales son **API key scope 'read' cannot upload files**, **Upload not allowed**, **Folder creation not allowed**, **API key scope must be 'full' to move/rename**, **Delete not allowed**, **This is a read-only smart view** y **This role is not permitted to use WebDAV**. Un 412 corresponde a una condición previa por un cambio de estado, no a un acceso de solo lectura. Un 429 indica un límite de uso o de solicitudes: respeta {keep00007}.",
+    "body14": "Ampliar el ámbito de la clave no evita un rol restrictivo ni un bloqueo de contenido del espacio de trabajo. Usa una clave dedicada solo con las operaciones necesarias para el cliente.",
+    "body16": "## Resultado esperado",
+    "body18": "Identificas la clave, el rol, la ruta, la condición o el bloqueo exactos del rechazo. Tras corregirlo con autorización, una escritura de prueba funciona en {keep00045} o la rama de referencia y aparece en Archivos de dosya. De lo contrario, el montaje sigue siendo de solo lectura a propósito.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Conecta por WebDAV]({keep00029})\n- [Resuelve bloqueos y errores de permisos WebDAV]({keep00030})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "source means local code provenance, not remote-import source."
+    },
+    "alt7": {
+      "term": "matching means align key scope with operation, not search-hit coincidencia."
+    },
+    "body2": {
+      "term": "matching means align key scope with operation, not search-hit coincidencia."
+    },
+    "body12": {
+      "term": "Final glossary correction (precondition): A 412 names a changed-state API precondition; the approved condición previa preserves that meaning instead of introducing precondición as another technical name."
+    }
+  }
+}

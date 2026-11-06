@@ -1,0 +1,67 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Importer un fichier depuis un processus n8n",
+    "summary": "Configurez File → Upload pour importer un fichier binaire avec une clé à accès total dans votre espace de travail. Vérifiez métadonnées, transferts multipart, reprises et versions.",
+    "verification": "Sources examinées le 14/10/2026. Aucun compte de production utilisé ni client natif installé. Affirmations produit vérifiées dans ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧, ⟦E⟧, ⟦F⟧, ⟦G⟧, ⟦H⟧, ⟦I⟧, ⟦J⟧, ⟦K⟧ et ⟦L⟧. Procédure du client externe vérifiée dans https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httpRequest/; https://docs.n8n.io/integrations/community-nodes/installation/gui-install/; https://docs.n8n.io/code/expressions/. Les schémas clairs/sombres montrent les contrôles et résultats documentés, pas des captures d’interface.",
+    "keyword0": "importer un fichier dans le stockage cloud avec n8n",
+    "keyword1": "champ Input Data Field Name",
+    "keyword2": "données binaires n8n",
+    "keyword3": "importation multipart n8n",
+    "keyword4": "erreur No workspace selected",
+    "alt8": "Importation d’un fichier binaire n8n : HTTP Request renvoie data, File Upload de dosya cible un dossier et la sortie contient id, size et version.",
+    "body0": "Le nœud n8n **dosya.dev** importe un fichier binaire d’une étape précédente du processus dans l’espace de travail dosya choisi. Sélectionnez ⟦BD⟧ et **Operation → Upload**. Une URL dans un champ JSON n’est pas l’entrée binaire attendue.",
+    "body2": "## Configurez le nœud et l’identifiant",
+    "body4": "Dans n8n auto-hébergé, un Owner/Admin peut ouvrir **Settings → Community Nodes → Install**, saisir **n8n-nodes-dosya**, lire l’avertissement sur le code communautaire et choisir ⟦BE⟧. L’instance doit autoriser ces paquets. La version actuelle est **0.1.1** et exige Node.js **20.15 ou plus récent**. Si le nœud manque, vérifiez l’installation et la politique de l’admin n8n au lieu de chercher un champ de destination dans un autre nœud.",
+    "body6": "Créez un identifiant **dosya.dev API**. Son seul champ secret est **API Key**. Dans ⟦BF⟧ de dosya, créez une clé de portée ⟦BG⟧, avec ⟦BH⟧ activé, sans ancrage de dossier. Vous pouvez la restreindre à l’espace de travail du processus. Fournissez le secret complet, pas son préfixe affiché. Le test refuse une clé en lecture seule avec **This key is read-only. Uploads, folders and share links need a key with Full access scope.** Les clés d’importation seule ne peuvent pas effectuer les opérations de compte et de liste du nœud.",
+    "body8": "Le rôle du propriétaire de la clé dans l’espace de travail doit autoriser les importations. La destination doit respecter ses restrictions de dossiers en tant que membre. L’accès total est une portée d’identifiant, pas un rôle d’admin. Expiration, adresses/horaires autorisés, quota de stockage, règles de types de fichiers et limites de taille/transfert restent applicables, sans contournement possible par le nœud.",
+    "body10": "⟦AP⟧⟦AQ⟧⟦AR⟧⟦AS⟧⟦AT⟧⟦AU⟧⟦AV⟧⟦AW⟧Le nom de propriété binaire vient de l’onglet Binary du nœud précédent. Il est distinct du champ File Name du fichier importé. ⟦AX⟧Ouvrir la capture en taille réelle⟦AY⟧.⟦AZ⟧⟦BA⟧",
+    "body12": "## Étapes : créez un processus pour un petit fichier",
+    "body14": "1. Ajoutez un déclencheur manuel et un nœud **HTTP Request**. Utilisez **GET** pour l’URL HTTPS directe d’un petit fichier témoin que vous contrôlez. Dans **Options → Response**, réglez **Response Format → File** et **Put Output in Field → data**. Exécutez le nœud, puis ouvrez l’onglet **Binary** de sa sortie. Vérifiez que ⟦M⟧ contient les octets, le nom et le type attendus. Excluez les secrets de l’URL témoin.\n2. Reliez un nœud **dosya.dev** et choisissez l’identifiant **dosya.dev API** enregistré. Réglez ⟦BI⟧ et **Operation → Upload**.\n3. Définissez ⟦BJ⟧ via **From List** ou **By ID** (⟦N⟧). Choisissez la destination dans ⟦BK⟧. Laissez ce champ vide ou choisissez ⟦BL⟧ pour la racine. Les ID de dossier commencent par ⟦O⟧. Un membre restreint doit choisir un dossier où il peut écrire, sans supposer la racine de l’espace de travail accessible.\n4. Réglez **Input Data Field Name** sur ⟦P⟧. Si le nœud précédent utilise ⟦Q⟧ ou un autre nom, saisissez cette propriété exacte de Binary. C’est le nom du champ, pas celui du fichier ni une expression JSON renvoyant une URL.\n5. Définissez ⟦BM⟧ avec un nom de test unique et son extension, comme ⟦R⟧. Vide, le champ conserve le nom entrant, ou utilise ⟦S⟧ à défaut. Si votre nom n’a pas d’extension, celle du binaire est ajoutée si disponible.\n6. Exécutez une fois le nœud dosya. Comparez ⟦T⟧, ⟦U⟧, ⟦V⟧, ⟦W⟧ et ⟦X⟧ renvoyés à la cible prévue avant d’activer des exécutions planifiées ou événementielles.",
+    "body16": "Pour des noms variables, passez ⟦BN⟧ à une expression comme ⟦Y⟧ si le JSON entrant contient réellement ⟦Z⟧. Les sélecteurs d’espace de travail/dossier acceptent des valeurs **By ID** issues d’étapes précédentes. Les paramètres sont résolus pour chaque élément entrant. Une expression vide ne choisit pas de destination. Resource et Operation sont des options fixes, pas des expressions de données.",
+    "body18": "## Vérifiez le résultat",
+    "body20": "Ouvrez ⟦BO⟧ dans l’espace de travail et le dossier dosya choisis. Confirmez le nom de test unique, la taille et le contenu. La sortie est un objet JSON de métadonnées, pas les octets importés ni une URL de partage public. Elle contient ⟦AA⟧, ⟦AB⟧, ⟦AC⟧, ⟦AD⟧, ⟦AE⟧, ⟦AF⟧, ⟦AG⟧, ⟦AH⟧, ⟦AI⟧, ⟦AJ⟧, ⟦AK⟧ et ⟦AL⟧. À la racine, l’importation a ⟦AM⟧.",
+    "body22": "Un nom nouveau crée un fichier. Un nom visible existant dans le même dossier crée une autre version de ce fichier. ⟦AN⟧ indique si la version renvoyée dépasse 1. Un nom de test différent évite que la vérification remplace le contenu actuel d’un fichier. L’importation ne crée pas de lien de partage : ajoutez une étape ⟦BP⟧ seulement si vous voulez partager le fichier.",
+    "body24": "## Taille, délais et nouvelles exécutions",
+    "body26": "Jusqu’à **52 428 800 octets (50 Mio)**, les fichiers utilisent une seule requête. Au-delà, ils utilisent une session multipart et des parties séquentielles dimensionnées par la réponse dosya. Les binaires stockés par n8n sont lus en flux pour les transferts multipart. Le base64 intégré est déjà en mémoire. Cela supprime le plafond d’une seule requête, mais les limites du forfait, de l’espace de travail/de la clé et la capacité de l’hôte n8n limitent toujours l’importation.",
+    "body28": "Les requêtes d’importation, de partie et de finalisation ont chacune un délai de ⟦BQ⟧. Les requêtes API ordinaires ont **60 secondes**. Les requêtes répétables sans risque sont tentées au plus **3 fois** en cas d’erreur transitoire. Les délais d’attente de plus de **30 secondes** liés à une limite de fréquence sont signalés au processus sans bloquer indéfiniment le nœud. Pour ces délais, utilisez un nœud Wait ou une politique de reprise explicite.",
+    "body30": "L’importation en une requête dérive une clé d’idempotence de l’exécution, du nœud, de l’élément, de la cible, du nom et du contenu. Réessayer cette même importation peut renvoyer le résultat enregistré avec ⟦AO⟧. Une nouvelle exécution du processus a une autre clé : le même nom peut donc créer une version. L’envoi des parties multipart peut être retenté sans risque, mais une requête d’initialisation ou de finalisation au résultat ambigu n’est pas renvoyée automatiquement. En cas d’échec, le nœud tente d’annuler la session ouverte. Examinez dosya avant de relancer une exécution ayant dépassé son délai : cela ne prouve pas qu’aucun fichier n’a été enregistré.",
+    "body32": "## Corrigez le champ ou la réponse en échec",
+    "body34": "| Échec | Action |\n| --- | --- |\n| **No workspace selected** | Choisissez Workspace ou corrigez l’ID fourni. **Workspace IDs start with ws_** signale des ID manuels invalides. |\n| Entrée binaire absente | Exécutez l’étape qui produit le fichier et examinez Binary. Copiez sa propriété dans Input Data Field Name. Un élément uniquement JSON ne peut pas être importé. |\n| **dosya.dev did not accept the API key** | Remplacez la clé mal saisie, expirée ou révoquée dans l’identifiant. |\n| 403 mentionnant **anchored at a folder** | Utilisez une clé autorisant l’API sans ancrage de dossier. Cet ancrage fonctionne via WebDAV/S3, pas ce nœud REST. |\n| Autre 403 ou destination invisible | Vérifiez la restriction de la clé à un espace de travail, le rôle du membre et l’accès aux dossiers. Modifier File Name ne rétablit pas un droit expiré. |\n| 413 | Vérifiez la limite réelle de taille par fichier du forfait, de l’espace de travail ou de la clé. Multipart ne l’annule pas. |\n| Refus de capacité de stockage | Libérez du stockage adapté ou demandez à l’admin d’augmenter sa limite. Un plafond d’espace de travail n’exige pas forcément une mise à niveau du forfait. |\n| **dosya.dev did not open a multi-part upload** | Vérifiez l’état du service, puis réessayez. Si le problème persiste, gardez les détails d’exécution pour l’assistance. |\n| 429 | Suivez le délai affiché, réduisez les processus simultanés ou insérez un Wait entre les lots. |",
+    "body36": "## Résultat attendu",
+    "body38": "Chaque entrée réussie produit les métadonnées du fichier à la bonne destination, vérifiables avec le binaire original. Déconnecter l’identifiant n8n ou révoquer sa clé arrête les usages API futurs. Les fichiers déjà importés restent dans dosya, avec les versions créées par les exécutions précédentes.",
+    "body40": "## Guides associés",
+    "body42": "- [Connecter dosya à n8n](⟦BB⟧)\n- [Créer un processus n8n](⟦BC⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "nbsp": "Les points-virgules sans espace suivent les URL de référence exactes de la source."
+    },
+    "body4": {
+      "decimal": "0.1.1 et 20.15 sont des versions logicielles.",
+      "term": "Settings est le contrôle anglais de n8n, pas un libellé dosya. Owner/Admin sont les rôles exacts de l’instance n8n, pas les contrôles de rôle dosya."
+    },
+    "body16": {
+      "term": "Support signifie la prise en charge des valeurs By ID, pas l’équipe d’assistance."
+    },
+    "body14": {
+      "term": "Upload est le nom exact de l’opération n8n, sans catalogue français. Bytes est rendu par octets en prose."
+    },
+    "body20": {
+      "term": "Byte est rendu par octets en prose sans symbole."
+    },
+    "body26": {
+      "term": "Byte est rendu par octets en prose sans symbole."
+    },
+    "body34": {
+      "term": "Upgrade est ici une mise à niveau du forfait dans une explication, pas le libellé du bouton Mettre à niveau."
+    },
+    "body6": {
+      "free": "Message du test et champs n8n laissés dans leur anglais exact, sans catalogue français."
+    },
+    "keyword4": {
+      "term": "No workspace selected est le message exact de validation n8n, conservé comme mot-clé."
+    }
+  }
+}

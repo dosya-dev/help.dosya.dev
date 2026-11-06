@@ -1,0 +1,29 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Corrigez le point de terminaison ou la région S3",
+    "summary": "Corrigez le chemin S3 dosya, l’adressage par chemin, le compartiment de l’espace de travail et la signature. Utilisez us-east-1, valeur client publiée et testée.",
+    "verification": "Vérification locale le 2026-10-14 du guide « Corrigez le point de terminaison ou la région S3 » sur l’implémentation publiée : `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. La version de production reste desservie par `{keep00004}` et les gestionnaires API associés. Aucun comportement non publié n’est décrit.",
+    "keyword0": "s3 corriger point de terminaison région",
+    "keyword1": "fiabilité de la connexion compatible S3",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration de stockage cloud",
+    "alt7": "Processus en quatre étapes pour corriger le point de terminaison ou la région S3 : utiliser https://api.dosya.dev/s3 en gardant /s3. Choisir us-east-1, valeur publiée : une autre région est acceptée si sa signature est cohérente. Activer l’adressage du compartiment par chemin vers {keep00040}. Lister un préfixe autorisé après correction et vérifier les clés des objets reçus.",
+    "alt8": "Référence pour corriger le point de terminaison ou la région S3 : présentation de l’accès dosya compatible S3.",
+    "body0": "La passerelle S3 dosya se trouve sous l’hôte API. La configuration publiée utilise {keep00005}, la région {keep00006}, l’adressage par chemin et l’ID de l’espace de travail comme nom de compartiment, par exemple {keep00007}. La région remplit un champ client obligatoire. La passerelle n’impose pas de région de signature fixe.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Ce schéma décrit le processus de correction du point de terminaison ou de la région S3 : « Utilisez {keep00038} en gardant le chemin /s3. », puis « Choisissez us-east-1, valeur publiée. Une autre région est acceptée si sa signature est cohérente. », « Activez l’adressage du compartiment par chemin vers {keep00041}. » et enfin « Listez un préfixe autorisé après correction et vérifiez les clés des objets reçus. ». {keep00023}Ouvrir la capture en taille réelle{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Avant de commencer",
+    "body6": "Utilisez un identifiant S3 dont la clé API parente autorise la {keep00039}. L’utilisateur doit toujours appartenir à l’espace de travail du compartiment et son rôle autoriser S3. Lister les objets exige aussi l’accès aux fichiers.",
+    "body8": "La région de signature relève du protocole, pas de l’emplacement physique des octets importés. dosya stocke les nouveaux objets dans la région configurée pour l’espace de travail. Ses instructions client et sa réponse de compatibilité indiquent {keep00008}. La vérification de signature dérive la clé de signature de la région et du service inscrits dans la portée des identifiants de chaque requête.",
+    "body10": "## Étapes",
+    "body12": "1. Ouvrez le profil du client sans exposer son secret. Comparez le point de terminaison caractère par caractère avec {keep00009}.\n2. Utilisez {keep00010} pour la configuration publiée et testée en production. Une autre région n’est pas une erreur en soi si le client emploie cette même valeur dans la portée des identifiants et la clé de signature.\n3. Activez l’adressage par chemin pour obtenir des requêtes de forme {keep00011}, et non un sous-domaine d’espace de travail.\n4. Donnez au compartiment l’ID exact de l’espace de travail renvoyé par dosya, pas son nom d’affichage, son slug ni un nom de dossier.\n5. Retestez avec un listage limité de la racine ou une requête {keep00012}. Pour **SignatureDoesNotMatch**, examinez ensemble le secret, le chemin canonique, les paramètres de requête, les en-têtes signés, le hachage du corps, la date, la région et le service. Changer la région seule ne corrige pas un autre défaut de signature.\n6. Si la requête réussit, listez un préfixe de test autorisé et vérifiez les noms des clés reçues avant de rétablir la charge habituelle du client.",
+    "body14": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Référence pour corriger le point de terminaison ou la région S3 : présentation de l’accès dosya compatible S3. {keep00032}Ouvrir la capture en taille réelle{keep00033}.{keep00034}{keep00035}",
+    "body16": "## Résultat attendu",
+    "body18": "Le client signe le chemin réel de la requête {keep00013} et atteint le compartiment voulu. Un listage valide ne renvoie que les espaces de travail et objets autorisés par la clé API, le rôle du membre et l’éventuel ancrage de dossier.",
+    "body20": "**InvalidAccessKeyId** indique un identifiant d’accès S3 inconnu ou révoqué. **SignatureDoesNotMatch** signifie que le client et la passerelle ont calculé des requêtes canoniques ou clés de signature différentes. Cela ne prouve pas qu’une région autre que {keep00014} a causé l’échec. **NoSuchBucket** indique un ID d’espace de travail erroné ou inaccessible à cet utilisateur.",
+    "body22": "## Guides associés",
+    "body24": "- [Connectez des outils compatibles S3]({keep00036})\n- [Dépannez l’accès S3]({keep00037})"
+  },
+  "terms": [],
+  "notes": {}
+}

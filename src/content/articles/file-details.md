@@ -2,16 +2,25 @@
 {
   "articleId": "hc-file-details",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "View file details",
   "summary": "Open Dosya file details to verify size, MIME type, region, uploader, timestamps, origin, sharing state, versions, and permitted file actions.",
   "category": "files",
   "articleSlug": "file-details",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/web/src/components/file-detail-panel.tsx, apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/versions/restore.ts, apps/api/src/pages/api/files/[id]/download.ts, and apps/api/src/pages/api/files/[id]/editor-config.ts. Production behavior was not re-tested.",
-  "related": ["hc-preview-files", "hc-organize-files"],
-  "keywords": ["file details", "file details and copy", "Dosya help", "cloud storage", "file management"]
+  "verification": "Verified locally against apps/web/src/components/file-detail-panel.tsx, apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/versions/restore.ts, apps/api/src/pages/api/files/[id]/download.ts, and apps/api/src/pages/api/files/[id]/editor-config.ts. Production behavior was not re-tested. Narrow source check on 2026-10-23: Verified restore commits before its response in apps/api/src/pages/api/files/[id]/versions/restore.ts and client failure handling in apps/web/src/components/file-detail-panel.tsx; distinguished refusal from an uncertain response. Confirmed automatic trash cleanup in apps/api/src/pages/api/internal/files/purge-trash.ts. Original full-article review date retained; no production action.",
+  "related": [
+    "hc-preview-files",
+    "hc-organize-files"
+  ],
+  "keywords": [
+    "file details",
+    "file details and copy",
+    "Dosya help",
+    "cloud storage",
+    "file management"
+  ]
 }
 ---
 File details identify the selected cloud object and place its primary actions, version controls, and format-specific editor entry in one panel. Use its identity fields before downloading, sharing, copying, restoring, editing, or deleting anything, and expect the server to enforce access again after a visible control is selected.
@@ -41,9 +50,9 @@ A full lock replaces the panel contents with **This file is locked**, an **Enter
 
 **Revoke link** is destructive for that share URL: after success it disappears from the active list and recipients can no longer use it. A failure shows **Revoke failed — The share link could not be revoked.** Copying the URL changes only your clipboard.
 
-Restoring a noncurrent version sends a separate request that requires `upload_files` and reports **Restored to vN.** when accepted. It changes which content is current, so preview the target version before selecting **Restore**. A refusal or other failed request reports **Restore failed** and leaves the current version unchanged. Version download links request the selected historical version without restoring it, but their presence does not guarantee that the download endpoint will release the bytes.
+Restoring a noncurrent version sends a separate request that requires `upload_files` and reports **Restored to vN.** when accepted. It changes which content is current, so preview the target version before selecting **Restore**. A refusal reports **Restore failed** without changing the current version through that request. If the response is lost or uncertain, a restore may already have succeeded; refresh Versions and inspect the current content before retrying. Version download links request the selected historical version without restoring it, but their presence does not guarantee that the download endpoint will release the bytes.
 
-Deleting from the details panel follows the normal confirmation flow and initially moves the file to trash, where it continues to use storage. Permanent deletion is a later explicit action and cannot be undone. Viewing metadata, closing the panel, or switching inspector tabs changes no file data.
+Deleting from the details panel follows the normal confirmation flow and initially moves the file to trash, where it continues to use storage. Permanent deletion can happen later through an explicit purge or plan-based automatic trash cleanup and cannot be undone. Viewing metadata, closing the panel, or switching inspector tabs changes no file data.
 
 ## If information is missing
 

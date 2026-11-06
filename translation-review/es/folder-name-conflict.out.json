@@ -1,0 +1,37 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve un conflicto de nombre de carpeta",
+    "summary": "Resuelve conflictos al crear, renombrar, mover o restaurar con nombres únicos y entiende los sufijos automáticos al recuperar carpetas.",
+    "verification": "Revisado localmente con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008} y pruebas de conflictos. No se probó comportamiento de producción al actualizar documentación.",
+    "keyword0": "conflicto de nombre de carpeta",
+    "keyword1": "gestión de carpetas",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en nube",
+    "keyword4": "gestión de archivos",
+    "alt8": "Decisiones de conflictos de carpeta al crear, renombrar, mover y restaurar desde Eliminado.",
+    "alt9": "Selector de destino con nombres de carpeta visibles antes de resolver colisión bajo el mismo padre.",
+    "body0": "Solo se permite una carpeta activa con un nombre bajo el mismo padre. Crear, renombrar, mover y restaurar resuelven colisiones de distinta forma: depende de qué acción dio el mensaje.",
+    "body2": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}Crear reutiliza ruta; renombrar y mover rechazan colisión; restaurar elige nombre numerado libre. {keep00028}Abrir captura a tamaño completo{keep00029}.{keep00030}{keep00031}",
+    "body4": "## Antes de empezar",
+    "body6": "- Compara la ruta completa: nombres iguales se permiten bajo distintos padres.\n- Se recortan espacios; máximo 100 caracteres. No admite {keep00009}, {keep00010}, {keep00011}, {keep00012} ni controles.\n- Crear admite ruta de hasta 500 caracteres; barras normales e inversas separan carpetas, no forman parte del nombre.\n- La comparación de carpetas hermanas en el servidor usa {keep00013} de SQLite, sensible a mayúsculas. {keep00014} y {keep00015} son distintos: comprueba también mayúsculas al buscar conflicto.",
+    "body8": "## Pasos",
+    "body10": "1. Identifica la acción y la regla:\n   - **Crear carpeta:** una ruta existente funciona y devuelve la carpeta final existente. {keep00016} puede ser cero; no duplica.\n   - **Renombrar:** rechaza con **A folder with this name already exists in this folder**.\n   - **Mover a carpeta:** deja el origen intacto y da **A folder with this name already exists in the target folder**.\n   - **Restaurar:** usa el nombre original, luego {keep00017}, {keep00018} hasta {keep00019}; una colisión excepcional mayor usa sufijo de fecha/hora.\n2. Ante rechazo al mover o renombrar, abre la carpeta superior de destino y decide cuál conserva el nombre.\n3. Renombra una carpeta con valor único significativo. No uses barras provisionales: renombrar solo admite un tramo.\n4. Repite mover o renombrar y actualiza padre.\n5. Tras restaurar, lee el nombre real en aviso {keep00043} y búscalo con ese nombre.",
+    "body12": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Inspecciona el destino antes de renombrar: otra carpeta homónima en otro lugar no causa conflicto. {keep00037}Abrir captura a tamaño completo{keep00038}.{keep00039}{keep00040}",
+    "body14": "## Resultado esperado",
+    "body16": "Cada nombre tiene una fila activa bajo el padre. Rechazar mover o renombrar no cambia nada. Crear una ruta existente conserva la carpeta y el contenido. Restaurar conserva la rama recuperada; solo la raíz recibe un nombre libre entre hermanos.",
+    "body18": "## Solución de problemas",
+    "body20": "- **Crear dice que existe tras solicitud simultánea.** Una carrera rara da **A folder named “…” already exists here**. Actualiza y, si existe la ruta, ábrela sin volver a crear.\n- **Rechaza nombre antes de comparar.** Sigue {keep00044}, **El nombre supera 100 caracteres.**, {keep00045} o equivalentes de creación con tramo concreto.\n- **Mover falla tras renombrar destino.** Comprueba que el origen no entre en sí mismo o descendiente y actualiza el árbol del selector.\n- **Restauró en raíz del espacio de trabajo.** El padre aún está eliminado o ya no existe. Restáuralo o créalo y mueve la carpeta recuperada allí.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Organiza archivos]({keep00041})\n- [Mueve y renombra archivos]({keep00042})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "free": "Crear carpeta/Renombrar/Mover a carpeta/Restaurar copian etiquetas reales de files.tsx y catálogo web es; respuestas de colisión API quedan inglesas."
+    },
+    "body20": {
+      "free": "El nombre supera100 caracteres copia common.error.nameTooLongMaxMax con max100 del validador traducido por translateExternal en files.tsx:1016. La carrera de creación conserva mensaje inglés del original."
+    }
+  }
+}

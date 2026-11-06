@@ -1,0 +1,45 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen API-Schlüssel auf einen Workspace-Ordner beschränken",
+    "summary": "Binden Sie WebDAV- oder S3-Zugangsdaten an einen Ordner. Prüfen Sie den eingebundenen Teilbaum und was passiert, wenn Sie den Anker in den Papierkorb verschieben oder endgültig löschen.",
+    "verification": "Am 2026-10-15 lokal anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009} quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "keyword0": "API-Schlüssel mit Ordnerbindung",
+    "keyword1": "Workspace-API-Schlüssel",
+    "keyword2": "Ordneranker",
+    "keyword3": "eingeschränkte Zugangsdaten",
+    "keyword4": "Cloud-Speicher",
+    "alt8": "Vier Schritte: Ordneranker wählen, WebDAV oder einmalige S3-Zugangsdaten vorbereiten, Protokollberechtigung der Rolle prüfen und einen Nachbarpfad ablehnen.",
+    "alt9": "dosya-API-Schlüsseleinstellungen für Workspace-, Ordner- und Protokollgrenzen.",
+    "body0": "Ein Ordneranker macht den gewählten Teilbaum zum sichtbaren Stamm der Zugangsdaten. Diese Begrenzung gilt für WebDAV- und S3-Zugänge, nicht für REST oder SFTP.",
+    "body2": "{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Vier Schritte: Ordneranker wählen, WebDAV oder einmalige S3-Zugangsdaten vorbereiten, Protokollberechtigung der Rolle prüfen und einen Nachbarpfad ablehnen. {keep00027}Screenshot in voller Größe öffnen{keep00028}.{keep00029}{keep00030}",
+    "body4": "## Unterstützte Kombination",
+    "body6": "Öffnen Sie {keep00043}, {keep00044} und {keep00045}. Wählen Sie unter {keep00046} einen Workspace und {keep00047}. Die Auswahl heißt {keep00048}; bestätigt wird mit {keep00049}.",
+    "body8": "Wählen Sie unter Protokolle **WebDAV** oder {keep00050}. Die Workspace-Rolle braucht {keep00010} für WebDAV oder {keep00011} für S3. Normales REST antwortet mit JSON {keep00012}. Ein SFTP-Client meldet einen Anmelde- oder Anfragefehler des Zugangs.",
+    "body10": "## Schritte",
+    "body12": "1. Erstellen Sie einen entbehrlichen Workspace-Baum mit einer Datei im geplanten Anker und einer in einem Nachbarordner.\n2. Wählen Sie im Dialog die nötige Aktionsberechtigung. Binden Sie den Workspace, wählen Sie über {keep00051} den Anker und erlauben Sie WebDAV oder S3.\n3. Erstellen Sie für WebDAV das Geheimnis {keep00013}. Für S3 wählen Sie in der gespeicherten Zeile unter {keep00053} den Wert {keep00052}. Kopieren Sie einmalig {keep00054}, {keep00055}, {keep00056} und {keep00057}.\n4. Prüfen Sie die passende Protokollberechtigung der Mitgliedsrolle. Binden Sie WebDAV ein oder adressieren Sie den S3-Workspace. Sein Stamm muss im gewählten Ordner beginnen.\n5. Lesen oder schreiben Sie entsprechend der Berechtigung das erlaubte Testelement im Teilbaum.\n6. Fordern Sie den Nachbarpfad an und erwarten Sie Ablehnung. Notieren Sie die geprüfte Grenze und widerrufen Sie die Testzugangsdaten.",
+    "body14": "## Lebenszyklus des Ankers",
+    "body16": "Berechtigung, Protokoll, aktuelle Rolle, Sperren und andere Regeln gelten weiter. WebDAV meldet etwa {keep00014} oder {keep00015}. S3 liefert XML {keep00016} mit entsprechender Meldung. Die persönliche Ordnerbeschränkung kann weiter einengen. Unvereinbare Bindungen melden {keep00017}.",
+    "body18": "Liegt der Anker im Papierkorb, antworten WebDAV und S3 mit {keep00018}. Wiederherstellen kann seine ID wieder nutzbar machen. Endgültiges Leeren des Ankers oder eines übergeordneten Teilbaums löscht jeden dort gebundenen API-Schlüssel und dessen REST-/S3-Cache. Diese Schlüsselentfernung ist endgültig.",
+    "body20": "Wird ein aktiver Anker verschoben oder umbenannt, bleibt seine Ordner-ID gleich. Clients sehen denselben Teilbaum an der neuen Stelle oder unter dem neuen Namen. Die Zugangsdaten werden nicht neu gebunden.",
+    "body22": "## Erwartetes Ergebnis",
+    "body24": "Der Protokollstamm zeigt den gewählten Ordner samt Nachfahren. Nachbardaten bleiben unerreichbar. Papierkorb oder endgültiges Leeren des Ankers verweigert Zugriff, statt ihn auszuweiten.",
+    "body26": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}Verbinden Sie den Ordneranker mit einer passenden Aktionsberechtigung. {keep00036}Screenshot in voller Größe öffnen{keep00037}.{keep00038}{keep00039}",
+    "body28": "## Weitere Anleitungen",
+    "body30": "- [Einen API-Schlüssel erstellen und verwalten]({keep00040})\n- [API-Schlüsselberechtigung wählen]({keep00041})\n- [Mitglied auf einen Ordner beschränken]({keep00042})\n"
+  },
+  "terms": [
+    {
+      "en": "folder anchor",
+      "de": "Ordneranker",
+      "pos": "noun m",
+      "where": "API-key root folder binding for WebDAV and S3; distinct from a human member’s independent folder confinement. Deleting or moving the anchor retains the documented credential lifecycle.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body16": {
+      "term": "The current human role and independent personal folder restriction are retained in context. No service/key permission overrides them. The specific credential here is the API-Schlüssel or its secret. This does not widen its reach or substitute a browser/account session."
+    }
+  }
+}

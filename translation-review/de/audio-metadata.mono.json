@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "Audiotitel und Interpreten aus Metadaten lesen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie Audiotags in Web-, Desktop- und mobiler App. Erfahren Sie, wann Dateinamen als Ersatz dienen und wie Sie fehlende Metadaten sicher prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/components/audio/use-audio-tags.ts, packages/audio-player/src/tags/parse.ts, packages/audio-player/src/tags/id3.ts, packages/audio-player/src/tags/mp4.ts, apps/mobile/src/player/metadata/extract.ts und apps/mobile/src/player/metadata/metadataStore.ts geprüft. Produktive Wiedergabe für diese Fassung nicht erprobt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Audiometadaten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Medien- und Dokumentvorschau",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "Dateiverwaltung",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Audiometadaten: geöffneter Titel, eingebettete Tags, Dateiname als Ersatz und Lesegrenzen je Plattform.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "dosya-Vorschaureferenz zum Öffnen von Dateiansicht und Details vor dem Vergleich angezeigter Audiometadaten.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya liest eingebettete Audiotags im jeweiligen Client. Das Lesen ändert die Datei nicht, schreibt keine korrigierten Tags und sendet keine Werte an den Dateidatensatz zurück.",
+    "changed": true,
+    "why": "Ungrammatische Verknüpfung der verneinten Aktionen korrigiert."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audio-metadata-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/audio-metadata-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-metadata-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audio-metadata-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audio-metadata-workflow-map-2026-10-14.webp\" alt=\"Audiometadaten: geöffneter Titel, eingebettete Tags, Dateiname als Ersatz und Lesegrenzen je Plattform.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vergleichen Sie eingebetteten Titel, Interpreten, Album und Coverbild mit den Ersatzangaben, die dosya bei unlesbaren Tags zeigt. <a class=\"workflow-map-full\" href=\"/screenshots/audio-metadata-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/audio-metadata-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-metadata-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Was dosya lesen kann",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Web- und Desktop-App fordern nur die ersten 262.144 Bytes (256 KiB) an. Sie erkennen MP3-ID3v2.2, ID3v2.3 und ID3v2.4 sowie MP4-Metadaten in `.m4a`, `.mp4` und `.m4b`. MP3 kann Titel, Interpret, Album, Coverbild, Liedtext, Dauer, Bitrate und Abtastrate liefern. MP4 liefert Titel, Interpret, Album, Dauer und Coverbild. Eingebettete Bilder über 2 MiB werden bei beiden Familien ignoriert.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Die mobile App liest die lokal zwischengespeicherte Kopie statt einer Tagabfrage. Sie unterstützt MP4 sowie `.aac` und `.alac`, überspringt Tags aber bei Dateien über 50 MiB. Ihr Metadaten-Cache nutzt Datei-ID, Größe und Änderungszeit. Geänderte oder neu hochgeladene Versionen werden daher erneut gelesen.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Ohne eingebetteten Titel nutzen alle Clients den Dateinamen ohne Endung. Web und Desktop lassen fehlende Interpreten- oder Albumzeilen weg. Mobil kann der umgebende Ordner oder die Quelle als Interpret in der Warteschlange dienen. Die mobile Dateivorschau zeigt zwischengespeicherte Tags und Bilder erst nach dem Auslesen durch den Player.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. Öffnen Sie **Dateien** und eine Audiodatei, auf die Sie Lesezugriff haben. Entsperren Sie die Datei bei vollständiger Sperre zuerst.\n2. Öffnen Sie Audiovorschau oder Player. Vergleichen Sie Titel, Interpret und Album mit den Quelltags, nicht nur dem Dateinamen.\n3. Prüfen Sie in Web und Desktop die Angaben unter dem Titel: Dateiendung in Großbuchstaben, Größe sowie ausgelesene MP3-Bit- und Abtastrate.\n4. Spielen Sie mobil die zwischengespeicherte Datei einmal ab, wenn die Vorschau nur Dateiname oder Standardsymbol zeigt. Kehren Sie nach dem Auslesen zur Vorschau zurück.\n5. Prüfen Sie bei fehlenden Feldern die Plattformgrenzen. Ein großer ID3-Block, MP4-Tags nach den ersten 256 KiB, Bilder über 2 MiB oder mobile Dateien über 50 MiB können zur vorgesehenen Anzeige des Dateinamens als Ersatz führen.",
+    "changed": true,
+    "why": "Zugriff, festgelegte Sperrbezeichnung und Metadatenersatz natürlich formuliert."
+  },
+  "body16": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/preview-supported-image-2026-10-12.webp\"><img src=\"/screenshots/preview-supported-image-2026-10-12.webp\" alt=\"dosya-Vorschaureferenz zum Öffnen von Dateiansicht und Details vor dem Vergleich angezeigter Audiometadaten.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Öffnen Sie die Dateiansicht wie gezeigt. Vergleichen Sie dann die Tags des Audioplayers mit den bekannten Quellmetadaten dieses Titels. <a href=\"/screenshots/preview-supported-image-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Der Player zeigt unterstützte eingebettete Werte, soweit vorhanden und lesbar. Fehlende oder unlesbare Tags führen zu Ersatzangaben, ohne die Datei zu ändern. Ein Dekodierungsfehler ist davon getrennt. Im Web erscheint **Dieser Browser kann dieses Audioformat nicht dekodieren. Laden Sie die Datei herunter, um sie in einer anderen App abzuspielen.**, in der Desktop-App **Dieses Audioformat lässt sich nicht wiedergeben. Laden Sie die Datei herunter und öffnen Sie sie mit einer anderen App.**",
+    "changed": true,
+    "why": "Plattformbezug natürlich formuliert."
+  },
+  "body22": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- **Dateiname statt Titel.** Prüfen Sie, ob die Quelle einen unterstützten Titel-Tag enthält und dieser innerhalb der Lesegrenze liegt.\n- **Texttags erscheinen, das Bild fehlt.** Prüfen Sie das eingebettete Bild. Bei ID3-MP3 und MP4 darf es höchstens 2 MiB groß sein.\n- **Mobil bleiben alte Metadaten.** Prüfen Sie, ob sich Größe oder Änderungszeit der hochgeladenen Datei änderten. Solche Änderungen machen den Cache ungültig.\n- **Die Datei spielt nicht.** Laden Sie sie bei obiger Dekodierungsmeldung herunter und öffnen Sie sie in einer anderen App. Tagänderungen ergänzen keine Codecs.",
+    "changed": true,
+    "why": "Prüfung des Tags und Auslöser der Cache-Invalidierung grammatisch eindeutig formuliert."
+  },
+  "body26": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Steuerung der Medienvorschau](/files/media-preview-controls)\n- [Dateien in der Vorschau öffnen](/files/preview-files)\n",
+    "changed": false,
+    "why": ""
+  }
+}

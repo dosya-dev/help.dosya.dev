@@ -1,0 +1,59 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Ein Objekt mit einem S3-Client herunterladen",
+    "summary": "Laden Sie ein dosya-Objekt über das S3-Gateway mit AWS CLI herunter. Nutzen Sie den dokumentierten Endpunkt, die Region, den Workspace-Bucket und Leseberechtigungen.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/s3.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/s3/[...path].ts, apps/api/src/lib/s3/auth.ts, apps/api/src/lib/s3/operations/get-object.ts, apps/api/src/lib/s3/operations/head-object.ts und S3-Pfad-/Ankertests quellengeprüft. Kein Produktionsobjekt heruntergeladen. Die begrenzte Quellkorrektur wurde am 2026-10-22 anhand der AWS-CLI-Konfigurationsreferenz (https://docs.aws.amazon.com/cli/latest/reference/configure/), der S3-Konfigurationsreferenz (https://docs.aws.amazon.com/cli/latest/topic/s3-config.html) und der Anleitung zum eigenen Profil in apps/help/src/content/articles/s3-aws-cli-connect.md geprüft: geheime Befehlsargumente und Schreibzugriffe auf das Standardprofil durch interaktive Einrichtung eines benannten Profils, profilgebundene Pfadadressierung und ausdrückliche Profilauswahl bei jedem entfernten Befehl ersetzt. Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Prüfumfang. Keine Zugangsdaten eingegeben und keine entfernte Anfrage ausgeführt.",
+    "keyword0": "S3 Objekt herunterladen",
+    "keyword1": "Cloud-Speicher-Download mit AWS CLI",
+    "keyword2": "dosya-S3-Endpunkt",
+    "keyword3": "S3-Zugangsdaten mit Lesezugriff",
+    "alt7": "AWS-CLI-Schritte zum Objektdownload mit dosya-S3-Endpunkt, Region us-east-1, Workspace-ID als Bucket, Objektschlüssel und lokalem Ausgabepfad.",
+    "alt8": "dosya-S3-Integrationsseite mit Zugangsdaten-Erstellung, Gateway-Endpunkt, Region us-east-1 und Bucket-ID des aktiven Workspace.",
+    "body0": "Jeder dosya-Workspace ist als S3-kompatibler Bucket erreichbar. Der Endpunkt ist `https://api.dosya.dev/s3`, die Signaturregion `us-east-1`. Der Bucket-Name ist die Workspace-ID unter **Integrationen → S3**.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/s3-download-object-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/s3-download-object-help-workflow-2026-10-14.webp\" alt=\"AWS-CLI-Schritte zum Objektdownload mit dosya-S3-Endpunkt, Region us-east-1, Workspace-ID als Bucket, Objektschlüssel und lokalem Ausgabepfad.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Bestimmen Sie Workspace-Bucket und relativen Objektschlüssel. Prüfen Sie die Länge und kopieren Sie die Bytes an einen bewusst gewählten lokalen Pfad. <a href=\"/screenshots/s3-download-object-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Zugangsdaten und Berechtigungen vorbereiten",
+    "body6": "Ihre Workspace-Rolle muss **S3-Gateway**, Dateizugriff und Downloads erlauben. Bei gesperrtem S3 zeigt die Einrichtungsseite **Das S3-Gateway ist für Ihre Rolle nicht verfügbar.**. Ein Inhaber oder Admin muss die Rolle ändern.",
+    "body8": "Erstellen Sie unter **Profil → API-Schlüssel** einen API-Schlüssel mit **Nur lesbar**. Beschränken Sie die Protokolle auf **S3-Gateway**, wenn er nur Downloads dient. Ergänzen Sie dessen S3-Zugangsdaten. dosya zeigt den geheimen Zugriffsschlüssel einmal. Kopieren Sie ihn bei Erstellung in eine sichere Zugangsdatenablage.",
+    "body10": "Eine Workspace-Bindung kann auf den erwarteten Bucket begrenzen. Ein Ordneranker ist ebenfalls möglich. Der Ordner bildet in der S3-Ansicht den Stamm `/`. Objektschlüssel sind ankerrelativ. Pfade darüber oder daneben sind unerreichbar.",
+    "body12": "Wählen Sie ein neues eigenes AWS-CLI-Profil für diesen Download. Prüfen Sie zuerst `aws configure list-profiles`. Gibt es `dosya-download-test` bereits, nutzen Sie in allen folgenden Befehlen durchgehend einen anderen unbenutzten Namen.",
+    "body14": "Geben Sie die angezeigte S3-Zugriffsschlüssel-ID und das Geheimnis interaktiv ein:\n\n```sh\naws configure --profile dosya-download-test\n```",
+    "body16": "Geben Sie an den Eingabeaufforderungen S3-Zugriffsschlüssel-ID, Geheimnis, `us-east-1` und `json` ein. Nutzen Sie weder geheime Befehlsargumente noch aufgezeichnete Terminalsitzungen. Die Eingabe vermeidet den Shell-Befehlsverlauf, garantiert aber keine maskierten Zugangsdaten. AWS CLI speichert sie standardmäßig in `~/.aws/credentials`, Einstellungen in `~/.aws/config`. Das sind lokale Dateien, kein verschlüsselter Passworttresor. Halten Sie sie privat und aus geteilten Mitschriften oder Repositories heraus.",
+    "body18": "Setzen Sie pfadbasierte Adressierung nur für dieses Profil:\n\n```sh\naws configure set s3.addressing_style path --profile dosya-download-test\n```",
+    "body20": "Behalten Sie `--profile dosya-download-test` bei jedem entfernten Befehl bei. So nutzt oder ändert diese Anleitung das Standardprofil nicht.",
+    "body22": "## Schritte",
+    "body24": "1. Kopieren Sie die Workspace-ID aus **Integrationen → S3**. Bestimmen Sie den genauen Objektschlüssel mit einer eng begrenzten Präfixliste:\n\n   ```sh\n   aws --profile dosya-download-test --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \\\n     s3api list-objects-v2 --bucket WORKSPACE_ID --prefix 'path/to/'\n   ```",
+    "body26": "2. Prüfen Sie `ContentLength` des S3-Objekts, ohne Inhalt herunterzuladen:\n\n   ```sh\n   aws --profile dosya-download-test --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \\\n     s3api head-object --bucket WORKSPACE_ID --key 'path/to/object.bin'\n   ```",
+    "body28": "3. Wählen Sie einen neuen lokalen Dateinamen oder sichern Sie den bisherigen Zielpfad. `aws s3 cp` kann das im Befehl genannte lokale Ziel ersetzen.\n4. Laden Sie das Objekt herunter:\n\n   ```sh\n   aws --profile dosya-download-test --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \\\n     s3 cp 's3://WORKSPACE_ID/path/to/object.bin' './object.bin'\n   ```",
+    "body30": "5. Vergleichen Sie die lokale Bytezahl mit `ContentLength` aus `head-object`. Wenn eine unabhängig vertrauenswürdige Prüfsumme der Quelle vorliegt, berechnen Sie diese lokal mit demselben Algorithmus und vergleichen Sie beide Werte. Nicht jeder S3-ETag ist ein übertragbarer Inhaltshash.",
+    "body32": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-s3-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-s3-overview-2026-10-13.webp\" alt=\"dosya-S3-Integrationsseite mit Zugangsdaten-Erstellung, Gateway-Endpunkt, Region us-east-1 und Bucket-ID des aktiven Workspace.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die S3-Integration liefert die drei Verbindungskonstanten für AWS CLI: Endpunkt, Signaturregion und Workspace-ID als Bucket. <a href=\"/screenshots/developer-s3-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body34": "## Fehlerbehebung",
+    "body36": "- `AccessDenied: API key scope 'upload' cannot download files` bedeutet reinen Upload-Zugriff. Erstellen Sie stattdessen einen API-Schlüssel mit Lese- oder Vollzugriff.\n- `AccessDenied: Access denied` bedeutet fehlenden allgemeinen Dateizugriff der Rolle. `AccessDenied: Download not allowed` betrifft die separate Download-Berechtigung.\n- `NoSuchBucket` weist meist auf falsche Workspace-ID, andere API-Schlüssel-Bindung oder verlorene Mitgliedschaft hin.\n- `NoSuchKey` bedeutet, dass der relative Pfad keine sichtbare vorhandene Datei erreicht. Ausgeblendete Inhalte gelten ebenfalls als fehlend. Bei Ordneranker entfallen alle Pfadsegmente darüber.\n- `AccessDenied: Object is locked` bedeutet eine vollständige Sperre der Datei oder eines übergeordneten Ordners. Persönliches Entsperren in der Web-App erlaubt keine S3-Downloadanfrage.\n- Prüfen Sie bei `SignatureDoesNotMatch` das Zugangsdatenpaar, den Endpunkt und die Signaturregion `us-east-1`. Das Geheimnis allein lässt sich nicht neu erzeugen. Es erscheint nur einmal. Erstellen Sie bei Verlust ein neues S3-Paar.\n- Ein unerfüllbarer Bytebereich liefert HTTP `416` mit `Content-Range: bytes */SIZE`. Prüfen Sie die aktuelle Objektgröße und wiederholen Sie ohne veraltete Bereichsangabe.",
+    "body38": "Der Download liest dosya nur. Er entfernt, verschiebt oder ändert das Cloud-Objekt nicht. Wenn Sie einen vorhandenen lokalen Ausgabepfad überschreiben, betrifft das nur die lokale Datei. Ohne eine weitere lokale Kopie lässt sich das über dosya nicht rückgängig machen.",
+    "body40": "## Erwartetes Ergebnis",
+    "body42": "AWS CLI endet erfolgreich. Die lokale Dateigröße stimmt mit `ContentLength` aus S3 überein. Eine unabhängig bekannte Prüfsumme stimmt ebenfalls überein, sofern vorhanden. Das Quellobjekt bleibt unter demselben dosya-Workspace-Pfad unverändert.",
+    "body44": "## Weitere Anleitungen",
+    "body46": "- [Einen S3-Client verbinden](/integrations/s3-connect)\n- [S3-Berechtigungen beschränken](/developers/s3-permissions)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Historical review and narrow named-profile correction retain exact dates, URLs and source paths. No local AWS credentials, profile, cloud object or remote request was changed."
+    },
+    "summary": {
+      "term": "The separated imperative laden … herunter preserves the same download."
+    },
+    "body10": {
+      "term": "S3-Ansicht is a protocol view, not a viewing permission or counter. The same anchored API-key credential remains scoped to its selected folder."
+    },
+    "body16": {
+      "term": "Shared refers to transcripts or repositories given to others, not dosya Freigaben."
+    },
+    "body28": {
+      "term": "The separated German imperative laden … herunter preserves the same download."
+    },
+    "body36": {
+      "term": "Issue here means creating a replacement API-key credential, not a support-chat Anliegen."
+    }
+  }
+}

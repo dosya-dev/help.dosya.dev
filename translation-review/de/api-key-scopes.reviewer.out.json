@@ -1,0 +1,56 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Lese-, Upload- oder Vollzugriff für API-Schlüssel wählen",
+    "summary": "Wählen Sie Nur lesbar, Nur Upload oder Vollzugriff nach den benötigten Clientaktionen. Prüfen Sie eine erlaubte Anfrage und eine ausdrücklich verweigerte Grenze.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/middleware.ts quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "keyword0": "API-Schlüssel Berechtigung",
+    "keyword1": "Lesezugangsdaten",
+    "keyword2": "Upload-Zugangsdaten",
+    "keyword3": "Vollzugriff",
+    "keyword4": "geringste nötige Berechtigung",
+    "keyword5": "Cloud-Speicher",
+    "alt9": "Vier Schritte: Nur lesbar, Nur Upload und Vollzugriff vergleichen, Clientmethoden einer Klasse zuordnen, eine erlaubte Anfrage testen und die Ablehnung außerhalb der Berechtigung prüfen.",
+    "alt10": "dosya-API-Schlüsselberechtigungen: Lese-, Upload- und Vollzugriff erlauben möglichst eng begrenzte Zugangsdaten.",
+    "body0": "dosya-Berechtigungen sind getrennte Aktionsklassen, keine Stufenleiter. **Nur Upload** umfasst kein Lesen. Erlaubte Protokolle ergänzen keine fehlenden Befugnisse.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" alt=\"Vier Schritte: Nur lesbar, Nur Upload und Vollzugriff vergleichen, Clientmethoden einer Klasse zuordnen, eine erlaubte Anfrage testen und die Ablehnung außerhalb der Berechtigung prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Nur lesbar, Nur Upload und Vollzugriff vergleichen, Clientmethoden einer Klasse zuordnen, eine erlaubte Anfrage testen und die Ablehnung außerhalb der Berechtigung prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Berechtigungsmodell",
+    "body6": "**Nur lesbar** erlaubt Auflisten und Herunterladen. **Nur Upload** umfasst Uploadvorgänge und das Erstellen von Zielordnern, aber weder Listen noch Löschen bestehender Daten. **Vollzugriff** umfasst Lesen, Hochladen, Verschieben, Löschen und weitere Verwaltungsänderungen innerhalb von Rolle und Einschränkungen.",
+    "body8": "GET, HEAD und OPTIONS brauchen bei REST normalerweise Lesezugriff. Jede Route unter `/api/upload/*` und `POST /api/folders` braucht Schreibzugriff. Nicht zugeordnete Änderungen werden vorsorglich nur mit Vollzugriff erlaubt.",
+    "body10": "## Schritte",
+    "body12": "1. Notieren Sie genaue Endpunkte und Methoden des Clients, auch zur Prüfung und Bereinigung.\n2. Wählen Sie **Nur lesbar** für reine Listen und Downloads oder **Nur Upload**, wenn der Job nur annimmt und anderswo prüfen kann.\n3. Wählen Sie **Vollzugriff** nur für Umbenennen, Verschieben, Freigeben, Löschen oder die Kombination von Lesen mit eingeschränktem Schreiben.\n4. Setzen Sie Protokoll-, Workspace-, Herkunfts-, Nutzungs- und Gültigkeitsregeln. Diese ersetzen die Aktionsberechtigung nicht.\n5. Erstellen Sie den API-Schlüssel. Status und Ergebnis einer vorgesehenen Anfrage müssen die Befugnis belegen.\n6. Senden Sie eine harmlose Anfrage außerhalb dieser Klasse und erwarten Sie `This credential's scope is '<scope>' and cannot perform METHOD /path`.",
+    "body14": "## Wichtige Einzelheit bei Uploads",
+    "body16": "Die Karte Nur Upload sagt **Neue Dateien hinzufügen. Bereits vorhandene Dateien lassen sich nicht lesen oder löschen.** Der Uploadendpunkt kann eine aktive gleichnamige Datei als neue Version übernehmen. Wählen Sie eindeutige Namen, wenn die Integration nie die Versionshistorie bestehender Dateien ändern darf.",
+    "body18": "Wirksamer Zugriff ist die Schnittmenge aus Berechtigung, Protokoll, Workspace- oder Ordnerbereich, aktueller Rolle, IP-/Zeitregeln, Nutzungslimits, Tarifregeln und Inhaltssperren. Vollzugriff umgeht keine dieser Regeln.",
+    "body20": "API-Schlüssel sind nach Erstellung nicht bearbeitbar. Für engere oder weitere Produktionsrechte duplizieren Sie die verfügbaren Einstellungen, erstellen ein neues Geheimnis und stellen den Client um. Widerrufen Sie den alten API-Schlüssel nach der Prüfung.",
+    "body22": "## Erwartetes Ergebnis",
+    "body24": "Der API-Schlüssel führt die erforderliche Aktionsklasse aus. Die bewusste Grenzanfrage erhält die genaue Berechtigungsablehnung. Einschränkungen werden nicht mit zusätzlichen Befugnissen verwechselt.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"dosya-API-Schlüsselberechtigungen: Lese-, Upload- und Vollzugriff erlauben möglichst eng begrenzte Zugangsdaten.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Wählen Sie die engste passende Berechtigung und prüfen Sie beide Seiten ihrer Grenze. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body28": "## Weitere Anleitungen",
+    "body30": "- [Einen API-Schlüssel erstellen und verwalten](/developers/api-key)\n- [API-Schlüssel auf einen Ordner beschränken](/developers/api-key-folder-access)\n- [Protokolle begrenzen](/developers/api-key-protocols)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "The same operation permission is identified by its exact German option or rights in context; no member-role permission is added or removed."
+    },
+    "verification": {
+      "term": "The same operation permission is identified by its exact German option or rights in context; no member-role permission is added or removed. The historical verification says the described flow has not been tested in production; it need not repeat a generic Dienst noun to preserve that scope."
+    },
+    "alt9": {
+      "term": "This means assigning client methods to permission classes in an explanatory diagram, not the geographic Karte feature."
+    },
+    "body2": {
+      "term": "This means assigning client methods to permission classes in an explanatory diagram, not the geographic Karte feature."
+    },
+    "body6": {
+      "term": "The current human role and independent personal folder restriction are retained in context. No service/key permission overrides them."
+    },
+    "body12": {
+      "term": "Origin means client source IP/usage conditions here, not the web-security CORS Ursprungsadresse term. The same restriction remains explicit."
+    },
+    "body20": {
+      "term": "The specific credential here is the API-Schlüssel or its secret. This does not widen its reach or substitute a browser/account session."
+    }
+  }
+}

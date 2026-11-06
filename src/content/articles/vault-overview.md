@@ -1,5 +1,30 @@
 ---
-{"articleId":"hc-vault-overview","locale":"en","revision":1,"title":"Understand Dosya Vault","summary":"Learn what Vault protects, how browser-side encryption and Spaces work, and when ordinary files or password-protected share links are more suitable.","category":"files","articleSlug":"vault-overview","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed the Vault setup, unlock, Space, upload, download and lock states against the local current web app and encryption store on 2026-10-12. Screenshots use isolated representative data.","related":["hc-vault-setup","hc-vault-files","hc-vault-recovery","hc-password-link"],"keywords":["vault","end-to-end encryption","encrypted files","encrypted space","client-side encryption","vault lock"]}
+{
+  "articleId": "hc-vault-overview",
+  "locale": "en",
+  "revision": 2,
+  "title": "Understand Dosya Vault",
+  "summary": "Learn what Vault protects, how browser-side encryption and Spaces work, and when ordinary files or password-protected share links are more suitable.",
+  "category": "files",
+  "articleSlug": "vault-overview",
+  "status": "published",
+  "lastReviewed": "2026-10-12",
+  "verification": "Reviewed the Vault setup, unlock, Space, upload, download and lock states against the local current web app and encryption store on 2026-10-12. Screenshots use isolated representative data. Narrow source check on 2026-10-23: Verified encrypted-folder navigation, currentFolderId uploads and drop filtering in apps/web/src/components/e2ee/encrypted-browser.tsx and folder-aware store methods in apps/web/src/stores/e2ee.ts; distinguished existing-folder browsing from unsupported folder-tree import. Original full-article review date retained; no production Vault action.",
+  "related": [
+    "hc-vault-setup",
+    "hc-vault-files",
+    "hc-vault-recovery",
+    "hc-password-link"
+  ],
+  "keywords": [
+    "vault",
+    "end-to-end encryption",
+    "encrypted files",
+    "encrypted space",
+    "client-side encryption",
+    "vault lock"
+  ]
+}
 ---
 Dosya Vault is a separate area for end-to-end encrypted files. Your browser encrypts a file before it leaves the device, and Dosya stores ciphertext. You unlock the Vault locally with your Vault passphrase or recovery key.
 
@@ -29,7 +54,7 @@ When Vault is unlocked, you can see the Spaces available to you and work with th
 ## Limits and security boundaries
 
 - Dosya cannot reset a forgotten Vault passphrase or reconstruct a lost recovery key.
-- Folders are not supported in Vault yet. Dropping a folder uploads supported loose files at the Space root rather than recreating its folder tree.
+- The browser can browse existing encrypted folders and upload individual files into the current folder. Folder-tree import is not supported: dropping a folder does not recreate its hierarchy or upload its nested contents; only loose files dropped alongside it are uploaded to the current encrypted folder.
 - Ordinary share links and their passwords are separate from Vault access and do not decrypt Vault files.
 - Anyone with your recovery key can use it to unlock your Vault identity. Store it like a high-value secret.
 - End-to-end encryption protects file contents in the Vault flow. It does not remove the need to secure the device, browser session and account.
@@ -38,7 +63,7 @@ When Vault is unlocked, you can see the Spaces available to you and work with th
 
 **Vault asks for a different password.** Enter the Vault passphrase created during setup, rather than your normal account password.
 
-**A folder did not appear after dropping it.** Vault does not preserve folder structures yet. Upload individual files and organize them by Space.
+**A dropped folder did not appear.** The browser does not import folder trees. Upload the needed individual files directly into the intended Space or existing encrypted folder; do not assume the folder’s nested contents were uploaded.
 
 **A teammate cannot open an ordinary share link to a Vault file.** Vault uses encrypted Space membership. Add the intended member through the Vault access flow rather than sending a standard file link.
 

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cli-auth",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Authenticate the Dosya CLI safely",
   "summary": "Sign in interactively, through stdin, or with DOSYA_API_KEY; verify the account, understand credential precedence, and revoke stored access safely.",
   "category": "developers",
   "articleSlug": "cli-authenticate",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14. Verified login forms, key validation, credential precedence, config storage, file permissions, account output, logout and server-side revocation in apps/cli/src/commands/auth.ts; apps/cli/src/commands/whoami.ts; apps/cli/src/config.ts; apps/cli/src/output.ts; apps/cli/tests/integration/auth.test.ts; apps/cli/tests/integration/whoami.test.ts; and apps/cli/README.md. Local repository evidence only; no production request was made.",
+  "verification": "Source-reviewed on 2026-10-14. Verified login forms, key validation, credential precedence, config storage, file permissions, account output, logout and server-side revocation in apps/cli/src/commands/auth.ts; apps/cli/src/commands/whoami.ts; apps/cli/src/config.ts; apps/cli/src/output.ts; apps/cli/tests/integration/auth.test.ts; apps/cli/tests/integration/whoami.test.ts; and apps/cli/README.md. Local repository evidence only; no production request was made. Correction source-reviewed locally on 2026-10-22 against apps/cli/src/commands/auth.ts, apps/api/src/pages/api/me/api-keys/current.ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/kv-cache.ts and apps/api/src/lib/kv-defer.ts. Confirmed self-revocation deletes the key and requests deferred cache invalidation; warm cached authentication is not an immediate global cutoff. No production request was made.",
   "related": [
     "hc-cli-install",
     "hc-cli-workspace",
@@ -99,7 +99,7 @@ To destroy the stored key on the server and then clear the local file, run:
 dosya auth logout --revoke
 ```
 
-Server-side revocation is irreversible and immediately breaks every process using that key. If revocation fails, the CLI keeps the local credential so the command can be retried. A 401 means the stored key is already invalid, so the CLI safely clears it. An environment-only `DOSYA_API_KEY` is not managed by logout; revoke that credential from **Profile → API keys**.
+Server-side revocation is irreversible. It deletes the key and requests cache invalidation. Cached authentication can remain accepted until caches clear or expire; stop old clients and verify refusal before treating access as closed. If revocation fails, the CLI keeps the local credential so the command can be retried. A 401 means the stored key is already invalid, so the CLI safely clears it. An environment-only `DOSYA_API_KEY` is not managed by logout; revoke that credential from **Profile → API keys**.
 
 ## Expected result
 

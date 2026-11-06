@@ -1,7 +1,32 @@
 ---
-{"articleId":"hc-vault-recovery","locale":"en","revision":1,"title":"Recover access to Dosya Vault","summary":"Unlock Vault with the recovery key when the passphrase is unavailable, and understand the permanent consequences of destroying a Vault identity.","category":"files","articleSlug":"vault-recovery","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed recovery-key unlock and the destructive Vault reset path against the local current web app and encryption store on 2026-10-12. The illustrated key is fictional and isolated.","related":["hc-vault-setup","hc-vault-overview","hc-vault-files","hc-password-reset"],"keywords":["vault recovery","recovery key","forgot vault passphrase","destroy vault","reset encrypted identity","unrecoverable files"]}
+{
+  "articleId": "hc-vault-recovery",
+  "locale": "en",
+  "revision": 2,
+  "title": "Recover access to Dosya Vault",
+  "summary": "Unlock Vault with the recovery key when the passphrase is unavailable, and understand the permanent consequences of destroying a Vault identity.",
+  "category": "files",
+  "articleSlug": "vault-recovery",
+  "status": "published",
+  "lastReviewed": "2026-10-12",
+  "verification": "Reviewed recovery-key unlock and the destructive Vault reset path against the local current web app and encryption store on 2026-10-12. The illustrated key is fictional and isolated. Narrow source check on 2026-10-23: Verified caller-only identity/grant/member deletion and shared-data preservation in apps/api/src/pages/api/e2ee/user-keys.ts and user-keys.delete.unit.test.ts; corrected the scope of irreversible access loss. Confirmed account-password/TOTP reauthentication and explicit refusal for email-code 2FA. Original full-article review date retained; no production Vault action.",
+  "related": [
+    "hc-vault-setup",
+    "hc-vault-overview",
+    "hc-vault-files",
+    "hc-password-reset"
+  ],
+  "keywords": [
+    "vault recovery",
+    "recovery key",
+    "forgot vault passphrase",
+    "destroy vault",
+    "reset encrypted identity",
+    "unrecoverable files"
+  ]
+}
 ---
-Use the recovery key when you cannot enter the Vault passphrase. It restores access to the encrypted identity; destroying the Vault is a separate last-resort action that makes every file encrypted under the old identity unreadable.
+Use the recovery key when you cannot enter the Vault passphrase. It restores access to the encrypted identity. Destroying that identity is a separate last-resort action that permanently removes your decryption access through it; it does not destroy other members’ identities or their existing access to shared Space data.
 
 ## Before you start
 
@@ -31,15 +56,15 @@ A valid recovery key unlocks the existing Vault identity and its encrypted Space
 
 1. Exhaust searches for the Vault passphrase, recovery key and any trusted device with an active unlocked session.
 2. Read the destructive warning in full.
-3. If every old Vault file can be abandoned, select **Destroy vault and start over**.
-4. Confirm with the requested account password and two-factor authentication when enabled.
+3. Select **Destroy vault and start over** only if you can permanently abandon your access through the old identity, including access to shared Spaces. Other members keep their own identities and access; a Space with no surviving member has nobody left who can open it.
+4. Confirm with the account password and the required acknowledgement. Authenticator-app 2FA also requires a current code. An account using email-code 2FA cannot complete destruction; switch to an authenticator app before using this path.
 5. Create a new encrypted identity and save its new recovery key.
 
 ## Limits and irreversible consequences
 
 - Dosya cannot reset the Vault passphrase or generate the old recovery key.
 - If both are lost, the old encrypted files cannot be recovered by Dosya support.
-- Destroying the Vault identity does not decrypt or migrate old files. It makes all files encrypted for that identity permanently unreadable.
+- Identity destruction does not decrypt or migrate old files. It deletes your identity bundle, grants and Space memberships, making those files unreadable through your destroyed identity. Other members’ identities and shared Space data are preserved; already saved local copies are unaffected.
 - Your account password and account password-reset email do not decrypt Vault data.
 - Removing spaces or dashes can help normalize a copied key, but missing or changed key characters cannot be reconstructed.
 

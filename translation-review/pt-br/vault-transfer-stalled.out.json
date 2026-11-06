@@ -1,0 +1,32 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Diagnostique uma transferência parada no Vault",
+    "summary": "Diagnostique envios e downloads do Vault que parecem parados, considere o processamento na memória e a sequência dos arquivos e tente de novo sem duplicar o que já deu certo.",
+    "verification": "Revisado com base em {keep00000}, {keep00001}, {keep00002} e {keep00003} em 2026-10-14. O comportamento em produção não foi consultado. Esta revisão aguarda publicação. Verificação restrita em 2026-10-23: fileDeps em {keep00004} captura referências da sessão/Espaço para cada envio ou download assíncrono. Bloquear limpa as referências ativas do mecanismo e do armazenamento sem sinal de interrupção. Bloquear foi distinguido de cancelamento garantido da transferência. Data da revisão completa original mantida. Nenhuma ação no Vault em produção.",
+    "keyword0": "transferência parada no Vault",
+    "keyword1": "recuperação e diagnóstico do Vault",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas adaptado ao tema: aguardar o estado ocupado do Vault, conferir conexão e armazenamento, ler o erro exato e tentar um arquivo de novo.",
+    "body0": "A interface atual do Vault tem um estado ocupado compartilhado, sem progresso por arquivo. Ela carrega cada arquivo selecionado para envio na memória do navegador, criptografa e envia os arquivos em sequência, atualiza a pasta e mostra um aviso temporário de sucesso ou falha.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}O mapa mostra o comportamento atual de transferências com um único estado ocupado, sem uma fila inexistente. {keep00016}Abrir captura de tela em tamanho original{keep00017}.{keep00018}{keep00019}",
+    "body4": "## Etapas",
+    "body6": "1. Mantenha a aba do Vault aberta enquanto a estrutura de carregamento aparece. Recarregar ou limpar dados do site pode interromper a operação, sem fila de retomada. Bloquear limpa a sessão ativa da interface, mas não garante cancelar a transferência: uma tarefa com estado de criptografia capturado ou uma requisição em andamento ainda pode terminar. Desbloqueie e atualize o destino antes de tentar de novo.\n2. Num envio de vários arquivos, aguarde os anteriores terminarem antes de presumir que o último parou. {keep00005} processa um arquivo da lista por vez e só informa sucesso após atualizar a pasta.\n3. Confira conexão do navegador, armazenamento do espaço de trabalho ativo, política de envio e vínculo do Espaço com um espaço de trabalho existente. Numa recusa por falta de escopo, o armazenamento web vincula o Espaço ao espaço de trabalho ativo e tenta mais uma vez.\n4. Leia o erro vermelho do Vault e o aviso temporário. Falhas de envio usam {keep00022} com ação {keep00023}. Falhas de download usam {keep00024}. As mensagens alternativas são {keep00006} e {keep00007}\n5. Atualize a pasta antes de tentar de novo. Uma operação anterior pode ter sido confirmada mesmo que a atualização final ou o aviso tenha falhado. Confira se o nome do arquivo já existe.\n6. Tente de novo um arquivo pequeno ou um download por vez. O Vault divide o texto em claro em blocos de até 4 MiB, mas o armazenamento web ainda mantém o arquivo selecionado ou download reconstruído na memória.",
+    "body8": "**Recuperação de concorrência.** O cliente criptografado pode selar de novo e repetir a confirmação de um arquivo até cinco vezes quando a chave do espaço de trabalho é renovada. Um espaço de trabalho que muda sem parar pode acabar retornando erro em vez de esperar para sempre.",
+    "body10": "**Sem garantia em segundo plano.** O fluxo do Vault no navegador não promete continuar a transferência após fechar a aba ou o dispositivo entrar em suspensão. Para arquivos grandes, mantenha o navegador ativo e evite sobrecarregar a memória com muitas abas abertas ao mesmo tempo.",
+    "body12": "## Resultado esperado",
+    "body14": "O item da nova tentativa aparece uma vez na pasta criptografada atualizada ou produz um erro visível específico para relatar. Não dependa de uma porcentagem de progresso nem de uma fila de retomada que a interface atual do Vault não oferece.",
+    "body16": "## Guias relacionados",
+    "body18": "- [Recupere e reabra uma identidade do Vault]({keep00020})\n- [Resolva problemas de desbloqueio por senha do Vault e chave de recuperação]({keep00021})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Mecanismo/armazenamento names the Vault cryptographic execution components, not the desktop About Electron/Chromium Motor label."
+    },
+    "body8": {
+      "term": "Recuperação de concorrência is conflicting Vault commits/key rotation, not how many desktop transfers overlap."
+    }
+  }
+}

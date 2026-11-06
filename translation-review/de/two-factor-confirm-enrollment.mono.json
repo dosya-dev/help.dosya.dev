@@ -1,0 +1,97 @@
+{
+  "title": {
+    "text": "Einrichtung der Zwei-Faktor-Authentifizierung bestätigen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Bestätigen Sie die Einrichtung Ihrer Authentifizierungs-App für Dosya mit einem neuen sechsstelligen Code. Beachten Sie das Zeitfenster und sichern Sie den Notfallcodesatz offline.",
+    "changed": true,
+    "why": "Die Authentifizierungs-App wird natürlich als für Dosya eingerichtete App beschrieben."
+  },
+  "verification": {
+    "text": "Lokal anhand der Quellen apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me/2fa/verify-totp.ts, apps/api/src/lib/totp.ts und apps/api/src/lib/totp-consume.ts geprüft. Keine produktiven 2FA-Änderungen durchgeführt. Eng begrenzte Quellkorrektur am 2026-10-23 anhand von apps/api/src/pages/api/auth/reset-password.ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/lib/kv-cache.ts, apps/web/src/pages/profile/sessions.tsx, apps/api/src/lib/totp.ts und src/pages/contact.astro geprüft. Cache-Verteilung und gegebenenfalls Erhalt der mit dem Aufrufer verknüpften Zugangsdaten präzisiert, Webwiderruf und Kontaktanweisungen im abgemeldeten Zustand angeglichen sowie das TOTP-Fenster mit drei Zeitschritten von der tolerierten Uhrzeitabweichung unterschieden. Bestehendes Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Umfang. Keine Aktion an einem produktiven Konto durchgeführt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Zwei-Faktor-Einrichtung bestätigen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Zwei-Faktor-Authentifizierung verwalten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "sicherer Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Einrichtungsweg von Enable authenticator und QR-Scan über Verify and enable bis zu zehn Notfallcodes.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Passwort- und Zwei-Faktor-Seite: Password and 2FA ausgewählt, Authenticator mit Not enabled und Schaltfläche Enable authenticator.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "**Authentifizierungs-App aktivieren** erstellt einen vorgemerkten Einrichtungsschlüssel. Die Zwei-Faktor-Authentifizierung ist erst aktiv, wenn Dosya einen sechsstelligen Code annimmt. Aktivierung des Schlüssels und Erzeugung der Notfallcodes erfolgen in einem Datenbankvorgang.",
+    "changed": true,
+    "why": "Die Beschreibung wird innerhalb der Längengrenze gestrafft; Aktivierung und Notfallcodes bleiben ein gemeinsamer Datenbankvorgang."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/two-factor-confirm-enrollment-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/two-factor-confirm-enrollment-help-workflow-2026-10-14.webp\" alt=\"Einrichtungsweg von Enable authenticator und QR-Scan über Verify and enable bis zu zehn Notfallcodes.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Einrichtung ist erst aktiv, wenn ein neuer sechsstelliger TOTP-Code angenommen wurde und die Ansicht Recovery codes erscheint. <a href=\"/screenshots/two-factor-confirm-enrollment-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Der angenommene Code wird mit einer natürlichen vollständigen Bezeichnung benannt."
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Öffnen Sie **Profil → Passwort & 2FA → Authentifizierungs-App aktivieren**.\n2. Scannen Sie den QR-Code oder geben Sie den Einrichtungsschlüssel in Ihrer Authentifizierungs-App ein. Einrichtung: Aussteller **dosya.dev**, sechs Ziffern, SHA-1 und einem Takt von 30 Sekunden.\n3. Wechselt der aktuelle Code gleich, warten Sie auf einen neuen. Geben Sie alle sechs Ziffern ein und wählen Sie **Prüfen und aktivieren**.\n4. Dosya akzeptiert den aktuellen 30-Sekunden-Schritt sowie je einen angrenzenden davor und danach. Diese drei Schritte umfassen 90 Sekunden. Das erlaubt keine Uhrzeitabweichung von 90 Sekunden. Ungültiger Wert: **Invalid code. Check your authenticator app and try again.**\n5. Ohne begonnene Einrichtung oder vorgemerkten Einrichtungsschlüssel: **No TOTP secret found. Start setup first.**\n6. Sichern Sie nach erfolgreicher Aktivierung alle 10 Notfallcodes mit **Alle kopieren** oder **Herunterladen**. Wählen Sie dann **Fertig**.\n7. Prüfen Sie zurück in der Einstellungszeile das Kennzeichen **Authentifizierungs-App** und **Verbleibende Codes: 10 von 10**.",
+    "changed": true,
+    "why": "Takt und erfolgreiche Aktivierung werden grammatisch vollständig benannt."
+  },
+  "body8": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/two-factor-start-2026-10-10.webp\"><img src=\"/screenshots/two-factor-start-2026-10-10.webp\" alt=\"Passwort- und Zwei-Faktor-Seite: Password and 2FA ausgewählt, Authenticator mit Not enabled und Schaltfläche Enable authenticator.\" width=\"1440\" height=\"820\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die abgebildeten Einstellungen zeigen die noch deaktivierte Authentifizierungs-App und die Schaltfläche zum Beginn der Einrichtung. <a href=\"/screenshots/two-factor-start-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Der Zeitschritt des Einrichtungscodes wird als verbraucht gespeichert. Derselbe App-Code kann deshalb nicht sofort eine Anmeldung abschließen. Schließen Sie den Dialog vor der Bestätigung, bleibt 2FA unverändert.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Der vorgemerkte verschlüsselte Einrichtungsschlüssel wird zum aktiven App-Schlüssel, die Methode wird auf TOTP umgestellt. Zehn Hashes einmal nutzbarer Notfallcodes ersetzen jeden früheren Satz. Eine verpflichtende Sicherheitsmitteilung hält die Aktivierung der App-2FA fest.",
+    "changed": true,
+    "why": "Die Methodenänderung wird als vollständiger Satzteil formuliert."
+  },
+  "body16": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "- [Zwei-Faktor-Authentifizierung einrichten](/account/two-factor)\n- [Zwei-Faktor-Wiederherstellung nutzen](/account/two-factor-recovery)\n",
+    "changed": false,
+    "why": ""
+  }
+}

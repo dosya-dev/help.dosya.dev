@@ -1,0 +1,140 @@
+{
+  "date": "2026-10-23",
+  "flow": "Connect SFTP, verify host identity and credentials, transfer safely, recover and disconnect",
+  "state": "English sources audited and contextual extractions frozen; Turkish translations not authored",
+  "implementationChecks": [
+    "apps/ftp-server/src/sftp.ts:password auth/exact email/ban/WRITE/CLOSE/offset handling",
+    "apps/ftp-server/src/api.ts:login cache, retry limits and authenticated API proxy",
+    "apps/ftp-server/src/access.ts:workspace role gate and cache",
+    "apps/ftp-server/src/config.ts:configurable directory cache",
+    "apps/api/src/lib/api-key-auth.ts and kv-cache.ts:separate cached authorization"
+  ],
+  "verification": "45 focused SFTP auth/cache/access/config/ban/size/stale-read tests passed; 202 historical help migrations through0434 plus0415–0434 idempotent reapply and foreign-key check passed. No production connection or host fingerprint verified.",
+  "notes": [
+    "0434 qualifies layered cache propagation in five sources and fixes reversible version-change wording in one. Original lastReviewed dates retained.",
+    "Host-key identity verification requires a separate trusted fingerprint; no locally certified production fingerprint exists.",
+    "Upload commits at CLOSE; no durable server-side upload resume. Download resume can read a changing source and needs integrity verification.",
+    "Follow-up0438 supersedes resume-transfer with r7 to require explicit equality comparison of printed hashes. Original r6 extraction/review artifacts archived."
+  ],
+  "totalArticles": 13,
+  "totalStrings": 329,
+  "articles": [
+    {
+      "slug": "sftp-connect",
+      "articleId": "hc-sftp-connect",
+      "revision": 7,
+      "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882",
+      "contentHash": "40df0179499f34b8c880097fb0d33e283352914e591391ed7b284ec0a85c858c",
+      "strings": 39,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-disconnect-safely",
+      "articleId": "hc-sftp-disconnect-safely",
+      "revision": 6,
+      "sourceHash": "e55d92ff90b1fae31d48b3f7164eeacc0d64fcddbbfd2903f061ec5cf13e0c45",
+      "contentHash": "c9560958086fc20c81d5d4fb40677f7c0829f69f236773bde44a36d660ad477b",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-download-file",
+      "articleId": "hc-sftp-download-file",
+      "revision": 5,
+      "sourceHash": "ec2badf29d6a0232f95ea9a453c1f0e8b8f0020fe8b3dbebebecf0a6d5706ea5",
+      "contentHash": "0d18f4dca6ff38f7889e8b2b093994e69d2dbde00e72c735f43f16cb635f6b01",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-filezilla-connect",
+      "articleId": "hc-sftp-filezilla-connect",
+      "revision": 5,
+      "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef",
+      "contentHash": "34d4c8005a746d998cc71162e0f8c6a04120b4bad79fba67160af0c65275031c",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-fix-restricted-folder",
+      "articleId": "hc-sftp-fix-restricted-folder",
+      "revision": 5,
+      "sourceHash": "3a4e8f6d573511e404c30e29b636ad0fc5c0fb18f7279e69a5ca4a11734d7494",
+      "contentHash": "036d1ee3586f4c9a3bfa3d6d850e22614b1b096c0fee7300a49f30adc63bc648",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-host-key-warning",
+      "articleId": "hc-sftp-host-key-warning",
+      "revision": 5,
+      "sourceHash": "d918ae14151998b6d8bec0d6023d37ed9aa92e85406bcd9dc27685deb539f482",
+      "contentHash": "c7561e0d9afb1681dd9809bfde4ce3c8c4f497c216eee6812913b3640212fd45",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-resolve-authentication-failure",
+      "articleId": "hc-sftp-resolve-authentication-failure",
+      "revision": 5,
+      "sourceHash": "169157ae947c6e5462c3656e39f82db9de52734e9550ead525dba725d5607647",
+      "contentHash": "508dbff7d587a3d638663c83788b60543d1e67c9907af48c2e491b3d542a64e3",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-restricted-key",
+      "articleId": "hc-sftp-restricted-key",
+      "revision": 7,
+      "sourceHash": "1e52d2795ef343b02f7359d5ea8d8008d71912d99f472d64415ed573749e2db3",
+      "contentHash": "09a146f1defa2af09a36a852d1346634b9f1d94e129830435a86ea2bfdb3f171",
+      "strings": 28,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-resume-transfer",
+      "articleId": "hc-sftp-resume-transfer",
+      "revision": 7,
+      "sourceHash": "7163ea3b370196b19442ab140d1d6e22272e2942c5c17f453e7d4680a08643fc",
+      "contentHash": "4285c64648bf3d809551254c7bd3f76393bc8c075d1b9c7198106996c0bc2e95",
+      "strings": 36,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-retry-interrupted-transfer",
+      "articleId": "hc-sftp-retry-interrupted-transfer",
+      "revision": 6,
+      "sourceHash": "9b8945d5dc1d53631311e990ef3fb5d4ddca142854a50b49b1551f83b99a97ec",
+      "contentHash": "d014acd5e614523593989993843d24c23c2fd0a25a6381b665d18a32bd01f56f",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-troubleshoot",
+      "articleId": "hc-sftp-troubleshoot",
+      "revision": 7,
+      "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9",
+      "contentHash": "41f32fa7f53af6de66866449934d71e8c37f9f8282fec75e8c05e1cdabd078ea",
+      "strings": 37,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-upload-file",
+      "articleId": "hc-sftp-upload-file",
+      "revision": 5,
+      "sourceHash": "0e933a71af1b56ed4f037188922c17cf80eaac5e4a35c55b879fc97420ee372a",
+      "contentHash": "3055663669407495faf64f0226d16fdec7772ac9e601f209e6e4f8a4ce79cd0e",
+      "strings": 21,
+      "translation": "not authored"
+    },
+    {
+      "slug": "sftp-verify-host-key-change",
+      "articleId": "hc-sftp-verify-host-key-change",
+      "revision": 5,
+      "sourceHash": "5a36b9186a8c80a0cc4eb602eca9131636303a4e93388df054ade725335abafb",
+      "contentHash": "7730454eecbec890daea716762c8b8dac9f3634236bc0035a8054de1707c2b28",
+      "strings": 21,
+      "translation": "not authored"
+    }
+  ]
+}

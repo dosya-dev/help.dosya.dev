@@ -1,0 +1,32 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Revisa las restricciones de batería que pausan la copia de seguridad",
+    "summary": "Diagnostica la copia de seguridad móvil con restricciones de batería. Distingue las reglas de inicio de dosya, la programación del sistema, las esperas activas y las excepciones manuales.",
+    "verification": "Fuentes revisadas localmente el 14/10/2026: {keep00000}, {keep00001}, {keep00002}(tabs)/backup.tsx y {keep00003}. No se probó en producción. Revisión pendiente de publicación. Etiqueta comprobada el 23/10/2026: {keep00004} usa common.action.startBackup (Iniciar copia de seguridad) para iniciar manualmente. Sin cambios de comportamiento.",
+    "keyword0": "restricciones de batería copia de seguridad móvil",
+    "keyword1": "Recuperación de la copia de seguridad móvil",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Flujo oscuro de cuatro pasos: ajustes de copia de seguridad, permiso de segundo plano, prueba con la aplicación abierta y cargando y revisión de la cola.",
+    "body0": "dosya comprueba sus reglas de energía. iOS y Android deciden por separado cuándo permiten trabajar en segundo plano. Diagnostica cada capa por separado. Un único interruptor de batería no puede forzar una copia de seguridad inmediata.",
+    "body2": "{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}El flujo abre los ajustes de copia de seguridad, permite trabajar en segundo plano, mantiene la aplicación abierta y cargando y comprueba que la cola avance de nuevo. {keep00010}Abrir captura a tamaño completo{keep00011}.{keep00012}{keep00013}",
+    "body4": "**Reglas de energía de dosya**",
+    "body6": "Una ejecución automática no se inicia sin cargador por debajo del mínimo integrado del 20 % de batería. Ese umbral no es ajustable. {keep00016} añade el requisito de cargar. Bajar del 20 % no pausa una ejecución ya iniciada: las esperas durante ella comprueban la conexión y los ajustes de solo Wi-Fi y solo cargando.",
+    "body8": "## Pasos",
+    "body10": "1. Abre {keep00017} y lee el estado antes de cambiar los ajustes del sistema. Confirma el espacio de trabajo activo y si espera al cargador, al Wi-Fi o a una conexión.\n2. En {keep00018} del móvil, revisa {keep00019}, {keep00020}, {keep00021} y {keep00022}. Anota sus valores originales.\n3. Revisa los ajustes de batería y segundo plano de dosya en el sistema operativo. Los nombres cambian según el sistema y el fabricante. Usa las etiquetas del sistema instalado, sin suponer una ruta universal.\n4. Para una prueba controlada, deja dosya abierto, conecta el cargador y copia un elemento no sensible. {keep00023} inicia una ejecución manual: omite el requisito de cargar para esa ejecución. Confirmar el uso de datos móviles puede omitir temporalmente el requisito de Wi-Fi sin cambiar las preferencias guardadas.\n5. Verifica la copia en {keep00024} en la nube antes de borrar nada del móvil. Después de la prueba, reactiva las restricciones que quieras.",
+    "body12": "**Límites del segundo plano**",
+    "body14": "dosya solicita un intervalo mínimo de 15 minutos en segundo plano, pero el sistema decide cuándo se ejecuta. iOS da unos 120 segundos para preparar las subidas de la tarea programada. {keep00025} activa el transporte nativo con el dispositivo bloqueado, donde es compatible. No está disponible en Expo Go. Android usa un servicio en primer plano mientras hay trabajo activo.",
+    "body16": "Cambiar los ajustes de batería no garantiza un reinicio inmediato. Siguen haciendo falta una ventana permitida, red, acceso a las fotos, acceso al espacio de trabajo y almacenamiento.",
+    "body18": "## Resultado esperado",
+    "body20": "El elemento de prueba avanza con la aplicación abierta y el móvil conectado a la corriente. Después, la copia de seguridad automática se reanuda cuando lo permiten las reglas guardadas y la programación del sistema.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Reintenta errores de copia de seguridad]({keep00014})\n- [Resuelve problemas de copia en segundo plano]({keep00015})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source review refers to inspected code, not remote-import source/origen."
+    }
+  }
+}

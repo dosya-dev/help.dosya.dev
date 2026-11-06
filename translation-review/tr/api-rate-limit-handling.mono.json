@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "dosya.dev API istek sıklığı sınırlarını yönetin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "İstek sıklığı üstbilgilerini okuyun. Retry-After değerine uyun. Sınırlı rastgele bekleme ekleyin. Geçici 429 yanıtında sık istek döngüsü oluşturmadan deneyin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/usage/enforce.ts ve apps/cli/src/client.ts üzerinden yerel inceleme yapıldı. Üretim ortamına yük testi yapılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API istek sıklığı sınırı yönetimi",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "geliştirici işlemleri",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panelde istek sıklığı üstbilgileri incelenir. Retry-After okunur. Yalnız güvenli işlem yeniden denenir. Üç bekleme 60 saniyeyle sınırlanır.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya.dev API istek sınırları için API ve SDK girişleri sunan geliştirici genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya.dev birden fazla sınır uygular. Genel kimlik doğrulamalı trafik ve yükleme kişi başına dakikada 300, listeleme dakikada 600 istekle sınırlıdır. Masaüstü senkronizasyonu istisnası dışında kimlik doğrulamalı IP trafiği dakikada 600 istektir. API anahtarının ayrıca dakikalık istek hakkı olabilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" alt=\"Dört panelde istek sıklığı üstbilgileri incelenir. Retry-After okunur. Yalnız güvenli işlem yeniden denenir. Üç bekleme 60 saniyeyle sınırlanır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema istek sıklığı üstbilgilerini incelemeyi, Retry-After okumayı, yalnız güvenli işlemi yeniden denemeyi ve üç beklemeyi 60 saniyeyle sınırlamayı gösterir. <a class=\"workflow-map-full\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Çağrıyı yapan istemci durum kodunu ve üstbilgileri saklamalıdır. Yalnız JSON ayrıştırmak yeniden deneme işaretini kaybettirir.\n- İsteği tekrarlamanın güvenli olup olmadığını belirleyin. Okuma genelde güvenlidir. Veri değişikliği yola özel yanıt veya tekrar güvenliği kuralı gerektirir.\n- Tekrarı akış kontrolü saymak yerine eşzamanlılığı belgelenmiş sınırın altında tutun.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Her yanıtta `X-RateLimit-Limit`, `X-RateLimit-Remaining` ve `X-RateLimit-Reset` kontrol edin. Genel sınırlayıcı başarılı isteklerde de bunları içerir.\n2. Durum 429 ise gövdeyi ayrıştırmadan `Retry-After` okuyun. Anahtara özel ret `This API key has exceeded its requests-per-minute limit` diyebilir. Yalnız `Retry-After` içermesi garantidir.\n3. Sunucunun istediği süre kadar bekleyin. Paralel işler birlikte uyanmasın diye küçük rastgele ek bekleme uygulayın. Bozuk veya aşırı süreyi işin tamamlanması gereken zamana göre sınırlayın.\n4. Bekledikten sonra okumayı veya tekrarı güvenli yüklemeyi yeniden deneyin. Belirsiz taşıma, ad değiştirme, çöpe taşıma veya başka değişiklikte otomatik tekrar yerine uzak durumu doğrulayın.\n5. Deneme sayısını sınırlayın. dosya.dev CLI en fazla üç kez yeniden dener. Varsayılan sıra 1, 3 ve 8 saniyedir. Geçerli `Retry-After` en fazla 60 saniye olur.\n6. Erişim bilgisi kaydetmeden yolu, durumu, deneme sayısını ve bekleme süresini kaydedin. Tam sıfırlanma aralığından sonra 429 yineleniyorsa eşzamanlılığı azaltın.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya.dev API istek sınırları için API ve SDK girişleri sunan geliştirici genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Geliştirici genel bakışı “dosya.dev API istek sıklığı sınırlarını yönetin” rehberinin API ve SDK başlangıç noktalarını sunar. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "İstemci döngüye girmek yerine bekler. Kapasite dönünce başarılı olur. Sınırlı tekrar hakkı dolunca durur. Otomasyon aynı üstbilgileri varsaymadan anahtar hakkını daha geniş kişi/IP sınırından ayırır.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**`Retry-After` yok.** Rastgele ek beklemeyle temkinli üstel gecikme kullanın. CLI varsayılanı 1, 3, sonra 8 saniyedir.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Durum gelmeden değişiklik zaman aşımına uğradı.** Kaynağı veya işlem yanıtı uç noktasını okuyun. Yalnız işlemin tekrar güvenliği belgelenmişse tekrarlayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Sıfırlanmadan sonra 429 sürüyor.** Eşzamanlılığı azaltın. API anahtarının dakikalık istek hakkını inceleyin. Yeni anahtar kişi veya IP düzeyindeki korumayı kaldırmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n- [Web kancası teslimatlarını inceleme](/developers/webhook-deliveries)\n",
+    "changed": false,
+    "why": ""
+  }
+}

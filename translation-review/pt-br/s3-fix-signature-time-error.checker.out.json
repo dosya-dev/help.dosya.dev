@@ -1,0 +1,80 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Corrigir um erro de horário na assinatura S3",
+    "summary": "Distinga divergência de assinatura S3 de URL pré-assinada com validade vencida. Confira o relógio de quem assina e tente outra requisição só de leitura ao dosya, recém-assinada.",
+    "verification": "Revisado em 2026-10-14 conforme a implementação e os testes do repositório local. Evidências locais: ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧. A revisão do código confirma que não há código RequestTimeTooSkewed nem tolerância a diferença entre relógios para cabeçalhos comuns ou pré-assinaturas futuras. Referências oficiais: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://support.apple.com/guide/mac-help/set-the-date-and-time-mchlp2996/mac; https://learn.microsoft.com/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings; https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html. Os comandos externos vêm do código-fonte e foram conferidos em dados temporários de teste locais quando indicado. Não foram usadas credenciais de produção nem gravações remotas. As capturas existentes mantêm o escopo original de verificação. Fontes oficiais complementares conferidas: https://github.com/systemd/systemd/blob/main/man/timedatectl.xml; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Correção da revisão: a ilustração anterior foi substituída por um diagrama de processo baseado no código-fonte e no guia atual. Ambos os temas de 1200x675 foram inspecionados, sem corte de texto, incluindo página estreita e tamanho original. Os diagramas mostram etapas de comandos, não uma interface inventada do app. Correção pontual da origem conferida em 2026-10-22 conforme ⟦KEEPTOKENJ⟧, ⟦KEEPTOKENK⟧ e ⟦KEEPTOKENL⟧: distinguir segredo perdido de possível exposição, priorizar revogação se houver exposição e manter a ressalva de propagação no cache. A data de revisão integral e as capturas existentes mantêm o escopo original. Nenhuma credencial foi alterada nem requisição remota executada.",
+    "keyword0": "corrigir erro S3 RequestTimeTooSkewed",
+    "keyword1": "SignatureDoesNotMatch",
+    "keyword2": "URL pré-assinada expirada",
+    "keyword3": "S3 relógio assinatura",
+    "alt7": "Diagrama: distinga divergência de assinatura de validade vencida de URL pré-assinada, confira o sistema que de fato assina, crie uma nova requisição e teste uma listagem de bucket só de leitura.",
+    "body0": "Leia ⟦KEEPTOKENBN⟧ e ⟦KEEPTOKENBO⟧ exatos da resposta S3 antes de mudar o relógio ou as credenciais. ⟦KEEPTOKENP⟧, ⟦KEEPTOKENQ⟧ e URL pré-assinada expirada são falhas diferentes. O gateway atual do dosya emite os dois últimos casos descritos abaixo. Ele **não** implementa resposta ⟦KEEPTOKENR⟧ nem tolerância documentada a diferença entre relógios para requisições comuns.",
+    "body2": "⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧Diagrama: distinga divergência de assinatura de validade vencida de URL pré-assinada, confira o sistema que de fato assina, crie uma nova requisição e teste uma listagem de bucket só de leitura. ⟦KEEPTOKENBF⟧Abrir captura de tela em tamanho original⟦KEEPTOKENBG⟧.⟦KEEPTOKENBH⟧⟦KEEPTOKENBI⟧",
+    "body4": "## Antes de começar: identificar o erro real",
+    "body6": "Salve o status e os campos Code/Message do XML de uma operação com falha, ocultando dados sensíveis. Anote a versão do cliente e o host e o caminho reais do endpoint. O XML de autenticação do dosya inclui **RequestId**, hoje ⟦KEEPTOKENS⟧, não campos garantidos de hora do servidor ou diferença máxima entre relógios para diagnóstico. Remova Authorization, segredos S3 e todos os parâmetros de consulta da URL pré-assinada de qualquer material compartilhado.",
+    "body8": "| Resposta | Significado na implementação atual do dosya |\n| --- | --- |\n| 403 ⟦KEEPTOKENT⟧ / ⟦KEEPTOKENU⟧ | A assinatura SigV4 recalculada difere. Confira se o segredo corresponde ao ID e se os dados assinados mudaram. Só essa mensagem não prova erro no relógio. |\n| 403 ⟦KEEPTOKENV⟧ / ⟦KEEPTOKENW⟧ | A requisição pré-assinada passou da data e hora assinadas mais o prazo de validade declarado. |\n| 400 ⟦KEEPTOKENX⟧ / ⟦KEEPTOKENY⟧ | A requisição autenticada por parâmetros de consulta omitiu a duração obrigatória da validade. |\n| 400 ⟦KEEPTOKENZ⟧ / ⟦KEEPTOKENAA⟧ | A duração declarada é inválida. Gere de novo, em vez de editar. |\n| 400 ⟦KEEPTOKENAB⟧ / ⟦KEEPTOKENAC⟧ | A data pré-assinada não está no formato ⟦KEEPTOKENAD⟧ do analisador. |\n| 403 ⟦KEEPTOKENAE⟧ / ⟦KEEPTOKENAF⟧ | A requisição assinada por cabeçalho não tem data e hora. |\n| 403 ⟦KEEPTOKENAG⟧ | O ID de acesso é inválido, revogado, expirado ou indisponível por outro motivo. Sincronizar a hora não restaura a chave. |",
+    "body10": "O prazo de pré-assinatura verificado é de **1 a 604.800 segundos (sete dias)**. O servidor aceita o instante exato do fim da validade e recusa qualquer instante posterior. O código atual de autenticação por cabeçalho não tem verificação geral de “±5/15 minutos”, nem a pré-assinatura tem janela de tolerância para data futura. Não conte com uma assinatura antiga de cabeçalho ainda funcionar nem presuma tolerância da AWS aqui. Gere outra requisição a cada tentativa.",
+    "body12": "Se o cliente informar **RequestTimeTooSkewed**, confira se a requisição foi mesmo para ⟦KEEPTOKENAH⟧, não para a AWS, outro serviço ou um proxy. A explicação exibida pelo cliente pode resumir outra resposta real. O [guia de solução de problemas](⟦KEEPTOKENBJ⟧) da AWS explica falhas de assinatura AWS ligadas ao relógio. Ele não define a política de horário do dosya.",
+    "body14": "## Etapas: conferir o relógio de quem assina",
+    "body16": "1. Pause a tarefa automática com falha para parar de reenviar os mesmos dados assinados. Veja se a assinatura ocorre no computador, num contêiner, num executor de compilação ou servidor de aplicação. Corrigir o relógio do navegador não corrige uma assinatura criada em outro lugar.\n2. Confira a hora UTC desse sistema. Os comandos abaixo só mostram hora e status. Não alteram a máquina:",
+    "body22": "3. Compare com uma referência de horário confiável da organização. UTC representa o mesmo instante em todos os fusos. Mudar só o fuso exibido não sincroniza o relógio. O cabeçalho HTTP Date do servidor ajuda a notar diferenças grandes, mas não é um serviço oficial de sincronização. Proxies e caches podem torná-lo enganoso.\n4. Se a hora estiver errada, use o ajuste automático aceito pelo sistema operacional ou o serviço de horário do administrador. No macOS, as configurações Date & Time permitem data e hora automáticas. No Windows, Date & time tem controles de sincronização. No Linux com systemd, confira o estado NTP informado. Dispositivos gerenciados, máquinas virtuais e contêineres podem precisar que o administrador do host repare a sincronização. Confira a saída UTC de novo após mudar.",
+    "body24": "Esses comandos podem exigir um serviço ou permissão na sua plataforma. Uma falha de ⟦KEEPTOKENAI⟧ ou ⟦KEEPTOKENAJ⟧ não prova credenciais inválidas do dosya. Mantenha o sistema que assina sincronizado sem desativar a verificação HTTPS nem ampliar permissões da chave.",
+    "body26": "## Etapas: emitir outro teste assinado, só de leitura",
+    "body28": "Use um perfil da AWS CLI v2 configurado corretamente, aqui ⟦KEEPTOKENAK⟧. Ele deve conter o par de ID de acesso e segredo **S3**, com ⟦KEEPTOKENAL⟧ e ⟦KEEPTOKENAM⟧ definido como ⟦KEEPTOKENAN⟧. Obtenha o par em ⟦KEEPTOKENBP⟧, expanda uma chave com S3 ativado e selecione ⟦KEEPTOKENBQ⟧. O segredo só fica disponível nesse diálogo de geração. Use uma chave **Somente leitura** para diagnóstico, vinculada ao seu espaço de trabalho e com **Gateway S3** permitido. Sua função no espaço também deve permitir S3 e listagem.",
+    "body30": "Configure o perfil de forma interativa com ⟦KEEPTOKENAO⟧, não passando o segredo como argumento do shell. Nunca substitua um perfil existente sem relação com este teste. Defina o endereçamento por caminho com ⟦KEEPTOKENAP⟧. Troque ⟦KEEPTOKENAQ⟧ abaixo por **Bucket** de **Integrações → S3**:",
+    "body34": "Executar este comando assina outra requisição. Repetir uma URL pré-assinada salva não faz isso. Espere uma página de listagem, talvez sem Contents num local vazio, e código de saída zero na CLI. A listagem só de leitura não substitui nem exclui arquivos. Se o resultado mudar para recusa de protocolo, função, IP, horários ativos ou uso, o sintoma de horário ou assinatura foi resolvido, mas o acesso ainda exige correção própria. A chave não concede permissões além da sua função. Não é preciso ampliar o plano só para corrigir a assinatura, embora limites de chaves e regras normais de cota continuem valendo.",
+    "body36": "## Links pré-assinados, proxies e assinatura divergente",
+    "body38": "**URL expirada.** Peça ao app confiável que gerou a URL para criar outra após o sistema que assina estar com a hora certa. Não estenda ⟦KEEPTOKENAR⟧, reescreva ⟦KEEPTOKENAS⟧ nem remova parâmetros à mão. Eles participam da assinatura. Uma URL pré-assinada contém credenciais. Compartilhe só com o destinatário pretendido e nunca em diagnósticos públicos. Gerar outra fornece uma nova URL, não um compartilhamento público permanente do dosya. Revogar a credencial de origem também remove o acesso.",
+    "body40": "**Relógio certo, mas SignatureDoesNotMatch persiste.** Confira se o ID ⟦KEEPTOKENAT⟧ corresponde ao segredo gerado para essa chave exata. Confirme ⟦KEEPTOKENAU⟧ no endpoint e o endereçamento por caminho ativo. Confira se o método assinado, o caminho do objeto, os parâmetros codificados, o cabeçalho Host e o cabeçalho de hash do corpo chegam sem mudanças. Um proxy que reescreva qualquer componente assinado pode invalidar a assinatura. Confira o perfil selecionado pela tarefa que falha. Sem ⟦KEEPTOKENAV⟧ explícito, os comandos podem usar credenciais do ambiente. Confira as origens pretendidas com ⟦KEEPTOKENAW⟧ em privado.",
+    "body42": "**Requisição em cache ou repetida.** Desative a reutilização de cabeçalhos Authorization ou URLs pré-assinadas salvos na tarefa. Deixe o SDK assinar cada requisição ao enviar. Reenviar bytes idênticos mantém a validade antiga. Se o teste direto evitar um proxy, compare o comportamento com uma assinatura nova em cada rota, sem levar uma assinatura entre hosts diferentes.",
+    "body44": "**Segredo perdido ou exposto.** S3 ⟦KEEPTOKENBR⟧ não recupera o segredo. Se perdeu o segredo sem suspeita de exposição, crie credenciais substitutas, atualize o sistema afetado que assina, valide a substituição e depois revogue a chave antiga. Se suspeitar de exposição, revogue primeiro a chave de API exposta e aceite a indisponibilidade temporária do cliente. Não a mantenha ativa enquanto testa a substituta. A revogação é irreversível e afeta todos os clientes que usam a chave e o par, mantendo arquivos na nuvem intactos. A invalidação do cache começa na revogação, mas outras instâncias isoladas ou caches de borda podem manter a autorização por um tempo. Confirme a recusa da credencial antiga com uma requisição inofensiva só de leitura. Não substitua chaves de outros clientes só por uma requisição malformada.",
+    "body46": "## Resultado esperado",
+    "body48": "Uma requisição só de leitura recém-gerada funciona no bucket pretendido do dosya ou retorna uma recusa de acesso exata para diagnóstico separado. Não foi preciso alterar dados para comprovar a assinatura. Após a correção, anote em privado o sistema que assina, o endpoint e a data e hora para a tarefa agendada usar a mesma configuração na próxima vez.",
+    "body50": "## Guias relacionados",
+    "body52": "- [Perfil AWS CLI e teste de transferência](⟦KEEPTOKENBK⟧)\n- [Campos de conexão S3 e limites de permissão](⟦KEEPTOKENBL⟧)\n- [Resolver outras falhas de acesso S3](⟦KEEPTOKENBM⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "clock skew",
+      "pt-BR": "diferença entre relógios",
+      "pos": "noun f",
+      "where": "Difference between signer/server clocks; current S3 guide explicitly does not promise a general tolerance",
+      "rejected": []
+    },
+    {
+      "en": "SignatureDoesNotMatch",
+      "pt-BR": "SignatureDoesNotMatch",
+      "pos": "S3 error identifier",
+      "where": "Exact protocol Code returned by S3 authentication and searched as an immutable error name",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "keyword1": {
+      "identical": "Exact S3 protocol error Code SignatureDoesNotMatch, approved unchanged glossary identifier, not untranslated prose."
+    },
+    "verification": {
+      "term": "Settings/support appear only inside exact official source URLs and remain byte-identical; translating their path words to configurações/suporte would break provenance. Remote writes/request are gravações/requisições remotas, not rclone conexão remota."
+    },
+    "body10": {
+      "decimal": "604.800 is Brazilian thousands grouping for exactly604800 seconds, not a fraction. The1–604800 bounds, seven days, exact boundary and absence of normal/future skew tolerance are retained."
+    },
+    "body34": {
+      "term": "New signed request is outra requisição, not the Novo menu. The source explicitly says plan upgrade to fix signing, so ampliar o plano retains that scope; storage-capacity upgrade→ampliar o armazenamento is unrelated here."
+    },
+    "body38": {
+      "term": "New URL is nova URL, feminine grammatical form rather than Novo menu label. Fresh generated credential URL versus permanent public share stays distinct."
+    },
+    "body40": {
+      "term": "Match ID and secret is confira se corresponde, not the search-result noun resultado. All signed method/path/query/headers remain explicit. Payload-hash header here is the HTTP body-hash header, cabeçalho de hash do corpo, not webhook payload dados."
+    },
+    "body22": {
+      "term": "Trusted time source is referência de horário confiável, a clock-synchronization reference rather than import origin. External OS labels Date & Time/Date & time remain canonical English; configurações is explicit."
+    },
+    "body42": {
+      "term": "This occurrence \" replayed request.** Disable the job's reuse of stored Authorization headers or presigned URLs and let its SDK sign each request at send time. Merely rese\" describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    }
+  }
+}

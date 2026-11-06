@@ -1,0 +1,96 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword3": "bulut depolama",
+    "title": "Yapay zekâ uygulaması izinlerini inceleyin",
+    "summary": "İzin etiketlerini yorumlayın. Erişimi okunabilir tek çalışma alanıyla sınırlayın. İsteğe bağlı hesap iznini kaldırın. Şüpheli geri dönüş hedeflerini reddedin.",
+    "verification": "2026-10-14 tarihinde apps/web/src/pages/connect/ai.tsx; apps/web/src/lib/ai-brands.ts; apps/api/src/lib/oauth/consent.ts; apps/api/src/lib/oauth/consent.unit.test.ts; apps/api/src/lib/oauth/server.ts; apps/api/src/lib/oauth/server.unit.test.ts; apps/api/src/pages/api/oauth/consent.ts; apps/api/src/pages/api/oauth/consent.unit.test.ts; apps/api/src/mcp-principal.ts; apps/api/src/mcp-gateway.ts; apps/api/src/lib/plans.ts; ve apps/web/src/pages/profile/ai-apps.tsx üzerinden yerel kaynak incelemesi yapıldı. Yerel kaynak ve birim testi kuralları incelendi. Üretim ortamında OAuth izin kararı gönderilmedi.",
+    "keyword0": "yapay zekâ izin kapsamları",
+    "keyword1": "dosya okuma izni",
+    "keyword2": "hesap erişimi",
+    "alt7": "Geri dönüş rozeti, çalışma alanı seçimi, zorunlu dosya okuma ve isteğe bağlı hesap izinlerini gösteren inceleme akışı.",
+    "alt8": "OAuth yapay zekâ erişim iznine uygulanmayan API anahtarı protokol, çalışma alanı ve geçerlilik süresi kısıtlamaları.",
+    "body0": "İzin ekranı, yapay zekâ bağlantısının uygulanabilir sınırlarını belirler. dosya.dev yalnızca `files.read` ve `account.read` kapsamlarını tanır. Erişim iznini tek çalışma alanına bağlar, istenen tanınmayan kapsamları yok sayar.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" alt=\"Geri dönüş rozeti, çalışma alanı seçimi, zorunlu dosya okuma ve isteğe bağlı hesap izinlerini gösteren inceleme akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Önce hedefi değerlendirin. Ardından çalışma alanını seçip yalnızca istemcinin ihtiyacı olan isteğe bağlı erişimi açık bırakın. <a class=\"workflow-map-full\" href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Denetimler ne anlama gelir?",
+    "body6": "| İzin denetimi | Verilen erişim |\n| --- | --- |\n| **Okuyabileceği çalışma alanı** | Bağlayıcının kimliğini bu tek çalışma alanı kimliğiyle sınırlar. Diğer çalışma alanları ve Vault iznin dışında kalır. |\n| **Dosya bulma ve okuma. Çalışma alanı: _workspace_** | Zorunlu `files.read` kapsamıdır. Dosya bulma ve okumayı sağlar. dosya.dev bu izin olmadan bağlantı sunmaz. |\n| **Planınızı ve depolama alanınızı görme** | İsteğe bağlı `account.read` kapsamıdır. İstemciye plan ve depolama bilgilerini okuma izni verir. İş için yalnızca dosyalar gerekiyorsa seçimini kaldırın. |\n| **İzin ver: _name_** | Gösterilen hedefi ve seçilen izin kapsamlarını onaylar. |\n| **Reddet** | İsteği reddederek tamamlar. Kullanılabilir erişim izni oluşturmaz. |",
+    "body8": "Sayfa bağlayıcı için iki kalıcı sınırı da belirtir: içerik değiştirilemez, paylaşılamaz veya silinemez. Seçilmeyen çalışma alanları ve Vault verileri açılamaz. Çalışma alanı rolü zaten daha az dosyaya erişim veriyor olabilir. OAuth izni üyeliğin sağladığı erişimi asla artırmaz.",
+    "body10": "## Adımlar",
+    "body12": "1. Uygulama kimliğini az önce yaptığınız işlemle karşılaştırın. **Doğrulandı:** ile başlayan rozet, uygulamanın bildirdiği ada değil geri dönüş adresinin tam ana makine adına dayanır. dosya.dev şu anda marka doğrulaması için `claude.ai`, `claude.com`, `chatgpt.com` ve `chat.openai.com` adlarını tanır.\n2. **Doğrulanmadı · Gönderilecek adres: _host_** yazısını hedef bildirimi olarak değerlendirin. Yalnızca ana makine bilerek ayarladığınız istemciye aitse onaylayın. Yerel bilgisayara dönüşte, yalnızca beklediğiniz yerel uygulama erişim bekliyorsa devam edin.\n3. **Okuyabileceği çalışma alanı** alanını inceleyin. Menüde üyesi olduğunuz uygun, E2EE olmayan çalışma alanları bulunur. Çalışma alanı seçmek sizi üye yapmaz veya rolünüzü değiştirmez.\n4. **Dosya bulma ve okuma. Çalışma alanı: _workspace_** seçili kalsın. Kaynak sunucu bunu zorunlu tutar. İstemci isteğinde belirtmese de eklenir.\n5. İstemcinin hesap bilgilerine ihtiyacı olup olmadığına karar verin. Yoksa **Planınızı ve depolama alanınızı görme** seçimini kaldırın. dosya.dev isteğe bağlı izni yalnızca istemci istediyse, sayfada sunulduysa ve seçili bıraktıysanız verir.\n6. **Erişim hedefi: _host_** yazısını ve alttaki oturum e-postasını okuyun. Beklediğinizden farklıysa **Reddet** seçeneğini seçip istemci isteğini kapatın. Yeniden denemeden önce araştırın.\n7. Onaydan sonra **Profil → Bağlı yapay zekâ uygulamaları** açın. Satırdaki çalışma alanını ve izin etiketlerini kararınızla karşılaştırın. Etiketler **Dosyaları oku** ve **Plan ve depolama alanı** olarak görünür.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"OAuth yapay zekâ erişim iznine uygulanmayan API anahtarı protokol, çalışma alanı ve geçerlilik süresi kısıtlamaları.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Bu API anahtarı kısıtlamaları, geliştiricilerin yeniden kullanılabilir erişim bilgilerine aittir. Yapay zekâ erişim izni salt okunurdur. Seçilen çalışma alanıyla sınırlıdır ve Bağlı yapay zekâ uygulamaları bölümünden yönetilir. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body16": "## Beklenen sonuç",
+    "body18": "Kaydedilen bağlantıda tek çalışma alanı belirtilir ve **Dosyaları oku** her zaman görünür. **Plan ve depolama alanı**, yalnızca `account.read` iznini onayladıysanız görünür. Seçilen çalışma alanındaki okuma başarılı olur. Yazma, paylaşma, silme, başka çalışma alanını inceleme veya E2EE alana erişme denemeleri bağlayıcının izin modelinin dışındadır.",
+    "body20": "Bağlantıyı keserek onayı geri alabilirsiniz. Bu işlem sonraki belirteç kullanımını durdurur. İstemcinin aldığı dosya içeriklerini veya hesap bilgilerini geri çekemez. Ücretsiz planda her erişim izni ayrı sayılır: **100 metin okuma** ve **25 görsel dönüştürme**. Sayaçlar UTC gece yarısında sıfırlanır. Ücretli planlarda ikisi de şu anda varsayılan olarak sınırsızdır.",
+    "body22": "## Güvenle reddetme veya yeniden deneme",
+    "body24": "- Geri dönüş adresi, istemci kimliği, oturum e-postası veya çalışma alanı beklediğinizden farklıysa **Reddet** seçeneğini seçin.\n- **Bu uygulamanın okuyabileceği çalışma alanı yok. Uçtan uca şifrelenmiş alanlar bağlanamaz.**, hesapta uygun seçim bulunmadığını belirtir. Sırf bağlayıcıya erişim vermek için veriyi E2EE alandan çıkarmak güvenlik sınırını değiştirir.\n- **İzin ver** kullanılamıyorsa çalışma alanı seçin. Değer boşken düğme devre dışı kalır.\n- Süresi dolan izin isteği `410` döndürür. Sayfa yeniden başlamanızı ister. On dakikalık istek tanımlayıcısı uzatılamaz veya yeniden kullanılamaz.\n- Tanınmayan izin kapsamları gösterilmez, verilmez. İstemci ekranda olmayan bir izni aldığını iddia ediyorsa bağlantıyı kesin. Bu davranışı dış istemci sorunu olarak ele alın.",
+    "body26": "## İlgili rehberler",
+    "body28": "- [Yapay zekâ uygulaması bağlama](/integrations/ai-app-connect)\n- [API anahtarı izni seçme](/developers/api-key-scopes)\n"
+  },
+  "terms": [
+    {
+      "en": "AI app",
+      "tr": "yapay zekâ uygulaması",
+      "pos": "noun",
+      "where": "OAuth-connected external AI application",
+      "rejected": []
+    },
+    {
+      "en": "AI client",
+      "tr": "yapay zekâ istemcisi",
+      "pos": "noun",
+      "where": "MCP client requesting a connection",
+      "rejected": []
+    },
+    {
+      "en": "OAuth grant",
+      "tr": "OAuth erişim izni",
+      "pos": "noun",
+      "where": "saved authorization grant for one client and workspace",
+      "rejected": []
+    },
+    {
+      "en": "scope (OAuth)",
+      "tr": "izin kapsamı",
+      "pos": "noun",
+      "where": "OAuth requested and approved scope set",
+      "rejected": []
+    },
+    {
+      "en": "access token",
+      "tr": "erişim belirteci",
+      "pos": "noun",
+      "where": "short-lived OAuth authentication token",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body6": {
+      "free": "Dinamik etiketler connect-ai.label.findAndReadFilesInEmphasis1 ve connect-ai.action.allowBrandSelectTrueCnameOther Türkçe şablonlarından alındı. İnsan yer tutucuları korundu."
+    },
+    "body12": {
+      "free": "Doğrulandı, hedef bildirimi ve erişim hedefi gerçek connect-ai katalog şablonlarıdır; yer tutucular korundu.",
+      "term": "Leave selected seçili kalsın demektir, çalışma alanından ayrılmak değildir. Identity uygulama kimliğidir, profil bilgileri değildir."
+    },
+    "keyword0": {
+      "term": "İzin kapsamları bağlamı yapay zekâ ile verilmiştir; başlık uygulama bağlamını tamamlar."
+    },
+    "keyword1": {
+      "term": "Arama anahtarı dosya okuma izni diye kısaltıldı; kapsam anlamı korunur."
+    },
+    "alt7": {
+      "term": "Map işlem akışıdır; iki kapsam zorunlu dosya okuma ve isteğe bağlı hesap izniyle açıklanır."
+    },
+    "body8": {
+      "term": "İzni çekimli biçimi korunur. Never burada süresiz geçerlilik değil üyelik erişiminin asla artmamasıdır."
+    },
+    "body20": {
+      "term": "Contents dosya içerikleri demektir, kitap içindekiler bölümü değildir."
+    },
+    "body24": {
+      "term": "Süresi dolan çekimli ifadesi expired anlamını korur. Identity istemci kimliğidir."
+    },
+    "body28": {
+      "term": "İzni çekimli biçimi izin terimini korur."
+    }
+  }
+}

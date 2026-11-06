@@ -1,0 +1,38 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Actúa si un miembro alcanza su cuota de subida",
+    "summary": "Diagnostica el rechazo de almacenamiento por miembro, compáralo con la capacidad del espacio de trabajo y la cuenta y libera capacidad o amplía el límite adecuado antes de reintentar.",
+    "verification": "Revisado en local el 14/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} y {keep00006}. No se reintentó ninguna subida en producción.",
+    "keyword0": "cuota de almacenamiento de miembros del espacio de trabajo",
+    "keyword1": "controles de almacenamiento del espacio de trabajo",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube para equipos",
+    "alt7": "Cuota de miembros en cuatro pasos: regla exacta de todo el espacio de trabajo, uso activo reducido al instante en la papelera, cómputo más amplio del almacenamiento al purgar y reintento.",
+    "alt8": "Referencia de «Actúa si un miembro alcanza su cuota de subida»: desglose de almacenamiento de dosya con capacidad usada y disponible del espacio de trabajo.",
+    "body0": "{keep00030} mide los bytes atribuidos a quien sube y puede rechazar sus subidas aunque quede capacidad libre en el espacio de trabajo. Es independiente del límite total del espacio de trabajo.",
+    "body2": "{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}Enviar archivos a la papelera reduce de inmediato el total activo de quien los subió. El espacio ocupado sigue contando en el almacenamiento del espacio de trabajo y de la cuenta hasta la eliminación definitiva, que es irreversible. {keep00015}Abrir captura a tamaño completo{keep00016}.{keep00017}{keep00018}",
+    "body4": "## Antes de empezar",
+    "body6": "- Anota el tamaño del archivo, el espacio de trabajo activo, la cuenta que sube y el mensaje de error completo.\n- Para editar el ajuste necesitas {keep00031} y {keep00032}.\n- Mover un archivo a la papelera lo quita de la suma activa del miembro. El almacenamiento del espacio de trabajo y la cuenta lo sigue contando hasta eliminarlo definitivamente. Es irreversible.",
+    "body8": "## Pasos",
+    "body10": "1. Confirma el mensaje **You’ve reached your _N_ GB per-member storage limit**, distinto de un límite del espacio de trabajo o la cuenta.\n2. Abre {keep00033} y lee {keep00034} y {keep00035}.\n3. Compara los bytes del miembro más el archivo entrante con su límite usando 1 GB = 1.073.741.824 bytes.\n4. Mueve a la papelera archivos prescindibles atribuidos a quien sube para reducir su total, o guarda un límite permitido más alto.\n5. Reintenta tras actualizarse las filas activas o el límite. Vacía definitivamente la papelera solo si el espacio de trabajo o la cuenta también necesitan capacidad.\n6. Reintenta la única subida fallida y verifica que termina sin superar el almacenamiento restante de la cuenta del propietario.",
+    "body12": "{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Referencia de «Actúa si un miembro alcanza su cuota de subida»: desglose de almacenamiento de dosya con capacidad usada y disponible del espacio de trabajo. {keep00024}Abrir captura a tamaño completo{keep00025}.{keep00026}{keep00027}",
+    "body14": "## Cómo se combinan los límites",
+    "body16": "El límite por miembro no puede superar el almacenamiento del plan del propietario ni permite eludir el límite total del espacio de trabajo. La subida debe cumplir los controles de credencial, rol, archivo, miembro, espacio de trabajo y cuenta.",
+    "body18": "La reserva final de bytes medidos es atómica. Dos escrituras simultáneas no pueden reclamar la misma capacidad restante del espacio de trabajo. Un reintento correcto aumenta el uso en la cantidad de bytes guardados.",
+    "body20": "## Resultado esperado",
+    "body22": "El reintento controlado del miembro funciona cuando su uso activo atribuido más el nuevo archivo caben en su límite y en los dos límites generales de almacenamiento. La papelera puede resolver el límite del miembro, aunque los otros dos no cambien hasta eliminar definitivamente.",
+    "body24": "## Solución de problemas",
+    "body26": "**Sigue apareciendo el mensaje del límite por miembro.** Confirma que ese miembro subió los archivos de la papelera y que ya no están activos. Los de otra persona no reducen el total que se le atribuye.",
+    "body28": "**El error cambia a un límite del espacio de trabajo o de la cuenta.** Se ha resuelto el límite del miembro, pero la papelera aún cuenta en los totales generales. Elimina definitivamente contenido prescindible o amplía el límite que impide subir.",
+    "body30": "**Solo falla un cliente.** Revisa el tamaño máximo de archivo de la credencial y los límites de uso del rol en esa interfaz.",
+    "body32": "## Guías relacionadas",
+    "body34": "- [Revisa la asignación de almacenamiento]({keep00028})\n- [Entiende el uso de almacenamiento]({keep00029})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "decimal": "1.073.741.824 is Spanish thousands grouping for the exact integer1,073,741,824 bytes, not a decimal point."
+    }
+  }
+}

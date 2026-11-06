@@ -2,14 +2,14 @@
 {
   "articleId": "hc-browse-folder-tree",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Browse a deep folder tree",
   "summary": "Navigate deep Files breadcrumbs and destination-picker trees, including lazy expansion, 250 ms search, 50-result cap, role scope, and confirmation.",
   "category": "files",
   "articleSlug": "browse-folder-tree",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/web/src/pages/files.tsx, apps/web/src/components/folder-picker-dialog.tsx, apps/web/src/components/folder-tree.tsx, and apps/web/src/lib/folders.ts. Production navigation was not re-tested.",
+  "verification": "Verified locally against apps/web/src/pages/files.tsx, apps/web/src/components/folder-picker-dialog.tsx, apps/web/src/components/folder-tree.tsx, and apps/web/src/lib/folders.ts. Production navigation was not re-tested. Narrow empty-state correction checked 2026-10-22 against apps/web/src/components/folder-tree.tsx: an empty root list shows a spinner while rootsLoading is true; No folders yet is the empty-state label after that loading guard. Existing full-article review date and captures retain their original scope. No production navigation was run.",
   "related": [
     "hc-organize-files",
     "hc-move-rename"
@@ -45,7 +45,7 @@ Dosya exposes folders in two related interfaces: the main **Files** view opens o
 
 ### Empty and error states
 
-An unloaded empty branch says **No folders yet**. Search can say **No folders match “query”**. A failed creation reports **Folder creation failed**. If a role or lock changed while the picker was open, refresh the workspace and rebuild the path instead of assuming the stale row is writable.
+An empty root list after loading says **No folders yet**. Search can say **No folders match “query”**. A failed creation reports **Folder creation failed**. If a role or lock changed while the picker was open, refresh the workspace and rebuild the path instead of assuming the stale row is writable.
 
 Picker selection does not change the main Files location. Likewise, browsing the main pane does not commit a pending move or archive save.
 

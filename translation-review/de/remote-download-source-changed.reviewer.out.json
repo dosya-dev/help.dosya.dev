@@ -1,0 +1,51 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Nach geänderter Quelldatei einen neuen Download starten",
+    "summary": "Ersetzen Sie eine veränderliche Quell-URL nach abweichender Länge oder Validatorprüfung. Starten Sie einen neuen Download und prüfen Sie die neue Datei ab Byte null.",
+    "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/lib/remote-download/chunks.ts, apps/api/src/lib/remote-download/durable-object.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Die Anleitung beschreibt keine unveröffentlichten Funktionen.",
+    "keyword0": "Download per URL Quelldatei geändert",
+    "keyword1": "Download per URL Fehlerdetails",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Notieren Sie erwartete Größe und Fortschritt und behalten Sie die gescheiterte Zeile als Beleg. Besorgen Sie eine URL für eine unveränderliche Fassung statt eines wechselnden Links zur neuesten Datei. Starten Sie bei Byte null neu. Räumen Sie erst auf, wenn die gespeicherte Bytezahl mit der endgültigen Quelle übereinstimmt.",
+    "alt8": "Referenz zu geänderten Quelldateien beim Download per URL: Übersichtsseite der dosya-Downloads per URL.",
+    "body0": "dosya prüft die Quelle vor der Übertragung und erwartet bis zum Abschluss dasselbe Objekt. Teilabrufe senden den starken ETag über `If-Range`. Eine Antwort `200` statt `206` zeigt, dass der Validator nicht mehr passt. Der Datenstrommodus vergleicht ebenfalls empfangene Bytes mit der geprüften Größe.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" alt=\"Notieren Sie erwartete Größe und Fortschritt und behalten Sie die gescheiterte Zeile als Beleg. Besorgen Sie eine URL für eine unveränderliche Fassung statt eines wechselnden Links zur neuesten Datei. Starten Sie bei Byte null neu. Räumen Sie erst auf, wenn die gespeicherte Bytezahl mit der endgültigen Quelle übereinstimmt.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Notieren Sie erwartete Größe und Fortschritt und behalten Sie die gescheiterte Zeile als Beleg. Besorgen Sie eine URL für eine unveränderliche Fassung statt eines wechselnden Links zur neuesten Datei. Starten Sie bei Byte null neu. Räumen Sie erst auf, wenn die gespeicherte Bytezahl mit der endgültigen Quelle übereinstimmt. <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "Behandeln Sie **Datei auf dem Quellserver geändert** als endgültigen Fehler. dosya bereinigt das Teilobjekt und setzt nicht mit gemischten Bytes aus zwei Fassungen fort.",
+    "body8": "Auch eine signierte URL kann veränderlich sein, wenn der Speicherdienst hinter derselben Adresse neue Inhalte erzeugt. Nutzen Sie eine unveränderliche Versions-URL oder einen frischen Export, dessen Inhalt während der gesamten Übertragung gleich bleibt.",
+    "body10": "## Schritte",
+    "body12": "1. Notieren Sie Dateinamen, erwartete Gesamtgröße und Fortschritt der gescheiterten Zeile. Lassen Sie sie bei der Quellprüfung sichtbar.\n2. Fragen Sie den Quellinhaber, ob die Datei nach dem dosya-Start ersetzt, neu erzeugt, gekürzt oder noch hochgeladen wurde.\n3. Stellen Sie die Quelldatei fertig. Besorgen Sie eine neue öffentliche HTTPS-URL zur endgültigen Version statt eines veränderlichen Endpunkts.\n4. Testen Sie die URL privat. Die gemeldete Gesamtgröße muss über zwei Anfragen gleich bleiben. Eine Quelle mit Teilabrufen sollte `206` mit Gesamtgröße und starkem ETag liefern.\n5. Starten Sie einen neuen Download per URL in den gewünschten Ordner. Die gescheiterte Zeile bietet keine Fortsetzung ab den Teildaten.\n6. Bestätigen Sie **Fertig** und vergleichen Sie gespeicherte Bytezahl und endgültige Quelle. Blenden Sie erst dann die alte Zeile über ihr X aus.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referenz zu geänderten Quelldateien beim Download per URL: Übersichtsseite der dosya-Downloads per URL.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu geänderten Quelldateien beim Download per URL: Übersichtsseite der dosya-Downloads per URL. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Die neue Übertragung beginnt bei Byte null und stammt vollständig aus einer Quellfassung. Aus Teildaten des geänderten Downloads wird keine dosya-Datei erstellt.",
+    "body20": "Schreibt der Speicherdienst dieselbe URL laufend neu, laden Sie das fertige Objekt lokal herunter und danach zu dosya hoch. Ein neuer Serverabruf derselben instabilen Adresse kann denselben endgültigen Fehler auslösen.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Fehler bei Downloads per URL beheben](/integrations/remote-download-errors)\n- [Einen Download per URL starten](/integrations/remote-download-start)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "The cleanup claim follows the English source; best-effort teardown is recorded as a manual source correction before publication."
+    },
+    "body12": {
+      "term": "A new job is required after source changes. The old failed partial cannot be resumed or combined with a different source revision."
+    },
+    "verification": {
+      "term": " The original verification title is not repeated as a UI label; all dates and implementation paths retain the same provenance. The original verification title is not repeated as a UI label; all dates and implementation paths retain the same provenance."
+    },
+    "alt7": {
+      "term": " Map is a workflow diagram, not a geographic Karte; its instructions are written directly. Resume means continue an existing failed job here; the text explicitly requires a new download instead. Match means comparing the current job/file identity, not a search Treffer."
+    },
+    "body2": {
+      "term": " Map is a workflow diagram, not a geographic Karte; its instructions are written directly. Resume means continue an existing failed job here; the text explicitly requires a new download instead. Match means comparing the current job/file identity, not a search Treffer."
+    },
+    "body8": {
+      "term": " Provider is the source file service, not a license Bezugsquelle."
+    },
+    "body20": {
+      "term": " The German uses a separated Laden Sie … hoch or states the same upload authority. The title establishes the download; shorthand refers to that same server-side transfer. Provider is the source file service, not a license Bezugsquelle."
+    }
+  }
+}

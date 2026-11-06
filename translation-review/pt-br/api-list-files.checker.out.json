@@ -1,0 +1,61 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Liste pastas e arquivos com a API REST",
+    "summary": "Use GET /api/files com uma chave de leitura, percorra páginas de um espaço de trabalho ou pasta e interprete falhas de acesso, bloqueio, conteúdo oculto e escopo.",
+    "verification": "Código-fonte revisado em 2026-10-14. Parâmetros de consulta, limites de paginação, campos de resposta, ordenação, controles de espaço de trabalho e pasta, conteúdo oculto, pastas bloqueadas, permissão de função e escopo REST verificados em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧ e ⟦KEEPTOKENI⟧. Evidências apenas do repositório local. Nenhuma requisição de produção foi feita. Exemplo corrigido em 2026-10-22: DOSYA_WORKSPACE_ID exportado para o exemplo de paginação em Python. Propagação verificada em shell local isolado, sem requisições à API.",
+    "keyword0": "requisição GET /api/files",
+    "keyword1": "API para listar arquivos no armazenamento na nuvem",
+    "keyword2": "listagem de arquivos da API REST",
+    "keyword3": "paginação de arquivos na API",
+    "keyword4": "parâmetro de pasta folder_id",
+    "alt8": "Fluxo de listagem de arquivos REST: do ID do espaço de trabalho e chave de leitura aos metadados paginados e às verificações de limites de acesso.",
+    "alt9": "Seletor de permissões de chave de API do dosya com Somente leitura, adequado para listar metadados de pastas e arquivos por REST.",
+    "body0": "Use ⟦KEEPTOKENM⟧ para listar as pastas e os arquivos visíveis em um local do espaço de trabalho. A requisição retorna metadados, caminhos de navegação, permissões e paginação da página de arquivos. Não retorna bytes dos arquivos nem cria link de compartilhamento.",
+    "body2": "## Requisitos de credencial e acesso",
+    "body4": "Crie uma chave de API **Somente leitura** ou ⟦KEEPTOKENCP⟧ com o protocolo ⟦KEEPTOKENCQ⟧ permitido em ⟦KEEPTOKENCR⟧. Fixe a chave no espaço de trabalho desejado se a integração não deve listar outros espaços. Chaves comuns restritas a uma pasta são recusadas por REST. Para este endpoint, fixe um espaço de trabalho sem pasta de acesso restrito.",
+    "body6": "A chave restringe o acesso da conta que a criou. A conta ainda precisa ser membro do espaço de trabalho, e sua função precisa de ⟦KEEPTOKENN⟧. Restrição a uma pasta, regras de pastas ocultas, bloqueios completos e participação no espaço de trabalho são verificados antes de retornar a listagem.",
+    "body8": "Uma chave ⟦KEEPTOKENCS⟧ não pode chamar este endpoint GET. A recusa cita a operação exata: ⟦KEEPTOKENO⟧.",
+    "body10": "⟦KEEPTOKENBR⟧⟦KEEPTOKENBS⟧⟦KEEPTOKENBT⟧⟦KEEPTOKENBU⟧⟦KEEPTOKENBV⟧⟦KEEPTOKENBW⟧⟦KEEPTOKENBX⟧⟦KEEPTOKENBY⟧Liste a raiz de um espaço de trabalho conhecido, siga a paginação e confira se conteúdo restrito ou oculto não aparece na resposta. ⟦KEEPTOKENBZ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENCA⟧.⟦KEEPTOKENCB⟧⟦KEEPTOKENCC⟧",
+    "body12": "## Etapas",
+    "body14": "Defina o segredo de forma privada e use um ID de espaço de trabalho retornado por ⟦KEEPTOKENP⟧:",
+    "body18": "⟦KEEPTOKENQ⟧ é obrigatório. Se for omitido, a resposta é ⟦KEEPTOKENR⟧. Sem ⟦KEEPTOKENS⟧, a rota lista a raiz do espaço de trabalho ou a raiz restrita do membro, se essa conta estiver restrita a uma pasta.",
+    "body20": "O JSON de sucesso contém:",
+    "body22": "- ⟦KEEPTOKENT⟧: metadados das pastas filhas no local atual.\n- ⟦KEEPTOKENU⟧: página atual de metadados dos arquivos, com IDs usados nas rotas seguintes.\n- ⟦KEEPTOKENV⟧: nomes das pastas da raiz até a atual ao listar uma subpasta.\n- ⟦KEEPTOKENW⟧ e o ⟦KEEPTOKENX⟧ resolvido.\n- ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧ e ⟦KEEPTOKENAA⟧ para a função atual de quem faz a chamada e o estado da pasta.\n- ⟦KEEPTOKENAB⟧, ⟦KEEPTOKENAC⟧, ⟦KEEPTOKENAD⟧ e ⟦KEEPTOKENAE⟧.",
+    "body24": "Pastas e arquivos vêm em arrays separados. ⟦KEEPTOKENAF⟧ e ⟦KEEPTOKENAG⟧ descrevem a página de arquivos, não a quantidade de pastas filhas.",
+    "body26": "⟦KEEPTOKENCD⟧⟦KEEPTOKENCE⟧⟦KEEPTOKENCF⟧⟦KEEPTOKENCG⟧⟦KEEPTOKENCH⟧Uma chave **Somente leitura** basta para listar e impede que a mesma credencial envie, mova, compartilhe ou exclua conteúdo. ⟦KEEPTOKENCI⟧Abrir captura de tela em tamanho original⟦KEEPTOKENCJ⟧.⟦KEEPTOKENCK⟧⟦KEEPTOKENCL⟧",
+    "body28": "## Liste uma subpasta ou filtre pelo nome",
+    "body30": "Passe um ID de pasta conhecido para listar seus filhos diretos:",
+    "body34": "Os espaços nas extremidades de ⟦KEEPTOKENAH⟧ são removidos, e o valor é comparado aos nomes sem diferenciar maiúsculas de minúsculas. Caracteres especiais de curinga são tratados como texto de busca, não como padrões SQL diretos. Um membro restrito que informe uma pasta fora da subárvore permitida recebe ⟦KEEPTOKENAI⟧ com HTTP 403.",
+    "body36": "Chaves de ordenação aceitas: ⟦KEEPTOKENAJ⟧, ⟦KEEPTOKENAK⟧, ⟦KEEPTOKENAL⟧, ⟦KEEPTOKENAM⟧, ⟦KEEPTOKENAN⟧, ⟦KEEPTOKENAO⟧, ⟦KEEPTOKENAP⟧, ⟦KEEPTOKENAQ⟧, ⟦KEEPTOKENAR⟧, ⟦KEEPTOKENAS⟧, ⟦KEEPTOKENAT⟧, ⟦KEEPTOKENAU⟧ e ⟦KEEPTOKENAV⟧. Use ⟦KEEPTOKENAW⟧ ou ⟦KEEPTOKENAX⟧ com uma chave simples. Valores antigos como ⟦KEEPTOKENAY⟧, ⟦KEEPTOKENAZ⟧, ⟦KEEPTOKENBA⟧ e ⟦KEEPTOKENBB⟧ também são aceitos. Ordenação desconhecida usa os mais recentes primeiro com segurança.",
+    "body38": "## Busque todas as páginas de arquivos",
+    "body40": "O tamanho padrão é 100 itens por página. ⟦KEEPTOKENBC⟧ é limitado a **10–500**, e ⟦KEEPTOKENBD⟧ começa em 1. Continue até a página retornada chegar a ⟦KEEPTOKENBE⟧:",
+    "body44": "Arquivos podem mudar entre páginas baseadas em deslocamento. Para uma exportação estável, evite renomeações, envios e exclusões simultâneos durante a execução e elimine linhas duplicadas pelo ID do arquivo.",
+    "body46": "## Interprete respostas de acesso e bloqueio",
+    "body48": "| Resposta | Significado e próxima ação |\n| --- | --- |\n| **401**, ⟦KEEPTOKENBF⟧ ou texto de chave inválida | Reponha o token Bearer completo e confira a validade ou a revogação. |\n| **403**, ⟦KEEPTOKENBG⟧ | Crie uma chave cuja seleção de protocolos inclua API REST. |\n| **403**, ⟦KEEPTOKENBH⟧ | Confirme o ID do espaço de trabalho e restaure a participação. Uma chave não pode conceder participação. |\n| **403**, ⟦KEEPTOKENBI⟧ | A função atual não tem ⟦KEEPTOKENBJ⟧. Peça a um administrador do espaço de trabalho que ajuste. |\n| **403** com ⟦KEEPTOKENBK⟧ e ⟦KEEPTOKENBL⟧ | Desbloqueie a pasta por um fluxo autorizado e informe o token ⟦KEEPTOKENBM⟧ atual, se a integração aceitar pastas bloqueadas. |\n| **404**, ⟦KEEPTOKENBN⟧ | A pasta não existe para quem fez a requisição, incluindo pastas ocultas ou sob pastas ancestrais ocultas. Não use a resposta para deduzir conteúdo oculto. |",
+    "body50": "Arquivos e pastas ocultos são removidos dos resultados comuns, a menos que quem faz a chamada tenha permissão para gerenciar conteúdo oculto. Uma pasta ⟦KEEPTOKENBO⟧ ainda pode ser listada, e a resposta define ⟦KEEPTOKENBP⟧ para o cliente ocultar ações de download.",
+    "body52": "## Resultado esperado",
+    "body54": "Cada requisição retorna HTTP 200 apenas com as pastas e os arquivos que o titular da credencial pode ver no local solicitado. Seguir ⟦KEEPTOKENBQ⟧ retorna o conjunto de arquivos acessíveis sem baixar bytes nem alterar o espaço de trabalho.",
+    "body56": "## Guias relacionados",
+    "body58": "- [Comece com a API REST](⟦KEEPTOKENCM⟧)\n- [Escolha uma chave de API com leitura](⟦KEEPTOKENCN⟧)\n- [Trate erros e paginação da API](⟦KEEPTOKENCO⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt9": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS."
+    },
+    "body4": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS.",
+      "term": "Pin is workspace confinement of a REST API key, preserved by Fixe a chave ... fixe um espaço de trabalho, distinct from map or browser-toolbar pin."
+    },
+    "body26": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS."
+    },
+    "body48": {
+      "term": "Grant is the verb conceder for workspace membership, not cryptographic access-grant noun."
+    },
+    "body54": {
+      "term": "Credential owner means the credential holder, translated titular, not necessarily the workspace proprietor role."
+    }
+  }
+}

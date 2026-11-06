@@ -1,0 +1,92 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Browser-Push-Benachrichtigungen aktivieren",
+    "summary": "Erlauben Sie Browser-Benachrichtigungen, registrieren Sie ein sicheres Push-Abonnement und stimmen Sie Dosyas Kanäle ab. Prüfen Sie verweigerte Berechtigungen oder fehlende Unterstützung.",
+    "verification": "Geprüft am 2026-10-14 anhand von apps/web/src/pages/profile/notifications.tsx, apps/web/src/lib/web-push.ts, apps/web/public/sw.js, apps/api/src/pages/api/notifications/push/subscribe.ts, apps/api/src/lib/notifications/push.ts und apps/api/src/lib/notifications/logic.ts. Es wurde keine Browserberechtigung angefragt und kein produktives Push-Abonnement oder dessen Zustellung angelegt.",
+    "keyword0": "Browser-Push-Benachrichtigungen aktivieren",
+    "keyword1": "Zustellungseinstellungen für Benachrichtigungen",
+    "keyword2": "Dosya-Hilfe",
+    "keyword3": "sicherer Cloud-Speicher",
+    "alt7": "Browser-Push einrichten: Unterstützung und Berechtigung prüfen, Dosya-Abonnement registrieren und Ereignis zustellen.",
+    "alt8": "Dosya-Kontoidentität zur Prüfung, ob der Browser-Push-Endpunkt für die richtige Person registriert wird.",
+    "body0": "Browser-Push braucht zwei unabhängige Freigaben: Der Browser muss Benachrichtigungen erlauben und Dosya muss ihn dem angemeldeten Konto zuordnen. Die Zustellung erfordert außerdem den Hauptschalter **Browser-Push**, eine passende Ereignisgruppe und einen Katalogeintrag mit Push-Unterstützung.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/notifications-enable-browser-push-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/notifications-enable-browser-push-help-workflow-2026-10-14.webp\" alt=\"Browser-Push einrichten: Unterstützung und Berechtigung prüfen, Dosya-Abonnement registrieren und Ereignis zustellen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Berechtigung allein reicht nicht. Auch Registrierung und Dosya-Zustellungseinstellungen müssen aktiv bleiben. <a href=\"/screenshots/notifications-enable-browser-push-help-workflow-2026-10-14.webp\">Bildschirmaufnahme in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Voraussetzungen",
+    "body6": "Nutzen Sie die angemeldete Web-App in einem Browser mit Unterstützung für Service Worker und **PushManager**. Service Worker benötigen im normalen Browserbetrieb einen sicheren Kontext. Kontotarif und Workspace-Rolle beeinflussen die Registrierung nicht.",
+    "body8": "Hat der Browser Dosya-Benachrichtigungen bereits blockiert, erscheint die Berechtigungsabfrage möglicherweise nicht erneut. Ändern Sie zuerst die Websiteberechtigung in den Browser-Einstellungen und kehren Sie dann zur Web-App zurück.",
+    "body10": "## Schritte",
+    "body12": "1. Öffnen Sie **Profil → Mitteilungen** im gewünschten Browser und Empfängerkonto.\n2. Aktivieren Sie unter **Zustellungskanäle** den Schalter **Browser-Push**. Er steuert die Zustellung, erstellt aber kein Browser-Abonnement.\n3. Wählen Sie **Browser-Benachrichtigungen aktivieren**.\n4. Wählen Sie in der Browserabfrage **Allow**.\n5. Warten Sie, bis Dosya den Anwendungsschlüssel abruft, ein für Sie sichtbares Push-Abonnement erstellt und dessen Endpunkt Ihrem Konto zuordnet.\n6. Prüfen Sie die Erfolgsmeldung **Browser-Benachrichtigungen aktiviert**.\n7. Lassen Sie die benötigte Ereignisgruppe aktiviert. Lösen Sie ein harmloses Ereignis aus, dessen Katalogeintrag Push unterstützt.",
+    "body14": "Die Registrierung speichert Endpunkt, Verschlüsselungsschlüssel und höchstens die ersten 80 Zeichen des Browser-User-Agents als Gerätenamen. Erneutes Registrieren desselben Endpunkts im selben Konto erneuert dessen Verschlüsselungsschlüssel und hebt einen früheren Widerruf auf. Ein Endpunkt eines anderen Kontos wird abgelehnt und nicht neu zugeordnet.",
+    "body16": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-profile-identity-2026-10-12.webp\"><img src=\"/screenshots/account-profile-identity-2026-10-12.webp\" alt=\"Dosya-Kontoidentität zur Prüfung, ob der Browser-Push-Endpunkt für die richtige Person registriert wird.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Push-Endpunkte sind an die Person gebunden. Melden Sie sich daher vor der Berechtigungsfreigabe aus einem falschen Konto ab. <a href=\"/screenshots/account-profile-identity-2026-10-12.webp\">Bildschirmaufnahme in voller Größe öffnen</a>.</figcaption></figure>",
+    "body18": "## Probleme mit Berechtigung und Zustellung",
+    "body20": "- **Berechtigung verweigert** mit „Erlauben Sie Benachrichtigungen in Ihren Browser-Einstellungen.“ bedeutet, dass das Ergebnis nicht `granted` war.\n- **Nicht unterstützt** mit „Dieser Browser kann keine Web-Push-Nachrichten empfangen.“ bedeutet, dass Service Worker oder PushManager fehlen.\n- Ohne konfigurierten öffentlichen Push-Schlüssel meldet der Server **Push not configured**. Die Registrierung kann auch an fehlenden Feldern, einem nicht unterstützten Endpunkt-Host oder einem Endpunkt eines anderen Kontos scheitern.",
+    "body22": "Dosya sendet Web-Push mit einer Gültigkeitsdauer von 60 Sekunden. Die Zustellung ist nicht garantiert. Die App darf geschlossen sein, doch Push-Dienste oder Offline-Geräte können das kurze Fenster verpassen. Antworten eines Push-Dienstes mit 404 oder 410 widerrufen das gespeicherte Abonnement automatisch. Erneutes Aktivieren erstellt oder erneuert danach die aktive Registrierung.",
+    "body24": "Wählen Sie eine Betriebssystem-Benachrichtigung, wird sie geschlossen. Das erste vorhandene Dosya-Fenster wird fokussiert und öffnet den Ereignispfad. Andernfalls wird dafür ein neues Fenster geöffnet. Fehlt der Pfad, wird `/notifications` geöffnet.",
+    "body26": "Das Ausschalten von **Browser-Push** stoppt die zulässige Zustellung. Es entzieht weder die Browserberechtigung noch meldet es den Endpunkt ab. Entfernen Sie die Websiteberechtigung in den Browser-Einstellungen. Sie können sie später erneut erteilen.",
+    "body28": "## Erwartetes Ergebnis",
+    "body30": "Der Browser erlaubt Benachrichtigungen, Dosya bestätigt die Registrierung und ein gezielt ausgelöstes, geeignetes Ereignis erzeugt eine Betriebssystem-Mitteilung für dieses Konto. Deren Auswahl öffnet das gespeicherte Ziel oder ersatzweise den Benachrichtigungseingang.",
+    "body32": "## Weitere Anleitungen",
+    "body34": "- [Benachrichtigungseinstellungen festlegen](/account/notification-preferences)\n- [Ereignisgruppen für Benachrichtigungen wählen](/account/notifications-event-groups)\n- [Sicherheitsbenachrichtigungen prüfen](/account/security-notifications)\n"
+  },
+  "terms": [
+    {
+      "en": "push subscription",
+      "de": "Push-Abonnement",
+      "pos": "noun n",
+      "where": "Help: browser registration for web push, distinct from a paid billing subscription",
+      "rejected": []
+    },
+    {
+      "en": "service worker",
+      "de": "Service Worker",
+      "pos": "noun m",
+      "where": "Help: browser background execution API required for web push",
+      "rejected": []
+    },
+    {
+      "en": "endpoint",
+      "de": "Endpunkt",
+      "pos": "noun m",
+      "where": "Help: API or push delivery URL endpoint",
+      "rejected": []
+    },
+    {
+      "en": "application key",
+      "de": "Anwendungsschlüssel",
+      "pos": "noun m",
+      "where": "Help: web-push application server key, not a user API key",
+      "rejected": []
+    },
+    {
+      "en": "encryption key",
+      "de": "Verschlüsselungsschlüssel",
+      "pos": "noun m",
+      "where": "Help: cryptographic encryption material, including web-push subscription keys; distinct from rclone authorization token",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body12": {
+      "free": "Der Browserdialog ist eine externe Oberfläche. Die dokumentierte englische Beschriftung Allow bleibt erhalten; tatsächliche Dosya-Steuerelemente folgen dem deutschen Web-Katalog."
+    },
+    "summary": {
+      "term": "settings werden durch das Abstimmen der Dosya-Kanäle ausgedrückt. Es ist keine eigenständige Schaltfläche Einstellungen genannt."
+    },
+    "body0": {
+      "term": "Browser-permission wird als Freigabe des Browsers erklärt, nicht als Workspace-Rollenberechtigung."
+    },
+    "body16": {
+      "term": "sign out ist die getrennte Verbform melden Sie sich ab."
+    },
+    "body20": {
+      "term": "permission steht im exakten geschützten Katalogtitel Berechtigung verweigert. Service Worker ist der festgelegte Name der Browser-API, kein externer Cloud-Dienst."
+    },
+    "body22": {
+      "term": "provider meint den Push-Dienst, keine Lizenzbezugsquelle."
+    },
+    "body30": {
+      "term": "inbox ist der Benachrichtigungseingang, ein sinnentsprechendes Kompositum für den Dosya-Posteingang."
+    }
+  }
+}

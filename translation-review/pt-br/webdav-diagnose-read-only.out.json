@@ -1,0 +1,44 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Diagnostique uma montagem WebDAV só de leitura",
+    "summary": "Confira escopo da chave de API, função do espaço de trabalho, visualização inteligente, pasta de acesso restrito e bloqueios para descobrir por que a montagem WebDAV é só de leitura.",
+    "verification": "Código-fonte revisado localmente em 2026-10-14: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} e {keep00006}. Nenhuma gravação em produção tentada.",
+    "keyword0": "diagnosticar WebDAV só de leitura",
+    "keyword1": "detalhes de confiabilidade da conexão WebDAV",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Fluxo de quatro etapas: registrar a ação WebDAV recusada, conferir escopo para o verbo, testar em All ou na árvore restrita e conferir bloqueios do produto.",
+    "alt8": "Página WebDAV do dosya cuja etapa Browse diz Open, edit, save files após conectar a montagem.",
+    "body0": "Uma montagem pode listar arquivos e recusar mudanças por motivos independentes. A chave de API pode ser **Somente leitura**. A função do espaço de trabalho pode não permitir envio, criação, renomeação, movimento ou exclusão. O destino pode ser uma visualização inteligente só de leitura ou ter bloqueio de arquivo, pasta ancestral, Vault ou backup WordPress.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Fluxo de quatro etapas: registre a ação WebDAV recusada, confira o escopo para o verbo, teste em All ou na árvore restrita e confira bloqueios do produto. {keep00016}Abrir captura de tela em tamanho original{keep00017}.{keep00018}{keep00019}",
+    "body4": "Sem restrição a uma pasta, {keep00031} é a árvore real gravável. {keep00032}, {keep00033}, {keep00034}, {keep00035} e {keep00036} são visualizações planas só de leitura, mesmo se o mesmo arquivo puder ser alterado por {keep00037}. Uma montagem restrita a uma pasta não reserva nomes para visualizações inteligentes. Uma pasta real chamada Documents continua comum.",
+    "body6": "## Etapas",
+    "body8": "1. Reproduza uma operação inofensiva com uma pasta vazia de nome exclusivo ou um arquivo pequeno. Registre o status HTTP ou texto do cliente. Anote qual ação falhou: listagem, download, envio, criação de pasta, renomeação, movimento ou exclusão.\n2. Em {keep00038}, confira {keep00039} da credencial. **Somente leitura** não permite PUT, MKCOL, MOVE, DELETE nem LOCK. {keep00040} envia, mas não baixa. MOVE/renomeação e DELETE exigem {keep00041}.\n3. Confira se a chave inclui WebDAV, alcança esse espaço de trabalho ou pasta restrita e cumpre condições de IP, horário, uso, tamanho e simultaneidade. Confirme que a função permite WebDAV e a ação exata no arquivo.\n4. Se o caminho começa com nome de visualização inteligente, repita em {keep00042}, na pasta real do arquivo. Ler {keep00043} ou {keep00044} com sucesso não comprova que a visualização aceita gravações.\n5. Confira bloqueios do alvo e da pasta pai. O dosya retorna 423 para arquivo bloqueado, pasta ancestral selada, backup protegido ou destino que não aceita conteúdo novo. Desbloqueie pelo fluxo do produto correspondente, não por token WebDAV LOCK.\n6. Tente uma vez após corrigir a causa. Atualize o cliente e a página de arquivos do dosya. Remova o item descartável só após confirmar que o item foi criado ou enviado.",
+    "body10": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Página WebDAV do dosya cuja etapa Browse diz Open, edit, save files após conectar a montagem. {keep00025}Abrir captura de tela em tamanho original{keep00026}.{keep00027}{keep00028}",
+    "body12": "Mensagens comuns do servidor são exatas: **API key scope 'read' cannot upload files**, **Upload not allowed**, **Folder creation not allowed**, **API key scope must be 'full' to move/rename**, **Delete not allowed**, **This is a read-only smart view** e **This role is not permitted to use WebDAV**. Um 412 é uma pré-condição de estado alterado, não acesso só de leitura. Um 429 é limite de uso ou requisições. Respeite {keep00007}.",
+    "body14": "Ampliar o escopo da chave não contorna uma função restritiva do espaço de trabalho nem bloqueio de conteúdo. Prefira uma chave dedicada só com as operações de que o cliente precisa.",
+    "body16": "## Resultado esperado",
+    "body18": "É identificada a causa exata da recusa: chave, função, caminho, condição ou bloqueio. Após correção autorizada, uma gravação descartável funciona em {keep00045} ou na árvore restrita e aparece na página de arquivos do dosya. Caso contrário, a montagem permanece só de leitura de propósito.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Conecte-se por WebDAV]({keep00029})\n- [Resolva erros de bloqueio e permissão do WebDAV]({keep00030})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Fluxo names this specific diagnostic sequence, not an n8n automation fluxo de trabalho."
+    },
+    "body0": {
+      "term": "Pode não permitir conveys action permission. Movimento is the noun move action, not infinitive mover."
+    },
+    "body2": {
+      "term": "Fluxo names this specific diagnostic sequence, not an n8n automation fluxo de trabalho."
+    },
+    "body8": {
+      "term": "Anchor is pasta restrita here, not a map/comment marcador."
+    },
+    "body12": {
+      "term": "Quoted full server refusals deliberately remain literal English; folder/upload/role/scope/API key/smart view are part of raw response strings, not translatable UI labels."
+    }
+  }
+}

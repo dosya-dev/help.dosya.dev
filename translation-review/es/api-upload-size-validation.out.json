@@ -1,0 +1,41 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Valida el tamaño de archivo durante una subida por API",
+    "summary": "Controla el tamaño declarado y medido de la subida, verifica la integridad con SHA-256 y lee el tamaño final medido en bytes del comprobante del archivo guardado por dosya.",
+    "verification": "Revisión local del 15/10/2026 frente a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} y {keep00007}. No se crearon subidas en producción.",
+    "keyword0": "validar tamaño de subida por API",
+    "keyword1": "sesiones de subida por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: mide el origen, elige transferencia en una operación o reanudable, comprueba SHA-256 y verifica el comprobante de tamaño guardado.",
+    "alt8": "Página de dosya para desarrolladores con accesos a API y SDK para validar el tamaño de archivo al subir por API.",
+    "body0": "dosya comprueba el tamaño declarado antes de aceptar bytes y mide el cuerpo al leerlo. Subir en una sola operación exige {keep00008} decimal. Los archivos de más de 50 MiB deben usar sesiones de subida.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}El diagrama muestra cómo medir el origen, elegir transferencia en una operación o reanudable, comprobar SHA-256 y verificar el comprobante de tamaño guardado. {keep00030}Abrir captura a tamaño completo{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Antes de empezar",
+    "body6": "- Revisa {keep00009} de la clave de API, cuota de almacenamiento y ajuste {keep00010} del espacio de trabajo. Las subidas REST no aplican un máximo de tamaño por archivo y rol.\n- La clave debe acceder al espacio de trabajo elegido y el rol del miembro permitir {keep00011} y {keep00012} para esta vía REST.\n- Calcula un resumen SHA-256 de 64 caracteres en minúsculas si necesitas verificar los bytes de principio a fin.\n- Trata {keep00013} como control, no como prueba de tamaño guardado. El comprobante final refleja los bytes recibidos.",
+    "body8": "## Pasos",
+    "body10": "1. Mide el origen antes de transferir. Usa una sola operación hasta 50 MiB inclusive e inicia una subida reanudable por encima.\n2. Para una sola operación, envía {keep00014} solo con dígitos. Si falta o no es válido, la API devuelve 411. Si supera 50 MiB, devuelve 413 con {keep00015}.\n3. Añade {keep00016} si está disponible. Una discrepancia devuelve 400 con {keep00017} y valores esperado y recibido.\n4. Envía el cuerpo y conserva estado y error JSON. Si el cuerpo medido supera el búfer permitido, puede devolver 413 con {keep00018}.\n5. Interpreta literalmente los rechazos de política: {keep00019}, {keep00020} o la respuesta de cuota de almacenamiento.\n6. Al completarse, lee el tamaño real guardado y el ID de archivo del comprobante y obtén sus metadatos. No rechaces una subida correcta solo porque llegaron menos bytes de los declarados. Decide según el resultado medido y el resumen.",
+    "body12": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}La página general para desarrolladores ofrece los accesos a API y SDK citados en «Valida el tamaño de archivo durante una subida por API». {keep00039}Abrir captura a tamaño completo{keep00040}.{keep00041}{keep00042}",
+    "body14": "## Resultado esperado",
+    "body16": "Un cuerpo permitido genera un comprobante de archivo cuyo tamaño medido coincide con los metadatos. Un resumen SHA-256 opcional confirma los bytes. Los datos excesivos, no permitidos o dañados se rechazan antes de obtener un resultado fiable.",
+    "body18": "## Problemas",
+    "body20": "**El servidor devuelve 411.** Envía la longitud real de bytes en decimal. Transferir por fragmentos en una sola operación no sustituye ese requisito.",
+    "body22": "**El archivo supera 50 MiB.** Usa {keep00021}, partes de 10 MiB y la ruta de finalización.",
+    "body24": "**Difieren tamaño declarado y guardado.** El comprobante es la referencia válida. Compara el resumen e investiga el origen de los datos antes de continuar.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Sube mediante la API]({keep00043})\n- [Empieza con la API REST]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "end belongs to end-to-end BYTE IDENTITY, not ending a support-chat conversation covered by finalizar. «identidad de bytes de principio a fin» preserves integrity without claiming encryption."
+    },
+    "body20": {
+      "term": "replace means satisfying the required decimal Content-Length via another transport, not the find-bar Reemplazar button. «no sustituye» preserves the negation."
+    },
+    "body28": {
+      "term": "Sube is the tú imperative of fixed verb subir in the Help link, retaining the required action and register."
+    }
+  }
+}

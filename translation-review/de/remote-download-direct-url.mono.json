@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Eine direkte Datei-URL von einer Freigabeseite unterscheiden",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie sicher, ob eine HTTPS-URL Dateidaten mit verlässlicher Größe liefert statt einer HTML-Freigabeseite, Anmeldeseite oder gesperrten Weiterleitungskette.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/ssrf-guard.ts, apps/web/src/router.tsx mit der veröffentlichten Implementierung abgeglichen. Route und API bleiben unverändert. Keine Produktionsanfrage gesendet.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Download per URL direkter Dateilink",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Download per URL Fehlerdetails",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Öffnen Sie den Link ohne Cookies des Speicherdienstes und prüfen Sie die Dateidaten. Kontrollieren Sie jede Weiterleitung auf öffentliches HTTPS mit Port 443. Verlangen Sie eine Gesamtgröße in Content-Range oder Content-Length. Vergleichen Sie Namen und Größe des eingereihten Downloads mit der Originaldatei.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu direkten Datei-URLs und Freigabeseiten: Übersichtsseite der dosya-Downloads per URL.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Das Downloadformular erwartet eine URL, die direkt Dateidaten liefert. dosya prüft sie mit `GET` und `Range: bytes=0-0`. HTML- und XHTML-Antworten gelten als Freigabeseiten, auch wenn der Browser eine Download-Schaltfläche zeigt.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14.webp\" alt=\"Öffnen Sie den Link ohne Cookies des Speicherdienstes und prüfen Sie die Dateidaten. Kontrollieren Sie jede Weiterleitung auf öffentliches HTTPS mit Port 443. Verlangen Sie eine Gesamtgröße in Content-Range oder Content-Length. Vergleichen Sie Namen und Größe des eingereihten Downloads mit der Originaldatei.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Öffnen Sie den Link ohne Cookies des Speicherdienstes und prüfen Sie die Dateidaten. Kontrollieren Sie jede Weiterleitung auf öffentliches HTTPS mit Port 443. Verlangen Sie eine Gesamtgröße in Content-Range oder Content-Length. Vergleichen Sie Namen und Größe des eingereihten Downloads mit der Originaldatei. <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-direct-url-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Verwenden Sie eine öffentliche HTTPS-URL auf Port 443, die Sie abrufen dürfen. Sie muss ohne Ihre Browsersitzung funktionieren. dosya übermittelt weder Cookies noch den interaktiven Anmeldestatus oder eigene Anfrage-Header.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Eine nutzbare Antwort meldet eine positive Gesamtgröße: bei `206` über `Content-Range`, sonst über einen numerischen `Content-Length`. dosya folgt höchstens fünf Weiterleitungen und prüft jede Zieladresse auf öffentlichen Zugriff.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Öffnen Sie den Link in einem privaten Browserfenster, in dem Sie beim Speicherdienst abgemeldet sind.\n2. Verwerfen Sie Seiten, die eine Anmeldung verlangen, Freigabebedienelemente zeigen oder HTML statt der eigentlichen Dateiantwort liefern.\n3. Prüfen Sie die endgültige HTTPS-Adresse nach allen Weiterleitungen. Sie darf weder lokalen Hostnamen noch private IP oder Port außer 443 verwenden.\n4. Die Antwort muss eine positive Bytezahl melden. Ein in Blöcken übertragener Datenstrom ohne Gesamtgröße lässt sich für diesen Download nicht reservieren.\n5. Fügen Sie die endgültige direkte URL unter **Integrationen → Direktdownload** ein. Wählen Sie das Ziel und **Datei abrufen**.\n6. Bestätigen Sie **Download gestartet**. Vergleichen Sie vor dem Verlassen der Seite Dateinamen und Gesamtbytes der eingereihten Zeile mit der Datei des Speicherdienstes.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referenz zu direkten Datei-URLs und Freigabeseiten: Übersichtsseite der dosya-Downloads per URL.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu direkten Datei-URLs und Freigabeseiten: Übersichtsseite der dosya-Downloads per URL. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Die Prüfung nimmt die Antwort an, leitet den Namen aus `Content-Disposition` oder der endgültigen URL ab und erstellt einen Download mit bekannter Bytezahl. Der gespeicherte Name wird bereinigt und auf 200 Zeichen begrenzt.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Kein direkter Dateilink** bedeutet, dass die Quelle HTML geliefert hat. **Quelle meldet HTTP N** bezeichnet einen HTTP-Fehlerstatus der endgültigen Antwort. Erzeugen Sie beim Speicherdienst eine Download-URL, statt die Freigabeseite des Dienstes erneut zu verwenden.",
+    "changed": true,
+    "why": "„Dessen Freigabeseite“ war mehrdeutig; die Überarbeitung benennt den Speicherdienst erneut."
+  },
+  "body22": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [Fehler bei Downloads per URL beheben](/integrations/remote-download-errors)\n- [Einen Download per URL starten](/integrations/remote-download-start)\n",
+    "changed": false,
+    "why": ""
+  }
+}

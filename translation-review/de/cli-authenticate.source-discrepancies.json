@@ -1,0 +1,29 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Noninteractive login ignores DOSYA_API_KEY; general credential/base precedence needs the login exception.",
+  "entries": [
+    {
+      "articles": [
+        "cli-authenticate"
+      ],
+      "keys": [
+        "body24",
+        "body28"
+      ],
+      "sourceClaim": "A noninteractive run without --key - or DOSYA_API_KEY fails with Cannot prompt. General credentials use flag, environment, config and endpoint uses environment, config, default.",
+      "currentImplementation": "login takes flags.key only, reads stdin for -, otherwise requires TTY and prompts. It does not consume DOSYA_API_KEY. Its API base is flags.api, DOSYA_API_BASE, DEFAULT_API_BASE, not saved config. Other authenticated commands use requireAuth: flag key, environment, saved key; API base environment, saved config, default. Environment-only use works by skipping auth login.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/commands/auth.ts",
+          "symbol": "login flags.key, stdin/TTY branches, flags.api fallback"
+        },
+        {
+          "file": "apps/cli/src/config.ts",
+          "symbol": "requireAuth and resolveApiBase"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales to require --key - for noninteractive stored login and explicitly scope precedence to ordinary authenticated commands. German preserves the English claims in an unpublished draft pending correction."
+}

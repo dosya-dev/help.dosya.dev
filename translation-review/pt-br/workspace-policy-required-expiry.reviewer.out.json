@@ -1,0 +1,93 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Exigir validade nos links de compartilhamento do espaço de trabalho",
+    "summary": "Defina a validade máxima dos links de compartilhamento do espaço de trabalho, teste o limite com prazos maiores ou Nunca e diferencie esse limite da validade padrão.",
+    "verification": "Texto e comportamento conferidos em apps/web/src/pages/settings.tsx, components/share-modal.tsx, apps/api/src/pages/api/workspaces/[id]/settings.ts, lib/share/expiry.ts, create.ts, update.ts e testes relacionados. A inspeção se limitou ao repositório e não alterou políticas em produção.",
+    "keyword0": "política de validade obrigatória do espaço de trabalho",
+    "keyword1": "aplicação das políticas do espaço de trabalho",
+    "keyword2": "política de validade de links de compartilhamento",
+    "keyword3": "armazenamento na nuvem para equipes",
+    "alt7": "Sequência que define a validade máxima do espaço de trabalho e verifica se um novo link com Never é reduzido a esse limite.",
+    "alt8": "Configurações de Security do espaço de trabalho com Share link max expiry e Default share link expiry em linhas separadas.",
+    "body0": "O dosya exige validade por meio de **Validade máxima de links de compartilhamento**. Com uma duração positiva nesse campo, novos links não podem ser permanentes. Uma data mais distante ou **Nunca** é reduzida ao máximo do espaço de trabalho sem aviso.",
+    "body2": "Esse limite difere de **Validade padrão de links de compartilhamento**. O padrão só preenche o valor inicial, que quem compartilha pode mudar. O máximo é o limite final aplicado pelo servidor.",
+    "body4": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-required-expiry-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/workspace-policy-required-expiry-help-workflow-2026-10-14.webp\" alt=\"Sequência que define a validade máxima do espaço de trabalho e verifica se um novo link com Never é reduzido a esse limite.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Escolha uma duração positiva em **Share link max expiry**, salve e confira a validade efetiva retornada para um link descartável. <a href=\"/screenshots/workspace-policy-required-expiry-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body6": "## Controles disponíveis",
+    "body8": "Em Configurações, os máximos disponíveis são: **Sem limite**, **1 dia**, **7 dias**, **30 dias**, **90 dias** e **1 ano**. **Sem limite** remove o máximo do espaço de trabalho. Não torna os links obrigatoriamente permanentes, pois a caixa de diálogo de compartilhamento ainda começa no valor padrão.",
+    "body10": "**Validade padrão de links de compartilhamento** oferece **7 dias (padrão)**, **1 dia**, **7 dias**, **30 dias**, **90 dias** e **1 ano**. Sem padrão no espaço de trabalho, a caixa de diálogo web começa em 7 dias. O padrão salvo deve ser inteiro, de 1 a 3.650 dias, sem ultrapassar o máximo do espaço de trabalho.",
+    "body12": "As funções padrão de proprietário e administrador permitem editar ambos. Uma função personalizada precisa de **Acessar configurações** e **Gerenciar configurações**. O máximo vale para links de arquivos, pastas e conjuntos e para os criados por e-mail pelo serviço comum de compartilhamento.",
+    "body14": "## Etapas",
+    "body16": "1. Ative o espaço de trabalho desejado e abra **Configurações → Segurança**.\n2. Encontre **Validade máxima de links de compartilhamento**, com a descrição **Limitar a validade dos links de compartilhamento.**\n3. Escolha a maior validade permitida pela política da organização e selecione Salvar ao lado.\n4. Defina **Validade padrão de links de compartilhamento** sem ultrapassar o máximo. Use o padrão para orientar o compartilhamento comum, sem tratá-lo como o limite obrigatório.\n5. Abra um arquivo não confidencial e crie um compartilhamento descartável. Em **Validade**, escolha de propósito **Nunca** ou uma data além do máximo.\n6. Conclua o compartilhamento e confira a validade efetiva em Compartilhado ou nas análises do link. O servidor deve retornar uma data e hora não posterior a `creation time + maximum days`.\n7. Edite o link descartável e tente outra validade acima do máximo. Uma edição da validade é reduzida pela mesma regra, sem mudar o token do link.\n8. Selecione **Revogar** para o link de teste depois de registrar o resultado. Um link revogado não pode mais ser editado.",
+    "body18": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\"><img src=\"/screenshots/workspace-policy-security-2026-10-12.webp\" alt=\"Configurações de Security do espaço de trabalho com Share link max expiry e Default share link expiry em linhas separadas.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>O máximo impõe um limite superior. O padrão ao lado só define a opção inicial na caixa de diálogo de compartilhamento. <a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body20": "## Prazos e links existentes",
+    "body22": "O máximo é calculado no momento da criação do link ou da edição de sua validade. Um máximo de 7 dias equivale ao horário Unix atual mais 7 × 86.400 segundos. Uma validade com data deve ficar pelo menos 60 segundos no futuro e no máximo 3.650 dias a partir de agora.",
+    "body24": "Salvar outro máximo no espaço de trabalho não altera retroativamente os links que ninguém editou. Um link permanente ou de longa duração mantém a data e hora salvas até alguém editar sua validade, revogá-lo ou ele expirar por outro motivo. Audite os links atuais separadamente ao restringir a política.",
+    "body26": "Quem cria links no plano gratuito já tem um limite de uso justo de sete dias, mesmo com **Sem limite** no campo do espaço de trabalho. Quando a regra do plano gratuito e o máximo do espaço se aplicam, vale a data de validade mais próxima.",
+    "body28": "Os destinatários só podem usar o link até a validade final salva, não até o prazo excessivo que o criador tentou definir. Como a redução é feita sem aviso, confira a resposta de criação bem-sucedida. O sucesso, por si só, não prova que a data solicitada foi mantida.",
+    "body30": "## Solução de problemas",
+    "body32": "**You don't have permission: manage settings.** Obtenha acesso a Configurações e a permissão **Gerenciar configurações**, ou peça ao proprietário ou administrador que aplique o máximo.",
+    "body34": "**default share expiry cannot be longer than this workspace's share link cap of … days.** Reduza o padrão ao máximo ou abaixo dele, ou aumente o máximo primeiro.",
+    "body36": "**default share expiry days must be a whole number between 1 and 3650, or empty for no default.** Use uma opção da interface ou limpe o padrão. O máximo do espaço de trabalho continua independente.",
+    "body38": "**Expiry must be at least a minute in the future.** Escolha uma data personalizada mais distante. Diferenças entre os relógios do cliente e do servidor podem invalidar uma data e hora quase imediatas.",
+    "body40": "**Expiry cannot be more than 3650 days from now.** Escolha uma data anterior. Esse máximo absoluto de 10 anos vale mesmo se **Validade máxima de links de compartilhamento** indicar **Sem limite**.",
+    "body42": "**Um link criado antes ainda mostra Nunca.** O máximo não é retroativo. Edite a validade desse link para atender à política ou revogue-o e crie outro.",
+    "body44": "## Resultado esperado",
+    "body46": "Todo link novo do espaço de trabalho tem validade até o máximo configurado, inclusive se alguém tentar escolher **Nunca**. O padrão continua sendo uma preferência inicial visível. Os links antigos são revisados separadamente, sem presumir que mudaram.",
+    "body48": "## Guias relacionados",
+    "body50": "- [Defina políticas do espaço de trabalho](/workspaces/policies)\n- [Escolha funções](/workspaces/roles)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "source": "All canonical full and partial file paths preserved literally; repository-only verification with no production policy write.",
+      "term": "expiry appears in immutable English source paths rather than user prose."
+    },
+    "summary": {
+      "catalog": "Nunca names actual common.label.never option, matching web share modal."
+    },
+    "alt7": {
+      "catalog": "Never names unchanged English diagram option, not a claim of localized screenshot."
+    },
+    "alt8": {
+      "catalog": "English screenshot labels remain English.",
+      "term": "share link and expiry are inside the original English screenshot labels, intentionally not localized in alt text."
+    },
+    "body4": {
+      "catalog": "keep00026 names English screenshot field; inherited literal protected."
+    },
+    "body8": {
+      "catalog": "Day-unit spaces inside canonical labels are byte-exact catalog text, not typographic normalization."
+    },
+    "body10": {
+      "decimal": "3.650 is Brazilian grouping for3650days, not a decimal fraction."
+    },
+    "body16": {
+      "catalog": "Salvar copied common.save, Compartilhado copied actual sidebar common.heading.shared. Inline English creation formula remains immutable."
+    },
+    "body22": {
+      "decimal": "86.400 and3.650 use Brazilian thousands grouping, preserving86400seconds/3650days."
+    },
+    "body34": {
+      "catalog": "Canonical documentary English validation response kept literally with source ellipsis.",
+      "term": "workspace/share link/expiry appear in exact canonical English validation quotation, which must remain literal."
+    },
+    "body36": {
+      "catalog": "Exact documentary English response retained.",
+      "term": "expiry appears in the unchanged raw English validation quotation."
+    },
+    "body38": {
+      "catalog": "Canonical raw English expiry refusal retained with source punctuation."
+    },
+    "body40": {
+      "catalog": "Canonical raw English absolute-expiry refusal kept;10year prose translated.",
+      "term": "expiry appears in the unchanged raw English validation quotation; following catalog labels already contain canonical Validade."
+    },
+    "body42": {
+      "catalog": "Nunca is canonical option name in explanatory troubleshooting heading."
+    },
+    "body24": {
+      "term": "new modifies replacement workspace max, not Novo file menu."
+    }
+  }
+}

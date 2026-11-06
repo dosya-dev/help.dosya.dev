@@ -1,0 +1,53 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Source factual accuracy; German preserves English native-player framing until source and affected locales are corrected together",
+  "entries": [
+    {
+      "keys": [
+        "summary",
+        "alt7",
+        "body0",
+        "body2",
+        "body10",
+        "body18"
+      ],
+      "sourceClaim": "Desktop video uses Chromium native player and native playback/timeline/volume/fullscreen controls.",
+      "currentImplementation": "FileViewer mounts the shared DosyaVideo/Video.js component. Desktop VideoPlayer supplies localized failureText but no player labels; play/download controls use English default labels. Underlying Chromium codec support still matters, but the control surface is the shared player.",
+      "evidence": [
+        {
+          "file": "apps/desktop/src/renderer/components/files/FileViewer.tsx",
+          "lines": [
+            519
+          ]
+        },
+        {
+          "file": "apps/desktop/src/renderer/components/files/VideoPlayer.tsx",
+          "lines": [
+            2,
+            61,
+            67,
+            70,
+            72
+          ]
+        },
+        {
+          "file": "packages/video-player/src/controls.ts",
+          "lines": [
+            46,
+            52
+          ]
+        },
+        {
+          "file": "packages/video-player/src/labels.ts",
+          "lines": [
+            125,
+            126,
+            134
+          ]
+        }
+      ],
+      "resolution": "Correct English and affected translations together before publication; retain source claims in German until coordinated source edit. Correct per-occurrence control labels to actual English player surface now."
+    }
+  ]
+}

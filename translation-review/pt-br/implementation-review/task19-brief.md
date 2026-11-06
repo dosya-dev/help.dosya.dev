@@ -1,0 +1,11 @@
+# Task19: production build assertion uses the HTML language mapping
+
+Ownership ONLY apps/help/test/build.test.ts. No product/runtime source, canonical or target content, glossary, generated artifacts or review proofs edits. Do not dispatch agents or commit; root owns independent review and commit.
+
+Concrete future publication bug: first test loops every published catalog row and expects `<html lang="${a.locale}">`. Internal Portuguese locale is pt-br but actual correct HTML is pt-BR. Existing isolated published fixture already demonstrated correct runtime markup and23SEO assertions. This old test would reject the correct Portuguese release. Other five published locale tags equal their internal identifiers, hiding the bug today.
+
+Minimal fix: import `languageTags` and `type Locale` from ../src/lib/locales, and use `languageTags[a.locale as Locale]` in the existing exact HTML expectation. Do not add a duplicate helper or a test mirroring this map, and do not alter runtime mapping. Keep all existing assertions/cases intact. Optional test name wording may accurately say published localized HTML, but no unrelated cleanup.
+
+Reproduce meaningful RED from the ACTUAL existing assertion against the ACTUAL isolated published Portuguese HTML left in the fixture dist at path recorded by /tmp/help-pt-br-seo-fixture-path.txt. The preserved root fixture-pages.json contains original published fixture metadata for create-account; dist/pt-br/account/create-and-verify-account/index.html still contains actual published HTML. You can inspect/extract the real expectation template and evaluate it in a small isolated Node harness with a=that.meta and actual languageTags; prior literal a.locale must fail and corrected lookup pass. Do not mutate fixture/source publication status or real content. This is test assertion correction; no permanent redundant helper/test is requested, per developer test guidance.
+
+Run affected existing build.test.ts with --testTimeout120000/maxWorkers2 and report actual output. Root final full Help355alreadypassed before this assertion-only edit; no production change. Run fresh Help typecheck if resource reasonable; root can own final run. Syntax/scoped diff checks. Write task19-report.md and return; no commit. Root will independent scoped review then code-only commit. No publication/deploy/push/merge.

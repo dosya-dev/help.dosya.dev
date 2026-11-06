@@ -1,0 +1,387 @@
+{
+  "title": {
+    "text": "Conecta dosya por WebDAV",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Configura WebDAV de dosya en Cyberduck con pantallas verificadas, clave de API y ruta del espacio de trabajo. Comprueba los bytes y los límites de acceso, transferencia y recuperación.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Revisado el 14/10/2026 frente a implementación y pruebas locales. El 11/10/2026 se verificaron la creación de claves en la web actual y Cyberduck nativo 9.5.4 en macOS frente a API/D1/R2 aislados del código actual mediante HTTPS local. Una clave de Acceso completo, limitada a WebDAV y a un espacio de trabajo, listó las seis colecciones, creó una carpeta, subió una muestra de 58 bytes a All y la descargó con el cliente nativo. Las descargas API/nube y nativa coincidieron con los bytes originales. Se verificaron rechazos de escritura en raíz y vistas, clave inválida y exclusión REST. Cuatro suites existentes de integración superaron 37 pruebas sin reintentos de métodos, acceso por rol, referencias de carpeta y montajes con nombre. Se aceptó el certificado local conocido en cada conexión sin instalar confianza permanente; no se certificó el comportamiento de certificados de producción. Finder, Windows Explorer, montajes Linux, otras versiones, montajes nativos de solo lectura o con carpeta de referencia y producción siguen sin verificar. Todas las capturas usan cuentas de ejemplo y controles reales. Se revisaron imagen y textos repetidos frente a las instrucciones de la guía y el tema de captura existentes; migración: apps/help/scripts/rewrite-task-copy.mjs. Sin cambios de comportamiento ni imágenes. Revisión adicional del código actual: src/pages/developer/webdav.astro; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/lib/webdav/auth.ts; apps/api/src/lib/webdav/path-resolver.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/delete.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/internal/files/trim-versions.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/lib/files/purge.ts; apps/cron/src/index.ts. Referencia oficial: https://docs.cyberduck.io/protocols/webdav/. Comandos externos derivados de fuentes y comprobados con casos locales temporales donde se indica; sin credenciales de producción ni escrituras remotas. Las capturas mantienen su alcance de verificación original. Pruebas de restauración/revocación de enlaces: apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/repo/repo-d1/files.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/lib/webdav/views.ts.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "conexión WebDAV",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "cliente Cyberduck",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "conectar almacenamiento",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "clave de API",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "carpeta All",
+    "changed": false,
+    "why": ""
+  },
+  "keyword5": {
+    "text": "unidad de red",
+    "changed": false,
+    "why": ""
+  },
+  "keyword6": {
+    "text": "dirección del espacio de trabajo",
+    "changed": false,
+    "why": ""
+  },
+  "alt10": {
+    "text": "Formulario Crear clave API con una etiqueta de cliente WebDAV de ejemplo y permisos Solo lectura, Solo subidas y Acceso completo.",
+    "changed": false,
+    "why": ""
+  },
+  "alt11": {
+    "text": "Restricciones de clave de API con Solo los que elija, WebDAV marcado y el espacio de trabajo de ejemplo seleccionado.",
+    "changed": false,
+    "why": ""
+  },
+  "alt12": {
+    "text": "Página WebDAV de dosya con el punto de conexión del espacio de trabajo de ejemplo y las instrucciones de autenticación con correo y clave de API.",
+    "changed": false,
+    "why": ""
+  },
+  "alt13": {
+    "text": "Diálogo de conexión WebDAV HTTPS de Cyberduck con Server, Port, Username, Password oculto y Path por separado.",
+    "changed": false,
+    "why": ""
+  },
+  "alt14": {
+    "text": "Cyberduck nativo conectado lista All, Deleted, Documents, Images, Shared y Videos en la raíz del espacio de trabajo de ejemplo.",
+    "changed": false,
+    "why": ""
+  },
+  "alt15": {
+    "text": "Cyberduck en All con la muestra subida webdav-upload-check.txt, sus 58 bytes y una carpeta WebDAV checks aparte.",
+    "changed": false,
+    "why": ""
+  },
+  "alt16": {
+    "text": "Archivos de dosya con la misma muestra webdav-upload-check.txt subida mediante el cliente WebDAV nativo.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Abre **Integraciones → WebDAV** en el espacio de trabajo previsto y copia su dirección. Conecta por **WebDAV over HTTPS**, con tu correo como usuario y la clave de API `dos_…` completa como contraseña. En una conexión normal, abre **All** antes de subir: las demás colecciones de la raíz son vistas de solo lectura.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## Antes de empezar",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "- Inicia sesión en dosya y elige el espacio de trabajo al que quieras acceder. Tu rol debe permitir WebDAV y las operaciones de archivos previstas.\n- Usa un cliente WebDAV con HTTPS y autenticación de usuario/contraseña. Esta guía usa Cyberduck en macOS; los campos de otro cliente pueden llamarse de otra forma.\n- Decide si solo necesitas listar y descargar o también subir y gestionar archivos. Dedica una clave a este cliente para poder sustituirla o revocarla por separado.\n- Prepara un archivo de prueba sin importancia y con nombre único para la primera transferencia. Conserva el original local mientras compruebas el destino.\n- La conexión es para archivos normales del espacio de trabajo. Vault tiene su propio flujo y no se expone por WebDAV.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Pasos: crea la clave del cliente",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. **Abre Perfil → Claves API.** Elige **Crear clave API**. Escribe en **¿Para qué sirve?** una etiqueta reconocible, como el cliente y el ordenador.\n2. **Elige ¿Qué puede hacer?** Selecciona **Solo lectura** para listar y descargar. La prueba de subida necesita **Acceso completo**, que también permite mover y eliminar dentro del alcance de tu cuenta. **Solo subidas** no puede listar carpetas y no sirve para este flujo de exploración.",
+    "changed": true,
+    "why": "Completo los artículos de la coordinación."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-key-permission-2026-10-11.webp\"><img src=\"/screenshots/webdav-key-permission-2026-10-11.webp\" alt=\"Formulario Crear clave API con una etiqueta de cliente WebDAV de ejemplo y permisos Solo lectura, Solo subidas y Acceso completo.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Elige el permiso para la tarea. Esta muestra usa <strong>Acceso completo</strong> para probar una subida; <strong>Solo lectura</strong> basta para listar y descargar. <a href=\"/screenshots/webdav-key-permission-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "3. **Limita protocolos y espacio de trabajo.** Abre **Restricciones y caducidad**. En **¿Cuál es su alcance? → Protocolos**, selecciona **Solo los que elija** y marca **WebDAV**. Elige el **Espacio de trabajo** previsto. Revisa los límites de caducidad, dirección, horario o uso que fijes: también se aplican en el cliente.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\"><img src=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\" alt=\"Restricciones de clave de API con Solo los que elija, WebDAV marcado y el espacio de trabajo de ejemplo seleccionado.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Esta clave de ejemplo permite <strong>WebDAV</strong> en un espacio de trabajo. Protocolo y espacio de trabajo son restricciones separadas. <a href=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "4. **Genérala y guárdala en privado.** Revisa el resumen y elige **Generar clave**. Copia la clave completa del diálogo de resultado antes de pulsar **Listo**: solo se muestra una vez. La etiqueta y el prefijo de la lista no autentican al cliente. Consulta [Gestión de claves de API](/developers/api-key) para ver el flujo completo.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Pasos: conecta al espacio de trabajo",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "1. **Copia la dirección del espacio de trabajo.** Vuelve a **Integraciones → WebDAV** y copia la URL de **Punto de conexión y credenciales**. Incluye toda la ruta y la barra final. El ID elige el espacio de trabajo; el segmento con el nombre da la etiqueta de conexión. Conserva los espacios codificados como `%20` al copiar la URL.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-endpoint-2026-10-11.webp\"><img src=\"/screenshots/webdav-endpoint-2026-10-11.webp\" alt=\"Página WebDAV de dosya con el punto de conexión del espacio de trabajo de ejemplo y las instrucciones de autenticación con correo y clave de API.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Copia la dirección del <strong>espacio de trabajo seleccionado</strong>. El correo de cuenta es el usuario; la clave de API, la contraseña. <a href=\"/screenshots/webdav-endpoint-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "2. **Abre el diálogo de conexión.** En Cyberduck, elige **Open Connection** y **WebDAV (HTTPS)**. Si tu versión lo llama **WebDAV (HTTP/SSL)**, esa es su opción segura. La [documentación WebDAV de Cyberduck](https://docs.cyberduck.io/protocols/webdav/) explica la autenticación HTTPS.\n3. **Introduce dirección y credenciales.** Si el cliente acepta una URL completa, pégala. Si separa los ajustes, usa los campos siguientes. En Cyberduck, la ruta va en **Path**, por separado de **Server**.",
+    "changed": true,
+    "why": "Evito una concordancia ambigua sin modificar los nombres de los campos."
+  },
+  "body26": {
+    "text": "| Campo | Qué introducir |\n| --- | --- |\n| Protocol | WebDAV over HTTPS |\n| Server | `api.dosya.dev` |\n| Port | `443` |\n| Path | Todo lo que sigue al servidor en la URL copiada, incluido `/webdav/mount/…/` |\n| Username | El correo de la cuenta propietaria de la clave de API |\n| Password | La clave de API `dos_…` completa |",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "Deja **Anonymous Login** desactivado. Usa la clave de API como contraseña, no la de cuenta ni la de un enlace para compartir. Guarda la credencial en el almacenamiento privado del cliente solo si es adecuado para este ordenador.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\" alt=\"Diálogo de conexión WebDAV HTTPS de Cyberduck con Server, Port, Username, Password oculto y Path por separado.\" width=\"1040\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>El diálogo nativo separa <strong>Server</strong> de <strong>Path</strong>. La captura usa un servidor local de ejemplo. Para dosya, usa <strong>api.dosya.dev</strong>, puerto <strong>443</strong> y la ruta copiada. <a href=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "4. **Conecta e inspecciona el resultado.** Pulsa **Connect** e introduce el mismo correo y clave de API si aparece otro diálogo de acceso. Una conexión normal al espacio de trabajo lista en la raíz **All**, **Documents**, **Videos**, **Images**, **Shared** y **Deleted**. Abre **All** para explorar el árbol real de carpetas y elegir el destino de subida.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\" alt=\"Cyberduck nativo conectado lista All, Deleted, Documents, Images, Shared y Videos en la raíz del espacio de trabajo de ejemplo.\" width=\"2200\" height=\"1600\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>La raíz de una conexión normal lista seis colecciones. Abre <strong>All</strong> para el árbol de carpetas con escritura; las otras cinco son vistas de solo lectura. <a href=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## Pasos: verifica una transferencia de prueba",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "1. **Elige el destino en All.** Usa **All** para la raíz normal del espacio de trabajo o abre la carpeta prevista dentro. Puedes crear una carpeta de prueba si la clave y el rol lo permiten. La raíz de conexión y las cinco vistas no son destinos de subida.\n2. **Sube la muestra.** En Cyberduck, usa **File → Upload…** y elige tu muestra local de nombre único. Espera a que finalice. Evita sobrescribir nombres existentes en esta primera comprobación.",
+    "changed": true,
+    "why": "Uso finalizar de acuerdo con la terminología fijada."
+  },
+  "body40": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\" alt=\"Cyberduck en All con la muestra subida webdav-upload-check.txt, sus 58 bytes y una carpeta WebDAV checks aparte.\" width=\"2200\" height=\"1600\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>La muestra subida aparece en la raíz de <strong>All</strong> como <strong>webdav-upload-check.txt</strong>, con sus 58 bytes junto al nombre. <a href=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "3. **Verifica en dosya.** Abre **Archivos** en el mismo espacio de trabajo y carpeta. Actualiza el listado si hace falta y confirma nombre y tamaño de la muestra. La colección **All** de WebDAV es el árbol normal del espacio de trabajo, no una carpeta adicional que debas buscar en la web.",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-destination-2026-10-11.webp\"><img src=\"/screenshots/webdav-destination-2026-10-11.webp\" alt=\"Archivos de dosya con la misma muestra webdav-upload-check.txt subida mediante el cliente WebDAV nativo.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Revisa el <strong>mismo espacio de trabajo y destino</strong> en Archivos de dosya. Esta muestra se subió a la raíz normal mediante la colección All de WebDAV. <a href=\"/screenshots/webdav-destination-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "4. **Comprueba una copia descargada.** Descarga la muestra con el cliente a otra ubicación local y abre tu copia. Confirma que es el archivo previsto antes de usar la conexión para otros trabajos.",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "El cliente muestra las carpetas previstas del espacio de trabajo. Con los permisos necesarios, la muestra aparece en el árbol **All** del cliente y en **Archivos** de dosya. La copia descargada coincide con el original.",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "Desconectar el cliente finaliza esa conexión; no elimina archivos de la nube ni revoca la clave. Reconecta con la dirección y credencial guardadas cuando haga falta. WebDAV por sí solo no empareja carpetas para sincronización de escritorio ni garantiza copias sin conexión. Consulta [Sincronización de carpetas de escritorio](/desktop/sync-folder) si ese es tu objetivo.",
+    "changed": true,
+    "why": "Uso finalizar de acuerdo con la terminología fijada."
+  },
+  "body54": {
+    "text": "## Claves limitadas a carpetas y otros límites",
+    "changed": false,
+    "why": ""
+  },
+  "body56": {
+    "text": "Si seleccionas **Elegir carpeta…** al crear una clave limitada a un espacio de trabajo, esa carpeta pasa a ser la raíz de conexión. Sus hijos aparecen directamente: no hay **All** ni vistas normales. Usa la dirección de montaje copiada del espacio de trabajo; no añadas el nombre de la carpeta de referencia como si estuviera por encima de la nueva raíz. Las claves con carpeta de referencia funcionan por WebDAV y la pasarela S3; REST API y SFTP las rechazan. Enviar la referencia a la papelera deja la conexión inaccesible hasta restaurarla.",
+    "changed": false,
+    "why": ""
+  },
+  "body58": {
+    "text": "Los permisos de la clave no conceden más que los del rol del espacio de trabajo. Iniciar sesión no garantiza poder subir, crear carpetas, mover o eliminar. También se aplican caducidad, protocolos, direcciones permitidas, horas activas, límites de uso y almacenamiento del espacio de trabajo.",
+    "changed": false,
+    "why": ""
+  },
+  "body60": {
+    "text": "La guía anterior es para Cyberduck. Los montajes de Finder o Explorer usan otros controles y comportamientos propios. Consulta el [tutorial de montaje WebDAV](https://dosya.dev/tutorials/mount-your-storage-with-webdav/) y la [referencia del protocolo](https://dosya.dev/developer/webdav/) para esas opciones.",
+    "changed": false,
+    "why": ""
+  },
+  "body62": {
+    "text": "## Transferencias y límites de recuperación",
+    "changed": false,
+    "why": ""
+  },
+  "body64": {
+    "text": "Un PUT de WebDAV nuevo completado devuelve **201**; sobrescribir la misma ruta devuelve **204** y crea una versión de archivo en dosya. Ambos llevan ETag. Una colisión de nombre no es una simple comprobación de duplicados: confirma el destino antes de autorizar la sobrescritura. El historial guarda por defecto 10 versiones salvo otro máximo en los ajustes del espacio de trabajo. Las versiones antiguas de propietarios gratuitos están sujetas a depuración por retención de siete días. Una copia de seguridad solo en el historial no es una copia independiente permanente.",
+    "changed": true,
+    "why": "Uso la construcción nominal habitual tras autorizar."
+  },
+  "body66": {
+    "text": "Las subidas WebDAV necesitan **Content-Length**. Si falta, devuelven **411** con **Content-Length header is required**; si los bytes no coinciden, 400. La carpeta superior debe existir o PUT devuelve **409 Parent folder does not exist**. Se aplican la política de extensiones, el tamaño máximo de archivo y la cuota del espacio de trabajo, más límites explícitos de bytes de clave/rol. Un rechazo por tamaño puede ser 413; por almacenamiento insuficiente, 507. Proceden de tu política, no de una promesa universal de tamaño WebDAV.",
+    "changed": true,
+    "why": "Completo los artículos de la enumeración."
+  },
+  "body68": {
+    "text": "GET admite un rango de bytes con **206** y **Content-Range**; uno inválido produce **416**. Comprueba permisos de acceso/descarga y bloqueos antes de devolver bytes. Cada flujo puede consumir una transferencia concurrente y cuota diaria de salida; HEAD o un 304 sin cuerpo no es una descarga. Si el cliente abre varios flujos de rangos para un archivo, reducir solo los archivos simultáneos puede no reducir los flujos concurrentes. Reduce las transferencias y los rangos paralelos si un límite explícito los rechaza.",
+    "changed": true,
+    "why": "Uso un verbo más preciso y una coordinación natural."
+  },
+  "body70": {
+    "text": "Los planes gratuitos y de pago admiten WebDAV. Aquí no se imponen máximos del plan de solicitudes o concurrencia, pero sí los límites explícitos de clave/rol y la cuota diaria de transferencia de salida del plan. Hay límites independientes de **600 solicitudes/minuto por usuario** y **1.200 por IP**. Un 429 puede incluir **Retry-After**: respétalo antes de reintentar, sin reconectar rápidamente. Autenticarte no evita condiciones de horario o dirección.",
+    "changed": false,
+    "why": ""
+  },
+  "body72": {
+    "text": "Eliminar desde un cliente de acceso completo actúa en la nube: archivos y ramas de carpetas aptos van a la papelera y se revocan sus enlaces para compartir. Tu rol puede permitir solo eliminar archivos propios; una carpeta con varios propietarios puede rechazarse. Los bytes en la papelera consumen almacenamiento hasta la depuración definitiva. El plan efectivo del propietario fija la retención automática en siete días si es gratuito o 30 en otros, con cron después del plazo. La depuración es irreversible y restaurar no recrea la URL revocada. La vista **Deleted** de WebDAV es de solo lectura. Usa los controles de papelera de dosya para restaurar o eliminar definitivamente.",
+    "changed": false,
+    "why": ""
+  },
+  "body74": {
+    "text": "## Rechazos de conexión exactos",
+    "changed": false,
+    "why": ""
+  },
+  "body76": {
+    "text": "| Estado y respuesta | Qué revisar |\n| --- | --- |\n| 401 **Unauthorized**, con `WWW-Authenticate: Basic realm=\"dosya.dev\"` | Basic ausente/mal formado, correo del propietario incorrecto, clave inválida/caducada/revocada o clave de sitio WordPress. El correo ignora mayúsculas; la contraseña completa debe empezar por `dos_`. |\n| 500 **Internal Server Error** al autenticar | Una caída del almacén de credenciales no es una contraseña errónea. Espera antes de sustituir una clave válida. |\n| 403 **This API key is not permitted to use WebDAV** | Los protocolos elegidos excluyen WebDAV. |\n| 403 **This API key is pinned to a different workspace** | El espacio de trabajo del montaje difiere del fijado en la clave. |\n| 403 **Not a member of this workspace** | Además de la clave, debes ser miembro. |\n| 403 **This API key is anchored outside your permitted folder** | No se pueden combinar la raíz de la clave y la restricción más estrecha del miembro. |\n| 403 **This API key's anchor folder is no longer available** | La carpeta se eliminó o envió a la papelera. Restaura la referencia permitida o crea otra clave con el ámbito correcto. |\n| 403 **This role is not permitted to use WebDAV** | Pide acceso WebDAV al propietario/administrador. |\n| 403 **API key scope 'read' cannot upload files** | Mantén la clave en solo lectura o crea otro cliente de subida con el ámbito adecuado. |\n| 423 **Locked** | El archivo o su antecesor/destino está bloqueado. Resuélvelo en dosya en vez de reintentar sobrescribir. |",
+    "changed": false,
+    "why": ""
+  },
+  "body78": {
+    "text": "Se comprueban ruta/configuración y límite por IP; después, autenticación, protocolo, condiciones/uso de clave, límite por usuario, espacio de trabajo/pertenencia/referencia y rol, antes de permisos de archivos por método. Corregir un error puede revelar otra restricción válida. Los recursos ocultos y sus descendientes aparecen como ausentes para quien no puede verlos. Adivinar la ruta no amplía el montaje.",
+    "changed": false,
+    "why": ""
+  },
+  "body80": {
+    "text": "## Resolución de problemas",
+    "changed": false,
+    "why": ""
+  },
+  "body82": {
+    "text": "**El cliente pide la contraseña repetidamente o indica Unauthorized.** Usa el correo del propietario de la clave y la clave de API completa. Revisa su caducidad o revocación: una etiqueta o prefijo no basta. Sustituye una clave perdida en Perfil → Claves API, actualiza el cliente y revoca la antigua según corresponda.",
+    "changed": false,
+    "why": ""
+  },
+  "body84": {
+    "text": "**El cliente indica Forbidden.** Revisa **Permiso**, **Protocolos** y **Alcance** de la clave y confirma que tu rol permite WebDAV. Una clave limitada a un espacio de trabajo no conecta con otro. Las restricciones de dirección y horario también pueden rechazar credenciales válidas. Si debe cambiar el rol, pídelo al propietario o administrador.",
+    "changed": false,
+    "why": ""
+  },
+  "body86": {
+    "text": "**Puedes listar, pero no subir.** En una conexión normal, usa **All** o una carpeta dentro. **Documents**, **Videos**, **Images**, **Shared** y **Deleted** son vistas de solo lectura. Revisa si la clave es Solo lectura, tu rol permite subir y el destino está bloqueado o ha alcanzado algún límite. Si falta la carpeta superior, créala antes.",
+    "changed": true,
+    "why": "Sustituyo una expresión poco natural al describir un límite alcanzado."
+  },
+  "body88": {
+    "text": "**Solo aparecen los hijos de una carpeta, sin All.** Revisa si la clave o tu pertenencia al espacio de trabajo están limitadas a una carpeta. Esa carpeta es la raíz de conexión: es normal que no aparezca dentro de su propio listado.",
+    "changed": false,
+    "why": ""
+  },
+  "body90": {
+    "text": "**No se encuentra el servidor o espacio de trabajo.** Copia la dirección actual de la página de integración del espacio de trabajo previsto. Conserva ID y ruta completa: no uses solo el servidor ni adivines el nombre. Si indica mantenimiento temporal o límite de solicitudes, espera el plazo de reintento.",
+    "changed": false,
+    "why": ""
+  },
+  "body92": {
+    "text": "**El cliente muestra un aviso de certificado.** Detente y comprueba la dirección HTTPS copiada y el servidor previsto. No ignores un aviso de causa desconocida para conectar a producción. Anota el mensaje para soporte privado.",
+    "changed": true,
+    "why": "Aclaro qué significa que el aviso no esté explicado."
+  },
+  "body94": {
+    "text": "**El cliente parece funcionar, pero falta el destino.** Revisa espacio de trabajo y carpeta activos en ambas interfaces, actualiza los listados e inspecciona el resultado de transferencia del cliente. Confirma destino real y copia descargada, no solo el mensaje de conexión o finalización.",
+    "changed": false,
+    "why": ""
+  },
+  "body96": {
+    "text": "Si persiste, contacta con [soporte privado](https://app.dosya.dev/support) con cliente/versión, protocolo elegido, operación y error. Omite clave de API completa, campo de contraseña, cabeceras de autorización y nombres privados de archivos en capturas compartidas.",
+    "changed": false,
+    "why": ""
+  },
+  "body98": {
+    "text": "## Preguntas frecuentes",
+    "changed": false,
+    "why": ""
+  },
+  "body100": {
+    "text": "### ¿Uso mi contraseña de cuenta de dosya?",
+    "changed": false,
+    "why": ""
+  },
+  "body102": {
+    "text": "No. Usa tu correo de cuenta como usuario y la clave de API completa como contraseña. La clave debe permitir WebDAV.",
+    "changed": false,
+    "why": ""
+  },
+  "body104": {
+    "text": "### ¿Puedo subir a Documents o Images?",
+    "changed": false,
+    "why": ""
+  },
+  "body106": {
+    "text": "En una conexión normal al espacio de trabajo, esas colecciones de la raíz son vistas de solo lectura. Sube a **All** o una carpeta dentro.",
+    "changed": false,
+    "why": ""
+  },
+  "body108": {
+    "text": "### ¿Puedo limitar el cliente a una carpeta?",
+    "changed": false,
+    "why": ""
+  },
+  "body110": {
+    "text": "Sí. Elige espacio de trabajo y carpeta al crear la clave. La carpeta pasa a ser la raíz de conexión y no aparecen las colecciones del espacio de trabajo completo.",
+    "changed": false,
+    "why": ""
+  },
+  "body112": {
+    "text": "### ¿Conecta con mi Vault?",
+    "changed": false,
+    "why": ""
+  },
+  "body114": {
+    "text": "No. WebDAV expone los archivos normales del espacio de trabajo. Para Vault, usa el flujo de Vault de dosya.",
+    "changed": true,
+    "why": "Uso una construcción natural y conservo las marcas dentro del límite."
+  },
+  "body116": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body118": {
+    "text": "- [Gestión de claves de API](/developers/api-key)\n- [Sube archivos y carpetas](/uploading/files-and-folders)\n- [Restaura una versión anterior](/files/version-history)\n- [Referencia del protocolo WebDAV](https://dosya.dev/developer/webdav/)\n- [Qué es WebDAV y cuándo usarlo](https://dosya.dev/blog/what-is-webdav/)\n",
+    "changed": false,
+    "why": ""
+  }
+}

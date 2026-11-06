@@ -39,7 +39,7 @@ describe('help LLM discovery files',()=>{
     const index=readFileSync('dist/llms.txt','utf8');
     const full=readFileSync('dist/llms-full.txt','utf8');
     const catalog=JSON.parse(readFileSync('generated/catalog.json','utf8'));
-    const published=catalog.filter((article:any)=>article.status==='published');
+    const published=catalog.filter((article:any)=>article.status==='published'&&article.locale==='en');
     expect((index.match(/^- \[[^\]]+\]\(https:\/\/help\.dosya\.dev\/[a-z-]+\/[a-z0-9-]+\):/gm)??[]).length).toBe(published.length);
     for(const article of published){
       const url=`https://help.dosya.dev/${article.category}/${article.articleSlug}`;

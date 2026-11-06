@@ -1,0 +1,111 @@
+{
+  "title": {
+    "text": "Restrinja uma chave de API a uma pasta do espaço de trabalho",
+    "changed": false
+  },
+  "summary": {
+    "text": "Restrinja uma credencial a uma pasta para WebDAV ou S3, confira a subárvore montada e saiba o que acontece ao mover a pasta para a lixeira ou excluí-la permanentemente.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Revisado localmente em 2026-10-15 com base em apps/api/src/pages/webdav/[...path].ts, apps/api/src/pages/webdav/[...path].anchor-homes.unit.test.ts, apps/api/src/pages/s3/[...path].ts, apps/api/src/pages/s3/[...path].unit.test.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/access/gate.ts, apps/api/src/middleware.ts, apps/api/src/lib/access/folder-scoped-keys.ts, apps/ftp-server/src/sftp.ts e apps/web/src/components/api-keys/api-keys-section.tsx. Status em produção: o comportamento da pasta de acesso restrito ao vivo ainda precisa ser conferido após a publicação.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "chave de API restrita a pasta",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "chave do espaço de trabalho",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "pasta de acesso restrito",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "credencial restrita",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "armazenamento na nuvem",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Quatro painéis: escolher pasta de acesso restrito, preparar credenciais WebDAV ou S3 de exibição única, conferir permissão do protocolo na função e recusar caminho de pasta irmã.",
+    "changed": false
+  },
+  "alt9": {
+    "text": "Controles de restrição de chaves de API do dosya para limites de espaço de trabalho, pasta e protocolo.",
+    "changed": false
+  },
+  "body0": {
+    "text": "A pasta de acesso restrito torna a subárvore escolhida a raiz visível para a credencial. Essa restrição é aplicada nos gateways WebDAV e S3, não em REST nem SFTP.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" alt=\"Quatro painéis: escolher pasta de acesso restrito, preparar credenciais WebDAV ou S3 de exibição única, conferir permissão do protocolo na função e recusar caminho de pasta irmã.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: escolher pasta de acesso restrito, preparar credenciais WebDAV ou S3 de exibição única, conferir permissão do protocolo na função e recusar caminho de pasta irmã. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Combinação compatível",
+    "changed": false
+  },
+  "body6": {
+    "text": "Abra **Perfil → Chaves de API**, escolha **Criar chave de API** e expanda **Restrições e validade**. Em **Até onde ela alcança?**, selecione um espaço de trabalho e use **Escolher pasta…**. O seletor tem o título **Limitar a chave a uma pasta** e a confirmação **Selecionar pasta**.",
+    "changed": false
+  },
+  "body8": {
+    "text": "Selecione **WebDAV** ou **Gateway S3** em Protocolos. A função do espaço de trabalho precisa incluir `access_webdav` para WebDAV ou `access_s3` para S3. REST comum responde em JSON com `This API key is anchored at a folder and can only be used over WebDAV or the S3 gateway`. Já o cliente SFTP informa a falha de autenticação ou de requisição do gateway.",
+    "changed": true,
+    "why": "Ajusta o paralelismo dos tipos de falha apresentados pelo cliente."
+  },
+  "body10": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. Crie uma estrutura descartável no espaço de trabalho, com um arquivo dentro da pasta de acesso restrito pretendida e outro em uma pasta irmã.\n2. No diálogo da chave, escolha a permissão de operações necessária, fixe o espaço de trabalho, selecione a pasta por **Escolher pasta…** e permita WebDAV ou S3.\n3. Gere o segredo `dos_…` para WebDAV. Para S3, expanda a chave salva, escolha **Ativar** em **Credenciais S3** e copie **ID da chave de acesso**, **Chave de acesso secreta**, **Endpoint** e **Região**, exibidos uma só vez.\n4. Confirme que a função do membro tem a permissão do protocolo. Monte WebDAV ou acesse o espaço de trabalho via S3 e confirme que a raiz começa na pasta selecionada.\n5. Leia ou grave o item de teste permitido nessa subárvore, conforme a permissão escolhida para a chave.\n6. Faça uma requisição ao caminho da pasta irmã e confirme a recusa. Registre o limite verificado e depois revogue a chave descartável.",
+    "changed": true,
+    "why": "Torna diretas e naturais as instruções de verificação da raiz e do acesso recusado."
+  },
+  "body14": {
+    "text": "## Ciclo de vida da pasta de acesso restrito",
+    "changed": false
+  },
+  "body16": {
+    "text": "Escopo, protocolo, função atual do membro, bloqueios e outras condições da chave continuam valendo. WebDAV retorna textos como `This API key is not permitted to use WebDAV` ou `This role is not permitted to use WebDAV`. S3 retorna XML `AccessDenied` com a mensagem equivalente de gateway ou função. A restrição do próprio membro a uma pasta pode limitar ainda mais a credencial. Uma combinação incompatível retorna `This API key is anchored outside your permitted folder`.",
+    "changed": true,
+    "why": "Usa uma referência natural à combinação incompatível de restrições."
+  },
+  "body18": {
+    "text": "Mover a pasta de acesso restrito para a lixeira faz WebDAV e S3 responderem `This API key's anchor folder is no longer available`. Restaurar a pasta ao estado ativo pode tornar seu ID utilizável de novo. Excluir permanentemente essa pasta ou uma subárvore que a contenha exclui todas as chaves restritas a ela e limpa seus caches de autenticação REST/S3. A remoção dessas chaves é irreversível.",
+    "changed": true,
+    "why": "Esclarece que a restauração devolve a pasta ao estado ativo."
+  },
+  "body20": {
+    "text": "Mover ou renomear uma pasta ativa de acesso restrito mantém o ID armazenado. Os clientes veem a mesma subárvore no novo local ou com o novo nome, sem receber uma credencial com outro escopo.",
+    "changed": false
+  },
+  "body22": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body24": {
+    "text": "A raiz do protocolo expõe a pasta selecionada e seus descendentes. Dados de pastas irmãs ficam inacessíveis. Se a pasta restrita for movida para a lixeira ou excluída permanentemente, o acesso é recusado e o alcance não aumenta.",
+    "changed": true,
+    "why": "Melhora a construção das ações e explicita a ausência de ampliação do alcance."
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"Controles de restrição de chaves de API do dosya para limites de espaço de trabalho, pasta e protocolo.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Combine a pasta de acesso restrito com uma permissão de operações adequada. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body30": {
+    "text": "- [Crie e gerencie uma chave de API](/developers/api-key)\n- [Escolha a permissão da chave](/developers/api-key-scopes)\n- [Restrinja um membro a uma pasta](/workspaces/folder-access)\n",
+    "changed": false
+  }
+}

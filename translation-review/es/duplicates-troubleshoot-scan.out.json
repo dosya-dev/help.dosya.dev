@@ -1,0 +1,38 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Soluciona problemas del análisis de duplicados",
+    "summary": "Diagnostica resultados ausentes o atascados: estado del análisis, coincidencia exacta, límites de tamaño de archivo, reintentos y visibilidad del espacio de trabajo.",
+    "verification": "Revisado con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} y {keep00005} el 14/10/2026. No se inspeccionaron colas de producción.",
+    "keyword0": "solucionar análisis de duplicados",
+    "keyword1": "Limpieza de archivos duplicados",
+    "keyword2": "Ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Cuatro pasos: abre Duplicados, espera al análisis, comprueba si los posibles duplicados son idénticos y actualiza resultados.",
+    "alt8": "Duplicados con dos grupos de coincidencias exactas y resumen de 55 MB recuperables.",
+    "body0": "Los resultados solo aparecen cuando los archivos aptos tienen huellas de contenido. La página puede estar vacía mientras sigue el análisis o porque los posibles duplicados no son idénticos byte por byte.",
+    "body2": "{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}El diagrama distingue el retraso del análisis de un resultado válido donde archivos parecidos no son duplicados exactos. {keep00016}Abrir captura a tamaño completo{keep00017}.{keep00018}{keep00019}",
+    "body4": "**Reconoce el estado.** Mientras quedan candidatos, dosya muestra {keep00031} e indica que los resultados aparecen al avanzar el análisis. La web consulta cada 15 segundos. Un fallo muestra {keep00032} con {keep00033}. {keep00034} no es prueba suficiente: el análisis se activa por espacio de trabajo y la página muestra el mismo vacío si la API devuelve {keep00006}.",
+    "body6": "## Pasos",
+    "body8": "1. Verifica espacio de trabajo activo y alcance. Necesitas pertenencia y {keep00007}; el confinamiento limita resultados a tu rama y los ocultos se filtran.\n2. Confirma que esté activado el análisis del espacio de trabajo. Empieza desactivado hasta que alguien con permiso {keep00008} lo active. Si no ves el ajuste, pide a un propietario o a soporte que examine la respuesta {keep00009}: {keep00010} indica que aún no hay veredicto de duplicados.\n3. Si aparece {keep00035}, espera al menos una consulta de 15 segundos y recarga. La tarea programada se ejecuta cada dos minutos; los archivos nuevos pueden no empezar al instante.\n4. Compara los archivos fuera de la vista previa. Un grupo requiere el mismo tamaño y huella de contenido; imágenes, exportaciones o documentos con distintos metadatos no son coincidencias exactas.\n5. Comprueba el tamaño. Cada ejecución acepta hasta 100 candidatos y 384 MiB en total. Un archivo de más de 256 MiB es demasiado grande para este analizador. Los fallidos dejan de reintentarse tras tres intentos.\n6. Si hay más de 100 grupos, solo se muestran los 100 mayores; los totales incluyen todos. Al limpiar los visibles aparecen otros inferiores.\n7. Usa {keep00036} solo si falla la carga. Reintentar desde el navegador no supera los límites ni restablece los intentos agotados para calcular huellas.",
+    "body10": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}La captura muestra los grupos formados tras calcular huellas; es un estado distinto del análisis y el vacío. {keep00025}Abrir captura a tamaño completo{keep00026}.{keep00027}{keep00028}",
+    "body12": "**Limitación de almacenamiento actual.** El analizador programado lee filas compatibles de D1. No procesa archivos ni colas que solo estén en el almacenamiento de Durable Object; un resultado vacío allí puede reflejar la implementación actual, no contenido único.",
+    "body14": "**Datos para soporte.** Anota ID del espacio de trabajo y archivos, tamaños en bytes, fechas de subida, si persiste {keep00037} y el error exacto de carga. No resubas archivos grandes solo para activar las huellas; consume más almacenamiento sin cambiar el límite por archivo.",
+    "body16": "## Resultado esperado",
+    "body18": "Los archivos aptos idénticos acaban agrupados o se identifica la causa: análisis desactivado, alcance, visibilidad, tamaño, reintentos agotados, enrutamiento de almacenamiento no compatible o bytes distintos.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Interpreta resultados de duplicados exactos]({keep00029})\n- [Recupera archivos tras solucionar duplicados]({keep00030})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Scope is current workspace visibility reach, rendered visibility context, not API-key ámbito."
+    },
+    "body8": {
+      "term": "Scope is member access reach, rendered alcance, not API-key ámbito."
+    },
+    "body18": {
+      "term": "Scope is member access reach, rendered alcance, not API-key ámbito. Unsupported storage routing preserves the backend placement limitation."
+    }
+  }
+}

@@ -22,18 +22,18 @@ const featured=[
 
 type MobileGuide={data:{articleSlug:string;status:string;category:string}};
 
-export function isMobileGuide(article:MobileGuide){
+export function isMobileGuide(article:MobileGuide,includeDrafts=false){
   const slug=article.data.articleSlug;
-  return article.data.status==='published'&&(
+  return (article.data.status==='published'||(includeDrafts&&article.data.status==='draft'))&&(
     slug.startsWith('mobile-')||
     slug.startsWith('contacts-')||
     slug.startsWith('carplay-')
   );
 }
 
-export function mobileGuidePages<T extends MobileGuide>(articles:T[]):CategoryPage<T>[] {
+export function mobileGuidePages<T extends MobileGuide>(articles:T[],includeDrafts=false):CategoryPage<T>[] {
   const rank=new Map(featured.map((slug,index)=>[slug,index]));
-  const guides=articles.filter(isMobileGuide).sort((a,b)=>{
+  const guides=articles.filter(article=>isMobileGuide(article,includeDrafts)).sort((a,b)=>{
     const ar=rank.get(a.data.articleSlug)??Number.MAX_SAFE_INTEGER;
     const br=rank.get(b.data.articleSlug)??Number.MAX_SAFE_INTEGER;
     return ar-br||a.data.articleSlug.localeCompare(b.data.articleSlug,'en');

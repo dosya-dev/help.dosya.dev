@@ -1,0 +1,8 @@
+[
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1238,
+    "text": "1. Obtén primero los metadatos y anota el nombre y tamaño esperados. Rechaza la tarea si la versión o el contexto de desbloqueo no son los previstos por quien hace la llamada.\n2. Solicita `GET /api/files/file_id/download` sin seguir redirecciones automáticamente. Exige 302 y lee `Location`. La URL firmada de descarga suele caducar tras 300 segundos.\n3. Abre `Location` en otra solicitud, sin `Authorization` ni la clave de API de dosya. Escribe cada fragmento recibido en el archivo temporal sin guardar el objeto entero en memoria.\n4. También puedes llamar a `GET /api/files/file_id/download-url`. Su JSON contiene `url`, `size`, `name` y `region`. El TTL solicitado es de 300 segundos por defecto, con un máximo de 3.600.\n5. Para reanudar la transferencia de bytes, usa `GET /api/files/file_id/raw` con `Range: bytes=start-`. Espera 206 y `Accept-Ranges`. Un rango fuera del objeto devuelve 416.\n6. Al finalizar la transferencia, compara los bytes escritos con los metadatos o con `size` de download-url. Renombra el archivo temporal para ponerlo en su destino final solo tras validarlo."
+  }
+]

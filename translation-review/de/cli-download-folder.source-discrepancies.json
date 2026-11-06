@@ -1,0 +1,30 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Recursive download ignores an explicitly truncated remote snapshot.",
+  "entries": [
+    {
+      "articles": [
+        "cli-download-folder"
+      ],
+      "keys": [
+        "body0",
+        "body22",
+        "body56"
+      ],
+      "sourceClaim": "The recursive command copies every visible file from one remote snapshot and successful completion can match the selected subtree.",
+      "currentImplementation": "SyncRemote.snapshot detects hasMore without nextCursor and returns truncated:true with collected rows. downloadRecursive uses snap.files and snap.folders but ignores snap.truncated. It can therefore download only that partial list and exit0 with no failure. Manual source comparison remains necessary; the command itself does not reject this explicit incomplete snapshot.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/sync/remote.ts",
+          "symbol": "snapshot truncated flag for hasMore without nextCursor"
+        },
+        {
+          "file": "apps/cli/src/commands/download.ts",
+          "symbol": "downloadRecursive snap and files, success/failure reporting"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English/locales and behavior to reject an explicitly truncated snapshot before declaring a recursive copy complete, or document the limitation and full-source reconciliation. German retains supplied source wording in an unpublished draft."
+}

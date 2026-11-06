@@ -1,0 +1,142 @@
+{
+  "title": {
+    "text": "Descarga un archivo de dosya en el móvil",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Descarga un archivo de la nube con dosya móvil, controla o cancela transferencias grandes y conoce los permisos, límites de caché, reintentos y destinos disponibles.",
+    "changed": true,
+    "why": "Sustituye «entiende» y «destinos de guardado» por expresiones más naturales."
+  },
+  "verification": {
+    "text": "Revisado localmente con apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/viewer/ViewerActions.tsx, apps/mobile/src/viewer/ViewerSheet.tsx, apps/mobile/src/files/byteStore.ts, apps/mobile/src/files/saveToDevice.ts, apps/api/src/lib/files/download-grant-core.ts y packages/test-harness/tests/roles-enforcement.int.test.ts. No se probó en producción en esta actualización. Comprobación puntual del error el 23/10/2026: apps/mobile/src/files/byteStore.ts:265,357 formatea common.error.downloadFailedStatus como La descarga ha fallado: 403 para HTTP 403; sin cambios en las afirmaciones sobre transferencias.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "descargar archivo en el móvil",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "acciones de archivos en el móvil",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Ayuda de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "copia de seguridad de archivos",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Visor de archivos de dosya móvil con los estados de descarga de Preparando a Guardado.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Tarjetas de disponibilidad de dosya móvil para las aplicaciones de iPhone y Android desde las que puedes descargar.",
+    "changed": true,
+    "why": "Evita llamar «clientes usados» a las aplicaciones móviles."
+  },
+  "body0": {
+    "text": "La acción **Descargar** del móvil descarga la versión actual de la nube en la caché local de dosya y pasa la copia al sistema para guardarla. No elimina ni traslada el archivo en la nube.",
+    "changed": true,
+    "why": "Expresa de forma natural la descarga y el paso al sistema de guardado."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-download-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-download-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-download-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-download-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-download-file-workflow-map-2026-10-14.webp\" alt=\"Visor de archivos de dosya móvil con los estados de descarga de Preparando a Guardado.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>El visor mantiene una transferencia por archivo y permite ver el progreso, cancelar y reintentar desde la misma acción. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-download-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-download-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-download-file-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Antes de empezar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Abre el archivo deseado desde **Archivos** y confirma el espacio de trabajo y la versión actual en el visor.\n- El visor habilita **Descargar** según el bloqueo: **Solo lectura** lo desactiva y muestra «El propietario ha desactivado las descargas de este archivo. Puedes verlo y compartir un enlace, pero no guardar una copia.». Un archivo con **bloqueo completo** lo mantiene desactivado hasta obtener un token de desbloqueo vigente con su contraseña.\n- La acción no comprueba antes el rol. Al pulsarla, la API de autorización de descarga exige acceso al archivo, pertenencia y respeto del límite de carpeta y, después, `download_files`; conserva el rechazo exacto **You don't have download permission**.\n- Deja espacio para el archivo y otra copia de destino. La caché de archivos ordinarios de dosya tiene un límite de 1 GiB y elimina primero los menos usados recientemente; la copia exportada ocupa almacenamiento aparte.",
+    "changed": true,
+    "why": "Completa la referencia a la acción que se pulsa."
+  },
+  "body8": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. En el visor, toca **Descargar**. La etiqueta pasa por **Preparando**, **Descargando**, **Guardando** y **Guardado**.\n2. Si ocupa al menos 25 MiB, consulta los bytes transferidos, la velocidad media y el tiempo restante estimado. Los archivos más pequeños también muestran el indicador circular.\n3. Toca la descarga activa para volver a mostrar el panel. Elige **Cancelar** para detener la transferencia nativa en curso.\n4. Al llegar a la fase de guardado, completa la solicitud del sistema:\n   - Las imágenes y vídeos solicitan permiso para añadir a la fototeca y se guardan en Photos o Gallery.\n   - En Android, otros archivos de hasta 64 MiB inclusive abren un selector de carpeta y se escriben en la elegida.\n   - En iOS, los archivos no multimedia abren el panel para compartir del sistema; elige **Save to Files**.\n   - Los no multimedia de Android mayores de 64 MiB también usan el panel del sistema con transferencia en flujo, en vez de escritura directa en memoria.\n5. Abre el resultado desde Photos, Gallery, Files, Downloads, la tarjeta SD o el proveedor elegido en el panel. Compara nombre y contenido con el archivo de dosya.",
+    "changed": true,
+    "why": "Añade los artículos necesarios en la lista de destinos."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\"><img src=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\" alt=\"Tarjetas de disponibilidad de dosya móvil para las aplicaciones de iPhone y Android desde las que puedes descargar.\" width=\"900\" height=\"766\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Android e iOS completan la misma descarga de la nube con distintos controles nativos de destino. <a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Mejora la naturalidad del texto alternativo de la captura."
+  },
+  "body14": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "El móvil recibe una copia sin cifrar en la ubicación externa elegida. dosya conserva el objeto original en la nube, su historial de versiones, estado de uso compartido y almacenamiento del espacio de trabajo. La caché puede conservar una copia sin restricciones de la versión actual para abrirla más rápido, hasta que se elimine, se vacíe la caché o cierres sesión.",
+    "changed": true,
+    "why": "Aclara la ventaja de la caché y las causas de su eliminación."
+  },
+  "body18": {
+    "text": "## Solución de problemas",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Descargar está atenuado.** El archivo es **Solo lectura** o tiene **bloqueo completo** sin token vigente. La falta de `download_files` no atenúa este control; al pulsarlo devuelve **You don't have download permission**. Pide al propietario del espacio de trabajo o al gestor de roles que cambie ese permiso.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**El progreso dice «Detenido en … · toca para reanudar».** Toca **Reintentar**. La interfaz conserva los bytes recibidos, pero continuar depende de la tarea nativa reanudable y la URL del servidor; verifica el archivo final sin dar por completa una copia parcial.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Ves un rechazo de la API antes de recibir bytes.** La solicitud de URL conserva textos como **You don't have download permission**, **This file is locked. Enter the lock password to access it.** o **Invalid or expired unlock token. Please re-enter the password.** Corrige el rol o bloqueo indicado antes de reintentar.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "**Ves «La descarga ha fallado: 403».** La transferencia nativa recibió HTTP 403 después de que dosya obtuviera una URL, por ejemplo porque la URL firmada era inválida o había caducado. No es el mensaje de falta de token o de permiso del rol. Actualiza el archivo para obtener otra URL y reinicia la descarga.",
+    "changed": true,
+    "why": "Ordena la subordinada de forma natural."
+  },
+  "body28": {
+    "text": "**No aparece ningún destino.** Si no eliges una carpeta en Android, aparece «No se ha elegido ninguna carpeta.». Si deniegas el acceso a la fototeca, aparece «dosya necesita permiso para añadir fotos a tu galería.». Concede el permiso en los ajustes del sistema o elige otra vía compatible.",
+    "changed": true,
+    "why": "Mantiene una instrucción natural en segunda persona."
+  },
+  "body30": {
+    "text": "**La transferencia indica Guardado, pero no encuentras el archivo.** Si se guarda en la galería, aparece **Guardado en tu galería**; en una carpeta de Android, **Guardado en tu móvil**; y si pasa al panel para compartir, **Elige dónde guardarlo**. En este último caso, debes elegir un destino en el panel del sistema para completar el guardado.",
+    "changed": true,
+    "why": "Sustituye una enumeración de sujetos inconexos por condiciones claras."
+  },
+  "body32": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "- [Explora archivos en el móvil](/files/mobile-browse-files)\n- [Permisos del móvil](/account/mobile-permissions)\n",
+    "changed": false,
+    "why": ""
+  }
+}

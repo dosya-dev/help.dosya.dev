@@ -2,14 +2,14 @@
 {
   "articleId": "hc-s3-download-object",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Download an object with an S3 client",
   "summary": "Download one Dosya object through the S3 gateway with AWS CLI, using the documented endpoint, region, workspace bucket, and read permissions.",
   "category": "integrations",
   "articleSlug": "s3-download-object",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/s3.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/s3/[...path].ts, apps/api/src/lib/s3/auth.ts, apps/api/src/lib/s3/operations/get-object.ts, apps/api/src/lib/s3/operations/head-object.ts, and S3 path/anchor tests. No production object was downloaded.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/s3.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/s3/[...path].ts, apps/api/src/lib/s3/auth.ts, apps/api/src/lib/s3/operations/get-object.ts, apps/api/src/lib/s3/operations/head-object.ts, and S3 path/anchor tests. No production object was downloaded. Narrow source correction checked 2026-10-22 against the AWS CLI configure reference (https://docs.aws.amazon.com/cli/latest/reference/configure/), AWS S3 configuration reference (https://docs.aws.amazon.com/cli/latest/topic/s3-config.html), and the dedicated-profile walkthrough in apps/help/src/content/articles/s3-aws-cli-connect.md: replaced secret command arguments/default-profile writes with interactive named-profile setup, profile-local path addressing, and explicit profile selection on every remote command. Existing full-article review date and captures retain their original scope. No credentials were entered and no remote request was run.",
   "related": [
     "hc-s3-connect",
     "hc-s3-permissions"
@@ -34,28 +34,37 @@ In **Profile → API keys**, create a **Read only** key and restrict its protoco
 
 A workspace pin can limit the credential to the expected bucket. A folder anchor is also supported: that folder becomes `/` for the S3 view, so object keys are relative to the anchor and paths above or beside it are unreachable.
 
-Configure AWS CLI with the displayed S3 access key and secret:
+Choose a new dedicated AWS CLI profile for this download. Check `aws configure list-profiles` first; if `dosya-download-test` already exists, use another unused name consistently in every command below.
+
+Enter the displayed S3 access ID and secret interactively:
 
 ```sh
-aws configure set aws_access_key_id DOSYA_your_access_key
-aws configure set aws_secret_access_key your_secret_key
+aws configure --profile dosya-download-test
 ```
 
-Avoid saving these commands in shared transcripts. Use an isolated AWS profile if the machine already has unrelated credentials.
+At the prompts, enter the S3 access ID, its secret, `us-east-1` and `json`. Do not put the secret in a command argument or use a recorded terminal session: the prompt avoids shell command history but is not a promise that typed credentials are masked. AWS CLI saves credentials in `~/.aws/credentials` and settings in `~/.aws/config` by default. These are local files, not an encrypted password vault; keep them private and out of shared transcripts or repositories.
+
+Set path-style addressing only for this profile:
+
+```sh
+aws configure set s3.addressing_style path --profile dosya-download-test
+```
+
+Keep `--profile dosya-download-test` on every remote command so this walkthrough does not use or change the default profile.
 
 ## Steps
 
 1. Copy the workspace ID from **Integrations → S3** and identify the exact object key by listing a narrow prefix:
 
    ```sh
-   aws --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \
+   aws --profile dosya-download-test --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \
      s3api list-objects-v2 --bucket WORKSPACE_ID --prefix 'path/to/'
    ```
 
 2. Inspect the S3 object's `ContentLength` without downloading content:
 
    ```sh
-   aws --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \
+   aws --profile dosya-download-test --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \
      s3api head-object --bucket WORKSPACE_ID --key 'path/to/object.bin'
    ```
 
@@ -63,7 +72,7 @@ Avoid saving these commands in shared transcripts. Use an isolated AWS profile i
 4. Download the object:
 
    ```sh
-   aws --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \
+   aws --profile dosya-download-test --endpoint-url https://api.dosya.dev/s3 --region us-east-1 \
      s3 cp 's3://WORKSPACE_ID/path/to/object.bin' './object.bin'
    ```
 

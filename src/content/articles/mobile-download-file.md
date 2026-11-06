@@ -2,16 +2,25 @@
 {
   "articleId": "hc-mobile-download-file",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Download a Dosya file on mobile",
   "summary": "Download a cloud file from Dosya mobile, monitor or cancel large transfers, and understand permissions, cache limits, retries, and save locations.",
   "category": "files",
   "articleSlug": "mobile-download-file",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Reviewed locally against apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/viewer/ViewerActions.tsx, apps/mobile/src/viewer/ViewerSheet.tsx, apps/mobile/src/files/byteStore.ts, apps/mobile/src/files/saveToDevice.ts, apps/api/src/lib/files/download-grant-core.ts, and packages/test-harness/tests/roles-enforcement.int.test.ts. Production behavior was not tested during this documentation update.",
-  "related": ["hc-mobile-browse", "hc-mobile-permissions"],
-  "keywords": ["mobile download file", "mobile file actions", "Dosya help", "cloud storage", "file backup"]
+  "verification": "Reviewed locally against apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/viewer/ViewerActions.tsx, apps/mobile/src/viewer/ViewerSheet.tsx, apps/mobile/src/files/byteStore.ts, apps/mobile/src/files/saveToDevice.ts, apps/api/src/lib/files/download-grant-core.ts, and packages/test-harness/tests/roles-enforcement.int.test.ts. Production behavior was not tested during this documentation update. Narrow error-label check on 2026-10-23: apps/mobile/src/files/byteStore.ts:265,357 formats common.error.downloadFailedStatus as Download failed: 403 for HTTP 403; no transfer behavior claim changed.",
+  "related": [
+    "hc-mobile-browse",
+    "hc-mobile-permissions"
+  ],
+  "keywords": [
+    "mobile download file",
+    "mobile file actions",
+    "Dosya help",
+    "cloud storage",
+    "file backup"
+  ]
 }
 ---
 The mobile **Download** action fetches the current cloud version to Dosya’s local cache, then hands that copy to the phone’s save flow. It does not remove or relocate the cloud file.
@@ -51,7 +60,7 @@ The phone receives a plaintext copy in the selected external location. Dosya kee
 
 **You see an API refusal before bytes move.** The URL request preserves server text such as **You don't have download permission**, **This file is locked. Enter the lock password to access it.**, or **Invalid or expired unlock token. Please re-enter the password.** Correct the named role or lock condition before retrying.
 
-**You see “Download failed (403).”** The native file transfer received HTTP 403 after Dosya had already obtained a URL, for example because that presigned URL was invalid or expired. It is not the missing-token or role-denial message. Refresh the file to obtain a new URL, then restart the download.
+**You see “Download failed: 403”** The native file transfer received HTTP 403 after Dosya had already obtained a URL, for example because that presigned URL was invalid or expired. It is not the missing-token or role-denial message. Refresh the file to obtain a new URL, then restart the download.
 
 **No destination appears.** On Android, selecting no folder produces “No folder chosen.” For photos or videos, denied library access produces “dosya needs permission to add photos to your gallery.” Grant the relevant permission in system settings or choose another supported route.
 

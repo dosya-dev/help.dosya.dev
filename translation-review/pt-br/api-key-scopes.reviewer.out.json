@@ -1,0 +1,48 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Escolha permissão de leitura, envio ou acesso total para a chave de API",
+    "summary": "Escolha Somente leitura, Somente envio ou Acesso total conforme a operação necessária ao cliente. Confirme o sucesso de uma requisição permitida e a recusa de outra fora do escopo.",
+    "verification": "Revisado localmente em 2026-10-15 com base em apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts e apps/api/src/middleware.ts. Status em produção: os exemplos de permissão revisados ainda não foram conferidos no serviço ao vivo.",
+    "keyword0": "escopo de chave de API",
+    "keyword1": "chave de leitura",
+    "keyword2": "chave de envio",
+    "keyword3": "acesso total",
+    "keyword4": "acesso mínimo necessário",
+    "keyword5": "armazenamento na nuvem",
+    "alt9": "Quatro painéis comparam Somente leitura, Somente envio e Acesso total, relacionam os métodos do cliente a uma classe, testam uma requisição permitida e conferem a recusa fora do escopo.",
+    "alt10": "Etapa de permissão da chave de API do dosya: leitura, envio e acesso total para uma credencial com acesso mínimo necessário.",
+    "body0": "Permissões do dosya são classes distintas de operação, não degraus cumulativos. **Somente envio** não inclui leitura. Ativar protocolos não acrescenta capacidades ausentes.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" alt=\"Quatro painéis comparam Somente leitura, Somente envio e Acesso total, relacionam os métodos do cliente a uma classe, testam uma requisição permitida e conferem a recusa fora do escopo.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis comparam Somente leitura, Somente envio e Acesso total, relacionam os métodos do cliente a uma classe, testam uma requisição permitida e conferem a recusa fora do escopo. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Modelo de permissões",
+    "body6": "**Somente leitura** permite listar e baixar. **Somente envio** controla transações de envio e pode criar pastas de destino, mas não lista nem exclui dados existentes. **Acesso total** inclui leitura, envio, movimentação, exclusão e outras alterações de gerenciamento, sempre limitado pela função do membro e pelas restrições.",
+    "body8": "Em REST, GET, HEAD e OPTIONS normalmente exigem leitura. Toda rota `/api/upload/*` e `POST /api/folders` exigem gravação. Alterações não classificadas são recusadas por padrão para chaves sem Acesso total.",
+    "body10": "## Etapas",
+    "body12": "1. Anote os endpoints e métodos exatos que o cliente chamará, incluindo requisições de verificação ou limpeza.\n2. Escolha **Somente leitura** se só precisar listar/baixar ou **Somente envio** se a tarefa só receber dados e puder conferir o resultado por outro meio.\n3. Selecione **Acesso total** só se o fluxo de trabalho precisar renomear, mover, compartilhar, excluir ou combinar leitura com gravações restritas.\n4. Acrescente proteções de protocolo, espaço de trabalho, origem, uso e validade, sem presumir que substituam a permissão da operação.\n5. Gere a chave e faça uma requisição desejada cujo status e saída comprovem a capacidade escolhida.\n6. Faça uma requisição inofensiva fora dessa classe e confirme que recebe `This credential's scope is '<scope>' and cannot perform METHOD /path`.",
+    "body14": "## Detalhe importante sobre envio",
+    "body16": "O cartão Somente envio diz **Permite adicionar novos arquivos, mas não ler nem excluir os que já existem.** No endpoint de envio, um destino ativo com o mesmo nome pode receber outra versão. Use um nome de arquivo único se a integração nunca puder alterar o histórico de versões de um arquivo existente.",
+    "body18": "O acesso efetivo da chave é a interseção de permissão, interface escolhida, alcance de espaço de trabalho/pasta, função atual, condições de IP/horário, limites de uso, regras do plano e bloqueios do conteúdo. Acesso total não contorna nenhum desses controles.",
+    "body20": "Não se pode editar chaves após criá-las. Para restringir ou ampliar o acesso de uma credencial de produção, duplique as configurações disponíveis, gere outro segredo, migre o cliente e revogue a chave anterior após a validação.",
+    "body22": "## Resultado esperado",
+    "body24": "A chave executa a classe de operação necessária. A requisição deliberada fora do limite recebe a recusa exata de escopo. Nenhuma restrição é confundida com uma concessão de acesso adicional.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"Etapa de permissão da chave de API do dosya: leitura, envio e acesso total para uma credencial com acesso mínimo necessário.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Escolha a permissão mais restrita e valide os dois lados do limite. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body28": "## Guias relacionados",
+    "body30": "- [Crie e gerencie uma chave de API](/developers/api-key)\n- [Restrinja a chave a uma pasta](/developers/api-key-folder-access)\n- [Limite protocolos de acesso](/developers/api-key-protocols)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "catalog": "Canonical Read only spacing differs from actual web Read-only. Copy actual profile.label.readOnly target Somente leitura from SCOPE_OPTIONS in api-keys.ts rather than inventing a label.",
+      "term": "move is nominal movimentação in the parallel operation list, not an infinitive Mover button."
+    },
+    "body12": {
+      "catalog": "Actual SCOPE_OPTIONS read card is profile.label.readOnly=Somente leitura (canonical documentation spells Read only, actual EN Read-only). Full target copied from actual catalog."
+    },
+    "body16": {
+      "term": "new version is outra versão, not Novo create menu; same-name live target adoption remains explicit."
+    },
+    "body20": {
+      "term": "new secret is outro segredo for credential replacement, not Novo create menu."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Doppelte Webhook-Verarbeitung verhindern"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 190,
+    "text": "Nutzen Sie dosyas Ereignis-ID als Idempotenzschlüssel in einer Transaktion. Automatische und manuelle Neuzustellung dürfen keine Folgeaktion doppelt auslösen."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 452,
+    "text": "Am 2026-10-14 lokal anhand von apps/api/src/lib/webhooks/deliver.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts; apps/api/src/lib/webhooks/emit.ts; apps/web/src/pages/integrations/webhooks.tsx quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Zustellungen deduplizieren"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Empfänger zuverlässig betreiben"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "dosya-Hilfe"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Cloud-Speicher-API"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 214,
+    "text": "Vier Schritte: Ereignis- und Zustellungs-IDs lesen, Ereignis-ID in einer Transaktion beanspruchen, Wiederholung auslassen und Versuche getrennt verfolgen."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 149,
+    "text": "Referenz zur Webhook-Deduplizierung: dosya-REST-API-Übersicht mit Get API Key und View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 247,
+    "text": "Nutzen Sie die Ereignis-ID für fachliche Idempotenz. Automatische Wiederholungen behalten beide IDs. Manuelle Neuzustellung vergibt bewusst eine neue Zustellungs-ID für dieselbe Ereignis-ID und exakt dieselben Nutzdaten."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1787,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Ereignis- und Zustellungs-IDs lesen, Ereignis-ID in einer Transaktion beanspruchen, Wiederholung auslassen und Versuche getrennt verfolgen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Ereignis- und Zustellungs-IDs lesen, Ereignis-ID in einer Transaktion beanspruchen, Wiederholung auslassen und Versuche getrennt verfolgen. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Schritte"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1550,
+    "text": "1. Prüfen Sie `X-Dosya-Signature` anhand der Originalbytes. Lesen Sie danach `X-Dosya-Event-Id` und vergleichen Sie mit der äußeren `id`. Fehlende oder widersprüchliche Werte gelten als ungültige Eingabe.\n2. Starten Sie eine Datenbanktransaktion. Tragen Sie die Ereignis-ID in eine Tabelle mit Eindeutigkeitsbedingung ein. Speichern Sie Typ, erste Zustellungs-ID, Empfangszeit und Verarbeitungsstatus. Gewöhnliche Protokolle dürfen keine Nutzdaten enthalten.\n3. Bei Einfügekonflikt prüfen Sie, ob der bestehende Eintrag festgeschrieben ist. Senden Sie dann 2xx. Wiederholen Sie die Folgeänderung nicht nur wegen anderer `X-Dosya-Delivery-Id`.\n4. Bei erfolgreichem Einfügen führen Sie die Zustandsänderung aus und schreiben den Idempotenzeintrag in derselben Transaktion oder atomaren Verarbeitung fest. So schließen Sie das Duplikatfenster bei Absturz zwischen Wirkung und Markierung.\n5. Behalten Sie jede Zustellungs-ID zur Diagnose im Versuchsprotokoll. Automatische Wiederholung behält sie. **Erneut zustellen** vergibt neues `whd_…`, kopiert aber die ursprüngliche Ereignis-ID `evt_…`.\n6. Erzwingen Sie einen Empfängerfehler, lassen Sie einen Wiederholungsversuch zu und wählen Sie dann **Erneut zustellen** in dieser Zeile. Alle Anfragen müssen zuordenbar bleiben. Die fachliche Tabelle darf sich für diese Ereignis-ID genau einmal ändern."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 264,
+    "text": "dosya erzeugt Ereignis-IDs einmal je ausgelöstem Ereignis. Eines kann mehrere abonnierte Endpunkte erreichen. Ereignisbezogene Deduplizierung schützt daher auch versehentlich mehrfach registrierte Empfänger."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 758,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zur Webhook-Deduplizierung: dosya-REST-API-Übersicht mit Get API Key und View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zur Webhook-Deduplizierung: dosya-REST-API-Übersicht mit Get API Key und View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Erwartetes Ergebnis"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 297,
+    "text": "Das erste geprüfte Ereignis schreibt eine Folgeaktion fest. Automatische und manuell vorgemerkte Zustellungen erhalten 2xx, ohne diese Aktion zu wiederholen. Zustellungs-IDs bleiben zur betrieblichen Nachverfolgung erhalten."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 232,
+    "text": "**Duplikate entstehen weiter.** Ereignis-ID-Beanspruchung und fachliche Änderung müssen dieselbe Transaktion nutzen. Ein getrenntes späteres Setzen von „verarbeitet“ kann nach der Änderung scheitern."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 220,
+    "text": "**Manuelle Neuzustellung wurde unerwartet ignoriert.** Bei einem schon abgeschlossenen Ereignis ist das richtig. Erstellen Sie einen neuen fachlichen Auftrag, wenn tatsächlich eine zweite Wirkung gewollt ist."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Weitere Anleitungen"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 153,
+    "text": "- [Webhook-Signaturen prüfen](/developers/webhook-signatures)\n- [Zustellungen prüfen](/developers/webhook-deliveries)\n"
+  }
+]

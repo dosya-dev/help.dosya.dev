@@ -1,5 +1,28 @@
 ---
-{"articleId":"hc-mobile-permissions","locale":"en","revision":6,"title":"Manage mobile photo and notification permissions","summary":"Set full, limited or denied photo access and control notification delivery on iPhone or Android without changing files already stored in Dosya.","category":"account","articleSlug":"mobile-permissions","status":"published","lastReviewed":"2026-10-14","verification":"Reviewed on 2026-10-14 from apps/mobile/src/onboarding/permissions.ts, apps/mobile/src/onboarding/steps/PhotoAccessStep.tsx, apps/mobile/src/onboarding/steps/PermissionDeniedStep.tsx, apps/mobile/src/backup/scanner.ts, apps/mobile/app/(tabs)/backup.tsx, apps/mobile/app/notification-settings.tsx, and apps/mobile/src/notifications/push.ts. No permission prompt was exercised on physical hardware or against the production push service.","related":["hc-mobile-backup-setup","hc-mobile-backup-limited-photo-access","hc-notification-preferences"],"keywords":["Dosya mobile permissions","iPhone photo access","Android selected photos","cloud photo backup permission","push notification settings"]}
+{
+  "articleId": "hc-mobile-permissions",
+  "locale": "en",
+  "revision": 7,
+  "title": "Manage mobile photo and notification permissions",
+  "summary": "Set full, limited or denied photo access and control notification delivery on iPhone or Android without changing files already stored in Dosya.",
+  "category": "account",
+  "articleSlug": "mobile-permissions",
+  "status": "published",
+  "lastReviewed": "2026-10-14",
+  "verification": "Reviewed on 2026-10-14 from apps/mobile/src/onboarding/permissions.ts, apps/mobile/src/onboarding/steps/PhotoAccessStep.tsx, apps/mobile/src/onboarding/steps/PermissionDeniedStep.tsx, apps/mobile/src/backup/scanner.ts, apps/mobile/app/(tabs)/backup.tsx, apps/mobile/app/notification-settings.tsx, and apps/mobile/src/notifications/push.ts. No permission prompt was exercised on physical hardware or against the production push service. Narrow channel-label check on 2026-10-23: apps/mobile/src/notifications/groups.ts:7 uses common.label.inApp (In-app) for the inbox delivery switch. No delivery behavior claim changed.",
+  "related": [
+    "hc-mobile-backup-setup",
+    "hc-mobile-backup-limited-photo-access",
+    "hc-notification-preferences"
+  ],
+  "keywords": [
+    "Dosya mobile permissions",
+    "iPhone photo access",
+    "Android selected photos",
+    "cloud photo backup permission",
+    "push notification settings"
+  ]
+}
 ---
 The phone's operating system decides whether Dosya can read photos and display notifications. Dosya then applies its own backup filters and notification preferences inside that allowed scope. Neither permission is granted by a workspace role or paid plan.
 
@@ -24,7 +47,7 @@ Photo access has three useful states: full access exposes the library, limited a
 1. Open **Settings → Notifications** in Dosya.
 2. Under **Delivery**, turn on **Push notifications**. On a physical phone, Dosya asks the OS when it may still show the prompt, then registers that device's push token to the active account.
 3. If the app reports **Enable notifications for dosya.dev in Settings.**, open the operating-system settings and allow notifications there. Once the OS says the app cannot ask again, toggling the Dosya switch cannot display another system prompt.
-4. Set **In-app notifications** for the Dosya bell and notification inbox. Email and push use their own delivery switches and event-group rules, so either channel can continue while **In-app** is off.
+4. Set **In-app** for the Dosya bell and notification inbox. Email and push use their own delivery switches and event-group rules, so either channel can continue while **In-app** is off.
 5. Under **What you hear about**, enable the named Dosya event groups you expect to receive. Turning off a parent notification group also disables its child switches.
 
 <figure class="help-screenshot"><a href="/screenshots/app-choice-mobile-availability-2026-10-12.webp"><img src="/screenshots/app-choice-mobile-availability-2026-10-12.webp" alt="Mobile platform cards identifying the iPhone and Android apps whose permissions are managed by each operating system." width="900" height="766" loading="lazy" decoding="async" /></a><figcaption>Permission wording differs by platform, while Dosya reads the resulting allowed, limited or denied state. <a href="/screenshots/app-choice-mobile-availability-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>

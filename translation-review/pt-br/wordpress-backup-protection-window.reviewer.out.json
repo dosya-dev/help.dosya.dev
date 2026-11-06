@@ -1,0 +1,57 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Entender backups protegidos do WordPress",
+    "summary": "Confira o prazo exato de bloqueio de um backup do WordPress, entenda qual chave do site está restrita e aguarde antes de excluir dados protegidos na nuvem.",
+    "verification": "Código revisado localmente em 2026-10-14: apps/api/src/lib/wp/repo.ts, apps/api/src/pages/api/wp/backups/[id]/complete.ts, apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php, apps/wordpress/src/Wp/Admin/Ajax.php, apps/wordpress/src/Jobs/LocalStore.php, apps/wordpress/src/Wp/Admin/ViewModel/ConnectCard.php e apps/api/src/pages/api/wp/connect/exchange.ts. O comportamento em produção de “Entender backups protegidos do WordPress” não foi testado. Esta revisão aguarda publicação.",
+    "keyword0": "período de proteção de backups do WordPress",
+    "keyword1": "detalhes de backup do WordPress",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "integração de armazenamento na nuvem",
+    "alt7": "Quatro painéis mostram como localizar uma linha salva, conferir o indicador dosya, separar o prazo de bloqueio da pasta remota das restrições contínuas às rotas da chave do site e distinguir a exclusão local.",
+    "alt8": "Referência de “Entender backups protegidos do WordPress”: visão geral da extensão dosya para WordPress.",
+    "body0": "Todo backup remoto concluído do WordPress recebe um horário `locked_until`. Até esse horário, a chave do site não pode excluir nem alterar a cópia protegida, e a linha em Backups mostra **🔒 until …**.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis mostram como localizar uma linha salva, conferir o indicador dosya, separar o prazo de bloqueio da pasta remota das restrições contínuas às rotas da chave do site e distinguir a exclusão local.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis mostram como localizar uma linha salva, conferir o indicador dosya, separar o prazo de bloqueio da pasta remota das restrições contínuas às rotas da chave do site e distinguir a exclusão local. <a class=\"workflow-map-full\" href=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-backup-protection-window-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body4": "## Etapas",
+    "body6": "1. Abra **dosya Backup → Backups** no wp-admin e localize a linha remota pela data e hora de criação e pela nota.\n2. Confira se a linha está salva fora do servidor: deve mostrar **dosya · not verified** ou **dosya · verified**. Uma linha **local** não tem período de proteção do dosya.\n3. Leia **🔒 until …** e sua dica de ferramenta. O prazo usa o fuso horário do site WordPress e indica só quando expira o bloqueio da pasta do backup remoto. As restrições de rotas da chave do site continuam depois. A expiração não libera rotas de alteração ou exclusão.\n4. Esse prazo é um controle da nuvem do dosya. Não bloqueia o arquivo de backup separado no servidor WordPress, e o indicador nada afirma sobre pastas de backups anteriores referenciados.\n5. Se o prazo ainda não chegou, mantenha a cópia. Desconectar o site revoga sua chave, mas mantém os backups salvos e não reduz um bloqueio existente.\n6. Distinga **Delete** no wp-admin do bloqueio na nuvem. A ação remove o diretório local do backup e só verifica dependentes locais mais recentes. Não espera o prazo do indicador nem exclui a pasta remota protegida.",
+    "body8": "Uma nova conexão começa atualmente com 24 horas de proteção. O modelo de planos prevê limites maiores, mas o prazo da linha e o valor de **Protection** da aba dosya são os valores oficiais desta conexão.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\" alt=\"Referência de “Entender backups protegidos do WordPress”: visão geral da extensão dosya para WordPress.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência de “Entender backups protegidos do WordPress”: visão geral da extensão dosya para WordPress. <a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body12": "## Resultado esperado",
+    "body14": "A linha exibe o prazo exato do bloqueio da pasta do backup remoto, e a credencial do site não pode alterar essa pasta na nuvem antes desse prazo. A exclusão local no wp-admin continua separada, regida pelas dependências incrementais locais, e não pelo prazo de proteção remota.",
+    "body16": "## Guias relacionados",
+    "body18": "- [Gerenciar backups do WordPress](/integrations/wordpress-backups)\n- [Conferir status de backup](/integrations/wordpress-review-backup-status)\n"
+  },
+  "terms": [
+    {
+      "en": "protection window (WordPress backup)",
+      "pt-BR": "período de proteção",
+      "pos": "noun m",
+      "where": "WordPress remote backup-folder lock duration, distinct retention and permanent site-key route restrictions",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed denotes code review, not an import origin or documentary source label. Paths/date remain exact."
+    },
+    "alt7": {
+      "term": "Remote modifies a stored backup folder, not an rclone named remote connection. Pasta remota preserves this scope."
+    },
+    "body0": {
+      "term": "Remote modifies a completed off-site backup, not an rclone named connection."
+    },
+    "body2": {
+      "term": "Remote folder in the workflow caption is pasta remota, not the scoped rclone connection noun."
+    },
+    "body6": {
+      "term": "Archive is the approved WordPress arquivo de backup, not ZIP viewer arquivo compactado. Grant is the verb liberates a route, not an access-grant object. Expiry is lock expiration, not a share-link validity label."
+    },
+    "body8": {
+      "term": "New modifies a newly created connection and is not the Files creation-menu label Novo."
+    },
+    "body14": {
+      "term": "Remote qualifies cloud backup folder/protection, not the rclone remote configuration noun."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Corriger les préférences de notification qui reviennent à leur valeur précédente",
+    "summary": "Si un interrupteur revient à sa position initiale, vérifiez la mise à jour optimiste, les erreurs de session et de réseau, l’enregistrement de l’appareil et la valeur confirmée par le serveur.",
+    "verification": "Vérifié localement le 14/10/2026 avec ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧ et les tests du point de terminaison des préférences. Aucun interrupteur de production n’a été activé ou désactivé.",
+    "keyword0": "corriger les préférences de notification qui reviennent à leur valeur précédente",
+    "keyword1": "diagnostic de distribution des notifications",
+    "keyword2": "Aide dosya",
+    "keyword3": "stockage cloud sécurisé",
+    "alt7": "Interrupteur mis à jour immédiatement, rétablissement de la valeur précédente si l’enregistrement échoue, puis vérification sur le serveur.",
+    "alt8": "Référence du profil dosya pour rouvrir les préférences de notification après l’échec d’un enregistrement optimiste.",
+    "body0": "Les interrupteurs de notification changent immédiatement, puis dosya enregistre une clé sur le serveur. Si cette requête échoue, le client rétablit la valeur précédente au lieu de faire croire que la modification a été conservée.",
+    "body2": "⟦G⟧⟦H⟧⟦I⟧⟦J⟧⟦K⟧Rechargez la page après l’affichage immédiat d’une modification pour distinguer une préférence enregistrée d’un état visuel temporaire. ⟦L⟧Ouvrir la capture en taille réelle⟦M⟧.⟦N⟧⟦O⟧",
+    "body4": "## Étapes",
+    "body6": "1. Vérifiez l’adresse e-mail et ouvrez les paramètres de notification avec une connexion stable.\n2. Modifiez un seul groupe ou canal. Sur mobile, une superposition optimiste s’affiche ; sur le Web, l’interrupteur change avant la réponse PUT.\n3. Sur mobile, recherchez ⟦AA⟧ ou, sur le Web, le message **Couldn't save** et l’erreur du serveur.\n4. Sans erreur, fermez puis rouvrez les paramètres pour forcer une nouvelle requête GET vers ⟦E⟧.\n5. Pour Push, vérifiez aussi l’autorisation de l’appareil. Le canal est enregistré sur le serveur avant l’enregistrement mobile. En cas de refus du système d’exploitation, le traitement se termine normalement, affiche un message dans les paramètres et actualise la requête ; il n’annule pas la valeur enregistrée du compte et ne retire pas explicitement la superposition optimiste.\n6. Réessayez après avoir rétabli la session authentifiée ou la connexion réseau. Évitez de basculer rapidement plusieurs valeurs pour diagnostiquer une erreur d’écriture.",
+    "body8": "⟦P⟧⟦Q⟧⟦R⟧⟦S⟧⟦T⟧Une nouvelle lecture des paramètres du compte révèle l’état de l’interrupteur conservé par le serveur. ⟦U⟧Ouvrir la capture en taille réelle⟦V⟧.⟦W⟧⟦X⟧",
+    "body10": "Le point de terminaison accepte des dictionnaires partiels et stocke seulement les canaux reconnus, les 14 clés de groupe ou les options d’adhésion ⟦F⟧ prises en charge. Une clé API ne peut modifier ces paramètres ; la route exige une authentification de session. Les clients envoient une seule clé modifiée par requête pour éviter d’écraser les modifications d’une autre session ouverte.",
+    "body12": "## Résultat attendu",
+    "body14": "En rouvrant l’écran, vous voyez la valeur souhaitée confirmée par le serveur. Pour Push, l’autorisation du système et l’enregistrement de l’appareil correspondent aussi au canal du compte.",
+    "body16": "## Résolution des problèmes",
+    "body18": "**Retour immédiat à la valeur précédente.** Impossible d’enregistrer : l’interface a annulé le changement affiché. Réauthentifiez-vous au besoin, reconnectez-vous et refaites cette seule modification.",
+    "body20": "**Push apparaît activé après le refus de l’autorisation.** Ouvrez les paramètres de l’appareil, autorisez les notifications, puis désactivez et réactivez Push. L’enregistrement du canal et l’enregistrement natif sont distincts.",
+    "body22": "**Un autre appareil a modifié le paramètre.** Actualisez les deux sessions. Les écritures partielles empêchent un écran obsolète d’envoyer intentionnellement tout son ancien dictionnaire, mais la dernière écriture réussie pour la même clé est prioritaire.",
+    "body24": "## Guides associés",
+    "body26": "- [Vérifier le modèle de préférences après le rétablissement](⟦Y⟧)\n- [Tester la distribution après l’enregistrement d’un paramètre](⟦Z⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "correction": "La vérification porte explicitement sur l’enregistrement de l’appareil, et non sur l’appareil en général."
+    },
+    "alt7": {
+      "correction": "L’état optimiste initial, le retour à la valeur précédente après l’échec et la relecture sur le serveur sont explicités."
+    },
+    "body10": {},
+    "body14": {},
+    "body18": {
+      "correction": "Le diagnostic précise le retour immédiat à la valeur précédente et l’annulation du changement par l’interface optimiste."
+    },
+    "body20": {
+      "correction": "Le texte décrit désormais l’état affiché de Push, sans affirmer que les notifications restent effectivement activées."
+    },
+    "body6": {},
+    "body2": {
+      "correction": "Le défaut signalé concerne le texte alternatif référencé dans {keep00008}, corrigé via alt7. Le jeton protégé et la légende existante restent inchangés."
+    }
+  },
+  "generator": "codex4everyone/gpt-6.1-sol#medium",
+  "translationReviewedAt": "2026-10-28"
+}

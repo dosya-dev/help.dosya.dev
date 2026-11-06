@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "dosya.dev CLI JSON çıktısını kullanın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Komuta özgü dosya.dev CLI sonuç kayıtları için --json kullanın. Uyarıları stdout dışında tutun. Tek şema beklemek yerine her komutun belgelenen nesnesini inceleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/cli/src/parse-args.ts, apps/cli/src/output.ts, apps/cli/src/commands/whoami.ts ve apps/cli/src/commands/config-cmd.ts üzerinden yerel inceleme yapıldı. Üretim komutları çalıştırılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "CLI json çıktısı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Gelişmiş dosya.dev CLI iş akışları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Ayrı akışlarla JSON istemeyi, işlem durumunu saklamayı, komuta özgü yapıyı ayrıştırmayı ve gerekli alanları doğrulamayı gösteren dört akış paneli.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya.dev CLI JSON çıktısı kullanımı için kurulum ve komut başvurularını içeren CLI genel görünümü.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "stdout üzerinde girintili JSON istemek için `--json` veya `-j` kullanın. dosya.dev her komutu ortak `{ok,data}` şemasına sarmaz. `whoami` kullanıcı nesnesini verir. Listeleme komutları API yapısını korur. Kullanım komutu kendi raporunu oluşturur.",
+    "changed": true,
+    "why": "Anlatım doğal Türkçe söz dizimine uygun hâle getirildi."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-json-output-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" alt=\"Ayrı akışlarla JSON istemeyi, işlem durumunu saklamayı, komuta özgü yapıyı ayrıştırmayı ve gerekli alanları doğrulamayı gösteren dört akış paneli.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema, ayrı akışlarla JSON istemeyi, işlem durumunu saklamayı, komuta özgü yapıyı ayrıştırmayı ve gerekli alanları doğrulamayı kapsar. <a class=\"workflow-map-full\" href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Komutu bir kez silinebilecek veya salt okunur verilerle çalıştırın. Betiğinizin ihtiyaç duyduğu alanları desteklediğini doğrulayın.\n- stderr akışını ayrı yakalayın. JSON modunda bile uyarılar ve hata ayıklama bilgileri orada kalır.\n- `config get` saklanan API anahtarını gizler. Bu yüzden JSON çıktısı tanılama için güvenlidir ama erişim bilgisini yeniden oluşturamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. `dosya whoami --json` gibi salt okunur deneme komutu çalıştırın. stdout ve stderr akışlarını ayrı dosyalara yönlendirin.\n2. Ayrıştırmadan önce çıkış kodunu saklayın. Sıfırdan farklı kodla biten komutta, stderr sorunu açıkça anlatsa bile stdout boş veya eksik kalabilir.\n3. Gerçek üst düzey yapıyı ayrıştırın. `whoami` için kullanıcı alanlarını doğrudan okuyun. `ls` için aynı anahtarları beklemek yerine listeleme sarmalayıcısını inceleyin.\n4. Eksik alanın betiği durdurması için yalnız gerekli değerleri `jq -e` ile seçin. Tek kimlik yeterliyken tüm hesap veya dosya yanıtını saklamayın.\n5. stderr akışını iş günlüğüyle, JSON stdout çıktısını makinenin sonuç kaydıyla saklayın. JSON ayrıştırıcısından önce bunları `2>&1` ile asla birleştirmeyin.\n6. Bağımlı komutu başlatmadan önce sonuçtaki amaçlanan çalışma alanı kimliğini veya dönen dosya kimliğini doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"dosya.dev CLI JSON çıktısı kullanımı için kurulum ve komut başvurularını içeren CLI genel görünümü.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>CLI genel görünümü, “dosya.dev CLI JSON çıktısını kullanın” için gereken kurulum ve komut başvurularını sunar. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Başarılı komut stdout akışına komuta özgü, geçerli tek JSON belgesi yazar. İlerleme ve uyarılar stderr üzerinde kalır. Betik hem çıkış durumunu hem gerekli alanları denetler.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**`jq` geçersiz JSON bildiriyor.** stdout ve stderr akışlarının birleştirilmediğini doğrulayın. Sonra özgün çıkış kodunu inceleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Başka komutta bulunan alan eksik.** Bu komutun çıktı yapısını okuyun. Ortak sonuç zarfı yoktur.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Anahtar değeri gizlenmiş.** `config get` için bu normaldir. Gizli bilgileri CLI tanılama çıktısından değil, bunları sağlayan gizli bilgi deposundan alın.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [CLI uygulamasını kurun](/developers/cli-install)\n- [CLI ile aktarın](/developers/cli-transfer)",
+    "changed": false,
+    "why": ""
+  }
+}

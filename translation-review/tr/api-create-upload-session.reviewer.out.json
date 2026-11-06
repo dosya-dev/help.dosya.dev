@@ -1,0 +1,84 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "REST API yükleme oturumları",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "REST API yükleme oturumu oluşturun",
+    "summary": "Doğru hedef, boyut, kapsam ve çok parçalı ayarlarla REST API yüklemesi başlatın. Bayt göndermeden önce dönen oturumu inceleyin.",
+    "verification": "2026-10-15 tarihinde apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts ve src/pages/developer/api.astro üzerinden yerel inceleme yapıldı. Üretim durumu: yeni oturum talimatları canlı ortamda doğrulanmayı bekliyor.",
+    "keyword0": "API yükleme oturumu oluşturma",
+    "alt7": "Dört panelde çalışma alanı ve klasör seçilir. Yükleme başlatma alanları gönderilir. 201 oturumu kontrol edilir. Tek PUT veya 10 MiB çok parçalı aktarıma geçilir.",
+    "alt8": "REST API yükleme oturumu oluşturma başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.",
+    "body0": "Yükleme oturumunu yalnız hedef ve erişim bilgisi sınırları belli olduktan sonra oluşturun. REST temel adresi `https://api.dosya.dev/api` olur. İstekler `Authorization: Bearer dos_…` ile kimlik doğrular.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" alt=\"Dört panelde çalışma alanı ve klasör seçilir. Yükleme başlatma alanları gönderilir. 201 oturumu kontrol edilir. Tek PUT veya 10 MiB çok parçalı aktarıma geçilir.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde çalışma alanı ve klasör seçilir. Yükleme başlatma alanları gönderilir. 201 oturumu kontrol edilir. Tek PUT veya 10 MiB çok parçalı aktarıma geçilir. <a class=\"workflow-map-full\" href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Gereksinimler",
+    "body6": "**REST API** izni olan **Yalnızca yükleme** veya **Tam erişim** anahtar kullanın. Çalışma alanı bağı REST ile uyumludur. Kök klasör kısıtlaması uyumlu değildir. Klasöre bağlı anahtarlar yükleme yolu çalışmadan reddedilir.",
+    "body8": "Normal REST yüklemesi mevcut çalışma alanı rolünde hem `upload_files` hem `access_upload` gerektirir. Yalnız SFTP ağ geçidi yükleme sayfası denetimini atlar. Ayrı `access_sftp` izni o protokolü yönetir. REST rol denetimlerinden biri geçmezse dosya.dev `You don't have upload permission in this workspace` veya `You don't have access to the upload page` döndürebilir.",
+    "body10": "## Adımlar",
+    "body12": "1. Hedef çalışma alanını seçin. Dosya klasör altında olacaksa o klasörün `fld_…` kimliğini kaydedin.\n2. `workspace_id`, `file_name` ve bayt cinsinden `file_size` içeren JSON ile `POST /api/upload/init` gönderin. `folder_id` yalnız kök dışı hedef için eklenir.\n3. Biliyorsanız `mime_type` ekleyin. Varsayılanı `application/octet-stream` olur. `file_id` ve `expected_version` bilinçli sürüm değiştirme içindir. `force_multipart` Boolean olmalıdır.\n4. 201 yanıtında aynı çalışma alanını, temizlenmiş dosya adını, bildirilen boyutu, MIME türünü, uzantıyı, bölgeyi ve yeni `session_id` değerini kontrol edin.\n5. `resumable` okuyun. `null` ise `upload_url` adresine tek PUT gönderin. Nesneyse `part_upload_url`, `complete_url` ve `status_url` değerlerini kullanın.\n6. Oturum ayrıntılarını yerel aktarım durumuyla saklayın. Yalnız dönen hedef ve aktarım biçimi beklenen yüklemeyle eşleşince bayt göndermeye başlayın.",
+    "body14": "## İstek kuralları ve sınırlar",
+    "body16": "Dosya adı doğrulamadan önce temizlenir. En fazla 255 karakter olabilir. Doğru sayısal `file_size` verin. Eksikse sıfır sayılır. Negatif değer reddedilir. Varsa `expected_version` negatif olmayan tam sayı olmalıdır. `force_multipart:true` sıfır bayttan büyük dosya gerektirir.",
+    "body18": "50 MiB üzerindeki dosyalar otomatik olarak çok parçalı yüklenir. Daha küçük dosya `force_multipart:true` ile bu yolu seçebilir. Çok parçalı oturumlar 10 MiB parçalar kullanıp `total_parts` bildirir. Daha küçük normal oturumlar `resumable:null` döndürür.",
+    "body20": "Başlatma; depolama kotası, anahtarın en büyük dosya boyutu, çalışma alanı uzantı ve boyut kuralları, üye depolaması, hedef klasör, kilitler ve eşzamanlılığı da denetler. Bu uç noktada ayrı `Idempotency-Key` üstbilgisi yoktur.",
+    "body22": "## Beklenen sonuç",
+    "body24": "API, HTTP 201 ile `ok:true`, benzersiz `session_id`, `upload_url`, normalleştirilmiş dosya bilgileri ve çok parçalı talimat nesnesi veya `resumable:null` döndürür. Yalnız oturumun varlığı dosyanın tamamlandığı anlamına gelmez.",
+    "body26": "## Sorun giderme",
+    "body28": "`workspace_id is required`, `file_name is required` ve `file_size must not be negative` bozuk girdiyi belirtir. `force_multipart must be a boolean` ve `force_multipart requires a file_size greater than 0` çok parçalı ayar hatalarını açıklar. Kök klasör belirten 403, anahtarın REST ile uyumsuz bu kısıtlama olmadan yeniden oluşturulmasını gerektirir.",
+    "body30": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"REST API yükleme oturumu oluşturma başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“REST API yükleme oturumu oluşturun” için başvuru: Get API Key ve View SDKs bağlantılarını gösteren dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body32": "## İlgili rehberler",
+    "body34": "- [API ile yükleme](/developers/api-upload-file)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [
+    {
+      "en": "content hash",
+      "tr": "içerik özeti",
+      "pos": "noun",
+      "where": "cryptographic digest used to verify byte identity",
+      "rejected": []
+    },
+    {
+      "en": "checksum",
+      "tr": "sağlama toplamı",
+      "pos": "noun",
+      "where": "integrity-check value; a missing check is distinct from a mismatch",
+      "rejected": []
+    },
+    {
+      "en": "multipart upload",
+      "tr": "çok parçalı yükleme",
+      "pos": "noun",
+      "where": "upload session split into numbered parts",
+      "rejected": []
+    },
+    {
+      "en": "one-shot upload",
+      "tr": "tek istekle yükleme",
+      "pos": "noun",
+      "where": "file sent in one upload request, distinct from resumable multipart sessions",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt8": {
+      "free": "Get API Key ve View SDKs kaynak başvuru ekranı etiketleri katalogda yok; korundu.",
+      "term": "Get API Key ve View SDKs katalogda olmayan kaynak etiketleridir."
+    },
+    "body30": {
+      "free": "Get API Key ve View SDKs kaynak başvuru ekranı etiketleri katalogda yok; korundu.",
+      "term": "Get API Key katalogda olmayan kaynak etikettir."
+    },
+    "summary": {
+      "term": "Kapsam API işlem izin kapsamıdır."
+    },
+    "body6": {
+      "term": "Pin çalışma alanı bağıdır, harita işaretçisi değildir."
+    },
+    "body8": {
+      "term": "İzni çekimli biçimi korunur."
+    },
+    "body24": {
+      "term": "Dosya bilgileri details anlamını korur."
+    }
+  }
+}

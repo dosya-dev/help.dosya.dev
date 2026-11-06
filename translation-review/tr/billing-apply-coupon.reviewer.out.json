@@ -1,0 +1,47 @@
+{
+  "target": "tr",
+  "generator": "agent",
+  "results": {
+    "title": "Promosyon veya kupon uygulayın",
+    "summary": "Promosyon kodunu seçilen faturalandırma dönemine ve kalan kullanım sayısına göre doğrulayın. Satın almadan önce süresini, İndirim satırını ve son toplamı denetleyin.",
+    "verification": "apps/web/src/components/billing/plan-chooser.tsx, apps/api/src/pages/api/billing/coupon/validate.ts, apps/api/src/lib/billing/promo-interval.ts ve apps/api/src/lib/billing/promo-seats.ts üzerinden incelendi. Gerçek kod kullanılmadı. Üretim veya Stripe sorgusu yapılmadı.",
+    "keyword0": "dosya.dev promosyon kodu uygulama",
+    "keyword1": "bulut depolama kuponu",
+    "keyword2": "faturalandırma indirimi",
+    "keyword3": "yıllık promosyon kodu",
+    "alt7": "Faturalandırma dönemi seçimi, Promosyon kodu uygulama ve İndirim/Toplam satırlarının denetimi için plan seçici akışı.",
+    "alt8": "Faturalandırma promosyonunu uygulamadan önce amaçlanan depolama aboneliğini seçmek için plan genel görünümü örneği.",
+    "body0": "Promosyon kodu ödemeden veya abonelik güncellemesinden önce etkin **Aylık** veya **Yıllık** sepete göre doğrulanır. Geçerliyse **[CODE] kodu uygulandı** görünür, **İndirim** satırı eklenir ve **Toplam** yeniden hesaplanır. Yalnız doğrulamak hesaptan ücret almaz veya kodu tüketmez.",
+    "body2": "Kodlar faturalandırma dönemi, geçerlilik süresi, etkinlik durumu, toplam kullanım kontenjanı, indirim süresi, para birimi veya uygun ürünlerle sınırlanabilir. Satın alma ya da mevcut abonelik güncellemesi gönderilince sunucu tekrar doğrular. Elle hesaplanan indirime güvenmeyin.",
+    "body4": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14.webp\" alt=\"Faturalandırma dönemi seçimi, Promosyon kodu uygulama ve İndirim/Toplam satırlarının denetimi için plan seçici akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Kodu uygulamadan önce faturalandırma dönemini seçin. Ardından süresini ve yeniden hesaplanan sepet toplamını doğrulayın. <a class=\"workflow-map-full\" href=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/billing-apply-coupon-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body6": "## Adımlar",
+    "body8": "1. **Faturalandırma** bölümünü açıp **Plan seç** veya **Planı değiştir** seçin.\n2. Önce **Aylık** veya **Yıllık** seçin. Belirli bir dönemle sınırlı kodlar bu seçime göre değerlendirilir.\n3. Sepetin amaçladığınız satın almayı temsil etmesi için planı ve ek alanları seçin.\n4. Kodu **Promosyon kodu** alanına girip **Uygula** seçin.\n5. Başarı metnini okuyun. Tek kullanımlık indirimde **Yalnızca ilk ödemede indirim sağlar** yazar. Tekrarlanan promosyon kaç ay geçerli olduğunu belirtir.\n6. Yeşil **İndirim** satırının göründüğünü ve **Toplam** değerinin beklenen `/mo` veya `/yr` dönemini gösterdiğini doğrulayın.\n7. Mevcut abonelikte **Tahmini sonraki fatura (orantılı fark dahil)** bilgisini de inceleyin. Promosyon tasarrufu ve orantılı ücretlendirme hesaplamanın ayrı parçalarıdır.\n8. Yalnız satın alma veya güncelleme özeti hâlâ istenen planı, dönemi, depolamayı ve indirimli tutarı gösteriyorsa devam edin.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/free-plan-at-a-glance-2026-10-12.webp\"><img src=\"/screenshots/free-plan-at-a-glance-2026-10-12.webp\" alt=\"Faturalandırma promosyonunu uygulamadan önce amaçlanan depolama aboneliğini seçmek için plan genel görünümü örneği.\" width=\"704\" height=\"657\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Önce hedef planı belirleyin. Kupon fiyat koşullarını değiştirir. Seçilen depolama planını sessizce değiştirmez. <a href=\"/screenshots/free-plan-at-a-glance-2026-10-12.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body12": "## Hatalar ve sınırlar",
+    "body14": "- **Enter a promo code**, başındaki ve sonundaki boşluklar temizlendiğinde gönderilen alanın boş olduğunu belirtir.\n- **That promo code is invalid or expired**, bilinmeyen veya kullanılamayan kodu kapsar.\n- **This code is for yearly billing only.** veya aylık karşılığı, sepetin yanlış dönemi kullandığını belirtir.\n- **This code cannot be used with this billing period.**, ayarlı dönem listesinin seçime izin vermediğini belirtir.\n- **This code has no seats left.**, kampanyanın Stripe kullanımlarıyla kayıtlı elle kullanımlarının üst sınıra ulaştığını belirtir.\n- **Too many promo code attempts. Try again in [n] minutes.**, tekrarlanan bilinmeyen kod tahminleri sonrasındaki hesap kilididir. IP sınırlayıcısı da dakikada en fazla 30 kod arama denemesine izin verir.",
+    "body16": "Yıllık moddan Aylık moda veya tersine geçmek, diğer döneme kısıtlı kodu otomatik kaldırır ve nedenini açıklar. Başka uygun kod uygulayın veya desteklenen döneme dönün.",
+    "body18": "## Beklenen sonuç",
+    "body20": "Kod seçilen döneme bağlı kalır. Süresi açıktır. Ödeme veya abonelik güncellemesinden önce İndirim ve Toplam satırları eşleşir.",
+    "body22": "## İlgili kılavuzlar",
+    "body24": "- [Faturaları ve ödemeleri inceleyin](/account/invoices-and-payment)\n- [Plan seçin veya değiştirin](/account/choose-plan)"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "catalog": "Applied-code text instantiates billing.description.codeCouponcodeAppliedIsonceIsrepeating; [CODE] stays exact as illustrative source placeholder."
+    },
+    "body8": {
+      "catalog": "Discount first-payment text and estimated invoice heading copied from actual web catalog fixed template fragments; dynamic months/amount remain described in prose.",
+      "term": "Copy here means written success text, not copying a file."
+    },
+    "body10": {
+      "term": "Depolama is storage capacity/allowance; no file-access permission is implied."
+    },
+    "body14": {
+      "term": "Expired appears in a raw server error; source quotes actual English instead of a catalog control. The quoted message is exact English server output, or the Turkish uses fatura/dönem wording in an unquoted modifier."
+    },
+    "body16": {
+      "term": "Restore interval means return to the supported billing period, not recover a deleted file."
+    }
+  }
+}

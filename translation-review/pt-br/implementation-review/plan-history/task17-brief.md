@@ -1,0 +1,9 @@
+# Task17: preserve complete evidenced technical literal fields
+
+Two complete fields contain no translatable prose: the quota guide's four bold server diagnostic examples, and the exclusions guide's exact node_modules search keyword. Keep English canonical inputs unchanged, do not pad targets, invent localized errors, or waive arbitrary unchanged fields.
+
+Add an opt-in .literal-fields.json annotation with key/reason/diagnostics. A code registry contains exactly four reviewed canonical documentary diagnostic texts and node_modules. Body opt-in requires the full four-item unordered list, each item one paragraph containing only one bold text node, registry order unchanged; keyword opt-in permits only the exact single registered directory. Source/target byte equality, nonblank rationale, registered checker-literals on both sides, unique known field/IDs and evidence SHA pins are required before any artifact write. Metadata/prose/partial/extra/nested/HTML/link/code/ordered forms fail. All other unchanged/token/cap/review rules remain intact.
+
+Review source mappings explicitly: owner example abbreviates upgrade suffix and represents formatStorage(used/limit); workspace cap preserves actual full concatenated text; member example documents settings.max_storage_per_member_gb as N; race is exact. SHA pins cover API, transport, display, matching implementation, external key allowlist and runtime English/BR catalogs; keyword pins cover displayed defaults and exact ignore comparison. Current digests, annotation and registry enter checker freshness on every check. No source modifications allowed.
+
+Real CLI RED/GREEN + malformed/rejection/no-artifact-mutation and source/sidecar freshness tests, full Help suite, syntax/diff, fresh independent review, report and code-only local commit. Portuguese remains draft/native0, no push or publish.

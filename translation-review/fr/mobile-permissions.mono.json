@@ -1,0 +1,152 @@
+{
+  "title": {
+    "text": "Gérer les autorisations d’accès aux photos et de notification sur mobile",
+    "changed": true,
+    "why": "Correction de la construction peu naturelle « autorisations des photos »."
+  },
+  "summary": {
+    "text": "Autorisez un accès complet ou limité aux photos, ou refusez-le, et réglez les notifications sur iPhone ou Android, sans modifier les fichiers déjà stockés dans dosya.",
+    "changed": true,
+    "why": "Un accès se refuse plutôt qu’il ne se définit comme refusé."
+  },
+  "verification": {
+    "text": "Vérifié le 2026-10-14 à partir de apps/mobile/src/onboarding/permissions.ts, apps/mobile/src/onboarding/steps/PhotoAccessStep.tsx, apps/mobile/src/onboarding/steps/PermissionDeniedStep.tsx, apps/mobile/src/backup/scanner.ts, apps/mobile/app/(tabs)/backup.tsx, apps/mobile/app/notification-settings.tsx et apps/mobile/src/notifications/push.ts. Aucune demande d’autorisation n’a été testée sur un appareil physique ni avec le service push de production. Contrôle ciblé du libellé du canal le 2026-10-23 : apps/mobile/src/notifications/groups.ts:7 utilise common.label.inApp (In-app) pour l’interrupteur de réception dans la boîte de réception. Aucune affirmation sur le fonctionnement de la réception n’a changé.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "autorisations mobiles dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "accès aux photos sur iPhone",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "photos sélectionnées sur Android",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "autorisation de sauvegarde des photos dans le cloud",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "paramètres des notifications push",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Processus d’autorisation : accès aux photos, enregistrement pour les notifications, puis vérification dans dosya.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Fiches des applications iPhone et Android dont les autorisations sont gérées par leur système d’exploitation respectif.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Le système du téléphone détermine si dosya peut lire les photos et afficher des notifications. dosya applique ensuite ses filtres de sauvegarde et ses préférences de notification dans ce périmètre autorisé. Ni un rôle dans l’espace de travail ni un forfait payant n’accordent ces autorisations.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "L’accès aux photos peut être complet, limité ou refusé : toute la photothèque est accessible, seuls les éléments sélectionnés le sont, ou aucune analyse n’est possible. iOS désigne l’accès partiel par **limitée**. Android 14 affiche **Select photos** et signale le même état limité à dosya.",
+    "changed": true,
+    "why": "Reformulation pour introduire naturellement le libellé imposé « limitée » sans le modifier."
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-permissions-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-permissions-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-permissions-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-permissions-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-permissions-workflow-map-2026-10-14.webp\" alt=\"Processus d’autorisation : accès aux photos, enregistrement pour les notifications, puis vérification dans dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Choisissez le périmètre d’accès dans le système, revenez à l’écran concerné dans dosya et vérifiez une action sans risque. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-permissions-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-permissions-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-permissions-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Étapes",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "### Définissez l’accès aux photos",
+    "changed": true,
+    "why": "Emploi de l’impératif avec vous, conformément à la consigne pour ce titre de section."
+  },
+  "body10": {
+    "text": "1. Ouvrez dosya et sélectionnez **Sauvegarde**.\n2. Si l’accès n’a pas encore été défini, touchez l’action de configuration de la sauvegarde et lisez **Activer la sauvegarde des photos**. Touchez **Continuer** pour ouvrir l’unique demande système du parcours de configuration initiale.\n3. Autorisez l’accès complet pour une sauvegarde étendue, l’accès limité ou aux photos sélectionnées pour un périmètre réduit géré par le système, ou refusez si vous ne voulez pas que dosya lise la photothèque.\n4. Si l’accès est refusé, utilisez **Ouvrir les paramètres** sur l’écran **Accès aux photos désactivé**. Dans les paramètres système, suivez **Settings → dosya.dev → Photos → Full Access** sur iPhone, ou **Settings → Apps → dosya.dev → Permissions → Photos and videos** sur Android.\n5. Revenez à **Sauvegarde**. dosya revérifie l’autorisation chaque fois que cet onglet redevient actif.\n6. Si la liste des points à vérifier affiche **Accès limité aux photos** et **Seules les photos sélectionnées sont sauvegardées. Touchez pour autoriser l’accès complet dans les paramètres de l’appareil.**, touchez cette entrée pour modifier le périmètre système.\n7. Vérifiez **Paramètres de sauvegarde → Contenu à sauvegarder**. L’autorisation rend les éléments accessibles, mais **Photos**, **Vidéos**, **Dossiers de l’appareil**, **À partir de** et **Ignorer les fichiers volumineux** déterminent toujours ce que dosya met en attente.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "### Définissez l’accès aux notifications",
+    "changed": true,
+    "why": "Emploi de l’impératif avec vous, conformément à la consigne pour ce titre de section."
+  },
+  "body14": {
+    "text": "1. Ouvrez **Paramètres → Notifications** dans dosya.\n2. Sous **Canaux**, activez **Notifications push**. Sur un téléphone physique, dosya demande l’autorisation au système si celui-ci permet encore d’afficher la demande, puis associe le jeton push de l’appareil au compte actif.\n3. Si l’application indique **Activez les notifications de dosya.dev dans les réglages.**, autorisez les notifications dans les paramètres système. Si le système interdit toute nouvelle demande, l’interrupteur dosya ne peut plus afficher de demande système.\n4. Réglez **Dans l’app** pour la cloche et la boîte de réception des notifications dosya. Les e-mails et les notifications push ont leurs propres interrupteurs et règles par groupe d’événements. Chaque canal peut donc rester actif si **Dans l’app** est désactivé.\n5. Sous **Types de notification**, activez les groupes d’événements dosya dont vous souhaitez recevoir les notifications. Désactiver un groupe parent désactive aussi ses interrupteurs enfants.",
+    "changed": true,
+    "why": "On reçoit les notifications des groupes d’événements, et non les groupes eux-mêmes."
+  },
+  "body16": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\"><img src=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\" alt=\"Fiches des applications iPhone et Android dont les autorisations sont gérées par leur système d’exploitation respectif.\" width=\"900\" height=\"766\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Les libellés des autorisations varient selon la plateforme. dosya lit l’état qui en résulte : autorisé, limité ou refusé. <a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Résultat attendu",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "L’onglet **Sauvegarde** ne compte que les médias accessibles selon les autorisations système, puis réduit ce nombre avec les filtres dosya. Si les notifications push sont autorisées, **Notifications push** reste activé et cet appareil physique est associé au compte connecté. Refuser l’une ou l’autre autorisation ne modifie pas les fichiers déjà dans le cloud.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Ce qui change et ce qui reste inchangé",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- Révoquer l’accès aux photos empêche les nouvelles analyses de lire la photothèque, sans supprimer les copies déjà importées dans un espace de travail.\n- Un accès limité peut donner l’impression qu’une photo manque, même si **Photos** et son dossier sur l’appareil sont activés dans les paramètres de sauvegarde.\n- Lors de la première session connectée, dosya peut demander une fois l’autorisation des notifications. Les sessions suivantes réutilisent la décision existante sans nouvelle demande à chaque lancement.\n- L’enregistrement pour les notifications push n’est pas pris en charge sur simulateur et affiche **Push : appareil physique requis.** Une version compilée sans identifiant de projet EAS affiche **Push non configuré pour ce build (pas d’ID de projet EAS).**\n- Désactiver **Notifications push** retire le jeton du téléphone de la liste de diffusion du serveur. Cela ne désactive pas les groupes de notifications eux-mêmes.\n- L’autorisation des contacts est demandée séparément depuis l’écran des contacts, pas lors de la configuration initiale de l’accès aux photos.",
+    "changed": true,
+    "why": "Correction du sujet de la demande d’autorisation : c’est dosya qui la présente, et non la session."
+  },
+  "body26": {
+    "text": "## Dépannage",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "**La sauvegarde indique toujours que l’accès aux photos est désactivé.** Dans les paramètres système, rouvrez la fiche dosya et vérifiez que le changement est enregistré. Quittez puis rouvrez **Sauvegarde** pour relancer le contrôle.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "**Seules certaines images sont comptées.** Vérifiez **Accès limité aux photos** ou le mode de photos sélectionnées d’Android avant de modifier les filtres dosya. L’application ne peut pas lister les éléments masqués par le système.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "**Les notifications push sont activées, mais aucune alerte n’arrive.** Vérifiez que le groupe d’événements est activé, que l’appareil est toujours enregistré et que le système autorise les notifications. L’enregistrement push exige un appareil physique et une connexion Internet. L’interrupteur **Dans l’app** concerne la cloche et la boîte de réception, pas les notifications push.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "**Le système n’affiche plus de demande.** Passez par les paramètres système. dosya ne répète volontairement pas une demande d’autorisation que la plateforme a déclarée indisponible.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## Guides associés",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "- [Configurer la sauvegarde des photos sur mobile](/files/mobile-photo-backup)\n- [Étendre l’accès limité aux photos](/files/mobile-backup-limited-photo-access)\n- [Choisir les préférences de notification](/account/notification-preferences)\n",
+    "changed": false,
+    "why": ""
+  }
+}

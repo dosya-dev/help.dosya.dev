@@ -1,0 +1,64 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Escolha quais eventos de webhook receber",
+    "summary": "Escolha eventos de envio ou exclusão de arquivos e acesso a compartilhamentos, entenda os dados de cada um e teste as alterações exatas que seu receptor deve processar.",
+    "verification": "Fontes revisadas em 2026-10-14. Nomes aceitos, rótulos do seletor, campos dos dados, atualização e cabeçalhos de entrega verificados em {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008} e {keep00009}. Só evidências locais do repositório, sem requisições de produção.",
+    "keyword0": "eventos de webhook",
+    "keyword1": "webhook de arquivo enviado",
+    "keyword2": "webhook de arquivo excluído",
+    "keyword3": "webhook de compartilhamento acessado",
+    "keyword4": "dados de webhook",
+    "alt8": "Mapa de decisão para escolher eventos de webhook do dosya e validar um exemplo dos dados de cada evento selecionado.",
+    "alt9": "Página de configuração do Zapier no dosya, separada do seletor de eventos de webhook personalizado em Integrations e Webhooks.",
+    "body0": "O dosya notifica um endpoint sobre três tipos de evento: {keep00011}, {keep00012} e {keep00013}. Selecione só alterações que seu receptor consiga autenticar e processar. A seleção de eventos filtra notificações futuras desse endpoint. Não repete atividades anteriores ao salvamento dessa seleção.",
+    "body2": "## O que cada evento significa",
+    "body4": "| Evento | Quando ocorre | Campos em {keep00014} |\n| --- | --- | --- |\n| {keep00015} | Um arquivo novo termina de ser enviado ou uma versão nova termina de substituir um arquivo, inclusive por app web, CLI, WebDAV, SFTP ou gateway S3. | {keep00016}, {keep00017}, {keep00018} em bytes, {keep00019} que aceita null, {keep00020} numérico e {keep00021} |\n| {keep00022} | Um arquivo vai à lixeira ou é apagado permanentemente. Excluir pasta gera um evento para cada arquivo descendente afetado. | {keep00023}, {keep00024} e {keep00025} booleano |\n| {keep00026} | Alguém visualiza um compartilhamento público, baixa arquivo compartilhado ou baixa arquivo compactado de pasta compartilhada. | {keep00027}, {keep00028}, {keep00029}, {keep00030} e {keep00031} ou {keep00032} correspondente |",
+    "body6": "{keep00033} pode indicar “novo arquivo” ou “nova versão”. Distinga por {keep00034}, sem deduzir pelo nome do evento. Na exclusão, {keep00035} significa envio à lixeira. {keep00036} significa exclusão permanente, sem restauração. Acesso a compartilhamentos usa valores {keep00037} como {keep00038}, {keep00039} e {keep00040}. Uma visualização pode identificar arquivo, pasta ou conjunto de arquivos.",
+    "body8": "Todos os eventos também têm no nível superior {keep00041} do evento, {keep00042}, {keep00043} em segundos Unix, {keep00044} e {keep00045}. Os cabeçalhos repetem a identidade do evento em {keep00046} e o nome selecionado em {keep00047}. Use {keep00048} do nível superior como chave durável de deduplicação.",
+    "body10": "{keep00066}{keep00067}{keep00068}{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}Associe cada tarefa posterior a um evento documentado e teste dados representativos antes de ativar efeitos de produção. {keep00074}Abrir captura de tela em tamanho original{keep00075}.{keep00076}{keep00077}",
+    "body12": "## Etapas",
+    "body14": "1. Abra [**Integrações → Webhooks**]({keep00087}) com o espaço de trabalho do endpoint ativo.\n2. Ache a URL do endpoint e selecione {keep00091}.\n3. Em {keep00092}, marque {keep00093}, {keep00094} ou {keep00095}. Mantenha pelo menos um selecionado. Caso contrário, o formulário mostra {keep00049}\n4. Confira {keep00096}, **Descrição** e {keep00097} na caixa de diálogo aberta. Selecione {keep00098}.\n5. Confirme que o cartão do endpoint mostra os nomes de eventos pretendidos como indicadores.",
+    "body16": "Gerenciar webhooks exige participação no espaço de trabalho e a permissão {keep00050}. Credenciais REST devem ter {keep00099} para gerenciar endpoints. Se a API receber um identificador não aceito, responde {keep00051}. Uma lista vazia retorna {keep00052}.",
+    "body18": "O equivalente REST é {keep00053}. Envie a lista completa que substituirá a anterior. {keep00054} descreve a seleção de eventos salva do endpoint, não um item a acrescentar à lista:",
+    "body22": "Não use {keep00055}, {keep00056} nem {keep00057}. Não são tipos de evento de webhook aceitos na API atual.",
+    "body24": "## Comprove a seleção de eventos com ações reais",
+    "body26": "{keep00100} sempre envia dados sintéticos de {keep00058} com {keep00059}, mesmo se só houver outro tipo de evento selecionado. Use-o para comprovar a acessibilidade da URL e o tratamento da assinatura. Depois, faça uma ação real inofensiva para cada tipo escolhido:",
+    "body28": "- Envie um arquivo pequeno descartável e confira {keep00060}.\n- Envie outra versão dele e confira {keep00061} com número de versão maior.\n- Mova o arquivo de teste à lixeira e verifique {keep00062}. Só apague permanentemente se os dados de teste forem descartáveis.\n- Abra um compartilhamento de teste, depois baixe e confirme que o receptor distingue {keep00063} de {keep00064}.",
+    "body30": "Abra {keep00101} no cartão do endpoint e compare {keep00065}, data e hora de criação, status e ID do evento com o registro do receptor. Um receptor bem-sucedido autentica o corpo bruto, salva o ID e só responde 2xx após aceitar o evento de forma durável. Receber o evento duas vezes não pode repetir um efeito externo.",
+    "body32": "{keep00078}{keep00079}{keep00080}{keep00081}{keep00082}A configuração do Zapier gerencia credenciais e convites do Zapier. Escolha os eventos de saída personalizados em {keep00102}. {keep00083}Abrir captura de tela em tamanho original{keep00084}.{keep00085}{keep00086}",
+    "body34": "## Resultado esperado",
+    "body36": "O cartão do endpoint lista só os nomes de eventos necessários. Cada ação controlada do produto cria uma entrega assinada correspondente. O receptor registra o evento uma vez com os campos dos dados documentados. Tipos não selecionados não criam entregas nesse endpoint.",
+    "body38": "## Guias relacionados",
+    "body40": "- [Crie um endpoint de webhook]({keep00088})\n- [Confira tentativas de entrega de webhooks]({keep00089})\n- [Verifique a assinatura do webhook]({keep00090})\n"
+  },
+  "terms": [
+    {
+      "en": "subscription (webhook events)",
+      "pt-BR": "seleção de eventos",
+      "pos": "noun f",
+      "where": "saved set of event types selected for an outbound webhook endpoint; distinct paid billing subscription assinatura",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body14": {
+      "catalog": "Actual label renders Descrição from descriptionOptional before parentheses in caller; inline-code error remains canonicalEnglish literal. Actual navigation copied; screenshot path remains protectedEnglish in body32."
+    },
+    "alt9": {
+      "catalog": "Integrations and Webhooks are visible English screenshot labels, kept exact."
+    },
+    "body8": {
+      "term": "Cabeçalhos are the headers of this same HTTP request; no separate request operation is omitted."
+    },
+    "body26": {
+      "term": "Endpoint is established as the subject of this selected-event flow; its settings and test action remain exact."
+    },
+    "body28": {
+      "term": "Mova is imperative for mover; outra versão is the new version in context, not Novo menu noun."
+    },
+    "body30": {
+      "term": "Compare is event-field matching against receiver logs, not a search-result match."
+    }
+  }
+}

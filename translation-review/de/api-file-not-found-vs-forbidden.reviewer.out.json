@@ -1,0 +1,50 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Nicht verfügbare von verweigerten API-Dateien unterscheiden",
+    "summary": "Deuten Sie 404- und 403-Antworten zu Dateien richtig, ohne fremde Kennungen zu testen, verborgene Ressourcen offenzulegen oder fehlende Berechtigungen als Löschung zu verstehen.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/access/files-page.ts, apps/api/src/pages/api/files/[id]/member-anchor.homes.unit.test.ts, apps/api/src/pages/api/files/[id]/index.folder-lock.unit.test.ts geprüft. Die überarbeitete Ausgabe wurde noch nicht gegen 403- und 404-Antworten in Produktion geprüft.",
+    "keyword0": "API Datei fehlt oder Zugriff verweigert",
+    "keyword1": "REST API Lesezugriff",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: vertrauenswürdige Datei-ID verwenden, API-Schlüssel und Workspace prüfen, Status und Fehlertext von 403 oder 404 sichern und die Ursache ohne Erraten von IDs beheben.",
+    "alt8": "Referenz zu nicht verfügbaren oder verweigerten API-Dateien: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.",
+    "body0": "Eine Dateianfrage kann mit 404 antworten, um eine Ressource nicht offenzulegen. Der Status allein beweist daher keine Löschung. Prüfen Sie nur Kennungen, die Ihre Integration zuvor rechtmäßig erhalten hat.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: vertrauenswürdige Datei-ID verwenden, API-Schlüssel und Workspace prüfen, Status und Fehlertext von 403 oder 404 sichern und die Ursache ohne Erraten von IDs beheben.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: vertrauenswürdige Datei-ID verwenden, API-Schlüssel und Workspace prüfen, Status und Fehlertext von 403 oder 404 sichern und die Ursache ohne Erraten von IDs beheben. <a class=\"workflow-map-full\" href=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-file-not-found-vs-forbidden-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Mögliche Bedeutung der Antworten",
+    "body6": "Bei `GET /api/files/:id` deckt 404 `File not found` unbekannte oder nicht auflösbare IDs, für den Anfragenden verborgene Dateien und WordPress-Website-Schlüssel außerhalb ihres Website-Ordners ab. Die gemeinsame Antwort verrät nicht, ob die Datei existiert.",
+    "body8": "Eine aufgelöste Datei kann bei fehlender Workspace-Mitgliedschaft 403 `Access denied` liefern. Andere 403-Antworten nennen engere Ursachen: `You don't have access to the files page`, `This file is outside the folder you're confined to`, ein strukturiertes `folder_locked`-Ergebnis, eine falsche Workspace-Bindung oder die API-Schlüsselberechtigung beziehungsweise das Protokoll.",
+    "body10": "## Schritte",
+    "body12": "1. Beginnen Sie mit einer zuvor an dieselbe Integration gelieferten Datei-ID. Notieren Sie den erwarteten Workspace, Ordner und die Identität des API-Schlüssels.\n2. Prüfen Sie, ob die Zugangsdaten vollständig, noch gültig, für REST API erlaubt und ohne Ordneranker sind.\n3. Vergleichen Sie die Workspace-Bindung mit dem bekannten Datei-Workspace. Prüfen Sie die aktuelle Mitgliedschaft.\n4. Rufen Sie `GET /api/files/:id` auf. Bewahren Sie den genauen Status und bereinigten Fehlerinhalt auf, statt beides als „fehlt“ zusammenzufassen.\n5. Beheben Sie bei 403 die genannte Berechtigungs-, Protokoll-, Bindungs-, Rollen-, Ordner- oder Sperrregel. Prüfen Sie bei 404 vertrauenswürdigen App-Zustand und dosya-Oberfläche, statt benachbarte IDs zu testen.\n6. Wiederholen Sie die bekannte ID erst nach Korrektur der Ursache. Bleibt die datenschützende 404, gilt die Datei für diesen Anfragenden als nicht verfügbar.",
+    "body14": "## Sicheres Clientverhalten",
+    "body16": "Listen Sie keine geratenen `file_…`-Werte auf, um Fälle zu unterscheiden. Eine verborgene Datei verhält sich absichtlich wie eine fehlende. Gewöhnliche API-Schlüssel mit Ordneranker werden vor diesem Handler bei allen REST-Dateianfragen abgelehnt, selbst wenn der Anker die Datei enthält. Nutzen Sie dafür WebDAV oder S3.",
+    "body18": "Die strukturierte Sperrantwort ist HTTP 403 mit `error:\"folder_locked\"`, der `folder_id` und `lock_mode:\"full_lock\"`. Sie liefert Personen mit Zugriffsberechtigung genügend Informationen zum Entsperrverfahren. Eine verborgene Datei bleibt dagegen bei 404.",
+    "body20": "## Erwartetes Ergebnis",
+    "body22": "Der Client behandelt 404 datenschützend als nicht verfügbar und zeigt berechtigten Verantwortlichen genaue 403-Ursachen. Er nutzt keine fremden Kennungen, um das Vorhandensein privater Daten abzuleiten.",
+    "body24": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu nicht verfügbaren oder verweigerten API-Dateien: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu nicht verfügbaren oder verweigerten API-Dateien: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Dateien über die API auflisten](/developers/api-list-files)\n- [API-Fehler behandeln](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "This is an overview/SDK documentation entry point in a reference figure, not a renamed Ansehen permission or an Aufruf metric."
+    },
+    "body6": {
+      "term": "The common/shared404 answer prevents revealing existence. It is not the unrelated Freigaben navigation section."
+    },
+    "body12": {
+      "term": "The same member-folder rule remains explicit in the compound Ordnerregel/Ordnerbeschränkung and the exact refusal. No access boundary is widened."
+    },
+    "body16": {
+      "term": "This is the specific ordinary folder-anchored API-Schlüssel. It is not an account-session credential or a missing Zugangsdaten setting."
+    },
+    "body18": {
+      "term": "The same locked state is expressed by Sperre/Sperrantwort in the workflow or exact protected folder_locked result. It does not remove the full-lock refusal or turn a hidden-file404 into a lock403."
+    },
+    "body24": {
+      "term": "This is an overview/SDK documentation entry point in a reference figure, not a renamed Ansehen permission or an Aufruf metric."
+    }
+  }
+}

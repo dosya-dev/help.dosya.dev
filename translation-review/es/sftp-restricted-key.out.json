@@ -1,0 +1,57 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Conecta por SFTP con una clave restringida",
+    "summary": "Crea una clave de API de dosya solo para SFTP, conecta al puerto 2222 con tu correo y entiende qué restricciones bloquean la autenticación SFTP.",
+    "verification": "Fuente revisada localmente el 14/10/2026 frente a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} y {keep00006}. No se intentó iniciar sesión SFTP en producción. Se comprobó una corrección limitada del código el 23/10/2026 frente a {keep00007}, {keep00008}, {keep00009}, {keep00010} y {keep00011}. Se distinguieron los TTL de caché SFTP de la propagación de caché de autorización API, y se precisaron la latencia configurable de listas y la sustitución de versiones cuando corresponde. La fecha de revisión completa y las capturas conservan su alcance original. No se actuó en producción.",
+    "keyword0": "clave SFTP restringida",
+    "keyword1": "clave de API solo SFTP",
+    "keyword2": "sftp.dosya.dev puerto 2222",
+    "keyword3": "transferencia segura de almacenamiento en la nube",
+    "alt7": "Flujo de credencial solo SFTP: restricción de protocolo, fijación opcional a un espacio de trabajo, inicio con correo, puerto 2222 y lista de espacios permitidos.",
+    "alt8": "Página general de integración SFTP de dosya con servidor sftp.dosya.dev, puerto 2222, usuario por correo y clave de API como contraseña.",
+    "body0": "SFTP de dosya se autentica con contraseña mediante una clave de API. No usa una clave privada SSH. Tu correo de dosya es el usuario y la clave de API {keep00014} completa se introduce al pedir la contraseña.",
+    "body2": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}Limita la credencial a SFTP, sin restricciones incompatibles de carpeta o IP. Verifica después que puedes listar el espacio de trabajo previsto. {keep00035}Abrir captura a tamaño completo{keep00036}.{keep00037}{keep00038}",
+    "body4": "## Crea restricciones compatibles",
+    "body6": "En {keep00050}, crea una credencial específica y abre {keep00051}:",
+    "body8": "1. En {keep00052}, elige {keep00053} y marca solo **SFTP**. El formulario indica que los protocolos no seleccionados rechazan la clave.\n2. Usa {keep00054} para fijarla a un espacio de trabajo si hace falta. SFTP lo admite y evita acceder a otros espacios de trabajo.\n3. No elijas una {keep00055} de referencia. Las credenciales limitadas a carpetas solo funcionan con WebDAV y la pasarela S3. SFTP las rechaza deliberadamente.\n4. Deja {keep00056} vacío. El formulario avisa **SFTP deja de funcionar con esta clave**: el servidor SFTP conecta a la API en tu nombre y no puede presentar tu dirección.\n5. **Horas activas:** puedes aplicar una franja semanal a la credencial. Fuera de ella, la autenticación u operaciones se rechazan.\n6. Elige **Solo lectura** para listar y descargar. Usa {keep00057} solo si necesitas subir, crear carpetas, renombrar, mover o borrar. El rol del espacio de trabajo aún puede impedir esas acciones.",
+    "body10": "Tu rol en cada espacio de trabajo visible debe permitir {keep00015}. La página muestra {keep00058} si el espacio actual lo rechaza. Un propietario o administrador debe cambiar el rol. Otra clave no evita ese permiso.",
+    "body12": "## Pasos",
+    "body14": "1. Desde un terminal, inicia la conexión {keep00016} documentada:\n{keep00012}",
+    "body16": "2. Introduce la clave de API {keep00017} al pedir la contraseña. No la pongas en el comando: el historial y la salida de procesos pueden revelarla.\n3. En {keep00018}, ejecuta {keep00019} para ver las raíces permitidas por la credencial y tus pertenencias.\n4. Entra en el espacio de trabajo fijado o previsto, lista una ruta conocida y descarga un archivo de prueba inocuo con {keep00020}.\n5. Si la clave tiene acceso completo y necesitas escribir, sube un archivo pequeño desechable con {keep00021}, verifícalo en Archivos de dosya y bórralo después por una vía autorizada.",
+    "body18": "Para guardar un acceso directo de OpenSSH, usa:\n{keep00013}",
+    "body20": "Después ejecuta {keep00022} e introduce la clave de API de forma interactiva.",
+    "body22": "{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}Usa los valores SFTP exactos: servidor {keep00023}, puerto {keep00024}, correo del propietario de la clave como usuario y clave de API completa como contraseña. {keep00044}Abrir captura a tamaño completo{keep00045}.{keep00046}{keep00047}",
+    "body24": "## Resolución de problemas",
+    "body26": "- Un rechazo inmediato de contraseña puede indicar clave inválida o revocada, usuario distinto del correo del propietario, protocolo SFTP excluido, carpeta de referencia, restricción de IP o franja horaria inactiva.\n- Cinco fallos de credenciales desde una dirección en **1 minuto** provocan un bloqueo temporal de IP de **15 minutos**. Corrige la credencial, sin seguir probando al azar.\n- Si inicias sesión pero se rechaza una ruta de espacio de trabajo, queda fuera de la fijación de la clave, de tu restricción de pertenencia o no tiene permiso SFTP en el rol.\n- Una clave de solo lectura conecta y descarga, pero no escribe. Conceder {keep00059} tampoco evita permisos de subida/eliminación ni bloqueos.\n- dosya solo ofrece el subsistema SFTP. Rechaza canales de intérprete y ejecución remota: {keep00025} no es una prueba de conectividad admitida.\n- SFTP guarda inicios de sesión correctos en caché hasta **60 segundos**. La autorización de la API tiene cachés aparte. Ese plazo no es un máximo total para la revocación. Tras propagarse la invalidación, verifica el rechazo con una conexión nueva y una operación inocua. Las operaciones existentes también revisan el acceso al espacio de trabajo en puntos sensibles.",
+    "body28": "Revocar o dejar caducar esta clave de API detiene el acceso futuro. No borra archivos transferidos. Eliminar desde una sesión autorizada de acceso completo cambia la nube de verdad. La recuperación sigue la retención aplicable de dosya, si la hay.",
+    "body30": "## Resultado esperado",
+    "body32": "El cliente se autentica en {keep00026}, lista solo espacios de trabajo permitidos por la fijación de la clave y el acceso actual del miembro, y permite solo acciones autorizadas por el ámbito de la clave de API y el rol.",
+    "body34": "## Guías relacionadas",
+    "body36": "- [Conecta por WebDAV]({keep00048})\n- [Restringe el acceso por protocolo]({keep00049})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source means local implementation provenance, not remote-import origen; scope is verification scope, not API-key ámbito. Replacement is version replacement, not text-editor Reemplazar."
+    },
+    "alt7": {
+      "term": "Pin means workspace confinement, not group-item acceso."
+    },
+    "body8": {
+      "term": "Pin means workspace confinement, not group-item acceso. Horas activas is prose heading for weekly constraint, not fabricated UI label."
+    },
+    "body26": {
+      "term": "Remote-exec is SSH channel type, not a named rclone conexión remota. Pin is workspace confinement, not personal group-item acceso. Match is username/email equality, not text-editor coincidencia."
+    },
+    "body28": {
+      "term": "Retention is ordinary cloud recovery lifecycle, not WordPress backup conservación."
+    },
+    "body32": {
+      "term": "Pin means workspace confinement, not personal group-item acceso."
+    },
+    "body16": {
+      "term": "Sube is tú imperative of glossary subir, not a different upload term."
+    }
+  }
+}

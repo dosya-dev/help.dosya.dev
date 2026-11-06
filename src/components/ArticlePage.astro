@@ -1,0 +1,42 @@
+---
+import {localeFromPath,localePath,languageTags} from '../lib/locales';
+import {translator} from '../lib/i18n';
+const locale=localeFromPath(Astro.url.pathname);
+const t=translator(locale);
+const l=(path:string)=>localePath(path,locale);
+
+import {render } from 'astro:content';
+import {getArticles} from '../lib/localized-content';
+import {categoriesFor} from '../lib/i18n';
+import HelpLayout from '../layouts/HelpLayout.astro';
+import ArticleList from '../components/ArticleList.astro';
+import ArticleInteractions from '../components/ArticleInteractions.astro';
+import {articlePath} from '../lib/content';
+import {readFileSync} from 'node:fs';
+import pathModule from 'node:path';
+let publishedDates:Record<string,string>={};
+try{publishedDates=JSON.parse(readFileSync(pathModule.join(process.cwd(),'generated/published-dates.json'),'utf8'));}catch{}
+const {article}=Astro.props;const a=article.data;
+const {Content,headings}=await render(article);
+const related=(await getArticles(locale)).filter(x=>(x.data.status==='published'||(import.meta.env.DEV&&locale!=='en'&&a.status==='draft'&&x.data.status==='draft'))&&a.related.includes(x.data.articleId));
+const category=categoriesFor(locale)[a.category];const path=articlePath(a),url=`https://help.dosya.dev${path}`;
+const datePublished=publishedDates[`${locale}:${a.articleId}`]??publishedDates[a.articleId]??a.lastReviewed;
+const schema=[{'@context':'https://schema.org','@type':'Article','headline':a.title,'description':a.summary,'inLanguage':languageTags[locale],'datePublished':datePublished,'dateModified':a.lastReviewed,'mainEntityOfPage':url,'author':{'@type':'Organization','name':'Dosya'},'publisher':{'@type':'Organization','name':'Dosya','url':'https://dosya.dev'}},{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{name:t('Help home'),item:`https://help.dosya.dev${l('/')}`},{name:category.title,item:`https://help.dosya.dev${l(`/${a.category}`)}`},{name:a.title,item:url}].map((x,i)=>({'@type':'ListItem',position:i+1,...x}))}];
+---
+<HelpLayout title={a.title} description={a.summary} canonicalPath={path} ogType="article" sharedArticleFooter noindex={import.meta.env.DEV&&locale!=='en'}>
+  <meta slot="head" property="article:published_time" content={`${datePublished}T00:00:00Z`} />
+  <meta slot="head" property="article:modified_time" content={`${a.lastReviewed}T00:00:00Z`} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')} />
+  <div class="article-wrap">
+    <nav aria-label={t("Breadcrumb")} class="breadcrumbs"><a href={l("/")}>{t("Help home")}</a><span aria-hidden="true">/</span><a href={l(`/${a.category}`)}>{category.title}</a><span aria-hidden="true">/</span><span aria-current="page">{a.title}</span></nav>
+    <div class="article-grid">
+      <article><h1>{a.title}</h1><p class="lead">{a.summary}</p><p class="review-date">{t("Last reviewed")} <time datetime={a.lastReviewed}>{new Date(`${a.lastReviewed}T00:00:00Z`).toLocaleDateString(locale,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</time></p>
+        {locale!=='en'&&<p class="privacy-note">{t("Screenshots show the English interface.")}</p>}
+        <div class="prose"><Content /></div>
+        {related.length>0&&<section class="related"><h2>{t("Continue with another task")}</h2><ArticleList articles={related} /></section>}
+        {a.status==='published'&&<ArticleInteractions articleId={a.articleId} revision={a.revision} />}
+      </article>
+      <aside class="on-this-page"><nav aria-label={t("On this page")}><h2>{t("On this page")}</h2><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav><a href="https://app.dosya.dev/support">{t("Get private support")}</a></aside>
+    </div>
+  </div>
+</HelpLayout>

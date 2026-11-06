@@ -2,14 +2,14 @@
 {
   "articleId": "hc-contact-support-safely",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "What to include in a Dosya support request",
   "summary": "Prepare a Dosya support request with the exact time, steps and redacted evidence while keeping passwords, recovery codes and API keys private.",
   "category": "troubleshooting",
   "articleSlug": "contact-support-safely",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Reviewed locally against the Get help and New support ticket interface in apps/web/src/pages/support.tsx, attachment validation in apps/web/src/components/support/attach-images.tsx, and ticket length validation in apps/api/src/lib/validation-policy.generated.ts on 2026-10-14.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Reviewed locally against the Get help and New support ticket interface in apps/web/src/pages/support.tsx, attachment validation in apps/web/src/components/support/attach-images.tsx, and ticket length validation in apps/api/src/lib/validation-policy.generated.ts on 2026-10-14. The attachment limit is 5 MiB (5,242,880 bytes), matching MAX_BYTES and the shared MB constant.",
   "related": [
     "hc-contact-support",
     "hc-support-privacy",
@@ -57,7 +57,7 @@ If a secret is already visible in a draft or screenshot, remove the attachment a
 - Check the redacted image at full size before attaching it.
 - Keep the label and error readable so support can identify the failing step.
 
-The ticket form accepts up to three PNG, JPEG, WebP or GIF images per message. Each image must be under 5 MB. For more detail about safe diagnostic evidence, read [how to share diagnostic information safely](/troubleshooting/support-privacy).
+The ticket form accepts up to three PNG, JPEG, WebP or GIF images per message. Each image may be up to 5 MiB (5,242,880 bytes; the form labels this limit as “under 5 MB”). For more detail about safe diagnostic evidence, read [how to share diagnostic information safely](/troubleshooting/support-privacy).
 
 ## Expected result
 

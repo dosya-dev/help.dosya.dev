@@ -1,0 +1,48 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "dosya.dev web kancası imzalarını doğrulayın",
+    "summary": "X-Dosya-Signature zamanını ve HMAC değerini dokunulmamış istek gövdesiyle doğrulayın. Tekrarlı istekleri reddedip açığa çıkan anahtarları güvenle yenileyin.",
+    "verification": "2026-10-14 kaynak incelemesi. Üstbilgi biçimi, HMAC girdisi, SHA-256 çıktısı, tek seferlik anahtar gösterimi, ham istek teslimatı ve yenileme ⟦A⟧; ⟦B⟧; ⟦C⟧; ⟦D⟧; ⟦E⟧; ⟦F⟧; ⟦G⟧ ile doğrulandı. Yalnızca yerel kaynak kanıtı; üretim isteği yapılmadı.",
+    "keyword0": "X-Dosya-Signature doğrulama",
+    "keyword1": "web kancası imza doğrulama",
+    "keyword2": "web kancası HMAC SHA-256",
+    "keyword3": "web kancası imzalama anahtarı",
+    "keyword4": "web kancası tekrar koruması",
+    "alt8": "Gövdeyi koruma, zamanı kontrol etme, HMAC-SHA256 hesaplama ve ancak sonra olayı ayrıştırma üzerinden dosya.dev imza doğrulama sırası.",
+    "alt9": "Özel web kancası için gösterilen imzalama anahtarından ayrı dosya.dev Zapier kurulum sayfası.",
+    "body0": "JSON ayrıştırmadan veya işe başlamadan her web kancasını doğrulayın. dosya.dev tam istek gövdesini uç noktanın ⟦J⟧ anahtarıyla imzalayıp sonucu ⟦K⟧ içinde gönderir. Geçerli imza o anahtara sahip olunduğunu kanıtlar. Sonraki işin gerektirebileceği yetkilendirme kontrolünün yerine geçmez.",
+    "body2": "## İmza sözleşmesi",
+    "body4": "Üstbilginin tam biçimi:\n⟦H⟧",
+    "body6": "⟦L⟧ hesaplayıp 32 baytlık özeti sabit zamanlı işlemle ⟦M⟧ ile karşılaştırın. ⟦N⟧, dokunulmamış HTTP varlık baytlarıdır. JSON ayrıştırıp yeniden serileştirmek, boşluk değiştirmek, Unicode normalleştirmek veya satır sonu dönüştürmek farklı özet üretir.",
+    "body8": "Tekrar koruması için ⟦O⟧ kullanın. dosya.dev API başvurusu alıcı saatinden **300 saniyeden** fazla uzak imzayı reddetmeyi önerir. Alıcı saatlerini eşit tutun, olayı kuyruğa almadan zamanı değerlendirin. Beş dakikalık kontrolü alıcınız yapar; dosya.dev uygulamanızın uygulayıp uygulamadığını bilmez.",
+    "body12": "## Adımlar",
+    "body14": "Yolu asıl gövdeyi içeren ⟦P⟧ sunacak şekilde ayarlayın. Çatıların JSON ara katmanı gövdeyi tüketir veya dönüştürür. Bu yüzden genel JSON ayrıştırıcıdan önce bu yola ham gövde işleme uygulayın.\n⟦I⟧",
+    "body16": "⟦Q⟧ verin. ⟦R⟧ olarak önceden ayrıştırılmış nesne kullanmayın. İşlev ⟦S⟧ döndürünce JSON ayrıştırın. Beklenen üst düzey ⟦T⟧, ⟦U⟧, ⟦V⟧, ⟦W⟧, ⟦X⟧ alanları zorunlu olsun. Olay kimliğini benzersiz tekrar önleme deposuna yazın. Kalıcı kabulden sonra 2xx döndürün. dosya.dev 2xx dışını ve zaman aşımını yeniden dener; doğrulamayı doğru yapan alıcı da aynı olayı tekrar görebilir.",
+    "body18": "## Geçerli ve geçersiz yolları deneyin",
+    "body20": "1. Kontrollü uç noktada [Entegrasyonlar → Web kancaları](⟦AV⟧) açıp ⟦AZ⟧ seçeneğini seçin.\n2. Alıcının imzalı isteği kabul edip ⟦Y⟧, ⟦Z⟧, olay türü ve zamanı kaydettiğini doğrulayın. İmza/anahtarı kaydetmeyin.\n3. Yerel testte üstbilgiyi koruyup alınan gövdenin tek baytını değiştirin. JSON işlemeden doğrulama reddetmelidir.\n4. Farklı anahtarı, eksik üstbilgiyi, bozuk onaltılık değeri ve izin verilen zaman penceresinin 301 saniye dışındaki bir zaman damgasını deneyin. Bunların hiçbiri işi kuyruğa almamalıdır.\n5. Geçerli olayı yeniden teslim edin. Benzersiz olay kimliği kısıtının ikinci iş etkisini önlediğini doğrulayın.",
+    "body22": "dosya.dev içindeki ⟦BA⟧ rozeti uç noktanın 2xx döndüğünü belirtir. Alıcının imzayı kontrol ettiğini kanıtlamaz. Belirleyici kanıt olarak alıcı tarafında geçerli/geçersiz durum testini tutun.",
+    "body24": "## İmza uyuşmazlığının nedenini bulun",
+    "body26": "| Belirti | Düzeltme |\n| --- | --- |\n| Dağıtımdan sonra her teslimat hatalı | Yol JSON/form ara katmanından önce baytları almalı ve tam bu uç noktanın anahtarını kullanmalıdır. |\n| Yalnızca ASCII dışı veya biçimli yükler hatalı | HMAC girdisinden metin çözme ve yeniden serileştirmeyi kaldırın; alınan baytların özetini hesaplayın. |\n| Geçerli trafik eski sayılıyor | Alıcı saatini eşitleyin. Milisaniye yerine Unix saniyesi karşılaştırın. |\n| Yakalanmış eski istekler hâlâ geçiyor | 300 saniyelik pencereyi ve kalıcı olay kimliği kaydını ekleyin. |\n| ⟦BB⟧ sonrası hatalar başladı | Yeni gösterilen anahtarı kurun. Önceki anahtar yeni teslimatlarda hemen geçersiz olur. |",
+    "body28": "Anahtar ⟦BC⟧ içinde yalnızca oluşturma veya yenilemede görünür. Kaybedilirse ⟦BD⟧ gerekir. Eski değer birlikte kullanım süresi olmadan geçersiz olur. Yenileme uç noktası kişi başına saatte 10 çağrı kabul eder, yeni değeri bir kez döndürür. Anahtar kaynak kontrolü, günlük, görüntü veya sohbete girdiyse yalnızca açık kopyayı silmek yerine yenileyin.",
+    "body32": "## Beklenen sonuç",
+    "body34": "Kayıtlı uç nokta anahtarıyla imzalı, güncel ve dokunulmamış istek kabul edilir. Eksik, bozuk, eski, değiştirilmiş veya yanlış imzalı istek durumu değiştirmeden reddedilir. Tekrarlanan geçerli olay iş etkisini yinelemeden onaylanır.",
+    "body36": "## İlgili rehberler",
+    "body38": "- [Uç noktayı oluşturup deneyin](⟦AW⟧)\n- [Teslimat durumu ve denemeleri inceleyin](⟦AX⟧)\n- [İmzalama anahtarını yenileyin](⟦AY⟧)\n",
+    "body10": "⟦AA⟧⟦AB⟧⟦AC⟧⟦AD⟧⟦AE⟧⟦AF⟧⟦AG⟧⟦AH⟧Önce baytları alın, eski zaman damgalarını reddedin, sabit uzunluktaki özetleri karşılaştırın. Yalnızca özgünlük doğrulandıktan sonra JSON ayrıştırın. ⟦AI⟧Tam boy ekran görüntüsünü aç⟦AJ⟧.⟦AK⟧⟦AL⟧",
+    "body30": "⟦AM⟧⟦AN⟧⟦AO⟧⟦AP⟧⟦AQ⟧Özel uç noktanın anahtarı ⟦BE⟧ üzerinden gösterilir. Zapier API anahtarı farklı erişim bilgisidir; HMAC doğrulamasında kullanılmamalıdır. ⟦AR⟧Tam boy ekran görüntüsünü aç⟦AS⟧.⟦AT⟧⟦AU⟧"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "The caption describes the already identified webhook verification sequence; no separate transport is implied."
+    },
+    "body0": {
+      "term": "Yerine geçmez denies substituting for authorization checks; not a Replace control."
+    },
+    "body20": {
+      "term": "Kaydeder/logging is the recording action; duplicate is a second downstream business effect, not duplicate files."
+    }
+  },
+  "generator": "native-agent"
+}

@@ -1,0 +1,63 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen dosya-API-Schlüssel nur für Uploads erstellen",
+    "summary": "Erstellen Sie REST-Zugangsdaten mit der Berechtigung Nur Upload. Übertragen Sie eine Datei ohne Listenzugriff und prüfen Sie das Ergebnis über die Antwort oder eine andere vertrauenswürdige Ansicht.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts, apps/web/src/lib/api-keys.ts quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "keyword0": "API-Schlüssel nur Upload",
+    "keyword1": "API-Schlüsselaktionen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: REST-API-Schlüssel mit Nur Upload erstellen, einen eindeutig benannten Transfer starten, Abschlussantwort speichern und die Ablehnung von GET files prüfen.",
+    "alt8": "Referenz zu API-Schlüsseln nur für Uploads: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.",
+    "body0": "REST-Zugangsdaten mit **Nur Upload** können Ordner erstellen und einen Upload samt Statusabfrage ausführen. Dieselben Zugangsdaten können die Datei danach nicht auflisten.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: REST-API-Schlüssel mit Nur Upload erstellen, einen eindeutig benannten Transfer starten, Abschlussantwort speichern und die Ablehnung von GET files prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: REST-API-Schlüssel mit Nur Upload erstellen, einen eindeutig benannten Transfer starten, Abschlussantwort speichern und die Ablehnung von GET files prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Passende Einstellungen",
+    "body6": "Die Karte sagt **Neue Dateien hinzufügen. Bereits vorhandene Dateien lassen sich nicht lesen oder löschen.** Wählen Sie **REST API** und möglichst eine Workspace-Bindung. Ein Ordneranker sperrt REST vollständig. Geben Sie das Ziel stattdessen mit `folder_id` in jeder Upload-Initialisierung an.",
+    "body8": "Ein normaler REST-Upload braucht in der Workspace-Rolle `upload_files` und `access_upload`. Nur SFTP umgeht `access_upload`, da dort `access_sftp` gilt. Das Erstellen eines Zielordners erfordert zusätzlich `create_folders`.",
+    "body10": "## Schritte",
+    "body12": "1. Öffnen Sie **Profil → API-Schlüssel** und **API-Schlüssel erstellen**. Benennen Sie den Annahmejob und wählen Sie **Nur Upload**.\n2. Erlauben Sie unter **Einschränkungen und Gültigkeit** die **REST API**, binden Sie den Ziel-Workspace und lassen Sie den Ordneranker leer.\n3. Erstellen Sie das einmalige Geheimnis. Starten Sie einen kleinen, eindeutig benannten Test mit `POST /api/upload/init` und der gewünschten `folder_id`.\n4. Senden Sie die Bytes über die erhaltenen Einzel-PUT- oder Multipart-URLs. Sichern Sie `file.id` und die tatsächlichen `size_bytes` der Abschlussantwort.\n5. Versuchen Sie mit den Upload-Zugangsdaten `GET /api/files?workspace_id=wks_…`. Erwarten Sie die Berechtigungsablehnung statt einer Liste.\n6. Prüfen Sie die neue Datei über Abschlussantwort, dosya-Oberfläche oder separate vertrauenswürdige Lesezugangsdaten. Widerrufen Sie entbehrliche Testzugangsdaten danach.",
+    "body14": "## Erlaubte und verweigerte Aktionen",
+    "body16": "Das ganze Präfix `/api/upload` gilt als Schreiben, auch seine GET-Statusroute. Der erstellende API-Schlüssel kann die Sitzung daher fortsetzen. `POST /api/folders` gilt ebenfalls als Schreiben. Normales Lesen, Verschieben, Löschen und Verwaltungsänderungen gehören nicht zu Nur Upload.",
+    "body18": "Die verweigerte Liste meldet `This credential's scope is 'upload' and cannot perform GET /api/files`. Protokoll, Bindung, Rolle, Größe, Kontingent, Endung, Sperre und Parallelität können vorher mit eigenen Meldungen ablehnen.",
+    "body20": "Eine gleichnamige aktive Datei kann beim Abschluss eine neue Version erhalten. Nutzen Sie für reine Neuanlage einen eindeutigen Zielnamen. Der Abschluss schreibt Speicherbelegung und Metadaten fest. Späteres Entfernen folgt dem normalen Papierkorbvorgang.",
+    "body22": "## Erwartetes Ergebnis",
+    "body24": "Die Abschlussantwort benennt die gespeicherte Datei. Eine unabhängige Ansicht bestätigt das Ziel. Derselbe API-Schlüssel erhält 403 beim Versuch, Workspace-Dateien aufzulisten.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu API-Schlüsseln nur für Uploads: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu API-Schlüsseln nur für Uploads: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body28": "## Weitere Anleitungen",
+    "body30": "- [Einen API-Schlüssel erstellen](/developers/api-key)\n- [Berechtigung wählen](/developers/api-key-scopes)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "This is a reference overview or independent verification view, not a share Aufruf metric or a renamed Ansehen permission."
+    },
+    "verification": {
+      "term": "The same upload transaction or exact Nur Upload option is retained by the article/verification context; upload-only never gains ordinary read permission."
+    },
+    "alt7": {
+      "term": "This is the upload completion response, investigation evidence or revocation success notice, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "alt8": {
+      "term": "This is a reference overview or independent verification view, not a share Aufruf metric or a renamed Ansehen permission."
+    },
+    "body2": {
+      "term": "This is the upload completion response, investigation evidence or revocation success notice, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body6": {
+      "term": "The same operation permission is identified by its exact German option or rights in context; no member-role permission is added or removed."
+    },
+    "body12": {
+      "term": "The source retains a blank field or unchanged setting; it does not leave a Workspace. This is the upload completion response, investigation evidence or revocation success notice, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body18": {
+      "term": "The same upload transaction or exact Nur Upload option is retained by the article/verification context; upload-only never gains ordinary read permission."
+    },
+    "body24": {
+      "term": "This is a reference overview or independent verification view, not a share Aufruf metric or a renamed Ansehen permission. The same upload transaction or exact Nur Upload option is retained by the article/verification context; upload-only never gains ordinary read permission. This is the upload completion response, investigation evidence or revocation success notice, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body26": {
+      "term": "This is a reference overview or independent verification view, not a share Aufruf metric or a renamed Ansehen permission."
+    }
+  }
+}

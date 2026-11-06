@@ -2,16 +2,29 @@
 {
   "articleId": "hc-cancel-upload",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Canceling an upload safely",
   "summary": "Stop the intended queued or active upload, check the other transfers, and confirm whether a complete file already exists in Files.",
   "category": "uploading",
   "articleSlug": "cancel-upload",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/stores/uploads.ts, apps/web/src/lib/upload-persistence.ts, apps/api/src/pages/api/upload/[sessionId].ts, apps/api/src/lib/upload/stale-multiparts.ts, and focused cancel, persistence, and stale-multipart tests. Screenshots use fictional transfers. Production cleanup timing was not measured.",
-  "related": ["hc-upload-states", "hc-upload-files", "hc-large-upload", "hc-failed-upload"],
-  "keywords": ["cancel upload", "stop upload", "Canceled", "upload queue", "partial upload", "completed file", "clear upload history"]
+  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/stores/uploads.ts, apps/web/src/lib/upload-persistence.ts, apps/api/src/pages/api/upload/[sessionId].ts, apps/api/src/lib/upload/stale-multiparts.ts, and focused cancel, persistence, and stale-multipart tests. Screenshots use fictional transfers. Production cleanup timing was not measured. Narrow idle-window correction checked 2026-10-23 against apps/api/src/lib/upload/stale-multiparts.ts and apps/api/src/lib/repo/repo-d1/sessions.ts: multipart sweep eligibility uses session updated_at activity, including part writes, refusals and completion claims, after a 24-hour idle window. The 10-minute never-started threshold and 7-day bucket lifecycle backstop are unchanged. Existing full-article review date and captures retain their original scope. No production cleanup or upload was run.",
+  "related": [
+    "hc-upload-states",
+    "hc-upload-files",
+    "hc-large-upload",
+    "hc-failed-upload"
+  ],
+  "keywords": [
+    "cancel upload",
+    "stop upload",
+    "Canceled",
+    "upload queue",
+    "partial upload",
+    "completed file",
+    "clear upload history"
+  ]
 }
 ---
 Cancel an individual **Queued** or **Uploading** row from the upload list at the bottom right. The X has the tooltip **Cancel**; right-clicking the row offers **Cancel upload**. Both apply immediately without a confirmation dialog, so verify the filename first.
@@ -67,7 +80,7 @@ The chosen active or queued attempt changes to **Canceled**, while unrelated tra
 - **Cancel** aborts every active byte-transfer request for the selected file, including concurrent multipart parts. Other queue rows have separate request sets and keep running.
 - A file that already shows **Done** is complete and cannot be undone through the transfer's Cancel action. Delete it from Files if removal is intended.
 - Do not use the presence or absence of a queue row as a storage inventory. Verify Files, versions and trash where relevant.
-- Incomplete multipart parts are not a completed cloud file and are cleaned separately. A session whose first part never arrived becomes stale after **10 minutes**. Once a multipart upload has begun, it becomes eligible for the application sweep after no part has landed for **24 hours**; the bucket's **7-day** lifecycle remains the cleanup backstop. These timings do not promise an immediate dashboard decrease.
+- Incomplete multipart parts are not a completed cloud file and are cleaned separately. A session whose first part never arrived becomes stale after **10 minutes**. Once a multipart session has begun, it becomes eligible for the application sweep after **24 hours** idle since its last activity; parts, refusals, and completion claims can update that activity time. The bucket's **7-day** lifecycle remains the cleanup backstop. These timings do not promise an immediate dashboard decrease.
 - Clearing queue history only changes the local display. It does not cancel an active transfer, delete a completed file or prove partial data has been reclaimed.
 - Cancel is irreversible for that queue attempt. If you still need the content, create a new upload after confirming that no complete copy or unintended new version already exists.
 

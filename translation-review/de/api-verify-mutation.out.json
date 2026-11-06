@@ -1,0 +1,61 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine API-Änderung vor dem nächsten Schritt prüfen",
+    "summary": "Prüfen Sie jeden API-Schreibzugriff anhand der Routen-Antwort und eines Abrufs der Nachbedingung. Nutzen Sie D1-Lesezeichen nur für die Reihenfolge D1-gestützter Leseanfragen.",
+    "verification": "Am 2026-10-15 lokal anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007} geprüft. Keine Produktionsänderungen ausgeführt.",
+    "keyword0": "API-Änderung prüfen",
+    "keyword1": "REST-API-Änderungen absichern",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Nachbedingung festlegen, Routenantwort behalten, D1-Lesezeichen nur für die Reihenfolge von D1-Lesezugriffen verwenden und den passenden Prüfabruf vergleichen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Prüfung einer API-Änderung vor dem nächsten Schritt.",
+    "body0": "Eine 2xx-Antwort belegt die Erfüllung des Routenvertrags. Ein passender Abruf belegt, dass der nächste Schritt den gewünschten Zustand sehen kann. Das von dosya gesetzte D1-Lesezeichen {keep00008} ordnet Lesezugriffe innerhalb der D1-Sitzung. Dateiinhalte können dagegen in einem Workspace-Objekt außerhalb dieser Reihenfolge liegen.",
+    "body2": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}Legen Sie die Nachbedingung fest, behalten Sie die Routenantwort, verwenden Sie das D1-Lesezeichen {keep00009} nur für D1-Reihenfolge und vergleichen Sie den passenden Prüfabruf. {keep00021}Screenshot in voller Größe öffnen{keep00022}.{keep00023}{keep00024}",
+    "body4": "## Vor dem Start",
+    "body6": "- Legen Sie die Nachbedingung vor der Änderung fest: genaue ID, Elternordner, Name, Löschzustand, Version oder Bytegröße.\n- Kennen Sie das Wiederholungsverhalten der Route. Der Einzelupload verwendet einen Idempotenzschlüssel. Ein bloßer Datei-DELETE kann beim zweiten Aufruf endgültig löschen.\n- Behalten Sie Status und Antwortinhalt als Aktionsbeleg. Behalten Sie ein vorhandenes {keep00010} für spätere D1-Leseanfragen.",
+    "body8": "## Schritte",
+    "body10": "1. Lesen Sie die Ressource und notieren Sie ID und Zustand. Verwerfen Sie eine veraltete lokale Annahme, bevor daraus eine Schreibanfrage wird.\n2. Senden Sie eine eng begrenzte Änderung. Verlangen Sie dokumentierten Status und Felder, etwa {keep00011} beim Verschieben/Umbenennen oder eine Upload-Dateiantwort.\n3. Erfassen Sie das gelieferte {keep00012}. Senden Sie es bei der nächsten Anfrage mit, damit die Reihenfolge innerhalb der D1-Sitzung erhalten bleibt. Es stellt keine speicherübergreifende Reihenfolge für ein Workspace-Objekt her.\n4. Prüfen Sie passend zur Änderung: dieselbe ID nach Verschieben/Umbenennen, Gelöscht-Liste nach Papierkorbverschieben oder die beim Upload gelieferte Datei-ID.\n5. Vergleichen Sie den Abruf mit der vorab festgelegten Nachbedingung. Eine leere alte Liste beweist nicht, dass das Element im gewünschten neuen Zustand existiert.\n6. Speichern Sie Änderungsantwort und geprüften Zustand vor der nächsten abhängigen Aktion. Ist die Prüfung nicht eindeutig, pausieren und untersuchen Sie, statt unsicher erneut zu schreiben.",
+    "body12": "{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine API-Änderung vor dem nächsten Schritt prüfen“. {keep00030}Screenshot in voller Größe öffnen{keep00031}.{keep00032}{keep00033}",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Antwort und passender Leseabruf stimmen bei Ressource und geschriebenem Zustand überein. Folgeautomatisierung startet erst bei sichtbarer aktionsspezifischer Nachbedingung. Ein D1-Lesezeichen hilft nur, wenn der Abruf D1 nutzt.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Änderung erfolgreich, Abruf wirkt veraltet.** Prüfen Sie dieselbe ID und denselben Workspace im Folgeabruf. Geben Sie das D1-Lesezeichen aus der Antwort bei D1-Leseabrufen weiter. Beurteilen Sie Workspace-Objektinhalte anhand der Routenantwort selbst.",
+    "body22": "**Antwort verloren.** Prüfen Sie erst den Zustand. Wiederholen Sie nur bei dokumentierter Routenidempotenz oder wenn die beobachtete Vorbedingung belegt, dass die erste Anfrage nichts geschrieben hat.",
+    "body24": "**Alte Stelle leer.** Prüfen Sie Ziel oder Gelöscht-Liste per ID. Das bloße Fehlen ist keine vollständige Nachbedingung.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Ordneraktionen verwenden]({keep00034})\n- [REST-API-Schnellstart]({keep00035})\n"
+  },
+  "terms": [
+    {
+      "en": "D1 bookmark",
+      "de": "D1-Lesezeichen",
+      "pos": "noun n",
+      "where": "Help: D1 session marker ordering subsequent D1-backed reads, not workspace-object content; distinct from book-reader bookmarks. Literal X-D1-Bookmark stays unchanged.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "alt7": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body2": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body6": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body10": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body16": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body24": {
+      "term": "The old location is the old parent listing position in this mutation workflow, not storage region or session geography."
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "title": {
+    "text": "Busque áudio do dosya pela tela do carro",
+    "changed": false
+  },
+  "summary": {
+    "text": "Use a busca de áudio no carro só pela Siri, entenda as regras de resultado único e diagnostique silêncio por ambiguidade, falta de resultados ou sessão encerrada.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Verificado localmente com base em apps/mobile/src/incar/search.ts, voice.ts, apps/mobile/src/player/queue.ts, controller.ts, apps/mobile/src/files/api.ts, apps/mobile/app.config.ts e apps/api/src/pages/api/search.ts em 2026-10-14. Siri e CarPlay em produção não foram acionados.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "buscar áudio no CarPlay",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "áudio no carro",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "ajuda do dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "armazenamento na nuvem",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "gerenciamento de arquivos",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Busca de áudio pela Siri: espaço de trabalho ativo, filtro de áudio, reprodução única e silêncio com resultados ambíguos.",
+    "changed": false
+  },
+  "alt9": {
+    "text": "Prévia no iPhone para confirmar o nome exato do áudio antes de uma consulta única pela Siri.",
+    "changed": false
+  },
+  "body0": {
+    "text": "O dosya não tem controle **Search** para digitar nem tela de busca no CarPlay. A busca pela Siri no carro só existe numa compilação iOS autorizada criada com `DOSYA_CARPLAY=1`. Compilações padrão omitem as pontes Siri e CarPlay enquanto a autorização CarPlay da Apple, que é restrita, estiver indisponível. Se habilitada, a intenção da Siri busca no espaço de trabalho ativo e toca só um áudio sem ambiguidade.",
+    "changed": true,
+    "why": "Usa referências naturais à tela, à autorização restrita e à intenção da Siri."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/carplay-search-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/carplay-search-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/carplay-search-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/carplay-search-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/carplay-search-workflow-map-2026-10-14.webp\" alt=\"Busca de áudio pela Siri: espaço de trabalho ativo, filtro de áudio, reprodução única e silêncio com resultados ambíguos.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Use uma consulta distinta para a busca retornar exatamente um áudio e nenhuma pasta correspondente antes de tocar. <a class=\"workflow-map-full\" href=\"/screenshots/carplay-search-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/carplay-search-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/carplay-search-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Regras de busca",
+    "changed": false
+  },
+  "body6": {
+    "text": "A ponte Siri nativa aceita consultas com o app aberto ou numa inicialização a frio. O dosya restaura a sessão salva antes de ler o espaço de trabalho ativo.",
+    "changed": false
+  },
+  "body8": {
+    "text": "A busca exige a permissão `access_files` da função e retorna até 50 arquivos e 50 pastas na primeira página padrão. O dosya mantém pastas correspondentes, mas filtra arquivos para áudio reconhecido. Só tenta tocar se houver exatamente um áudio e nenhuma pasta, numa fila de uma faixa chamada **Resultados**.",
+    "changed": false
+  },
+  "body10": {
+    "text": "Resultados com vários áudios, um áudio e uma pasta ou pastas sem áudio são ambíguos. Nenhuma pasta e nenhum áudio significam ausência de resultado. O app não oferece lista alternativa nem anúncio. Nos dois casos, a reprodução fica como estava. Não há segunda página nesse caminho Siri. Resultados após os primeiros 50 arquivos ou 50 pastas não afetam a decisão.",
+    "changed": true,
+    "why": "Identifica os resultados e os dois casos sem confundir o componente de software com a pessoa que ouve."
+  },
+  "body12": {
+    "text": "O único áudio também precisa estar desbloqueado. A busca pode retornar um arquivo com `lock_mode` definido, e o resolvedor de voz ainda relata internamente `played`. O player remove a faixa bloqueada, mantém a reprodução e mostra **Arquivo não reproduzível.** no iPhone.",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body16": {
+    "text": "1. Entre na sua conta no iPhone, escolha o espaço de trabalho desejado e use uma função com permissão `access_files`.\n2. Escolha um trecho distinto do nome de um áudio desbloqueado que não seja também nome de pasta.\n3. Com o carro estacionado, acione a intenção de áudio do dosya na Siri e fale esse trecho.\n4. Aguarde o resultado único tocar.\n5. Compare Now Playing com o nome esperado.\n6. Se ficar em silêncio, ajuste a frase depois ou navegue por pastas, sem interagir ao dirigir.",
+    "changed": true,
+    "why": "Esclarece a ação de entrar na conta pelo iPhone."
+  },
+  "body18": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/preview-supported-image-2026-10-12.webp\"><img src=\"/screenshots/preview-supported-image-2026-10-12.webp\" alt=\"Prévia no iPhone para confirmar o nome exato do áudio antes de uma consulta única pela Siri.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Confira nome e pasta no iPhone para os termos falados não coincidirem com outro resultado na nuvem. <a href=\"/screenshots/preview-supported-image-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body20": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body22": {
+    "text": "Um áudio desbloqueado sem pasta correspondente inicia numa fila individual. A busca não altera nenhum item.",
+    "changed": false
+  },
+  "body24": {
+    "text": "Sessão ausente, consulta vazia, espaço de trabalho ausente, falha da API, ambiguidade ou nenhum resultado mantêm a reprodução como estava. Erros ficam no registro do iPhone, sem alerta CarPlay.",
+    "changed": true,
+    "why": "Usa uma lista paralela de condições e descreve naturalmente a reprodução preservada."
+  },
+  "body26": {
+    "text": "## Solução de problemas",
+    "changed": false
+  },
+  "body28": {
+    "text": "- **Não há botão Search.** Use a Siri. Não há busca digitada no carro.\n- **Um título preciso não faz nada.** Procure uma pasta correspondente, outro nome de áudio ou resultado após os primeiros 50.\n- **O iPhone mostra Arquivo não reproduzível.** O único áudio está bloqueado. Desbloqueie-o em Arquivos antes de repetir a consulta.\n- **A função não tem resultados.** Peça `access_files` ao administrador ou use uma função que já tenha a permissão.\n- **Busca no espaço errado.** Mude antes o espaço de trabalho ativo no iPhone.\n- **A inicialização a frio fica em silêncio.** Restaure a sessão e tente com o carro estacionado.\n- **Um PDF corresponde às palavras.** Arquivos sem áudio são filtrados.",
+    "changed": true,
+    "why": "Completa a referência à pasta e explicita o arquivo a desbloquear."
+  },
+  "body30": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body32": {
+    "text": "- [Controles de prévia de mídia](/files/media-preview-controls)\n- [Navegue pelos arquivos no celular](/files/mobile-browse-files)\n",
+    "changed": false
+  }
+}

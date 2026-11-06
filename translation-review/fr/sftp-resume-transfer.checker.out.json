@@ -1,0 +1,92 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Reprenez un transfert SFTP interrompu",
+    "summary": "Reprenez par décalage les téléchargements SFTP de fichiers inchangés. Redémarrez les importations à l’octet zéro pour éviter un début manquant et vérifiez tous les octets.",
+    "verification": "Revu le 14/10/2026 sur ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧ ; ⟦M⟧ ; ⟦N⟧ ; ⟦O⟧ ; ⟦P⟧ ; ⟦Q⟧ ; ⟦R⟧ ; ⟦S⟧ ; ⟦T⟧ ; ⟦U⟧ ; ⟦V⟧ ; ⟦W⟧ ; ⟦X⟧ ; ⟦Y⟧ ; ⟦Z⟧ ; ⟦AA⟧ ; ⟦AB⟧. Comptabilisation du trafic sortant à la taille source entière lors de l’autorisation examinée avec getFileDownloadUrl/openRangeReader dans ⟦AC⟧. Reprise de téléchargement par décalage déduite de READ, absence de reprise d’importation déduite de l’ouverture en écriture vide et de l’assemblage CLOSE. Le schéma remplace un ancien visuel trompeur. Aucun test de transfert en production. Références officielles : https://man.openbsd.org/sftp.1 ; https://man.openbsd.org/ssh_config.5. Correction ciblée vérifiée le 23/10/2026 sur ⟦AD⟧, ⟦AE⟧, ⟦AF⟧, ⟦AG⟧ et ⟦AH⟧. Durées de cache SFTP distinguées de la propagation des caches d’autorisation API. Latence configurable de liste et remplacement de version précisés si applicable. Date de revue complète et captures gardent leur portée initiale. Aucune action en production. Correction ciblée des commandes vérifiée le 23/10/2026 sur fichiers locaux temporaires : shasum -a 256 affiche des empreintes différentes pour des entrées différentes et renvoie exit0 sans comparer leur égalité. Les instructions macOS et PowerShell exigent désormais explicitement de comparer les empreintes affichées. Date de revue complète et captures gardent leur portée initiale. Aucun transfert en production.",
+    "keyword0": "reprise de transfert SFTP",
+    "keyword1": "opérations du client SFTP",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration au stockage cloud",
+    "alt7": "Décision après interruption SFTP : distinguer téléchargement et importation, vérifier le début inchangé, reprendre la copie locale avec reget et comparer tous les octets.",
+    "body0": "**Ne reprenez un téléchargement que si le fichier local partiel est le début inchangé du fichier distant actuel. Redémarrez une importation à l’octet zéro.** SFTP dosya accepte les lectures par décalage, mais chaque OPEN en écriture commence avec un tampon vide. L’option Resume d’importation ne peut pas reconstruire de manière fiable le début existant.",
+    "body2": "Cette différence compte même si le client propose ⟦BN⟧ et ⟦BO⟧. Une capacité générale du client SFTP ne prouve pas que le serveur de stockage connecté la prend en charge.",
+    "body4": "⟦AY⟧⟦AZ⟧⟦BA⟧⟦BB⟧⟦BC⟧⟦BD⟧⟦BE⟧⟦BF⟧La reprise de téléchargement exige des octets sources inchangés. La récupération d’importation renvoie l’original complet depuis le décalage zéro. ⟦BG⟧Ouvrir la capture en taille réelle⟦BH⟧.⟦BI⟧⟦BJ⟧",
+    "body6": "## Décidez si vous pouvez reprendre",
+    "body8": "| Sens interrompu | Récupération sûre |\n| --- | --- |\n| Téléchargement de dosya vers l’ordinateur | Utilisez un client lisant par décalage, tel OpenSSH ⟦AK⟧, seulement si le fichier distant et le début local sont inchangés. |\n| Importation de l’ordinateur vers dosya | Désactivez Resume/Append et renvoyez tout l’original, idéalement sous un nom unique de test/récupération. |\n| Sens du transfert ou identité de la copie partielle incertains | Gardez une copie du fichier partiel local et recommencez vers un autre chemin. |",
+    "body10": "Pour reprendre un téléchargement, le client commence normalement la lecture à la longueur du fichier local partiel. Le serveur accepte READ avec un décalage en octets et renvoie EOF quand ce décalage atteint la taille distante. Il ne compare pas les octets partiels au début distant et ne négocie pas d’instantané verrouillé entre sessions déconnectées. Des noms ou des tailles identiques ne prouvent pas un contenu inchangé.",
+    "body12": "## Étapes : reprenez un téléchargement inchangé avec OpenSSH",
+    "body14": "1. Gardez le fichier interrompu à son chemin local actuel. Confirmez l’espace de travail, le dossier distant et le nom dont il provient. Ne renommez pas un autre fichier pour le faire passer pour cette copie partielle.\n2. Reconnectez-vous avec l’adresse e-mail, la clé API et la clé d’hôte SSH fiable :\n⟦AI⟧",
+    "body16": "3. À l’invite, entrez dans le même espace de travail/dossier distant. Comparez le résultat de ⟦AL⟧ au transfert initial : une source plus petite, une version changée ou un autre fichier exigent un nouveau téléchargement. Si un membre ou une intégration a pu le remplacer, utilisez plutôt ⟦AM⟧ vers un nouveau chemin local.\n4. Pour une source inchangée et sa véritable copie partielle, lancez :\n⟦AJ⟧",
+    "body18": "Remplacez les deux noms par vos chemins. Le [manuel sftp d’OpenSSH](⟦BK⟧) décrit ⟦AN⟧ comme reprise de téléchargement et avertit qu’un contenu existant modifié peut corrompre le résultat. Vérifiez cette commande dans le manuel du client installé. Ne la remplacez pas par ⟦AO⟧, qui reprend une importation.\n5. Après la fin, comparez le nombre total d’octets et l’empreinte SHA-256 complète à ceux d’un original fiable ou d’une référence téléchargée indépendamment. Une reprise peut atteindre la taille voulue avec un début incorrect.",
+    "body20": "Sur macOS, lancez ⟦AP⟧ pour afficher les deux empreintes, puis comparez vous-même les valeurs hexadécimales. La commande ne vérifie pas leur égalité. Sous Windows PowerShell, utilisez ⟦AQ⟧ pour chaque copie locale et comparez les valeurs affichées. Des SHA-256 identiques confirment l’égalité de tous les octets, contrairement aux noms de fichiers.",
+    "body22": "## Résultat attendu",
+    "body24": "Le téléchargement repris a tous les octets et le SHA-256 de l’original. L’importation redémarrée apparaît comme fichier cloud complet après une fermeture finale réussie, sans dépendre d’un ancien fichier partiel côté serveur.",
+    "body26": "## Test de reprise de téléchargement sans risque",
+    "body28": "Utilisez un échantillon distant temporaire dont vous avez l’original local, avec un nouveau nom et sans modification simultanée. Évitez les fichiers sensibles ou irremplaçables. Téléchargez vers ⟦AR⟧, interrompez après réception d’octets et gardez la copie locale partielle. Reconnectez-vous à la même source et utilisez ⟦AS⟧ vers ce chemin partiel exact.",
+    "body30": "Comparez la taille de la source distante, la taille locale finale et l’empreinte SHA-256 aux valeurs de l’original. Si le client a retiré la copie partielle ou terminé avant interruption, rien ne peut être repris. Répétez seulement avec un échantillon sans risque assez gros. Ce test valide le téléchargement de ce client, sans affirmer une reprise d’importation en production. Aucun test réel du protocole n’a été fait pour ce guide.",
+    "body32": "## Récupérez une importation interrompue",
+    "body34": "La passerelle collecte les blocs par connexion et commence la validation d’importation dosya à ⟦BP⟧. Avant cela, elle n’expose pas les blocs comme fichier distant partiel persistant. Une perte avant CLOSE ne laisse donc aucun début enregistré à reprendre. Pendant ou après CLOSE, le service peut avoir déjà validé : examinez ⟦BQ⟧, la taille et les octets téléchargés avant de conclure à un échec.",
+    "body36": "Chaque OPEN en écriture repart de blocs vides, même si le nom existe. Les indicateurs d’ajout, de troncature ou de création exclusive ne garantissent ni la conservation des octets antérieurs ni la protection contre les collisions. Pour de petits fichiers, les plages non envoyées peuvent devenir des octets nuls à l’assemblage. L’assemblage multipart des fichiers plus gros refuse les plages non contiguës. Une reprise par décalage seul peut donc échouer ou remplacer un fichier par un contenu corrompu. Évitez ⟦BR⟧, **Append**, ⟦AT⟧, ⟦AU⟧ et la reprise automatique d’importation du client.",
+    "body38": "Gardez l’original local complet. Choisissez un nouveau nom de destination, reconnectez-vous et utilisez un ⟦AV⟧ ordinaire envoyant tout le fichier depuis zéro. Attendez la fermeture, puis téléchargez la copie cloud dans un autre chemin local et comparez tous les octets ou l’empreinte. Organisez ou remplacez volontairement la destination seulement après vérification.",
+    "body40": "Si le nom cloud existe, l’importation entière ordinaire utilise le remplacement avec versions dosya. Les anciennes versions ont une conservation limitée : 10 par défaut et nettoyage des anciennes versions des propriétaires au forfait gratuit après sept jours. Écraser ne garantit pas une sauvegarde indéfinie. ⟦AW⟧/⟦AX⟧ mettent le contenu cloud à la corbeille si cette action est autorisée et révoquent les liens de partage associés. Ne retirez pas un original distant fiable pour faciliter la reprise. La purge détruit irréversiblement le contenu stocké.",
+    "body42": "## Limites, délais et erreurs",
+    "body44": "La passerelle SFTP fournie autorise les importations jusqu’à **352 Mio**, mais le stockage disponible, les règles de taille/type de l’espace de travail ou les limites explicites de clé/rôle peuvent imposer une limite plus stricte. Envoyer seulement la fin ne contourne pas le plafond : le décalage maximal écrit compte. Les téléchargements lisent par décalage et, dès 64 Mio, par plages bornées plutôt que tout le fichier d’un coup. Reprendre peut réduire les octets retransmis au client local, mais chaque autorisation de téléchargement nouvelle ou renouvelée est comptée à la taille source entière. Rouvrir un téléchargement demande une nouvelle autorisation. Actualiser une URL de plage expirée peut en demander une autre. La reprise ne garantit donc pas que le quota de trafic sortant ne débite que la fin restante.",
+    "body46": "Une pause à la fermeture finale est attendue : le transfert vers le stockage cloud commence alors. Ce n’est pas un fichier partiel SFTP persistant en attente de Resume. Attendez une réussite ou un échec explicite, puis inspectez la destination. Aucun délai de fin n’est garanti.",
+    "body48": "| Erreur ou résultat suspect | Action suivante |\n| --- | --- |\n| ⟦BS⟧ / ⟦BT⟧ | Revérifiez l’espace de travail et le chemin distants. Cherchez si la source a été déplacée ou retirée. |\n| ⟦BU⟧ ou ⟦BV⟧ | Reconnectez-vous avec un nouveau descripteur de téléchargement. Un descripteur déconnecté est inutilisable. |\n| ⟦BW⟧ | Envoyez le fichier complet par un autre outil adapté. Réessayer par décalage ne relève pas le plafond. |\n| ⟦BX⟧ | Recommencez l’importation depuis zéro. Le client a laissé une plage manquante. |\n| ⟦BY⟧ | Examinez le statut API, les règles et Fichiers. Un pourcentage n’est pas une preuve de validation. |\n| Bonne taille mais autre empreinte | Gardez la copie suspecte, puis téléchargez tout le fichier d’une source confirmée dans un nouveau chemin. |",
+    "body50": "Le cache SFTP de connexion ou de rôle concerné peut garder une décision jusqu’à 60 secondes. L’autorisation API a ses propres caches : ce délai ne garantit pas la propagation complète de la révocation. Vérifiez la nouvelle limite d’accès après propagation. Les droits sont revérifiés à la fermeture d’importation : une destination révoquée peut refuser la validation après acceptation des octets. Corrigez l’accès ou la limitation avant de recommencer et utilisez une clé SFTP dédiée sans ancrage de dossier ni restriction d’IP.",
+    "body52": "## Guides associés",
+    "body54": "- [Connexion SFTP, confiance et identifiants](⟦BL⟧)\n- [Versions de fichiers et récupération](⟦BM⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "byte désigne les octets en prose."
+    },
+    "alt7": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body0": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body4": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body10": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body18": {
+      "term": "byte désigne les octets en prose. support signifie la prise en charge de commande."
+    },
+    "body20": {
+      "term": "byte désigne les octets en prose. matching désigne l’égalité, pas une occurrence."
+    },
+    "body24": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body28": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body34": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body36": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body38": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body44": {
+      "term": "byte désigne les octets en prose. allowance désigne le quota de trafic sortant, pas le quota d’importation distante."
+    },
+    "body50": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body2": {
+      "term": "support signifie la prise en charge d’une capacité, pas l’assistance."
+    },
+    "body48": {
+      "term": "receipt désigne la preuve de validation, pas un reçu de facturation."
+    }
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-batch-delete-files",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Delete multiple items together",
   "summary": "Delete many Dosya files and folders safely, understand chunk limits, locked-item refusals and partial results, then verify each item in Deleted.",
   "category": "files",
   "articleSlug": "batch-delete-files",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Reviewed locally against apps/web/src/pages/files.tsx, apps/web/src/lib/bulk-run.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, and apps/desktop/src/renderer/pages/FileBrowserPage.tsx. Production behavior was not tested during this documentation update.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Reviewed locally against apps/web/src/pages/files.tsx, apps/web/src/lib/bulk-run.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts and its unit tests, and apps/desktop/src/renderer/pages/FileBrowserPage.tsx. The daily trash sweep uses the workspace owner’s effective plan for 7-day Free/30-day other retention; production behavior was not tested during this documentation update.",
   "related": [
     "hc-organize-files",
     "hc-move-rename"
@@ -48,7 +48,7 @@ A normal batch delete is recoverable: it moves selected files and complete folde
 
 ## Expected result
 
-Successful rows leave the live listing and remain recoverable. File and folder share links are revoked during trashing. Storage usage does not fall, and deleted data has no automatic expiry job. A later **Delete permanently** action removes bytes and cannot be undone.
+Successful rows leave the live listing and remain recoverable for the trash-retention window set by the workspace owner’s effective plan: 7 days on Free or 30 days on other plans. A daily cleanup job permanently removes eligible deleted data after that window, although a backlog can delay an individual item. Until purge, the bytes continue counting against workspace storage. File and folder share links are revoked during trashing. You can choose **Delete permanently** sooner; that separate action removes bytes and cannot be undone.
 
 ## Troubleshooting
 

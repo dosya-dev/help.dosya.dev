@@ -1,0 +1,87 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The older limits guide describes file count as completed files only and calls invitation-address attribution verified.",
+  "entries": [
+    {
+      "keys": [
+        "body8",
+        "body18",
+        "body40",
+        "body50"
+      ],
+      "sourceClaim": "Max files is the total completed-file count across uploaders.",
+      "currentImplementation": "Multipart initialization reserves upload_count atomically before bytes finish. Max-files accounting includes completed uploads and active reserved slots; visible completed rows can be smaller. The newer manage-file-request guide describes this correctly.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/upload-request/[token]/multipart/init.ts",
+          "symbol": "reserveUploadSlot before upload session creation"
+        },
+        {
+          "file": "apps/help/src/content/articles/manage-file-request.md",
+          "symbol": "completed submissions plus in-progress reserved slots"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "body24"
+      ],
+      "sourceClaim": "Uploader folders may use a verified invitation address.",
+      "currentImplementation": "A valid recipient URL attributes uploads to an invited address but does not prove inbox control. File-request invitations do not use the sharing-link one-time inbox-code ceremony.",
+      "evidence": [
+        {
+          "file": "apps/help/src/content/articles/request-password.md",
+          "symbol": "Recipient token attribution is not verified identity"
+        },
+        {
+          "file": "apps/api/src/pages/api/upload-request/[token]/unlock.ts",
+          "symbol": "Recipient email is resolved by req.id and recipient token; no inbox challenge."
+        },
+        {
+          "file": "apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts",
+          "symbol": "Server-verified refers to resolving a stored recipient token, not proof of the human holding the device."
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales to include reserved in-progress slots and distinguish valid recipient-token attribution from verified email identity. German remains faithful and unpublished.",
+  "affectedArticles": [
+    {
+      "article": "request-limits",
+      "keys": [
+        "body8",
+        "body18",
+        "body24",
+        "body40",
+        "body50"
+      ]
+    },
+    {
+      "article": "request-destination-folder",
+      "keys": [
+        "body22"
+      ],
+      "reason": "Verified recipient identity wording needs qualification as server-resolved recipient-token attribution rather than proof of inbox control."
+    },
+    {
+      "article": "request-remove-recipient",
+      "keys": [
+        "body28"
+      ],
+      "reason": "Former token no longer supplies verified recipient identity wording needs the same attribution versus inbox-control qualification."
+    },
+    {
+      "article": "request-review-uploads",
+      "keys": [
+        "alt8",
+        "body14",
+        "body16",
+        "body20",
+        "body38",
+        "body40"
+      ],
+      "reason": "Verified/authenticated recipient identity wording needs the existing qualification: the server resolves a stored token to an address, which does not prove control of the inbox or the human identity."
+    }
+  ]
+}

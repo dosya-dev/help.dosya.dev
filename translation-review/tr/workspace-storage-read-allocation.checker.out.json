@@ -1,0 +1,80 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Çalışma alanı depolama dağılımını okuyun",
+    "summary": "Dolu, toplam ve boş alanı okuyun. Üst sınırı hesapta kalan alandan ayırın ve dağılımı ayrılmış kapasite olarak değerlendirmeyin.",
+    "verification": "2026-10-14 tarihinde ⟦A⟧, pages/api/workspaces/index.ts, workspaces/[id]/index.ts, workspaces/[id]/upload-limits.ts, ⟦B⟧ ve depolama görünümü testleriyle yerel olarak doğrulandı. Üretime istek yapılmadı.",
+    "keyword0": "çalışma alanı depolama dağılımını okuma",
+    "keyword1": "Çalışma alanı depolama kontrolleri",
+    "keyword2": "çalışma alanı depolama kotası",
+    "keyword3": "ekip bulut depolaması",
+    "alt7": "Kullanılan baytları, görünen toplamı, geçerli boş alanı ve sahibin ortak hesap boşluğunu ayıran depolama okuma akışı.",
+    "alt8": "Çalışma alanı kullanımını sahibin hesap genelinde kalan depolama hakkından ayıran dosya.dev depolama dökümü.",
+    "body0": "Çalışma alanı değiştirici, her alana gerçekte ne kadar depolamanın sığabileceğini özetler. ⟦Y⟧, ⟦Z⟧ ve ⟦AA⟧ değerlerini birlikte okuyun. Alan sınırı ve sahibin hesap havuzu aynı anda uygulanır.",
+    "body2": "Sınır, bayt ayırmaz. ⟦AB⟧, alanda sınırdan kalan miktarla sahibin hesap genelinde kalan depolama hakkından küçük olanıdır. Bu nedenle alan değişmese bile aynı sahibin diğer alanları bu değeri azaltabilir.",
+    "body6": "## Değerlerin hesaplanması",
+    "body8": "| Alan | Hesaplama |\n| --- | --- |\n| ⟦AC⟧ | Bu alana yazılan, negatif olmayan baytlar. Çöp kutusu içeriği kalıcı olarak boşaltılana kadar sayılır. |\n| ⟦AD⟧ | Ayarlanmışsa bayt cinsinden açık alan sınırı. Yoksa sahibin geçerli hesap depolama hakkı. |\n| ⟦AE⟧ | ⟦C⟧. |\n| **sınır** | ⟦AF⟧ × 1.073.741.824 bayt. Alan sınırsızsa yoktur. |\n| **hesap kullanımı** | Aynı hesabın sahibi olduğu her alanın kullanılan depolama sayaçları toplamı. |",
+    "body10": "Arayüz ikili birimleri biçimlendirir: 1 MB = 1.048.576 bayt, 1 GB = 1.073.741.824 bayt, 1 TB = 1.099.511.627.776 bayt. En az 1 GB olan değerler gösterimde yuvarlanır. Dar bir sınırı denerken kesin bayt boyutlarını kullanın.",
+    "body12": "## Adımlar",
+    "body14": "1. Çalışma alanı değiştiriciyi açıp hedef alanı adından ve simgesinden bulun.\n2. **Boş alan: … / …** satırını not edin. İlk değer geçerli boş alan, ikincisi yukarıda açıklanan alan toplamıdır.\n3. Rolünüzde ⟦AH⟧ varsa o alana geçip ⟦AG⟧ bölümünü açın.\n4. ⟦AI⟧ değerini okuyun. Ayarın boş bırakılması, toplamın sahibin depolama hakkına uyduğunu gösterir. Sıfır bayt anlamına gelmez.\n5. **Alan sınırında kalan boşluğu**, sahibin hesap genelinde kalan sınırıyla karşılaştırın. Küçük miktar, değiştiricideki geçerli boş alanı açıklar.\n6. Bir yükleyici alan düzeyinde boşluk olmasına rağmen engelleniyorsa ⟦AJ⟧ değerini kontrol edin. Bu ayrı kural, üyenin mevcut baytlarını ve gelen dosyayı ölçer.\n7. Otomasyonda veya özel istemcide alanın yükleme sınırları yanıtını okuyun. Kota önbelleği 60 saniyeye kadar eski olabileceğinden ⟦D⟧ değerini ipucu sayın. Son ölçülen bayt kararını yükleme sunucusu verir.",
+    "body18": "## Örnekler",
+    "body20": "Bir hesabın toplamı 100 GB, sahibi olduğu alanlarda kullanımı 80 GB olsun. A alanının sınırı 50 GB, kullanımı 20 GB. Alanda sınırdan 30 GB, hesapta ise 20 GB kalır. Bu nedenle A alanı 20 GB boş gösterir.",
+    "body22": "Bir hesabın toplamı 500 GB, kullanımı 100 GB olsun. B alanının sınırı 25 GB, kullanımı 24 GB. Hesapta 400 GB boşluk vardır ama alanda yalnızca 1 GB kalır. Görünen boş değer 1 GB olur.",
+    "body24": "5 GB dosyayı çöp kutusuna taşımak kullanım sayacını hemen değiştirmez. Bu içeriği kalıcı olarak boşaltmak alan açar. Aynı hesabın sahibi olduğu başka alana taşımak iki alanın sayaçlarını değiştirebilir, ama hesap genelindeki kullanımı azaltmaz.",
+    "body26": "## Beklenmeyen değerleri açıklayın",
+    "body28": "**Çalışma alanı boş görünüyor ama boş yeri az.** Aynı hesabın sahibi olduğu başka bir alan ortak depolama hakkını tüketiyordur. Sahip olunan alanların kullanımını görmek için hesapta Çalışma alanı genel bakışını açın.",
+    "body30": "**Toplam, plandan küçük yuvarlak bir sayıya eşit.** Açık bir ⟦AK⟧ etkindir. Yalnızca ⟦AL⟧ ve ⟦AM⟧ izinleri olan biri değiştirebilir.",
+    "body32": "**Boş yer varken yükleyici sınıra ulaştı.** ⟦AN⟧, ⟦AO⟧, uzantı kuralları ve erişim bilgisine özgü sınırları inceleyin. Depolama değeri yalnızca hesap ve alanın toplam kapasitesini kapsar.",
+    "body34": "**Değer son aktarıma henüz yetişmedi.** İşlem sonuçlandıktan sonra yenileyin. Ön kontroldeki kalan baytlar 60 saniyelik önbellek kadar gecikebilir. Tamamlama kontrolü ise kaydetmeden önce gerçek baytları ölçer.",
+    "body36": "## Beklenen sonuç",
+    "body38": "Not edilen boş değer, geçerli kalan miktarlardan küçüğüne eşittir ve negatif olmaz. Ayarları değiştirmeden önce yüklemeyi alan sınırının mı, sahibin ortak havuzunun mu yoksa ayrı üye veya dosya kuralının mı sınırladığını açıklayabilirsiniz.",
+    "body40": "## İlgili kılavuzlar",
+    "body42": "- [Depolama dağılımını inceleme](⟦W⟧)\n- [Depolama kullanımını anlama](⟦X⟧)\n",
+    "body4": "⟦E⟧⟦F⟧⟦G⟧⟦H⟧⟦I⟧Yüklenebilir alan için değiştiricideki **Boş alan: … / …** satırını okuyun. Toplamın alan sınırından gelip gelmediğini Üst sınırlar bölümünde inceleyin. ⟦J⟧Tam boy ekran görüntüsünü aç⟦K⟧.⟦L⟧⟦M⟧",
+    "body16": "⟦N⟧⟦O⟧⟦P⟧⟦Q⟧⟦R⟧Hesapta kalan alan, sahibi olunan tüm çalışma alanları arasında ortaktır. Alan sınırı ise yalnızca seçili çalışma alanına yazmaları sınırlar. ⟦S⟧Tam boy ekran görüntüsünü aç⟦T⟧.⟦U⟧⟦V⟧"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Alan is workspace; distribution versus reserved capacity and effective free space remain explicit."
+    },
+    "verification": {
+      "term": "upload, [id] and storage-view occur in immutable source/test identifiers; Turkish prose describes the source check."
+    },
+    "alt7": {
+      "term": "Alan is the established workspace and account-wide owner headroom remains distinct."
+    },
+    "body2": {
+      "term": "Alan is workspace; smaller-of-two free-space calculation is fully preserved."
+    },
+    "body4": {
+      "term": "The actual switcher label Boş alan is used. Üst sınırlar is the actual catalog section."
+    },
+    "body8": {
+      "term": "Alan is workspace. Integer dots group the exact binary byte count.",
+      "decimal": "Dots are Turkish thousands separators in an exact integer byte count, not decimal fractions."
+    },
+    "body20": {
+      "term": "A alanı is the example workspace A; all 100/80/50/20/30/20 GB values remain unchanged."
+    },
+    "body22": {
+      "term": "B alanı is the example workspace B; account and cap headroom remain distinct."
+    },
+    "body24": {
+      "term": "Alan is workspace; depolama is the established storage noun; permanent deletion still releases bytes."
+    },
+    "body32": {
+      "term": "Alan is workspace, with account/workspace total limits distinct from member and file rules."
+    },
+    "body38": {
+      "term": "Alan is workspace. Never-negative means negatif olmaz, not an unlimited expiry value."
+    },
+    "body42": {
+      "term": "Depolama dağılımı and depolama kullanımı are natural guide-link nouns."
+    },
+    "body10": {
+      "decimal": "Dots are Turkish thousands separators in an exact integer byte count, not decimal fractions."
+    }
+  },
+  "generator": "native-agent"
+}

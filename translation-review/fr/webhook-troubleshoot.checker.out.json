@@ -1,0 +1,59 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Dépanner les envois de webhook dosya en échec",
+    "summary": "Diagnostiquez l’accès aux webhooks, les signatures, délais dépassés, réponses HTTP, reprises, désactivations automatiques, doublons, renvois et renouvellements de secret.",
+    "verification": "Sources examinées le 2026-10-14 dans ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧, ⟦E⟧, ⟦F⟧, ⟦G⟧, ⟦H⟧. Aucun récepteur externe contacté. Preuves du dépôt local uniquement. Aucune requête de production effectuée.",
+    "keyword0": "échec webhook dosya",
+    "keyword1": "X-Dosya-Signature incorrecte",
+    "keyword2": "délai dépassé et reprise webhook",
+    "keyword3": "webhook désactivé automatiquement",
+    "alt7": "Parcours de dépannage webhook : examiner la ligne d’envoi, retrouver les journaux par ID d’envoi, vérifier le HMAC du corps brut, corriger la réponse, puis renvoyer une fois.",
+    "alt8": "Page Zapier de dosya distinguant l’automatisation gérée par Zapier d’un point de terminaison webhook personnalisé et de son journal Deliveries.",
+    "body0": "Utilisez le tableau ⟦AW⟧ du point et le journal du récepteur pour le même envoi. Le tableau indique l’événement, la date de création, le statut, la réponse, les tentatives et la prochaine reprise. Le récepteur doit consigner les ID non secrets d’événement et d’envoi. Ne désactivez jamais la vérification sur un point de production pour diagnostiquer un échec de signature.",
+    "body2": "⟦Y⟧⟦Z⟧⟦AA⟧⟦AB⟧⟦AC⟧⟦AD⟧⟦AE⟧⟦AF⟧Conservez un envoi en échec pendant la réparation du récepteur. Ne le renvoyez que lorsque celui-ci peut authentifier et accepter durablement l’événement. ⟦AG⟧Voir la capture en taille réelle⟦AH⟧.⟦AI⟧⟦AJ⟧",
+    "body4": "## Étapes",
+    "body6": "1. Ouvrez ⟦AX⟧ dans l’espace de travail qui possède le point de terminaison.\n2. Vérifiez que la carte affiche ⟦AY⟧ et inclut l’événement voulu : ⟦I⟧, ⟦J⟧ ou ⟦K⟧.\n3. Dépliez ⟦AZ⟧, ouvrez la ligne en échec et relevez le type d’événement, les ID d’envoi et d’événement, le statut de réponse, les tentatives, la prochaine reprise, l’erreur et l’extrait de réponse expurgé.\n4. Comparez l’heure de tentative aux journaux du récepteur et de la périphérie ou du proxy. L’absence de requête entrante oriente vers la validation URL/DNS/SSRF, la connexion ou un proxy en amont. Une requête reçue puis rejetée oriente vers la vérification ou le traitement du récepteur.",
+    "body8": "Administrer les webhooks exige d’être membre de l’espace de travail avec **manage_settings**. Les rôles intégrés de propriétaire et d’administrateur conviennent. Si la commande Webhooks manque ou si un 403 ⟦BI⟧ apparaît, corrigez le rôle. Renouveler une clé n’élargit pas ce droit du membre.",
+    "body10": "## Repérez où l’échec se produit côté récepteur",
+    "body12": "| Symptôme | Correction |\n| --- | --- |\n| Créer ou modifier l’URL renvoie **Endpoint URL not allowed: …** | Utilisez un récepteur HTTPS public. Localhost, les réseaux privés et les cibles DNS/adresse interdites sont rejetés à l’enregistrement et à l’envoi. |\n| Aucun POST reçu | Vérifiez l’URL enregistrée, le DNS public, TLS, le routage du proxy, le pare-feu et l’état Actif du point. Cherchez une erreur de validation d’URL dans l’envoi. |\n| Réponse 3xx du récepteur | Configurez l’URL HTTPS finale stable. dosya suit au plus une redirection autorisée. Une seconde est un échec. |\n| Délai d’envoi dépassé | Accusez réception après authentification et mise en file durable. Le récepteur a 10 secondes. Exécutez les tâches longues de façon asynchrone. |\n| Réponse 4xx/5xx | Consultez les journaux pour ⟦L⟧, corrigez cette route et ne renvoyez un 2xx qu’après acceptation. Tout non-2xx est un échec. |\n| Signature incorrecte | Vérifiez les octets intacts avec le secret ⟦M⟧ actuel du point. N’analysez ni ne reformatez le JSON avant le calcul HMAC. |\n| Le point affiche ⟦BA⟧ | Réparez et testez le récepteur, puis choisissez ⟦BB⟧. La réactivation efface le compteur d’échecs consécutifs sans réparer les anciens traitements échoués. |\n| Événement traité deux fois | Dédupliquez selon ⟦N⟧ de l’enveloppe. Les reprises gardent cet ID d’événement. Un renvoi manuel crée une ligne d’envoi pour le même événement et la même charge utile. |",
+    "body14": "dosya signe ⟦O⟧ avec HMAC-SHA256. L’en-tête est ⟦P⟧. Comparez l’empreinte en temps constant et rejetez les horodatages à plus de 300 secondes de l’horloge du récepteur. Consignez aussi ⟦Q⟧, ⟦R⟧ et ⟦S⟧. Aucun de ces en-têtes ne remplace la vérification de signature.",
+    "body16": "Si ⟦BC⟧ a été utilisé, l’ancien secret a cessé de fonctionner immédiatement. Mettez le récepteur à jour avec la valeur révélée : les deux secrets ne restent jamais actifs ensemble. Une valeur perdue exige un nouveau renouvellement. Excluez les signatures et secrets des journaux de requêtes.",
+    "body18": "## Comprenez les délais de reprise",
+    "body20": "Un envoi a six tentatives au total : la première immédiatement, puis après échec à 30 secondes, 2 minutes, 10 minutes, 1 heure et 6 heures. La planification et le réseau peuvent ajouter du retard. Après le sixième échec, l’envoi reste en échec.",
+    "body22": "Quinze tentatives échouées consécutives, tous événements confondus, désactivent automatiquement le point. Toute réussite remet ce compteur à zéro. Ne réactivez qu’après un test contrôlé réussi, sinon les échecs reprendront.",
+    "body24": "Le corps de réponse conservé dans dosya est limité à 500 caractères. Renvoyez un accusé de réception bref et neutre. N’y copiez ni identifiants d’accès, ni traces de pile, ni contenu privé.",
+    "body26": "## Envoyez un test contrôlé",
+    "body28": "Sélectionnez ⟦BD⟧. Un événement synthétique ⟦T⟧ est créé avec ⟦U⟧, l’ID de fichier ⟦V⟧, le nom ⟦W⟧ et une taille de 12. Il est envoyé même si le point ne suit qu’un autre événement. Le récepteur doit reconnaître l’indicateur de test sans traiter ces données comme du contenu de production.",
+    "body30": "L’avis ⟦BE⟧ confirme seulement la mise en attente du test. Actualisez ⟦BF⟧, attendez ⟦BG⟧ et vérifiez que le récepteur a stocké exactement un événement authentifié. Les routes de test et de renvoi manuel autorisent chacune 20 appels par utilisateur sur 300 secondes. Un 429 fournit un ⟦X⟧ à respecter.",
+    "body32": "Après le test synthétique, déclenchez un événement sans risque réellement suivi par le point. Vérifiez son espace de travail et les métadonnées de sa charge utile, puis confirmez que le traitement en aval a eu lieu une fois.",
+    "body34": "## Renvoyez sans risque",
+    "body36": "Utilisez ⟦BH⟧ après avoir vérifié si la requête initiale a déjà modifié l’état en aval. Un délai dépassé ou une réponse perdue peut laisser le récepteur en réussite et dosya en échec. Cherchez d’abord par ID d’événement, rendez le gestionnaire idempotent, puis mettez un seul renvoi en attente. Le message **Renvoi en attente — Une nouvelle tentative d’envoi a été programmée.** n’est pas le résultat final : examinez la nouvelle ligne.",
+    "body38": "Supprimer le point efface définitivement son historique d’envoi sans rappeler les charges utiles déjà reçues. Conservez d’abord les preuves non secrètes. Le renouvellement du secret est aussi immédiat et irréversible pour l’ancien.",
+    "body40": "⟦AK⟧⟦AL⟧⟦AM⟧⟦AN⟧⟦AO⟧Pour un récepteur HTTPS personnalisé, utilisez **Intégrations → Webhooks** et ses enregistrements d’envoi. La page d’invitation Zapier montrée ici suit un processus distinct de connexion et d’historique. ⟦AP⟧Voir la capture en taille réelle⟦AQ⟧.⟦AR⟧⟦AS⟧",
+    "body42": "## Résultat attendu",
+    "body44": "Un nouvel envoi de test atteint le point HTTPS voulu, passe une fois la vérification de signature du corps brut, renvoie une réponse de réussite avant le délai et ne produit pas d’effet en double.",
+    "body46": "## Transmettez des preuves corrélées à l’assistance",
+    "body48": "Fournissez les ID de point, d’événement et d’envoi, le type d’événement, l’heure de tentative UTC/locale, le statut de réponse, le nombre de tentatives, l’extrait ou l’erreur expurgés, le framework du récepteur et l’arrivée ou non à la périphérie et à l’application. Excluez le secret de signature, la signature complète, les en-têtes d’autorisation, les champs privés et les identifiants d’accès.",
+    "body50": "## Guides associés",
+    "body52": "- [Créer un webhook](⟦AT⟧)\n- [Vérifier les signatures](⟦AU⟧)\n- [Examiner les envois](⟦AV⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Match signifie retrouver le journal correspondant à l’identifiant d’envoi, pas une occurrence de recherche."
+    },
+    "body10": {
+      "term": "Match signifie identifier la frontière où l’échec survient, pas une occurrence de recherche."
+    },
+    "body12": {
+      "nbsp": "Endpoint URL not allowed: … est une erreur exacte sans traduction au catalogue ; son deux-points ASCII est préservé."
+    },
+    "body36": {
+      "free": "Message composé des deux libellés exacts du catalogue français integrations-webhooks.feedback.redeliveryQueued et aNewDeliveryAttemptHasBeenScheduled, utilisés par webhooks.tsx:368."
+    },
+    "body8": {
+      "term": "Settings est dans le code de permission manage_settings conservé exactement, pas un libellé Paramètres."
+    }
+  }
+}

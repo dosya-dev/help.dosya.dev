@@ -15,10 +15,15 @@ async function ogImage(url,request,env){
 export default {async fetch(request,env){
   const url=new URL(request.url);
   if(url.pathname.length>1&&url.pathname.endsWith('/')){url.pathname=url.pathname.replace(/\/+$/,'');return Response.redirect(url.href,301);}
+  if(/^\/og\/(?:tr|de|fr|es|pt-br)\//.test(url.pathname)){const local=await env.ASSETS.fetch(request);if(local.status!==404)return local;}
   if(url.pathname.startsWith('/og/')){const image=await ogImage(url,request,env);if(image)return image;}
   const response=await env.ASSETS.fetch(request);
   const out=new Response(response.body,response);out.headers.set('X-Content-Type-Options','nosniff');
   out.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
-  if(url.pathname==='/search'||response.status===404)out.headers.set('X-Robots-Tag','noindex, follow');
+  // Same HSTS as dosya.dev and app; frame-ancestors only, so no page can be framed for clickjacking.
+  out.headers.set('Strict-Transport-Security','max-age=31536000; includeSubDomains');
+  out.headers.set('Content-Security-Policy',"frame-ancestors 'none'");
+  out.headers.set('X-Frame-Options','DENY');
+  if(/^\/(?:(?:tr|de|fr|es|pt-br)\/)?search$/.test(url.pathname)||response.status===404)out.headers.set('X-Robots-Tag','noindex, follow');
   return out;
 }};

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "List folders and files with the REST API",
   "summary": "Call GET /api/files with a read-capable key, page through one workspace or folder, and interpret access, lock, hidden-content and scope failures.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14. Verified query parameters, paging bounds, response fields, sorting, workspace and folder gates, hidden and locked-folder behavior, role permission and REST scope enforcement in apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; and apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Local repository evidence only; no production request was made.",
+  "verification": "Source-reviewed on 2026-10-14. Verified query parameters, paging bounds, response fields, sorting, workspace and folder gates, hidden and locked-folder behavior, role permission and REST scope enforcement in apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; and apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Local repository evidence only; no production request was made. Example correction on 2026-10-22: exported DOSYA_WORKSPACE_ID for the Python pagination example; verified propagation in an isolated local shell without API requests.",
   "related": [
     "hc-rest-api-connect",
     "hc-api-key-scopes",
@@ -44,7 +44,7 @@ Set the secret privately and use a workspace ID returned by `GET /api/workspaces
 read -r -s -p 'API key: ' DOSYA_API_KEY
 printf '\n'
 export DOSYA_API_KEY
-DOSYA_WORKSPACE_ID='ws_REPLACE_ME'
+export DOSYA_WORKSPACE_ID='ws_REPLACE_ME'
 
 curl --fail-with-body --silent --show-error --get \
   'https://api.dosya.dev/api/files' \

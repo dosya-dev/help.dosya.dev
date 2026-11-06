@@ -1,0 +1,202 @@
+{
+  "title": {
+    "text": "Fehler bei einer dosya-Zapier-Automation beheben",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Grenzen Sie Zap-Fehler bei Einladung, Kontoverbindung, Schlüsselbeschränkungen, Auslöser, Beispieldaten, Feldzuordnung, Upload und erneuter Ausführung ein.",
+    "changed": true,
+    "why": "Die parallele Aufzählung klingt natürlicher als „Fehler über Einladung“."
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/zapier.tsx, apps/web/src/lib/integrations.ts, apps/zapier/src/authentication.js, apps/zapier/src/middleware.js, apps/zapier/src/lib/hooks.js, apps/zapier/src/lib/file-row.js, apps/zapier/src/triggers/new-file.js, apps/zapier/src/triggers/new-file-in-folder.js, apps/zapier/src/creates/upload-file.js, apps/zapier/src/creates/upload-file-from-url.js, apps/zapier/src/lib/files.js, apps/zapier/src/creates/create-share-link.js quellengeprüft. Keinen echten Zap veröffentlicht oder erneut ausgeführt. Nur lokale Repository-Belege, keine Produktionsanfrage.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "dosya-Zapier-Automation gescheitert",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Zapier-Authentifizierungsfehler",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Zapier New File löst nicht aus",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Zapier Upload File Zeitgrenze",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Zapier-Diagnose: Einladung zur privaten App und Kontoverbindung prüfen, erste gescheiterte Aufgabe ansehen, Zugriff oder Feldzuordnung korrigieren, vor Veröffentlichung eine Probe testen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-Seite Integrationen → Zapier mit API-Schlüsselhinweisen und Einladung zum Wiederherstellen einer fehlenden privaten App-Verbindung.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Öffnen Sie den fehlgeschlagenen Durchlauf in Zap history. Suchen Sie den ersten dosya-Schritt ohne die erwartete Ausgabe. Notieren Sie Zeit, Kontobezeichnung, Eingaben, Status und die bereinigte Antwort. Ein fehlender Auslöser, eine fehlgeschlagene Aktion und eine erfolgreiche Aktion mit falscher Feldzuordnung erfordern unterschiedliche Korrekturen.",
+    "changed": true,
+    "why": "Die Ursachen werden in einer parallelen Aufzählung klar voneinander abgegrenzt."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/zapier-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/zapier-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/zapier-workflow-map-2026-10-14.webp\" alt=\"Zapier-Diagnose: Einladung zur privaten App und Kontoverbindung prüfen, erste gescheiterte Aufgabe ansehen, Zugriff oder Feldzuordnung korrigieren, vor Veröffentlichung eine Probe testen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Prüfen Sie in Zap history, ob dosya nicht auslöste, die Authentifizierung ablehnte, einen falsch zugeordneten Wert erhielt oder vor einer unklaren Zeitüberschreitung bereits fertig war. <a class=\"workflow-map-full\" href=\"/screenshots/zapier-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "dosya ist derzeit eine private Zapier-App. Melden Sie sich beim Zapier-Konto an, dem der Zap gehört. Öffnen Sie in dosya **Integrationen → Zapier**, wählen Sie **Zapier-Einladung öffnen** und nehmen Sie sie im selben Konto an. Im öffentlichen App-Katalog ist die Integration nicht auffindbar. Ihre Organisation kann für private Apps eine Admin-Freigabe verlangen.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Die Verbindung nutzt einen vollständigen `dos_…`-API-Schlüssel aus **Profil → API-Schlüssel**. Er braucht **Vollzugriff**, muss **REST-API** erlauben und darf keinen Ordneranker haben. Eine Bindung an einen Workspace ist möglich. Die Zapier-Kontobezeichnung ist die E-Mail-Adresse des Schlüsselinhabers. Vergleichen Sie sie vor jedem Ersatz.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Orientieren Sie sich an der zurückgegebenen Meldung:",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "- 401 fordert Zapier zur erneuten Authentifizierung auf. Ersetzen Sie ungültige, widerrufene oder abgelaufene Zugangsdaten und testen Sie die Verbindung erneut.\n- **This key has “…” scope. dosya needs a key with full scope to subscribe to file events. Create a full-scope key and reconnect.** bedeutet: Nur Lesezugriff oder reiner Uploadzugriff erlaubt das Abonnieren des Auslösers nicht.\n- **This dosya API key is anchored to a folder, which cannot be used over the REST API. Create a key with no folder anchor and full scope, then reconnect.** weist auf einen Ordneranker hin, der für REST unzulässig ist.\n- Ein anderer 403-Fehler kann Protokoll, Workspace-Bindung, aktive Zeiten, IP-Regel, Mitgliedschaft oder Rolle betreffen. Beheben Sie die genannte Einschränkung, statt die Verbindung wiederholt neu herzustellen.\n- 429 erscheint als Zapier-Anfragelimitfehler mit `Retry-After` aus der Antwort oder nach 60 Sekunden. Warten Sie, statt mehrere Durchläufe erneut zu starten.",
+    "changed": true,
+    "why": "Die Ursachen und Gegenmaßnahmen sind in natürlicherem Deutsch formuliert; beide englischen Fehlermeldungen bleiben exakt."
+  },
+  "body14": {
+    "text": "Soll der Zap verfügbar bleiben, erstellen Sie eigene Ersatzzugangsdaten vor Widerruf der alten. Eine entfernte Zapier-Verbindung oder widerrufene Zugangsdaten stoppen künftige Anfragen. Bereits erstellte Dateien und Freigabelinks bleiben bestehen.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Wenn New File nicht auslöst",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Beim Aktivieren eines Zaps erstellt dosya einen Webhook-Endpunkt für diesen Zap und dieses Ereignis. Zum Abonnieren sind Vollzugriff und die Workspace-Berechtigung **manage_settings** erforderlich. Eine Endpunkt-Obergrenze oder Rollenverweigerung kann daher erst beim Aktivieren des Auslösers auftreten, obwohl der Verbindungstest erfolgreich war.",
+    "changed": true,
+    "why": "Die Berechtigung wird grammatisch in den Satz eingebunden."
+  },
+  "body20": {
+    "text": "Prüfen Sie das Feld **Workspace** des Auslösers. Bei **New File in Folder** prüfen Sie auch **Folder**: Ein leerer Wert steht für den Stammordner des Workspace. Laden Sie anschließend eine neue Datei mit eindeutigem Namen hoch und warten Sie, bis der dosya-Upload abgeschlossen ist.",
+    "changed": true,
+    "why": "Die Feldbezeichnungen bleiben unverändert und erhalten eine vollständige deutsche Satzstruktur."
+  },
+  "body22": {
+    "text": "Bei Überschreiben oder einer neuen Version (`is_new_version: true`) lösen `New File` und `New File in Folder` absichtlich nicht aus. Ein erneuter Upload an einem vorhandenen Pfad ist daher kein gültiger Test des Auslösers. Beispieldaten können vorhandene Dateien enthalten; die Veröffentlichung löst alte Beispiele nicht erneut aus.",
+    "changed": true,
+    "why": "Die Bedingung für Überschreiben und neue Version ist kürzer und klarer formuliert."
+  },
+  "body24": {
+    "text": "Liefert **Test trigger** keinen brauchbaren Datensatz, fügen Sie im gewählten Umfang eine neue harmlose Datei hinzu und laden Sie die Beispiele erneut. Die Workspace-weite Suche liefert höchstens 25 aktuelle Dateien aus dem Stammordner und bis zu 12 Ordnern. Ein älterer Eintrag kann fehlen, obwohl künftige Live-Ereignisse funktionieren.",
+    "changed": true,
+    "why": "Die Suchbereiche sind grammatisch parallel und die Bedingung wird natürlicher formuliert."
+  },
+  "body26": {
+    "text": "## Wenn eine Aktion das falsche Element betrifft",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "Prüfen Sie **Data in** des fehlgeschlagenen Schritts. Ordnen Sie **File ID** (`file_id`/`id`) oder **Folder ID** aus der Ausgabe des Auslösers oder der Suche zu, nicht den Namen. Namen können in mehreren Ordnern vorkommen. null als Folder ID bedeutet Stammordner, nicht fehlende Daten.",
+    "changed": true,
+    "why": "Die Anweisung benennt klar, welche Ausgabe-ID zuzuordnen ist."
+  },
+  "body30": {
+    "text": "Wählen Sie bei **Create Share Link** **Share a → File** oder **Folder** und ordnen Sie die passende ID zu. **Choose a file to share.** oder **Choose a folder to share.** meldet eine leere Pflicht-ID. Beim Aktionstest wird ein echter öffentlicher Link erstellt. Prüfen Sie Ziel und Gültigkeit in dosya und widerrufen Sie unerwünschte Testlinks. Der optionale **Access code** schützt den Zugriff der Empfänger und ist kein dosya-Kontopasswort.",
+    "changed": true,
+    "why": "Die englischen Feld- und Fehlermeldungen bleiben geschützt; die umgebenden Sätze klingen natürlicher."
+  },
+  "body32": {
+    "text": "## Wenn Upload File scheitert oder die Zeit überschreitet",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "**File** muss ein Zapier-Dateiobjekt oder eine direkt herunterladbare URL enthalten. Vorschau- oder Anmeldeseiten können HTTP 200 liefern und als HTML hochgeladen werden. Prüfen Sie die gespeicherten Bytes. Geben Sie **File name** ausdrücklich an. Bei leerem Feld lautet der aktuelle Ersatzname `upload`.",
+    "changed": true,
+    "why": "Die Anweisung verwendet ein natürliches Verb für das Feld und bewahrt alle Feldnamen und Werte."
+  },
+  "body36": {
+    "text": "**Upload File** erlaubt höchstens 52.428.800 Bytes (50 MiB) und hat Zapier-seitig 30 Sekunden Zeit. Beachten Sie das genaue Ergebnis:",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "| Fehler | Behebung |\n| --- | --- |\n| **Could not fetch the file: the source at … answered with status …** | Ursprünglichen Dateiverweis erneuern oder autorisieren. dosya-Zugangsdaten werden nicht an diesen Dritt-Host gesendet. |\n| **This file is larger than 50 MB…** | **Upload File From URL** mit öffentlicher HTTPS-Quelle nutzen. dosya importiert asynchron. |\n| **The app did not respond in-time. It may or may not have completed successfully.** | Vor erneutem Start Zielordner und Zap history prüfen. Der erste Upload kann bereits gespeichert sein. |\n| Datei als Webseite gespeichert | Vorschau-/Anmelde-URL durch direkt herunterladbare Dateiausgabe ersetzen. Neuen Testnamen nutzen. |\n| Speicher-, Endungs- oder Berechtigungsablehnung | Maßgebliche Workspace-/Schlüssel-/Rollenrichtlinie korrigieren. Eine kleine Datei erneut testen. |",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "Derselbe Zap-Durchlauf nutzt für Upload File eine stabile Idempotenzkennung. Seine Wiederholung kann das gespeicherte Ergebnis wiederverwenden. Ein neuer Durchlauf hat eine neue Kennung. Derselbe sichtbare Name im selben Ordner erzeugt eine dosya-Version. Nutzen Sie ereignisspezifische Namen für getrennte Dateien.",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "**Upload File From URL** pausiert bis zum dosya-Rückruf an Zapier. Ein gescheiterter Rückruf meldet **dosya could not import that file: …**. Notieren Sie Auftrags-ID und Fehlercode. Beim Laden der Beispielfelder liefert der Test Beispieldaten, ohne einen echten langen Download zu starten. Prüfen Sie daher einen veröffentlichten Live-Durchlauf getrennt.",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "## Ohne doppelte Nebenwirkungen erneut ausführen",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "Suchen Sie vor einer erneuten Ausführung in dosya nach der zurückgegebenen Datei-ID, Freigabe-ID, Anfrage-ID oder dem genauen ereignisspezifischen Namen. Existiert die erwartete Ressource, fahren Sie in Zapier möglichst erst ab dem fehlgeschlagenen Folgeschritt fort. Erneutes Erstellen kann eine Dateiversion, einen Link, Ordner oder eine Anfrage hinzufügen.",
+    "changed": true,
+    "why": "Die Anweisung zur Fortsetzung ab dem fehlgeschlagenen Schritt ist idiomatischer formuliert."
+  },
+  "body48": {
+    "text": "Testen Sie nach der Korrektur nur den einen dosya-Schritt mit einem nicht vertraulichen Element. Prüfen Sie Ausgabe-IDs und die echte Ressource in dosya. Aktivieren Sie dann den Zap und lösen Sie ein neues Live-Ereignis aus. Lassen Sie ihn während Zuordnungskorrekturen aus, wenn diese Produktionsdateien oder Empfänger betreffen könnten.",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"dosya-Seite Integrationen → Zapier mit API-Schlüsselhinweisen und Einladung zum Wiederherstellen einer fehlenden privaten App-Verbindung.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Fehlt dosya in der Zapier-Auswahl, öffnen Sie die aktuelle Einladung erneut. Prüfen Sie Verbindungs- und Aufgabenfehler nach Hinzufügen der App in Zapier. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "Senden Sie dem privaten Support bei anhaltenden Fehlern den Zap-Schrittnamen, die Operation, Zeit und Zeitzone, Kontobezeichnung, Workspace-ID, zugeordnete Feldnamen, Status oder Fehler sowie nicht geheime Ressourcen- oder Auftragskennungen. Schwärzen Sie API-Schlüssel, private Freigabe-URLs, Zugangscodes, extern signierte Datei-URLs und Dateiinhalte.",
+    "changed": true,
+    "why": "Der Satz verwendet den passenden Dativ und listet die benötigten Supportangaben parallel auf."
+  },
+  "body54": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body56": {
+    "text": "Der korrigierte Zap nutzt das gewünschte dosya-Konto und den richtigen Workspace, verarbeitet ein kontrolliertes Testelement und hinterlässt genau ein passendes Ergebnis in Task history und dosya.",
+    "changed": false,
+    "why": ""
+  },
+  "body58": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body60": {
+    "text": "- [Zapier verbinden](/integrations/zapier)\n- [Schlüsselberechtigung wählen](/developers/api-key-scopes)\n- [API-Schlüssel widerrufen](/developers/revoke-api-key)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "4d9029b0f7ad438159596e1e4340404e401b1d5471c392e166f324d75a375434",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 21,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/duplicates-select-all-but-newest.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/duplicates-select-all-but-newest.json",
+  "catalogsRead": [
+    "apps/web/src/i18n/messages/en.json",
+    "packages/i18n/web/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/web/src/pages/duplicates.tsx:105–143,176–191,253–284",
+    "apps/web/src/lib/duplicates.ts:37–64",
+    "apps/api/src/lib/duplicates/group.ts:42–53",
+    "apps/api/src/pages/api/files/batch-delete.ts:22–58"
+  ],
+  "catalogDecisions": [
+    "Unprotected N/X labels copied from actual complete action/confirmation/warning/explanatory catalog messages with documentation arguments retained. The canonical This frees X wording is preserved as a quote of the actual UI, not silently corrected in Portuguese."
+  ],
+  "glossaryDecisions": [
+    "No new terms. Selection scope=alcance, not API escopo; exact-match copies are byte-identical, not editor search results."
+  ],
+  "sourceIssues": [
+    {
+      "fields": [
+        "body0",
+        "body8",
+        "body18"
+      ],
+      "sourceClaim": "The all-but-newest shortcut leaves the newest copy unchecked when scoped to a single group as well as at page level.",
+      "sourceFile": "apps/web/src/pages/duplicates.tsx:176–185",
+      "evidence": "Per-card handler clones previous selected Set and adds g.files.slice(1) IDs, but never deletes g.files[0].id. If newest was already checked, it remains checked. Page-level handler at :109 replaces selection with new Set(allButNewest(groups)), which does omit newest.",
+      "requiresSourceOwnerReviewBeforePublication": true,
+      "translationDecision": "Retain canonical English guarantee without Portuguese-only factual rewrite. Parent notified with exact handler distinction."
+    }
+  ]
+}

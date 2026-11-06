@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Zustellungen sicher wiederholen"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 189,
+    "text": "Sichern Sie dosyas sechs Zustellungsversuche durch transaktionale Idempotenz nach Ereignis-ID ab. Wiederholte Anfragen dürfen den Folgezustand nur einmal ändern."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 442,
+    "text": "Am 2026-10-14 lokal anhand von apps/api/src/lib/webhooks/deliver.ts; apps/api/src/lib/webhooks/retry.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts; apps/api/src/lib/webhooks/health.ts quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Wiederholung und Idempotenz"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Entwicklerbetrieb"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "dosya-Hilfe"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Cloud-Speicher-API"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 215,
+    "text": "Vier Schritte: Ereignis-ID in einer Transaktion beanspruchen, eine Folgeaktion ausführen, nach Festschreiben bestätigen und dosyas sechs Versuche ohne Duplikat verarbeiten."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 150,
+    "text": "Referenz zu sicheren Webhook-Wiederholungen: dosya-REST-API-Übersicht mit Get API Key und View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 309,
+    "text": "Wiederholungen gehören zur Zustellung. Der Empfänger muss daher dasselbe Ereignis mehrfach sicher ausführen können. Die Ereignis-ID ist dosyas stabile fachliche Kennung. Die Zustellungs-ID benennt einen Versuchsdatensatz und kann sich bei manueller Neuzustellung ändern."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1737,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Ereignis-ID in einer Transaktion beanspruchen, eine Folgeaktion ausführen, nach Festschreiben bestätigen und dosyas sechs Versuche ohne Duplikat verarbeiten.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Ereignis-ID in einer Transaktion beanspruchen, eine Folgeaktion ausführen, nach Festschreiben bestätigen und dosyas sechs Versuche ohne Duplikat verarbeiten. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Schritte"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1467,
+    "text": "1. Prüfen Sie `X-Dosya-Signature` anhand der Originalbytes. Verlangen Sie gleiche `X-Dosya-Event-Id` und äußere `id`, bevor die fachliche Transaktion beginnt.\n2. Tragen Sie die Ereignis-ID in eine Idempotenz-Tabelle mit Eindeutigkeitsbedingung ein, innerhalb derselben Transaktion wie die Folgeänderung. Speichern Sie Verarbeitungsstatus und unkritische Ergebnisreferenz zur Wiederherstellung.\n3. Lesen Sie bei Eindeutigkeitskonflikt das festgeschriebene Ergebnis. Senden Sie ohne erneute Änderung 2xx. Nutzen Sie `X-Dosya-Delivery-Id` nicht allein als Kennung, da **Erneut zustellen** eine neue vergibt.\n4. Schreiben Sie Arbeit vor Bestätigung zuverlässig fest. Ein Absturz davor erlaubt sichere Wiederholung. Getrenntes Speichern von Wirkung und Markierung schafft ein Fenster für doppelte Änderungen beim nächsten Versuch.\n5. Testen Sie den Fehlerfall einmal. dosya sendet zuerst einen Versuch und plant bei weiteren Fehlern fünf nach 30 Sekunden, 2 Minuten, 10 Minuten, 1 Stunde und 6 Stunden. Die Prüfung kann später als fällig laufen.\n6. Lassen Sie die Wiederholung gelingen. Prüfen Sie unter **Zustellungen** genau ein fachliches Ergebnis, gemeinsame Ereignis-ID, Versuchszahl und **Erfolgreich** ohne nächste Wiederholung."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 264,
+    "text": "Jedes 2xx beendet Wiederholungen. Nicht-2xx, Netzwerkfehler, unzulässige Weiterleitung oder zehn Sekunden Zeitüberschreitung erhöhen die Endpunktfehlerfolge. Nach 15 solchen Fehlversuchen wird er automatisch deaktiviert."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 761,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu sicheren Webhook-Wiederholungen: dosya-REST-API-Übersicht mit Get API Key und View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu sicheren Webhook-Wiederholungen: dosya-REST-API-Übersicht mit Get API Key und View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Erwartetes Ergebnis"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 263,
+    "text": "Wiederholte Anfragen erzeugen für dasselbe Ereignis genau das eine beabsichtigte Folgeergebnis oder liefern das festgeschriebene Ergebnis zurück. Zustellungsversuche bleiben sichtbar und werden keine zusätzlichen fachlichen Aktionen."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 203,
+    "text": "**Die Wirkung trat zweimal ein.** Legen Sie Idempotenzbeanspruchung und Änderung in dieselbe atomare Verarbeitung. Bereinigen Sie bestehende Duplikate vor erneuter Zustellung."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 275,
+    "text": "**Ein nicht verarbeitbares Ereignis wird ständig wiederholt.** Speichern Sie seine geprüften Nutzdaten zuverlässig getrennt und wählen Sie bewusst eine Bestätigungsregel. Ablehnung verbraucht die sechs Versuche und trägt zur Abschaltung bei."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Weitere Anleitungen"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 156,
+    "text": "- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n- [Webhook-Zustellungen prüfen](/developers/webhook-deliveries)\n"
+  }
+]

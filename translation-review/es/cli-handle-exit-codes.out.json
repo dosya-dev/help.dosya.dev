@@ -1,0 +1,31 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Gestiona códigos de salida de la CLI de dosya",
+    "summary": "Controla el flujo de los scripts según los códigos de salida de la CLI, conserva stderr y distingue errores de uso, autenticación, red, permisos y mantenimiento.",
+    "verification": "Revisado localmente el 15/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} y {keep00007}. No se ejecutaron comandos en producción.",
+    "keyword0": "gestionar códigos de salida de CLI",
+    "keyword1": "automatización con la CLI de dosya",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: captura los flujos y el estado, analiza el comprobante de un lote con --json y salida 1, clasifica errores de uso o autenticación y reprograma por mantenimiento.",
+    "alt8": "Vista general de la CLI de dosya con instalación y comandos para gestionar códigos de salida.",
+    "body0": "La CLI usa códigos de salida estables: 0 éxito, 1 fallo genérico, 2 error de uso, 3 autenticación, 4 red, 5 prohibido y 75 mantenimiento. Las salidas por señal siguen siendo 130 para SIGINT y 143 para SIGTERM.",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}El diagrama muestra cómo capturar flujos y estado, analizar el JSON de un lote ejecutado con {keep00008} que sale con 1 ante fallos parciales, clasificar errores de uso o autenticación y reprogramar por mantenimiento. {keep00022}Abrir captura a tamaño completo{keep00023}.{keep00024}{keep00025}",
+    "body4": "## Antes de empezar",
+    "body6": "- Captura stdout, stderr y {keep00009} por separado. El texto habitual y el JSON van a stdout. Diagnósticos, avisos, depuración y progreso van a stderr.\n- Decide qué clases puede reintentar la tarea. Los fallos de autenticación y permisos exigen corregir el problema, no reintentar sin pausa.\n- Una respuesta 503 con código {keep00010} se convierte directamente en salida 75 de mantenimiento.",
+    "body8": "## Pasos",
+    "body10": "1. Ejecuta el comando sin enviar stdout directamente a otro proceso. Conserva antes ambos flujos y el estado de salida original.\n2. Trata 0 como éxito del comando. Si un lote se ejecutó con {keep00011}, uno o más elementos fallidos suelen producir JSON propio del comando y salida 1. Analiza el comprobante para conservar recuentos correctos y detalles de fallos.\n3. Asocia 2 a sintaxis o argumentos no válidos, 3 a credencial ausente o rechazada y 5 a solicitante autenticado sin permiso.\n4. Asocia 4 a fallo de transporte o conexión. Aplica reintentos limitados solo si es seguro repetir el comando.\n5. Asocia 75 a mantenimiento temporal, incluido {keep00012}. Reprograma tras una espera aprobada por el operador, sin tratarlo como un error permanente de configuración.\n6. Registra stderr y el estado numérico. Conserva 130 y 143 como cancelaciones para que el planificador no marque una tarea interrumpida como fallo de la aplicación.",
+    "body12": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}La vista general de la CLI ofrece instalación y referencias de comandos para «Gestiona códigos de salida de la CLI de dosya». {keep00031}Abrir captura a tamaño completo{keep00032}.{keep00033}{keep00034}",
+    "body14": "## Resultado esperado",
+    "body16": "La automatización decide según el estado numérico original, conserva los diagnósticos legibles de stderr y nunca analiza un mensaje para adivinar si el fallo fue de uso, autenticación, red, permiso o mantenimiento.",
+    "body18": "## Solución de problemas",
+    "body20": "**La cadena comunica el estado del analizador.** Guarda el estado del proceso de dosya antes de llamar a {keep00013} o activa expresamente la gestión de estados de comandos encadenados del shell.",
+    "body22": "**La salida 1 aporta pocos detalles.** Revisa stderr. Es la clase genérica de fallos sin un estado más específico.",
+    "body24": "**Reintentar podría modificar los datos dos veces.** Comprueba primero el estado remoto. El código de salida identifica el tipo de fallo, no si el servidor confirmó la operación antes de perder la conexión.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Autentica la CLI de dosya]({keep00035})\n- [Usa la salida JSON de la CLI]({keep00036})\n"
+  },
+  "terms": [],
+  "notes": {}
+}

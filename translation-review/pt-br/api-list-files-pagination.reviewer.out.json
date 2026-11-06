@@ -1,0 +1,45 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Percorra as páginas de arquivos da API REST",
+    "summary": "Percorra páginas numéricas de arquivos REST da página 1 até total_pages, respeite o limite de 10–500 itens por página e evite processar duplicatas durante alterações.",
+    "verification": "Revisado localmente em 2026-10-15 com base em apps/api/src/pages/api/files/index.ts, apps/api/src/lib/paging.ts, apps/api/src/lib/listing/folder-listing-core.ts e src/pages/developer/api.astro. Status em produção: a paginação numérica ao vivo ainda não foi observada após esta reescrita.",
+    "keyword0": "paginação da listagem de arquivos da API",
+    "keyword1": "fluxos de trabalho de leitura da API REST",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: fixar a consulta de listagem, ler metadados de paginação numérica, percorrer páginas até total_pages e conferir os IDs únicos dos arquivos após a execução.",
+    "alt8": "Referência para percorrer páginas de arquivos da API REST: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "A listagem de arquivos usa páginas numéricas por deslocamento. `GET /api/files` não fornece token de continuação, cursor nem valor de próxima página para salvar.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: fixar a consulta de listagem, ler metadados de paginação numérica, percorrer páginas até total_pages e conferir os IDs únicos dos arquivos após a execução.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: fixar a consulta de listagem, ler metadados de paginação numérica, percorrer páginas até total_pages e conferir os IDs únicos dos arquivos após a execução. <a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Requisição e resposta",
+    "body6": "Chame `GET /api/files?workspace_id=wks_…&folder_id=fld_…&page=1&per_page=100`. Omita `folder_id` para a raiz do espaço de trabalho. `page` começa em 1 por padrão. `per_page` tem o valor padrão 100 e é limitado a 10–500. O número da página é limitado a 10.000.000, frações são arredondadas para baixo e valores malformados são substituídos por um padrão seguro.",
+    "body8": "A resposta contém `folders`, `files` paginado, `breadcrumbs`, `workspace_id` e `folder_id` resolvidos, `can_lock`, `can_hide`, `folder_view_only` e `pagination`.",
+    "body10": "## Etapas",
+    "body12": "1. Mantenha fixos o espaço de trabalho, a pasta, o filtro, a busca e a ordenação durante o percurso. Escolha um valor de `per_page` entre 10 e 500.\n2. Faça a requisição com `page=1`, confirme `ok:true` e registre `pagination.page`, `per_page`, `total_files` e `total_pages`.\n3. Processe cada elemento de `files` pelo `id` estável. Trate o array `folders` como contexto de diretório, não como parte da contagem da página de arquivos.\n4. Incremente o número da página e repita a consulta idêntica até a página retornada ser igual a `pagination.total_pages`.\n5. Elimine IDs de arquivos duplicados e evite envios, movimentações ou exclusões simultâneos quando a execução precisar representar uma exportação estável.\n6. Confira o total de IDs únicos processados com o conjunto visível de resultados. Guarde qualquer falha de página 403, 404, 429 ou 503 para recuperação.",
+    "body14": "## Detalhes da paginação",
+    "body16": "`pagination.total_files` conta arquivos, não pastas. `total_pages` é pelo menos 1, mesmo sem resultados correspondentes. Como a paginação usa limite e deslocamento, alterações durante a execução podem mover linhas entre páginas. Eliminar duplicatas pelo ID evita processar o mesmo arquivo duas vezes, mas não recria uma cópia instantânea histórica.",
+    "body18": "O endpoint aceita ETags de resposta. Uma requisição condicional pode retornar HTTP 304 se a listagem serializada não mudou.",
+    "body20": "Use uma chave **Somente leitura** ou **Acesso total**, com REST ativado e uma função que tenha `access_files`. Somente envio é recusado com `This credential's scope is 'upload' and cannot perform GET /api/files`. Chaves restritas a uma pasta não podem usar esta rota REST.",
+    "body22": "## Resultado esperado",
+    "body24": "O cliente percorre as páginas de 1 a `total_pages`, processa cada ID de arquivo visível uma vez para a consulta escolhida e não espera um campo de continuação que a API não retorna.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para percorrer páginas de arquivos da API REST: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para percorrer páginas de arquivos da API REST: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body28": "## Guias relacionados",
+    "body30": "- [Liste arquivos com a API](/developers/api-list-files)\n- [Trate erros da API](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body20": {
+      "catalog": "Read only corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS."
+    },
+    "alt8": {
+      "term": "Get API Key and View SDKs are English links pictured in the overview screenshot, preserved exactly rather than claiming localized screenshot controls."
+    },
+    "body26": {
+      "term": "Get API Key and View SDKs are English links pictured in the overview screenshot, preserved exactly rather than claiming localized screenshot controls."
+    },
+    "body6": {
+      "decimal": "10.000.000 is the integer ten million with BR thousands separators, not a decimal point."
+    }
+  }
+}

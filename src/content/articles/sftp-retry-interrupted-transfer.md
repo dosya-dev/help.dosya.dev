@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-retry-interrupted-transfer",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Retry an interrupted SFTP transfer",
   "summary": "Recover an interrupted SFTP transfer by resuming only an unchanged download, restarting uploads from byte zero, and verifying complete bytes.",
   "category": "integrations",
   "articleSlug": "sftp-retry-interrupted-transfer",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/src/sftp.stale-read.unit.test.ts, packages/test-harness/tests/sftp.int.test.ts, and apps/help/src/content/articles/sftp-resume-transfer.md. No production transfer was interrupted.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/src/sftp.stale-read.unit.test.ts, packages/test-harness/tests/sftp.int.test.ts, and apps/help/src/content/articles/sftp-resume-transfer.md. No production transfer was interrupted. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-troubleshoot"
@@ -39,7 +39,7 @@ An interrupted upload that never reached a successful CLOSE normally leaves no c
 
 <figure class="help-screenshot"><a href="/screenshots/developer-sftp-overview-2026-10-13.webp"><img src="/screenshots/developer-sftp-overview-2026-10-13.webp" alt="Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery. <a href="/screenshots/developer-sftp-overview-2026-10-13.webp">Open full-size screenshot</a>.</figcaption></figure>
 
-A complete upload to an existing name follows Dosya's versioned write path and can replace current bytes while retaining a prior version under retention rules. Restarting to a new name avoids that irreversible current-version change until verification is complete. Empty uploads are not committed by the current gateway.
+A complete upload to an existing name follows Dosya's versioned write path and can replace current bytes while retaining a prior version under retention rules. Restarting to a new name avoids changing the existing file’s current bytes until verification is complete. Empty uploads are not committed by the current gateway.
 
 The deployed upload ceiling is 352 MiB, and workspace policy, remaining storage, role limits, or credential limits can refuse a smaller file. A failure above the active cap requires another supported upload path rather than offset tricks.
 

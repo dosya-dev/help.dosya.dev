@@ -12,7 +12,7 @@ it.skipIf(!inMonorepo)('builds crawlable category pages without repeats, self-ca
   const app=join(fixture,'apps/help'),repo=resolve('../..');
   try{
     mkdirSync(app,{recursive:true});
-    for(const file of ['src','public','astro.config.mjs','package.json'])cpSync(file,join(app,file),{recursive:true});
+    for(const file of ['src','public','scripts','astro.config.mjs','package.json'])cpSync(file,join(app,file),{recursive:true});
     const config=join(app,'astro.config.mjs');
     writeFileSync(config,readFileSync(config,'utf8').replace("output:'static'","cacheDir:'./.cache', output:'static'"));
     for(const file of ['src/styles','src/components/BrandMark.astro']){
@@ -20,6 +20,9 @@ it.skipIf(!inMonorepo)('builds crawlable category pages without repeats, self-ca
       cpSync(join(repo,file),join(fixture,file),{recursive:true});
     }
     symlinkSync(join(repo,'node_modules'),join(fixture,'node_modules'),'dir');
+    // Only the synthetic Turkish fixture below: real translations would outgrow the build timeout.
+    rmSync(join(app,'src/content/translations'),{recursive:true,force:true});
+    const translated=join(app,'src/content/translations/tr');mkdirSync(translated,{recursive:true});
     const content=join(app,'src/content/articles');rmSync(content,{recursive:true});mkdirSync(content);
     for(let i=1;i<=24;i++){
       const id=String(i).padStart(2,'0');
@@ -29,9 +32,12 @@ it.skipIf(!inMonorepo)('builds crawlable category pages without repeats, self-ca
         verification:'Synthetic test fixture only.',related:[],keywords:['fixture']};
       writeFileSync(join(content,`fixture-${id}.md`),`---\n${JSON.stringify(data)}\n---\nSynthetic fixture only.\n\n## Steps\nTest fixture.\n`);
     }
+    const source=JSON.parse(readFileSync(join(content,'fixture-01.md'),'utf8').split('---')[1]);
+    const localized={...source,locale:'tr',title:'Türkçe örnek rehber',summary:'Bu sayfa dil bağlantılarını sınamak için hazırlanmıştır.',sourceRevision:1,sourceHash:'a'.repeat(64)};
+    writeFileSync(join(translated,'fixture-01.md'),`---\n${JSON.stringify(localized)}\n---\n## Adımlar\n[Rehber](/sharing/fixture-01#steps).\n`);
     const packagePath=createRequire(import.meta.url).resolve('astro/package.json');
     const astro=join(dirname(packagePath),JSON.parse(readFileSync(packagePath,'utf8')).bin.astro);
-    const build=spawnSync(process.execPath,[astro,'build'],{cwd:app,encoding:'utf8',env:{...process.env,PUBLIC_HELP_API_URL:''},timeout:30000});
+    const build=spawnSync(process.execPath,[astro,'build'],{cwd:app,encoding:'utf8',env:{...process.env,PUBLIC_HELP_API_URL:''},timeout:90000});
     expect(build.status,build.stdout+build.stderr).toBe(0);
     const output=join(app,'dist');
     expect(existsSync(join(output,'sharing/page/2/index.html'))).toBe(true);
@@ -47,6 +53,12 @@ it.skipIf(!inMonorepo)('builds crawlable category pages without repeats, self-ca
     expect(last).not.toContain('href="/sharing/fixture-24"');
     expect(existsSync(join(output,'sharing/page/1/index.html'))).toBe(false);
     expect(existsSync(join(output,'sharing/page/4/index.html'))).toBe(false);
+    const turkish=readFileSync(join(output,'tr/sharing/fixture-01/index.html'),'utf8');
+    expect(turkish).toContain('<html lang="tr">');
+    expect(turkish).toContain('rel="canonical" href="https://help.dosya.dev/tr/sharing/fixture-01"');
+    expect(turkish).toContain('hreflang="en" href="https://help.dosya.dev/sharing/fixture-01"');
+    expect(turkish).toContain('href="/tr/sharing/fixture-01#ad%C4%B1mlar"');
+    expect(readFileSync(join(output,'sharing/fixture-01/index.html'),'utf8')).toContain('hreflang="tr" href="https://help.dosya.dev/tr/sharing/fixture-01"');
     const home=readFileSync(join(output,'index.html'),'utf8');
     expect((home.match(/class="article-list-link"/g)??[]).length).toBe(3);
     expect(home).toContain('View all 23 guides');
@@ -55,4 +67,4 @@ it.skipIf(!inMonorepo)('builds crawlable category pages without repeats, self-ca
     expect(sitemap).toContain('https://help.dosya.dev/sharing');
     expect(sitemap).not.toContain('fixture-24');
   }finally{rmSync(fixture,{recursive:true,force:true});}
-},40000);
+},120000);

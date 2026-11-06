@@ -1,0 +1,76 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Lista carpetas y archivos con la API REST",
+    "summary": "Llama a GET /api/files con clave de lectura, recorre por páginas los archivos de un espacio de trabajo o carpeta e interpreta errores de acceso, bloqueo, contenido oculto y ámbito.",
+    "verification": "Código revisado el 14/10/2026. Se verificaron parámetros, límites de paginación, campos, orden, controles de espacio de trabajo y carpeta, carpetas ocultas/bloqueadas, permisos del rol y ámbito REST en {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007} y {keep00008}. Solo evidencia local del repositorio, sin solicitudes de producción. Corrección del ejemplo del 22/10/2026: se exportó DOSYA_WORKSPACE_ID para el ejemplo de paginación Python y se verificó la propagación en un intérprete local aislado, sin solicitudes API.",
+    "keyword0": "consulta GET /api/files",
+    "keyword1": "listar archivos de almacenamiento en la nube por API",
+    "keyword2": "listado de archivos por API REST",
+    "keyword3": "paginación de archivos por API",
+    "keyword4": "parámetro de carpeta folder_id",
+    "alt8": "Listado de archivos REST: ID de espacio de trabajo y clave de lectura, metadatos paginados y comprobaciones de límites de acceso.",
+    "alt9": "Selector de permisos de clave de API de dosya con Solo lectura para listar metadatos de carpetas y archivos por REST.",
+    "body0": "Usa {keep00012} para listar carpetas y archivos visibles en una ubicación del espacio de trabajo. Devuelve metadatos, ruta de navegación, permisos y paginación de archivos. No devuelve sus bytes ni crea enlaces para compartir.",
+    "body2": "## Requisitos de credencial y acceso",
+    "body4": "Crea una clave de API {keep00097} o {keep00093} con {keep00094} permitido en {keep00095}. Fíjala al espacio de trabajo previsto si no debe enumerar otros. REST rechaza claves normales ancladas a carpetas. Para este punto de conexión, fija el espacio de trabajo sin carpeta de referencia.",
+    "body6": "La clave limita el acceso de la cuenta que la creó. Debe seguir siendo miembro del espacio de trabajo y su rol necesita {keep00013}. Antes de devolver el listado se aplican pertenencia, restricción de carpetas, reglas de carpetas ocultas y bloqueos completos.",
+    "body8": "Una clave {keep00096} no puede llamar a este punto de conexión GET. El rechazo nombra la operación exacta: {keep00014}.",
+    "body10": "{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}{keep00074}{keep00075}{keep00076}Lista la raíz de un espacio de trabajo conocido, sigue la paginación y comprueba que no aparezca contenido restringido u oculto. {keep00077}Abrir captura a tamaño completo{keep00078}.{keep00079}{keep00080}",
+    "body12": "## Pasos",
+    "body14": "Define el secreto de forma privada y usa un ID de espacio de trabajo devuelto por {keep00015}:\n{keep00009}",
+    "body16": "{keep00016} es obligatorio. Si lo omites, devuelve {keep00017}. Sin {keep00018}, lista la raíz del espacio de trabajo o la raíz permitida del miembro si su cuenta tiene restricción de carpeta.",
+    "body18": "El JSON correcto contiene:",
+    "body20": "- {keep00019}: metadatos de carpetas hijas en la ubicación actual.\n- {keep00020}: página actual de metadatos de archivos, con IDs para otras rutas de archivos.\n- {keep00021}: nombres de la ruta de navegación desde la raíz al listar una subcarpeta.\n- {keep00022} y el {keep00023} resuelto.\n- {keep00024}, {keep00025} y {keep00026} según el rol actual y estado de carpeta.\n- {keep00027}, {keep00028}, {keep00029} y {keep00030}.",
+    "body22": "Carpetas y archivos son arrays separados. {keep00031} y {keep00032} describen la página de archivos, no el número de carpetas hijas.",
+    "body24": "{keep00081}{keep00082}{keep00083}{keep00084}{keep00085}Una clave {keep00097} basta para listar e impide usar la misma credencial para subir, mover, compartir o eliminar contenido. {keep00086}Abrir captura a tamaño completo{keep00087}.{keep00088}{keep00089}",
+    "body26": "## Lista una subcarpeta o filtra por nombre",
+    "body28": "Pasa un ID de carpeta conocido para listar sus hijos directos:\n{keep00010}",
+    "body30": "Se quitan espacios iniciales/finales de {keep00033} y se buscan nombres sin distinguir mayúsculas. Los comodines se tratan como texto de búsqueda, no como patrones SQL. Si un miembro restringido indica una carpeta fuera de su rama permitida, recibe {keep00034} con HTTP 403.",
+    "body32": "Puedes ordenar por {keep00035}, {keep00036}, {keep00037}, {keep00038}, {keep00039}, {keep00040}, {keep00041}, {keep00042}, {keep00043}, {keep00044}, {keep00045}, {keep00046} y {keep00047}. Usa {keep00048} o {keep00049} con una clave simple. También admite valores anteriores como {keep00050}, {keep00051}, {keep00052} y {keep00053}. Si el orden no se reconoce, se muestran primero los más recientes.",
+    "body34": "## Obtén todas las páginas de archivos",
+    "body36": "El tamaño predeterminado es 100. {keep00054} se limita a **10–500** y {keep00055} empieza en 1. Continúa hasta alcanzar {keep00056} en la página devuelta:\n{keep00011}",
+    "body38": "Los archivos pueden cambiar entre páginas con paginación por desplazamiento. Para una exportación estable, evita renombrar, subir o eliminar a la vez y elimina duplicados de las filas obtenidas por ID de archivo.",
+    "body40": "## Interpreta respuestas de acceso y bloqueo",
+    "body42": "| Respuesta | Significado y siguiente paso |\n| --- | --- |\n| **401**, {keep00057} o texto de clave inválida | Restablece el token Bearer completo y revisa caducidad o revocación. |\n| **403**, {keep00058} | Crea una clave que incluya API REST en sus protocolos. |\n| **403**, {keep00059} | Confirma el ID del espacio de trabajo y recupera la pertenencia. Una clave no te hace miembro. |\n| **403**, {keep00060} | Al rol actual le falta {keep00061}. Pide el ajuste a un administrador del espacio de trabajo. |\n| **403** con {keep00062} y {keep00063} | Desbloquea la carpeta mediante un flujo autorizado y pasa su token {keep00064} actual si la integración admite carpetas bloqueadas. |\n| **404**, {keep00065} | La carpeta no existe para quien solicita, también si está oculta o bajo una carpeta superior oculta. No deduzcas contenido oculto de la respuesta. |",
+    "body44": "Archivos y carpetas ocultos se excluyen salvo que tengas permiso para gestionarlos. Una carpeta {keep00066} se puede listar. La respuesta incluye {keep00067} para que el cliente oculte las acciones de descarga.",
+    "body46": "## Resultado esperado",
+    "body48": "Cada solicitud devuelve HTTP 200 solo con carpetas y archivos que el propietario de la credencial puede ver en la ubicación pedida. Seguir {keep00068} obtiene los archivos accesibles sin descargar bytes ni modificar el espacio de trabajo.",
+    "body50": "## Guías relacionadas",
+    "body52": "- [Empieza con la API REST]({keep00090})\n- [Elige una clave de API que permita leer]({keep00091})\n- [Gestiona errores y paginación de API]({keep00092})\n"
+  },
+  "terms": [
+    {
+      "en": "breadcrumbs",
+      "es": "ruta de navegación",
+      "pos": "noun f",
+      "where": "Files folder-navigation chain and REST listing breadcrumbs value; exact field names, folder names and IDs stay unchanged",
+      "rejected": []
+    },
+    {
+      "en": "pagination",
+      "es": "paginación",
+      "pos": "noun f",
+      "where": "REST API numbered result pages; distinct from navigating folders",
+      "rejected": []
+    },
+    {
+      "en": "metadata",
+      "es": "metadatos",
+      "pos": "noun m pl",
+      "where": "REST API file metadata records and fields; exact JSON property names stay unchanged",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed significa revisión de código, no origen de importación. Fechas/evidencia histórica y ausencia de solicitudes de producción se conservan."
+    },
+    "body4": {
+      "term": "Workspace pin fija la clave a un espacio de trabajo, no pin (group item), el acceso directo de un grupo personal."
+    },
+    "body42": {
+      "term": "Grant es conceder pertenencia o permiso API, no una concesión de acceso de Vault."
+    }
+  }
+}

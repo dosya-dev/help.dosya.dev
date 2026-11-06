@@ -1,0 +1,93 @@
+{
+  "title": {
+    "text": "Resolver erros de cota ou destino bloqueado no download por URL",
+    "changed": false
+  },
+  "summary": {
+    "text": "Resolva falhas de limite de armazenamento e destino em backup bloqueado, considere a conferência de cota na conclusão e tente de novo com segurança numa pasta gravável.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Revisão local de “Resolver erros de cota ou destino bloqueado no download por URL” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/durable-object.ts`, `apps/api/src/lib/ingest/register.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "download por URL cota bloqueio",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "detalhes de falha no download por URL",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "ajuda dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "integração com armazenamento na nuvem",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Mapa de quatro etapas para resolver erros de cota ou destino bloqueado no download por URL: compare espaço livre no destino e tamanho da tarefa, considere envios simultâneos. Escolha fora de qualquer árvore de backup com bloqueio vigente, pastas bloqueadas recusam o registro. Crie outra tarefa após corrigir capacidade ou bloqueio, linhas com falha não retomam. Aguarde Finalizing e exija Done, confira o tamanho completo armazenado em bytes.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Referência para resolver erros de cota ou destino bloqueado no download por URL: visão geral de Remote Downloads do dosya.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Um download por URL confere o armazenamento antes de iniciar, confere de novo ao entrar em **Finalizing** e faz uma reserva atômica ao registrar o arquivo. Assim, a capacidade consumida por outras tarefas durante a transferência pode gerar **Armazenamento insuficiente** no fim.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" alt=\"Mapa de quatro etapas para resolver erros de cota ou destino bloqueado no download por URL: compare espaço livre no destino e tamanho da tarefa, considere envios simultâneos. Escolha fora de qualquer árvore de backup com bloqueio vigente, pastas bloqueadas recusam o registro. Crie outra tarefa após corrigir capacidade ou bloqueio, linhas com falha não retomam. Aguarde Finalizing e exija Done, confira o tamanho completo armazenado em bytes.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Este mapa mostra como resolver erros de cota ou destino bloqueado no download por URL: de “Compare espaço livre no destino e tamanho da tarefa, considere envios simultâneos.”, passa por “Escolha fora de qualquer árvore de backup com bloqueio vigente, pastas bloqueadas recusam o registro.” e “Crie outra tarefa após corrigir capacidade ou bloqueio, linhas com falha não retomam.” e termina em “Aguarde Finalizing e exija Done, confira o tamanho completo armazenado em bytes.”. <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "Outra verificação definitiva protege as árvores de backup WordPress. Se a pasta selecionada estiver sob um bloqueio de backup vigente, a linha informa **O destino é um backup bloqueado** e nenhum arquivo é registrado ali.",
+    "changed": false
+  },
+  "body6": {
+    "text": "## Antes de começar",
+    "changed": false
+  },
+  "body8": {
+    "text": "Anote o espaço de trabalho, a pasta de destino, o tamanho da origem e o rótulo exato da linha com falha. Limites do plano do proprietário ou do espaço, políticas de tamanho ou extensão de arquivo e permissões de envio da função podem bloquear a requisição. A tabela de **Download remoto** agrupa falhas de limite de armazenamento em **Armazenamento insuficiente**.",
+    "changed": true,
+    "why": "Completa os artigos na lista de informações a registrar."
+  },
+  "body10": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. Abra a visualização de armazenamento do espaço de trabalho de destino e compare a capacidade disponível com o total de bytes da tarefa com falha. Deixe margem para outros envios ativos.\n2. Exclua dados desnecessários ou aumente a capacidade aplicável. Atualize até que o novo valor de espaço livre apareça.\n3. Se a linha informar **O destino é um backup bloqueado**, escolha uma pasta fora dessa árvore de backup ou aguarde o bloqueio terminar. Repetir tarefas na mesma pasta bloqueada causará outra falha.\n4. Volte a **Integrações → Download remoto** e selecione novamente o espaço ativo e a pasta em que confirmou poder gravar.\n5. Envie a URL direta como outra tarefa. Tarefas com falha não podem ser retomadas nem redirecionadas, e o X das linhas encerradas só as remove da lista.\n6. Aguarde a tarefa passar por **Finalizing**, exija **Concluído** e confirme o tamanho completo do arquivo em bytes na pasta escolhida antes de ocultar a falha.",
+    "changed": true,
+    "why": "Identifica naturalmente o controle das linhas encerradas e a tarefa cujo estado deve ser acompanhado."
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referência para resolver erros de cota ou destino bloqueado no download por URL: visão geral de Remote Downloads do dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para resolver erros de cota ou destino bloqueado no download por URL: visão geral de Remote Downloads do dosya. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body16": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body18": {
+    "text": "A tarefa substituta passa pela verificação inicial, pela conferência na conclusão e pela reserva atômica final. O arquivo é registrado uma vez num destino sem bloqueio, e a tarefa com falha fica apenas como histórico que pode ser removido.",
+    "changed": false
+  },
+  "body20": {
+    "text": "Se a capacidade ainda parecer suficiente, confira as políticas de tamanho e extensão do espaço de trabalho e confirme que sua participação atual permite enviar arquivos. O aviso temporário inicial da API mantém a mensagem detalhada sobre a cota, embora uma linha encerrada use o rótulo curto de armazenamento.",
+    "changed": true,
+    "why": "Usa a expressão natural para a mensagem detalhada de erro de cota."
+  },
+  "body22": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body24": {
+    "text": "- [Resolver problemas de download por URL](/integrations/remote-download-errors)\n- [Iniciar um download por URL](/integrations/remote-download-start)\n",
+    "changed": false
+  }
+}

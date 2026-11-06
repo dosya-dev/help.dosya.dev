@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Destination-change wording overstates redirects for multipart uploads already initialized before the edit.",
+  "entries": [
+    {
+      "keys": [
+        "body0",
+        "body14",
+        "body28",
+        "body40"
+      ],
+      "sourceClaim": "Files accepted after saving a destination change should land in the new folder; troubleshooting checks completion after the change.",
+      "currentImplementation": "Multipart initialization records the destination in the upload session. Completion writes the file under session.folder_id, even if the request destination changed after initialization. The newer manage-file-request guide correctly describes this exception.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/upload-request/[token]/multipart/init.ts",
+          "symbol": "Destination settled at init and stored in session.folder_id"
+        },
+        {
+          "file": "apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts",
+          "symbol": "File creation and destination gates use session.folder_id"
+        }
+      ]
+    }
+  ],
+  "resolution": "Qualify English and affected locales as newly started uploads; mention that already-initialized multipart sessions retain their recorded destination. German remains faithful and unpublished pending coordinated correction."
+}

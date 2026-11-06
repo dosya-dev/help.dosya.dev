@@ -1,0 +1,137 @@
+{
+  "title": {
+    "text": "Crea un proceso seguro de archivos en n8n",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Configura una operación de dosya con etiquetas reales. Prueba los datos del archivo de salida y revisa versiones de subida, esperas de reintento y enlaces duplicados.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Código revisado en local el 14/10/2026: apps/n8n/nodes/Dosya/Dosya.node.ts; apps/n8n/nodes/Dosya/actions.ts; apps/n8n/nodes/Dosya/methods.ts; apps/n8n/nodes/Dosya/transport.ts; apps/n8n/test/actions.test.mts; apps/n8n/test/transport.test.mts; apps/n8n/examples/01-archive-gmail-attachments.json; apps/n8n/examples/02-store-and-share-pdf.json; apps/n8n/examples/03-create-client-folder.json; apps/n8n/README.md. Se comprobaron el nodo y las pruebas HTTP simuladas. No se activó ningún proceso ni se crearon archivos o enlaces para compartir en producción.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "proceso de n8n",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "automatización de archivos",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "subida desde n8n",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "subida de archivos",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Esquema seguro de automatización de archivos en n8n: salida del activador, destino de dosya, ejecución manual, revisión de la salida y activación.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Configuración de Zapier en dosya frente a los controles Resource y Operation de un nodo dosya de n8n.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Crea el proceso de dosya para una operación explícita y revisa una ejecución manual antes de activarlo. El nodo comunitario tiene acciones, pero no activador de dosya. Empieza con un activador de n8n o de la aplicación anterior.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/n8n-workflow-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/n8n-workflow-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/n8n-workflow-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/n8n-workflow-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/n8n-workflow-workflow-map-2026-10-14.webp\" alt=\"Esquema seguro de automatización de archivos en n8n: salida del activador, destino de dosya, ejecución manual, revisión de la salida y activación.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Usa una entrada desechable para demostrar la asignación del campo binario, el destino y el efecto antes de dejar el activador sin supervisión. <a class=\"workflow-map-full\" href=\"/screenshots/n8n-workflow-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/n8n-workflow-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/n8n-workflow-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Elige la operación expresamente",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "| Recurso y operación | Entrada y efecto |\n| --- | --- |\n| **File → Upload** | Lee un campo binario de entrada, por defecto `data`, y lo guarda en **Workspace** y **Folder**. Si ya existe un archivo del mismo nombre en esa carpeta, añade una versión. |\n| **File → Download** | Usa el ID de archivo elegido o asignado y escribe sus bytes en **Output Data Field Name** para otros nodos. |\n| **File → Get Many** | Lista una carpeta o **Workspace Root**. **Return All** recorre todas las páginas. Si no, **Limit** vale `50` por defecto. |\n| **Folder → Create** | Crea la carpeta bajo **Parent Folder** o devuelve la existente. La opción de sustituir barras permite conservar nombres como `A/B` en una sola carpeta. |\n| **Share Link → Create** | Crea un enlace público de archivo o carpeta, con caducidad, código de acceso de al menos **8 caracteres** y **View Only** opcionales. Cada llamada correcta crea otro enlace. |",
+    "changed": true,
+    "why": "Aclara que se trata de una opción de configuración."
+  },
+  "body8": {
+    "text": "Usa **From List** para un destino fijo. Usa **By ID** o una expresión si un nodo anterior aporta el ID. El identificador es más estable que el nombre visible.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Crea un proceso en n8n con un activador manual o específico de la aplicación. Obtén un elemento desechable para ver sus campos JSON y binarios.\n2. Añade **dosya.dev**, elige **Resource** y **Operation** y la credencial dedicada **dosya.dev API**.\n3. Elige **Workspace** y **Folder** de destino. Si no eliges carpeta o seleccionas **Workspace Root**, el destino es la raíz. Para descargar o compartir, basta un ID de destino asignado. **Workspace** solo sirve para explorar sus selectores.\n4. Para **Upload**, revisa **Binary** del nodo anterior e indica el campo en **Input Data Field Name**. Son habituales `data` y nombres de adjuntos de Gmail como `attachment_0`. Deja **File Name** vacío para conservar el nombre de entrada o asigna otro expresamente.\n5. Ejecuta solo el nodo dosya y revisa la salida antes de conectar pasos posteriores. La subida devuelve `id`, `name`, `size`, `mime_type`, `version`, `is_new_version`, `workspace_id`, `folder_id`, `created_at`, `hash_verified`, `deduplicated` y `upload_method`.\n6. Añade bifurcaciones o un proceso de error para rechazos. Excluye credenciales y contenido de archivos de los mensajes. Conserva estado HTTP, frase de dosya e ID de ejecución de n8n.\n7. Prueba la misma entrada otra vez solo tras revisar los efectos descritos abajo. Confirma el resultado en la carpeta prevista de dosya y activa el proceso.",
+    "changed": true,
+    "why": "Explica el destino con una construcción gramatical completa."
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Configuración de Zapier en dosya frente a los controles Resource y Operation de un nodo dosya de n8n.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La captura es de Zapier. Crea el proceso en el editor de n8n con un nodo **dosya.dev** y verifica la salida en el registro de ejecución. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "La ejecución manual solo cambia el destino elegido y devuelve ID que otros pasos pueden asignar. En una subida, `hash_verified: true` confirma que dosya verificó el SHA-256 aportado. `is_new_version: true` identifica una versión del mismo nombre y `deduplicated: true`, la repetición idempotente de una solicitud dentro de esa ejecución.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Crear una carpeta devuelve `created: false` si reutilizó una existente del mismo nombre. Crear un enlace devuelve `url`, `target_type`, `target_id`, `expires_at`, `view_only`, `access_code_required`, `access_mode` y `created_at`. Envía el enlace solo tras comprobar destino y restricciones.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Tiempos, reintentos y efectos al repetir",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- Hasta **50 MiB** (**52.428.800 bytes**), se usa una solicitud de subida con suma de comprobación y tiempo de espera de **10 minutos**. Los archivos mayores usan partes de **10 MiB** (**10.485.760 bytes**) y se finalizan tras completar todas.\n- Las solicitudes normales tienen **60 segundos** de plazo. Para `429`, se respeta `Retry-After` hasta **30 segundos**, con **3 intentos en total**.\n- Lecturas autenticadas, incluida la solicitud de URL firmada de descarga temporal, creación de carpetas y partes de subida pueden reintentar una desconexión o `502`, `503` o `504`. La descarga de bytes desde la URL tiene **10 minutos** de plazo y ningún reintento interno. Reejecuta el nodo tras revisar el fallo. Crear carpetas es seguro al repetir porque se reutiliza el nombre existente.\n- Una subida de una solicitud lleva una clave de idempotencia derivada de ejecución, nodo, destino, nombre y contenido. **Retry On Fail** de n8n en esa ejecución puede recibir la subida completada sin escribir dos veces.\n- **Create Share Link** no se reintenta tras un fallo de red ambiguo. Comprueba dosya antes de repetir: otro intento puede crear un segundo enlace activo.\n- Repetir todo el proceso crea otra ejecución. Subir con el mismo nombre añade otra versión y volver a compartir crea otra URL.",
+    "changed": true,
+    "why": "Usa una construcción verbal natural."
+  },
+  "body26": {
+    "text": "Activar el proceso hace que futuros eventos del activador generen efectos externos. Subir o crear carpetas puede cambiar el estado del espacio de trabajo compartido. Los destinatarios pueden abrir un enlace hasta su caducidad o revocación. Desactivar detiene ejecuciones nuevas de n8n, pero no quita archivos, versiones, carpetas ni enlaces ya creados.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Fallos habituales",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- **No workspace selected**, **No file selected** o **No folder selected** indican un selector obligatorio vacío. Comprueba la expresión con el elemento fallido.\n- **The folder name is empty** indica que el nombre o su expresión no tenía un segmento válido.\n- **The access code is shorter than 8 characters** se valida antes de compartir. Alarga el código del destinatario.\n- Un `401` genera **dosya.dev did not accept the API key**. Sustituye la credencial caducada, revocada o mal escrita.\n- Un `403` puede indicar ámbito, permiso del miembro, espacio de trabajo fijado o carpeta de referencia no admitida. Sigue la frase concreta del servidor, sin ampliar todas las restricciones.\n- Un `404` puede indicar ID erróneo, elemento borrado o en la papelera, o que la clave no puede verlo.\n- Un `413` indica que se supera el máximo por archivo del plan, espacio de trabajo o clave de API. Los errores de almacenamiento remiten al propietario a facturación o al administrador del espacio de trabajo a su límite configurado.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "- [Conecta n8n](/integrations/n8n-connect)\n- [Elige eventos de webhook](/developers/webhook-events)\n- [Sube archivos](/uploading/files-and-folders)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Ereignisabonnements wählen"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 180,
+    "text": "Wählen Sie Ereignisse für Upload, Löschen oder Freigabezugriff. Verstehen Sie die Nutzdaten und testen Sie genau die Änderungen, die Ihr Empfänger verarbeiten muss."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 883,
+    "text": "Am 2026-10-14 anhand von apps/api/src/lib/webhooks/events.ts; apps/api/src/lib/webhooks/emit.ts; apps/api/src/lib/webhooks/is-new-version-contract.unit.test.ts; apps/api/src/lib/webhooks/share-accessed-timestamp-contract.unit.test.ts; apps/api/src/pages/api/share/[token].ts; apps/api/src/pages/api/share/[token]/download.ts; apps/api/src/pages/api/share/[token]/download-all.ts; apps/api/src/pages/api/webhooks/[id]/index.ts; apps/web/src/pages/integrations/webhooks.tsx; src/pages/developer/api.astro lokal geprüft: akzeptierte Namen, Auswahlbeschriftungen, Nutzdatenfelder, Verhalten bei Änderungen und Zustellungsheader. Nur Repository-Belege, keine Produktionsanfrage."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Ereignisse"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Datei hochgeladen Webhook"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Datei gelöscht Webhook"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Freigabe aufgerufen Webhook"
+  },
+  {
+    "key": "keyword4",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook-Nutzdaten"
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 132,
+    "text": "Entscheidungshilfe für dosya-Webhook-Ereignisse und Prüfung eines Beispiels je abonnierter Nutzdatenart."
+  },
+  {
+    "key": "alt9",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 149,
+    "text": "dosya-Zapier-Seite, getrennt von der Auswahl eigener Webhook-Ereignisse unter Integrationen und Webhooks."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 422,
+    "text": "dosya meldet einem Endpunkt drei Ereignistypen: `file.uploaded`, `file.deleted` und `share.accessed`. Abonnieren Sie nur Änderungen, die Ihr Empfänger authentifizieren und verarbeiten kann. Die Auswahl filtert künftige Nachrichten dieses Endpunkts. Frühere Aktivität wird nicht nachgeliefert."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Bedeutung der Ereignisse"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 969,
+    "text": "| Ereignis | Auslöser | Felder in `data` |\n| --- | --- | --- |\n| `file.uploaded` | Neue Datei fertig hochgeladen oder bestehende Datei durch neue Version ersetzt, auch über Web-App, CLI, WebDAV, SFTP oder S3-Gateway. | `file_id`, `name`, `size` in Bytes, `folder_id` mit möglichem null, numerische `version` und `is_new_version` |\n| `file.deleted` | Datei im Papierkorb oder endgültig gelöscht. Ordnerlöschen erzeugt je betroffener Datei im Teilbaum ein Ereignis. | `file_id`, `name` und boolesches `permanent` |\n| `share.accessed` | Öffentliche Freigabe angesehen, freigegebene Datei oder Ordnerarchiv heruntergeladen. | `share_id`, `token`, `access_type`, `accessed_at` und zutreffendes `file_id` oder `folder_id` |"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 537,
+    "text": "`file.uploaded` bedeutet neue Datei oder neue Version. Unterscheiden Sie mit `data.is_new_version`, nicht anhand des Ereignisnamens. `permanent: false` bedeutet Papierkorb, `permanent: true` endgültiges Löschen ohne Wiederherstellung. Freigabezugriff nutzt `access_type` wie `view`, `download` und `download_all`. Ein Aufruf kann Datei, Ordner oder Bündel betreffen."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 367,
+    "text": "Jede Nachricht hat außen Ereignis-`id`, `type`, Unix-Sekundenzeit `created`, `workspace_id` und `data`. Header wiederholen die Ereigniskennung als `X-Dosya-Event-Id` und den gewählten Namen als `X-Dosya-Event-Type`. Nutzen Sie die äußere `id` als persistenten Deduplizierungsschlüssel."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1469,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" alt=\"Entscheidungshilfe für dosya-Webhook-Ereignisse und Prüfung eines Beispiels je abonnierter Nutzdatenart.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Ordnen Sie jeden Folgejob einem dokumentierten Ereignis zu. Testen Sie repräsentative Nutzdaten vor produktiven Auswirkungen. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Schritte"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 689,
+    "text": "1. Öffnen Sie [Integrationen → Webhooks](https://app.dosya.dev/integrations/webhooks) im aktiven Workspace des Endpunkts.\n2. Finden Sie die URL und wählen Sie **Bearbeiten**.\n3. Wählen Sie unter **Ereignisse** **Datei hochgeladen**, **Datei gelöscht** oder **Freigabelink aufgerufen**. Mindestens eines muss gewählt bleiben, sonst kommt **Wählen Sie mindestens einen Ereignistyp.**\n4. Prüfen Sie **Endpunkt-URL**, **Beschreibung** und **Aktiv** im Dialog. Wählen Sie **Speichern**.\n5. Prüfen Sie die gewünschten Ereignisnamen als Markierungen auf der Karte."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 409,
+    "text": "Webhook-Verwaltung erfordert Workspace-Mitgliedschaft und `manage_settings`. REST-Zugangsdaten brauchen dafür **Vollzugriff**. Nicht unterstützte Werte melden in der API `unknown event type: VALUE`, leere Listen `events must be a non-empty array`."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 634,
+    "text": "Per REST nutzen Sie `PATCH /api/webhooks/{endpoint_id}`. Senden Sie die vollständige Ersatzliste. `events` beschreibt das gespeicherte Abonnement, kein zusätzliches Element:\n\n```bash\ncurl --fail-with-body --silent --show-error --request PATCH \\\n  \"https://api.dosya.dev/api/webhooks/$DOSYA_WEBHOOK_ID\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\"events\":[\"file.uploaded\",\"file.deleted\"]}'\n```"
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 166,
+    "text": "Nutzen Sie weder `share.created` noch `folder.created` oder `member.joined`. Die aktuelle API akzeptiert diese Webhook-Ereignisse nicht."
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Abonnement mit echten Aktionen prüfen"
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 354,
+    "text": "**Testereignis senden** schickt immer künstliche `file.uploaded`-Nutzdaten mit `data.test: true`, auch wenn der Endpunkt nur andere Ereignisse abonniert. Prüfen Sie damit URL-Erreichbarkeit und Signaturverarbeitung. Führen Sie danach je gewähltem Typ eine harmlose echte Aktion aus:"
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 489,
+    "text": "- Laden Sie eine kleine entbehrliche Datei hoch. Prüfen Sie `is_new_version: false`.\n- Laden Sie eine neue Version hoch. Prüfen Sie `is_new_version: true` und die erhöhte Versionsnummer.\n- Verschieben Sie die Testdatei in den Papierkorb. Prüfen Sie `permanent: false`. Endgültig löschen nur bei entbehrlichen Testdaten.\n- Öffnen Sie eine Testfreigabe und laden Sie sie herunter. Prüfen Sie die Unterscheidung von `view` und `download`."
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 415,
+    "text": "Öffnen Sie **Zustellungen** auf der Endpunktkarte und gleichen Sie `event_type`, Erstellungszeit, Status und Ereignis-ID mit dem Empfängerprotokoll ab. Der Empfänger sollte Originalbytes authentifizieren, die Ereignis-ID speichern und erst nach zuverlässiger Speicherung 2xx senden. Doppelter Empfang darf keine externe Aktion wiederholen."
+  },
+  {
+    "key": "body30",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 744,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"dosya-Zapier-Seite, getrennt von der Auswahl eigener Webhook-Ereignisse unter Integrationen und Webhooks.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Zapier-Einrichtung verwaltet eigene Zugangsdaten und Einladungen. Wählen Sie eigene ausgehende Abonnements unter **Integrationen → Webhooks**. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body32",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Erwartetes Ergebnis"
+  },
+  {
+    "key": "body34",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 344,
+    "text": "Die Karte nennt nur nötige Ereignisnamen. Jede kontrollierte Produktaktion erzeugt eine passende signierte Zustellung. Der Empfänger erfasst ihr Ereignis einmal mit dokumentierten Feldern. Nicht gewählte Typen erzeugen keine Zustellung für diesen Endpunkt."
+  },
+  {
+    "key": "body36",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Weitere Anleitungen"
+  },
+  {
+    "key": "body38",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 251,
+    "text": "- [Webhook-Endpunkt erstellen](/developers/webhook-create)\n- [Webhook-Zustellungsversuche prüfen](/developers/webhook-deliveries)\n- [Webhook-Signatur prüfen](/developers/webhook-signatures)\n"
+  }
+]

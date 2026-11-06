@@ -1,0 +1,32 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Session-row pruning is presented without the D1-home boundary that the detailed completion guide already documents.",
+  "entries": [
+    {
+      "articles": [
+        "api-resume-upload-session"
+      ],
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Complete or failed session rows can be pruned after seven days.",
+      "currentImplementation": "The weekly DELETE in the billing cron applies to the D1 upload_sessions table. Durable Object-home sessions live inside workspace objects, and the cited code does not establish equivalent seven-day row retention there. api-complete-upload-session already explains this limitation. Bucket multipart lifecycle cleanup and status-row retention are separate mechanisms.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/billing/cron.ts",
+          "symbol": "DELETE FROM upload_sessions WHERE status IN complete/failed AND updated_at < weekAgo"
+        },
+        {
+          "file": "apps/api/src/lib/upload/stale-multiparts.ts",
+          "symbol": "reapStaleMultiparts D1-home scope and separate storage lifecycle"
+        },
+        {
+          "file": "apps/help/src/content/articles/api-complete-upload-session.md",
+          "section": "Completion responses: D1-home and Durable Object-home row retention"
+        }
+      ]
+    }
+  ],
+  "resolution": "Qualify the source resumption guide and affected locales with the D1-home boundary, retaining status as authority and no guaranteed expiry. German remains source-faithful and unpublished pending this clarification."
+}

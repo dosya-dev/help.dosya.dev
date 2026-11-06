@@ -1,0 +1,187 @@
+{
+  "title": {
+    "text": "Fehler bei SFTP-Verbindungen und -Transfers mit dosya beheben",
+    "changed": true,
+    "why": "Die parallele Zusammensetzung „Verbindungen und -Transfers“ ist die natürliche deutsche Form."
+  },
+  "summary": {
+    "text": "Beheben Sie SFTP-Fehler bei Hostschlüssel, Passwort, Zugangsbeschränkung, Rolle, Pfad, Upload-Abschluss, Größe, Kontingent, Anfragelimit oder Unterbrechung.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 anhand von apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts quellengeprüft. Keinen Produktions-SSH-Fingerabdruck und keine Live-SFTP-Sitzung verifiziert. Begrenzte Quellkorrektur am 2026-10-23 anhand von apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts und apps/api/src/lib/kv-cache.ts: SFTP-Cache-Laufzeiten von getrennten API-Autorisierungscaches unterschieden. Konfigurierbare Listenverzögerung und Versionsersatz präzisiert. Datum und Screenshots der vollständigen Prüfung behalten ihren ursprünglichen Umfang. Keine Produktionsaktion.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "dosya-SFTP-Anmeldung gescheitert",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "SFTP-Berechtigung verweigert",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "SFTP-Abschluss gescheitert",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "SFTP-Hostschlüssel geändert",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "SFTP-Wiederherstellung: SSH-Host prüfen, per Passwort anmelden, Workspace auflisten, Probe übertragen, CLOSE-Antwort und Cloud-Datei prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-API-Schlüsseldialog: SFTP-Berechtigung, Workspace-Bindung, Umfang, Gültigkeit und unzulässige Ordner-/IP-Beschränkungen prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Bestimmen Sie die Fehlerstufe: vor der Anmeldung, beim Auflisten der Workspaces, während der Datenübertragung oder beim Schließen der Datei. dosya speichert SFTP-Uploads bei **CLOSE**. 100 % im Client beweisen daher nicht, dass die Cloud-Datei angenommen wurde.",
+    "changed": true,
+    "why": "Die Schritte benennen die Fehlerstufen flüssiger und erklären präzise, was **CLOSE** bedeutet."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-workflow-map-2026-10-14.webp\" alt=\"SFTP-Wiederherstellung: SSH-Host prüfen, per Passwort anmelden, Workspace auflisten, Probe übertragen, CLOSE-Antwort und Cloud-Datei prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Eine Ordnerliste belegt Anmeldung und Pfadzugriff. Ein Upload ist erst fertig, wenn CLOSE gelingt und die heruntergeladenen Cloud-Bytes übereinstimmen. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "| Einstellung | dosya-Wert |\n| --- | --- |\n| Protokoll | SFTP / Dateiübertragungsprotokoll über SSH |\n| Host | `sftp.dosya.dev` |\n| Port | `2222` |\n| Benutzername | Konto-E-Mail des API-Schlüsselinhabers mit gleicher Groß-/Kleinschreibung |\n| Authentifizierung | Passwort |\n| Passwort | Vollständiger `dos_…`-API-Schlüssel |\n| Startordner | `/` |",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Das Gateway akzeptiert weder dosya-Kontopasswort, OAuth-/MCP-Token, öffentliche SSH-Zugangsschlüssel, FTP noch FTPS. Es bietet keine interaktive Shell. In OpenSSH wählt großes `-P 2222` den Port. Kleines `-p` bedeutet etwas anderes.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Erstellen Sie eigene Zugangsdaten unter **Profil → API-Schlüssel**. Sie müssen **SFTP** erlauben und bei Workspace-Bindung einen zugänglichen Workspace wählen. Nutzen Sie **Nur lesbar** zum Auflisten/Herunterladen, **Vollzugriff** zum Schreiben. **Nur Upload** kann die für viele Clients nötigen Listen nicht abrufen. Ordneranker und erlaubte-IP-Beschränkungen lehnt das Gateway ab. Binden Sie stattdessen einen Workspace. Gültigkeit, aktive Stunden und ausdrückliche Nutzungslimits gelten weiter.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Hostidentität getrennt vom Passwort prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Vergleichen Sie beim ersten Verbinden Hostname, Port, Schlüsseltyp und Fingerabdruck über einen getrennten Kanal mit vertrauenswürdigen Angaben von dosya-Support oder Admin. Diese Anleitung nennt keinen zertifizierten Produktionsfingerabdruck.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Bei **REMOTE HOST IDENTIFICATION HAS CHANGED!** stoppen Sie. Bestätigen Sie eine legitime Rotation vor Änderung von `known_hosts`. Neue API-Schlüssel beheben keine Hostschlüssel-Abweichung. Deaktivierte Prüfung entfernt den Schutz der Warnung.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Anmeldefehler beheben",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Prüfen Sie genaue E-Mail, ganze Zugangsdaten, SFTP-Protokoll, Workspace-Bindung und Gültigkeit. Fünf falsche Passwortversuche von einer Quelladresse im Erfassungsfenster können sie für 15 Minuten sperren. Raten Sie nicht weiter. Korrigieren Sie Zugangsdaten und warten Sie die Sperre vor einem Versuch ab.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "Unauthentifizierte Verbindungen enden standardmäßig nach 30 Sekunden. Vorübergehende API-Prüffehler zählen nicht als falsches Passwort. Notieren Sie die Client-Zeit und testen Sie einmal erneut, statt bekannte gültige Zugangsdaten sofort zu ersetzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Erfolgreiche SFTP-Anmeldungen und Rollenberechtigungen bleiben jeweils bis zu 60 Sekunden im Cache. Für die API-Autorisierung gelten eigene Caches. Daraus lässt sich keine allgemeine Aussage zur Widerrufswirkung ableiten. Prüfen Sie nach einem Widerruf oder Rollenwechsel mit einer neuen Verbindung und einer harmlosen Aktion, ob die Ablehnung greift, sobald die Invalidierung wirksam ist. Ein offener Kanal beweist nicht, dass spätere Aktionen noch gespeichert werden können.",
+    "changed": true,
+    "why": "Die Cache- und Widerrufsaussage ist vollständig und idiomatischer formuliert."
+  },
+  "body26": {
+    "text": "## Pfad- und Berechtigungsmeldungen verstehen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- **SFTP ist für Ihre Rolle nicht verfügbar.**: Der aktiven Workspace-Rolle fehlt `access_sftp`. Bitten Sie Inhaber/Admin um Rollenänderung.\n- **access to that workspace is not permitted for this credential** (Status 3): Mitgliedschaft, Workspace-Bindung oder Rolle deckt den Pfad nicht ab.\n- **no such file or directory** (Status 2): Schreibfehler im gelisteten Namen oder unsichtbare Ressource. Beginnen Sie bei `/` und nutzen Sie dort angezeigten Workspace-Namen oder Slug.\n- **the parent directory does not exist or is not writable by this credential**: Vorhandenes Ziel und Erstellen-/Upload-Berechtigung nötig.\n- **this server supports open for reading or writing, not append or read-write**: Der Client wählt nicht unterstütztes Anhängen/Fortsetzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "Das Wurzelverzeichnis listet die erlaubten Workspaces auf, enthält aber nicht die WebDAV-Sammlung **All**. Workspaces lassen sich nicht per SFTP erstellen. `chmod` und `chown` werden bestätigt, ohne die dosya-Berechtigungen zu ändern. Symbolische Links werden nicht unterstützt.",
+    "changed": true,
+    "why": "Die Formulierung unterscheidet das Wurzelverzeichnis und die WebDAV-Sammlung **All** klarer."
+  },
+  "body32": {
+    "text": "## Upload-Abschluss prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "Die aktuelle Bereitstellungsgrenze beträgt **352 MiB (369.098.752 Bytes)** je SFTP-Upload. Eine Bereitstellung kann weniger vorgeben. Workspace-Dateirichtlinie, verfügbarer Cloud-Speicher, Zugangsdaten- oder Rollenlimits können kleinere Dateien ablehnen.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "| Transferergebnis | Maßnahme |\n| --- | --- |\n| **write past the 352 MB per-file limit** (oder anderer Wert) | Geeignete dosya-Uploadmethode für die ganze Datei wählen. Andere Schreibposition umgeht die Grenze nicht. |\n| **close failed: API 403 …** | Berechtigungs-/Richtliniengrund lesen. Erfolgreiches WRITE allein belegt keine Cloud-Speicherung. |\n| **close failed: API 429 (rate limited - back off and retry) …** | Paralleltransfers stoppen, warten und ganze Datei nach freiem Kontingent oder Platz erneut senden. |\n| **access to this workspace was revoked while the upload was in flight** | Berechtigte Mitgliedschaft/Rolle herstellen oder erlaubtes anderes Ziel wählen. Teil-Handle nicht fortsetzen. |\n| Allgemeines `SSH_FX_FAILURE` | Operation und begrenzte Servermeldung sichern. API 403 wird Berechtigung verweigert, 404 Datei fehlt, sonstige Fehler Status 4. |",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "Uploads werden während der SFTP-Sitzung gepuffert und beim Schließen gespeichert. Leere Uploads erzeugen derzeit keine Datei. Unterbrochene Schreibvorgänge lassen sich nach Ende der Sitzung serverseitig nicht fortsetzen. Vermeiden Sie **Resume**, **Append**, `reput` und `put -a`. Beginnen Sie bei Offset null, möglichst unter einem neuen Testnamen. Durch erneutes Öffnen wird die Übertragung nicht am alten Anfang fortgesetzt.",
+    "changed": true,
+    "why": "Die Formulierung macht den Speicherzeitpunkt und das Verhalten beim erneuten Öffnen deutlicher."
+  },
+  "body40": {
+    "text": "Ein vorhandener Pfad kann beim Ersetzen eine dosya-Dateiversion und neue aktuelle Bytes erhalten. `rm` und Ordnerlöschen verschieben zulässige Inhalte in den Papierkorb und widerrufen Freigabelinks. Aufbewahrung: sieben Tage bei Free-Inhabern, 30 bei anderen Tarifen. Endgültiges Leeren lässt sich nicht rückgängig machen.",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "1. Verbinden Sie sich. Führen Sie `pwd` und `ls` bei `/` aus.\n2. Öffnen Sie den zurückgegebenen Workspace-Namen und listen Sie einen Ordner.\n3. Laden Sie eine harmlose bekannte Datei herunter. Vergleichen Sie die Bytes lokal.\n4. Laden Sie, falls erlaubt, eine nicht leere eindeutig benannte Probe hoch. Warten Sie den endgültigen Abschluss ab.\n5. Laden Sie dosya **Dateien** neu. Prüfen Sie Name, Größe und nach Download den SHA-256-Wert.",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "Ordneränderungen anderer Protokolle können bis Ende des konfigurierten Ordnercaches verzögert erscheinen. Standard sind 10 Sekunden. Warten Sie die jeweilige Frist ab und listen Sie erneut vor Meldung einer alten Ansicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"dosya-API-Schlüsseldialog: SFTP-Berechtigung, Workspace-Bindung, Umfang, Gültigkeit und unzulässige Ordner-/IP-Beschränkungen prüfen.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Prüfen Sie genau die als SFTP-Passwort verwendeten Zugangsdaten. Gültige Geheimnisse können dennoch an Umfang oder Zugriffsgrenzen scheitern. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "Nennen Sie dem Support Client und Version, Host und Port, Operation, Workspace und Pfad mit geschwärzten Privatnamen, Status und Meldung, Dateigröße, Zeit und Zeitzone sowie die Fehlerstufe: Anmeldung, WRITE oder CLOSE. Hängen Sie niemals API-Schlüssel, Passworteingaben oder private Dateiinhalte an.",
+    "changed": true,
+    "why": "Die Anweisung verwendet den passenden Dativ und löst knappe Schrägstrichformen auf."
+  },
+  "body52": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body54": {
+    "text": "- [SFTP verbinden](/integrations/sftp-connect)\n- [API-Schlüssel widerrufen](/developers/revoke-api-key)\n",
+    "changed": false,
+    "why": ""
+  }
+}

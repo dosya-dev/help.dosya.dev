@@ -1,0 +1,57 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Desconectar uma conta de importação da nuvem",
+    "summary": "Remova uma conta da nuvem vinculada sem confundir a remoção do token com desfazer a importação. Antes, conclua ou cancele as tarefas de transferência ativas para protegê-las.",
+    "verification": "Revisado localmente em 2026-10-14 com base em {keep00000}, {keep00001}, {keep00002}, {keep00003}. O comportamento de “Desconectar uma conta de importação da nuvem” em produção não foi testado. Esta revisão aguarda publicação. Correção pontual do texto original conferida em 2026-10-23 com base em {keep00004} e {keep00005}. A remoção da conta vinculada e a exclusão em cascata das tarefas e dos itens foram qualificadas explicitamente como estado final de uma desconexão bem-sucedida. A data de revisão do artigo completo e as capturas existentes mantêm o escopo original. Nenhuma ação foi feita em produção.",
+    "keyword0": "desconectar Google Drive",
+    "keyword1": "desconectar OneDrive",
+    "keyword2": "desconectar Dropbox",
+    "keyword3": "remover conta da nuvem",
+    "keyword4": "revogar acesso de importação",
+    "keyword5": "contas conectadas",
+    "keyword6": "armazenamento na nuvem",
+    "alt10": "Mapa em quatro etapas para desconectar uma conta de importação da nuvem: procurar uma importação ativa pelo e-mail, concluir ou cancelar a tarefa e aguardar o aviso final, escolher Disconnect uma vez e esperar com o controle desativado, exigir Account disconnected e confirmar que a linha sumiu.",
+    "body0": "A ação {keep00022} remove uma identidade vinculada do provedor imediatamente, sem diálogo de confirmação. Como as tarefas de importação estão vinculadas a essa conta com exclusão em cascata, conclua ou cancele o trabalho ativo antes de usá-la.",
+    "body2": "{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}O mapa começa com “Procure uma importação ativa vinculada ao e-mail da conta” e termina com “Exija Account disconnected e confirme que a linha da conta sumiu”. {keep00014}Abrir captura de tela em tamanho real{keep00015}.{keep00016}{keep00017}",
+    "body4": "## Etapas",
+    "body6": "1. Confira em {keep00023} e na página do provedor se há um cartão de importação ativa associado ao e-mail da conta a remover.\n2. Deixe a tarefa terminar ou escolha {keep00024} no cartão de progresso e aguarde o aviso {keep00025}.\n3. Abra {keep00026}, encontre o grupo Google Drive, OneDrive ou Dropbox e confira o e-mail completo.\n4. Escolha {keep00027} na linha uma vez. Durante a requisição, o controle mostra um indicador de carregamento e fica desativado.\n5. Exija o aviso de sucesso {keep00028} com {keep00029} e confirme que a linha sumiu.\n6. Abra um arquivo já importado. Depois, acesse separadamente as configurações de segurança do provedor se também quiser revogar ali a autorização do app dosya.",
+    "body8": "Se a exclusão falhar, o dosya mostra {keep00030} com a mensagem da API ou {keep00031} O servidor retorna **Account not found** para um ID desatualizado ou de outra pessoa. Após uma desconexão bem-sucedida, os arquivos concluídos ficam como objetos normais do dosya. A conta vinculada, os registros de suas tarefas de importação e os registros de itens não concluídos são removidos.",
+    "body10": "## Resultado esperado",
+    "body12": "O e-mail da conta escolhida no provedor não aparece em Configurações nem na página do provedor. As cópias existentes continuam legíveis, e a próxima tentativa de importar exige reconectar uma conta.",
+    "body14": "## Guias relacionados",
+    "body16": "- [Conectar uma conta da nuvem]({keep00018})\n- [Acompanhar uma importação]({keep00019})\n- [Importar do Google Drive]({keep00020})\n- [Revisar sessões ativas no dosya]({keep00021})\n"
+  },
+  "terms": [
+    {
+      "en": "cascade deletion",
+      "pt-BR": "exclusão em cascata",
+      "pos": "noun f",
+      "where": "cloud-import account foreign-key deletion removes dependent job/item rows; distinct rollback of completed file objects",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is source inspection, revisado localmente com base em; paths/dates/audit scope preserved. Item is the correct plural itens in registros dos itens, with unchanged cascading-removal scope."
+    },
+    "alt10": {
+      "english": "Disconnect and Account disconnected are labels pictured in the English screenshot.",
+      "term": "Workflow is the pictured safe disconnect sequence, not n8n automation."
+    },
+    "body2": {
+      "english": "Account disconnected remains the label quoted from the English screenshot."
+    },
+    "body8": {
+      "english": "Account not found is the exact raw DELETE API response for stale/non-owned ID at accounts/[id].ts:23, not a translated catalog control.",
+      "term": "Item is naturally plural itens in registros de itens não concluídos; glossary singular item is inflected, with unchanged unfinished-item scope."
+    },
+    "summary": {
+      "term": "Rollback would undo the import, explicitly desfazer a importação. The glossary reversão da atualização is application-package rollback, not imported files."
+    },
+    "body6": {
+      "term": "Existing reviewed 'aviso de sucesso' names this actual action-result feedback. Cancellation and disconnect result messages are explicitly tied to the corresponding actions and row disappearance. Caller: apps/web/src/pages/profile/integrations.tsx:44;apps/web/src/lib/cloud-import-toasts.ts:38. It is not the inbox/push delivery excluded by the glossary toast scope."
+    }
+  }
+}

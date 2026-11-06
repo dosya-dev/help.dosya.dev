@@ -1,0 +1,45 @@
+{
+  "target": "de",
+  "results": {
+    "title": "WebDAV-Sperr- und Berechtigungsfehler beheben",
+    "summary": "Unterscheiden Sie WebDAV-Ablehnungen mit 403, Vorbedingungskonflikte mit 412 und Inhaltssperren mit 423. Wiederholen Sie erst nach Behebung der gemeldeten Ursache.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/methods/lock.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/move.ts, apps/api/src/lib/webdav/methods/delete.ts, apps/api/src/lib/webdav/views.ts, apps/api/src/lib/backup-lock.ts quellengeprüft. Produktionsfehler nicht nachgestellt.",
+    "keyword0": "WebDAV-Sperr- und Berechtigungsfehler",
+    "keyword1": "WebDAV-Verbindungen zuverlässig nutzen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: WebDAV-Status erfassen, benannte 403-Berechtigung korrigieren, geänderte 412-Vorbedingung abgleichen und 423-Produktsperre lösen.",
+    "alt8": "dosya-WebDAV-Übersicht mit Get API Key, Connect und Browse für die Nutzung als Netzlaufwerk.",
+    "body0": "WebDAV-Clients fassen verschiedene Serverantworten oft als „Zugriff verweigert“ oder „Datei gesperrt“ zusammen. Sichern Sie HTTP-Code und Inhalt vor Zugangsdatenänderung. dosya nutzt 403 für Berechtigungs-/Richtlinienablehnung, 412 für nicht erfüllte Zustandsvorbedingung, 423 für gesperrten Inhalt und 429 für Anfrage- oder Nutzungslimits.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: WebDAV-Status erfassen, benannte 403-Berechtigung korrigieren, geänderte 412-Vorbedingung abgleichen und 423-Produktsperre lösen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: WebDAV-Status erfassen, benannte 403-Berechtigung korrigieren, geänderte 412-Vorbedingung abgleichen und 423-Produktsperre lösen. <a class=\"workflow-map-full\" href=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-lock-permission-errors-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "dosya meldet WebDAV-Sperren der Klasse 2 für Clientkompatibilität. Ein normales LOCK erhält ein undurchsichtiges Token mit einer Stunde Gültigkeit. Es ist keine bleibende dosya-Inhaltssperre. Echte 423-Antworten kommen von Datei-/Ordnersperren, gesperrten übergeordneten Ordnern, versiegeltem Vault-Ziel oder gesperrter WordPress-Sicherung.",
+    "body6": "## Schritte",
+    "body8": "1. Stoppen Sie automatische Wiederholungen. Notieren Sie Verb, Quell- und Zielpfad, HTTP-Code, Antworttext, Zeit und Clientversion. Entfernen Sie Autorisierungsheader und Geheimnisse mit `dos_…` vor dem Sichern des Protokolls.\n2. Lesen Sie bei 403 den Inhalt. API-Schlüsselumfang, WebDAV-Auswahl, IP-/Aktivzeitbedingungen von API-Schlüssel oder Rolle, Workspace-Bindung, Mitgliedschaft, Rollen-WebDAV-Zugriff, Aktionsberechtigung, virtuelle Zielansicht, Endungsrichtlinie und Ordneranker brauchen verschiedene Korrekturen.\n3. Aktualisieren Sie bei 412 **Precondition Failed** das Ziel. Vergleichen Sie es mit dem lokalen Element. `If-Match` lehnt Überschreiben nach ETag-Änderung ab. `If-None-Match: *` oder `Overwrite: F` lehnt Ersetzen eines nun belegten Namens ab.\n4. Prüfen Sie bei 423 **Locked** Ziel und sämtliche übergeordneten Zielordner in dosya. Entsperren Sie über die zuständige Datei-, Ordner-, Vault- oder Sicherungssteuerung. Wiederholtes WebDAV-UNLOCK umgeht keine Produktsperre.\n5. Pausieren Sie bei 429 parallele Arbeit und beachten Sie `Retry-After`. dosya begrenzt je IP auf 1.200 Anfragen/Minute, je Person auf 600 Anfragen/Minute. Explizite API-Schlüssel-/Rollennutzungsgrenzen gelten zusätzlich.\n6. Wiederholen Sie nach geänderter Ursache eine nicht destruktive Aktion. Aktualisieren Sie den enthaltenden Ordner. Bleibt derselbe Status, sichern Sie Belege und eskalieren Sie ohne Ausweitung unbeteiligter Berechtigungen.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-webdav-overview-2026-10-13.webp\" alt=\"dosya-WebDAV-Übersicht mit Get API Key, Connect und Browse für die Nutzung als Netzlaufwerk.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>dosya-WebDAV-Übersicht mit Get API Key, Connect und Browse für die Nutzung als Netzlaufwerk. <a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "Ein nur lesender API-Schlüssel ergibt vor dem Schreiben 403. MOVE braucht Vollzugriff sowie Umbenennungsberechtigung bei Namensänderung, Upload-Berechtigung bei Elternordnerwechsel und Löschberechtigung beim Überschreiben eines bestehenden Ziels. Gesperrte Quelle oder Ziel ergeben 423. Ein parallel geändertes Ziel kann 409 mit Wiederholungshinweis statt 412 ergeben.",
+    "body14": "Löschen und erneutes Erstellen des Mounts ist keine erste Abhilfe. Dabei können nützliche Statusangaben verloren gehen. Es ändert weder serverseitige Rolle, Sperre, API-Schlüsselumfang noch Inhaltsvorbedingung.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Der Client wiederholt erst nach Behebung der zum Status passenden Ursache: 403 nach Berechtigungs-/Richtlinienkorrektur, 412 nach Zustandsabgleich, 423 nach berechtigtem Entsperren oder 429 nach der Wartezeit. Erweitern Sie keine Zugriffsgrenze nur, um die Meldung zu unterdrücken.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Mit WebDAV verbinden](/integrations/webdav)\n- [dosya mit Cyberduck verbinden](/integrations/webdav-cyberduck)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "term": "The one-hour opaque WebDAV LOCK token is not a persistent product content lock, personal unlock grant or rclone authorize token."
+    },
+    "body8": {
+      "decimal": "Dots mark German thousands groups (1.000, 1.200 and/or 25.000), not decimal fractions. All original integer limits are unchanged.",
+      "term": " View describes the picker or result display, not an Ansehen permission or an Aufruf counter."
+    },
+    "summary": {
+      "term": " The same 403 authorization refusal is described as Ablehnung; the exact role/key restrictions remain explicit."
+    },
+    "alt8": {
+      "term": " Get API Key is the literal English stage heading shown in the public WebDAV reference capture; no German API-Schlüssel control is invented for that surface."
+    },
+    "body10": {
+      "term": " Get API Key is the literal English stage heading shown in the public WebDAV reference capture; no German API-Schlüssel control is invented for that surface."
+    }
+  }
+}

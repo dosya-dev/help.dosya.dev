@@ -1,0 +1,43 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Résoudre un problème d’importation cloud",
+    "summary": "Isolez un échec d’importation cloud avec un élément pris en charge, la destination exacte et le reçu de tâche, puis gérez sans risque la reconnexion, le quota ou une importation partielle.",
+    "verification": "Sources examinées localement le 2026-10-14 dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008} et {keep00009}. Le comportement en production de « Résoudre un problème d’importation cloud » n’a pas été testé ; cette révision attend sa publication.",
+    "keyword0": "importation cloud échouée",
+    "keyword1": "erreur d’importation Google Drive",
+    "keyword2": "erreur d’importation OneDrive",
+    "keyword3": "erreur d’importation Dropbox",
+    "keyword4": "importation partielle",
+    "keyword5": "dépannage d’importation",
+    "keyword6": "dépannage du stockage cloud",
+    "keyword7": "aide dosya",
+    "alt11": "Quatre panneaux montrent la vérification du compte fournisseur et de la destination, le suivi des nombres de la tâche active et une reprise limitée à une sélection ciblée de sources.",
+    "alt12": "Sélecteur Google Drive avec une sélection contrôlée et la destination dosya indiquée en bas.",
+    "body0": "L’importation cloud sépare la navigation chez le fournisseur, l’autorisation de destination, la découverte et le transfert. Testez un élément pris en charge pour repérer l’étape en échec.",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}Utilisez une importation contrôlée, les compteurs de sa carte active et sa notification finale pour isoler un échec lié au compte, à la destination, au quota ou au transfert. {keep00022}Voir la capture en taille réelle{keep00023}.{keep00024}{keep00025}",
+    "body4": "## Étapes",
+    "body6": "1. Ouvrez l’importation Google Drive, OneDrive ou Dropbox et vérifiez l’adresse e-mail du compte connecté. Utilisez {keep00039} pour {keep00040} ou {keep00041} seulement si le sélecteur demande une reconnexion du compte.\n2. À {keep00042}, sélectionnez un fichier ordinaire pris en charge. Les lignes {keep00043} sont désactivées ; un document natif peut indiquer **sera importé au format {keep00010}**. Si la navigation est limitée en débit, le sélecteur affiche un compte à rebours et réessaie automatiquement.\n3. Avant {keep00044}, lisez {keep00011} en bas. La destination est choisie hors du navigateur fournisseur et exige l’appartenance à l’espace de travail ainsi que {keep00012}.\n4. Lancez le test. Respectez **Select at least one file or folder** et la limite de 500 racines sélectionnées. Si aucune tâche n’est créée, conservez {keep00045} et son message API exact.\n5. Suivez la carte active, interrogée toutes les cinq secondes, de **Préparation de l’importation** à **Fichiers en cours d’importation : X sur Y**. À l’état final, elle disparaît : {keep00046} donne les nombres d’éléments terminés, ignorés et en échec ; {keep00047} affiche l’erreur de tâche ; {keep00048} identifie le fournisseur ou le compte source. Sans délai valide fourni, le compte à rebours de limitation du sélecteur vaut 30 secondes.\n6. Vérifiez les fichiers dosya terminés avant de retirer les originaux du fournisseur. Si la notification finale indique des échecs ou éléments ignorés, créez une sélection ciblée à partir de votre inventaire source : l’interface web n’affiche pas leurs noms issus de la réponse détaillée de tâche.",
+    "body8": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}Le bas du sélecteur confirme le nombre d’éléments sélectionnés et la destination avant la création de la tâche d’importation. {keep00031}Voir la capture en taille réelle{keep00032}.{keep00033}{keep00034}",
+    "body10": "## Résultat attendu",
+    "body12": "Le fichier de test arrive à la destination indiquée, ou la tâche précise le résultat : reconnexion, type non pris en charge, appartenance, **No upload permission**, {keep00049}, quota ou transfert.",
+    "body14": "Importation par blocs de 10 Mio, flux tampon plafonné à 32 Mio : trois tentatives par élément. La limite de fréquence des requêtes du fournisseur n’en consomme aucune. Les tâches terminées peuvent signaler des éléments en échec ou ignorés.",
+    "body16": "L’annulation marque comme ignoré le travail en attente ou en cours et abandonne l’état multipart actif. Les fichiers déjà terminés restent. Une tâche à l’état final refuse l’annulation avec **Job is already {keep00013}**. Annuler ne retire pas les fichiers importés.",
+    "body18": "## Guides associés",
+    "body20": "- [Connecter un compte cloud]({keep00035})\n- [Choisir une destination d’importation]({keep00036})\n- [Suivre et vérifier une importation]({keep00037})\n- [Comprendre l’utilisation du stockage]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "free": "Les messages API Select at least one file or folder sont non localisés (imports/index.ts31) ; les libellés de préparation, progression et conversion reprennent les catalogues exacts avec X/Y et .ext explicatifs.",
+      "term": "Folder apparaît uniquement dans le message API exact Select at least one file or folder, conservé pour le diagnostic (imports/index.ts31)."
+    },
+    "body12": {
+      "term": "Upload et folder apparaissent seulement dans les erreurs API exactes No upload permission et Destination folder not found (imports/index.ts108/120), conservées pour le diagnostic.",
+      "free": "Les deux erreurs API sont non localisées."
+    },
+    "body16": {
+      "free": "Job is already <status> est la réponse exacte de cancel.ts28/141 ; l’état reste un exemple non traduit."
+    }
+  }
+}

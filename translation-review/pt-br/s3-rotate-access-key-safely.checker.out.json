@@ -1,0 +1,43 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Trocar uma chave de acesso S3 sem interrupção",
+    "summary": "Crie e ative outra chave de API com S3, salve o segredo exibido só uma vez, migre e teste todos os clientes. Depois, revogue com segurança a chave antiga.",
+    "verification": "Revisão local de “Trocar uma chave de acesso S3 sem interrupção” conforme a implementação lançada em 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`, `⟦KEEPTOKEND⟧`. A interface de produção continua nas rotas de `⟦KEEPTOKENE⟧` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito. A correção específica do cache de revogação foi conferida no código em 2026-10-22 contra ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧ e testes específicos de chave de API e cache. A data lastReviewed do artigo completo não mudou. Nenhuma credencial de produção foi usada.",
+    "keyword0": "S3 trocar chave de acesso com segurança",
+    "keyword1": "detalhes de confiabilidade da conexão compatível com S3",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas para trocar uma chave de acesso S3 sem interrupção: duplique as restrições da chave de API antiga, preserve espaço de trabalho, pasta, escopo e limites. Ative S3 na substituta e gere-a, salve o ID de acesso e o segredo exibido só uma vez. Migre todos os clientes S3 à nova chave, comprove o sucesso de uma requisição com escopo restrito. Revogue a chave antiga após migrar, exija a recusa do ID de acesso dela.",
+    "alt8": "Referência para trocar uma chave de acesso S3 sem interrupção: visão geral do acesso compatível com S3 do dosya.",
+    "body0": "Uma credencial S3 pertence a uma chave de API do dosya e não pode ser regenerada na mesma chave. A troca segura cria outra chave de API, ativa um novo par S3, comprova seu funcionamento, migra os clientes e só então revoga a linha antiga.",
+    "body2": "⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧Este mapa mostra como trocar uma chave de acesso S3 sem interrupção: de “Duplique as restrições da chave de API antiga, preserve espaço de trabalho, pasta, escopo e limites.”, passa por “Ative S3 na substituta e gere-a, salve o ID de acesso e o segredo exibido só uma vez.” e “Migre todos os clientes S3 à nova chave, comprove o sucesso de uma requisição com escopo restrito.” e termina em “Revogue a chave antiga após migrar, exija a recusa do ID de acesso dela.”. ⟦KEEPTOKENQ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENR⟧.⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧",
+    "body4": "## Antes de começar",
+    "body6": "Liste todos os usos do ID da chave de acesso antiga. Registre escopo, protocolo S3, espaço de trabalho ou pasta de acesso restrito, faixas de IP, horários ativos, validade e limites de uso da chave de origem. ⟦KEEPTOKENAF⟧ copia as restrições visíveis, mas deixa os limites de uso em branco e redefine a validade como ⟦KEEPTOKENAG⟧.",
+    "body8": "O novo segredo S3 de 40 caracteres aparece só uma vez. Guarde-o no gerenciador de segredos do cliente. Não o coloque na linha de comando, em capturas de tela ou em chamados.",
+    "body10": "## Etapas",
+    "body12": "1. Abra **Perfil → Chaves de API**, expanda a chave antiga e escolha ⟦KEEPTOKENAH⟧.\n2. Dê à nova chave um nome que identifique a troca, restaure os limites de uso e a validade necessários, mantenha ⟦KEEPTOKENAI⟧ ativo e escolha ⟦KEEPTOKENAJ⟧.\n3. Expanda a nova linha, selecione ⟦KEEPTOKENAK⟧ e salve o novo ⟦KEEPTOKENAL⟧, a ⟦KEEPTOKENAM⟧, o endpoint e a região de ⟦KEEPTOKENAN⟧.\n4. Configure um cliente de teste com o novo par. Verifique uma operação permitida pelo escopo no espaço de trabalho ou prefixo pretendido.\n5. Substitua o par antigo em todos os clientes de produção, reinicie ou recarregue cada um conforme necessário e confirme que as requisições bem-sucedidas usam a nova chave.\n6. Na linha da chave de API antiga, escolha ⟦KEEPTOKENAO⟧ e confirme o diálogo irreversível. Depois, use requisições inofensivas para verificar se o ID S3 antigo é recusado com **InvalidAccessKeyId**, considerando o intervalo do cache descrito abaixo.",
+    "body14": "⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧Referência para trocar uma chave de acesso S3 sem interrupção: visão geral do acesso compatível com S3 do dosya. ⟦KEEPTOKENZ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAA⟧.⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧",
+    "body16": "## Resultado esperado",
+    "body18": "Novas requisições se autenticam com o par substituto. Excluir a chave de API antiga inicia a invalidação do cache normal dela e do cache da credencial S3 vinculada. Outra instância isolada do worker ou cache de borda pode manter a autorização brevemente após a confirmação na interface. O TTL do cache de chaves de API é de cinco minutos. Continue usando a substituta testada e envie requisições inofensivas com o par antigo até ele ser recusado. Não há interrupção quando os dois pares coexistem até o fim dos testes.",
+    "body20": "Se não conseguir ativar um novo par S3, confira se a substituta inclui S3, não expirou e está vinculada a um espaço de trabalho onde a função do usuário permite S3. **⟦LITERALB⟧** confirma que não é possível trocar o segredo na mesma chave.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Conectar com ferramentas compatíveis com S3](⟦KEEPTOKENAD⟧)\n- [Resolver problemas de acesso S3](⟦KEEPTOKENAE⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-checked means conferida no código with exact implementation paths and dates, not import origem or attribution fonte."
+    },
+    "alt7": {
+      "term": "Workflow map is mapa de quatro etapas, distinct from n8n automation workflow. New modifies feminine chave, so nova chave is grammatical, not the Novo create-menu label."
+    },
+    "body2": {
+      "term": "New modifies feminine chave in the full map caption, so nova chave is grammatical, not the Novo create-menu label."
+    },
+    "body18": {
+      "term": "New modifies plural feminine requisições, so novas requisições is grammatical, not the Novo create-menu label."
+    }
+  }
+}

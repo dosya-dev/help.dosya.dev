@@ -2,14 +2,14 @@
 {
   "articleId": "hc-lightroom-resume-archive-upload",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Resume an interrupted Lightroom archive upload",
   "summary": "Resume an interrupted Lightroom original archive within its 23-hour session window, skip completed parts safely, and verify stored size and summary counts.",
   "category": "integrations",
   "articleSlug": "lightroom-resume-archive-upload",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/lightroom/dosya.lrdevplugin/DosyaArchive.lua, apps/lightroom/dosya.lrdevplugin/DosyaUploader.lua, apps/lightroom/tests/archive_test.lua, and apps/lightroom/tests/upload_test.lua. Production behavior for “Resume an interrupted Lightroom archive upload” was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/lightroom/dosya.lrdevplugin/DosyaArchive.lua, apps/lightroom/dosya.lrdevplugin/DosyaUploader.lua, apps/lightroom/tests/archive_test.lua, and apps/lightroom/tests/upload_test.lua. Production behavior for “Resume an interrupted Lightroom archive upload” was not exercised; this revision is awaiting publication. Narrow source check on 2026-10-23: apps/lightroom/dosya.lrdevplugin/Info.lua names the export service dosya Archive (originals), and apps/lightroom/dosya.lrdevplugin/DosyaArchiveServiceProvider.lua labels the root field Folder in dosya. Corrected only those quoted controls; session behavior is unchanged. No production upload was performed.",
   "related": [
     "hc-lightroom-configure-publish-service",
     "hc-upload-states"
@@ -22,7 +22,7 @@
   ]
 }
 ---
-The **dosya Archive** export reads original files directly instead of rendering them. Originals larger than the one-shot ceiling use a multipart session keyed by source path, byte size and modification time, so a later identical export can continue with missing parts.
+The **dosya Archive (originals)** export reads original files directly instead of rendering them. Originals larger than the one-shot ceiling use a multipart session keyed by source path, byte size and modification time, so a later identical export can continue with missing parts.
 
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14.webp" data-light-href="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14.webp" alt="Four-step workflow for preserving the interrupted source, restarting within 23 hours, reading the archive summary, and confirming filename and size." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Four-step workflow for preserving the interrupted source, restarting within 23 hours, reading the archive summary, and confirming filename and size. <a class="workflow-map-full" href="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14.webp" data-light-href="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/lightroom-resume-archive-upload-help-workflow-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
@@ -30,7 +30,7 @@ The **dosya Archive** export reads original files directly instead of rendering 
 ## Steps
 
 1. Keep the interrupted original at the same path with the same size and modification time. Changing any of those values intentionally starts a different upload identity.
-2. Reopen Lightroom Classic **Export**, choose the **dosya Archive** service and retain the same **Archive root folder** and XMP-sidecar choice.
+2. Reopen Lightroom Classic **Export**, choose the **dosya Archive (originals)** service and retain the same **Folder in dosya** and XMP-sidecar choice.
 3. Start the export again before the stored session has been idle for 23 hours. The plug-in asks Dosya for session status and skips parts already accepted.
 4. Leave Lightroom running until each original reports success or a named failure. Missing local bytes produce **Could not read the local file (…)** rather than an empty upload.
 5. Read the **dosya archive** summary: **Archived _ files, skipped _ already in dosya, failed _.** It separately reports virtual copies and photos not attempted.

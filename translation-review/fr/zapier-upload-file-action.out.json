@@ -1,0 +1,96 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Importer un fichier dans dosya depuis Zapier",
+    "summary": "Utilisez Upload File de dosya avec une référence de fichier téléchargeable, un nom et une destination explicites. Vérifiez la limite de 50 Mio, les sorties, les reprises et la publication du Zap.",
+    "verification": "Sources examinées le 14/10/2026. Aucun compte de production utilisé ni client natif installé. Affirmations produit vérifiées dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012}, {keep00013}, {keep00014} et {keep00015}. Procédure externe vérifiée dans https://help.zapier.com/hc/en-us/articles/8496288813453-Send-files-in-Zap-workflows; https://docs.zapier.com/integrations/build/troubleshoot-action-timeouts. Les schémas clairs/sombres montrent les contrôles et résultats documentés, pas des captures d’interface.",
+    "keyword0": "importer un fichier dans le stockage cloud avec Zapier",
+    "keyword1": "action Upload File",
+    "keyword2": "limite d’importation Zapier de 50 Mo",
+    "keyword3": "champ File name de Zapier",
+    "keyword4": "délai dépassé dans Zapier",
+    "alt8": "Processus Upload File de Zapier : choisir un fichier téléchargeable dans File, régler Workspace et Folder, renseigner File name et examiner le File ID renvoyé.",
+    "body0": "Utilisez **Upload File** de l’application **dosya** pour copier un fichier d’un déclencheur de Zap ou d’une action précédente vers le stockage cloud dosya. L’entrée {keep00041} est une référence de fichier Zapier ou une URL téléchargeable, pas des données binaires n8n ni du texte base64 collé.",
+    "body2": "## Acceptez l’invitation privée et connectez le compte",
+    "body4": "dosya est actuellement une application Zapier privée, absente de la recherche publique. Connectez-vous au compte Zapier propriétaire du processus. Dans l’application web dosya, ouvrez **Intégrations → Zapier**, choisissez {keep00042} et acceptez avec le même compte Zapier. Si votre organisation limite les applications privées, demandez à son admin d’approuver dosya avant de créer le Zap. Si dosya manque dans le sélecteur d’étapes, revenez à la configuration et vérifiez que le compte actuellement ouvert dans Zapier a accepté l’invitation.",
+    "body6": "Revenez à l’éditeur de Zap, ajoutez **dosya → Upload File** et connectez le compte avec **dosya API key**. Créez la clé dans [Profil → Clés API]({keep00038}) : choisissez {keep00043}, activez {keep00044} et laissez l’ancrage de dossier vide. Restreignez-la à un espace de travail si le Zap doit n’accéder qu’à lui. N’utilisez pas votre mot de passe dosya. La connexion porte l’adresse e-mail du propriétaire de la clé.",
+    "body8": "L’authentification exige l’accès total, car l’intégration s’abonne aussi aux événements de fichiers. L’erreur est **This key has « … » scope. dosya needs a key with full scope to subscribe to file events. Create a full-scope key and reconnect.** Même avec accès total, le membre doit pouvoir importer à destination. Restriction à un espace de travail, expiration et limites explicites de clé s’appliquent. Les clés WebDAV/S3 avec ancrage de dossier ne conviennent pas à cette intégration REST.",
+    "body10": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Zapier récupère d’abord la source. Un nom explicite dans File name évite le nom par défaut upload de l’action. La destination est vérifiée avant publication. {keep00034}Ouvrir la capture en taille réelle{keep00035}.{keep00036}{keep00037}",
+    "body12": "## Étapes : configurez et testez Upload File",
+    "body14": "1. Testez un déclencheur ou une action produisant un fichier nouveau non confidentiel. Vérifiez que l’échantillon fournit une vraie référence ou une URL de téléchargement direct. Une page d’aperçu, de connexion ou de partage cloud ordinaire peut renvoyer du HTML plutôt que le fichier.\n2. Ajoutez **dosya → Upload File** et choisissez le compte connecté. Configurez les champs ci-dessous.",
+    "body16": "| Champ de l’action | Valeur à choisir |\n| --- | --- |\n| {keep00045} (requis) | L’espace de travail voulu dans la liste accessible au compte. |\n| {keep00046} (facultatif) | Un dossier de cet espace de travail. Vide signifie la racine. |\n| {keep00047} (requis) | La référence de fichier de l’étape précédente, ou une URL téléchargeable par Zapier sans connexion interactive. |\n| {keep00048} (facultatif) | Un nom explicite avec extension, comme {keep00016}. |",
+    "body18": "3. Utilisez un File name unique pour le premier contrôle. L’aide indique que le nom entrant est gardé, mais l’action utilise actuellement {keep00049} par défaut si File name est vide. Associez le nom en amont ou saisissez-en un pour conserver extension et type.\n4. Testez l’action une fois. Lisez **File ID**, {keep00050}, **Size in bytes** et **Folder ID**, puis examinez le fichier dans dosya avant de retester.\n5. Vérifiez les filtres du déclencheur et les actions suivantes de tout le Zap. Ne publiez ou n’activez le Zap qu’après avoir confirmé la destination réelle et l’effet des répétitions. Un test réussi écrit déjà un vrai fichier. Publier ne l’annule pas.",
+    "body20": "Zapier convertit les objets fichier en URL pour l’action. L’intégration dosya télécharge la source sans envoyer votre clé API à l’hôte externe, puis importe les octets reçus. Une URL publique doit renvoyer le contenu directement et rester valide à l’exécution. Pour une référence temporaire, actualisez les vieux tests. Évitez les liens exigeant des cookies : utilisez la sortie de fichier/téléchargement de l’application source. Une page de connexion ou d’aperçu HTTP 200 peut être enregistrée comme fichier. Vérifiez le contenu, pas seulement le succès.",
+    "body22": "## Vérifiez le résultat et les champs associés",
+    "body24": "Le résultat contient {keep00017}, {keep00018}, {keep00019}, {keep00020} et {keep00021}. {keep00022} répète {keep00023}. Les champs proposés sont File ID, File name, Size in bytes et Folder ID. Pour une importation à la racine, Folder ID est null. L’action ne renvoie ni {keep00024} ni pointeur de téléchargement différé {keep00025} pour une autre application. N’associez aucun des deux depuis l’échantillon. Utilisez File ID dans une autre action dosya pour agir sur le fichier enregistré.",
+    "body26": "Ouvrez {keep00051} dans l’espace de travail dosya choisi, trouvez le dossier et vérifiez nom et taille exacts. Téléchargez l’échantillon pour vérifier le contenu. Upload File ne crée pas de lien de partage public. Les destinataires ne reçoivent rien sans envoi ou partage explicite par une autre étape du Zap.",
+    "body28": "## Limites d’importation et reprises",
+    "body30": "L’action accepte au plus **52 428 800 octets (50 Mio)**. Le message affiche **50 MB** (Mo). La taille déclarée de la source est contrôlée avant la mise en mémoire, ainsi que la taille réellement téléchargée. Sans Content-Length, ou après décompression, les octets réels sont mesurés. Pour un fichier plus grand, choisissez **Upload File From URL**, qui importe côté dosya sans faire passer le fichier par cette action. Les règles d’importation et le stockage du forfait s’appliquent toujours.",
+    "body32": "Les actions Zapier ont un délai d’exécution de **30 secondes**. Même pour un fichier sous le plafond, le temps cumulé du téléchargement et de l’importation peut dépasser ce délai. Après **The app did not respond in-time. It may or may not have completed successfully.**, examinez dosya et l’historique avant de relancer. Une clé d’idempotence liée à l’exécution permet de réessayer la même importation en réutilisant son résultat. Une nouvelle exécution est distincte. Ne supposez pas qu’une relance manuelle reprend l’identité d’exécution d’origine. Si un nom visible existe déjà dans ce dossier, dosya crée une version, pas un autre fichier de même nom. Utilisez un nom stable pour les versions, ou propre à l’événement pour des fichiers distincts.",
+    "body34": "Une clé révoquée n’autorise plus les exécutions futures. Retirer un compte connecté ne supprime pas les fichiers enregistrés. Mettre à jour un fichier de même nom modifie son contenu actuel : testez dans un dossier dédié avant d’associer des noms de production.",
+    "body36": "## Corrigez un test en échec",
+    "body38": "| Échec | Correction |\n| --- | --- |\n| **Could not fetch the file: the source at … answered with status …** | Corrigez l’URL ou l’accès source, ou actualisez la référence. Un 404/500 est rejeté avant l’importation dosya. |\n| Le fichier contient une page web | Remplacez l’URL d’aperçu/connexion par une sortie directe de fichier et vérifiez avec un nouveau nom. Un 200 ne garantit pas le bon contenu. |\n| {keep00052} | Passez à Upload File From URL. Confirmez que le service d’importation accède à la source et que le forfait a assez de capacité. |\n| Échec d’authentification ou message de portée | Reconnectez avec une clé API complète, valide, à accès total et sans ancrage de dossier. |\n| Workspace/Folder absent ou 403 | Vérifiez l’adresse e-mail du compte, la restriction à un espace de travail et les droits du membre, puis rechargez les choix. Ne choisissez pas un dossier homonyme d’un autre espace de travail. |\n| Refus de stockage ou de règle de fichier | Corrigez la limite de compte, d’espace de travail ou de clé indiquée avant de relancer. |\n| Délai dépassé | Vérifiez si un fichier ou une version est déjà enregistré. Utilisez une source plus petite/rapide ou l’action URL asynchrone. |",
+    "body40": "## Résultat attendu",
+    "body42": "L’action Zap testée renvoie le File ID d’un fichier réel dont les octets correspondent à la source dans le dossier dosya choisi. Après publication, surveillez la première exécution ainsi que le nom et la version du fichier avant de laisser les importations sans surveillance.",
+    "body44": "## Guides associés",
+    "body46": "- [Connecter Zapier]({keep00039})\n- [Gérer les clés API]({keep00040})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "nbsp": "Le point-virgule suit l’URL de référence exacte."
+    },
+    "keyword1": {
+      "term": "Upload File est le nom réel de l’action Zapier."
+    },
+    "keyword3": {
+      "term": "File name est le nom réel du champ Zapier."
+    },
+    "alt8": {
+      "term": "Upload File, File, Workspace, Folder, File name et File ID sont les contrôles externes Zapier."
+    },
+    "body8": {
+      "free": "Les mots du message anglais restent inchangés, guillemets adaptés à la voix française."
+    },
+    "body10": {
+      "term": "File name est le champ Zapier exact et upload est le nom de fichier de repli réel du code."
+    },
+    "body12": {
+      "term": "Upload File est le nom exact de l’action Zapier."
+    },
+    "body18": {
+      "term": "Size in bytes et Folder ID sont les libellés externes exacts Zapier."
+    },
+    "body20": {
+      "term": "Byte est rendu par octets en prose sans symbole."
+    },
+    "body24": {
+      "term": "Size in bytes et les autres noms de champs restent leurs libellés Zapier exacts."
+    },
+    "body30": {
+      "term": "Byte est rendu par octets en prose sans symbole.",
+      "unit": "Le message anglais exact affiche 50 MB, conservé et explicité par Mo."
+    },
+    "body38": {
+      "nbsp": "Le deux-points sans espace appartient au message anglais exact Could not fetch the file: …."
+    },
+    "body42": {
+      "term": "Byte est rendu par octets en prose sans symbole. Match désigne la correspondance au contenu source, pas une occurrence de recherche."
+    },
+    "summary": {
+      "term": "Upload File est le nom exact de l’action externe Zapier, sans traduction de contrôle inventée."
+    },
+    "body0": {
+      "term": "Upload File est le nom exact de l’action externe Zapier, sans traduction de contrôle inventée."
+    },
+    "body6": {
+      "term": "Upload File est le nom exact de l’action externe Zapier, sans traduction de contrôle inventée."
+    },
+    "body14": {
+      "term": "Upload File est le nom exact de l’action externe Zapier, sans traduction de contrôle inventée."
+    },
+    "body26": {
+      "term": "Upload File est le nom exact de l’action externe Zapier, sans traduction de contrôle inventée."
+    }
+  }
+}

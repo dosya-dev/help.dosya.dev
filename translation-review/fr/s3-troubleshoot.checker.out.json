@@ -1,0 +1,50 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Dépannez l’authentification et l’accès S3 dosya",
+    "summary": "Selon le code S3, corrigez les identifiants, les paramètres SigV4, l’espace de travail imposé, les droits, les limites de fichiers, le quota ou la fréquence des requêtes.",
+    "verification": "Sources vérifiées le 14/10/2026 : ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧. Aucune requête S3 de production exécutée.",
+    "keyword0": "erreur SignatureDoesNotMatch S3 dosya",
+    "keyword1": "erreur S3 InvalidAccessKeyId",
+    "keyword2": "erreur S3 AccessDenied",
+    "keyword3": "erreur S3 SlowDown",
+    "alt7": "Diagnostic S3 : valider la paire d’accès DOSYA et le profil SigV4 avec adressage par chemin, lister l’espace de travail imposé, puis tester une opération d’objet autorisée.",
+    "alt8": "Nouvelle clé API dosya : protocole S3, restriction à un espace de travail, périmètre de dossiers, expiration et conditions d’usage.",
+    "body0": "Conservez le code d’erreur S3 complet, le message, le statut HTTP et l’heure de requête avant de modifier le profil client. L’authentification précède le droit de protocole, la restriction à un espace de travail, l’appartenance, l’ancrage de dossier, le rôle et les règles d’importation. Corriger un niveau peut donc révéler le refus suivant.",
+    "body2": "⟦AI⟧⟦AJ⟧⟦AK⟧⟦AL⟧⟦AM⟧⟦AN⟧⟦AO⟧⟦AP⟧Commencez par lister un compartiment ou préfixe en lecture seule. Ne tentez d’importer ou de supprimer qu’une fois l’identité, l’espace de travail et la visibilité corrects. ⟦AQ⟧Ouvrir la capture en taille réelle⟦AR⟧.⟦AS⟧⟦AT⟧",
+    "body4": "## Étapes",
+    "body6": "Copiez les valeurs actuelles d’**Intégrations → S3** et de la ligne de clé API correspondante :",
+    "body8": "| Champ du client | Valeur requise |\n| --- | --- |\n| Point de terminaison | ⟦K⟧ |\n| Région | ⟦L⟧ |\n| Signature | AWS Signature Version 4 |\n| Adressage | Par chemin : ⟦M⟧ dans le SDK AWS JavaScript |\n| Clé d’accès | ID généré commençant par ⟦N⟧, pas la clé API ⟦O⟧ |\n| Clé secrète | Secret S3 de 40 caractères associé à cet ID d’accès |\n| Compartiment | ID exact d’espace de travail, comme ⟦P⟧, pas son nom |",
+    "body10": "Ne placez pas le compartiment dans le nom d’hôte. Une clé limitée à un dossier garde l’ID d’espace de travail comme compartiment et traite les clés d’objets relativement à l’ancrage. Si l’ancrage est ⟦Q⟧, la clé ⟦R⟧ atteint ⟦S⟧. Ajouter encore ⟦T⟧ vise un mauvais chemin imbriqué.",
+    "body12": "Le secret S3 ne peut pas être récupéré ensuite. Si la ligne affiche ⟦BF⟧ et que le secret stocké dans le client est perdu, créez une nouvelle clé et une paire d’identifiants. Mettez à jour les clients concernés, validez le remplacement, puis révoquez l’ancienne clé. La révocation est définitive, sans supprimer les fichiers.",
+    "body14": "## Identifiez la réponse exacte",
+    "body16": "| Résultat S3 | Cause à vérifier | Solution |\n| --- | --- | --- |\n| ⟦U⟧ / ⟦BI⟧ | ID d’accès erroné, clé révoquée ou expirée, ou clé ⟦V⟧ collée | Copiez l’ID d’accès ⟦W⟧ de la bonne ligne. Si elle n’est plus active, créez une paire de remplacement. |\n| ⟦X⟧ / ⟦BJ⟧ | Secret non associé à l’ID d’accès ou point de terminaison, chemin ou paramètres signés différents | Ressaisissez le secret associé, le point de terminaison, la région et l’adressage par chemin. Abandonnez la requête refusée et laissez le SDK en signer une nouvelle. |\n| ⟦Y⟧ / ⟦BK⟧ | La restriction de protocoles exclut S3 | Créez ou remplacez la clé avec l’option ⟦BG⟧ sélectionnée dans Protocoles. |\n| ⟦BL⟧ | Le compartiment diffère de l’espace de travail imposé par la clé | Utilisez l’ID du compartiment de cet espace de travail ou créez une autre clé au périmètre restreint. |\n| ⟦BM⟧ | Le rôle du membre n’autorise pas S3 | Demandez au propriétaire ou à un administrateur de l’espace de travail d’accorder le droit S3 au rôle. Une clé plus large ne contourne pas le rôle. |\n| ⟦Z⟧, objet absent ou liste étonnamment vide | ID d’espace de travail erroné, chemin relatif au dossier, restriction du membre, état masqué ou verrouillé, ou corbeille | Listez le compartiment ou la racine autorisés et formez le chemin à partir des noms reçus. Comparez avec Fichiers dans dosya sous le compte du propriétaire de la clé. |\n| ⟦BN⟧, ⟦BO⟧ ou ⟦BP⟧ | Portée ou rôle interdisant l’opération, ou destination verrouillée | Choisissez une opération et une destination autorisées. N’élargissez pas la clé avant de vérifier le rôle. |\n| ⟦AA⟧ | L’objet dépasse une règle de taille ou une limite active de clé ou de rôle | Lisez le message reçu, utilisez un fichier accepté ou faites modifier la limite réelle par un administrateur autorisé. |\n| ⟦AB⟧ | Stockage disponible insuffisant dans l’espace de travail | Libérez de l’espace ou augmentez sa capacité de stockage avant une autre importation multipart. |\n| 429 XML ⟦AC⟧ | Une règle explicite de requêtes, transferts ou octets refuse l’opération | Respectez ⟦AD⟧, si présent. Réduisez les transferts parallèles pour une limite de simultanéité. Les quotas d’octets exigent une réinitialisation ou une modification autorisée de limite. |\n| 429 JSON ⟦BQ⟧ | Limite à l’entrée atteinte : 600 requêtes/minute par utilisateur ou 1 200/minute par IP | Attendez ⟦AE⟧, réduisez la fréquence des interrogations ou listages et espacez les clients partageant l’identité ou l’adresse. |",
+    "body18": "Pour une requête présignée, ⟦AF⟧ doit être un entier de 1 à 604 800 secondes. ⟦BR⟧ indique que sa durée signée est écoulée. Générez une URL neuve sans modifier ses paramètres : changer un paramètre signé invalide la signature.",
+    "body20": "## Résultat attendu",
+    "body22": "1. Listez le compartiment exact de l’espace de travail ou son préfixe autorisé. Découvrir le compartiment prouve sa visibilité, pas le droit d’importer ou de supprimer.\n2. Téléchargez un objet connu sans risque vers un nouveau chemin local. Comparez sa taille ou son SHA-256 à la source.\n3. Si la clé et le rôle autorisent l’importation, envoyez des octets de test sous un nom unique vers un préfixe jetable autorisé. Attendez HTTP 200, puis actualisez ⟦BH⟧ et téléchargez l’objet pour comparer.\n4. Abandonnez toute importation multipart en échec via le client. Une annulation locale peut laisser des parties inachevées.",
+    "body24": "Le listage renvoie au plus 1 000 entrées par page : le client doit suivre les jetons de continuation. Les numéros de partie multipart vont de 1 à 10 000, avec au plus 5 Gio par partie au niveau du protocole. Les limites effectives d’objet, de stockage, d’identifiant et de rôle peuvent être bien inférieures.",
+    "body26": "## Comprenez les changements réussis mais inattendus",
+    "body28": "Importer vers un chemin dosya existant crée une version du fichier, sans ID de version AWS. Les règles d’historique et de conservation s’appliquent toujours. Supprimer un objet admissible le place dans la corbeille, révoque ses liens de partage et peut renvoyer 204 même s’il était déjà absent. La corbeille occupe le stockage jusqu’à la purge. Une purge définitive est irréversible.",
+    "body30": "La passerelle ne fournit pas l’administration AWS IAM/ACL, les règles de cycle de vie, la réplication, le versionnage S3 ni Object Lock ou la conservation légale. Écrire la configuration de fonctions non prises en charge renvoie ⟦AG⟧. Si un outil exige ces garanties, changer d’identifiants ne rendra pas cet usage compatible.",
+    "body32": "⟦AU⟧⟦AV⟧⟦AW⟧⟦AX⟧⟦AY⟧Vérifiez les restrictions de protocole et d’espace de travail de la clé parente de la paire S3. Chaque restriction s’applique encore après vérification de la signature. ⟦AZ⟧Ouvrir la capture en taille réelle⟦BA⟧.⟦BB⟧⟦BC⟧",
+    "body34": "## Demandez de l’aide sans exposer les identifiants",
+    "body36": "Si un listage minimal échoue encore, indiquez le client et sa version, le point de terminaison, la région, le mode d’adressage, l’ID de compartiment, la méthode, le préfixe d’objet, le statut HTTP, le code/message S3, l’heure approximative et le fuseau, ainsi que toute restriction à un espace de travail ou dossier. Masquez l’ID d’accès si votre politique l’exige. N’envoyez jamais le secret, l’en-tête ⟦AH⟧, les paramètres présignés ni le chemin privé complet de l’objet.",
+    "body38": "## Guides associés",
+    "body40": "- [Connectez S3](⟦BD⟧)\n- [Restreignez les droits S3](⟦BE⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "matching décrit la ligne correspondant à la clé, pas une occurrence de recherche."
+    },
+    "body14": {
+      "term": "Match signifie identifier la réponse exacte, pas une occurrence de recherche."
+    },
+    "body16": {
+      "term": "storage allowance désigne ici la capacité disponible de l’espace de travail, pas une réservation temporaire pour écritures en cours. Les autres allowances sont des quotas d’octets, pas le quota mensuel d’importation distante. byte est rendu par octets en prose. issue est le verbe créer une clé. match décrit une correspondance de secret et d’ID d’accès, pas une occurrence de recherche."
+    },
+    "body30": {
+      "term": "support désigne la prise en charge de fonctions AWS, pas l’assistance."
+    }
+  }
+}

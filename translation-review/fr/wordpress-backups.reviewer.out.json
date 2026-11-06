@@ -1,0 +1,39 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Gérez les sauvegardes WordPress",
+    "summary": "Lancez une sauvegarde WordPress au contenu choisi, lisez les états locaux et dosya, consultez journaux et téléchargements, puis vérifiez la conservation avant de supprimer une copie.",
+    "verification": "Sources vérifiées le 2026-10-14. Aucune sauvegarde, restauration ni suppression de production exécutée. Informations contrôlées dans apps/wordpress/src/Wp/Admin/templates/backups.php, apps/wordpress/src/Wp/Admin/templates/partials/status-card.php, apps/wordpress/src/Wp/Admin/templates/partials/backup-row.php, apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php, apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php, apps/wordpress/src/Wp/Admin/ListAssembler.php, apps/wordpress/src/Wp/Admin/Ajax.php, apps/wordpress/assets/js/backups.js, apps/wordpress/src/Wp/SettingsSchema.php, apps/wordpress/src/Jobs/BackupJob.php et apps/wordpress/tests/e2e/remote.sh. Les schémas de processus décrivent le comportement confirmé dans les sources.",
+    "keyword0": "historique sauvegardes WordPress",
+    "keyword1": "déconnecter WordPress",
+    "keyword2": "sauvegarde de site",
+    "keyword3": "importation de fichier",
+    "alt7": "Gestion des sauvegardes WordPress : contenu choisi, progression, états de stockage, journaux et contrôles avant suppression.",
+    "alt8": "Écran de clé API Zapier rappelant que les commandes de sauvegarde WordPress se trouvent dans wp-admin, pas dans cette page de configuration.",
+    "body0": "Dans WordPress, utilisez **Backups** pour sauvegarder la base de données et les fichiers, la base seule ou les fichiers seuls, et distinguer la copie locale du serveur de celle stockée dans dosya.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/wordpress-backups-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-backups-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-backups-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/wordpress-backups-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/wordpress-backups-workflow-map-2026-10-14.webp\" alt=\"Gestion des sauvegardes WordPress : contenu choisi, progression, états de stockage, journaux et contrôles avant suppression.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Choisissez le contenu de la sauvegarde. Laissez la tâche reprenable se terminer et lisez **Stored** avant tout téléchargement, restauration ou suppression. <a class=\"workflow-map-full\" href=\"/screenshots/wordpress-backups-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-backups-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-backups-workflow-map-2026-10-14-dark.webp\">Agrandir la capture d’écran</a>.</figcaption></figure>",
+    "body4": "## Étapes",
+    "body6": "1. Dans wp-admin, ouvrez **dosya Backup**. Seul un administrateur de site unique (`manage_options`) ou de réseau multisite (`manage_network_options`) peut utiliser ces commandes.\n2. Dans **Backups**, lisez la carte d’état avant de relancer une tâche. **No backup yet**, **Backed up on this server**, **Uploading to dosya**, **Uploaded to dosya, not yet verified** et **Verified restorable** correspondent à des étapes distinctes.\n3. Cliquez sur **Back up now**, puis choisissez **Database and files**, **Database only** ou **Files only** sous **What to back up**.\n4. Vous pouvez remplir **Note (optional)**. Le module garde au plus 80 caractères et affiche la note sous la date de création.\n5. Cliquez sur **Start backup**. Une seule sauvegarde ou restauration peut s’exécuter à la fois. La page désactive les lancements concurrents pendant l’avancée par courtes étapes reprenables.\n6. Attendez la bannière de résultat, puis repérez la ligne par **Created** et **Type**. Le tableau indique aussi **Contents**, **Size** et **Stored**. Il affiche 20 lignes par page, avec **Newer backups** et **Older backups**.\n7. **local** signifie « stocké uniquement sur ce serveur ». Préférez **dosya · verified** avant de compter sur la copie externe. **dosya · not verified**, **dosya · uploading** et **dosya · upload failed** demandent plus d’attention.\n8. Ouvrez **More actions** pour **Download manifest**, les volumes numérotés `v0001.dosya`, **View log** ou **Delete**. Télécharger une sauvegarde incrémentale exige sa chaîne antérieure. Utilisez une sauvegarde complète pour migrer.",
+    "body8": "La première sauvegarde distante est une sauvegarde complète. Les suivantes peuvent être des sauvegardes incrémentales si la chaîne déjà importée est admissible. La ligne indique `incremental, <size> new`. La taille des volumes est de 64 Mio par défaut ; les valeurs autorisées vont de 16 à 256 Mio. La conservation locale va de 1 à 30 sauvegardes. Schedule propose 3, 5 et 10, sauf autre valeur enregistrée.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Écran de clé API Zapier rappelant que les commandes de sauvegarde WordPress se trouvent dans wp-admin, pas dans cette page de configuration.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Ne gérez pas les fichiers de sauvegarde WordPress depuis cette référence Zapier. Ouvrez **dosya Backup → Backups** pour suivre les tâches, télécharger, restaurer ou supprimer une copie locale. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Agrandir la capture d’écran</a>.</figcaption></figure>",
+    "body12": "## Résultat attendu",
+    "body14": "La ligne de la sauvegarde terminée indique le contenu et la taille en octets. **Stored** précise si la copie récupérable est locale, en transfert ou vérifiée par dosya. Le pied de page totalise toutes les sauvegardes et tous les octets conservés sur ce serveur WordPress.",
+    "body16": "## Résolvez une action refusée ou bloquée",
+    "body18": "- **Last backup failed: _cause_** garde la précédente sauvegarde valide visible. Ouvrez **View log**, corrigez la cause, puis cliquez sur **Retry now**. Le nouvel essai reprend le même contenu sélectionné.\n- **dosya connection lost, uploads paused** signifie que la copie locale peut exister, mais que le transfert externe exige **Connect again**.\n- **A backup or restore is running.** Attendez la fin avant de supprimer une autre sauvegarde locale.\n- Si **Delete** est désactivé, le message indique combien de sauvegardes incrémentales plus récentes dépendent de cette base. Supprimez d’abord ces dépendances. Cette page supprime la copie du serveur et garde celle de dosya.\n- Les tâches automatiques peuvent commencer après l’heure choisie : WP-Cron démarre lors d’une visite. **Backup overdue** n’apparaît qu’après 1,5 intervalle planifié, lorsqu’une exécution entière a été manquée.",
+    "body20": "## Guides associés",
+    "body22": "- [Connectez WordPress](/integrations/wordpress-connect)\n- [Comprenez l’usage du stockage](/uploading/storage-usage)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body14": {
+      "term": "Byte size et byte désignent la taille et le total en octets, sans notation d’unité (o)."
+    },
+    "body18": {
+      "term": "End désigne la fin d’une tâche, pas la fin d’une conversation. Connection est dans un libellé WordPress exact sans catalogue français.",
+      "nbsp": "Le deux-points du message WordPress exact Last backup failed: est conservé."
+    },
+    "body6": {
+      "term": "Upload apparaît dans des états exacts du module WordPress (Uploading, Uploaded, upload failed). Aucun catalogue français du module ne les traduit ; ils restent inchangés."
+    }
+  }
+}

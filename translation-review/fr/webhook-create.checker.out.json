@@ -1,0 +1,62 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Créer un point de terminaison webhook",
+    "summary": "Enregistrez un webhook d’espace de travail via l’application ou REST, vérifiez les événements signés, testez les envois et gérez reprises, plafonds, rotation du secret et suppression.",
+    "verification": "Sources examinées le 2026-10-14. Preuves : ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧, ⟦E⟧, ⟦F⟧, ⟦G⟧, ⟦H⟧, ⟦I⟧, ⟦J⟧, ⟦K⟧, ⟦L⟧, ⟦M⟧, ⟦N⟧, ⟦O⟧, ⟦P⟧, ⟦Q⟧, ⟦R⟧, ⟦S⟧, ⟦T⟧, ⟦U⟧, ⟦V⟧, ⟦W⟧, ⟦X⟧, ⟦Y⟧, ⟦Z⟧, ⟦AA⟧. Contrats et tests du dépôt vérifiés localement. Aucune requête de production ni aucun identifiant utilisé.",
+    "keyword0": "créer un webhook",
+    "keyword1": "point de terminaison webhook",
+    "keyword2": "secret de webhook",
+    "keyword3": "stockage cloud",
+    "alt7": "Processus de création d’un point de terminaison webhook : saisir l’URL et les événements documentés, déclencher un événement sans risque et examiner son envoi.",
+    "body0": "Configurez un webhook de stockage cloud pour recevoir des notifications JSON signées sur votre récepteur HTTPS public. dosya prend en charge ⟦AE⟧, ⟦AF⟧ et ⟦AG⟧. Créer un point de terminaison l’active aussitôt. Déployez donc le récepteur et son stockage privé des secrets avant de compter sur les événements de production.",
+    "body2": "## Conditions d’accès et exigences du récepteur",
+    "body4": "Choisissez l’espace de travail dont votre serveur doit recevoir l’activité. Pour administrer les webhooks, il faut en être membre et disposer de **manage_settings** : rôles intégrés de propriétaire et d’administrateur, ou rôle personnalisé doté de ce droit. Un identifiant REST exige aussi ⟦DG⟧, l’accès au protocole API REST et une restriction à un espace de travail compatible avec le point de terminaison. Une clé en lecture seule ou limitée à l’importation ne peut pas administrer les webhooks.",
+    "body6": "L’URL du récepteur doit utiliser HTTPS et se résoudre en adresses publiques accessibles. Localhost, destinations de réseau privé et adresses interdites sont refusés, y compris si le DNS change après création. Un tunnel de développement HTTPS public est possible si sa destination passe la validation. L’adresse ⟦AH⟧ ne peut pas être enregistrée.",
+    "body8": "Le plafond est de **16 points de terminaison par espace de travail**, inactifs compris. Le forfait gratuit permet d’en créer **3 au total sur tous ses espaces de travail**, comptés par créateur. Le plafond de l’espace de travail est vérifié avant celui du forfait gratuit. Avant de supprimer un point inutilisé, décidez si son historique d’envoi vous est utile.",
+    "body10": "⟦CR⟧⟦CS⟧⟦CT⟧⟦CU⟧⟦CV⟧⟦CW⟧⟦CX⟧⟦CY⟧Processus de création d’un point de terminaison webhook : saisir l’URL et les événements documentés, déclencher un événement sans risque et examiner son envoi. ⟦CZ⟧Voir la capture en taille réelle⟦DA⟧.⟦DB⟧⟦DC⟧",
+    "body12": "## Étapes : créez-le dans l’application",
+    "body14": "1. Ouvrez [Intégrations → Webhooks](⟦DD⟧) avec l’espace de travail voulu actif.\n2. Sélectionnez ⟦DH⟧. Dans ⟦DI⟧, saisissez l’adresse dans ⟦DJ⟧.\n3. Sous ⟦DK⟧, choisissez au moins un événement parmi ⟦DL⟧, ⟦DM⟧ et ⟦DN⟧. Ajoutez une **Description** pour reconnaître ce récepteur plus tard si nécessaire.\n4. Sélectionnez ⟦DO⟧. Le formulaire refuse une adresse sans HTTPS avec ⟦AI⟧ et l’absence d’événement avec ⟦AJ⟧\n5. Dans ⟦DP⟧, sélectionnez ⟦DQ⟧ et enregistrez la valeur ⟦AK⟧ dans la configuration secrète du récepteur avant de fermer la boîte de dialogue. Elle ne sera plus affichée.\n6. La carte doit indiquer ⟦DR⟧ et les noms des événements suivis. Sélectionnez ⟦DS⟧, puis examinez ⟦DT⟧ et les journaux du récepteur.",
+    "body16": "Le bouton de test envoie un événement synthétique ⟦AL⟧ avec ⟦AM⟧, ⟦AN⟧, ⟦AO⟧ et ⟦AP⟧. Il ne crée pas de vrai fichier. Il est envoyé même si le point de terminaison suit seulement un autre événement : prévoyez son traitement. La notification ⟦DU⟧ confirme le déclenchement. Un envoi réussi et la trace vérifiée du récepteur confirment la réception.",
+    "body18": "## Enregistrez et testez via REST",
+    "body20": "Définissez en privé ⟦AQ⟧ avec une clé autorisée à accès total. Remplacez les exemples d’espace de travail et de récepteur par vos valeurs :\n⟦AB⟧",
+    "body22": "⟦AR⟧ est une valeur fictive non fonctionnelle. La réponse **201** contient ⟦AS⟧ et ⟦AT⟧ avec ⟦AU⟧, ⟦AV⟧, ⟦AW⟧, ⟦AX⟧, ⟦AY⟧, ⟦AZ⟧, ⟦BA⟧, ⟦BB⟧ et ⟦BC⟧. Copiez ⟦BD⟧ dans la configuration privée du récepteur, jamais dans le champ de clé API. Le secret de signature du webhook vérifie les événements sortants ; ce n’est pas un jeton d’authentification REST.",
+    "body24": "Lisez ⟦BE⟧, puis envoyez le test après avoir conservé le secret :\n⟦AC⟧",
+    "body26": "La réponse de test renvoie ⟦BF⟧ ; l’envoi peut encore être en cours à son arrivée. La liste montre son état, les tentatives, le code de réponse et toute erreur enregistrée. Supprimez ⟦BG⟧ après avoir conservé le secret affiché une seule fois. ⟦BH⟧ liste les points de terminaison sans révéler leurs secrets.",
+    "body28": "## Vérifiez chaque requête reçue",
+    "body30": "Le récepteur reçoit un **POST** HTTP avec ⟦BI⟧, ⟦BJ⟧ et ces en-têtes :",
+    "body32": "- ⟦BK⟧\n- ⟦BL⟧ : l’ID stable de l’événement\n- ⟦BM⟧ : le nom de l’événement\n- ⟦BN⟧ : l’ID de l’enregistrement d’envoi",
+    "body34": "L’enveloppe JSON contient ⟦BO⟧, ⟦BP⟧, ⟦BQ⟧ en secondes Unix, ⟦BR⟧ et ⟦BS⟧. Un événement d’importation fournit ⟦BT⟧, ⟦BU⟧, ⟦BV⟧ en octets, ⟦BW⟧, ⟦BX⟧ et ⟦BY⟧. Il avertit le récepteur, sans inclure les octets du fichier ni accorder le droit de le télécharger.",
+    "body36": "Vérifiez HMAC-SHA256 avec le secret de signature sur ⟦BZ⟧. Conservez les octets d’origine avant d’analyser le JSON : le sérialiser à nouveau peut changer la signature. Comparez en temps constant et rejetez les horodatages distants de plus de **300 secondes** de votre horloge. Cette fonction Node.js utilise uniquement le module crypto intégré :\n⟦AD⟧",
+    "body38": "N’analysez et ne mettez l’événement en file qu’après vérification réussie. Enregistrez durablement une trace de déduplication indexée par le champ ⟦CA⟧ de l’enveloppe avant tout effet métier. Les reprises automatiques gardent l’identité événement/envoi ; un renvoi manuel crée un nouvel ID d’envoi pour le même événement et les mêmes données. Renvoyer 2xx avant acceptation durable risque d’accuser réception d’un travail ensuite perdu.",
+    "body40": "## Délais d’envoi et reprise",
+    "body42": "Toute réponse **2xx** marque l’envoi comme réussi. Le récepteur a **10 secondes** pour répondre. Acceptez vite et confiez les traitements longs à une file durable. Réponses hors 2xx, délais dépassés et échecs de validation d’URL comptent comme tentatives en échec. Une seule redirection autorisée peut être suivie ; la seconde échoue. Une URL directe et stable facilite le diagnostic par rapport aux chaînes de redirections.",
+    "body44": "Il y a **6 tentatives au total**, et non six reprises après la première. La première est immédiate. Après chaque échec, les attentes sont de **30 secondes, 2 minutes, 10 minutes, 1 heure et 6 heures**, à compter de l’échec précédent. Planification et réseau peuvent allonger ces délais : ce ne sont pas des échéances d’envoi garanties.",
+    "body46": "Un point de terminaison est désactivé après **15 tentatives consécutives en échec, tous événements confondus**. Une réussite remet le compteur à zéro. Corrigez le récepteur, examinez ⟦DV⟧, puis choisissez ⟦DW⟧ sur la carte désactivée. La réactivation efface le compteur d’échecs. Ne réactivez pas un récepteur défectueux sans le corriger.",
+    "body48": "Pour un envoi conservé, utilisez ⟦DX⟧ dans son journal déplié ou ⟦CB⟧. Un nouvel enregistrement d’envoi est créé, avec l’ID d’événement et les données d’origine. Gardez la déduplication pour qu’un renvoi ne double pas une tâche, une facture ou une action externe. Les points de terminaison de test et de renvoi autorisent chacun **20 appels par utilisateur en 300 secondes**. Respectez ⟦CC⟧ d’une réponse **429**.",
+    "body50": "## Erreurs de configuration et changements irréversibles",
+    "body52": "| Échec | Solution |\n| --- | --- |\n| **400**, ⟦CD⟧ | Corrigez HTTPS, DNS ou le problème de validation d’adresse indiqué. L’URL est vérifiée à l’enregistrement et à l’envoi. |\n| **400**, ⟦CE⟧ | Envoyez au moins un nom d’événement pris en charge. |\n| **400**, ⟦CF⟧ | Utilisez exactement ⟦CG⟧, ⟦CH⟧ ou ⟦CI⟧. |\n| **403**, ⟦CJ⟧ | Utilisez un identifiant autorisé à accès total. Changer de rôle ne suffit pas à élargir une clé restreinte. |\n| **403**, ⟦CK⟧ | Demandez **manage_settings** à l’administrateur de l’espace de travail. |\n| **400**, ⟦CL⟧ | Examinez les points de terminaison de l’espace de travail, même désactivés. |\n| **403**, ⟦CM⟧ | Examinez ceux que vous avez créés dans tous les espaces de travail. |\n| **404**, ⟦CN⟧ ou ⟦CO⟧ | Vérifiez les ID et le rattachement au point de terminaison avant de réessayer. |",
+    "body54": "⟦DY⟧ génère un nouveau secret de signature et invalide immédiatement l’ancien, sans délai de grâce. Préparez le récepteur à accepter vite le remplacement, conservez la valeur révélée et retirez l’ancien secret. L’équivalent REST, ⟦CP⟧, renvoie ⟦CQ⟧ une seule fois et autorise **10 rotations par utilisateur et par heure**. Si vous manquez l’affichage, une nouvelle rotation est nécessaire.",
+    "body56": "⟦DZ⟧ permet de changer l’URL, les événements, la description et l’état actif. ⟦EA⟧ demande confirmation et retire définitivement le point de terminaison **et son historique d’envoi**. C’est irréversible. Les futurs envois cessent, mais les événements ou données déjà reçus par un autre serveur ne peuvent pas être rappelés.",
+    "body58": "Le journal peut conserver **500 caractères** de la réponse du récepteur. Renvoyez un bref accusé de réception neutre, sans identifiants ni données confidentielles. Journalisez les ID d’événement, d’envoi et les erreurs expurgées, plutôt que les secrets, signatures ou données sensibles complètes. Après le test synthétique, envoyez un événement réel suivi, sans risque, et vérifiez son acceptation unique avant d’activer les actions de production en aval.",
+    "body60": "## Résultat attendu",
+    "body62": "Le point de terminaison est **Actif** dans l’espace de travail choisi. Le récepteur vérifie la signature et conserve un seul enregistrement d’événement. **Envois** indique la réussite du test synthétique et d’un événement suivi sans risque. Le récepteur conserve le secret en privé ; les listes de points de terminaison ne le révèlent pas.",
+    "body64": "## Guides associés",
+    "body66": "- [Configurer l’authentification REST](⟦DE⟧)\n- [Créer ou révoquer une clé API d’intégration](⟦DF⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "term": "Settings est uniquement présent dans l’identifiant de permission manage_settings, conservé exactement ; ce n’est pas le libellé Paramètres."
+    },
+    "body16": {
+      "term": "Receipt désigne ici la réception réseau de l’événement, et non le reçu de facturation."
+    },
+    "body36": {
+      "term": "Away exprime l’écart temporel entre l’horodatage et l’horloge, pas le statut de chat Absent."
+    },
+    "body52": {
+      "term": "Settings est uniquement présent dans la permission manage_settings, conservée exactement, pas dans le libellé Paramètres."
+    }
+  }
+}

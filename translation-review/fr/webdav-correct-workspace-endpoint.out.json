@@ -1,0 +1,42 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Corriger le point de terminaison WebDAV d’un espace de travail",
+    "summary": "Remplacez une URL WebDAV incorrecte par celle de dosya avec libellé, vérifiez son ID d’espace de travail et évitez les montages ambigus fondés sur les noms d’affichage.",
+    "verification": "Sources examinées localement le 2026-10-14 dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} et {keep00005}. Aucun montage de production modifié. Contrôle ciblé le 2026-10-23 : vérification d’interpretPath dans {keep00006} et de {keep00007}. Un montage ancré expose directement le dossier autorisé, sans collection virtuelle All. L’étape de vérification d’un élément connu a été précisée pour chaque type de racine. Date de revue complète conservée. Aucun montage en production.",
+    "keyword0": "corriger le point WebDAV d’un espace de travail",
+    "keyword1": "fiabilité de la connexion WebDAV",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration du stockage cloud",
+    "alt7": "Processus en quatre étapes : copier l’URL WebDAV avec libellé, vérifier son ID d’espace de travail, remplacer le point enregistré et contrôler la bonne racine réelle ou ancrée.",
+    "alt8": "Présentation WebDAV dosya montrant le modèle de connexion avec libellé {keep00014}.",
+    "body0": "L’adresse WebDAV dosya à privilégier est {keep00008}. L’ID {keep00009} choisit l’espace de travail. Le libellé final sert seulement à nommer le volume dans Finder et l’Explorateur. Renommer l’espace de travail ou modifier ce libellé ne redirige pas le montage vers un autre espace.",
+    "body2": "{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Processus en quatre étapes : copier l’URL WebDAV avec libellé, vérifier son ID d’espace de travail, remplacer le point enregistré et contrôler la bonne racine réelle ou ancrée. {keep00025}Voir la capture en taille réelle{keep00026}.{keep00027}{keep00028}",
+    "body4": "Les anciennes URL peuvent utiliser comme premier jeton un ID d’espace de travail, un nom exact ou un slug. Deux espaces accessibles de même nom rendent ce nom ambigu : dosya répond 409 et propose des URL avec libellé fondées sur les ID. Copier l’URL de l’espace actif évite ce conflit.",
+    "body6": "## Étapes",
+    "body8": "1. Dans l’application web, choisissez l’espace de travail voulu et ouvrez **Intégrations → WebDAV**. Copiez l’URL complète de {keep00040}, avec {keep00010}, {keep00011}, l’ID {keep00012}, le libellé et la barre oblique finale.\n2. Comparez le segment {keep00013} à l’espace voulu. Le libellé peut être ancien ou personnalisé. Ne l’utilisez pas comme limite de sécurité et ne remplacez pas l’ID par un nom d’affichage.\n3. Terminez les écritures en attente, déconnectez l’ancien montage et modifiez ou recréez son profil de connexion avec l’URL copiée. Gardez séparément l’adresse e-mail du propriétaire de la clé, la clé API et le point de terminaison.\n4. Vérifiez que la clé API inclut WebDAV. Elle doit être soit sans restriction à un espace de travail, soit restreinte à celui-ci. Une restriction incompatible renvoie **This API key is pinned to a different workspace**.\n5. Reconnectez-vous et inspectez la racine. Sans ancrage, elle montre {keep00041}, {keep00042}, {keep00043}, {keep00044}, {keep00045} et {keep00046}. Une clé ancrée ouvre directement son dossier sans espace de noms de vues intelligentes.\n6. Sans ancrage, ouvrez {keep00047}. Avec un ancrage, utilisez la racine ouverte directement sur le dossier autorisé. Repérez un élément connu et comparez-le à {keep00048} de dosya dans le même espace. Retirez le montage obsolète après réussite de ce contrôle sur le bon volume.",
+    "body10": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Présentation WebDAV dosya montrant le modèle de connexion avec libellé {keep00015}. {keep00034}Voir la capture en taille réelle{keep00035}.{keep00036}{keep00037}",
+    "body12": "Les erreurs précisent le défaut : **Workspace ID is required** signifie que l’URL s’arrête avant un jeton de montage valide. **A labelled mount needs a name segment** indique un libellé absent. {keep00049} signifie que l’ID, le nom ou le slug n’a pas été résolu. **Multiple of your workspaces are named…** fournit des URL valides fondées sur les ID. Un 403 après résolution correcte signale un refus lié à l’appartenance, à une restriction de clé, à un ancrage, à un rôle ou à une condition, pas à la syntaxe de l’URL.",
+    "body14": "Modifier le point crée ou modifie seulement un montage client. Cela ne déplace aucun fichier, ne renomme pas l’espace de travail et ne modifie pas les données stockées.",
+    "body16": "## Résultat attendu",
+    "body18": "La connexion enregistrée utilise l’URL avec libellé de l’ID {keep00016} voulu, ouvre l’espace de travail ou le dossier ancré correspondant et montre un élément connu. Les anciens montages sur une mauvaise racine sont déconnectés sans modifier le contenu cloud.",
+    "body20": "## Guides associés",
+    "body22": "- [Se connecter avec WebDAV]({keep00038})\n- [Résoudre les erreurs WebDAV de verrou et de droits]({keep00039})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Matching compare l’identifiant à l’espace voulu, pas une occurrence de recherche."
+    },
+    "body2": {
+      "term": "Matching compare l’identifiant à l’espace voulu, pas une occurrence de recherche."
+    },
+    "body12": {
+      "free": "Les messages WebDAV exacts sont les réponses non localisées de pages/webdav/[...path].ts:71,84,186,195.",
+      "term": "Workspace apparaît seulement dans les messages d’erreur exacts non localisés du protocole WebDAV, conservés pour le diagnostic (route WebDAV, lignes 71 et 195)."
+    },
+    "body18": {
+      "term": "Matching désigne l’espace correspondant à l’identifiant, pas une occurrence de recherche."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "body18": {
+    "text": "A execução manual muda só o destino selecionado e retorna identificadores para mapear nas etapas seguintes. Num envio, `hash_verified: true` confirma que o SHA-256 dos bytes corresponde ao fornecido. `is_new_version: true` identifica uma versão de mesmo nome e `deduplicated: true` identifica repetição de requisição idempotente nessa execução.",
+    "changed": false
+  },
+  "body24": {
+    "text": "- Arquivos de até **50 MiB** (**52.428.800 bytes**) usam uma requisição de envio com soma de verificação e tempo limite de **10 minutos**. Arquivos maiores usam partes de **10 MiB** (**10.485.760 bytes**) e são finalizados após o sucesso de todas as partes.\n- Requisições comuns usam tempo limite de **60 segundos**. Em `429`, o nó respeita `Retry-After` de até **30 segundos** e para após **3 tentativas no total**.\n- Leituras autenticadas, incluindo o pedido de URL assinada de download de curta duração, criação de pastas e partes de envio podem ser repetidas após uma conexão interrompida ou respostas `502`, `503` ou `504`. A busca separada de bytes dessa URL tem tempo limite de **10 minutos** e nenhuma repetição interna. Confira a falha e execute o nó de novo. Criar pasta é seguro de repetir, pois o servidor reutiliza nome existente.\n- Um envio em uma requisição tem chave de idempotência derivada de execução, nó, destino, nome e conteúdo. **Retry On Fail** do n8n nessa execução pode receber o envio concluído em vez de gravar duas vezes.\n- **Create Share Link** não é repetido após falha de rede ambígua. Confira o dosya antes de executar de novo: outra tentativa pode gerar um segundo link ativo.\n- Executar todo o fluxo de novo cria outra execução. Envio repetido de mesmo nome vira nova versão, e a etapa de compartilhar repetida cria outra URL.",
+    "changed": false
+  }
+}

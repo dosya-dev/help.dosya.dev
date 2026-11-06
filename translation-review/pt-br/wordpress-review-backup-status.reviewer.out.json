@@ -1,0 +1,35 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Conferir o status de backups do WordPress",
+    "summary": "Confira o último backup, os bytes salvos, os avisos e o prazo de proteção de cada site conectado sem confundir envio com verificação concluída.",
+    "verification": "Código revisado em 2026-10-14. Nenhum backup de produção foi iniciado ou alterado. Afirmações conferidas em apps/web/src/pages/integrations/wordpress.tsx, apps/web/src/pages/integrations/wordpress.test.tsx, apps/api/src/pages/api/wp/sites/index.ts, apps/api/src/pages/api/wp/sites/[id]/backups.ts, apps/api/src/lib/wp/types.ts e apps/api/src/lib/plans.ts. Os diagramas são ilustrações explicativas, não capturas de contas reais.",
+    "keyword0": "conferir status de backup do WordPress",
+    "keyword1": "operações de backup do WordPress",
+    "keyword2": "status de backup do WordPress",
+    "keyword3": "integração de armazenamento na nuvem",
+    "alt7": "Conferência de status pelas colunas Site, Last backup, Stored e Status na página da integração WordPress do dosya.",
+    "alt8": "Visão geral da integração WordPress do dosya para localizar a tabela de status dos sites conectados.",
+    "body0": "A página da integração WordPress do dosya dá à conta que conectou um site uma visão do status de vários sites. Use-a para achar backups antigos, com falha, não verificados ou protegidos antes de abrir o wp-admin para recuperação.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/wordpress-review-backup-status-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/wordpress-review-backup-status-help-workflow-2026-10-14.webp\" alt=\"Conferência de status pelas colunas Site, Last backup, Stored e Status na página da integração WordPress do dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Leia a linha inteira do site: tempo desde o backup, contagem de bytes e estado de proteção respondem a questões diferentes e devem ser conferidos juntos. <a href=\"/screenshots/wordpress-review-backup-status-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body4": "## Etapas",
+    "body6": "1. Entre no dosya com a conta que autorizou a conexão WordPress e abra **Integrações → WordPress**.\n2. Em **Seus sites WordPress**, identifique a linha pelo nome de **Site** e pelo host. A página carrega até 20 sites. Se houver mais, mostra **Exibindo 20 de _total_ sites.**\n3. Leia **Último backup**. **Nenhum ainda** indica que nenhum backup foi retornado. **Enviando…** indica que a tarefa mais recente está em execução. **Erro** informa quando a falha ocorreu. Uma linha bem-sucedida mostra o tempo relativo e `full, <size>` ou `incremental, <size> new`.\n4. Compare o valor de **Armazenado**. O dosya mostra os bytes totais do primeiro backup enviado ou verificado no histórico retornado. **Nenhum** indica que não encontrou essa cópia. **Desconhecido** indica falha na requisição do histórico de backups desse site.\n5. Leia **Status** independentemente do tamanho. Os rótulos possíveis são **Ainda não há backup**, **O último backup falhou**, **Cópia detectada, confira o site**, **Protegido até _data e hora_**, **Conectado** ou **Desconhecido**.\n6. Confira a linha do plano acima da tabela: **_count_ de _limit_ no seu plano · retenção de _days_ dias · proteção por _hours_ h**. Os tamanhos usam formatação binária de bytes. Os prazos de proteção usam data e hora locais exatas.\n7. Se precisar investigar a linha, abra a tela **dosya Backup → Backups** no wp-admin desse site. A visão geral web não inicia, restaura, baixa nem exclui backups.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\" alt=\"Visão geral da integração WordPress do dosya para localizar a tabela de status dos sites conectados.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A visão geral da integração leva à tabela de sites da conta. As operações de backup continuam na administração WordPress de cada site. <a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body10": "## Resultado esperado",
+    "body12": "Você identifica o estado do backup mais recente do site, os bytes informados de uma cópia salva e se algum backup mantido ainda está protegido. O status verde **Conectado**, sozinho, não afirma que o envio mais recente foi verificado.",
+    "body14": "## Interpretar estados incomuns",
+    "body16": "- **Desconhecido** em **Último backup**, **Armazenado** ou **Status** indica que o dosya listou o site, mas não carregou seus backups. Atualize uma vez. Se persistir, confira o wp-admin e o registro da extensão.\n- **Cópia detectada, confira o site** tem prioridade sobre o estado do backup. Confira o aviso de clone antes de permitir que a instalação copiada faça envios sob a identidade original.\n- **Protegido até _data_** usa o fim de bloqueio mais tardio entre os backups retornados. Nesse período, a chave restrita do site não pode alterar nem excluir a cópia remota protegida.\n- **O último backup falhou** não apaga um backup anterior concluído. Abra o registro do WordPress para achar a falha e confira a linha antiga antes de tentar de novo.",
+    "body18": "## Guias relacionados",
+    "body20": "- [Conectar o WordPress](/integrations/wordpress-connect)\n- [Gerenciar backups do WordPress](/integrations/wordpress-backups)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed denotes code review with immutable provenance, not an import origin or source label."
+    },
+    "body16": {
+      "term": "Remote refers to a protected cloud backup copy, not an rclone named remote connection."
+    }
+  }
+}

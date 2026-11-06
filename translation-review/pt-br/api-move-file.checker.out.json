@@ -1,0 +1,56 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Mova um arquivo pela API REST com segurança",
+    "summary": "Mova um arquivo atomicamente pela API REST, trate conflitos de escopo, bloqueio e nome e verifique o ID estável e a pasta pai com leituras das rotas correspondentes.",
+    "verification": "Revisado localmente em 2026-10-15 com base em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. A produção não foi alterada nem exercitada.",
+    "keyword0": "mover arquivo pela API",
+    "keyword1": "proteções para alterações pela API REST",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: registrar IDs do arquivo e destino, montar o corpo da movimentação, interpretar o 200 ou a recusa e verificar a pasta pai retornada.",
+    "alt8": "Visão geral para desenvolvedores do dosya com acessos à API e aos SDKs para mover arquivos pela API REST com segurança.",
+    "body0": "⟦KEEPTOKENG⟧ muda a pasta pai do arquivo sem alterar o ID nem as versões. Envie ⟦KEEPTOKENH⟧ com o ID de destino ou ⟦KEEPTOKENI⟧ para a raiz do espaço de trabalho. Inclua ⟦KEEPTOKENJ⟧ só se a mesma requisição atômica também for renomear o arquivo.",
+    "body2": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧O diagrama mostra como registrar IDs do arquivo e destino, montar o corpo da movimentação, interpretar o 200 ou a recusa e verificar o mesmo ID sob a pasta pai retornada. ⟦KEEPTOKENAJ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAK⟧.⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧",
+    "body4": "## Antes de começar",
+    "body6": "- Use uma chave da API REST com acesso total. Chaves só de leitura ou só de envio não movem arquivos.\n- Sua função no espaço de trabalho deve incluir ⟦KEEPTOKENK⟧. Requisições que também fornecem ⟦KEEPTOKENL⟧ exigem ⟦KEEPTOKENM⟧.\n- Registre o ID do arquivo, a pasta atual e a pasta de destino. Use um arquivo descartável ao testar a automação.\n- O destino deve ser do mesmo espaço de trabalho e visível para quem faz a chamada.",
+    "body8": "## Etapas",
+    "body10": "1. Leia antes os dados do arquivo e do destino. Registre o ID do arquivo, a pasta pai atual e o ID exato de destino antes de enviar a alteração.\n2. Prepare o JSON com o destino: ⟦KEEPTOKENN⟧. Use ⟦KEEPTOKENO⟧ para a raiz ou inclua ⟦KEEPTOKENP⟧ para mover e renomear na mesma operação.\n3. Envie ⟦KEEPTOKENQ⟧ com ⟦KEEPTOKENR⟧ e ⟦KEEPTOKENS⟧. Não repita às cegas se a resposta se perder.\n4. Exija HTTP 200 e leia ⟦KEEPTOKENT⟧. Um 400 pode indicar que o arquivo já está na pasta. O 403 cobre recusas de permissão ou bloqueio, 404 oculta recurso indisponível e 409 indica conflito de nome na mesma pasta.\n5. Envie ⟦KEEPTOKENU⟧ e confirme que o mesmo ID informa ⟦KEEPTOKENV⟧ pretendido e o novo nome opcional. Reutilize ⟦KEEPTOKENW⟧ se retornado pela alteração, mas só como ordenação para leituras via D1. Os metadados do conteúdo podem vir do repositório do espaço de trabalho.\n6. Liste as pastas pai antiga e de destino se as próximas operações dependerem desse vínculo. Continue só quando o ID não constar na antiga e estiver no destino.",
+    "body12": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧A visão geral para desenvolvedores fornece os acessos à API e aos SDKs citados em “Mova um arquivo pela API REST com segurança”. ⟦KEEPTOKENAS⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAT⟧.⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧",
+    "body14": "## Resultado esperado",
+    "body16": "A API retorna 200 com ⟦KEEPTOKENX⟧. Uma leitura dos metadados pela rota correspondente mostra o ID original sob a pasta pai escolhida. Uma renomeação conjunta exibe o nome fornecido nesse resultado verificado.",
+    "body18": "## Solução de problemas",
+    "body20": "**A requisição retorna 409.** Escolha outro ⟦KEEPTOKENY⟧ ou resolva o conflito com o item existente no destino antes de tentar de novo.",
+    "body22": "**A requisição retorna 403.** Confira ⟦KEEPTOKENZ⟧, inclua ⟦KEEPTOKENAA⟧ se também for renomear e confira o bloqueio. Mudar o escopo da chave de API não contorna as permissões das funções do espaço de trabalho nem bloqueios.",
+    "body24": "**A resposta se perdeu.** Leia o arquivo antes de enviar outra alteração. A rota de movimentação não tem chave de idempotência. O destino verificado indica que a primeira requisição já foi efetivada.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Use operações de pastas](⟦KEEPTOKENAW⟧)\n- [Início rápido da API REST](⟦KEEPTOKENAX⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination."
+    },
+    "summary": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination."
+    },
+    "alt7": {
+      "term": "Quatro painéis describes the four panels of this same operation flow, not a separate workflow feature. Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination."
+    },
+    "alt8": {
+      "term": "Acessos are API/SDK entry points; glossary entrada is restricted to entries inside archives."
+    },
+    "body2": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination."
+    },
+    "body12": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination. Acessos are API/SDK entry points; glossary entrada is restricted to entries inside archives."
+    },
+    "body16": {
+      "term": "The same arquivo is the established sentence subject; ID/pasta reference retains its identity."
+    },
+    "body24": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination."
+    }
+  }
+}

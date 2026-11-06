@@ -1,0 +1,53 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Verifica una tarea programada de la CLI",
+    "summary": "Ejecuta una tarea con rutas, secreto y espacio de trabajo explícitos. Conserva el JSON y el código de salida y verifica el resultado remoto antes de darla por correcta.",
+    "verification": "Revisado localmente el 15/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003} y {keep00004}. No se ejecutaron tareas programadas en producción.",
+    "keyword0": "verificar tarea programada de CLI",
+    "keyword1": "automatización con la CLI de dosya",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: registra el contexto del planificador, verifica la identidad y el espacio de trabajo, clasifica la salida original y comprueba el estado remoto.",
+    "alt8": "Vista general de la CLI de dosya con instalación y comandos para verificar una tarea programada.",
+    "body0": "Los planificadores ofrecen un entorno mínimo y pueden ejecutarse desde un directorio inesperado. Una tarea fiable de dosya usa rutas absolutas, aislamiento explícito de credenciales, salida estructurada y una lectura de verificación aparte.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}El diagrama muestra cómo registrar el contexto del planificador, verificar identidad y espacio de trabajo, clasificar la salida original y comprobar el estado remoto. {keep00020}Abrir captura a tamaño completo{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Antes de empezar",
+    "body6": "- Usa rutas absolutas para el binario y la entrada local. El tiempo de espera predeterminado es de 30 segundos. Define un {keep00005} positivo solo si la operación necesita otro límite.\n- Inyecta {keep00006} desde el planificador o asigna un {keep00007} privado. No existe la opción {keep00008}.\n- Fija y verifica el espacio de trabajo antes de modificar datos.",
+    "body8": "## Pasos",
+    "body10": "1. Al empezar, registra la hora UTC, la versión de la CLI, el ejecutable absoluto, el nombre no secreto de la tarea y el espacio de trabajo esperado. No registres el secreto ni el entorno completo.\n2. Ejecuta {keep00009} con la credencial programada y rechaza cuentas inesperadas. Confirma el espacio de trabajo de destino con una lectura explícita.\n3. Ejecuta el comando de la tarea con rutas absolutas, {keep00010} y el tiempo de espera aprobado. Redirige stdout y stderr a archivos protegidos separados.\n4. Guarda el estado original del proceso. Clasifica 3 como autenticación, 4 red, 5 prohibido, 75 mantenimiento y 130 o 143 cancelación. Reintenta solo operaciones seguras de repetir.\n5. Analiza el comprobante propio del comando y extrae el ID del recurso. Revisa fallos parciales del lote sin suponer un éxito genérico.\n6. Verifica en remoto mediante una lectura el ID, la carpeta superior, el nombre, el tamaño o el estado de eliminación previstos. Marca la tarea como correcta solo si coincide el estado esperado.",
+    "body12": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}La vista general de la CLI ofrece instalación y referencias de comandos para «Verifica una tarea programada de la CLI». {keep00029}Abrir captura a tamaño completo{keep00030}.{keep00031}{keep00032}",
+    "body14": "## Resultado esperado",
+    "body16": "El planificador registra identidad, comprobante del comando, estado de salida y estado esperado remoto verificado con solo lectura. Una salida local cero sin el estado remoto previsto no puede considerarse una ejecución correcta.",
+    "body18": "## Solución de problemas",
+    "body20": "**Funciona manualmente, pero no al programarlo.** Compara la ruta del ejecutable, el directorio de trabajo, la raíz XDG, la inyección del secreto y el acceso a la red.",
+    "body22": "**La tarea agota el tiempo de espera.** Aumenta un {keep00011} positivo solo tras confirmar que lo permiten la operación y el plazo del planificador.",
+    "body24": "**Una modificación da salida 4 de red.** Lee el estado remoto antes de reintentar. Un fallo de transporte no demuestra que el servidor rechazara la escritura.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Autentica la CLI de dosya]({keep00033})\n- [Usa la salida JSON de la CLI]({keep00034})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Remote se refiere al resultado en el servidor de Dosya, no a una conexión remota configurada de rclone."
+    },
+    "alt7": {
+      "term": "Remote state es el estado en el servidor, no una conexión remota de rclone."
+    },
+    "body2": {
+      "term": "Remote state es el estado del recurso en el servidor, no una conexión remota configurada."
+    },
+    "body6": {
+      "term": "Pin significa fijar el espacio de trabajo objetivo de la tarea, no un acceso de grupo."
+    },
+    "body10": {
+      "term": "Remote verification es una lectura del recurso en el servidor, no una conexión remota de rclone."
+    },
+    "body16": {
+      "term": "Remote postcondition es el estado esperado del recurso en el servidor, no una conexión remota configurada."
+    },
+    "body24": {
+      "term": "Remote state es el estado del recurso que pudo haberse escrito en el servidor, no una conexión remota de rclone."
+    }
+  }
+}

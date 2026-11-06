@@ -1,0 +1,45 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve errores de punto de conexión y direccionamiento por ruta S3",
+    "summary": "Conserva el ID del espacio de trabajo en la ruta del punto de conexión /s3, corrige los valores de host virtual y vuelve a probar de forma segura con una credencial S3 autorizada.",
+    "verification": "Revisión local de «Resuelve errores de punto de conexión y direccionamiento por ruta S3» con la implementación publicada el 14/10/2026: `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. La pantalla de producción sigue enrutada por `{keep00004}` y los controladores API correspondientes. No se describen funciones sin publicar.",
+    "keyword0": "resolver direccionamiento por ruta S3",
+    "keyword1": "operaciones de clientes compatibles con S3",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro pasos: revisa que la ruta incluya /s3 y el ID del espacio de trabajo, sin quitar ningún segmento. Sustituye el punto de conexión AWS o de la API sin ruta por https://api.dosya.dev/s3. Activa el direccionamiento por ruta y conserva el contenedor en ella. Reintenta un listado superficial y guarda el estado y código de error S3 exactos.",
+    "alt8": "Referencia de «Resuelve errores de punto de conexión y direccionamiento por ruta S3»: vista de acceso S3 compatible de dosya.",
+    "body0": "dosya está montado en {keep00005}. Los clientes deben conservar el contenedor del espacio de trabajo en la ruta de la URL. El estilo de host virtual cambia el host y omite el segmento de contenedor que espera la ruta de la pasarela.",
+    "body2": "{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}El esquema pasa por revisar /s3 y el ID del espacio de trabajo, sustituir el punto de conexión AWS o de la API sin ruta por {keep00044} y activar el direccionamiento por ruta conservando el contenedor en ella. Termina al reintentar un listado superficial y guardar el estado y código de error S3 exactos. {keep00029}Abrir captura a tamaño completo{keep00030}.{keep00031}{keep00032}",
+    "body4": "## Antes de empezar",
+    "body6": "No muestres la clave secreta S3 en capturas ni registros. Antes de cambiar ajustes de red, confirma que la clave de API principal permite el protocolo S3 y no ha caducado.",
+    "body8": "Para el adaptador S3 de rclone, la configuración publicada que funciona usa {keep00006}, {keep00007}, {keep00008} y {keep00009}. El umbral probado para subir archivos grandes es {keep00010}.",
+    "body10": "## Pasos",
+    "body12": "1. Revisa la URL fallida y confirma que debe ser {keep00011} en el host {keep00012}.\n2. Sustituye cualquier punto de conexión AWS predeterminado o valor {keep00013} sin ruta por {keep00014}.\n3. Activa el direccionamiento por ruta del cliente: {keep00015}, {keep00016} o {keep00017}, según la herramienta.\n4. Establece la región {keep00018} y usa como contenedor el ID literal del espacio de trabajo de dosya.\n5. Reintenta un {keep00019} del contenedor o un listado superficial. Si solo rclone devuelve **SignatureDoesNotMatch**, establece {keep00020} para no firmar una cabecera reescrita antes de llegar al servidor.\n6. Confirma que la solicitud llega al contenedor deseado. Ejecuta una operación de objeto limitada y revisa su clave de objeto exacta.",
+    "body14": "{keep00033}{keep00034}{keep00035}{keep00036}{keep00037}Referencia de «Resuelve errores de punto de conexión y direccionamiento por ruta S3»: vista de acceso S3 compatible de dosya. {keep00038}Abrir captura a tamaño completo{keep00039}.{keep00040}{keep00041}",
+    "body16": "## Resultado esperado",
+    "body18": "El cliente envía y firma la ruta real de la pasarela. dosya interpreta el espacio de trabajo como contenedor. La solicitud llega al enrutamiento S3, no a otra ruta de la API ni a un host virtual.",
+    "body20": "Si aún falla la autenticación, distingue **InvalidAccessKeyId** de **SignatureDoesNotMatch**. El primero exige un ID de acceso vigente. El segundo exige revisar el secreto, la ruta base, las cabeceras firmadas, el reloj y la normalización del cliente.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Conecta un cliente S3]({keep00042})\n- [Restringe permisos S3]({keep00043})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Endpoint /s3 is a literal path, no translated UI label. Virtual-host defaults are client configuration."
+    },
+    "body6": {
+      "term": "S3 secret is clave secreta with S3 adjective, preserving the fixed secret-key concept."
+    },
+    "alt7": {
+      "term": "Replace means substitute the wrong S3 endpoint, not the text-editor Reemplazar action."
+    },
+    "body2": {
+      "term": "Replace means substitute the wrong S3 endpoint, not the text-editor Reemplazar action."
+    },
+    "body12": {
+      "term": "Replace means substitute the wrong S3 endpoint, not the text-editor Reemplazar action."
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Resolva problemas de automação do dosya no Zapier",
+    "summary": "Investigue erros em convite, conta conectada, restrições da chave, assinatura do gatilho, amostras, mapeamento de campos, envio e repetição de uma execução do Zap.",
+    "verification": "Código-fonte revisado em 2026-10-14 com base em {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}. Nenhum Zap ao vivo foi publicado ou repetido. Só evidências do repositório local, sem requisição em produção.",
+    "keyword0": "erro do dosya no Zapier",
+    "keyword1": "erro de autenticação no Zapier",
+    "keyword2": "New File do Zapier não dispara",
+    "keyword3": "tempo limite em Upload File do Zapier",
+    "alt7": "Diagnóstico no Zapier: conferir convite do app privado e conta conectada, abrir primeira tarefa com falha, corrigir escopo ou dados mapeados e testar uma amostra antes de publicar.",
+    "alt8": "Configuração do Zapier em Integrações no dosya, com orientação sobre chave de API e ação de abrir o convite para restaurar uma conexão ausente do app privado.",
+    "body0": "Abra a execução com falha no histórico do Zap e identifique a primeira etapa do dosya sem a saída esperada. Registre horário, identificação da conta conectada, campos de entrada, status e resposta sem dados sensíveis. Gatilho ausente, ação com falha e ação concluída com mapeamento errado exigem correções diferentes.",
+    "body2": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}Use o histórico do Zap para saber se o dosya não disparou, recusou autenticação, recebeu um valor mapeado errado ou concluiu antes de um tempo limite com resultado incerto. {keep00028}Abrir captura de tela em tamanho original{keep00029}.{keep00030}{keep00031}",
+    "body4": "## Etapas",
+    "body6": "O dosya é um app privado do Zapier. Entre na conta do Zapier dona do Zap, abra **Integrações → Zapier** no dosya, selecione {keep00044} e aceite o convite nessa mesma conta. A integração privada não aparece no diretório público de apps. A organização pode exigir aprovação administrativa para apps privados.",
+    "body8": "A conta conectada usa uma chave de API {keep00012} completa de {keep00045}. Ela precisa de {keep00046}, permitir {keep00047} e não ter pasta de acesso restrito. Pode ser fixada em um espaço de trabalho. A identificação da conta no Zapier é o e-mail do proprietário da chave. Compare antes de substituir algo.",
+    "body10": "Use a mensagem recebida:",
+    "body12": "- Um 401 pede que o Zapier renove a autenticação. Substitua a chave vencida, revogada ou incorreta e teste a conexão.\n- **This key has “…” scope. dosya needs a key with full scope to subscribe to file events. Create a full-scope key and reconnect.** indica que Read only/Upload only não cria a assinatura do gatilho.\n- **This dosya API key is anchored to a folder, which cannot be used over the REST API. Create a key with no folder anchor and full scope, then reconnect.** indica uma restrição de pasta do tipo WebDAV/S3 incompatível.\n- Outro 403 pode vir de protocolo, espaço de trabalho fixado, horários ativos, política de IP, participação ou função. Corrija o limite indicado, sem reconectar repetidamente.\n- Um 429 aparece como erro de limitação no Zapier e usa {keep00013} da resposta ou 60 segundos. Aguarde, sem repetir várias execuções.",
+    "body14": "Crie uma chave dedicada substituta antes de revogar a antiga se o Zap precisar continuar disponível. Remover a conexão do Zapier ou revogar a chave interrompe requisições futuras, mas não exclui arquivos ou links de compartilhamento já criados.",
+    "body16": "## Se New File não disparar",
+    "body18": "Ao ativar um Zap, o dosya cria um endpoint de webhook para esse Zap e evento. A assinatura exige acesso total e **manage_settings** no espaço de trabalho. Por isso, limites de endpoints ou recusa da função podem aparecer ao ativar o gatilho, mesmo com teste de conexão bem-sucedido.",
+    "body20": "Confirme {keep00048} do gatilho. Para **New File in Folder**, confira também {keep00049}. Deixar o campo vazio faz o gatilho monitorar só a raiz do espaço de trabalho. Envie um arquivo realmente novo, com nome único, e aguarde o envio ao dosya terminar.",
+    "body22": "{keep00014} e {keep00015} ignoram de propósito substituições/novas versões ({keep00016}). Reenviar para um caminho existente não é teste válido de gatilho. Amostras podem trazer arquivos recentes que já existiam. Publicar não repete essas amostras antigas.",
+    "body24": "Se **Test trigger** não trouxer um registro útil, adicione um arquivo novo inofensivo ao escopo escolhido e peça amostras de novo. A amostragem do espaço de trabalho reúne até 25 arquivos recentes, consultando raiz e até 12 pastas. Um item antigo pode não aparecer mesmo se futuros eventos ao vivo funcionarem.",
+    "body26": "## Se uma ação atingir o item errado",
+    "body28": "Confira **Data in** da etapa com falha. Mapeie **File ID** ({keep00017}/{keep00018}) ou **Folder ID** da saída do gatilho/busca, não o nome visível. Nomes podem se repetir entre pastas. Um item na raiz tem Folder ID nulo: é um local real, não dado ausente.",
+    "body30": "Em **Create Share Link**, escolha **Share a → File** ou {keep00050} e mapeie o ID correspondente. **Choose a file to share.** ou **Choose a folder to share.** indica que o ID obrigatório está vazio no mapeamento. O teste cria um link de compartilhamento público real. Confira destino e validade no dosya e revogue links de teste indesejados. **Access code** é opcional, protege o acesso dos destinatários e não é a senha da conta do dosya.",
+    "body32": "## Se Upload File falhar ou exceder o tempo limite",
+    "body34": "{keep00051} deve ser um objeto de arquivo do Zapier ou uma URL de download direto. Página de prévia/login pode responder HTTP 200 e ser enviada como HTML. Confira os bytes salvos. Informe {keep00052} explicitamente. Se vazio, o nome usado atualmente é {keep00019}.",
+    "body36": "A ação **Upload File** aceita até 52.428.800 bytes (50 MiB) e tem prazo de 30 segundos do Zapier. Use o resultado exato:",
+    "body38": "| Erro | Como resolver |\n| --- | --- |\n| **Could not fetch the file: the source at … answered with status …** | Atualize ou autorize a referência do arquivo de origem. Credenciais do dosya não são enviadas a esse host externo. |\n| {keep00053} | Use **Upload File From URL** com origem HTTPS pública. O dosya faz essa importação de forma assíncrona. |\n| **The app did not respond in-time. It may or may not have completed successfully.** | Confira pasta de destino e histórico do Zap antes de repetir. O primeiro envio pode ter sido concluído. |\n| Arquivo salvo como página web | Troque a URL de prévia/login pela saída de download direto do arquivo e use outro nome de teste. |\n| Recusa de armazenamento, extensão ou permissão | Corrija a política real do espaço de trabalho/chave/função e teste um item pequeno. |",
+    "body40": "A mesma execução do Zap gera uma chave de idempotência estável para Upload File. Repeti-la pode recuperar o resultado salvo. Uma nova execução tem outra identidade. Enviar o mesmo nome visível à mesma pasta cria uma versão no dosya. Use nomes específicos do evento se quiser arquivos separados.",
+    "body42": "**Upload File From URL** fica em pausa até o dosya enviar o retorno ao Zapier. Um erro no retorno assíncrono aparece como **dosya could not import that file: …**. Registre o ID da tarefa e o código de erro. Testar enquanto o Zapier carrega campos de amostra retorna uma amostra sem iniciar um download longo real. Confira separadamente uma execução publicada/ao vivo.",
+    "body44": "## Repita sem duplicar efeitos",
+    "body46": "Antes de repetir uma tarefa, busque no dosya por ID do arquivo (File ID), Share ID, ID da solicitação ou nome exato específico do evento retornado. Se o recurso existir, continue a partir da próxima etapa com falha quando o Zapier permitir. Repetir uma ação de criação pode adicionar versão, link, pasta ou solicitação.",
+    "body48": "Após corrigir, teste só a etapa do dosya com um item sem dados confidenciais. Confirme IDs de saída, confira o recurso real no dosya, ative o Zap e gere um novo evento ao vivo. Mantenha-o desligado ao corrigir mapeamento que possa afetar arquivos ou destinatários de produção.",
+    "body50": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Volte ao convite atual se o dosya não aparecer no seletor do Zapier. Após adicionar o app, investigue erros de conexão e tarefas no Zapier. {keep00037}Abrir captura de tela em tamanho original{keep00038}.{keep00039}{keep00040}",
+    "body52": "Se o erro persistir, envie ao suporte privado nome da etapa do Zap, operação, horário/fuso, identificação da conta, ID do espaço de trabalho, nomes dos campos mapeados, status/erro e IDs de recurso/tarefa sem segredos. Oculte chaves de API, URLs privadas de compartilhamento, códigos de acesso, URLs assinadas externas e conteúdo do arquivo.",
+    "body54": "## Resultado esperado",
+    "body56": "O Zap corrigido usa conta e espaço de trabalho do dosya desejados, processa um item de teste controlado e deixa um único resultado correspondente no histórico de tarefas e no dosya.",
+    "body58": "## Guias relacionados",
+    "body60": "- [Conecte o Zapier]({keep00041})\n- [Escolha a permissão da chave]({keep00042})\n- [Revogue uma chave]({keep00043})\n"
+  },
+  "terms": [
+    {
+      "en": "idempotency key",
+      "pt-BR": "chave de idempotência",
+      "pos": "noun f",
+      "where": "stable identity of one Zap run permitting a retry to retrieve its saved Upload File result; a new run has another identity",
+      "rejected": []
+    },
+    {
+      "en": "callback (asynchronous import)",
+      "pt-BR": "retorno assíncrono",
+      "pos": "noun m",
+      "where": "dosya callback notifying Zapier that a long-running URL import finished, distinct OAuth authentication return and UI action handler",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body12": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "file/upload/scope/folder anchor occur in exact literal English Zapier authentication diagnostics and Read only/Upload only modes; quoted diagnostic text is preserved, with actual correction explained in PT."
+    },
+    "body20": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "Folder is exact literal English external Zapier input label. The empty-selection workspace-root consequence remains explicit in PT."
+    },
+    "body24": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "request is imperative pedir amostras rather than an API requisição; Test trigger is actual external control, not a translated gatilho label."
+    },
+    "body28": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "File ID is literal actual Zapier output/input label, not a localized app Arquivo field."
+    },
+    "body30": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "folder/file appear in exact actual Zapier Share a → File / Folder choices and raw validation messages; map corresponding IDs and actual public share consequence retained."
+    },
+    "body34": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation."
+    },
+    "body36": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "Upload File is exact external action name, not genericfile/uploadprose.",
+      "decimal": "52.428.800 is Brazilian thousands grouping of exact52428800bytes, not a decimal fraction."
+    },
+    "body38": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "new refers to another test name, not Novo create menu."
+    },
+    "body42": {
+      "catalog": "Zapier trigger/action fields and diagnostics are literal English in apps/zapier/src; app web/mobile catalogs do not localize the Zapier editor. Preserve actual labels and messages, with PT explanation.",
+      "term": "Upload File From URL and raw error stay English. Callback here is asynchronous completion return, not OAuth authentication or UI handler; scoped retorno assíncrono added in same run."
+    },
+    "body6": {
+      "catalog": "Integrações is actual dosya web navigation label and Zapier is the proper service title; translated path uses actual labels with →."
+    },
+    "keyword2": {
+      "term": "New File is exact English Zapier trigger name, preserved for discovery; file/new within that name are not generic nouns or Novo menu."
+    },
+    "keyword3": {
+      "term": "Upload File is exact English Zapier action name, preserved for discovery, not a translated app enviar label."
+    },
+    "body16": {
+      "term": "New File is actual English Zapier trigger name; dispara is the ordinary verb trigger, not noun gatilho or create menu Novo."
+    },
+    "body18": {
+      "term": "settings occurs in actual manage_settings permission identifier, not UI Configurações."
+    },
+    "body22": {
+      "term": "new occurs in immutable English New File trigger names, not Novo create menu."
+    },
+    "body32": {
+      "term": "Upload File is exact external action name, not a translated enviar/arquivo UI control."
+    },
+    "body40": {
+      "term": "new run is nova execução, not Novo create menu."
+    },
+    "body46": {
+      "term": "request is a created file request resource, rendered solicitação, not an HTTP requisição."
+    },
+    "body48": {
+      "term": "trigger is ordinary imperative gere an event, not noun gatilho."
+    },
+    "body52": {
+      "term": "redact is imperative Oculte followed by exact secret categories, not infinitive label ocultar dados sensíveis."
+    }
+  }
+}

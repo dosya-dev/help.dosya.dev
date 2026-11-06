@@ -1,0 +1,90 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Invita remitentes a una solicitud de archivos y sigue sus envíos",
+    "summary": "Envía invitaciones personalizadas, interpreta Pendiente y Subido, reenvía con cuidado y comprende reenvíos, retiradas y límites de entrega.",
+    "verification": "Código revisado localmente el 14/10/2026 con apps/web/src/pages/file-requests.tsx, apps/web/src/pages/file-request-detail.tsx, src/pages/upload-request/[token].astro, apps/api/src/pages/api/file-requests/create.ts, apps/api/src/pages/api/file-requests/[id]/recipients.ts, apps/api/src/pages/api/file-requests/[id]/resend.ts, apps/api/src/pages/api/file-requests/[id]/uploads.ts, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/lib/repo/repo-d1/requests.ts y pruebas específicas de repositorio y rutas. Se confirmó el corte inicial de 100 direcciones, añadidos posteriores individuales sin máximo total aparte, duplicados en minúsculas, límites de hora de entrega, atribución por token sin verificar buzón, primer éxito y efectos de reenvío y retirada. Las capturas actuales siguen siendo válidas.",
+    "keyword0": "destinatarios de solicitud de archivos",
+    "keyword1": "invitar remitentes de clientes",
+    "keyword2": "seguir envíos de archivos",
+    "keyword3": "solicitud de archivos pendiente",
+    "keyword4": "reenviar invitación de subida",
+    "keyword5": "estado de subida del destinatario",
+    "keyword6": "correo para recoger archivos",
+    "alt10": "Diálogo Recipients con una dirección en uploaded, dos pending, Add and send, Resend all y controles Resend individuales.",
+    "alt11": "Detalles de solicitud con Recipients abierto, una dirección en uploaded, dos pending y tres archivos identificados por remitente.",
+    "body0": "Elige **Por correo** para que dosya envíe una URL personalizada a cada remitente y registre su primera entrega completa. Las invitaciones dan señales de entrega y atribución. No restringen la solicitud de archivos solo a invitados ni verifican que controlen el buzón.",
+    "body2": "Añade contraseña si la URL por sí sola no debe permitir abrir los controles de subida.",
+    "body4": "## Pasos: envía la lista inicial",
+    "body6": "1. Abre **Solicitudes de archivos** y pulsa **Nueva solicitud**.\n2. Mantén **Por correo**.\n3. **Añade cada destinatario.** Escribe el correo y pulsa Intro, coma o espacio. El diálogo recorta espacios, lo pasa a minúsculas e ignora duplicados.\n4. Añade título y mensaje reconocibles.\n5. Elige caducidad, **Destino de subida** y si activar **Guardar los archivos de cada persona en su propia carpeta**.\n6. Añade contraseña u **Opciones avanzadas** si hace falta.\n7. Pulsa **Enviar solicitud**.\n8. Abre **Destinatarios** de la nueva fila y revisa las direcciones guardadas.",
+    "body8": "La creación toma direcciones válidas en orden, hasta las primeras 100. La API solo guarda destinatarios si el transporte de correo está configurado. La entrega en producción es asíncrona respecto al buzón. Registrar una invitación u hora de envío no prueba que el proveedor la entregara allí.",
+    "body10": "Cada persona recibe el mismo token base de solicitud y un valor de destinatario único en la URL. El correo nombra remitente y solicitud y puede incluir mensaje y caducidad.",
+    "body12": "## Añade a alguien después",
+    "body14": "1. Abre **Destinatarios** en la fila.\n2. Escribe una dirección en **Añadir dirección de correo…**.\n3. Pulsa **Añadir y enviar**.\n4. Confirma que aparezca en **Pendiente**.",
+    "body16": "Después de crear, cada acción añade una dirección. El punto de conexión no aplica el límite inicial de 100 ni otro máximo total de destinatarios. Úsalo para añadidos reales, no para correo masivo.",
+    "body18": "Las direcciones se comparan sin distinguir mayúsculas. Una existente devuelve **This email is already a recipient**. Reenvía esa fila en vez de cambiar mayúsculas. Un valor inválido muestra **Introduce una dirección de correo válida** en el diálogo o **Valid email is required** desde la API.",
+    "body20": "Añadir destinatarios exige gestionar esa solicitud y tener permiso de subida del espacio de trabajo: la invitación delega acceso de subida. El rol con **view_all_shares** permite gestionar solicitudes ajenas; **view_own_shares**, solo las creadas por ti. Los miembros confinados a una carpeta solo gestionan solicitudes con destino dentro de su ámbito.",
+    "body22": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/request-recipient-management-2026-10-12.webp\"><img src=\"/screenshots/request-recipient-management-2026-10-12.webp\" alt=\"Diálogo Recipients con una dirección en uploaded, dos pending, Add and send, Resend all y controles Resend individuales.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Añade una dirección o reenvía una fila pendiente. Estado de destinatario y última hora de envío registrada son campos distintos. <a href=\"/screenshots/request-recipient-management-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "body24": "## Reenvía una invitación",
+    "body26": "Elige **Reenviar** junto a una dirección o **Reenviar a todos** para procesar cada fila sin hora **Subido**. La web envía esos recordatorios en secuencia.",
+    "body28": "El punto de conexión actualiza la hora al resolverse la función de correo. También se resuelve con direcciones suprimidas o fallos gestionados del proveedor o la red. La hora no prueba aceptación ni entrega en el buzón. Una excepción normal devuelve **Failed to send email** sin cambiarla; un error de migración del espacio de trabajo se propaga como respuesta 503 reintentable. **Reenviar a todos** indica cuántas filas pendientes intentó, pero continúa tras fallos individuales. Reabre el diálogo y revisa filas, sin tomar el aviso resumen como prueba de entrega.",
+    "body30": "Reenviar reutiliza el token de destinatario. No crea otra solicitud ni restablece la caducidad ni cambia la contraseña ni devuelve plazas de archivos consumidas.",
+    "body32": "## Interpreta Pendiente y Subido",
+    "body34": "Con una URL de destinatario válida, la página pública muestra **Sending as** con el correo guardado y oculta el campo opcional de correo. No envía ni pide código de seis dígitos. El token de destinatario es la credencial de atribución.",
+    "body36": "**Pendiente** indica que ningún archivo completado ha marcado esa fila. No implica mensaje sin leer, no entregado o ignorado.",
+    "body38": "**Subido** se registra al guardarse la primera subida pequeña o completarse una multiparte con ese token. Mantiene la hora del primer éxito. Archivos posteriores no crean otro estado de destinatario.",
+    "body40": "Compara el resumen de destinatarios con la tabla de subidas en los detalles. Una dirección puede enviar varios archivos: contar destinatarios con subida y archivos recibidos responde a preguntas distintas.",
+    "body42": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/request-recipient-status-2026-10-12.webp\"><img src=\"/screenshots/request-recipient-status-2026-10-12.webp\" alt=\"Detalles de solicitud con Recipients abierto, una dirección en uploaded, dos pending y tres archivos identificados por remitente.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>El estado identifica quién completó al menos una transferencia. Revisa después la tabla de archivos para confirmar qué llegó. <a href=\"/screenshots/request-recipient-status-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "body44": "## Identidad y reenvío",
+    "body46": "La invitación es una URL que da acceso a quien la posea, no un inicio de sesión ni comprobación del buzón. Quien la reciba reenviada puede:",
+    "body48": "- ver **Sending as** con el correo invitado;\n- enviar archivos atribuidos a esa dirección;\n- ver archivos anteriores asociados a ese token;\n- retirar esos envíos visibles mientras siga activa la solicitud.",
+    "body50": "**Your name** es texto libre opcional. Ayuda a identificar a una persona o equipo, pero no verifica su identidad.",
+    "body52": "Usa contraseña y entrégala aparte si te preocupa que se reenvíe por accidente. Añade un control compartido, mientras el token conserva la atribución. Ninguno prueba qué persona tenía el dispositivo.",
+    "body54": "Los enlaces restringidos para compartir archivos usan otro control: envían seis dígitos por correo, permiten cinco fallos y dan acceso verificado durante 30 minutos. Las invitaciones de solicitud no usan ese proceso.",
+    "body56": "## Quita destinatarios o cierra el acceso",
+    "body58": "Quitar una fila de **Destinatarios** borra su seguimiento. No:",
+    "body60": "- revoca el token base;\n- cierra la página de subida;\n- quita archivos recibidos;\n- recupera correos entregados;\n- garantiza que una URL copiada deje de abrir la solicitud pública.",
+    "body62": "Tras quitarla, el valor antiguo ya no identifica el correo. Como la solicitud base sigue pública, esa URL aún puede abrirla anónimamente y subir sin la atribución retirada, salvo que otro control lo impida.",
+    "body64": "Revoca la solicitud para acabar todo acceso futuro al instante. Es definitivo y avisa a destinatarios registrados, pero conserva archivos completados para el propietario del espacio de trabajo. Cambia o añade contraseña para sustituir el secreto compartido sin cerrar el token.",
+    "body66": "## Retirada de envíos y conservación",
+    "body68": "Quitar un destinatario conserva sus archivos completos en destino y registro. El propietario los gestiona desde **Archivos**. Borrarlos normalmente los mueve a **Eliminado** y no reduce el contador de subidas de la solicitud.",
+    "body70": "El control de retirada público es distinto. Si el mismo token de destinatario o cookie de visitante retira un archivo recibido de la página aún activa, dosya lo purga definitivamente, reduce el contador y libera almacenamiento. No se recupera de la papelera.",
+    "body72": "## Solución de problemas",
+    "body74": "**No llegó la invitación.** Confirma el correo y revisa el correo no deseado. Si el destinatario canceló las invitaciones de dosya, puede abrir la página de baja de un correo anterior y pulsar **Undo, and start receiving them again**. Después reenvía. Si la hora avanza y los correos siguen sin llegar, deja de reenviar y contacta con [soporte de dosya](https://dosya.dev/contact/) indicando título, dirección, hora y zona horaria. No incluyas URL ni contraseña. Comparte el enlace base manualmente solo si aceptas perder atribución de destinatario.",
+    "body76": "**La dirección ya es destinataria.** Busca la fila existente en minúsculas y reenvíala. dosya no añade variantes de mayúsculas.",
+    "body78": "**Sigue Pendiente tras una supuesta subida.** Confirma que usó esa URL exacta y obtuvo un comprobante de recepción. La URL base, una transferencia interrumpida o la URL de otro destinatario no marcan el correo previsto.",
+    "body80": "**Un destinatario quitado aún abre la página.** Es normal en una solicitud para quien posea el enlace. Añade o cambia contraseña, o revoca toda la solicitud para cerrarla al instante.",
+    "body82": "**La invitación nombra otro remitente o solicitud.** Pide al remitente de archivos que se detenga y verifique por un canal conocido antes de elegir archivos.",
+    "body84": "## Resultado esperado",
+    "body86": "El propietario ve cada dirección guardada, última hora de envío y estado de primera subida completada. Los detalles listan archivos reales y etiquetas de remitentes. La persona invitada puede enviar sin crear cuenta de dosya.",
+    "body88": "## Guías relacionadas",
+    "body90": "- [Crea una solicitud de archivos de cliente](/sharing/file-request)\n- [Protege una solicitud con contraseña](/sharing/request-password)\n- [Verifica una invitación antes de subir](/sharing/request-uploader-confirm-invite)\n- [Sube mediante una solicitud](/sharing/request-upload)\n- [Edita o revoca una solicitud](/sharing/manage-file-request)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Revisión de código describe inspección de implementación, no origen de importación."
+    },
+    "body18": {
+      "free": "El duplicado y Valid email is required son API ingleses sin traducción de superficie, aunque exista texto idéntico en otro catálogo."
+    },
+    "body20": {
+      "free": "view_all_shares y view_own_shares son identificadores de permisos inmutables."
+    },
+    "body28": {
+      "free": "El error API se mantiene en inglés. El recuento intentado conserva el original; el cambio posterior de la implementación se documenta aparte."
+    },
+    "body34": {
+      "free": "Sending as es hardcoded en la página pública upload-request/[token].astro:900, sin catálogo español."
+    },
+    "body48": {
+      "free": "Sending as conserva el control público inglés."
+    },
+    "body74": {
+      "free": "La acción de baja Undo, and start receiving them again es hardcoded en src/pages/unsubscribe.astro:93, sin catálogo español."
+    },
+    "body64": {
+      "term": "Sustituir el secreto y acabar acceso no son los controles Reemplazar del editor ni Finalizar conversación de soporte."
+    }
+  }
+}

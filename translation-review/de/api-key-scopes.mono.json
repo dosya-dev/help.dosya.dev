@@ -1,0 +1,137 @@
+{
+  "title": {
+    "text": "Lese-, Upload- oder Vollzugriff für API-Schlüssel wählen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Wählen Sie Nur lesbar, Nur Upload oder Vollzugriff nach den benötigten Clientaktionen. Prüfen Sie eine erlaubte Anfrage und eine ausdrücklich verweigerte Grenze.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/middleware.ts quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Schlüssel Berechtigung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Lesezugangsdaten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Upload-Zugangsdaten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Vollzugriff",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "geringste nötige Berechtigung",
+    "changed": true,
+    "why": "Der Keyword verwendet den festen Glossarbegriff „Berechtigung“."
+  },
+  "keyword5": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Vier Schritte: Nur lesbar, Nur Upload und Vollzugriff vergleichen, Clientmethoden einer Klasse zuordnen, eine erlaubte Anfrage testen und die Ablehnung außerhalb der Berechtigung prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt10": {
+    "text": "dosya-API-Schlüsselberechtigungen: Lese-, Upload- und Vollzugriff erlauben möglichst eng begrenzte Zugangsdaten.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya-Berechtigungen sind getrennte Aktionsklassen, keine Stufenleiter. **Nur Upload** umfasst kein Lesen. Erlaubte Protokolle ergänzen keine fehlenden Befugnisse.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" alt=\"Vier Schritte: Nur lesbar, Nur Upload und Vollzugriff vergleichen, Clientmethoden einer Klasse zuordnen, eine erlaubte Anfrage testen und die Ablehnung außerhalb der Berechtigung prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Nur lesbar, Nur Upload und Vollzugriff vergleichen, Clientmethoden einer Klasse zuordnen, eine erlaubte Anfrage testen und die Ablehnung außerhalb der Berechtigung prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Berechtigungsmodell",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**Nur lesbar** erlaubt Auflisten und Herunterladen. **Nur Upload** umfasst Uploadvorgänge und das Erstellen von Zielordnern, aber weder Listen noch Löschen bestehender Daten. **Vollzugriff** umfasst Lesen, Hochladen, Verschieben, Löschen und weitere Verwaltungsänderungen innerhalb von Rolle und Einschränkungen.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "GET, HEAD und OPTIONS brauchen bei REST normalerweise Lesezugriff. Jede Route unter `/api/upload/*` und `POST /api/folders` braucht Schreibzugriff. Nicht zugeordnete Änderungen werden vorsorglich nur mit Vollzugriff erlaubt.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Notieren Sie genaue Endpunkte und Methoden des Clients, auch zur Prüfung und Bereinigung.\n2. Wählen Sie **Nur lesbar** für reine Listen und Downloads oder **Nur Upload**, wenn der Job nur annimmt und anderswo prüfen kann.\n3. Wählen Sie **Vollzugriff** nur für Umbenennen, Verschieben, Freigeben, Löschen oder die Kombination von Lesen mit eingeschränktem Schreiben.\n4. Setzen Sie Protokoll-, Workspace-, Herkunfts-, Nutzungs- und Gültigkeitsregeln. Diese ersetzen die Aktionsberechtigung nicht.\n5. Erstellen Sie den API-Schlüssel. Status und Ergebnis einer vorgesehenen Anfrage müssen die Befugnis belegen.\n6. Senden Sie eine harmlose Anfrage außerhalb dieser Klasse und erwarten Sie `This credential's scope is '<scope>' and cannot perform METHOD /path`.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Wichtige Einzelheit bei Uploads",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Die Karte Nur Upload sagt **Neue Dateien hinzufügen. Bereits vorhandene Dateien lassen sich nicht lesen oder löschen.** Der Uploadendpunkt kann eine aktive gleichnamige Datei als neue Version übernehmen. Wählen Sie eindeutige Namen, wenn die Integration nie die Versionshistorie bestehender Dateien ändern darf.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Wirksamer Zugriff ist die Schnittmenge aus Berechtigung, Protokoll, Workspace- oder Ordnerbereich, aktueller Rolle, IP-/Zeitregeln, Nutzungslimits, Tarifregeln und Inhaltssperren. Vollzugriff umgeht keine dieser Regeln.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "API-Schlüssel sind nach Erstellung nicht bearbeitbar. Für engere oder weitere Produktionsrechte duplizieren Sie die verfügbaren Einstellungen, erstellen ein neues Geheimnis und stellen den Client um. Widerrufen Sie den alten API-Schlüssel nach der Prüfung.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Der API-Schlüssel führt die erforderliche Aktionsklasse aus. Die bewusste Grenzanfrage erhält die genaue Berechtigungsablehnung. Einschränkungen werden nicht mit zusätzlichen Befugnissen verwechselt.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"dosya-API-Schlüsselberechtigungen: Lese-, Upload- und Vollzugriff erlauben möglichst eng begrenzte Zugangsdaten.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Wählen Sie die engste passende Berechtigung und prüfen Sie beide Seiten ihrer Grenze. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [Einen API-Schlüssel erstellen und verwalten](/developers/api-key)\n- [API-Schlüssel auf einen Ordner beschränken](/developers/api-key-folder-access)\n- [Protokolle begrenzen](/developers/api-key-protocols)\n",
+    "changed": false,
+    "why": ""
+  }
+}

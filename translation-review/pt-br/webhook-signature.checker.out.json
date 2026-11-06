@@ -1,0 +1,47 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Verifique assinaturas de webhooks do dosya",
+    "summary": "Valide a data e hora e o HMAC de X-Dosya-Signature com o corpo intacto da requisição, recuse repetições e renove segredos expostos com segurança.",
+    "verification": "Fontes revisadas em 2026-10-14. Formato do cabeçalho, entrada HMAC, saída SHA-256, exibição única do segredo, entrega do corpo bruto e renovação verificados em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧ e ⟦KEEPTOKENG⟧. Só evidências locais do repositório, sem requisições de produção.",
+    "keyword0": "cabeçalho X-Dosya-Signature",
+    "keyword1": "verificar assinatura de webhook",
+    "keyword2": "HMAC SHA-256 de webhook",
+    "keyword3": "segredo de assinatura de webhook",
+    "keyword4": "proteção contra repetição de webhook",
+    "alt8": "Sequência para preservar o corpo de um webhook do dosya, conferir a data e hora, calcular HMAC-SHA256 e só então interpretar o evento.",
+    "alt9": "Configuração do Zapier no dosya, separada do segredo de assinatura de um endpoint de webhook personalizado.",
+    "body0": "Verifique todo webhook antes de interpretar o JSON ou iniciar o processamento. O dosya assina o corpo exato da requisição com o segredo ⟦KEEPTOKENJ⟧ do endpoint e envia o resultado em ⟦KEEPTOKENK⟧. Uma assinatura válida comprova posse do segredo, sem substituir as autorizações que a tarefa posterior possa exigir.",
+    "body2": "## Contrato da assinatura",
+    "body4": "O cabeçalho tem exatamente este formato:",
+    "body8": "Calcule ⟦KEEPTOKENL⟧ e compare o hash de 32 bytes com ⟦KEEPTOKENM⟧ usando uma operação em tempo constante. ⟦KEEPTOKENN⟧ contém os bytes intactos do corpo HTTP. Interpretar e serializar JSON de novo, mudar espaços, normalizar Unicode ou converter quebras de linha produz outro hash.",
+    "body10": "Use ⟦KEEPTOKENO⟧ para impedir repetições. A referência da API do dosya recomenda recusar assinaturas a mais de **300 segundos** do horário atual do receptor. Sincronize os relógios e confira a data e hora antes de colocar o evento na fila. O teste de cinco minutos é feito pelo receptor. O dosya não sabe se seu app o aplicou.",
+    "body12": "⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧Capture os bytes primeiro, recuse datas e horas antigas, compare hashes de tamanho fixo e só interprete o JSON após autenticar com sucesso. ⟦KEEPTOKENAI⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAJ⟧.⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧",
+    "body14": "## Etapas",
+    "body16": "Configure a rota para fornecer um ⟦KEEPTOKENP⟧ com o corpo original. O middleware JSON do framework costuma consumi-lo ou transformá-lo. Trate o corpo bruto nessa rota antes do interpretador JSON global.",
+    "body20": "Passe um ⟦KEEPTOKENQ⟧, não um objeto já interpretado, como ⟦KEEPTOKENR⟧. Após a função retornar ⟦KEEPTOKENS⟧, interprete o JSON e exija ⟦KEEPTOKENT⟧, ⟦KEEPTOKENU⟧, ⟦KEEPTOKENV⟧, ⟦KEEPTOKENW⟧ e ⟦KEEPTOKENX⟧ esperados no nível superior. Grave o ID do evento em um armazenamento de deduplicação que garanta unicidade. Responda 2xx após aceitar o evento de forma durável. O dosya tenta entregar novamente após respostas fora de 2xx e tempos esgotados. Mesmo autenticando corretamente, o receptor pode receber o mesmo evento de novo.",
+    "body22": "## Teste os casos válidos e inválidos",
+    "body24": "1. Abra [**Integrações → Webhooks**](⟦KEEPTOKENAV⟧) para um endpoint controlado e selecione ⟦KEEPTOKENAZ⟧.\n2. Confirme que o receptor aceita a requisição assinada e registra ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧, tipo de evento e data e hora. Não registre assinatura nem segredo.\n3. Num teste local, altere um byte do corpo capturado e mantenha o cabeçalho. A verificação deve falhar antes de processar o JSON.\n4. Teste outro segredo, ausência de cabeçalho, hexadecimal malformado e data e hora 301 segundos fora da janela permitida. Nenhum caso pode colocar trabalho na fila.\n5. Reenvie o evento válido e comprove que a restrição de ID de evento único impede uma ação posterior duplicada.",
+    "body26": "O indicador ⟦KEEPTOKENBA⟧ no dosya significa que seu endpoint respondeu 2xx. Não comprova verificação da assinatura. Mantenha um teste no receptor para casos válidos e inválidos como evidência decisiva.",
+    "body28": "## Diagnostique assinaturas divergentes",
+    "body30": "| Sintoma | Correção |\n| --- | --- |\n| Toda entrega falha após a implantação | Garanta que a rota receba bytes antes do middleware JSON ou de formulário e use o segredo deste endpoint exato. |\n| Só falham dados formatados ou com caracteres fora de ASCII | Remova a decodificação e a serialização de texto da entrada HMAC. Calcule o hash dos bytes recebidos. |\n| Tráfego válido é marcado como antigo | Sincronize o relógio do receptor e compare segundos Unix, não milissegundos. |\n| Requisições antigas capturadas ainda passam | Adicione a janela de 300 segundos e salve IDs de eventos. |\n| Falhas começaram logo após ⟦KEEPTOKENBB⟧ | Instale o segredo revelado agora. O anterior deixa de validar novas entregas imediatamente. |",
+    "body32": "O segredo aparece em ⟦KEEPTOKENBC⟧ só ao criar ou renovar o endpoint. Se perdê-lo, use ⟦KEEPTOKENBD⟧. O anterior deixa de funcionar sem período de sobreposição. O endpoint de renovação permite 10 chamadas por usuário por hora e retorna o valor uma vez. Se o segredo chegar ao código versionado, registros, capturas de tela ou conversa, renove-o. Só excluir a cópia exposta não basta.",
+    "body34": "⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧O segredo do endpoint personalizado é revelado em ⟦KEEPTOKENBE⟧. Uma chave de API do Zapier é outra credencial e não deve ser usada para verificar HMAC. ⟦KEEPTOKENAR⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAS⟧.⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧",
+    "body36": "## Resultado esperado",
+    "body38": "Uma requisição atual e intacta, assinada com o segredo salvo do endpoint, é aceita. Requisições sem assinatura, malformadas, antigas, alteradas ou com assinatura errada são recusadas antes de mudar o estado. Um evento válido repetido recebe confirmação sem repetir seu efeito de negócio.",
+    "body40": "## Guias relacionados",
+    "body42": "- [Crie e teste o endpoint](⟦KEEPTOKENAW⟧)\n- [Confira o status das entregas e novas tentativas](⟦KEEPTOKENAX⟧)\n- [Renove um segredo de assinatura](⟦KEEPTOKENAY⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body24": {
+      "catalog": "Integrações→Webhooks actual navigation labels copied; screenshot path remains protectedEnglish in body34."
+    },
+    "body30": {
+      "term": "Novas entregas is feminine plural, not Novo creationmenu; timestamp window is the exact300-second boundary, unchanged."
+    },
+    "body32": {
+      "term": "Novo valor is expressed as o valor in the same rotation context; código versionado is sourcecontrol repository, not import origem/fonte."
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "API yüklemelerinde tekrarlı istek anahtarı kullanın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Tek istekle yüklemeyi UUID-v4 tekrarlı istek anahtarıyla koruyun. Tekrarı süren işten ayırın. Farklı baytlarla yanlışlıkla yeniden kullanımı reddedin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/api/src/pages/api/upload/file.ts, apps/api/src/lib/upload/idempotency.ts ve apps/api/src/lib/upload/idempotency.unit.test.ts üzerinden yerel inceleme yapıldı. Üretim ortamında yükleme oluşturulmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API yükleme tekrar güvenliği",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST API yükleme oturumları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panelde UUID-v4 anahtar bağlanır. İlk 201 yanıtı saklanır. Aynı isteğin tekrarı tanınır. Anahtar başka istekte kullanıldıysa durulur.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "API yüklemelerinde tekrarlı istek anahtarı için API ve SDK girişleri sunan dosya.dev geliştirici genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya.dev tekrar güvenliği tek istekli `PUT /api/upload/file` yolunda uygulanır. `X-Dosya-Idempotency-Key` içinde UUID-v4 gönderin. Çok parçalı oturum yollarının parça numarasıyla sürdürme kuralları ayrıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" alt=\"Dört panelde UUID-v4 anahtar bağlanır. İlk 201 yanıtı saklanır. Aynı isteğin tekrarı tanınır. Anahtar başka istekte kullanıldıysa durulur.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema UUID-v4 anahtar bağlamayı, ilk 201 yanıtını saklamayı, aynı isteğin tekrarını tanımayı ve anahtar başka istekte kullanıldıysa durmayı gösterir. <a class=\"workflow-map-full\" href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Tek mantıksal yükleme için yeni UUID v4 oluşturun. Sonuç doğrulanana kadar o işle birlikte saklayın.\n- Tekrarlarda çalışma alanı, klasör, ham dosya adı ve `Content-Length` değişmesin. Bunlar istek parmak izini oluşturur.\n- Otomatik yeniden deneme açılmadan istek gövdesi tekrar gönderilebilir olmalıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. `3fa85f64-5717-4562-b3fc-2c963f66afa6` gibi UUID v4 oluşturun. Yerel kaynak yoluyla ve hedefle ilişkilendirin.\n2. Tam `Content-Length`, taşıyıcı anahtar, gövde ve `X-Dosya-Idempotency-Key` ile `PUT /api/upload/file?file_name=report.pdf&folder_id=folder_id` gönderin.\n3. HTTP 201 döndüğünde dosya yanıtını kaydedin. Sunucu tamamlanmış tekrar kaydını 86.400 saniye saklar. Eşleşen yeniden deneme yanıtı geri alabilir.\n4. Belirsiz aktarım hatasında aynı isteği aynı anahtarla tekrarlayın. HTTP 200 ve `X-Dosya-Idempotent-Replay: true`, dosya.dev hizmetinin ikinci dosya oluşturmadan önceki sonucu döndürdüğünü belirtir.\n5. HTTP 409 ve `Retry-After: 5` varsa eşleşen başka istek sürüyordur. Bekleyip yeniden deneyin. Terk edilmiş, sürmekte olan işlemin sahipliği 600 saniye sonra devralınabilir.\n6. 409 ve `idempotency_key_reused` kodunda durun. Anahtar farklı çalışma alanı, klasör, ham dosya adı veya bildirilen uzunlukla eşleşmiştir. Yalnız gerçekten yeni yükleme için yeni anahtar oluşturun.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"API yüklemelerinde tekrarlı istek anahtarı için API ve SDK girişleri sunan dosya.dev geliştirici genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Geliştirici genel bakışı “API yüklemelerinde tekrarlı istek anahtarı kullanın” rehberinin API ve SDK başlangıç noktalarını sunar. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "İlk kabul edilen yükleme 201 döndürür. Aynı tekrar, 200 durumu ve tekrar üstbilgisiyle aynı mantıksal sonucu döndürür. Eşleşmeyen parmak izi belirsiz veri oluşturmak yerine reddedilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Gövde tekrar gönderilemiyor.** İlk istekten önce geçici dosyaya yazın veya otomatik yeniden denemeyi kapatın.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Yanıt yeniden kullanım kodu olmadan 409.** `Retry-After: 5` değerine uyun. İlk işlem hâlâ tamamlanabilecekken yeni anahtar oluşturmayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Dosya baytları değişti ama uzunluk aynı.** Bütünlük kontrolü için `X-Dosya-Sha256` ve yeni mantıksal yükleme için yeni tekrarlı istek anahtarı kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [API ile yükleme](/developers/api-upload-file)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n",
+    "changed": false,
+    "why": ""
+  }
+}

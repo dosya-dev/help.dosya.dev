@@ -1,0 +1,67 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Distinguir uma URL direta de arquivo de uma página de compartilhamento",
+    "summary": "Teste com segurança se uma URL HTTPS retorna bytes de arquivo com tamanho confiável, em vez de página HTML de compartilhamento, tela de login ou cadeia bloqueada de redirecionamentos.",
+    "verification": "Revisão local de “Distinguir uma URL direta de arquivo de uma página de compartilhamento” conforme a implementação lançada em 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`. A interface de produção continua nas rotas de `⟦KEEPTOKEND⟧` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+    "keyword0": "download por URL direta",
+    "keyword1": "detalhes de falha no download por URL",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas para distinguir URL direta de arquivo de página de compartilhamento: abra a URL candidata sem cookies do provedor e confirme o retorno de bytes de arquivo. Confira cada redirecionamento, exija HTTPS público e porta 443. Confira os cabeçalhos de tamanho da resposta final, exija total em Content-Range ou Content-Length. Compare nome e tamanho na fila com o arquivo do provedor.",
+    "alt8": "Referência para distinguir URL direta de arquivo de página de compartilhamento: visão geral de Remote Downloads do dosya.",
+    "body0": "O formulário de **Download remoto** exige uma URL que retorne bytes de arquivo diretamente. O dosya faz a verificação inicial com ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. Respostas HTML e XHTML são tratadas como páginas de compartilhamento mesmo que o navegador mostre um botão de download.",
+    "body2": "⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧Este mapa mostra como distinguir URL direta de arquivo de página de compartilhamento: de “Abra a URL candidata sem cookies do provedor e confirme o retorno de bytes de arquivo.”, passa por “Confira cada redirecionamento, exija HTTPS público e porta 443.” e “Confira os cabeçalhos de tamanho da resposta final, exija total em Content-Range ou Content-Length.” e termina em “Compare nome e tamanho na fila com o arquivo do provedor.”. ⟦KEEPTOKENS⟧Abrir captura de tela em tamanho original⟦KEEPTOKENT⟧.⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧",
+    "body4": "## Antes de começar",
+    "body6": "Use uma URL HTTPS pública autorizada na porta 443. A origem precisa funcionar sem sua sessão no navegador, pois o dosya não encaminha cookies, estado de login interativo ou cabeçalhos de requisição personalizados.",
+    "body8": "Uma resposta utilizável informa um tamanho total positivo em ⟦KEEPTOKENG⟧, se for uma resposta ⟦KEEPTOKENH⟧, ou em um valor numérico de ⟦KEEPTOKENI⟧ nos demais casos. O dosya segue no máximo cinco redirecionamentos e verifica o endereço público a cada etapa.",
+    "body10": "## Etapas",
+    "body12": "1. Abra o link candidato numa janela privada do navegador, sem estar conectado ao provedor.\n2. Recuse páginas que peçam login, mostrem controles de compartilhamento ou retornem HTML no lugar dos bytes do arquivo.\n3. Confira o endereço HTTPS final após os redirecionamentos. Ele não deve usar nome de host local, IP privado nem porta diferente de 443.\n4. Confirme que a resposta informa um tamanho positivo em bytes. Não é possível reservar um download por URL para um fluxo em blocos sem tamanho total.\n5. Cole a URL direta final em **Integrações → Download remoto**, escolha o destino e selecione ⟦KEEPTOKENAH⟧.\n6. Exija ⟦KEEPTOKENAI⟧ e compare o nome do arquivo e o total de bytes na fila com o arquivo do provedor antes de sair da página.",
+    "body14": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧Referência para distinguir URL direta de arquivo de página de compartilhamento: visão geral de Remote Downloads do dosya. ⟦KEEPTOKENAB⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAC⟧.⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧",
+    "body16": "## Resultado esperado",
+    "body18": "A verificação inicial aceita a resposta, obtém o nome do arquivo de ⟦KEEPTOKENJ⟧ ou da URL final e cria uma tarefa com total de bytes conhecido. O nome armazenado passa por normalização e fica limitado a 200 caracteres.",
+    "body20": "⟦KEEPTOKENAJ⟧ indica que a origem retornou HTML. **A origem retornou HTTP N** indica que a resposta final usou um código de erro HTTP. Gere uma URL de download do provedor em vez de reutilizar sua página de compartilhamento.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Resolver problemas de download por URL](⟦KEEPTOKENAF⟧)\n- [Iniciar um download por URL](⟦KEEPTOKENAG⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "probe (remote download)",
+      "pt-BR": "verificação inicial",
+      "pos": "noun f",
+      "where": "Guarded initial GET Range bytes=0-0 checking source content type, size and download metadata before job creation",
+      "rejected": []
+    },
+    {
+      "en": "chunked stream (HTTP)",
+      "pt-BR": "fluxo em blocos",
+      "pos": "noun m",
+      "where": "HTTP body transferred in chunks without necessarily declaring a total size; distinct encrypted file chunks",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "Mapa de quatro etapas describes the shown workflow diagram, not an n8n workflow. Compare expresses matching queued name and size to the provider file, not a search resultado."
+    },
+    "alt8": {
+      "term": "Remote Downloads is the exact English title of the reference screen, not a named rclone conexão remota."
+    },
+    "body0": {
+      "term": "Download remoto is the actual routed page control, distinct generic feature download por URL."
+    },
+    "body2": {
+      "term": "Compare expresses matching queued name and size to the provider file, not a search resultado."
+    },
+    "body14": {
+      "term": "Remote Downloads is the exact English title of the reference screen, not a named rclone conexão remota."
+    },
+    "body20": {
+      "term": "Código de erro HTTP denotes protocol response status, distinct service status-page terminology."
+    },
+    "body18": {
+      "term": "This occurrence ' and creates a job with a known byte total. The stored name is sanitized and limited to 200 characters.' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    }
+  }
+}

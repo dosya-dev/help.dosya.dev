@@ -2,14 +2,14 @@
 {
   "articleId": "hc-desktop-find-in-text",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Find text in a desktop file preview",
-  "summary": "Search a desktop plain-text preview case-insensitively, move through wrapping matches, and understand its 2 MiB and 300 KiB rendering limits.",
+  "summary": "Search a desktop plain-text preview case-insensitively, move through wrapping matches, and understand its 2 MiB preview limit and 300 Ki-character syntax-coloring threshold.",
   "category": "desktop",
   "articleSlug": "desktop-find-in-text",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against apps/desktop/src/renderer/components/files/FileViewer.tsx, apps/desktop/src/renderer/components/files/TextFindBar.tsx, apps/desktop/src/renderer/lib/use-in-file-find.ts and apps/desktop/src/renderer/lib/find-matches.ts. Verified case-insensitive non-overlapping matches, wrap navigation, exact labels, the 2 MiB preview limit, 300 KiB syntax threshold and 8,192-character binary sample. No dedicated desktop text-find test was found; production behavior was not re-tested.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/desktop/src/renderer/components/files/FileViewer.tsx, apps/desktop/src/renderer/components/files/TextFindBar.tsx, apps/desktop/src/renderer/lib/use-in-file-find.ts and apps/desktop/src/renderer/lib/find-matches.ts. Verified case-insensitive non-overlapping matches, wrap navigation, exact labels, the 2 MiB preview limit, a syntax-coloring threshold of 300 × 1024 UTF-16 code units and an 8,192-character binary sample. No dedicated desktop text-find test was found; production behavior was not re-tested.",
   "related": [
     "hc-desktop-install",
     "hc-preview-files"
@@ -28,7 +28,7 @@ Find searches only the rendered contents of the desktop plain-text viewer. It co
 
 ## Before you start
 
-Open a plain-text or code file at most **2 MiB**, such as TXT, JSON, XML, logs, YAML, TOML, INI, common source-code extensions, HTML or CSS. Syntax coloring is limited to files at most **300 KiB**; larger previewable files remain plain text and searchable. Markdown opens in its own rendered/source viewer, while CSV opens through Office Preview, so neither surface provides this in-file Find bar.
+Open a plain-text or code file at most **2 MiB**, such as TXT, JSON, XML, logs, YAML, TOML, INI, common source-code extensions, HTML or CSS. Syntax coloring is applied only when the rendered text is at most **300 × 1024 UTF-16 code units**; larger previewable text remains searchable without syntax coloring. Markdown opens in its own rendered/source viewer, while CSV opens through Office Preview, so neither surface provides this in-file Find bar.
 
 ## Steps
 

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-contact-support",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Contacting support with useful information",
   "summary": "Open a private support ticket with reproducible steps, safe diagnostics and redacted screenshots so the team can investigate without receiving account secrets.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Verified the current English Get help page locally on 2026-10-12 with an isolated sample account and workspace. The capture confirmed the New ticket action, technical category, subject and description fields, image attachment control and Open and Closed ticket tabs. Current web and API source confirmed subject and message length validation, up to three PNG, JPEG, WebP or GIF images per message under 5 MB each, and separate Report a bug diagnostics. A ticket was deliberately not submitted and no production support record was created. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Verified the current English Get help page locally on 2026-10-12 with an isolated sample account and workspace. The capture confirmed the New ticket action, technical category, subject and description fields, image attachment control and Open and Closed ticket tabs. Current web and API source confirmed subject and message length validation, up to three PNG, JPEG, WebP or GIF images per message up to 5 MiB (5,242,880 bytes) each, and separate Report a bug diagnostics. A ticket was deliberately not submitted and no production support record was created. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed. The exact attachment cap is MAX_BYTES = 5 * 1024 * 1024 (5,242,880 bytes), with the form error label phrased as “under 5 MB”.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
@@ -85,7 +85,7 @@ Use a harmless sample filename where possible. If only one confidential file tri
 
 ## Ticket and attachment limits
 
-The subject accepts up to 200 characters and the description up to 10,000 characters. Each message can include up to three images. Supported image types are PNG, JPEG, WebP and GIF, and each image must be under 5 MB.
+The subject accepts up to 200 characters and the description up to 10,000 characters. Each message can include up to three images. Supported image types are PNG, JPEG, WebP and GIF, and each image may be up to 5 MiB (5,242,880 bytes).
 
 Crop or compress an image if it is too large, but keep the control label and error readable. A short screen recording or document is not accepted by the image attachment control; describe the sequence in text and wait for support to request another transfer method if needed.
 
@@ -107,7 +107,7 @@ A screenshot attachment belongs to the support conversation but can still expose
 
 **Create ticket stays disabled.** Enter both a non-empty subject and description. Keep the subject within 200 characters and the description within 10,000.
 
-**An image is rejected.** Attach PNG, JPEG, WebP or GIF only. Keep each image under 5 MB and the message at no more than three images.
+**An image is rejected.** Attach PNG, JPEG, WebP or GIF only. Keep each image within 5 MiB (5,242,880 bytes) and the message at no more than three images.
 
 **The issue involves a private share link or API key.** Do not paste the secret. Describe the action, time and redacted identifier. Revoke a value immediately if it was already exposed, then tell support that it was rotated.
 

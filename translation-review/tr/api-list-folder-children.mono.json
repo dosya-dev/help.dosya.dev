@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "REST API ile doğrudan alt klasörleri listeleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Üst klasörün yalnız doğrudan alt klasörlerini listeleyip satırları yorumlayın. Dosyalar da gerekiyorsa ayrı dosya listeleme uç noktasını kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/api/src/pages/api/folders/children.ts, apps/api/src/lib/listing/folder-children-core.ts, apps/api/src/lib/repo/types.ts ve apps/api/src/pages/api/folders/hidden-gate.routes.unit.test.ts üzerinden yerel inceleme yapıldı. Üretim durumu: bu değişiklikten sonra doğrudan alt klasör çıktısı canlı ortamda yeniden kontrol edilmeli.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API alt klasör listeleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST API okuma akışları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panelde üst klasör seçilip doğrudan alt klasörleri istenir. Genişletmede has_children kullanılır. Dosya satırları gerektiğinde GET files çağrısına geçilir.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Doğrudan alt klasör listeleme başvurusu: API anahtarı alma ve SDK belgelerini açma bağlantılı dosya.dev REST API genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Alt klasör uç noktası yalnız klasör döndürür. Ağacın bir düzeyini gerektiğinde yüklemek için kullanın. Dosya da gerekiyorsa dosya listeleme uç noktasını kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14.webp\" alt=\"Dört panelde üst klasör seçilip doğrudan alt klasörleri istenir. Genişletmede has_children kullanılır. Dosya satırları gerektiğinde GET files çağrısına geçilir.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde üst klasör seçilip doğrudan alt klasörleri istenir. Genişletmede has_children kullanılır. Dosya satırları gerektiğinde GET files çağrısına geçilir. <a class=\"workflow-map-full\" href=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-folder-children-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Uç nokta kuralları",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "`GET /api/folders/children?workspace_id=wks_…&parent_id=fld_…` çağırın. `parent_id` göndermezseniz kök klasörler istenir. Yanıt `{ok:true,folders:[…]}` biçimindedir. Yalnız doğrudan alt klasörleri içerir. Sayfalama yoktur.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Her satırda `id`, `name`, `parent_id`, `file_count` ve `has_children` bulunur. Dahili gizlilik durumu sütunları serileştirmeden önce kaldırılır.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. REST izni olan, klasöre bağlı olmayan **Salt okunur** veya **Tam erişim** anahtar kullanın. Rolde `access_files` bulunmalıdır.\n2. Güvenilir klasör yanıtından bilinen üst klasör kimliğini seçin. Çalışma alanı kökü isteniyorsa parametreyi bilerek göndermeyin.\n3. `workspace_id` ve isteğe bağlı `parent_id` ile alt klasör isteğini gönderin. HTTP 200 ve `ok:true` doğrulayın.\n4. Her satırın istenen `parent_id` içerdiğini doğrulayın. Arayüzde genişletme sunulup sunulmayacağını `has_children` ile belirleyin.\n5. `file_count` değerini klasör satırı üstverisi olarak değerlendirin. Bu yanıtta dosya nesneleri veya devam alanı beklemeyin.\n6. Dosya gerekiyorsa `GET /api/files?workspace_id=wks_…&folder_id=fld_…` çağırın. Ayrı `folders`, `files` ve sayfalama verilerini karşılaştırın.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erişim ve gizlilik davranışı",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "`workspace_id` eksikse `workspace_id is required` döner. Üyelik yoksa `Not a member` döner. İstek sahibinden gizlenen üst klasör 404 `Folder not found` döndürür. Üyenin izinli alt ağacı dışındaki üst klasör `This folder is outside the folder you're confined to` döndürür.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Bir klasörle sınırlı üyede `parent_id` gönderilmezse listeleme kökü üyenin bağlı olduğu klasör olur. Bu, API anahtarının kök klasöründen farklıdır. Normal klasöre bağlı erişim bilgisi REST üzerinde reddedilir. WebDAV veya S3 kullanmalıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Uç nokta alt öğeleri özyinelemeli olarak döndürmez. Dönen kimliğin `has_children` değeri doğru sayılıyorsa o kimlikle tekrar çağırın.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body22": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Gövde yalnız seçilen üst klasörün hemen altındaki görünür klasörleri içerir. Dosya alma, dosya sayfalama ve daha derine genişletme ayrı, açık isteklerle yapılır.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Doğrudan alt klasör listeleme başvurusu: API anahtarı alma ve SDK belgelerini açma bağlantılı dosya.dev REST API genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>REST API genel bakışı, doğrudan alt klasör istemeden önce gereken erişim bilgisi ve SDK başlangıç noktalarını sunar. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [API ile dosya listeleme](/developers/api-list-files)\n- [API hatalarını yönetme](/developers/api-errors-pagination)\n",
+    "changed": false,
+    "why": ""
+  }
+}

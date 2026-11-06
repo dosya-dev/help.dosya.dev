@@ -1,0 +1,68 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve una subida o descarga lenta",
+    "summary": "Compara una transferencia pequeña, revisa el estado y la cola, reduce tareas simultáneas y distingue retrasos de red de rechazos por políticas o almacenamiento.",
+    "verification": "Revisados el 12/10/2026 los estados web en inglés, controles de subida, estado público, documentación regional y código web/API actuales. Las capturas aisladas muestran etiquetas de cola y progreso reales. Código y documentación confirman ubicación fija del almacenamiento del espacio de trabajo, enrutamiento por servidor perimetral cercano, subidas multiparte, concurrencia y descargas remotas entre servidores. Sin pruebas de ancho de banda en producción ni velocidad garantizada. La limitación de red, rutas VPN e incidencias varían según usuario y momento.",
+    "keyword0": "subida lenta",
+    "keyword1": "descarga lenta",
+    "keyword2": "velocidad de transferencia",
+    "keyword3": "problema de red",
+    "keyword4": "incidencia del servicio",
+    "keyword5": "región del espacio de trabajo",
+    "keyword6": "subida en cola",
+    "keyword7": "ancho de banda",
+    "alt11": "Pantalla de subida Upload files de dosya con progreso en bytes y estados Queued, Done, Error, Interrupted y Canceled.",
+    "body0": "Identifica primero el estado y compara una transferencia pequeña en el mismo dispositivo y conexión. Una subida ⟦KEEPTOKENV⟧ está esperando; ⟦KEEPTOKENW⟧ indica rechazo o fallo. Si está activa y los bytes avanzan despacio, es un problema de velocidad.",
+    "body2": "Consulta el [estado del servicio dosya](⟦KEEPTOKENL⟧) si fallan varias acciones o dispositivos a la vez. Si el servicio está bien y solo falla una conexión, prueba la red local, el navegador y el tráfico simultáneo antes de cambiar el flujo.",
+    "body4": "## Antes de empezar",
+    "body6": "- Conserva el original de la subida y cualquier descarga local incompleta.\n- Anota el nombre y el tamaño aproximado del archivo, la hora de inicio y la zona horaria, el espacio de trabajo, el cliente y el estado o error visible.\n- Evita iniciar una y otra vez la misma transferencia grande. Los duplicados compiten por ancho de banda y dificultan interpretar las pruebas.\n- Si se rechaza, revisa el [uso de almacenamiento](⟦KEEPTOKENM⟧), los permisos del rol y la política de archivos. Un error de cuota o permiso no es lentitud.\n- Compara con un archivo pequeño e inocuo. No subas datos confidenciales solo para medir velocidad.",
+    "body8": "## Pasos para identificar qué va lento",
+    "body10": "1. Abre ⟦KEEPTOKENX⟧ si subes, o el indicador de descargas del navegador si descargas.\n2. Lee el estado: ⟦KEEPTOKENY⟧ espera un hueco; ⟦KEEPTOKENZ⟧ avanza; ⟦KEEPTOKENAA⟧ indica la causa; ⟦KEEPTOKENAB⟧ requiere recuperación; ⟦KEEPTOKENAC⟧ se detuvo.\n3. Observa los bytes transferidos un breve intervalo. Si avanzan, la transferencia está activa, aunque sea lenta. El porcentaje puede detenerse mientras termina una parte o el servicio finaliza el archivo.\n4. Compara un archivo pequeño en el mismo espacio de trabajo y con la misma dirección de transferencia. Si funciona, la conexión puede servir, pero el original puede tardar por su tamaño, la duración de la transferencia o el número de operaciones de archivos.\n5. Compara subida y descarga por separado. Las conexiones domésticas suelen ofrecer menos capacidad de subida. Descargar rápido no prueba que subir un archivo grande deba ir igual de rápido.",
+    "body12": "⟦KEEPTOKENA⟧\n  ⟦KEEPTOKENB⟧⟦KEEPTOKENC⟧⟦KEEPTOKEND⟧\n  ⟦KEEPTOKENE⟧Lee el estado antes de considerar lenta una fila. ⟦KEEPTOKENF⟧En cola⟦KEEPTOKENG⟧ espera un hueco; el archivo comprimido activo muestra porcentaje y bytes transferidos. Son ejemplos locales controlados. ⟦KEEPTOKENH⟧Abrir captura a tamaño completo⟦KEEPTOKENI⟧.⟦KEEPTOKENJ⟧\n⟦KEEPTOKENK⟧",
+    "body14": "## Pasos para distinguir red, cliente y servicio",
+    "body16": "1. Abre [status.dosya.dev](⟦KEEPTOKENN⟧) en otra pestaña. Una incidencia que coincida entre usuarios o componentes apunta al servicio. Una página sin incidencias no prueba que toda ruta local funcione.\n2. Pausa otras sincronizaciones en la nube, reproducciones, copias de seguridad y transferencias grandes. En la web, reduce ⟦KEEPTOKENAD⟧ para que menos archivos compartan la conexión.\n3. Mantén el dispositivo activo y la pestaña abierta. Usa una red estable por cable cuando puedas. Cambios de Wi-Fi, reposo, reconexiones VPN o cambios entre datos móviles y Wi-Fi pueden interrumpir solicitudes largas.\n4. Prueba sin VPN o proxy solo si tu organización lo permite. La ruta corporativa puede ser la causa, pero no debes eludir un control obligatorio para probar.\n5. Prueba otro navegador actual o la aplicación de escritorio/CLI con la misma muestra inocua. Si el fallo sigue al cliente, apunta a ese cliente; si sigue a la conexión, apunta a la red.\n6. Si el origen ya tiene una URL de descarga pública directa, considera la integración ⟦KEEPTOKENAE⟧ de dosya. Copia entre servidores y puede continuar sin pasar el archivo por tu dispositivo.",
+    "body18": "## Pasos para transferir muchos archivos pequeños",
+    "body20": "1. Comprueba si hay miles de archivos pequeños. Cada uno requiere listado, comprobaciones de políticas y transferencia, aunque el total de bytes sea modesto.\n2. Si el flujo lo permite, comprime la carpeta localmente y sube un solo archivo comprimido. Conserva la carpeta original hasta verificarlo y comprobar el destino.\n3. Para sincronización repetida o automatización, usa el flujo adecuado de escritorio, CLI, rclone, WebDAV o S3. Ajusta la concurrencia con prudencia y respeta la cuota de la credencial.\n4. Verifica el contenido final. Ganar velocidad no sirve si la compresión cambia metadatos necesarios o dificulta colaborar.",
+    "body22": "## Resultado esperado",
+    "body24": "Puedes clasificar el problema: espera de un hueco, activo con ancho de banda limitado, interrumpido, rechazado por política/cuota, propio de un cliente/red o compatible con una incidencia del servicio. La muestra pequeña controlada y las pruebas de estado dan a soporte algo concreto que investigar.",
+    "body26": "Ninguna prueba garantiza una velocidad. Varía según dispositivo de origen, capacidad local de subida o descarga, ruta, tráfico simultáneo, número de archivos, protocolo y respuesta del destino.",
+    "body28": "## Límites y comportamiento de las regiones",
+    "body30": "- La ubicación de almacenamiento se elige al crear el espacio de trabajo y es fija. Elegir o crear otro no mueve archivos existentes.\n- Las subidas y descargas pasan por el servidor perimetral de Cloudflare más cercano antes de llegar al almacenamiento del espacio de trabajo. La residencia de datos y la ruta de red son distintas.\n- Crear un espacio de trabajo en otra región no mueve ni acelera una transferencia existente. Crea un destino de almacenamiento aparte para archivos nuevos.\n- La subida multiparte facilita recuperar una conexión caída. No permite superar el ancho de banda disponible de una conexión de subida lenta.\n- Las credenciales de API, WebDAV y S3 de Free y los enlaces públicos para compartir tienen cuotas documentadas de uso razonable. Un límite de solicitudes o cuota exige esperar al reinicio o actuar sobre la política, no ajustar la velocidad. Diagnostica la web con sesión iniciada según su propio mensaje.\n- dosya no promete un plazo de finalización para un archivo o conexión concretos.",
+    "body32": "## Solución de problemas",
+    "body34": "**Una subida sigue En cola.** Revisa las filas activas y ⟦KEEPTOKENAF⟧. El espacio de trabajo puede imponer menos subidas simultáneas. Un elemento en espera aún no consume ancho de banda de subida.",
+    "body36": "**Está activa, pero apenas avanza.** Detén el tráfico que compite, mantén activo el dispositivo, prueba una ruta estable por cable y compara una muestra pequeña. Anota los bytes transferidos en un intervalo medido, no solo «va lento».",
+    "body38": "**Fallan todas las páginas y transferencias.** Revisa el estado del servicio y otra red si puedes. Anota los componentes afectados y la hora. No sigas reintentando acciones destructivas o de pago durante una incidencia.",
+    "body40": "**Solo van lentas las subidas.** Mide la capacidad de subida y revisa el resto del tráfico saliente. Las conexiones domésticas suelen ofrecer mucho menos ancho de banda de subida que de descarga.",
+    "body42": "**Solo afecta a un archivo grande.** Revisa el almacenamiento restante, el tamaño máximo de archivo del espacio de trabajo, la política de tipos y el mensaje de la fila. Consulta [Sube archivos grandes](⟦KEEPTOKENO⟧) y [Recupera una subida fallida](⟦KEEPTOKENP⟧).",
+    "body44": "**Otra región parece más rápida en una prueba.** Es otro espacio de trabajo y otra prueba, no una migración ni garantía. Los archivos originales siguen en su ubicación fija. La variación normal de rutas puede afectar a una medición.",
+    "body46": "## Preguntas frecuentes",
+    "body48": "### ¿Cambiar la región de mi espacio de trabajo acelera una subida existente?",
+    "body50": "No. La ubicación del espacio de trabajo es fija: no mueve la transferencia existente. Uno nuevo es otro destino. dosya ya enruta las transferencias por el servidor perimetral más cercano, con independencia de dónde esté el almacenamiento.",
+    "body52": "### ¿Cómo distingo un problema de red de una incidencia del servicio?",
+    "body54": "Compara el estado del servicio, otra conexión o dispositivo y una transferencia pequeña. Si la incidencia coincide entre usuarios, apunta al servicio; si sigue a una red o cliente, apunta a algo local. Guarda la hora y el estado exactos para soporte.",
+    "body56": "### ¿Debo aumentar las subidas simultáneas?",
+    "body58": "Solo si queda capacidad en la conexión y el espacio de trabajo lo permite. Menos concurrencia suele ser más estable para un archivo grande. Más puede ayudar con muchos pequeños, pero también ralentizar cada uno.",
+    "body60": "## Guías relacionadas",
+    "body62": "- [Consulta el progreso de subida y los estados de transferencia](⟦KEEPTOKENQ⟧)\n- [Sube archivos grandes con almacenamiento disponible](⟦KEEPTOKENR⟧)\n- [Descarga uno o varios archivos](⟦KEEPTOKENS⟧)\n- [Recupera una subida fallida](⟦KEEPTOKENT⟧)\n- [Consulta el uso de almacenamiento y los rechazos por cuota](⟦KEEPTOKENU⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "free": "Se conserva la fecha original con formato DD/MM/AAAA; no se realizaron pruebas nuevas de rendimiento.",
+      "term": "Source significa código revisado en esta comprobación, no origen de una importación."
+    },
+    "body12": {
+      "free": "En cola copia common.label.queued de la pantalla actual; la captura inglesa conserva Queued en su texto alternativo, que describe la imagen original."
+    },
+    "body30": {
+      "free": "No se añade ninguna promesa de velocidad o migración. La distinción entre región de almacenamiento y ruta perimetral conserva exactamente el artículo fuente."
+    },
+    "body16": {
+      "term": "Routing en without routing the file through your device es el verbo pasar el archivo por el dispositivo, no la etiqueta del enrutamiento de red. Se conserva la misma ruta entre servidores."
+    },
+    "body20": {
+      "term": "Sube es la forma imperativa tú de subir. Mantiene exactamente la acción y el término, no una alternativa al verbo fijo."
+    }
+  }
+}

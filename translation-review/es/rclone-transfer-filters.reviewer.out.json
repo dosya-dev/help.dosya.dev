@@ -1,0 +1,64 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Filtra archivos en una transferencia con rclone",
+    "summary": "Excluye archivos con reglas de rclone, revisa las rutas elegidas, simula una copia WebDAV de dosya y verifica bytes sin borrados accidentales por sincronización.",
+    "verification": "Revisado el 14/10/2026 con implementación y pruebas del repositorio local. Pruebas locales: src/pages/developer/rclone.astro; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/pages/integrations/webdav.tsx; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/delete.ts; apps/api/src/lib/versioned-write.ts. Referencias oficiales: https://rclone.org/filtering/; https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_check/; https://rclone.org/docs/; https://rclone.org/commands/rclone_obscure/. Los comandos externos derivan de las fuentes y se comprobaron en entornos locales temporales donde se indica. No se usaron credenciales ni escrituras remotas de producción. Las capturas mantienen su alcance de verificación original. Corrección de revisión: se sustituyó la ilustración anterior por un esquema derivado de las fuentes que sigue la guía actual. Se inspeccionaron ambos temas 1200x675 sin texto cortado y el comportamiento en página estrecha y a tamaño completo. El esquema muestra etapas de comandos, no una interfaz inventada.",
+    "keyword0": "excluir archivos de transferencia rclone",
+    "keyword1": "reglas rclone filter-from",
+    "keyword2": "reglas de inclusión y exclusión",
+    "keyword3": "subida WebDAV",
+    "alt7": "Esquema del proceso: lista las rutas elegidas por transfer.rules, previsualiza y ejecuta la misma copia filtrada y compara los bytes elegidos del destino.",
+    "body0": "Usa filtros de rclone para omitir archivos de copia de seguridad, carpetas temporales o extensiones no deseadas de una transferencia. Lista primero las rutas elegidas y simula **copy** con las mismas reglas. Un filtro limita un comando del cliente. No restringe el acceso de una credencial de dosya robada.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"process-diagram-link\" href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14-dark.webp\"><picture class=\"process-diagram\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" alt=\"Esquema del proceso: lista las rutas elegidas por transfer.rules, previsualiza y ejecuta la misma copia filtrada y compara los bytes elegidos del destino.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Esquema del proceso: lista las rutas elegidas por transfer.rules, previsualiza y ejecuta la misma copia filtrada y compara los bytes elegidos del destino. <a class=\"process-diagram-full\" href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-transfer-filters-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "## Antes de empezar",
+    "body6": "Los ejemplos suben el **contenido** de `./sample-source` a una carpeta `filter-checks` existente mediante una conexión remota WebDAV llamada `dosya-webdav`. Crea un árbol de origen sin datos importantes con `report.pdf`, `draft.bak`, `tmp/cache.txt` y `photos/photo.jpg`. El destino no debe contener archivos importantes.",
+    "body8": "Para configurar otra conexión remota, crea una clave en **Perfil → Claves API → Crear clave API**. Elige **Acceso completo** y tu **Espacio de trabajo**. En **Restricciones y caducidad → Protocolos → Solo los que elija**, permite **WebDAV**. Guarda la clave `dos_…` entera al generarla. En **Integraciones → WebDAV**, copia toda la URL HTTPS de montaje. Ejecuta `rclone config`, elige una nueva conexión remota `webdav`, Vendor `other`, esa URL, correo del propietario como User y la clave de API en el campo oculto Password. Guarda la configuración en privado: la contraseña ofuscada de rclone es reversible.",
+    "body10": "Un montaje normal lista seis colecciones. Escribe en `All`, no en una vista inteligente como `Images`. Con carpeta de referencia, sus hijos ya son la raíz: sustituye `dosya-webdav:All/filter-checks` por `dosya-webdav:filter-checks` abajo. Crea antes ese destino en Archivos o con `rclone mkdir`. Los permisos de la clave y del rol del espacio de trabajo deben permitir WebDAV y la transferencia. Elegir acceso completo no amplía tu rol.",
+    "body12": "## Pasos: excluye archivos y previsualiza la transferencia",
+    "body14": "1. **Confirma ambas rutas.** El primer argumento de copia es el origen. El segundo recibe los archivos. Para descargar, inviértelos y elige un destino local vacío. Estos ejemplos nunca usan `sync`.\n2. **Lista los archivos de origen elegidos.** Las opciones `--exclude` repetidas omiten archivos `.bak` en cualquier lugar y la rama `tmp` del nivel superior:\n\n```sh\nrclone lsf ./sample-source --recursive --files-only --exclude '*.bak' --exclude '/tmp/**'\n```",
+    "body16": "En el árbol de ejemplo deben aparecer `report.pdf` y `photos/photo.jpg`, sin `draft.bak` ni `tmp/cache.txt`. La `/` inicial fija la regla a **la raíz del argumento de origen**. `/tmp/**` no excluye `photos/tmp/cache.txt`. `**` cruza separadores de directorio. `*` queda dentro de un segmento de ruta. Usa barras inclinadas en patrones en todas las plataformas. Se distinguen mayúsculas salvo que añadas `--ignore-case`.",
+    "body18": "3. **Previsualiza sin escribir.** Conserva exactamente esos filtros:\n\n```sh\nrclone copy ./sample-source dosya-webdav:All/filter-checks --exclude '*.bak' --exclude '/tmp/**' --dry-run -vv\n```",
+    "body20": "Lee las rutas previstas y los errores. La simulación puede contactar con el destino o listarlo, pero no sube los archivos previstos. Sus contadores de transferencia simulada no prueban que llegaran bytes. Si se elige un nombre inesperado, corrige la regla y repite el listado y la simulación.",
+    "body22": "4. **Ejecuta la copia comprobada.** Quita solo `--dry-run` y conserva rutas y reglas:\n\n```sh\nrclone copy ./sample-source dosya-webdav:All/filter-checks --exclude '*.bak' --exclude '/tmp/**' --progress\n```",
+    "body24": "Entrecomilla los patrones para que el intérprete pase el comodín a rclone. En estos ejemplos, usa comillas simples en POSIX y PowerShell. En el símbolo del sistema de Windows, usa dobles. No sustituyas un filtro por `dosya-webdav:*.pdf`.",
+    "body26": "## Incluye tipos elegidos u ordena reglas mixtas",
+    "body28": "Para incluir solo PDF, usa únicamente la familia de inclusión:\n\n```sh\nrclone lsf ./sample-source --recursive --files-only --include '*.pdf'\n```",
+    "body30": "`--include` añade implícitamente una regla final que excluye todo. Si necesitas tipos permitidos y excepciones, usa **solo** la familia de filtros. No mezcles `--include`, `--exclude` y `--filter`. Crea `transfer.rules` fuera del árbol de origen con este contenido:\n\n```text\n# Drop private and temporary material before allowing document types.\n- /private/**\n- *.bak\n+ *.pdf\n+ *.jpg\n- **\n```",
+    "body32": "Las reglas se aplican de arriba abajo. Gana la primera coincidencia. `+ *.pdf` por sí sola no rechaza lo demás: aquí es esencial la `- **` final explícita. Se admiten comentarios de línea completa con `#` y `;`. Un comentario al final de una regla forma parte del patrón. Usa el mismo archivo durante todo el flujo:\n\n```sh\nrclone lsf ./sample-source --recursive --files-only --filter-from ./transfer.rules\nrclone copy ./sample-source dosya-webdav:All/filter-checks --filter-from ./transfer.rules --dry-run -vv --dump filters\nrclone copy ./sample-source dosya-webdav:All/filter-checks --filter-from ./transfer.rules --progress\nrclone check ./sample-source dosya-webdav:All/filter-checks --filter-from ./transfer.rules --one-way --download\n```",
+    "body34": "En el árbol de ejemplo, ese archivo de reglas elige `report.pdf` y `photos/photo.jpg`. `check --download` lee bytes para compararlos y consume cuota de descarga. `--one-way` comprueba archivos elegidos del origen sin exigir que no haya extras en destino. El código de salida cero, la lista esperada y una comprobación de bytes correcta confirman esta copia filtrada. Investiga un código de salida distinto de cero.",
+    "body36": "## Resultado esperado y riesgos de borrado",
+    "body38": "Solo se copian los archivos elegidos por las reglas comprobadas. Los excluidos siguen en tu ordenador. El comando **copy** normal no borra objetos exclusivos del destino. Si rclone decide transferir, sí puede sustituir nombres coincidentes. dosya crea una versión nueva con historial de conservación limitado. No garantiza la recuperación indefinida de versiones.",
+    "body40": "Si cambias el comando a **sync**, pueden borrarse archivos del destino dentro de la selección para igualar el origen. Normalmente, las rutas excluidas se protegen del borrado por sincronización. `--delete-excluded` quita esa protección y puede borrar justo los archivos ocultos por tus filtros. `rclone purge` ignora filtros. No uses ninguno como atajo para limpiar la prueba. El borrado remoto mueve archivos aptos a la papelera y revoca enlaces para compartir. El borrado en destino local no tiene recuperación en la papelera de dosya.",
+    "body42": "## Solución de problemas",
+    "body44": "**No se elige nada.** Revisa la barra relativa a la raíz, las mayúsculas del nombre y si elegiste solo un directorio (`/photos/`), en vez de sus archivos (`/photos/**`). `--dump filters -vv` muestra las reglas aplicadas. No cambies la dirección mientras corriges patrones.",
+    "body46": "**Se ignora una excepción.** Pon la exclusión antes de la inclusión más amplia en el archivo de filtros. Mezclar familias no conserva el orden visual de la línea de comandos. Convierte el comando a un único archivo `--filter-from`.",
+    "body48": "**403, Locked o rechazo de cuota.** Los filtros no evitan restricciones de rol o clave, destinos bloqueados, extensiones prohibidas ni cuota de almacenamiento. La subida WebDAV requiere Content-Length y carpeta padre existente. Ante 429, respeta Retry-After y reduce concurrencia. Varias descargas GET por rangos pueden requerir `--multi-thread-streams 0` además de `--transfers 1`.",
+    "body50": "## Guías relacionadas",
+    "body52": "- [Configura una conexión remota rclone de dosya](/integrations/rclone)\n- [Conoce el borrado de copy y sync](/integrations/rclone-copy-vs-sync)\n- [Reglas oficiales de filtros rclone](https://rclone.org/filtering/)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-derived means sourced from implementation/docs (derivado de las fuentes), not remote-import origen. Scope is verification reach, not API-key ámbito. Remote writes describes cloud storage operations, not rclone named configuration."
+    },
+    "body10": {
+      "term": "Replace is command-path substitution, not text-editor Reemplazar."
+    },
+    "body38": {
+      "term": "Replace is file-content replacement/versioning, not text-editor Reemplazar. History retention outside WordPress backup scope uses conservación naturally."
+    },
+    "body40": {
+      "term": "Scope means selected transfer paths, not API-key ámbito. Remote is cloud deletion, not named rclone remote configuration. Match means equality with source for mirroring, not text-editor search hit coincidencia."
+    },
+    "body32": {
+      "term": "Match means filter rule applicability, not text-editor search hit. Comments are filter syntax, not support-chat rating feedback."
+    },
+    "body6": {
+      "term": "Suben/sube are finite inflections of fixed subir; upload action is preserved."
+    },
+    "body20": {
+      "term": "Suben/sube are finite inflections of fixed subir; upload action is preserved."
+    }
+  }
+}

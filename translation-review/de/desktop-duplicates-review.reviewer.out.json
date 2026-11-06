@@ -1,0 +1,53 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Duplikate in der Desktop-App prüfen",
+    "summary": "Prüfen Sie inhaltsgleiche Duplikatgruppen nach Pfad, Alter, Kopienzahl und freigebbaren Bytes. Entscheiden Sie danach, welche Cloud-Dateien im jeweiligen Workspace bleiben sollen.",
+    "verification": "Duplikatgruppierung und Sichtbarkeit am 2026-10-14 anhand von `apps/desktop/src/renderer/pages/DuplicatesPage.tsx`, `renderer/lib/duplicates.ts` und API `duplicates.ts`/`lib/duplicates/group.ts` geprüft. Produktiver Scan-Stand nicht abgefragt.",
+    "keyword0": "Desktop-Duplikate prüfen",
+    "keyword1": "Desktop-Karte, Duplikate und Medien",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Desktop-Cloud-Speicher",
+    "alt7": "Duplikate prüfen: inhaltsgleiche Gruppen, Ordnerpfade, Neueste-Markierung und freigebbare Bytes vergleichen.",
+    "alt8": "dosya-Desktop-Oberfläche zum Öffnen von Duplicates im aktiven Workspace und Prüfen der Dateispeicherorte.",
+    "body0": "Öffnen Sie **Duplikate**, um aktive Dateien mit gleichem Inhaltshash zu prüfen. Die Gruppierung erfolgt nach Inhalt, nicht nach Dateiname. Eine Gruppe kann daher unterschiedlich benannte Dateien enthalten. Gleichnamige Dateien mit unterschiedlichen Bytes bleiben getrennt.",
+    "body2": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\" alt=\"Duplikate prüfen: inhaltsgleiche Gruppen, Ordnerpfade, Neueste-Markierung und freigebbare Bytes vergleichen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Prüfen Sie jede inhaltsgleiche Gruppe und öffnen Sie ihre Ordnerlinks, bevor Sie die Kopie wählen, die Sie behalten möchten. <a href=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>\n</figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Wählen Sie den richtigen Workspace. Die Ergebnisse verbinden niemals Dateien aus verschiedenen Workspaces.\n- Sie brauchen Zugriff auf die Dateiseite. Mitglieder mit Ordnerbeschränkung sehen nur Duplikate im erlaubten Teilbaum. Für sie ausgeblendete Dateien werden vor der Gruppenbildung entfernt.\n- Warten Sie auf den Abschluss der Prüfung, bevor Sie den Workspace für duplikatfrei halten. Die Berechnung der Inhaltshashes liest Dateiinhalte und läuft asynchron.\n- Beachten Sie geschäftliche, rechtliche und betriebliche Zusammenhänge. Identische Bytes bedeuten nicht, dass zwei Pfade denselben Zweck erfüllen.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie **Duplikate** in der Desktop-Navigation. Der Untertitel lautet **Inhaltsgleiche Dateien, unabhängig vom Namen**.\n2. Lassen Sie bei **N Dateien werden noch geprüft. Die Liste wird dabei ergänzt.** die Seite geöffnet. Solange Kandidaten warten, lädt sie alle **15 Sekunden** neu.\n3. Lesen Sie **N Duplikatgruppen · X freigebbar**. Die gesamte freigebbare Menge setzt voraus, dass je Gruppe eine Kopie erhalten bleibt. Die Gruppen sind nach freigebbarer Menge absteigend sortiert. Es erscheinen höchstens **100 Gruppen**, obwohl die Zusammenfassung alle Ergebnisse umfasst.\n4. Vergleichen Sie Kopienzahl und freigebbare Bytes pro Karte. Die neueste Kopie steht zuerst und trägt **neueste**. Das bezeichnet die Erstellungszeit und sagt nichts über Korrektheit oder den bevorzugten Ordner aus.\n5. Wählen Sie einen angezeigten Ordnerpfad wie **Workspace-Stammordner**, um die Datei im Detailbereich zu öffnen. Prüfen Sie vor dem Ankreuzen Name, hochladende Person, Pfad und Zweck.\n6. Wählen Sie gegebenenfalls **Alle außer der neuesten wählen**. Dadurch werden in jeder angezeigten Gruppe alle Einträge nach dem neuesten ausgewählt. Prüfen Sie jede gewählte Zeile. **Leeren** verwirft die Auswahl, ohne Dateien zu ändern.",
+    "body12": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"dosya-Desktop-Oberfläche zum Öffnen von Duplicates im aktiven Workspace und Prüfen der Dateispeicherorte.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Prüfen Sie den aktiven Workspace, denn Duplikatgruppen umfassen nur die dort für dieses Mitglied sichtbaren Dateien. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>\n</figure>",
+    "body14": "Dateien über **256 MiB** markiert der aktuelle Hash-Scanner als zu groß. In dieser Version berechnet er für sie keinen Inhaltshash. Nach **3 Versuchen** werden Kandidaten nicht mehr erneut geprüft. Daher können vermeintlich identische Dateien in gemeinsamen Gruppen fehlen.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Jede sichtbare Karte enthält mindestens zwei aktive Dateien mit gleichem Inhaltshash sowie Ordnerpfade, Alter und die berechnete freigebbare Menge. Wählen Sie nur Kopien aus, die Sie selbst geprüft haben. Erst **Löschen** und die Bestätigung im Papierkorbdialog verändern Dateien.",
+    "body20": "**Keine Duplikate** bedeutet, dass für den sichtbaren Bereich dieses Mitglieds aktuell keine Duplikatgruppe zurückgegeben wird. Die Prüfung wird je Workspace eingeschaltet. Die Desktop-Seite zeigt das API-Flag `scan_enabled` nicht. Eine deaktivierte Prüfung kann daher wie ein leeres Ergebnis aussehen. Bei ausstehender oder deaktivierter Prüfung, ausgeschöpften Versuchen oder übersprungenen zu großen Dateien können Sie nicht davon ausgehen, dass jedes gespeicherte Objekt verglichen wurde.",
+    "body22": "## Fehlerbehebung",
+    "body24": "**Die Seite meldet „Duplikate konnten nicht geprüft werden.“** Wählen Sie **Wiederholen**. Prüfen Sie, ob Workspace und Sitzung noch bestehen und Ihre Rolle Zugriff auf Dateien erlaubt.",
+    "body26": "**Eine verborgene Kopie fehlt.** Die API nutzt vor der Gruppierung dieselben Sichtbarkeitsregeln wie die Dateiseite. Bitten Sie einen berechtigten Workspace-Admin um Prüfung. Die Duplikatseite gibt keine ausgeblendeten Pfade preis.",
+    "body28": "**Die automatische Auswahl behält die falsche Kopie.** Wählen Sie **Leeren** und dann einzelne Zeilen. Die Neueste-Markierung beruht auf `created_at`. Bei gleicher Erstellungszeit sorgt die ID für eine feste Reihenfolge.",
+    "body30": "**Die Zusammenfassung zählt mehr als die Anzeige.** Es erscheinen nur die 100 Gruppen mit den meisten freigebbaren Bytes. Bereinigen Sie geprüfte Gruppen und laden Sie die Seite neu, um weitere Ergebnisse zu sehen.",
+    "body32": "## Weitere Anleitungen",
+    "body34": "- [Inhaltsgleiche Duplikate prüfen](/files/review-duplicates)\n- [Gelöschte Dateien wiederherstellen](/files/restore-deleted)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Duplicates is the exact English navigation label in the supplied screenshot."
+    },
+    "body10": {
+      "term": "Dynamic scanning and group summary samples follow actual duplicates.description.* German other branches, with N/X samples unchanged. Newest is actual creation-time marker."
+    },
+    "body24": {
+      "term": "Exact duplicates.error.couldnTCheckForDuplicates source screen message. No invented translation."
+    },
+    "body28": {
+      "term": "Source action is described in prose; actual checkbox reset uses exact Leeren catalog control."
+    },
+    "body6": {
+      "term": "Hidden-file visibility is which copies the member can see, not a quoted role permission or share view count."
+    },
+    "body18": {
+      "term": "Ordnerpfaden is the inflected compound of the fixed Ordner and Pfad terms, preserving folder locations."
+    }
+  }
+}

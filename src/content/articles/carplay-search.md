@@ -2,14 +2,14 @@
 {
   "articleId": "hc-carplay-search",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Search Dosya audio from the car display",
   "summary": "Use Dosya’s Siri-only in-car audio lookup, learn its exact-match decision rules, and diagnose silent ambiguous, empty, or signed-out results.",
   "category": "files",
   "articleSlug": "carplay-search",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/mobile/src/incar/search.ts, voice.ts, apps/mobile/src/player/queue.ts, controller.ts, apps/mobile/src/files/api.ts, and apps/api/src/pages/api/search.ts on 2026-10-14; production Siri and CarPlay were not invoked.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Verified locally against apps/mobile/src/incar/search.ts, voice.ts, apps/mobile/src/player/queue.ts, controller.ts, apps/mobile/src/files/api.ts, apps/mobile/app.config.ts, and apps/api/src/pages/api/search.ts on 2026-10-14; production Siri and CarPlay were not invoked.",
   "related": [
     "hc-media-preview",
     "hc-mobile-browse"
@@ -23,7 +23,7 @@
   ]
 }
 ---
-Dosya has no typed **Search** control or CarPlay search template. In-car lookup is a Siri intent that searches the active workspace and plays only one unambiguous audio result.
+Dosya has no typed **Search** control or CarPlay search template. Siri in-car lookup is included only in an entitlement-enabled iOS build produced with `DOSYA_CARPLAY=1`; standard builds omit the Siri and CarPlay bridges while Apple’s restricted CarPlay Audio entitlement is unavailable. When enabled, the Siri intent searches the active workspace and plays only one unambiguous audio result.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/carplay-search-workflow-map-2026-10-14.webp" data-light-href="/screenshots/carplay-search-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/carplay-search-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/carplay-search-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/carplay-search-workflow-map-2026-10-14.webp" alt="Siri audio lookup with active-workspace search, audio filtering, unique playback, and silent ambiguous results." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Use a distinctive query so workspace search returns exactly one audio file and no matching folder before playback starts. <a class="workflow-map-full" href="/screenshots/carplay-search-workflow-map-2026-10-14.webp" data-light-href="/screenshots/carplay-search-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/carplay-search-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 

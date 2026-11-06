@@ -1,0 +1,49 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Connecter dosya à n8n",
+    "summary": "Installez le nœud communautaire dosya actuel, ajoutez un identifiant REST dédié et vérifiez l’accès à l’espace de travail avant d’activer l’automatisation des fichiers.",
+    "verification": "Sources examinées localement le 14/10/2026 : {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012} et {keep00013}. Contrats du paquet, requêtes simulées et invalidation du cache des clés API examinés localement. Ni disponibilité dans le registre public, ni instance n8n de production, ni API dosya en service interrogées.",
+    "keyword0": "connexion n8n dosya",
+    "keyword1": "identifiant n8n",
+    "keyword2": "nœud n8n",
+    "keyword3": "importation de fichier",
+    "alt7": "Connexion n8n : installation du nœud communautaire, création d’une clé REST dosya, validation de l’identifiant et test limité de l’espace de travail.",
+    "alt8": "Page de configuration Zapier de dosya, distincte de l’installation du nœud communautaire n8n et de son processus d’identification.",
+    "body0": "Le paquet communautaire {keep00014} relie n8n à dosya via l’API REST. Il peut importer, télécharger et lister des fichiers, créer ou réutiliser des dossiers et créer des liens de partage de fichiers ou de dossiers.",
+    "body2": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}{keep00041}Installez le paquet dans n8n, enregistrez un identifiant dosya dédié et vérifiez les limites exactes de l’espace de travail avec une opération sans risque. {keep00042}Ouvrir la capture en taille réelle{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Prérequis et limites",
+    "body6": "- Le paquet du dépôt est {keep00015} en version **0.1.1**. Il cible n8n **2.42** avec Node.js **22**. L’installation de nœuds communautaires reste soumise à la politique de votre déploiement n8n.\n- Le nœud utilise une clé API dosya, jamais votre mot de passe dosya. Pour les cinq opérations actuelles, choisissez {keep00057}, incluez le protocole {keep00058} et laissez {keep00059} non défini. Une restriction à un espace de travail est possible.\n- L’adhésion et le rôle du propriétaire de la clé dans l’espace de travail s’appliquent toujours. La portée d’accès total n’autorise pas une action interdite au membre.\n- Les opérations actuelles sont **File: Upload**, **File: Download**, **File: Get Many**, **Folder: Create** et **Share Link: Create**. Cette version ne propose ni déclencheur dosya, ni suppression, déplacement, renommage, synchronisation ou demande de fichiers.\n- dosya applique les limites du forfait et de l’espace de travail. Les valeurs par défaut du forfait gratuit dans le code sont **5 Go** de stockage, **100 Go** de trafic sortant quotidien, au plus **5 liens de partage actifs** et une expiration plafonnée à {keep00060}. Les limites par espace de travail ou fichier peuvent être plus strictes.",
+    "body8": "## Étapes",
+    "body10": "1. Dans une instance n8n auto-hébergée autorisant les paquets communautaires, ouvrez **Settings → Community Nodes → Install**.\n2. Saisissez {keep00016} et confirmez l’installation. Le sélecteur de nœuds doit ensuite proposer **dosya.dev**, et celui des identifiants **dosya.dev API**.\n3. Dans dosya, ouvrez {keep00061}. Nommez la clé pour cette instance n8n, choisissez {keep00062}, limitez {keep00063} à {keep00064} et, si besoin, restreignez-la à un espace de travail.\n4. Générez la clé et copiez le secret affiché une seule fois. N’ajoutez pas d’ancrage de dossier : l’API rejette les clés ainsi restreintes hors WebDAV et S3.\n5. Dans n8n, créez un identifiant **dosya.dev API** et collez le jeton dans **API Key**. L’enregistrement le teste via {keep00017}.\n6. Créez un processus temporaire et ajoutez un nœud **dosya.dev**. Choisissez l’identifiant enregistré, {keep00065} pour {keep00066} et **Get Many** pour **Operation**.\n7. Sous {keep00067}, choisissez **From List** et le nom voulu. Choisissez {keep00068} sous {keep00069}, laissez **Return All** désactivé et définissez **Limit** sur une petite valeur, comme {keep00018}.\n8. Exécutez le nœud. Comparez les champs {keep00019}, {keep00020}, {keep00021}, {keep00022} et {keep00023} renvoyés à l’élément sans risque attendu avant d’ajouter une écriture.",
+    "body12": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}Zapier utilise cette page d’intégration dosya. Le nœud dosya s’installe dans n8n depuis Community Nodes et s’authentifie avec l’identifiant **dosya.dev API** décrit plus haut. {keep00051}Ouvrir la capture en taille réelle{keep00052}.{keep00053}{keep00054}",
+    "body14": "## Résultat attendu",
+    "body16": "Le test de l’identifiant réussit et l’essai **Get Many** renvoie au plus le nombre d’éléments choisi depuis la racine sélectionnée. Le nœud ne reçoit que les ressources accessibles au propriétaire de la clé, selon sa restriction à un espace de travail et son rôle.",
+    "body18": "Les sélecteurs de ressources proposent **From List** et **By ID**. Les ID commencent par {keep00024} pour les espaces de travail, {keep00025} pour les dossiers et {keep00026} pour les fichiers. Les dossiers affichent des chemins tels que {keep00027}. Sans texte, la recherche liste les fichiers racine les plus récents. Avec du texte, elle parcourt tout l’espace de travail choisi par pages de **50**.",
+    "body20": "## Diagnostiquez un échec de connexion",
+    "body22": "- **dosya.dev did not accept the API key** indique que le jeton peut être incomplet, expiré ou révoqué. Remplacez l’identifiant n8n enregistré par un secret valide affiché une seule fois.\n- **This key is read-only. Uploads, folders and share links need a key with Full access scope.** apparaît au test d’un identifiant en lecture seule, même si {keep00028} l’a authentifié.\n- Un {keep00029} mentionnant **api surface** indique que la clé exclut REST. Générez une clé incluant {keep00070}.\n- Un {keep00030} indiquant **anchored at a folder** exige une clé sans ancrage de dossier. Pour cibler un dossier, sélectionnez-le dans le nœud.\n- **No workspace selected** est une erreur de validation n8n. Choisissez un espace de travail dans la liste ou saisissez son identifiant {keep00031}.\n- Un espace de travail absent peut indiquer une clé restreinte à un autre espace ou un propriétaire non membre. Un test d’identifiant réussi ne garantit pas l’accès à tous les espaces de travail.\n- Pour un {keep00032}, le client se limite à **3 tentatives** si {keep00033} vaut **30 secondes ou moins**. Un délai plus long est signalé à l’exécution au lieu de faire attendre la tâche sans indication.",
+    "body24": "Supprimer le paquet n8n ne révoque pas sa clé dosya. La révocation est définitive, mais une validation réussie déjà en cache peut rester acceptée jusqu’à {keep00071}. Recensez les processus concernés avant la rotation, puis retestez après ce délai.",
+    "body26": "## Guides associés",
+    "body28": "- [Choisir les droits d’une clé API]({keep00055})\n- [Connecter Zapier]({keep00056})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "free": "Les noms d’opérations n8n sont des libellés anglais du paquet, sans catalogue français. Les contrôles de clés dans l’application dosya suivent le catalogue français.",
+      "term": "Les noms exacts d’opérations n8n File: Upload, File: Download et Folder: Create restent en anglais dans le paquet. Source defaults désigne les valeurs dans le code. Supported décrit une capacité technique.",
+      "nbsp": "Les deux-points sans espace font partie des noms d’opérations n8n non localisés.",
+      "decimal": "0.1.1 et 2.42 sont des versions logicielles exactes, pas des nombres décimaux."
+    },
+    "body10": {
+      "free": "Les libellés n8n restent en anglais d’après Dosya.node.ts et DosyaApi.credentials.ts. Les champs de clés dosya restent ceux du catalogue français.",
+      "term": "Settings est le libellé anglais exact de n8n, sans catalogue français du paquet."
+    },
+    "body18": {
+      "term": "Support décrit les modes proposés par les sélecteurs, pas l’assistance."
+    },
+    "body22": {
+      "free": "Les messages anglais sont les messages exacts retournés par le paquet n8n, sans traduction au catalogue.",
+      "term": "Supported décrit la façon prise en charge de cibler un dossier, pas l’assistance."
+    }
+  }
+}

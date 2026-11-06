@@ -1,0 +1,73 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "590bbd6888ad0dbc63ea9baa196896a85b5da2699deb0a62584032fcf99cf65c",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 26,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/archive-entry-preview.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/archive-entry-preview.json",
+  "catalogsRead": [
+    "packages/i18n/web/pt-BR.json",
+    "packages/i18n/desktop/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/web/src/components/archive-viewer/archive-viewer.tsx:500–658",
+    "apps/desktop/src/renderer/components/files/ArchiveViewer.tsx:710–820",
+    "apps/web/src/lib/text-detect.ts",
+    "apps/api/src/pages/api/files/[id]/archive/entry.ts:1–170",
+    "apps/api/src/lib/container/refusals.ts",
+    "apps/api/src/lib/container/open-entry.ts",
+    "apps/api/src/lib/zip/capped-stream.ts"
+  ],
+  "catalogDecisions": [
+    "Verified exact web/desktop supported stage controls and text caps. Holding keep00037 and38 for actual template rendering, not English overrides. keep00039 is a raw server refusal built by container/refusals.ts from METHOD_NAMES[9]=Deflate64 and displayed verbatim."
+  ],
+  "heldCatalogTokens": [
+    {
+      "token": "keep00037",
+      "catalogKey": "common.error.tooLargeToPreviewInlineSize",
+      "sourceFile": "apps/web/src/components/archive-viewer/archive-viewer.tsx:592",
+      "sourceValue": "**Too large to preview inline (size)**",
+      "actualEnglish": "Too large to preview inline ({size}).",
+      "actualPortuguese": "Este item é grande demais para a prévia no app ({size}).",
+      "actualArgument": {
+        "size": "size"
+      },
+      "issue": "Canonical source omits actual terminal period."
+    },
+    {
+      "token": "keep00038",
+      "catalogKey": "common.description.showingTheFirstTextRenderMaxCharactersDownloadTheFileTo",
+      "sourceFile": "apps/web/src/components/archive-viewer/archive-viewer.tsx:651",
+      "sourceValue": "**Showing the first 200,000 characters. Download the file to see the rest.**",
+      "actualEnglish": "Showing the first {textRenderMax} characters. Download the file to see the rest.",
+      "actualPortuguese": "Mostrando os primeiros {textRenderMax} caracteres. Baixe o arquivo para ver o restante.",
+      "actualArgument": {
+        "textRenderMax": 200000
+      },
+      "issue": "Actual runtime formats number EN200,000/BR200.000, outside planned simple ASCII argument rendering."
+    }
+  ],
+  "sourceIssues": [
+    {
+      "field": "body20",
+      "sourceFile": "apps/api/src/lib/zip/capped-stream.ts:16–30; apps/api/src/lib/container/open-entry.ts:73",
+      "issue": "Canonical says any data length difference is treated malformed. Actual transform checks only overrun and has no flush/end underflow check. Translation preserves canonical claim.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "field": "body8",
+      "sourceFile": "apps/web/src/components/archive-viewer/archive-viewer.tsx:592",
+      "catalogKey": "common.error.tooLargeToPreviewInlineSize",
+      "issue": "Canonical quote omits actual terminal period of complete runtime message. Actual target must retain full catalog message once precise annotation supported.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ]
+}

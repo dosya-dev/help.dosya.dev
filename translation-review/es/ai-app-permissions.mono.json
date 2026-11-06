@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Revisa los permisos de una aplicación de IA",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Interpreta las etiquetas de autorización de IA, limita el acceso a un espacio de trabajo cuyos archivos pueda leer, quita el acceso opcional a la cuenta y rechaza destinos sospechosos.",
+    "changed": true,
+    "why": "Expreso el límite de acceso de forma natural dentro del espacio disponible."
+  },
+  "verification": {
+    "text": "Fuentes revisadas localmente el 14/10/2026 frente a apps/web/src/pages/connect/ai.tsx; apps/web/src/lib/ai-brands.ts; apps/api/src/lib/oauth/consent.ts; apps/api/src/lib/oauth/consent.unit.test.ts; apps/api/src/lib/oauth/server.ts; apps/api/src/lib/oauth/server.unit.test.ts; apps/api/src/pages/api/oauth/consent.ts; apps/api/src/pages/api/oauth/consent.unit.test.ts; apps/api/src/mcp-principal.ts; apps/api/src/mcp-gateway.ts; apps/api/src/lib/plans.ts; y apps/web/src/pages/profile/ai-apps.tsx. Se examinaron código local y contratos de pruebas unitarias; no se envió ninguna decisión OAuth en producción.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "ámbitos de aplicaciones de IA",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "ámbito de lectura de archivos",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "acceso a la cuenta",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Mapa de permisos: distintivo de redirección, selector de espacio de trabajo, ámbito obligatorio de lectura de archivos y ámbito opcional de cuenta.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Restricciones de protocolo, espacio de trabajo y caducidad de clave de API que no se aplican a una autorización OAuth de IA.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "La pantalla de autorización fija el límite efectivo de la conexión de IA. dosya solo reconoce `files.read` y `account.read`, vincula la autorización a un espacio de trabajo y descarta los ámbitos desconocidos solicitados.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" alt=\"Mapa de permisos: distintivo de redirección, selector de espacio de trabajo, ámbito obligatorio de lectura de archivos y ámbito opcional de cuenta.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Evalúa primero el destino. Después elige el espacio de trabajo y conserva solo el acceso opcional que el cliente necesite. <a class=\"workflow-map-full\" href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/ai-app-permissions-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Qué significa cada control",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "| Control de autorización | Acceso concedido |\n| --- | --- |\n| **Espacio de trabajo que puede leer** | Limita la identidad del conector a ese único ID de espacio de trabajo. Los demás espacios de trabajo y Vault quedan fuera de la autorización. |\n| **Buscar y leer archivos en _espacio de trabajo_** | Ámbito obligatorio `files.read`. Permite buscar y leer: dosya no ofrece una conexión sin él. |\n| **Ver tu plan y almacenamiento** | `account.read` opcional. Permite leer el plan y almacenamiento; desmárcalo si la tarea solo necesita archivos. |\n| **Permitir _nombre_** | Autoriza el destino mostrado y el conjunto de ámbitos elegido. |\n| **Denegar** | Finaliza la solicitud como denegada y no crea ninguna autorización utilizable. |",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "La página también indica dos exclusiones permanentes: el conector no puede modificar, compartir ni eliminar contenido, ni abrir espacios de trabajo no elegidos o datos de Vault. Un rol del espacio de trabajo puede mostrar ya menos archivos. OAuth nunca amplía el acceso que te da la pertenencia al espacio.",
+    "changed": true,
+    "why": "Aclaro la relación entre la autorización y el acceso como miembro."
+  },
+  "body10": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Compara la identidad de la aplicación con la acción que acabas de iniciar. Un distintivo que empieza por **Verificado:** se basa en el servidor exacto de redirección, no en el nombre declarado por la aplicación. dosya reconoce `claude.ai`, `claude.com`, `chatgpt.com` y `chat.openai.com` para verificar marcas.\n2. Lee **Sin verificar · envía a _servidor_** como información del destino. Autoriza solo si pertenece al cliente que configuraste deliberadamente. Si la redirección es a localhost, continúa solo si la aplicación local prevista está esperando el acceso.\n3. Inspecciona **Espacio de trabajo que puede leer**. El menú muestra tus espacios de trabajo aptos sin E2EE. Elegir uno no te añade como miembro ni cambia tu rol.\n4. Deja marcado **Buscar y leer archivos en _espacio de trabajo_**. El servidor de recursos lo exige y siempre lo añade aunque el cliente no lo solicite.\n5. Decide si el cliente necesita datos de cuenta. Desmarca **Ver tu plan y almacenamiento** si no. dosya solo concede ámbitos opcionales que el cliente haya solicitado, la página haya ofrecido y tú hayas dejado marcados.\n6. Lee **El acceso se concede a _servidor_** y el correo de la sesión al pie. Si alguno no es el previsto, elige **Denegar**, cierra la solicitud del cliente e investiga antes de reintentar.\n7. Tras autorizar, abre **Perfil → Aplicaciones de IA conectadas** y compara el espacio de trabajo y las etiquetas de la fila con tu decisión. Las etiquetas son **Leer archivos** y **Plan y almacenamiento**.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"Restricciones de protocolo, espacio de trabajo y caducidad de clave de API que no se aplican a una autorización OAuth de IA.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Estas restricciones de claves de API son de credenciales reutilizables para desarrolladores. La autorización de IA es de solo lectura, se limita al espacio de trabajo elegido y se gestiona en Aplicaciones de IA conectadas. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "La conexión guardada indica un único espacio de trabajo y siempre muestra **Leer archivos**. **Plan y almacenamiento** solo aparece si autorizaste `account.read`. Se puede leer en el espacio de trabajo elegido; escribir, compartir, eliminar, inspeccionar otro espacio o acceder a uno E2EE queda fuera del modelo de permisos del conector.",
+    "changed": true,
+    "why": "Explicito el sustantivo elidido para evitar ambigüedad."
+  },
+  "body20": {
+    "text": "Puedes deshacer la autorización desconectándola. Esto impide usar los tokens después, pero no recupera archivos ni datos de cuenta ya recibidos por el cliente. Los límites del plan gratuito se cuentan por autorización: **100 lecturas de texto** y **25 conversiones de imágenes**, con reinicio a medianoche UTC. Los valores actuales por defecto de los planes de pago no limitan ninguno de los dos contadores.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Rechaza o recupera el acceso con seguridad",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- Elige **Denegar** si el servidor de redirección, identidad del cliente, correo de sesión o espacio de trabajo no es el previsto.\n- **No tienes ningún espacio de trabajo que esta aplicación pueda leer. Los espacios con cifrado de extremo a extremo no se pueden conectar.** indica que no hay ninguna selección apta en la cuenta. Sacar datos de un espacio E2EE solo para usar un conector cambia su límite de seguridad.\n- Si **Permitir** no está disponible, elige un espacio de trabajo. El botón sigue desactivado mientras ese valor esté vacío.\n- Una solicitud caducada devuelve `410` y la página indica que vuelvas a empezar. El identificador de autorización de diez minutos no puede ampliarse ni reutilizarse.\n- Los ámbitos desconocidos no se muestran ni conceden. Si un cliente afirma tener un permiso ausente en la pantalla, desconecta la fila y trátalo como un problema del cliente externo.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Conecta una aplicación de IA](/integrations/ai-app-connect)\n- [Elige el permiso de una clave de API](/developers/api-key-scopes)\n",
+    "changed": false,
+    "why": ""
+  }
+}

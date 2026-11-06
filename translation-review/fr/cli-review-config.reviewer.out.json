@@ -1,0 +1,61 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Examiner la configuration du CLI dosya",
+    "summary": "Trouvez la configuration active, examinez l’adresse API et l’espace de travail sans exposer la clé, puis repérez les priorités d’environnement ou d’options avant une commande.",
+    "verification": "Sources examinées le 14/10/2026. Clés de configuration prises en charge, masquage, emplacement du fichier, priorité de l’adresse API et de l’espace de travail, paramètres de synchronisation et avertissements de droits vérifiés dans apps/cli/src/commands/config-cmd.ts ; apps/cli/src/config.ts ; apps/cli/src/resolver.ts ; apps/cli/src/commands/auth.ts ; apps/cli/tests/integration/config.test.ts ; apps/cli/tests/unit/resolver.test.ts et apps/cli/README.md. Preuves du dépôt local uniquement. Aucune requête de production.",
+    "keyword0": "commande dosya config get",
+    "keyword1": "chemin de configuration du CLI dosya",
+    "keyword2": "variable DOSYA_API_BASE",
+    "keyword3": "réglage default_workspace",
+    "keyword4": "configuration CLI",
+    "alt8": "Examen de configuration du CLI dosya : chemin, valeurs masquées, priorités d’environnement et vérification d’identité sans risque.",
+    "alt9": "Vue d’ensemble du CLI dosya pour vérifier installation de production et documentation des commandes après examen de la configuration locale.",
+    "body0": "Examinez la configuration CLI avant d’analyser un compte, un espace de travail ou un serveur inattendu. Les commandes sûres masquent la clé API enregistrée, mais affichent l’adresse API, l’espace par défaut et les options de synchronisation influençant les opérations suivantes.",
+    "body2": "## Étapes\n\n```bash\ndosya config path\ndosya config get\ndosya config get --json\n```",
+    "body4": "`config path` affiche `~/.dosya/config.json`, sauf si `XDG_CONFIG_HOME` le redirige vers `$XDG_CONFIG_HOME/dosya/config.json`. `config get` présente ces valeurs prises en charge :",
+    "body6": "- `api_base` : serveur des requêtes REST.\n- `default_workspace` : espace de travail hérité sans contexte explicite.\n- `sync_delta` : `true` active volontairement les importations différentielles par blocs pour les changements de synchronisation admissibles.\n- `sync_parallel` : transferts de synchronisation simultanés, 8 par défaut et 16 au maximum.",
+    "body8": "Les formes sans argument et JSON n’affichent jamais le jeton. Elles renvoient `api_key: \"<redacted>\"` si une clé enregistrée existe. Un nom inconnu donne `Unknown config key: NAME. Available keys: api_base, default_workspace, sync_delta, sync_parallel`.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\" alt=\"Examen de configuration du CLI dosya : chemin, valeurs masquées, priorités d’environnement et vérification d’identité sans risque.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Examinez les valeurs prises en charge avec les commandes CLI, puis tenez compte des remplacements par l’environnement et les options avant de tester le contexte effectif. <a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body12": "## Déterminez l’adresse et l’identifiant effectifs",
+    "body14": "L’adresse API par défaut est `https://api.dosya.dev`. Ordre de priorité effectif :",
+    "body16": "1. `DOSYA_API_BASE` dans l’environnement du processus.\n2. La valeur `api_base` enregistrée.\n3. La valeur par défaut intégrée pour la production.",
+    "body18": "La priorité des identifiants diffère :",
+    "body20": "1. `--key` ou `-k` dans la commande.\n2. `DOSYA_API_KEY` dans l’environnement.\n3. `api_key` dans le fichier de configuration.",
+    "body22": "Vérifiez si le shell remplace les valeurs enregistrées, sans afficher leur contenu :\n\n```bash\nif test -n \"${DOSYA_API_KEY+x}\"; then echo 'DOSYA_API_KEY is set'; else echo 'DOSYA_API_KEY is not set'; fi\nif test -n \"${DOSYA_API_BASE+x}\"; then printf 'DOSYA_API_BASE=%s\\n' \"$DOSYA_API_BASE\"; else echo 'DOSYA_API_BASE is not set'; fi\ndosya whoami\n```",
+    "body24": "`dosya whoami` teste l’identifiant effectif. Il affiche le compte atteint par la clé et l’adresse prioritaires. Une connexion enregistrée réussie ne prouve pas qu’un shell ultérieur avec un autre dossier personnel ou `XDG_CONFIG_HOME` lira ce fichier.",
+    "body26": "## Vérifiez le choix effectif de l’espace de travail\n\n```bash\ndosya config get default_workspace\ndosya ls\n```",
+    "body28": "Pour les chemins ordinaires, `ws_ID:path` prime sur `--workspace`, qui prime sur `default_workspace`. Le choix par défaut ne régit que les futures commandes CLI, sans changer l’espace actif du navigateur. Si la liste est inhabituelle, comparez son `workspace_id` dans `dosya ls --json` à l’identifiant renvoyé par `dosya workspace list`.",
+    "body30": "## Modifiez seulement les valeurs prises en charge\n\n```bash\ndosya config set default_workspace ws_REPLACE_ME\ndosya config set api_base https://api.dosya.dev\ndosya config set sync_delta true\ndosya config set sync_parallel 12\n```",
+    "body32": "`config set` exige une configuration existante, sinon il renvoie `Not authenticated. Run: dosya auth login`. Les valeurs sont écrites comme chaînes de caractères. Relancez `config get KEY` et une commande sans risque après changement de contexte. Dans les scripts de déploiement, explicitez `--workspace` si la destination doit rester fixe malgré un changement de choix par défaut sur la machine.",
+    "body34": "Ne modifiez pas manuellement `api_key` via `config set` : cette clé est volontairement exclue. Utilisez `dosya auth login` pour une authentification enregistrée ou `DOSYA_API_KEY` pour un secret injecté.",
+    "body36": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Vue d’ensemble du CLI dosya pour vérifier installation de production et documentation des commandes après examen de la configuration locale.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Comparez le comportement du CLI installé à sa vue d’ensemble actuelle si la configuration locale semble utiliser une adresse ou commande obsolète. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body38": "## Protégez le fichier de configuration",
+    "body40": "Le fichier contient la clé API sous forme de texte en clair. Sur les systèmes de type Unix, la connexion le crée en mode `0600` dans un dossier `0700`. Si sauvegarde, copie ou archive élargit les droits, le CLI avertit avec le chemin et la correction `chmod 600` recommandée. Windows n’utilise pas ce contrôle de mode.",
+    "body42": "Ne joignez pas le fichier brut à une demande d’assistance. Préférez `dosya config get --json`, `dosya whoami --json`, la commande sans sa clé, le code de sortie et l’erreur expurgée. Les journaux de débogage ne doivent jamais contenir `DOSYA_API_KEY` ni une valeur littérale `--key`.",
+    "body44": "## Résolvez les écarts",
+    "body46": "**`config get` indique qu’aucune configuration n’existe.** Vérifiez le dossier personnel actuel et `XDG_CONFIG_HOME`, puis lancez `dosya auth login` pour cet environnement.",
+    "body48": "**`api_base` affiche la production, mais les requêtes visent un autre serveur.** Vérifiez `DOSYA_API_BASE`, prioritaire sur le fichier.",
+    "body50": "**`whoami` indique un autre compte.** Retirez la clé explicite de la commande ou vérifiez le `DOSYA_API_KEY` hérité par le processus.",
+    "body52": "**Le bon compte liste le mauvais espace de travail.** Examinez le préfixe de chemin `ws_ID:` et `--workspace` avant de changer le choix par défaut enregistré.",
+    "body54": "**Modifier `api_base` empêche l’authentification.** Les clés API appartiennent au service qui les a émises. Rétablissez `https://api.dosya.dev`, sauf si un environnement dosya fiable vous a explicitement donné une autre adresse.",
+    "body56": "## Résultat attendu",
+    "body58": "Le chemin de configuration est connu et la clé reste masquée. `dosya whoami` et une liste en lecture seule confirment adresse, compte et espace de travail effectifs. Les priorités d’environnement et de commande sont délibérées ou retirées avant l’exécution en production.",
+    "body60": "## Guides connexes",
+    "body62": "- [S’authentifier sans exposer de jeton](/developers/cli-authenticate)\n- [Choisir et vérifier un espace de travail](/developers/cli-workspace)\n- [Importer et télécharger avec le CLI](/developers/cli-transfer)\n"
+  },
+  "terms": [
+    {
+      "en": "block-level delta upload",
+      "fr": "importation différentielle par blocs",
+      "pos": "noun f",
+      "where": "CLI : capacité sync_delta activée explicitement avec true pour les changements de synchronisation admissibles.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "keyword3": {
+      "term": "default_workspace est une clé de configuration exacte, conservée comme mot-clé avec un préfixe français."
+    }
+  }
+}

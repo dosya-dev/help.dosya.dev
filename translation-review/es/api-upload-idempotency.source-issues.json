@@ -1,0 +1,36 @@
+{
+  "article": "api-upload-idempotency",
+  "sourcePreserved": true,
+  "publication": "draft",
+  "issues": [
+    {
+      "fields": [
+        "body10"
+      ],
+      "claim": "The example request names file_name and folder_id but not workspace_id.",
+      "actual": "One-shot handle requires workspace_id; missing it returns400 workspace_id is required. Idempotency wrapper also defers when it is absent.",
+      "evidence": "apps/api/src/pages/api/upload/file.ts:97,161",
+      "handling": "Preserved immutable example and translated the original; source correction remains separate."
+    },
+    {
+      "fields": [
+        "summary",
+        "body6",
+        "body24"
+      ],
+      "claim": "Summary mentions rejecting reuse for different bytes.",
+      "actual": "The fingerprint is a metadata tuple, not a content hash; same-length byte changes are not detected by it. The source body24 explicitly directs a new key and SHA-256 check in that case.",
+      "evidence": "apps/api/src/lib/upload/idempotency.ts:48",
+      "handling": "Kept both summary and whole-article caveat source-faithful; no broadened byte-identity promise added."
+    },
+    {
+      "fields": [
+        "body10"
+      ],
+      "claim": "Completed record retained86400seconds.",
+      "actual": "The sweeper expiry uses row.created_at from the claim/takeover and removes rows in bounded batches, rather than measuring86400seconds from completion.",
+      "evidence": "apps/api/src/lib/upload/idempotency.ts:131",
+      "handling": "Source translated faithfully; exact retention wording requires a separate source review."
+    }
+  ]
+}

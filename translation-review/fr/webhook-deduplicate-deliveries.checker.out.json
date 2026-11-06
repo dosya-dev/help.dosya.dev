@@ -1,0 +1,38 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Dédupliquer les envois de webhook",
+    "summary": "Utilisez l’ID d’événement dosya comme clé d’idempotence dans une transaction pour que les reprises automatiques et les renvois manuels ne répètent pas les effets en aval.",
+    "verification": "Sources examinées localement le 2026-10-14 dans ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧. La déduplication des envois de webhook n’a pas été testée en production. Cette révision attend sa publication.",
+    "keyword0": "dédupliquer les envois de webhook",
+    "keyword1": "fiabilité du récepteur de webhook",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre panneaux : lecture des ID d’événement et d’envoi, réservation transactionnelle de l’ID d’événement, omission d’un événement répété et suivi séparé de chaque tentative d’envoi.",
+    "alt8": "Référence pour dédupliquer les envois de webhook : présentation de l’API REST dosya avec les liens Get API Key et View SDKs.",
+    "body0": "Utilisez l’ID d’événement pour l’idempotence métier. Les reprises automatiques réutilisent les deux ID. Le renvoi manuel crée volontairement un nouvel ID d’envoi, en gardant le même ID d’événement et la charge utile exacte.",
+    "body2": "⟦K⟧⟦L⟧⟦M⟧⟦N⟧⟦O⟧⟦P⟧⟦Q⟧⟦R⟧Quatre panneaux : lecture des ID d’événement et d’envoi, réservation transactionnelle de l’ID d’événement, omission d’un événement répété et suivi séparé de chaque tentative d’envoi. ⟦S⟧Voir la capture en taille réelle⟦T⟧.⟦U⟧⟦V⟧",
+    "body4": "## Étapes",
+    "body6": "1. Vérifiez ⟦E⟧ sur le corps brut, puis lisez ⟦F⟧ et vérifiez sa correspondance avec ⟦G⟧ à la racine du corps. Traitez une valeur absente ou contradictoire comme une entrée mal formée.\n2. Ouvrez une transaction de base de données et insérez l’ID d’événement dans une table avec contrainte d’unicité. Stockez le type d’événement, le premier ID d’envoi, l’heure de réception et l’état du traitement sans exposer la charge utile dans les journaux ordinaires.\n3. Si l’insertion crée un conflit, renvoyez un 2xx après avoir confirmé la validation de l’enregistrement existant. Ne répétez pas la modification en aval au seul motif que ⟦H⟧ diffère.\n4. Si l’insertion réussit, appliquez le changement d’état et validez l’enregistrement d’idempotence dans la même transaction ou le même processus atomique. Cette méthode supprime le risque de doublon dû à un arrêt entre l’effet et sa trace d’exécution.\n5. Conservez chaque ID d’envoi dans un journal de tentatives pour le diagnostic. La reprise automatique garde l’ID d’envoi initial. ⟦AH⟧ crée une nouvelle valeur ⟦I⟧, mais copie l’ID d’événement ⟦J⟧ initial.\n6. Provoquez un échec du récepteur, laissez une reprise se faire, puis utilisez ⟦AI⟧ sur cette ligne. Vérifiez que chaque requête reste traçable et que la table métier change exactement une fois pour l’ID d’événement commun.",
+    "body8": "Les ID d’événement dosya sont générés une fois par événement émis. Un événement peut atteindre plusieurs points abonnés. La déduplication par événement protège donc aussi un récepteur inscrit plusieurs fois par erreur.",
+    "body10": "⟦W⟧⟦X⟧⟦Y⟧⟦Z⟧⟦AA⟧Référence pour dédupliquer les envois de webhook : présentation de l’API REST dosya avec les liens Get API Key et View SDKs. ⟦AB⟧Voir la capture en taille réelle⟦AC⟧.⟦AD⟧⟦AE⟧",
+    "body12": "## Résultat attendu",
+    "body14": "Le premier événement vérifié valide un effet unique en aval. Les tentatives automatiques et le renvoi mis en attente manuellement reçoivent un accusé de réception 2xx sans répéter cet effet. Les ID d’envoi restent disponibles pour le suivi opérationnel.",
+    "body16": "**Des doublons persistent.** Vérifiez que la réservation unique de l’ID d’événement et la mutation métier partagent une transaction. Une écriture séparée « traité » effectuée plus tard peut échouer après la mutation.",
+    "body18": "**Un renvoi manuel a été ignoré de façon inattendue.** C’est normal pour un événement déjà terminé. Créez une nouvelle commande métier si l’opérateur veut réellement un second effet.",
+    "body20": "## Guides associés",
+    "body22": "- [Vérifier les signatures webhook](⟦AF⟧)\n- [Examiner les envois](⟦AG⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    },
+    "body10": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    },
+    "body6": {
+      "term": "Matches compare les identifiants de l’en-tête et du corps, pas des occurrences de recherche."
+    }
+  }
+}

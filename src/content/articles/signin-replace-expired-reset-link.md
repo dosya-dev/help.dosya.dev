@@ -1,5 +1,28 @@
 ---
-{"articleId":"hc-signin-replace-expired-reset-link","locale":"en","revision":2,"title":"Replace an expired password reset link","summary":"Request one replacement after the cooldown, discard older reset messages and use the newest single-use link within its 30-minute lifetime.","category":"account","articleSlug":"signin-replace-expired-reset-link","status":"published","lastReviewed":"2026-10-14","verification":"Reviewed the current forgot-password and reset-password pages, 30-minute token expiry, single-use enforcement, old-token invalidation, 10-minute resend cooldown and two-factor continuation against local product source and relevant tests on 2026-10-14. The screenshot uses an isolated account.","related":["hc-password-reset","hc-signin-find-missing-reset-email","hc-two-factor"],"keywords":["expired password reset link","request new reset email","Dosya recovery link expired","single use password reset","account recovery"]}
+{
+  "articleId": "hc-signin-replace-expired-reset-link",
+  "locale": "en",
+  "revision": 3,
+  "title": "Replace an expired password reset link",
+  "summary": "Request one replacement after the cooldown, discard older reset messages and use the newest single-use link within its 30-minute lifetime.",
+  "category": "account",
+  "articleSlug": "signin-replace-expired-reset-link",
+  "status": "published",
+  "lastReviewed": "2026-10-14",
+  "verification": "Reviewed the current forgot-password and reset-password pages, 30-minute token expiry, single-use enforcement, old-token invalidation, 10-minute resend cooldown and two-factor continuation against local product source and relevant tests on 2026-10-14. The screenshot uses an isolated account. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/auth/reset-password.ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/lib/kv-cache.ts, apps/web/src/pages/profile/sessions.tsx, apps/api/src/lib/totp.ts and src/pages/contact.astro. Qualified cache propagation and caller-linked credential preservation where applicable, aligned web revocation and signed-out contact instructions, and distinguished the three-step TOTP window from clock-offset tolerance. Existing full-article review date and captures retain their original scope. No production account action was performed.",
+  "related": [
+    "hc-password-reset",
+    "hc-signin-find-missing-reset-email",
+    "hc-two-factor"
+  ],
+  "keywords": [
+    "expired password reset link",
+    "request new reset email",
+    "Dosya recovery link expired",
+    "single use password reset",
+    "account recovery"
+  ]
+}
 ---
 A Dosya password-reset link expires 30 minutes after it is issued and works only once. A newly issued reset token also invalidates older unused tokens for the same account. Replace an expired link instead of repeatedly reopening old messages.
 
@@ -30,7 +53,7 @@ The newest link opens the password form, the new password is accepted, and the t
 
 - Expired, already-used and invalidated links cannot be reactivated.
 - Requesting another reset too soon does not extend the existing token or send a second message.
-- Resetting the password revokes earlier browser and mobile credentials.
+- Resetting the password revokes earlier browser and mobile credentials and starts cache invalidation. Another warm worker isolate or edge cache can briefly retain authorization; verify refusal with a fresh authenticated request on another controlled device after invalidation settles.
 - If two-factor delivery fails after the reset, sign in normally with the new password to start another challenge.
 
 ## Troubleshooting

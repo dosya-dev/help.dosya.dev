@@ -1,0 +1,101 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Baixe um arquivo com a API REST",
+    "summary": "Obtenha uma URL assinada de download REST, escolha validade ou versão do arquivo, baixe e verifique os bytes e resolva falhas de bloqueio, permissões e uso.",
+    "verification": "Código-fonte revisado em 2026-10-14. Evidências: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012}, {keep00013}. Contratos e testes do repositório verificados localmente. Nenhuma requisição ou credencial de produção foi usada.",
+    "keyword0": "API REST",
+    "keyword1": "download de arquivo",
+    "keyword2": "armazenamento na nuvem",
+    "keyword3": "URL assinada de download",
+    "keyword4": "autenticação da API",
+    "alt8": "Fluxo de trabalho para baixar um arquivo com a API REST: pedir a URL autorizada e baixar logo, verificando se os bytes baixados correspondem ao arquivo de origem.",
+    "body0": "Baixe um arquivo armazenado com a API REST em duas requisições: obtenha uma URL temporária autorizada de {keep00015} e depois busque essa URL no armazenamento. A resposta da autorização de download é JSON, não bytes nem redirecionamento. Mantenha a URL privada: quem a tiver poderá buscar o objeto autorizado até ela vencer.",
+    "body2": "## Selecione um arquivo que você possa baixar",
+    "body4": "Use uma chave de API **Somente leitura** ou {keep00063} com o protocolo {keep00064} ativado. Crie a chave em {keep00065} se precisar e salve o token completo antes de fechar a tela em que ele é exibido uma única vez. Fixar um espaço de trabalho pode restringir a chave. Uma chave comum restrita a uma pasta é recusada nesse protocolo.",
+    "body6": "Use {keep00016} para encontrar um ID de arquivo. Adicione {keep00017} ao buscar em uma pasta específica. O arquivo precisa pertencer a um espaço de trabalho de que você é membro, estar dentro de qualquer restrição do membro a uma pasta, ser visível para você e permitir download. Sua função precisa de acesso à página de arquivos e da permissão **download_files**. Poder ver a prévia não basta.",
+    "body8": "{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}Fluxo de trabalho para baixar um arquivo com a API REST: pedir a URL autorizada e baixar logo, verificando se os bytes baixados correspondem ao arquivo de origem. {keep00057}Abrir captura de tela em tamanho original{keep00058}.{keep00059}{keep00060}",
+    "body10": "## Etapas: peça e use a autorização de download",
+    "body12": "Defina {keep00018} de forma privada e substitua o marcador de arquivo abaixo. Este exemplo Bash usa curl e Python 3, salva a autorização de download com permissões de arquivo privadas e não imprime sua URL assinada:",
+    "body16": "Pare se a autorização de download falhar, em vez de ler um JSON antigo. O exemplo Python exige Python **3.8 ou posterior** e grava em {keep00019}. Escolha outro nome para o arquivo local de saída antes de repetir se precisar preservar um download anterior.",
+    "body18": "Uma resposta bem-sucedida de autorização de download, com status **200**, contém os campos necessários: {keep00020}, {keep00021} em bytes, {keep00022} e {keep00023}. Não inclui {keep00024}. Busque a {keep00025} exatamente como foi retornada, com todos os parâmetros de assinatura, sem anexar sua chave de API do dosya à requisição de armazenamento. A autorização verifica seus direitos. O armazenamento usa a assinatura da URL.",
+    "body20": "Compare o tamanho baixado com {keep00026}. Para verificar melhor a integridade, compare um SHA-256 local com o hash de uma origem confiável. Só nome ou tamanho iguais não comprovam conteúdo idêntico. Guarde a identidade do arquivo/versão escolhido junto com o resultado.",
+    "body22": "## Validade da URL, versões e contabilização",
+    "body24": "| Parâmetro de consulta | Comportamento aceito |\n| --- | --- |\n| {keep00027} | Segundos inteiros. Padrão: **300 segundos (5 minutos)**. Valores positivos limitados a **3.600 segundos (1 hora)**. Na ausência de valor, ou com valor inválido ou não positivo, o padrão é 300. |\n| {keep00028} | Número de versão positivo seleciona a revisão armazenada. Omita para o arquivo atual. Uma versão válida inexistente retorna **404** {keep00029}. |\n| {keep00030} | Região esperada opcional. Divergência retorna **404** {keep00031}, sem redirecionar o arquivo a outro local. |\n| {keep00032} | Token válido para desbloquear o arquivo com bloqueio completo deste usuário, quando exigido. Não ignora verificações de função nem visibilidade. |",
+    "body26": "Por exemplo, {keep00033} pede a primeira versão com uma URL de uma hora. A versão inicial de um arquivo nunca editado é aceita mesmo sem entrada de versão anterior. Use inteiros positivos explícitos. Um valor {keep00034} malformado não é forma confiável de selecionar revisão.",
+    "body28": "A validade importa para requisições Range posteriores e para o primeiro GET. Para downloads longos ou reprodutores de mídia, peça um prazo adequado até o limite de uma hora. Se o armazenamento recusar uma URL vencida, obtenha nova autorização de download com uma credencial ainda autorizada. Editar a validade da URL antiga invalida sua assinatura.",
+    "body30": "A cota de bytes de download da credencial/plano é debitada pelo tamanho completo da versão escolhida **ao emitir a autorização de download**, mesmo sem baixar ou ao ler só um intervalo. Repetir autorizações pode consumir a cota várias vezes. Guarde a autorização privada ainda válida em cache para a tarefa, em vez de pedir URL por bloco. O evento de auditoria de download registra a emissão. Não comprova que um destinatário recebeu todos os bytes.",
+    "body32": "## Investigue um download indisponível",
+    "body34": "| Status e erro | Significado e recuperação |\n| --- | --- |\n| **401**, {keep00035} | Substitua o token ausente, revogado ou vencido antes de pedir outra autorização de download. |\n| **403**, {keep00036} | Você não é membro do espaço de trabalho do arquivo. |\n| **403**, {keep00037} | A restrição de pasta da participação exclui esse arquivo. |\n| **403**, {keep00038} | Peça a um administrador a permissão de download. Permissão de prévia não a substitui. |\n| **403**, {keep00039} | Respeite o bloqueio de só visualização. O endpoint não fornece bytes para download. |\n| **403**, {keep00040} | Obtenha um token de desbloqueio válido pelo fluxo autorizado e envie {keep00041}. |\n| **403**, {keep00042} | Repita o desbloqueio autorizado. O token antigo não é mais válido. |\n| **404**, {keep00043} | Confira o ID e a região opcional. Conteúdo oculto e ancestrais bloqueados usam de propósito a mesma resposta de conteúdo ausente. |\n| **429** com {keep00044} | Aguarde os segundos indicados. O limite de requisições ou de bytes de download da chave pode recusar antes de existir uma URL. |\n| **500**, {keep00045} | A assinatura da URL falhou. Guarde o erro sem dados sensíveis e tente depois. Não publique detalhes do armazenamento nem credenciais em registros. |",
+    "body36": "Um arquivo com bloqueio completo pode ser desbloqueado com {keep00046} e JSON {keep00047}. O {keep00048} retornado vale por **uma hora**, pertence a quem faz a chamada e não remove o bloqueio. Esse POST exige escopo total: uma chave REST só de leitura não pode chamá-lo. Use uma credencial separada e autorizada de acesso total para essa etapa de senha ou o app conectado à conta e mantenha o token privado. Evite tentativas repetidas de adivinhar a senha. O desbloqueio tem limite de tentativas.",
+    "body38": "Antes de assinar a URL, são verificados a participação no espaço de trabalho, o acesso à página de arquivos, a restrição a uma pasta, a permissão de download, o conteúdo oculto/bloqueios de ancestrais, o bloqueio do próprio arquivo, a versão e a cota de bytes. Uma autorização vencida não apaga o arquivo armazenado. Baixar não cria link de compartilhamento nem notifica um destinatário escolhido.",
+    "body40": "## Proteja a cópia baixada e a URL",
+    "body42": "Revogar a chave de API impede novas autorizações autenticadas, mas não revoga uma URL de armazenamento já emitida. Aguarde o fim do seu curto prazo de validade. Não coloque URLs assinadas em capturas de tela, relatos de erro, registros de consulta ou análises de uso. Não execute comandos com rastreamento do shell enquanto houver segredos.",
+    "body44": "O arquivo local é uma cópia separada sob seu controle. Excluir ou alterar o arquivo na nuvem não remove essa cópia baixada. Remova o arquivo temporário da autorização de download após o uso e guarde os dados baixados com as permissões exigidas pelo conteúdo.",
+    "body46": "## Resultado esperado",
+    "body48": "A saída local tem a versão escolhida e o tamanho informado pela autorização de download. O arquivo armazenado fica em seu espaço de trabalho. A URL temporária dá acesso só durante a validade, e a cópia baixada fica disponível independentemente desse prazo.",
+    "body50": "## Guias relacionados",
+    "body52": "- [Autenticação da API REST e listagem de espaços de trabalho]({keep00061})\n- [Gerencie a credencial usada para autorizações de download]({keep00062})\n"
+  },
+  "terms": [
+    {
+      "en": "download grant",
+      "pt-BR": "autorização de download",
+      "pos": "noun f",
+      "where": "REST download-url JSON authorizing a signed storage URL; distinct sealed cryptographic grant and not proof that bytes were fetched",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body4": {
+      "catalog": "Read only documentary spacing matches actual Read-only card; exact BR Somente leitura copied from verified caller."
+    },
+    "body0": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body10": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body12": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body16": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local.",
+      "decimal": "3.8 is the exact Python version identifier, not a locale-formatted decimal."
+    },
+    "body18": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body28": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body30": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body34": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body38": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body44": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "body48": {
+      "term": "Grant here is the REST download authorization, using scoped download grant → autorização de download, distinct sealed cryptographic concessão de acesso. Ordinary new means newly obtained/replacement, not the New menu label Novo. Request used as a verb is pedir, not the API-request noun requisição. Placeholder here marks an example file identifier, not a synchronized-file representação local."
+    },
+    "alt8": {
+      "term": "Request and match are verbs pedir and corresponder in this workflow description, not API-request noun requisição or search-result noun resultado."
+    },
+    "body8": {
+      "term": "Request and match are verbs pedir and corresponder in this workflow description, not API-request noun requisição or search-result noun resultado."
+    },
+    "body24": {
+      "decimal": "3.600 is BR thousands formatting of integer3600 seconds, not a decimal.",
+      "term": "New location is ordinary outro local, not the New creation-menu label Novo."
+    },
+    "body42": {
+      "term": "New authenticated download grants means novas autorizações, not the New creation-menu label Novo."
+    }
+  }
+}

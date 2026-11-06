@@ -1,0 +1,40 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Résoudre l’impossibilité d’ouvrir un fichier texte en édition",
+    "summary": "Diagnostiquez l’absence de Modifier ou le message Éditeur indisponible : limite de 2 Mio, détection du type, verrouillage, accès brut et règles d’importation.",
+    "verification": "Vérifié dans {keep00000}, {keep00001}, {keep00002} et {keep00003} le 2026-10-14. Le comportement en production n’a pas été interrogé ; cette révision attend sa publication. Vérification ciblée le 2026-10-23 dans {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008} et le parcours d’initialisation des importations : distinction entre l’éditeur pleine page texte/Markdown et l’éditeur superposé, notamment le chargement du contenu actuel, les commandes d’enregistrement, les brouillons et les contrôles de conflit côté client. Date de vérification complète d’origine conservée ; la production n’a pas été interrogée.",
+    "keyword0": "éditeur de texte indisponible",
+    "keyword1": "modifier du texte dans le navigateur",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Schéma en quatre étapes adapté au thème : vérifier le type texte, le seuil de 2 Mio, le verrou du fichier et l’erreur de chargement Éditeur indisponible.",
+    "body0": "L’absence de {keep00029} dépend généralement du type texte, de la taille ou du mode de verrouillage du fichier. Un problème de chargement apparaît sur un écran d’erreur pleine page pour le texte brut et Markdown, et dans la notification {keep00030} de l’éditeur superposé pour les autres textes lisibles.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Le schéma distingue les conditions d’ouverture des problèmes rencontrés après le choix de Modifier. {keep00023}Ouvrir la capture en taille réelle{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Étapes",
+    "body6": "1. Vérifiez la taille dans {keep00031}. L’aperçu texte et l’édition sont limités à exactement 2 × 1024 × 1024 octets ; au-delà, téléchargez le fichier et modifiez-le localement.\n2. Vérifiez l’extension ou le type MIME. Les formats binaires incompatibles n’ont pas d’éditeur de texte même si leur nom contient des caractères lisibles.\n3. Vérifiez le mode de verrouillage propre au fichier. Un fichier {keep00009} n’a pas de commande {keep00032}, même après déverrouillage avec un mot de passe valide.\n4. Si {keep00033} est présent, choisissez-le une fois. Pour {keep00010}, {keep00011} et {keep00012} ouverts depuis Fichiers, un échec de chargement laisse l’écran d’erreur pleine page avec {keep00034}. Pour les autres textes lisibles, l’éditeur superposé se ferme et affiche **Éditeur indisponible — Impossible d’ouvrir l’éditeur de texte.** si la récupération brute ou l’initialisation échoue.\n5. Rétablissez la connexion, actualisez la visionneuse et réessayez. Si l’aperçu normal échoue aussi, testez {keep00035} : les droits d’accès, les éléments masqués, le verrou d’un parent ou un fichier introuvable peuvent bloquer l’accès aux octets bruts.\n6. Si l’ouverture réussit mais pas l’enregistrement, traitez ce problème séparément. {keep00036} en pleine page ou {keep00037} dans l’éditeur superposé peuvent venir de {keep00013}, du stockage, des règles d’extension, de simultanéité, de destination ou de sauvegarde verrouillée.",
+    "body8": "**Verrouillage complet.** Le déverrouillage donne accès aux octets sans changer le mode {keep00014} enregistré, toujours exclu de l’éditeur. Si vous y êtes autorisé, retirez ou changez le verrouillage complet avant de rouvrir la visionneuse ; sinon, téléchargez le fichier et modifiez-le localement.",
+    "body10": "**Ce que l’interface ne diagnostique pas.** Éditeur indisponible regroupe les erreurs de récupération et d’initialisation de l’éditeur superposé. L’éditeur pleine page affiche son erreur de chargement et une commande pour réessayer. Aucun de ces messages ne prouve que le fichier est endommagé. Aucun bouton ne réinitialise le cache de l’éditeur.",
+    "body12": "## Résultat attendu",
+    "body14": "Vous ouvrez le fichier dans CodeMirror ou identifiez le blocage précis : texte non reconnu, plus de 2 Mio, verrouillage complet du fichier inchangé, accès aux octets impossible ou problème temporaire de chargement de l’éditeur.",
+    "body16": "## Guides associés",
+    "body18": "- [Modifier des fichiers texte lisibles]({keep00027})\n- [Consulter les versions après un problème d’enregistrement]({keep00028})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "date": "Dates de provenance exactes.",
+      "term": "Source désigne le code vérifié, pas une source d’importation distante."
+    },
+    "body6": {
+      "term": "Bytes désigne les octets, sans unité abrégée.",
+      "catalog": "Message exact common.error.editorUnavailable et common.error.couldNotOpenTheTextEditor."
+    },
+    "body8": {
+      "term": "Byte access désigne l’accès aux octets, sans unité abrégée."
+    },
+    "body14": {
+      "term": "Byte access désigne l’accès aux octets, sans unité abrégée."
+    }
+  }
+}

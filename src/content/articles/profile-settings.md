@@ -2,14 +2,14 @@
 {
   "articleId": "hc-profile-settings",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Changing profile details and account settings",
   "summary": "Navigate Dosya profile settings, update identity details, understand OAuth-only accounts, and know which security changes sign out devices safely.",
   "category": "account",
   "articleSlug": "profile-settings",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-verified locally against apps/web/src/pages/profile/index.tsx, apps/web/src/pages/profile/identity.tsx, apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me/name.ts, apps/api/src/pages/api/me/avatar.ts, apps/api/src/lib/access/rest-scope.ts, and apps/api/src/lib/auth-guards.ts. Production profile writes were not performed.",
+  "verification": "Source-verified locally against apps/web/src/pages/profile/index.tsx, apps/web/src/pages/profile/identity.tsx, apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me/name.ts, apps/api/src/pages/api/me/avatar.ts, apps/api/src/lib/access/rest-scope.ts, and apps/api/src/lib/auth-guards.ts. Production profile writes were not performed. The interface-language paragraph was source-checked on 2026-10-22 against apps/web/src/pages/profile/appearance.tsx, apps/web/src/components/language-field.tsx, and apps/web/src/components/language-menu.tsx.",
   "related": [
     "hc-two-factor",
     "hc-sessions",
@@ -42,7 +42,7 @@ Dosya splits account settings into dedicated profile pages. On desktop, the left
 
 <figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Dosya Identity page with the Full name field, Save button, verified email address, member-since date, and workspace count." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>The visible identity card places the saved account name above a read-only verified email and membership details. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
 
-The interface is currently English-only; there is no working preferred-language control. Account deletion lives on its own danger page and is outside an ordinary profile edit.
+Choose the interface language under **Profile → Appearance → Language**. The choice is saved on this browser. Account deletion lives on its own danger page and is outside an ordinary profile edit.
 
 ## Expected result
 

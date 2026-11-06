@@ -1,0 +1,14 @@
+# Task 8: actual Files header trailing catalog label
+
+Problem: canonical help source **all folders** is incorrectly matched to unrelated map.action.allFolders (uppercase target Todas as pastas). The actual Files header uses files.label.librarykindAllFolders in apps/web/src/pages/files.tsx:1725: EN `{libraryKind} · all folders`, BR `{libraryKind} · todas as pastas`. Existing argument-suffix produces `· all folders`, not this complete literal segment. Source/canonical catalogs must remain immutable.
+
+Implement a narrowly validated catalog annotation part `trailing-status` in apps/help/scripts/translate-help.mjs. Accept only whole templates shaped exactly `{name} · literal` in BOTH languages, same sole simple argument name, exact ASCII spaces around middle dot, nonempty complete plain literal suffix. No added prefixes, extra arguments/ICU branches/nesting, multiple separator segments, leading/trailing whitespace, line breaks including Unicode separators, arbitrary substrings, Markdown/HTML/code masquerading as a label, or mismatched variables. Preserve existing occurrence sourceValue, actual catalog key uses and sourceFile key presence, duplicate/conflicting annotations and target budget protections. Refuse unsupported shapes before writing target/draft artifacts. No generic substring replacement, no app/catalog/source changes.
+
+Plan:
+1. Read existing full catalog annotation contract, actual key in catalog/component and isolated CLI fixture helpers. Reproduce mismatch with a meaningful failing real-CLI regression first; archive RED evidence.
+2. Minimal implementation plus positive real-key lowercased target and negative shape/provenance matrix. Demonstrate each shape guard; verify original canonical source/batch and failed assembly target/draft outputs remain unchanged.
+3. Focused green then both affected translator tests combined using one worker/60000ms per test (host currently busy). Full Help npm test required by applied TDD skill; report all failures by name. No concurrent builds/tests in same dist/fixture directory. Keep test fixture cleanup reliable.
+4. Provide report with exact diff/files, red/green/full logs. Do not commit or touch glossary/content/proof/globalqueue. Root independent code review/fix loop before acceptance; later agent reviewer if needed.
+5. Root will resume held search-folder-and-type18 assembly using part trailing-status tokens keep00024/29/31, then genuine sourceblind/full bilingual review. No invented native sign-off or publication.
+
+Allowed files: apps/help/scripts/translate-help.mjs; apps/help/test/translate-help-portuguese.test.ts (or directly relevant existing translator fixture tests only if required); task8 report/evidence. Worktree /Users/firatkaya/Desktop/Projects/dosya.dev/.worktrees/help-portuguese, HEAD a7cf99b60. Protected source/catalog snapshots3948/original207 terms all verified unchanged this turn. Existing full-workspace draft task remains active.

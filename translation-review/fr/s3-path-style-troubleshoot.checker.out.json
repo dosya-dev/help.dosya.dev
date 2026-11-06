@@ -1,0 +1,29 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Corrigez les erreurs de point de terminaison et d’adressage S3",
+    "summary": "Gardez l’ID de l’espace de travail dans le chemin sous /s3, corrigez les réglages d’hôte virtuel par défaut et retestez sans risque avec un identifiant S3 autorisé.",
+    "verification": "Vérification locale le 2026-10-14 du guide « Corrigez les erreurs de point de terminaison et d’adressage S3 » sur l’implémentation publiée : `⟦A⟧`, `⟦B⟧`, `⟦C⟧`, `⟦D⟧`. La version de production reste desservie par `⟦E⟧` et les gestionnaires API associés. Aucun comportement non publié n’est décrit.",
+    "keyword0": "s3 dépannage adressage par chemin",
+    "keyword1": "opérations des clients compatibles S3",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration de stockage cloud",
+    "alt7": "Processus en quatre étapes pour corriger les erreurs de point de terminaison et d’adressage S3 : vérifier et garder /s3 et l’ID d’espace de travail dans le chemin. Remplacer le point de terminaison AWS ou l’hôte API seul par https://api.dosya.dev/s3. Activer l’adressage par chemin dans le client et garder le compartiment dans le chemin. Retenter un listage peu profond, relever le statut et le code d’erreur S3 exacts.",
+    "alt8": "Référence pour corriger les erreurs de point de terminaison et d’adressage S3 : présentation de l’accès dosya compatible S3.",
+    "body0": "dosya est accessible à ⟦F⟧. Les clients doivent garder le compartiment de l’espace de travail dans le chemin de l’URL. Le mode hôte virtuel change l’hôte et omet le segment de compartiment attendu par la route de la passerelle.",
+    "body2": "⟦V⟧⟦W⟧⟦X⟧⟦Y⟧⟦Z⟧⟦AA⟧⟦AB⟧⟦AC⟧Ce schéma décrit le processus de dépannage du point de terminaison et de l’adressage S3 : « Vérifiez /s3 et l’ID d’espace de travail dans le chemin. Gardez ces deux segments. », puis « Remplacez le point de terminaison AWS ou l’hôte API seul par ⟦AS⟧. », « Activez l’adressage par chemin dans le client et gardez le compartiment dans le chemin. » et enfin « Retentez un listage peu profond et relevez le statut et le code d’erreur S3 exacts. ». ⟦AD⟧Ouvrir la capture en taille réelle⟦AE⟧.⟦AF⟧⟦AG⟧",
+    "body4": "## Avant de commencer",
+    "body6": "Gardez le secret S3 hors des captures et journaux. Avant de modifier les paramètres réseau, vérifiez que la clé API parente autorise S3 et n’a pas expiré.",
+    "body8": "Pour le module S3 de rclone, la configuration publiée qui fonctionne utilise ⟦G⟧, ⟦H⟧, ⟦I⟧ et ⟦J⟧. Le seuil testé pour les importations volumineuses est ⟦K⟧.",
+    "body10": "## Étapes",
+    "body12": "1. Inspectez l’URL de la requête refusée et vérifiez qu’elle utilise le chemin ⟦L⟧ sur l’hôte ⟦M⟧.\n2. Remplacez tout point de terminaison AWS par défaut ou la valeur ⟦N⟧ seule par ⟦O⟧.\n3. Activez l’option d’adressage par chemin du client, nommée ⟦P⟧, ⟦Q⟧ ou ⟦R⟧ selon l’outil.\n4. Choisissez la région ⟦S⟧ et donnez au compartiment l’ID littéral de l’espace de travail dosya.\n5. Retentez une requête ⟦T⟧ sur le compartiment ou un listage peu profond. Si seul rclone renvoie **SignatureDoesNotMatch**, définissez ⟦U⟧ pour ne pas signer un en-tête réécrit en amont.\n6. Vérifiez que la requête réussie atteint le bon compartiment, puis exécutez une opération sur un objet dans le périmètre autorisé et inspectez sa clé exacte.",
+    "body14": "⟦AH⟧⟦AI⟧⟦AJ⟧⟦AK⟧⟦AL⟧Référence pour corriger les erreurs de point de terminaison et d’adressage S3 : présentation de l’accès dosya compatible S3. ⟦AM⟧Ouvrir la capture en taille réelle⟦AN⟧.⟦AO⟧⟦AP⟧",
+    "body16": "## Résultat attendu",
+    "body18": "Le client envoie et signe le chemin réel de la passerelle. dosya interprète l’espace de travail comme le compartiment et la requête atteint le routage S3, pas une autre route API ni un hôte virtuel.",
+    "body20": "Si l’authentification échoue encore, distinguez **InvalidAccessKeyId** de **SignatureDoesNotMatch**. Le premier exige un identifiant d’accès en cours de validité. Le second exige de vérifier le secret, le chemin de base, les en-têtes signés, l’horloge et la canonicalisation du client.",
+    "body22": "## Guides associés",
+    "body24": "- [Connectez un client S3](⟦AQ⟧)\n- [Restreignez les droits S3](⟦AR⟧)"
+  },
+  "terms": [],
+  "notes": {}
+}

@@ -1,0 +1,47 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Vérifier les signatures des webhooks dosya",
+    "summary": "Validez l’horodatage et le HMAC de X-Dosya-Signature avec le corps brut intact, refusez les requêtes rejouées et renouvelez les secrets exposés sans risque.",
+    "verification": "Sources examinées le 2026-10-14. Format de l’en-tête, entrée HMAC, sortie SHA-256, affichage unique du secret, envoi du corps brut et rotation vérifiés dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}. Preuves du dépôt local uniquement. Aucune requête de production.",
+    "keyword0": "en-tête X-Dosya-Signature",
+    "keyword1": "vérifier une signature de webhook",
+    "keyword2": "HMAC SHA-256 de webhook",
+    "keyword3": "secret de signature de webhook",
+    "keyword4": "protection contre le rejeu des webhooks",
+    "alt8": "Vérification d’un webhook dosya : conserver son corps, contrôler l’horodatage, calculer HMAC-SHA256, puis seulement analyser l’événement.",
+    "alt9": "Page de configuration dosya pour Zapier, distincte du secret de signature d’un point de terminaison webhook personnalisé.",
+    "body0": "Vérifiez chaque webhook avant d’analyser son JSON ou de lancer un traitement. dosya signe le corps exact avec le secret {keep00009} du point de terminaison et envoie le résultat dans {keep00010}. Une signature valide prouve la possession du secret. Elle ne remplace pas les contrôles d’autorisation nécessaires à la tâche en aval.",
+    "body2": "## Règles de signature",
+    "body4": "L’en-tête a exactement cette forme :\n{keep00007}",
+    "body6": "Calculez {keep00011} et comparez l’empreinte de 32 octets à {keep00012} en temps constant. {keep00013} désigne les octets intacts de l’entité HTTP. Analyser puis sérialiser à nouveau le JSON, changer les espaces, normaliser Unicode ou convertir les fins de ligne produit une autre empreinte.",
+    "body8": "Utilisez {keep00014} contre le rejeu. La référence API de dosya recommande de rejeter toute signature dont l’horodatage s’écarte de plus de **300 secondes** de l’heure actuelle du récepteur. Synchronisez ses horloges et contrôlez l’horodatage avant la mise en file. Ce contrôle des cinq minutes relève du récepteur ; dosya ne sait pas si votre application l’a appliqué.",
+    "body10": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Capturez d’abord les octets, rejetez les horodatages trop anciens, comparez les empreintes de longueur fixe et n’analysez le JSON qu’après authentification réussie. {keep00034}Voir la capture en taille réelle{keep00035}.{keep00036}{keep00037}",
+    "body12": "## Étapes",
+    "body14": "Configurez la route pour fournir un {keep00015} contenant le corps d’origine. Le middleware JSON du framework le consomme ou le transforme souvent. Traitez donc le corps brut sur cette route avant tout analyseur JSON global.\n{keep00008}",
+    "body16": "Passez un {keep00016} comme {keep00017}, pas un objet déjà analysé. Une fois que la fonction renvoie {keep00018}, analysez le JSON, exigez les champs attendus de premier niveau {keep00019}, {keep00020}, {keep00021}, {keep00022} et {keep00023}, puis enregistrez l’ID d’événement avec une contrainte d’unicité pour la déduplication. Renvoyez 2xx après cette acceptation durable. dosya retente l’envoi en cas de réponse hors 2xx ou de délai dépassé : même un récepteur qui authentifie correctement peut revoir le même événement.",
+    "body18": "## Testez les cas valides et invalides",
+    "body20": "1. Ouvrez [Intégrations → Webhooks]({keep00047}) pour un point de terminaison contrôlé et sélectionnez {keep00051}.\n2. Vérifiez que le récepteur accepte la requête signée et enregistre {keep00024}, {keep00025}, le type d’événement et l’horodatage. Ne journalisez ni signature ni secret.\n3. Dans un test local, modifiez un octet du corps capturé sans changer l’en-tête. La vérification doit refuser la requête avant de traiter le JSON.\n4. Testez un autre secret, un en-tête absent, de l’hexadécimal mal formé et un horodatage situé 301 secondes hors de la fenêtre admise. Aucun cas ne doit mettre du travail en file.\n5. Renvoyez l’événement valide et prouvez que la contrainte d’unicité de l’ID empêche de répéter une action en aval.",
+    "body22": "Le badge {keep00052} dans dosya signifie que le point de terminaison a renvoyé 2xx. Il ne prouve pas la vérification de signature. Gardez un test côté récepteur couvrant les cas valides et invalides comme preuve décisive.",
+    "body24": "## Diagnostiquez les signatures non concordantes",
+    "body26": "| Symptôme | Correction |\n| --- | --- |\n| Tous les envois échouent après déploiement | Vérifiez que la route reçoit les octets avant le middleware JSON ou de formulaire et utilise le secret de ce point de terminaison précis. |\n| Seuls les messages non ASCII ou mis en forme échouent | Retirez décodage texte et nouvelle sérialisation de l’entrée HMAC. Hachez les octets reçus. |\n| Des requêtes valides sont jugées trop anciennes | Synchronisez l’horloge du récepteur et comparez les secondes Unix, pas les millisecondes. |\n| D’anciennes requêtes capturées sont encore acceptées | Ajoutez la fenêtre de 300 secondes et conservez les ID d’événement. |\n| Les échecs ont commencé juste après {keep00053} | Installez le nouveau secret révélé. L’ancien cesse aussitôt de valider les nouveaux envois. |",
+    "body28": "Le secret n’apparaît dans {keep00054} qu’à la création ou au renouvellement. Si vous le perdez, utilisez {keep00055} : l’ancien cesse de fonctionner sans période de chevauchement. La route de rotation autorise 10 appels par utilisateur et par heure, et renvoie la nouvelle valeur une seule fois. Si le secret apparaît dans un dépôt de code source, des journaux, captures ou un chat, renouvelez-le au lieu de retirer seulement la copie exposée.",
+    "body30": "{keep00038}{keep00039}{keep00040}{keep00041}{keep00042}Le secret du point de terminaison personnalisé se révèle dans {keep00056}. Une clé API Zapier est un autre identifiant : ne l’utilisez pas pour vérifier le HMAC. {keep00043}Voir la capture en taille réelle{keep00044}.{keep00045}{keep00046}",
+    "body32": "## Résultat attendu",
+    "body34": "Une requête récente, intacte et signée avec le secret enregistré du point de terminaison est acceptée. Les requêtes sans en-tête de signature, mal formées, anciennes, altérées ou mal signées sont rejetées avant toute modification d’état. Un événement valide répété est acquitté sans répéter son effet métier.",
+    "body36": "## Guides associés",
+    "body38": "- [Créer et tester le point de terminaison]({keep00048})\n- [Examiner l’état des envois et les reprises]({keep00049})\n- [Renouveler un secret de signature]({keep00050})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "32-byte est rendu par 32 octets dans la prose, sans symbole (o) superflu."
+    },
+    "body8": {
+      "term": "Away exprime la distance temporelle entre l’horodatage et l’heure du récepteur, pas le statut de chat Absent."
+    },
+    "body20": {
+      "term": "One byte est rendu par un octet sans symbole (o). Duplicate est ici la répétition d’une action en aval, pas un fichier doublon."
+    }
+  }
+}

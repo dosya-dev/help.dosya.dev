@@ -2,14 +2,14 @@
 {
   "articleId": "hc-s3-permissions",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Restrict S3 credentials and verify access",
   "summary": "Limit an S3 credential by permission, protocol, workspace, folder, address, hours and usage, then prove allowed and denied object operations.",
   "category": "developers",
   "articleSlug": "s3-permissions",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14. Verified API-key controls, S3 credential creation, role gates, anchors, scope errors, endpoint settings and request limits in apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/pages/integrations/s3.tsx; apps/web/src/lib/integrations.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/s3/[...path].ts; apps/api/src/lib/s3/auth.ts; apps/api/src/lib/s3/operations/list-objects.ts; apps/api/src/lib/s3/operations/get-object.ts; apps/api/src/lib/s3/operations/put-object.ts; apps/api/src/lib/s3/operations/delete-object.ts; and apps/api/src/lib/s3/operations/scope.upload-cannot-read.unit.test.ts. Local repository evidence only; no production request was made.",
+  "verification": "Source-reviewed on 2026-10-14. Verified API-key controls, S3 credential creation, role gates, anchors, scope errors, endpoint settings and request limits in apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/pages/integrations/s3.tsx; apps/web/src/lib/integrations.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/s3/[...path].ts; apps/api/src/lib/s3/auth.ts; apps/api/src/lib/s3/operations/list-objects.ts; apps/api/src/lib/s3/operations/get-object.ts; apps/api/src/lib/s3/operations/put-object.ts; apps/api/src/lib/s3/operations/delete-object.ts; and apps/api/src/lib/s3/operations/scope.upload-cannot-read.unit.test.ts. Local repository evidence only; no production request was made. Narrow source correction checked 2026-10-22 against apps/api/src/pages/s3/[...path].ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/usage/enforce.ts, and apps/api/src/pages/s3/[...path].byte-metering.unit.test.ts: distinguish XML usage refusals from separate JSON request throttles, correct the gateway check order, and make retry guidance depend on the refusal reason. Existing full-article review date and captures retain their original scope. No remote request was run.",
   "related": [
     "hc-s3-connect",
     "hc-api-key-scopes",
@@ -92,7 +92,7 @@ Then issue a harmless request that should fail: list with an upload-only key, up
 
 The workspace role must include **Use the S3 gateway**. Object listing also needs file-page access, downloading needs `download_files`, uploading needs `upload_files`, and automatically creating missing path folders needs `create_folders`. Relevant refusals include `This role is not permitted to use the S3 gateway`, `This role cannot list files`, `Download not allowed`, `Upload not allowed`, and `Creating folders is not allowed`.
 
-Requests are additionally limited to 600 per minute per user and 1,200 per minute per IP before any narrower key or role request limit. A usage refusal returns `SlowDown` with HTTP 429 and `Retry-After`; reduce concurrency and wait instead of replacing a valid credential.
+Separate request throttles allow 600 requests per minute per user and 1,200 per minute per IP. The gateway checks explicit key and role request-usage limits before those throttles. A key or role usage refusal returns HTTP `429` with XML `SlowDown` and `Retry-After`. The separate request throttles return HTTP `429` with JSON `{"ok":false,"error":"Too many requests"}` and `Retry-After`. Read the response reason and honor `Retry-After`; reduce concurrency for a concurrency refusal. Waiting or replacing a valid credential does not replenish an exhausted byte allowance.
 
 ## Expiry, anchors, and revocation
 

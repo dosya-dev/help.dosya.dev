@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Zugriff vor dem Verschieben in eingeschränkte Ordner prüfen",
+    "changed": true,
+    "why": "Ergänzt den Artikel beim substantivierten Verb."
+  },
+  "summary": {
+    "text": "Prüfen Sie bei blockierten Dateiverschiebungen Upload-Berechtigung, Ordnerbeschränkung, Zielsichtbarkeit, Sperren, Sicherungsschutz und Namenskonflikte.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 anhand von apps/api/src/pages/api/files/[id]/move.ts, apps/api/src/lib/repo/file-move.ts und apps/web/src/pages/files.tsx geprüft. Produktive Berechtigungen wurden nicht verändert.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Datei verschieben eingeschränktes Ziel",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Dateien sicher verschieben und kopieren",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Zielauswahl öffnen, Rollen- und Zugriffsregeln prüfen, Verschieben in ein erlaubtes Ziel versuchen und die Liste neu laden.",
+    "changed": true,
+    "why": "Benennt den auszuführenden Versuch statt eines Ziels als Handlung."
+  },
+  "alt8": {
+    "text": "Englische Zielauswahl Move to folder mit Root, Projects, Brand assets, Client contracts, Cancel und Move.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein Zielordner kann in der Auswahl erscheinen und trotzdem die letzte Berechtigungsprüfung des Servers nicht bestehen. Prüfen Sie die genaue Ursache, bevor Sie umfassenderen Workspace-Zugriff anfordern.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/file-move-restricted-destination-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/file-move-restricted-destination-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Zielauswahl öffnen, Rollen- und Zugriffsregeln prüfen, Verschieben in ein erlaubtes Ziel versuchen und die Liste neu laden.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Darstellung zeigt die Berechtigungsprüfung vor dem Verschieben in einen eingeschränkten Zielbereich. <a href=\"/screenshots/file-move-restricted-destination-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Benennt auch im eingebetteten Alternativtext den Verschiebeversuch konkret."
+  },
+  "body4": {
+    "text": "**Nötige Berechtigung.** Zum Verschieben von Dateien benötigen Sie `upload_files`. Ohne diese Berechtigung blendet das Web **Verschieben …** normalerweise aus. Eine direkte Anfrage kann `You don't have permission to move files` melden.",
+    "changed": true,
+    "why": "Verwendet den festgelegten Begriff Berechtigung und formuliert die Anforderung natürlich."
+  },
+  "body6": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. Prüfen Sie, dass die Quelle sichtbar und entsperrt ist. Eine eigene Dateisperre meldet `This file is locked and cannot be moved`, eine übergeordnete Ordnersperre `This file is inside a locked folder. Unlock the folder to move it.`\n2. Öffnen Sie **Verschieben …** und wählen Sie ein Ziel im selben Workspace. Sichtbarkeit in der Auswahl ist keine endgültige Berechtigung.\n3. Bei Ordnerbeschränkung müssen Quelle und Ziel im zugewiesenen Unterbaum liegen. Die API kann `This file is outside the folder you're confined to` oder `You cannot move a file outside the folder you're confined to` melden.\n4. Prüfen Sie, ob das Ziel noch existiert, sichtbar und entsperrt ist. Genaue API-Antworten sind unter anderem `Target folder not found` und `Target folder is locked`.\n5. Prüfen Sie das Ziel auf gleiche Dateinamen. Ein Konflikt meldet `A file with this name already exists in the target folder`. dosya überschreibt nicht.\n6. Versuchen Sie, die Datei in ein erlaubtes Ziel zu verschieben. Prüfen Sie danach dieselbe Datei-ID dort und ihr Verschwinden aus dem Quellordner.",
+    "changed": true,
+    "why": "Ergänzt den Gegenstand der Konfliktprüfung und die erneut auszuführende Aktion."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/move-file-picker-2026-10-12.webp\"><img src=\"/screenshots/move-file-picker-2026-10-12.webp\" alt=\"Englische Zielauswahl Move to folder mit Root, Projects, Brand assets, Client contracts, Cancel und Move.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Der Screenshot zeigt mögliche Zielordner. Die API prüft nach der Auswahl weiter Ordnerbeschränkung, Sichtbarkeit und Sperren. <a href=\"/screenshots/move-file-picker-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "**Geschützte Sicherungsordner.** Eine aktive WordPress-Sicherung darf während ihres Schutzes weder Quelle noch Ziel einer Verschiebung sein. Nutzen Sie einen normalen Workspace-Ordner oder den vorgesehenen Lebenszyklus der Sicherung, statt den Schutz zu umgehen.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "**Was Ablehnung ändert.** Eine abgelehnte Verschiebung lässt Ordnerreferenz, Bytes, Versionen und Speicherzuweisung unverändert. Das Web meldet **Verschieben nicht möglich. — Die Datei ließ sich nicht verschieben.** Prüfen Sie daher Rolle, Ordnerbeschränkung, Sperren, Ziel und Namenskonflikte auch ohne genaue API-Meldung.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**Support einschalten.** Nennen Sie Datei-ID, Quellordner-ID, gewünschte Ziel-ID, aktiven Workspace und möglichst die genaue API-Antwort. Geben Sie keine Sperrzugangsdaten oder geheimen Wiederherstellungsdaten weiter.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Die Datei steht mit ihrer bisherigen ID im erlaubten Ziel. Der alte Ordner listet sie nicht mehr. Eine abgelehnte Anfrage erzeugt keine Teilkopie und belässt die Datei im ursprünglichen Pfad.",
+    "changed": true,
+    "why": "Bezieht das Ergebnis auf die unveränderte Datei statt auf eine Berechtigung des Zielordners als Akteur."
+  },
+  "body22": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [Verschiebeberechtigungen und Dateipfade prüfen](/files/move-and-rename)\n- [Nur für ein zweites Objekt Kopieren nutzen](/files/copy-file)\n",
+    "changed": false,
+    "why": ""
+  }
+}

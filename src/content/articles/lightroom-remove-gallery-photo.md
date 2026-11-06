@@ -2,14 +2,14 @@
 {
   "articleId": "hc-lightroom-remove-gallery-photo",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Remove a photo from a Lightroom gallery",
   "summary": "Remove a published photo, choose whether its file stays or enters recoverable Trash, and verify clients can no longer see that gallery item.",
   "category": "integrations",
   "articleSlug": "lightroom-remove-gallery-photo",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/lightroom/dosya.lrdevplugin/DosyaPublishServiceProvider.lua, apps/lightroom/dosya.lrdevplugin/DosyaGallery.lua, apps/lightroom/tests/delete_sort_test.lua, and apps/api/src/pages/api/galleries/[id]/items/remove.ts. No Lightroom or production gallery was changed.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/lightroom/dosya.lrdevplugin/DosyaPublishServiceProvider.lua, apps/lightroom/dosya.lrdevplugin/DosyaGallery.lua, apps/lightroom/tests/delete_sort_test.lua, and apps/api/src/pages/api/galleries/[id]/items/remove.ts. No Lightroom or production gallery was changed. Narrow source check on 2026-10-23: apps/web/src/components/files-sidebar.tsx uses common.label.deleted for the recoverable cloud-file filter. Corrected only the quoted owner-side control from Trash to Deleted; generic trash behavior and English Lightroom plug-in controls are unchanged. No production mutation was performed.",
   "related": [
     "hc-lightroom-publish-gallery",
     "hc-lightroom-edit-gallery-options"
@@ -34,7 +34,7 @@ Removing a photo from a published collection first unregisters it from the clien
 3. Select the intended published photo and remove it from this collection. Lightroom places the removal in its pending publish state.
 4. Choose **Publish** on the collection. If gallery-item removal fails with an error other than not found, the plug-in keeps the removal pending instead of claiming success.
 5. Open the gallery link in a signed-out browser and confirm the photo is absent. Existing selections for that gallery item are also removed when the server unregisters it.
-6. Check Dosya **Files** or **Trash** according to the saved setting. A Trash failure can still leave the photo hidden from clients and produces a warning that its file stayed in the gallery folder.
+6. Check Dosya **Files** or **Deleted** according to the saved setting. A Trash failure can still leave the photo hidden from clients and produces a warning that its file stayed in the gallery folder.
 
 The gallery-removal request accepts at most 1,000 file IDs at once. The plug-in confirms each successful Lightroom removal before trying optional Trash moves, which prevents a failed Trash request from re-registering the photo on the next publish.
 

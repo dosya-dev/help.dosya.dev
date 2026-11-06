@@ -1,0 +1,38 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Source factual accuracy; German preserves English pending coordinated correction.",
+  "entries": [
+    {
+      "keys": [
+        "body28"
+      ],
+      "sourceClaim": "Your correction remains in the field. That means the request did not succeed.",
+      "currentImplementation": "PUT commits repo.comments.update before returning its response. The preview edit handler leaves edit mode only after editComment resolves. A lost response or failure after the committed update can retain edit text despite a successful mutation. Retained text alone does not prove the save did not happen. The reload hook catches its own list-fetch failures, so a refresh failure alone is not claimed to retain edit mode.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/comments/[id].ts",
+          "lines": [
+            166,
+            189
+          ]
+        },
+        {
+          "file": "apps/web/src/components/comments/comments-panel.tsx",
+          "lines": [
+            114,
+            122
+          ]
+        },
+        {
+          "file": "apps/web/src/components/comments/use-file-comments.ts",
+          "lines": [
+            37,
+            47
+          ]
+        }
+      ],
+      "resolution": "Qualify the English and affected locales together before publication: distinguish an explicit refusal from an uncertain update response, and refresh the thread to inspect stored text before resubmission. Review the unchanged-state wording in comments-correct-own-comment body14 for the same response-loss case. Do not silently correct only German or treat fidelity acceptance as source-accuracy approval."
+    }
+  ]
+}

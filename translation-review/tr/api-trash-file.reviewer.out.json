@@ -1,0 +1,97 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "REST API veri değişikliği güvenliği",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "API ile dosyayı çöp kutusuna taşıyın",
+    "summary": "trash_only ile tekrarlandığında da dosyayı yalnız çöpe taşıyın. Silinmişler listesinde doğrulayın. Tüm sürümleri kalıcı silen ikinci yalın DELETE isteğinden kaçının.",
+    "verification": "2026-10-15 tarihinde apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/files/delete-mode.ts, apps/api/src/pages/api/files/index.ts ve apps/api/src/lib/access/rest-scope.ts üzerinden yerel inceleme yapıldı. Üretim verisi silinmedi.",
+    "keyword0": "API dosya çöpe taşıma",
+    "alt7": "Dört panelde mevcut hedef okunur. Geri alınabilir silme gönderilir. Güvenli yanıt kabul edilir. Aynı kimlik silinmiş öğeler arasında bulunur.",
+    "alt8": "API ile dosyayı çöp kutusuna taşımak için API ve SDK başlangıç noktalarını sunan dosya.dev geliştirici genel bakışı.",
+    "body0": "Otomasyon geri alınabilir silme istiyorsa `DELETE /api/files/:id?trash_only=1` kullanın. Bu koruma tekrar gönderimi zararsız yapar. Yalın DELETE duruma bağlıdır: mevcut dosyayı çöpe taşır. Zaten çöpteki dosyayı kalıcı olarak siler.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" alt=\"Dört panelde mevcut hedef okunur. Geri alınabilir silme gönderilir. Güvenli yanıt kabul edilir. Aynı kimlik silinmiş öğeler arasında bulunur.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema mevcut hedefi okumayı, geri alınabilir silme göndermeyi, güvenli yanıtı kabul etmeyi ve aynı kimliği silinmiş öğeler arasında bulmayı gösterir. <a class=\"workflow-map-full\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Başlamadan önce",
+    "body6": "- Tam erişimli API anahtarı kullanın. Çalışma alanı rolü kendi dosyalarınız için `delete_own_files`, başkalarının dosyaları için `delete_any_file` gerektirir.\n- Silmeden önce dosya kimliğini, adını, sürüm sayısını ve mevcut üst klasörü kaydedin.\n- Silinmiş öğeler kalıcı silinene kadar depolama alanı kullanır. Kalıcı silme geri alınamaz.",
+    "body8": "## Adımlar",
+    "body10": "1. Hedef üstverisini okuyun. Kimliğin hedef çalışma alanına ait olduğunu doğrulayın. İş bunu açıkça ele almıyorsa zaten silinmiş dosyada durun.\n2. Taşıyıcı anahtarla `DELETE /api/files/file_id?trash_only=1` gönderin. İsteğe `permanent=1` eklemeyin. İki bayrak birleştirilmemelidir.\n3. İlk çöpe taşıma için `{ \"ok\": true, \"permanent\": false }` kabul edin. Tekrarlanan güvenli istek `{ \"ok\": true, \"already_trashed\": true }` döndürebilir.\n4. `GET /api/files?deleted=1` sorgulayıp aynı kimliği bulun. Filtre ve sayfalama da öğeyi gizleyebilir. Yalnız normal listede olmaması yeterli kanıt değildir.\n5. Çöpe taşıma yanıtını iş kaydıyla saklayın. Genel tekrar denemesi olarak ikinci yalın DELETE göndermeyin. Sunucu çöpte olmasını kalıcı silme izni sayar.\n6. Kalıcı kaldırma açıkça onaylandıysa `DELETE /api/files/file_id?permanent=1` gönderin. Silinmişler listesinden kaybolduğunu doğrulayın. İşlemi ve tüm sürümleri geri alınamaz kabul edin.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"API ile dosyayı çöp kutusuna taşımak için API ve SDK başlangıç noktalarını sunan dosya.dev geliştirici genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Geliştirici genel bakışı “API ile dosyayı çöp kutusuna taşıyın” rehberinin API ve SDK başlangıç noktalarını sunar. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body14": "## Beklenen sonuç",
+    "body16": "Güvenli istek mevcut dosyayı silinmiş öğeler arasına taşır. Tekrarlanırsa kalıcı silmek yerine `already_trashed` bildirir. Depolama kullanımı yalnız ayrıca istenen kalıcı silmeden sonra düşer.",
+    "body18": "## Sorun giderme",
+    "body20": "**Dosya silinmişler listesinde yok.** Tekrar denemeden sayfalamayı, çalışma alanını ve yanıt durumunu kontrol edin.",
+    "body22": "**İstek 403 döndürüyor.** Anahtarın tam kapsamını, dosya sahipliği iznini ve kilit kurallarını doğrulayın.",
+    "body24": "**Yalın DELETE yanıtı kayboldu.** Yeni çağrıdan önce normal ve silinmişler listelerini inceleyin. Zaten çöpte olabilecek öğede yalın isteği asla tekrarlamayın.",
+    "body26": "## İlgili rehberler",
+    "body28": "- [Klasör işlemlerini kullanma](/developers/api-folder-operations)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [
+    {
+      "en": "mutation (API)",
+      "tr": "veri değişikliği",
+      "pos": "noun",
+      "where": "API operation that changes stored state",
+      "rejected": []
+    },
+    {
+      "en": "postcondition",
+      "tr": "beklenen son durum",
+      "pos": "noun",
+      "where": "state that must be verified after an API write",
+      "rejected": []
+    },
+    {
+      "en": "idempotency key",
+      "tr": "tekrarlı istek anahtarı",
+      "pos": "noun",
+      "where": "request identity used to prevent applying the same operation more than once",
+      "rejected": []
+    },
+    {
+      "en": "bookmark (D1)",
+      "tr": "sıralama yer imi",
+      "pos": "noun",
+      "where": "D1 read-after-write ordering token; distinct from book reader bookmark",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "title": {
+      "free": "Deleted items burada silinmiş öğelerin kavramsal durumudur. Kaynak gövdede bold UI etiketi yoktur; çöp kutusu sabit ürün terimiyle anlatıldı."
+    },
+    "summary": {
+      "term": "Çöpe taşıma çöp kutusu işlemini, kalıcı silme geri alınamazlığı korur."
+    },
+    "keyword0": {
+      "term": "Çöpe taşıma çöp kutusu işleminin arama kısaltmasıdır."
+    },
+    "alt7": {
+      "term": "Live silinmemiş mevcut dosyadır."
+    },
+    "alt8": {
+      "term": "Entry point API/SDK başlangıç noktasıdır."
+    },
+    "body0": {
+      "term": "Live silinmemiş mevcut dosyadır."
+    },
+    "body2": {
+      "term": "Live silinmemiş mevcut dosyadır."
+    },
+    "body10": {
+      "term": "İzni çekimli biçimi korunur. Çöpe taşıma çöp kutusu işlemidir. Tekrar deneme aynı anlamı korur."
+    },
+    "body12": {
+      "term": "Entry point API/SDK başlangıç noktasıdır."
+    },
+    "body16": {
+      "term": "Depolama kullanımı kota tüketimidir. Live silinmemiş mevcut dosyadır."
+    },
+    "body22": {
+      "term": "İznini çekimli biçimi ve tam kapsam işlem izni korunur."
+    },
+    "body24": {
+      "term": "Tekrarlamayın retry olumsuzluğunu korur. Never asla tekrarlamamak demektir, süresiz seçenek değildir."
+    }
+  }
+}

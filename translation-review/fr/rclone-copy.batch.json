@@ -1,0 +1,451 @@
+{
+  "target": "fr",
+  "mode": "help",
+  "screen": "Complete help article flow: Copying files with rclone over WebDAV. Set up rclone WebDAV with a workspace API key, preview a sample copy, verify the uploaded files, and understand root paths and replacement limits.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Copying files with rclone over WebDAV",
+      "context": "HELP MODE: Plain-text title metadata of the integrations guide; no Markdown formatting. Article flow: Copying files with rclone over WebDAV. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Set up rclone WebDAV with a workspace API key, preview a sample copy, verify the uploaded files, and understand root paths and replacement limits.",
+      "context": "HELP MODE: Plain-text summary metadata of the integrations guide; no Markdown formatting. Article flow: Copying files with rclone over WebDAV. Preserve every limit, condition, permission and consequence.",
+      "max": 190
+    },
+    {
+      "key": "verification",
+      "source": "Source-reviewed 2026-10-14: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}. Official external references: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/{keep00014}. Preserved 2026-10-11 verification: official rclone 1.75.2 macOS ARM64 checksum and native configuration, HTTPS isolated current-source fixture, six root collections, actual 56-byte upload plus remote-only-file preservation, separate download matching source bytes and dry-run zero exit/no mutation. Screenshots retain that sample. Added source-reviewed limits/replacement rules; sync deletion and production remain unverified. Review correction: per-GET usage-slot acquisition checked in {keep00015}; parallel files versus per-file range streams checked against https://rclone.org/docs/#multi-thread-streams-int and #multi-thread-cutoff-sizesuffix. Serial-download command flag parsing and content verified on a temporary local fixture, not a production remote.",
+      "context": "HELP MODE: Plain-text verification metadata of the integrations guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 2058
+    },
+    {
+      "key": "keyword0",
+      "source": "rclone WebDAV setup",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "rclone copy",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "Dosya remote",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "WebDAV API key",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "keyword4",
+      "source": "All collection",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "keyword5",
+      "source": "dry run",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "keyword6",
+      "source": "cloud storage upload",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Copying files with rclone over WebDAV.",
+      "max": 80
+    },
+    {
+      "key": "alt10",
+      "source": "The sample rclone API-key form with WebDAV as its selected protocol and the rclone help samples workspace pinned.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 147
+    },
+    {
+      "key": "alt11",
+      "source": "The sample workspace's WebDAV integration page with its complete mount address and account-email/API-key credentials.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 153
+    },
+    {
+      "key": "alt12",
+      "source": "Actual Terminal output showing the WebDAV remote with rclone's credential redaction and the six Dosya root collections.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 155
+    },
+    {
+      "key": "alt13",
+      "source": "Native rclone dry-run output explicitly saying the 56-byte sample copy was skipped because dry-run is set.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 138
+    },
+    {
+      "key": "alt14",
+      "source": "Actual rclone copy completing with exit zero and listing both the uploaded sample and an existing remote-only file.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 150
+    },
+    {
+      "key": "alt15",
+      "source": "Dosya Files inside rclone-checks with the 56-byte uploaded sample and the preserved existing-remote-only.txt file.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 149
+    },
+    {
+      "key": "alt16",
+      "source": "Actual rclone download from the workspace test folder into sample-download, completing two transfers with exit zero.",
+      "context": "HELP MODE: Screenshot alternative text for Copying files with rclone over WebDAV. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 151
+    },
+    {
+      "key": "body0",
+      "source": "Create an rclone remote with **WebDAV**, your workspace's copied HTTPS address, your account email and an API key. For an ordinary workspace connection, send your first sample to {keep00155} or a folder beneath it. Preview with {keep00021}, run {keep00022}, then check the destination and a separate downloaded copy.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 400
+    },
+    {
+      "key": "body2",
+      "source": "## Before you start",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body4",
+      "source": "- Install rclone for your operating system from the [official downloads page]({keep00139}) and confirm that {keep00023} runs in your terminal. This walkthrough was checked with version 1.75.2 on macOS; prompts can vary between versions.\n- Sign in to Dosya and select the intended workspace. Your role must allow WebDAV and the operations you plan to use.\n- Prepare a local folder named {keep00024} containing one harmless, nonempty, uniquely named sample. Keep the original. Run the commands from the directory that contains this folder, or substitute your actual source path.\n- Choose a separate test destination. This guide uses an existing workspace folder named {keep00025}; create it in {keep00156} if needed.\n- This workflow reaches ordinary workspace files. Vault has its own workflow.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1068
+    },
+    {
+      "key": "body6",
+      "source": "## Steps: prepare the key and address",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body8",
+      "source": "1. **Create a dedicated key in Profile → API keys.** Give it a recognizable label, such as **rclone on this Mac**. Choose {keep00157} for the upload walkthrough. That permission also allows moving and deleting within your account's allowed reach. **Read only** is sufficient for listing and downloading; {keep00158} cannot browse folders.\n2. **Limit its reach.** Open {keep00159}, choose {keep00160} under {keep00161}, check **WebDAV** and select the intended {keep00162}. Review any other limits before generating the key.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 734
+    },
+    {
+      "key": "body10",
+      "source": "{keep00062}\n  {keep00063}{keep00064}{keep00065}\n  {keep00066}For this WebDAV remote, select {keep00067}WebDAV{keep00068} and the intended workspace. Permission, protocol and workspace restrictions are separate settings. {keep00069}Open full-size screenshot{keep00070}.{keep00071}\n{keep00072}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 821
+    },
+    {
+      "key": "body12",
+      "source": "3. **Save the full key privately.** Select {keep00163} and copy it before closing the result dialog. You will enter it into rclone's password prompt. The label or saved prefix cannot authenticate the client. See [API key management]({keep00140}).\n4. **Copy the workspace's WebDAV address.** Open **Integrations → WebDAV** and copy the complete URL under {keep00164}, including the mount path, encoded spaces and trailing slash.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 592
+    },
+    {
+      "key": "body14",
+      "source": "{keep00073}\n  {keep00074}{keep00075}{keep00076}\n  {keep00077}Copy the address from {keep00078}Integrations → WebDAV{keep00079} for the current workspace. The account email is your username; the API key is your password. {keep00080}Open full-size screenshot{keep00081}.{keep00082}\n{keep00083}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 795
+    },
+    {
+      "key": "body16",
+      "source": "## Steps: configure the remote",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body18",
+      "source": "1. **Start the setup wizard.** Run {keep00026}, choose **New remote** and name it {keep00027}. If that name already exists, choose a new name and use it consistently in the commands below.\n2. **Choose the backend and credentials.** Type the textual option values rather than copying a provider number from a screenshot; numbers can change. Follow [rclone's WebDAV setup]({keep00141}) with these values:",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 552
+    },
+    {
+      "key": "body20",
+      "source": "| Prompt | What to enter |\n| --- | --- |\n| {keep00184} | {keep00028} |\n| {keep00185} | Your complete copied Dosya HTTPS mount address |\n| {keep00186} | {keep00029} |\n| {keep00187} | The email of the account that owns the API key |\n| {keep00188} | Choose to enter your own password, then enter the full API key and confirm it |\n| {keep00189} | Leave empty |\n| {keep00190} | No for this first connection |\n| {keep00191} | Yes, then quit the wizard |",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 559
+    },
+    {
+      "key": "body22",
+      "source": "Use the hidden password prompts. Keep the resulting configuration file private; rclone's password obscuring is reversible and does not protect the file as an encrypted secret store. See [rclone's explanation of obscuring]({keep00142}). Avoid putting the key in a command argument, a shared config snippet or a screenshot.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 459
+    },
+    {
+      "key": "body24",
+      "source": "3. **Check the remote and folder listing.** Run:\n{keep00016}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 134
+    },
+    {
+      "key": "body26",
+      "source": "For an ordinary workspace connection, expect {keep00165}, {keep00166}, {keep00167}, {keep00168}, {keep00169} and {keep00170}. The colon separates the remote name from its path. A folder-restricted key has a different root; see the limits below.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 311
+    },
+    {
+      "key": "body28",
+      "source": "{keep00084}\n  {keep00085}{keep00086}{keep00087}\n  {keep00088}The actual client lists six collections. This diagnostic capture uses {keep00089}rclone config redacted{keep00090}, which hides the username and password. Its local sample URL must be replaced by your own copied Dosya HTTPS address. {keep00091}Open full-size screenshot{keep00092}.{keep00093}\n{keep00094}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 907
+    },
+    {
+      "key": "body30",
+      "source": "## Steps: preview and copy the sample",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body32",
+      "source": "1. **Check both paths.** The local {keep00030} folder must exist in your current terminal directory. {keep00031} means the {keep00032} folder beneath the writable {keep00171} collection. Quote a path containing spaces.\n2. **Preview the operation.** Run:\n{keep00017}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 483
+    },
+    {
+      "key": "body34",
+      "source": "Review the filenames and direction. A dry run may show planned transfer totals or 100% progress. Look for the {keep00192} message: it is a preview, not evidence that a file arrived.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 268
+    },
+    {
+      "key": "body36",
+      "source": "{keep00095}\n  {keep00096}{keep00097}{keep00098}\n  {keep00099}{keep00100}{keep00193}{keep00101} identifies the preview. The sample is listed in the plan but has not been uploaded by this command. {keep00102}Open full-size screenshot{keep00103}.{keep00104}\n{keep00105}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 792
+    },
+    {
+      "key": "body38",
+      "source": "3. **Run the copy.** Once the paths and preview are correct, remove {keep00033}:\n{keep00018}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 264
+    },
+    {
+      "key": "body40",
+      "source": "Wait for the command to finish and review any errors. {keep00034} can update matching destination filenames, but it does not delete other destination files. It places the files inside {keep00035} into the selected destination; it does not add another {keep00036} folder there. [rclone's copy reference]({keep00143}) explains this behavior.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 483
+    },
+    {
+      "key": "body42",
+      "source": "{keep00106}\n  {keep00107}{keep00108}{keep00109}\n  {keep00110}The completed sample copy is followed by a destination listing. {keep00111}existing-remote-only.txt{keep00112} is still present alongside the new sample. {keep00113}Open full-size screenshot{keep00114}.{keep00115}\n{keep00116}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 806
+    },
+    {
+      "key": "body44",
+      "source": "4. **Verify in Dosya.** Open **Files → rclone-checks** in the same workspace and refresh if necessary. Confirm the sample's filename and size. The WebDAV {keep00172} collection corresponds to the ordinary workspace tree in Files.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 293
+    },
+    {
+      "key": "body46",
+      "source": "{keep00117}\n  {keep00118}{keep00119}{keep00120}\n  {keep00121}The sample appears in the intended workspace folder as {keep00122}rclone-upload-check.txt{keep00123}, at 56 bytes. The existing remote file remains beside it. {keep00124}Open full-size screenshot{keep00125}.{keep00126}\n{keep00127}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 803
+    },
+    {
+      "key": "body48",
+      "source": "5. **Check a separate downloaded copy.** Choose a new, empty local folder and copy from the remote into it:\n{keep00019}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 247
+    },
+    {
+      "key": "body50",
+      "source": "This direction downloads the files in the remote folder. Open your own downloaded sample and confirm it is the file you expected. Keep the original source while checking.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 221
+    },
+    {
+      "key": "body52",
+      "source": "{keep00128}\n  {keep00129}{keep00130}{keep00131}\n  {keep00132}The source is now the remote folder and the destination is a separate local directory. This example downloads both files from {keep00133}rclone-checks{keep00134}. {keep00135}Open full-size screenshot{keep00136}.{keep00137}\n{keep00138}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 835
+    },
+    {
+      "key": "body54",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body56",
+      "source": "The intended sample appears in rclone's destination listing and Dosya's {keep00173} page. Existing destination files that were absent from the source remain after {keep00037}, and your downloaded sample matches your original.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 284
+    },
+    {
+      "key": "body58",
+      "source": "## Limits and choosing another operation",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body60",
+      "source": "- **Copy and sync have different effects.** {keep00038} updates the destination to match the source, including deletion when necessary. Do a dry run and review the direction and destination before choosing it. This guide's walkthrough uses {keep00039}; see the [sync reference]({keep00144}) before running a mirror operation.\n- **The normal root is a collection directory.** Upload into {keep00174} or a folder beneath it. The connection root and {keep00175}, {keep00176}, {keep00177}, {keep00178} and {keep00179} are read-only views.\n- **Folder-restricted roots differ.** With an anchored key, the permitted folder's children appear directly and there is no {keep00180} collection. Do not add {keep00040} blindly. See [WebDAV folder restrictions]({keep00145}).\n- **Metadata support varies.** With vendor {keep00041}, rclone treats this as plain WebDAV and does not have its full hash/modification-time comparison features. Dosya serves file dates, ETags and a stored SHA-256 property when available, but that does not mean this backend uses them as a full content check. Compare a downloaded sample before trusting repeat-transfer decisions.\n- **Other backends have other settings.** Dosya's **Integrations → rclone** page describes its native backend setup. This guide chooses {keep00042}; a {keep00043}, S3 or SFTP remote uses different credentials/options and paths.\n- **A copy command does not schedule itself.** Automatic jobs, mounts and bidirectional sync need their own configuration. This walkthrough does not establish a desktop folder-sync pairing.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 2084
+    },
+    {
+      "key": "body62",
+      "source": "## Workspace rules, limits and replacements",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body64",
+      "source": "A key cannot grant permissions your membership lacks. Listing requires file access; downloading additionally requires download permission, while uploading and creating folders require their own role grants. Both the key and the role must allow the **WebDAV** protocol. A workspace pin cannot be used to reach another workspace, and a folder anchor confines the remote to that subtree. Locked files or ancestors can return HTTP **423 Locked** even when ordinary role permissions allow the operation.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 648
+    },
+    {
+      "key": "body66",
+      "source": "For a folder-restricted connection, use {keep00044} first. If {keep00045} is a child of that root, address it as {keep00046}, without {keep00047}. A key rooted directly at the test folder addresses its contents as {keep00048}. The smart collections are virtual views on an ordinary mount; do not try to synchronize their root as a writable filesystem.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 502
+    },
+    {
+      "key": "body68",
+      "source": "A transferred file whose name already exists in the selected real folder replaces its current content as a **new version of that file**. Prior versions consume storage and are subject to history limits: the workspace cap defaults to **10 versions**, and a nonpositive configured cap removes that count limit. Free-plan owners' old versions are also eligible for pruning after {keep00181}, with the newest retained. A copy is therefore safer than a mirror for remote-only items, but it is not a guarantee that matching names stay untouched.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 700
+    },
+    {
+      "key": "body70",
+      "source": "Upload extension rules, workspace maximum file size, credential/role size limits and storage availability apply to WebDAV. A request must carry {keep00049}; a client attempting unknown-length streaming can receive {keep00194} rather than a usable upload. Downloads also consume daily egress allowance. The built-in free-plan fallback is **100 GiB per day**, and the active plan catalog or explicit key/role limits can impose a different ceiling. Explicit request and transfer concurrency restrictions still apply even though plan-imposed call/concurrency ceilings are not applied to WebDAV protocol traffic.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 830
+    },
+    {
+      "key": "body72",
+      "source": "Rclone defaults to **4 files in parallel**; {keep00050} reduces the file count, but does not by itself serialize a large download. For remote-to-local files over the default **256 MiB** multi-thread cutoff, the client can open **4 range streams for one file**. Dosya takes a transfer slot for each streaming GET, so one file can exceed a one-slot key or role limit. For a controlled download retry, also disable per-file multi-threading:\n{keep00020}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 732
+    },
+    {
+      "key": "body74",
+      "source": "See [rclone's parallel-file setting]({keep00146}) and [per-file stream setting]({keep00147}). These controls reduce concurrent downloads; they do not bypass request-rate or egress limits. HTTP **429** includes a retry hint when the usage policy supplies one. Reading a downloaded file again for verification consumes more egress, so keep the sample small.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 546
+    },
+    {
+      "key": "body76",
+      "source": "After the copy, check the command's exit status immediately: {keep00051} in a POSIX shell or {keep00052} in PowerShell. Exit **0** means no remaining command errors; it can also mean nothing needed transferring. A nonzero status needs its error log reviewed before a scheduled job treats the run as complete. See [rclone exit codes]({keep00148}) and [transfer controls]({keep00149}).",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 566
+    },
+    {
+      "key": "body78",
+      "source": "## Troubleshooting",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body80",
+      "source": "**Command not found.** Check the executable's installation and PATH using the official installation instructions. Open a new terminal if its PATH was changed.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 206
+    },
+    {
+      "key": "body82",
+      "source": "**Unknown remote or config file not found.** Run {keep00053} and {keep00054} in the same account/environment that runs the command. Check the chosen name, colon and any custom {keep00055} path. Another shell, scheduled job or container can use a different config.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 364
+    },
+    {
+      "key": "body84",
+      "source": "**Source directory not found.** Confirm your current terminal directory and the local folder path. A relative path such as {keep00056} is resolved from the current directory. Quote paths with spaces.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 267
+    },
+    {
+      "key": "body86",
+      "source": "**Unauthorized or repeated authentication failures.** Use the key owner's email and the full API key in the wizard's password prompt. Check expiry/revocation and update this remote if the key was replaced. Pasting a raw key directly into a config's {keep00057} field is not the same as completing the password prompt.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 406
+    },
+    {
+      "key": "body88",
+      "source": "**Forbidden or an upload refusal.** {keep00195}, {keep00196}, {keep00197} and {keep00198} identify different gates. Check the corresponding setting instead of replacing a working password. For an ordinary connection, use {keep00182} rather than a smart view. Address, schedule, usage and destination restrictions still apply.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 565
+    },
+    {
+      "key": "body90",
+      "source": "**A certificate error.** Check the copied HTTPS address and intended host. Do not disable certificate checks to make an unexplained production error disappear. Share the error privately with support.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 259
+    },
+    {
+      "key": "body92",
+      "source": "**The dry run says 100%, but no file appears.** The dry run planned the transfer. Run the reviewed copy without {keep00058}, then verify the actual destination.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 208
+    },
+    {
+      "key": "body94",
+      "source": "For a persistent problem, send [private support]({keep00150}) the rclone version, backend, operation and error. Remove credentials and private paths from diagnostics; double-check even a redacted config before sharing it.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 311
+    },
+    {
+      "key": "body96",
+      "source": "## Frequently asked questions",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body98",
+      "source": "### Is WebDAV the same as the native Dosya backend?",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body100",
+      "source": "They are different rclone backends. This guide uses {keep00059}, the workspace's WebDAV address and the {keep00183} path for an ordinary root.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 185
+    },
+    {
+      "key": "body102",
+      "source": "### Will copy remove files that are only in Dosya?",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body104",
+      "source": "{keep00060} leaves other destination files in place. It can still update a matching filename. {keep00061} has deletion behavior, so review that operation separately.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 202
+    },
+    {
+      "key": "body106",
+      "source": "### Where should I upload if All is missing?",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body108",
+      "source": "Check whether the key or workspace membership is folder-restricted. Its allowed folder is the root, so its children appear directly.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 172
+    },
+    {
+      "key": "body110",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body112",
+      "source": "- [Connecting to Dosya with WebDAV]({keep00151})\n- [API key management]({keep00152})\n- [Uploading files and folders]({keep00153})\n- [Desktop sync setup]({keep00154})\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Copying files with rclone over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 272
+    }
+  ]
+}

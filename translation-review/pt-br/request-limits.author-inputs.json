@@ -1,0 +1,70 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "47cad3663f229f2e8aa091228cdcbef66deced9b6fbe1e93a758149c1150836f",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 43,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/request-limits.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/request-limits.json",
+  "catalogsRead": [
+    "packages/i18n/web/en.catalog.json",
+    "packages/i18n/web/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/web/src/pages/file-requests.tsx:300-600",
+    "apps/web/src/components/file-request-edit-dialog.tsx",
+    "apps/api/src/pages/api/file-requests/create.ts",
+    "apps/api/src/pages/api/file-requests/[id].ts:260-280",
+    "apps/api/src/pages/api/upload-request/[token]/upload.ts:88-106",
+    "src/pages/upload-request/[token].astro:890-909,991-1050",
+    "apps/api/src/lib/upload-request/title-folder.ts",
+    "apps/api/src/lib/upload-request/uploader-folder.ts"
+  ],
+  "catalogDecisions": [
+    "All protected owner form controls copied from real web catalogs/callers. Public Accepts/Per file/Slots remain hardcoded English. Screenshot labels/request title remain English with50MB/12files retained."
+  ],
+  "sourceIssues": [
+    {
+      "fields": [
+        "body8",
+        "body18",
+        "body50"
+      ],
+      "sourceFile": "apps/api/src/pages/api/upload-request/[token]/upload.ts:88-106; apps/api/src/pages/api/upload-request/[token]/multipart/init.ts",
+      "evidence": "Canonical repeatedly describes Max files as completed-only count. Actual counter atomically reserves slots before upload, so active uploads also consume slots; manage-file-request correctly documents this. Canonical completed-only meaning retained for source-owner review.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "fields": [
+        "body30"
+      ],
+      "sourceFile": "src/pages/upload-request/[token].astro:1046-1050",
+      "evidence": "Canonical says accepted files can be staged and submitted. Current addFiles automatically invokes start; target preserves queue/add-and-send concepts without inventing a separate submit control. Source should state automatic start to avoid misleading guests.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "fields": [
+        "body24"
+      ],
+      "sourceFile": "apps/api/src/lib/upload-request/uploader-folder.ts:78-89",
+      "evidence": "Canonical verified invitation address is a server-resolved recipient-token email association, not verification of the human sender; existing identity caveat in create-request should be harmonized by source owner.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ],
+  "authorReadiness": {
+    "fields": 43,
+    "canonicalErrors": 0,
+    "unexplainedWarnings": 0,
+    "allExpandedFieldsInspected": true,
+    "maskedAndExpandedUtf16WithinMax": true,
+    "independentReview": "pending",
+    "nativeHuman": "pending"
+  }
+}

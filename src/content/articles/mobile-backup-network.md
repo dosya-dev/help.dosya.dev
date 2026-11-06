@@ -2,16 +2,25 @@
 {
   "articleId": "hc-mobile-backup-network",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Choose Wi-Fi or cellular backup",
   "summary": "Control cellular, Wi-Fi, charging, and low-battery behavior, then use a one-run override without changing future automatic backup policy for later runs.",
   "category": "files",
   "articleSlug": "mobile-backup-network",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally verified through apps/mobile/app/backup-settings.tsx, app/(tabs)/backup.tsx, src/backup/policy.ts, background.ts, orchestrator.ts, upload/pacing.ts, and focused tests. No production instance was consulted; publication is outstanding.",
-  "related": ["hc-mobile-backup-setup", "hc-mobile-backup-settings"],
-  "keywords": ["mobile backup network", "Wi-Fi photo backup", "cellular backup", "cloud storage", "file backup"]
+  "verification": "Locally verified through apps/mobile/app/backup-settings.tsx, app/(tabs)/backup.tsx, src/backup/policy.ts, background.ts, orchestrator.ts, upload/pacing.ts, and focused tests. No production instance was consulted; publication is outstanding. Narrow label check on 2026-10-23: apps/mobile/src/backup/ui/CoverageRing.tsx uses common.action.startBackup (Start backup) for the manual start action; behavior unchanged.",
+  "related": [
+    "hc-mobile-backup-setup",
+    "hc-mobile-backup-settings"
+  ],
+  "keywords": [
+    "mobile backup network",
+    "Wi-Fi photo backup",
+    "cellular backup",
+    "cloud storage",
+    "file backup"
+  ]
 }
 ---
 The mobile backup policy decides whether an automatic run may start and when an active transfer must wait. A manual run can use a temporary cellular or charging override without weakening future automation.
@@ -24,8 +33,8 @@ The mobile backup policy decides whether an automatic run may start and when an 
 2. Keep **Wi-Fi only** on to prevent automatic starts over mobile data. Turn it off only when recurring cellular use is acceptable; the change saves immediately.
 3. Enable **Only while charging** if automatic runs should wait for external power. Even with that switch off, an unplugged device below the built-in 20% battery floor will not start a new run.
 4. Return to the Backup tab and inspect the attention text. **Waiting for Wi-Fi** means automatic backup is paused on cellular; **You're offline** means it resumes after connectivity returns.
-5. To make a one-time cellular run while **Wi-Fi only** remains on, press **Backup now**, review **Back up over mobile data this time?**, and choose **Use mobile data**. The dialog explains that only this run is overridden.
-6. A manual **Backup now** also ignores **Only while charging** for that run. Stop or queue completion withdraws the temporary override; later automatic activity uses the saved switches again.
+5. To make a one-time cellular run while **Wi-Fi only** remains on, press **Start backup**, review **Back up over mobile data this time?**, and choose **Use mobile data**. The dialog explains that only this run is overridden.
+6. A manual **Start backup** also ignores **Only while charging** for that run. Stop or queue completion withdraws the temporary override; later automatic activity uses the saved switches again.
 
 If connectivity disappears, Wi-Fi drops, or the charger is removed during an applicable run, uploads pause with **offline**, **waiting for Wi-Fi**, or **waiting for charger**. The scanner waits for up to 5 minutes. If the condition has not recovered, that run ends cleanly, keeps its unfinished ledger rows pending, and lets a later run resume.
 
@@ -39,7 +48,7 @@ When the app is active, Android uses a data-sync foreground service for backup w
 
 An automatic run begins only on an allowed connection and power state. A confirmed manual exception proceeds on cellular or without a charger, while **Wi-Fi only** and **Only while charging** keep their saved values for the next automatic run.
 
-If **Backup now** reports **Allow photo access first - see the list at the top of this screen.**, fix library permission before testing the network policy. **Backup failed: <message>** identifies a request-level problem; storage, membership, or upload-permission failures can also place automatic backup in a paused state until corrected and retried.
+If **Start backup** reports **Allow photo access first - see the list at the top of this screen.**, fix library permission before testing the network policy. **Backup failed: <message>** identifies a request-level problem; storage, membership, or upload-permission failures can also place automatic backup in a paused state until corrected and retried.
 
 ## Related guides
 

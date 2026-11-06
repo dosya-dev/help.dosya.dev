@@ -1,0 +1,44 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Excluir vários itens juntos",
+    "summary": "Exclua vários arquivos e pastas do dosya com segurança, entenda os limites por lote, recusas por bloqueio e resultados parciais e confira cada item em Excluídos.",
+    "verification": "Revisado localmente com base em {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} e seus testes unitários, e {keep00006}. A limpeza diária da lixeira usa o plano efetivo do proprietário do espaço de trabalho: retenção de 7 dias no Free e 30 nos demais. O comportamento em produção não foi testado nesta atualização da documentação.",
+    "keyword0": "excluir arquivos em lote",
+    "keyword1": "ações de arquivos em lote",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem",
+    "keyword4": "gerenciamento de arquivos",
+    "alt8": "Fluxo de exclusão em lote do dosya com contagens, confirmação, progresso por lotes e conferência em Deleted.",
+    "alt9": "Lista Files do dosya com caixas de seleção e área de ações em lote usada antes de uma exclusão reversível.",
+    "body0": "A exclusão comum em lote é reversível: ela envia os arquivos selecionados e subárvores completas de pastas para {keep00037}. Os bytes continuam contando no armazenamento do espaço de trabalho até uma exclusão permanente posterior.",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}O envio à lixeira confirma a seleção visível, processa lotes de tamanho limitado e deixa raízes recuperáveis na lixeira para conferência. {keep00022}Abrir captura de tela em tamanho original{keep00023}.{keep00024}{keep00025}",
+    "body4": "## Antes de começar",
+    "body6": "- {keep00007} permite excluir sem considerar quem criou. {keep00008} vale só para itens do usuário conectado e subárvores cujo conteúdo passe pela mesma verificação de propriedade.\n- Um arquivo selecionado bloqueado, ou um arquivo não excluído sob um ancestral bloqueado, causa a recusa de todo o lote da API. Linhas ocultas não são processadas.\n- Um bloqueio ativo de backup do WordPress tem uma verificação prévia separada. Se algum arquivo ou pasta selecionado atingir a árvore protegida, a API retorna HTTP 423 com {keep00009} e recusa toda a requisição mista antes de gravar qualquer parte. Após passar por essa verificação, uma pasta barrada por propriedade, bloqueio próprio ou de ancestral, ou autorização da subárvore é ignorada. As pastas aptas continuam sendo processadas.\n- Selecionar uma pasta inclui todas as subpastas e arquivos não excluídos da cópia instantânea autorizada. A confirmação nomeia as raízes selecionadas, não cada descendente.\n- A API aceita no máximo 500 IDs de arquivos por requisição. A web divide a seleção em lotes sequenciais de 20 IDs de arquivos e pastas somados para atualizar o progresso.",
+    "body8": "## Passos",
+    "body10": "1. Em {keep00038}, selecione as linhas a remover. Selecionar a imagem de uma Live Photo inclui automaticamente seu vídeo vinculado na requisição de exclusão. A confirmação informa quantos vídeos extras foram incluídos.\n2. Escolha {keep00039} na barra de seleção.\n3. Leia {keep00040} e confira as contagens separadas de arquivos e pastas. Se houver pastas, leia o aviso de que tudo dentro delas também será excluído.\n4. Pressione {keep00041}. O envio à lixeira não pode ser cancelado após começar. Aguarde todos os lotes terminarem.\n5. Leia {keep00042} em caso de sucesso completo ou {keep00043} com as contagens de excluídos e falhas calculadas por lote.\n6. Abra {keep00044} e confira cada arquivo ou raiz de pasta desejado. Os descendentes de uma pasta ficam vinculados à raiz na lixeira e são restaurados com ela, sem aparecer como raízes independentes.",
+    "body12": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}Compare as linhas selecionadas com Deleted após a operação, principalmente se a função só permite excluir os próprios envios. {keep00031}Abrir captura de tela em tamanho original{keep00032}.{keep00033}{keep00034}",
+    "body14": "## Resultado esperado",
+    "body16": "As linhas excluídas saem da listagem ativa e podem ser recuperadas durante a retenção da lixeira definida pelo plano efetivo do proprietário do espaço de trabalho: 7 dias no Free ou 30 dias nos demais planos. Uma rotina diária exclui permanentemente os dados aptos após esse prazo, mas um acúmulo de tarefas pode atrasar um item. Até a exclusão permanente, os bytes contam no armazenamento do espaço de trabalho. Os links de compartilhamento de arquivos e pastas são revogados no envio à lixeira. Você pode escolher {keep00045} antes do prazo. Essa ação separada remove os bytes e não pode ser desfeita.",
+    "body18": "## Solução de problemas",
+    "body20": "- **“This file is locked and cannot be deleted.”** Um arquivo visível nesse lote tem {keep00010} ou {keep00011}. Remova-o da seleção ou peça ao proprietário para mudar o bloqueio.\n- **“This file is inside a locked folder. Unlock the folder to delete it.”** Desbloqueie o ancestral e selecione as linhas restantes de novo.\n- **A resposta é HTTP 423 com {keep00012}.** Ao menos um arquivo ou pasta solicitado atinge um backup protegido ativo do WordPress. Nada nessa requisição mista foi excluído. Aguarde até o horário retornado em {keep00013} antes de selecionar o lote novamente.\n- **Uma pasta continuou ativa mesmo com a requisição concluída.** A exclusão de pastas em lote tenta processar cada uma. Ignora uma raiz se a função não tiver direitos sobre algum descendente necessário, se a árvore estiver bloqueada ou se a pasta estiver oculta. Exclua essa pasta separadamente para receber a recusa específica.\n- **A contagem de sucesso parece maior que Excluídos.** A web conta uma requisição bem-sucedida de 20 itens pelo tamanho do lote. O endpoint pode omitir linhas ocultas, ausentes, já excluídas ou não autorizadas. Confira as raízes reais na lixeira e repita só para os itens visíveis que restam.\n- **Você precisa liberar armazenamento agora.** Abra {keep00046}, selecione os itens confirmados na lixeira e escolha {keep00047}. Essa ação separada é irreversível. Pastas grandes podem exigir várias etapas de exclusão permanente com limites de processamento.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Organizar arquivos]({keep00035})\n- [Mover e renomear arquivos]({keep00036})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Chunk limits refer to batch-delete request sizes, rendered limites por lote, not encrypted-file bloco."
+    },
+    "body6": {
+      "term": "Each chunk is one API batch request: lote da API and lotes sequenciais de20 IDs preserve the whole-request refusal and progress boundaries, distinct encrypted-file bloco."
+    },
+    "body10": {
+      "term": "Chunk-level success/failure counters are calculated por lote, preserving the request-sized accounting rather than a count of actual deleted rows."
+    },
+    "body20": {
+      "term": "Chunk is the HTTP request batch, rendered lote, not encrypted data bloco. Itens is the correct Portuguese plural of item in20 itens and visible survivors."
+    }
+  }
+}

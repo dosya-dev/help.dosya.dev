@@ -1,0 +1,52 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "wp-admin size versus full restore byte count; German preserves source fidelity.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "The wp-admin incremental row main Size is the restore set, while its incremental hint is the newly written portion.",
+      "currentImplementation": "LocalStore::list sets size and bytes_new to the sum of this backup’s own volume bytes. It adds referenced volume bytes only to bytes_total. ListPayload passes these rows without replacing size. BackupRow::build formats row.size for size_text and row.bytes_new for the incremental hint. Thus this plugin Size shows own/new bytes, not bytes_total; the separate dosya web overview uses bytes_total for stored/full detail.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/src/Jobs/LocalStore.php",
+          "lines": [
+            89,
+            128
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ListPayload.php",
+          "lines": [
+            45,
+            59
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php",
+          "lines": [
+            43,
+            48
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php",
+          "lines": [
+            94,
+            101
+          ]
+        },
+        {
+          "file": "apps/web/src/pages/integrations/wordpress.tsx",
+          "lines": [
+            94,
+            104
+          ]
+        }
+      ],
+      "resolution": "Correct English and affected locales together, explicitly distinguish current wp-admin Size/own-volume bytes from remote total restore bytes. Translation-fidelity acceptance does not resolve this source discrepancy."
+    }
+  ]
+}

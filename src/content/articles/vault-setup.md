@@ -1,5 +1,30 @@
 ---
-{"articleId":"hc-vault-setup","locale":"en","revision":1,"title":"Set up and unlock Dosya Vault","summary":"Create your encrypted Vault identity, save the one-time recovery key, enter the Vault, and lock or unlock it safely on later visits.","category":"files","articleSlug":"vault-setup","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed first-time Vault identity setup, the one-time recovery-key dialog, passphrase unlock and manual lock behavior against the local current web app on 2026-10-12. The shown recovery key is fictional and isolated.","related":["hc-vault-overview","hc-vault-files","hc-vault-recovery","hc-two-factor"],"keywords":["set up vault","vault passphrase","recovery key","unlock vault","lock vault","encrypted identity"]}
+{
+  "articleId": "hc-vault-setup",
+  "locale": "en",
+  "revision": 2,
+  "title": "Set up and unlock Dosya Vault",
+  "summary": "Create your encrypted Vault identity, save the one-time recovery key, enter the Vault, and lock or unlock it safely on later visits.",
+  "category": "files",
+  "articleSlug": "vault-setup",
+  "status": "published",
+  "lastReviewed": "2026-10-12",
+  "verification": "Reviewed first-time Vault identity setup, the one-time recovery-key dialog, passphrase unlock and manual lock behavior against the local current web app on 2026-10-12. The shown recovery key is fictional and isolated. Narrow source check on 2026-10-23: Verified apps/web/src/components/e2ee/unlock-gate.tsx automatically renders SetupCard when hasIdentity is false; Set up encryption is its CardTitle, while the form submit uses common.action.setUp after both passphrase fields. Confirmed English/Turkish web catalog heading/action distinction. Original full-article review date retained; no production Vault setup.",
+  "related": [
+    "hc-vault-overview",
+    "hc-vault-files",
+    "hc-vault-recovery",
+    "hc-two-factor"
+  ],
+  "keywords": [
+    "set up vault",
+    "vault passphrase",
+    "recovery key",
+    "unlock vault",
+    "lock vault",
+    "encrypted identity"
+  ]
+}
 ---
 Vault setup creates the encrypted identity used to open your Vault Spaces. It requires a dedicated passphrase and produces a recovery key that appears once during setup.
 
@@ -13,9 +38,9 @@ Vault setup creates the encrypted identity used to open your Vault Spaces. It re
 ## Steps: create the Vault identity
 
 1. Sign in to Dosya and open **Vault**.
-2. Select **Set up encryption**.
+2. On a first-time account, wait for the identity check to finish. The setup form appears automatically under the **Set up encryption** heading; that heading is not a button.
 3. Enter a strong Vault passphrase, then enter it again exactly.
-4. Read the recovery warning and complete setup.
+4. Read the recovery warning, then choose **Set up** below the passphrase fields.
 5. When **Save your recovery key** appears, copy the entire key to your password manager or secure offline record.
 6. Check that the saved copy is complete before selecting **I've saved it**. The setup flow does not show the key again.
 

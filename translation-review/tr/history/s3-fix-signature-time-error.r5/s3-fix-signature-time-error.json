@@ -1,0 +1,571 @@
+{
+  "batch": {
+    "target": "tr",
+    "mode": "help",
+    "screen": "Complete help article flow: Fix an S3 signature time error. Diagnose S3 signature mismatch versus presigned expiry, inspect the signing machine’s clock and retry a newly signed read-only Dosya request.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Fix an S3 signature time error",
+        "context": "HELP MODE: Plain-text title metadata of the integrations guide; no Markdown formatting. Article flow: Fix an S3 signature time error. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Diagnose S3 signature mismatch versus presigned expiry, inspect the signing machine’s clock and retry a newly signed read-only Dosya request.",
+        "context": "HELP MODE: Plain-text summary metadata of the integrations guide; no Markdown formatting. Article flow: Fix an S3 signature time error. Preserve every limit, condition, permission and consequence.",
+        "max": 170
+      },
+      {
+        "key": "verification",
+        "source": "Reviewed 2026-10-14 against local repository implementation and tests. Local evidence: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}. Code review confirms no RequestTimeTooSkewed code or normal header/future-presign skew tolerance is implemented. Official references: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://support.apple.com/guide/mac-help/set-the-date-and-time-mchlp2996/mac; https://learn.microsoft.com/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings; https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html. External commands are source-derived and checked on temporary local fixtures where reported; no production credentials or remote writes used. Existing captures retain their original verification scope. Supplemental official sources checked: https://github.com/systemd/systemd/blob/main/man/timedatectl.xml; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Review correction: replaced the earlier illustration with a source-derived process diagram following the current guide, inspected both 1200x675 themes with no text clipping and narrow-page/full-size behavior; diagrams show command stages, not an invented app UI.",
+        "context": "HELP MODE: Plain-text verification metadata of the integrations guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 2075
+      },
+      {
+        "key": "keyword0",
+        "source": "fix S3 RequestTimeTooSkewed error",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Fix an S3 signature time error.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "SignatureDoesNotMatch",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Fix an S3 signature time error.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "presigned URL expired",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Fix an S3 signature time error.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "S3 clock signing",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Fix an S3 signature time error.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Process diagram: distinguish signature mismatch from presigned expiry, check the actual signer, create a fresh request and test a read-only bucket list.",
+        "context": "HELP MODE: Screenshot alternative text for Fix an S3 signature time error. Describe the shown English screen in Turkish; do not claim its controls are localized.",
+        "max": 183
+      },
+      {
+        "key": "body0",
+        "source": "Read the S3 response's exact {keep00062} and {keep00063} before changing your clock or credentials. {keep00012}, {keep00013} and an expired presigned URL describe different failures. The current Dosya gateway emits the latter two cases described below; it does **not** implement a {keep00014} response or a documented normal-request clock-skew tolerance.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 462
+      },
+      {
+        "key": "body2",
+        "source": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}Process diagram: distinguish signature mismatch from presigned expiry, check the actual signer, create a fresh request and test a read-only bucket list. {keep00054}Open full-size screenshot{keep00055}.{keep00056}{keep00057}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1602
+      },
+      {
+        "key": "body4",
+        "source": "## Before you start: identify the actual error",
+        "context": "HELP MODE: Section heading in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body6",
+        "source": "Save the status and redacted XML Code/Message from one failed operation, plus the client version and actual endpoint host/path. Dosya authentication XML includes **RequestId** (currently {keep00015}), not a guaranteed diagnostic server-time or maximum-skew field. Remove Authorization, S3 secrets and the entire presigned query string from anything you share.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 422
+      },
+      {
+        "key": "body8",
+        "source": "| Response | Meaning in the current Dosya implementation |\n| --- | --- |\n| 403 {keep00016} / {keep00017} | The recomputed SigV4 signature differs; investigate secret pairing or changed signed data. This message alone does not prove a wrong clock. |\n| 403 {keep00018} / {keep00019} | A presigned request is past its signed timestamp plus declared expiry. |\n| 400 {keep00020} / {keep00021} | The query-auth request omitted a required validity duration. |\n| 400 {keep00022} / {keep00023} | Its declared duration is invalid; regenerate rather than editing it. |\n| 400 {keep00024} / {keep00025} | The presigned date is not in the parser's {keep00026} format. |\n| 403 {keep00027} / {keep00028} | The signed header request has no timestamp. |\n| 403 {keep00029} | Its access ID is invalid, revoked, expired or otherwise unavailable; synchronizing time will not restore the key. |",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1280
+      },
+      {
+        "key": "body10",
+        "source": "The verified presign duration range is **1–604,800 seconds (seven days)**. The server accepts the exact expiry boundary and refuses any instant after it. The current header-auth code has no general “±5/15 minutes” check, and the presign code supplies no future-date skew window. Do not rely on an old header signature remaining usable or assume an AWS tolerance applies here; generate a fresh request for every retry.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 501
+      },
+      {
+        "key": "body12",
+        "source": "If your client reports **RequestTimeTooSkewed**, check whether the network request actually went to {keep00030}, rather than AWS, a different service or a proxy. A client's displayed explanation may summarize a different underlying response. AWS's [troubleshooting guide]({keep00058}) explains clock-related AWS signing failures; it does not establish a Dosya timing policy.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 538
+      },
+      {
+        "key": "body14",
+        "source": "## Steps: check time on the machine that signs",
+        "context": "HELP MODE: Section heading in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body16",
+        "source": "1. Pause the failing automated job so it stops resending the same signed payload. Note whether signing happens on your computer, a container, a build runner or an application server; correcting a browser clock cannot repair a signature created elsewhere.\n2. Inspect that system's UTC time. The commands below only display time/status; they do not change the machine:\n{keep00009}\n{keep00010}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 756
+      },
+      {
+        "key": "body18",
+        "source": "3. Compare with a trusted time source used by your organization. UTC represents the same instant across time zones; changing the display zone alone does not synchronize a clock. A server's HTTP Date header can help spot gross differences but is not an authoritative time-synchronization service, and proxies/caches can make it misleading.\n4. If time is wrong, use the operating system's supported automatic time setting or your administrator's time service. On macOS, Date & Time settings expose automatic date/time; Windows Date & time provides its time synchronization controls; on systemd Linux check the reported NTP state. Managed devices, VMs and containers may require the host administrator to repair synchronization. Confirm the UTC output again after a change.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 924
+      },
+      {
+        "key": "body20",
+        "source": "These commands may need a service or permission on your platform. A failed {keep00031} or {keep00032} command is not evidence that Dosya credentials are invalid. Keep the signer synchronized without disabling HTTPS verification or broadening key permissions.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 308
+      },
+      {
+        "key": "body22",
+        "source": "## Steps: issue a newly signed, read-only test",
+        "context": "HELP MODE: Section heading in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body24",
+        "source": "Use a correctly configured AWS CLI v2 profile, here named {keep00033}. It must hold the **S3** access ID/secret pair, with {keep00034} and {keep00035} set to {keep00036}. Obtain the pair via {keep00064}, expand an S3-enabled key, and select {keep00065}; the secret is available only in that generation dialog. Use a **Read only** key for diagnosis, pinned to your workspace with S3 gateway allowed. Your workspace role must also permit S3 and listing.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 588
+      },
+      {
+        "key": "body26",
+        "source": "Configure the profile interactively with {keep00037} rather than passing the secret as a shell argument. Never overwrite an existing unrelated profile. Set path style with {keep00038}. Replace {keep00039} below with **Bucket** from **Integrations → S3**:\n{keep00011}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 620
+      },
+      {
+        "key": "body28",
+        "source": "Launching this command signs a new request; clicking retry on a stored presigned URL does not. Expect one listing page, possibly with no Contents for an empty location, and CLI exit zero. A read-only list neither overwrites nor deletes files. If the result changes to a protocol, role, IP, active-hours or usage refusal, the time/signature symptom is resolved but access setup still needs its own correction. The key cannot exceed your role; no plan upgrade is required just to fix signing, though key counts and normal allowance rules still apply.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 658
+      },
+      {
+        "key": "body30",
+        "source": "## Presigned links, proxies and signature mismatch",
+        "context": "HELP MODE: Section heading in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body32",
+        "source": "**Expired URL.** Ask the trusted application that generated the URL to create another after its signer has correct time. Do not extend {keep00040}, rewrite {keep00041} or strip parameters by hand: those values participate in the signature. A presigned URL is a credential-bearing link; share it only with its intended recipient and never paste it into public diagnostics. Regeneration provides a new URL, not a permanent public Dosya share. Revoking its parent credential also removes access.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 597
+      },
+      {
+        "key": "body34",
+        "source": "**Clock is correct but SignatureDoesNotMatch persists.** Match the {keep00042} ID to the secret generated for that exact key. Confirm the endpoint includes {keep00043}, path addressing is enabled, and the signed method, object path, encoded query, Host header and payload-hash header arrive unchanged. A proxy that rewrites any signed component can invalidate the signature. Check which profile the actual failing job selects; commands without the explicit {keep00044} option can resolve environment credentials instead. Inspect the intended sources with {keep00045} privately.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 725
+      },
+      {
+        "key": "body36",
+        "source": "**Cached or replayed request.** Disable the job's reuse of stored Authorization headers or presigned URLs and let its SDK sign each request at send time. Merely resending identical bytes keeps the old expiry. If testing direct access avoids a proxy, compare behavior using a fresh signature on each route rather than carrying one signature between different hosts.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 437
+      },
+      {
+        "key": "body38",
+        "source": "**Secret lost or exposed.** S3 {keep00066} cannot recover the secret. Create replacement credentials, update the affected signer and revoke the compromised key after validating the replacement. Revocation is irreversible and affects every client using that key/pair, while leaving cloud files intact. Do not rotate other clients' keys merely because one request was malformed.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 459
+      },
+      {
+        "key": "body40",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body42",
+        "source": "A freshly generated read-only request succeeds against the intended Dosya bucket, or returns an exact access refusal that can be diagnosed separately. No data mutation was needed to establish that signing works. Record the corrected signer, endpoint and timestamp privately so the scheduled job uses the same configuration next time.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 400
+      },
+      {
+        "key": "body44",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body46",
+        "source": "- [AWS CLI profile and transfer test]({keep00059})\n- [S3 connection fields and permission boundary]({keep00060})\n- [Troubleshoot other S3 access failures]({keep00061})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Fix an S3 signature time error. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 252
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-s3-fix-signature-time-error",
+      "locale": "en",
+      "revision": 5,
+      "title": "Fix an S3 signature time error",
+      "summary": "Diagnose S3 signature mismatch versus presigned expiry, inspect the signing machine’s clock and retry a newly signed read-only Dosya request.",
+      "category": "integrations",
+      "articleSlug": "s3-fix-signature-time-error",
+      "status": "published",
+      "lastReviewed": "2026-10-14",
+      "verification": "Reviewed 2026-10-14 against local repository implementation and tests. Local evidence: apps/api/src/lib/s3/auth.ts; apps/api/src/lib/s3/auth.presign-expiry.unit.test.ts; apps/api/src/lib/api-key-auth.ts; apps/api/src/pages/s3/[...path].ts; apps/api/src/lib/s3/xml.ts; apps/api/src/lib/s3/operations/list-objects.ts; apps/web/src/pages/integrations/s3.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/api/src/pages/api/me/api-keys/s3-credentials.ts. Code review confirms no RequestTimeTooSkewed code or normal header/future-presign skew tolerance is implemented. Official references: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://support.apple.com/guide/mac-help/set-the-date-and-time-mchlp2996/mac; https://learn.microsoft.com/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings; https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html. External commands are source-derived and checked on temporary local fixtures where reported; no production credentials or remote writes used. Existing captures retain their original verification scope. Supplemental official sources checked: https://github.com/systemd/systemd/blob/main/man/timedatectl.xml; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Review correction: replaced the earlier illustration with a source-derived process diagram following the current guide, inspected both 1200x675 themes with no text clipping and narrow-page/full-size behavior; diagrams show command stages, not an invented app UI.",
+      "related": [
+        "hc-s3-connect",
+        "hc-s3-troubleshoot"
+      ],
+      "keywords": [
+        "fix S3 RequestTimeTooSkewed error",
+        "SignatureDoesNotMatch",
+        "presigned URL expired",
+        "S3 clock signing"
+      ]
+    },
+    "body": "Read the S3 response's exact **Code** and **Message** before changing your clock or credentials. `RequestTimeTooSkewed`, `SignatureDoesNotMatch` and an expired presigned URL describe different failures. The current Dosya gateway emits the latter two cases described below; it does **not** implement a `RequestTimeTooSkewed` response or a documented normal-request clock-skew tolerance.\n\n<figure class=\"help-screenshot\"><a class=\"process-diagram-link\" href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\"><picture class=\"process-diagram\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" alt=\"Process diagram: distinguish signature mismatch from presigned expiry, check the actual signer, create a fresh request and test a read-only bucket list.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Process diagram: distinguish signature mismatch from presigned expiry, check the actual signer, create a fresh request and test a read-only bucket list. <a class=\"process-diagram-full\" href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Before you start: identify the actual error\n\nSave the status and redacted XML Code/Message from one failed operation, plus the client version and actual endpoint host/path. Dosya authentication XML includes **RequestId** (currently `0`), not a guaranteed diagnostic server-time or maximum-skew field. Remove Authorization, S3 secrets and the entire presigned query string from anything you share.\n\n| Response | Meaning in the current Dosya implementation |\n| --- | --- |\n| 403 `SignatureDoesNotMatch` / `The request signature does not match` | The recomputed SigV4 signature differs; investigate secret pairing or changed signed data. This message alone does not prove a wrong clock. |\n| 403 `AccessDenied` / `Request has expired` | A presigned request is past its signed timestamp plus declared expiry. |\n| 400 `InvalidRequest` / `X-Amz-Expires is required for presigned requests` | The query-auth request omitted a required validity duration. |\n| 400 `InvalidRequest` / `X-Amz-Expires must be an integer between 1 and 604800 seconds` | Its declared duration is invalid; regenerate rather than editing it. |\n| 400 `InvalidRequest` / `Invalid X-Amz-Date` | The presigned date is not in the parser's `YYYYMMDDTHHMMSSZ` format. |\n| 403 `AccessDenied` / `Missing X-Amz-Date` | The signed header request has no timestamp. |\n| 403 `InvalidAccessKeyId` | Its access ID is invalid, revoked, expired or otherwise unavailable; synchronizing time will not restore the key. |\n\nThe verified presign duration range is **1–604,800 seconds (seven days)**. The server accepts the exact expiry boundary and refuses any instant after it. The current header-auth code has no general “±5/15 minutes” check, and the presign code supplies no future-date skew window. Do not rely on an old header signature remaining usable or assume an AWS tolerance applies here; generate a fresh request for every retry.\n\nIf your client reports **RequestTimeTooSkewed**, check whether the network request actually went to `api.dosya.dev/s3`, rather than AWS, a different service or a proxy. A client's displayed explanation may summarize a different underlying response. AWS's [troubleshooting guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html) explains clock-related AWS signing failures; it does not establish a Dosya timing policy.\n\n## Steps: check time on the machine that signs\n\n1. Pause the failing automated job so it stops resending the same signed payload. Note whether signing happens on your computer, a container, a build runner or an application server; correcting a browser clock cannot repair a signature created elsewhere.\n2. Inspect that system's UTC time. The commands below only display time/status; they do not change the machine:\n\n```sh\n# macOS or Linux\n date -u '+%Y-%m-%dT%H:%M:%SZ'\n# Linux systems that use systemd (not every container has it)\n timedatectl status\n```\n\n```powershell\n# Windows PowerShell\n(Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')\nw32tm /query /status\n```\n\n3. Compare with a trusted time source used by your organization. UTC represents the same instant across time zones; changing the display zone alone does not synchronize a clock. A server's HTTP Date header can help spot gross differences but is not an authoritative time-synchronization service, and proxies/caches can make it misleading.\n4. If time is wrong, use the operating system's supported automatic time setting or your administrator's time service. On macOS, Date & Time settings expose automatic date/time; Windows Date & time provides its time synchronization controls; on systemd Linux check the reported NTP state. Managed devices, VMs and containers may require the host administrator to repair synchronization. Confirm the UTC output again after a change.\n\nThese commands may need a service or permission on your platform. A failed `timedatectl` or `w32tm` command is not evidence that Dosya credentials are invalid. Keep the signer synchronized without disabling HTTPS verification or broadening key permissions.\n\n## Steps: issue a newly signed, read-only test\n\nUse a correctly configured AWS CLI v2 profile, here named `dosya-help-check`. It must hold the **S3** access ID/secret pair, with `us-east-1` and `s3.addressing_style` set to `path`. Obtain the pair via **Profile → API keys**, expand an S3-enabled key, and select **S3 credentials → Enable**; the secret is available only in that generation dialog. Use a **Read only** key for diagnosis, pinned to your workspace with S3 gateway allowed. Your workspace role must also permit S3 and listing.\n\nConfigure the profile interactively with `aws configure --profile dosya-help-check` rather than passing the secret as a shell argument. Never overwrite an existing unrelated profile. Set path style with `aws configure set s3.addressing_style path --profile dosya-help-check`. Replace `ws_example` below with **Bucket** from **Integrations → S3**:\n\n```sh\naws --profile dosya-help-check --region us-east-1 --endpoint-url https://api.dosya.dev/s3 s3api list-objects-v2 --bucket ws_example --max-keys 1 --no-paginate\n```\n\nLaunching this command signs a new request; clicking retry on a stored presigned URL does not. Expect one listing page, possibly with no Contents for an empty location, and CLI exit zero. A read-only list neither overwrites nor deletes files. If the result changes to a protocol, role, IP, active-hours or usage refusal, the time/signature symptom is resolved but access setup still needs its own correction. The key cannot exceed your role; no plan upgrade is required just to fix signing, though key counts and normal allowance rules still apply.\n\n## Presigned links, proxies and signature mismatch\n\n**Expired URL.** Ask the trusted application that generated the URL to create another after its signer has correct time. Do not extend `X-Amz-Expires`, rewrite `X-Amz-Date` or strip parameters by hand: those values participate in the signature. A presigned URL is a credential-bearing link; share it only with its intended recipient and never paste it into public diagnostics. Regeneration provides a new URL, not a permanent public Dosya share. Revoking its parent credential also removes access.\n\n**Clock is correct but SignatureDoesNotMatch persists.** Match the `DOSYA…` ID to the secret generated for that exact key. Confirm the endpoint includes `/s3`, path addressing is enabled, and the signed method, object path, encoded query, Host header and payload-hash header arrive unchanged. A proxy that rewrites any signed component can invalidate the signature. Check which profile the actual failing job selects; commands without the explicit `--profile` option can resolve environment credentials instead. Inspect the intended sources with `aws configure list --profile dosya-help-check` privately.\n\n**Cached or replayed request.** Disable the job's reuse of stored Authorization headers or presigned URLs and let its SDK sign each request at send time. Merely resending identical bytes keeps the old expiry. If testing direct access avoids a proxy, compare behavior using a fresh signature on each route rather than carrying one signature between different hosts.\n\n**Secret lost or exposed.** S3 **Active · show** cannot recover the secret. Create replacement credentials, update the affected signer and revoke the compromised key after validating the replacement. Revocation is irreversible and affects every client using that key/pair, while leaving cloud files intact. Do not rotate other clients' keys merely because one request was malformed.\n\n## Expected result\n\nA freshly generated read-only request succeeds against the intended Dosya bucket, or returns an exact access refusal that can be diagnosed separately. No data mutation was needed to establish that signing works. Record the corrected signer, endpoint and timestamp privately so the scheduled job uses the same configuration next time.\n\n## Related guides\n\n- [AWS CLI profile and transfer test](/integrations/s3-aws-cli-connect)\n- [S3 connection fields and permission boundary](/integrations/s3-connect)\n- [Troubleshoot other S3 access failures](/troubleshooting/s3)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}\n\n{text_body24}\n\n{text_body26}\n\n{text_body28}\n\n{text_body30}\n\n{text_body32}\n\n{text_body34}\n\n{text_body36}\n\n{text_body38}\n\n{text_body40}\n\n{text_body42}\n\n{text_body44}\n\n{text_body46}\n",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/api/src/lib/s3/auth.ts",
+        "sourceValue": "apps/api/src/lib/s3/auth.ts",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/api/src/lib/s3/auth.presign-expiry.unit.test.ts",
+        "sourceValue": "apps/api/src/lib/s3/auth.presign-expiry.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/api/src/lib/api-key-auth.ts",
+        "sourceValue": "apps/api/src/lib/api-key-auth.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/api/src/pages/s3/[...path].ts",
+        "sourceValue": "apps/api/src/pages/s3/[...path].ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "apps/api/src/lib/s3/xml.ts",
+        "sourceValue": "apps/api/src/lib/s3/xml.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "apps/api/src/lib/s3/operations/list-objects.ts",
+        "sourceValue": "apps/api/src/lib/s3/operations/list-objects.ts",
+        "kind": "source file path"
+      },
+      "keep00006": {
+        "value": "apps/web/src/pages/integrations/s3.tsx",
+        "sourceValue": "apps/web/src/pages/integrations/s3.tsx",
+        "kind": "source file path"
+      },
+      "keep00007": {
+        "value": "apps/web/src/components/api-keys/api-keys-section.tsx",
+        "sourceValue": "apps/web/src/components/api-keys/api-keys-section.tsx",
+        "kind": "source file path"
+      },
+      "keep00008": {
+        "value": "apps/api/src/pages/api/me/api-keys/s3-credentials.ts",
+        "sourceValue": "apps/api/src/pages/api/me/api-keys/s3-credentials.ts",
+        "kind": "source file path"
+      },
+      "keep00009": {
+        "value": "\n```sh\n# macOS or Linux\n date -u '+%Y-%m-%dT%H:%M:%SZ'\n# Linux systems that use systemd (not every container has it)\n timedatectl status\n```",
+        "sourceValue": "\n```sh\n# macOS or Linux\n date -u '+%Y-%m-%dT%H:%M:%SZ'\n# Linux systems that use systemd (not every container has it)\n timedatectl status\n```",
+        "kind": "fenced code"
+      },
+      "keep00010": {
+        "value": "\n```powershell\n# Windows PowerShell\n(Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')\nw32tm /query /status\n```",
+        "sourceValue": "\n```powershell\n# Windows PowerShell\n(Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')\nw32tm /query /status\n```",
+        "kind": "fenced code"
+      },
+      "keep00011": {
+        "value": "\n```sh\naws --profile dosya-help-check --region us-east-1 --endpoint-url https://api.dosya.dev/s3 s3api list-objects-v2 --bucket ws_example --max-keys 1 --no-paginate\n```",
+        "sourceValue": "\n```sh\naws --profile dosya-help-check --region us-east-1 --endpoint-url https://api.dosya.dev/s3 s3api list-objects-v2 --bucket ws_example --max-keys 1 --no-paginate\n```",
+        "kind": "fenced code"
+      },
+      "keep00012": {
+        "value": "`RequestTimeTooSkewed`",
+        "sourceValue": "`RequestTimeTooSkewed`",
+        "kind": "inline code"
+      },
+      "keep00013": {
+        "value": "`SignatureDoesNotMatch`",
+        "sourceValue": "`SignatureDoesNotMatch`",
+        "kind": "inline code"
+      },
+      "keep00014": {
+        "value": "`RequestTimeTooSkewed`",
+        "sourceValue": "`RequestTimeTooSkewed`",
+        "kind": "inline code"
+      },
+      "keep00015": {
+        "value": "`0`",
+        "sourceValue": "`0`",
+        "kind": "inline code"
+      },
+      "keep00016": {
+        "value": "`SignatureDoesNotMatch`",
+        "sourceValue": "`SignatureDoesNotMatch`",
+        "kind": "inline code"
+      },
+      "keep00017": {
+        "value": "`The request signature does not match`",
+        "sourceValue": "`The request signature does not match`",
+        "kind": "inline code"
+      },
+      "keep00018": {
+        "value": "`AccessDenied`",
+        "sourceValue": "`AccessDenied`",
+        "kind": "inline code"
+      },
+      "keep00019": {
+        "value": "`Request has expired`",
+        "sourceValue": "`Request has expired`",
+        "kind": "inline code"
+      },
+      "keep00020": {
+        "value": "`InvalidRequest`",
+        "sourceValue": "`InvalidRequest`",
+        "kind": "inline code"
+      },
+      "keep00021": {
+        "value": "`X-Amz-Expires is required for presigned requests`",
+        "sourceValue": "`X-Amz-Expires is required for presigned requests`",
+        "kind": "inline code"
+      },
+      "keep00022": {
+        "value": "`InvalidRequest`",
+        "sourceValue": "`InvalidRequest`",
+        "kind": "inline code"
+      },
+      "keep00023": {
+        "value": "`X-Amz-Expires must be an integer between 1 and 604800 seconds`",
+        "sourceValue": "`X-Amz-Expires must be an integer between 1 and 604800 seconds`",
+        "kind": "inline code"
+      },
+      "keep00024": {
+        "value": "`InvalidRequest`",
+        "sourceValue": "`InvalidRequest`",
+        "kind": "inline code"
+      },
+      "keep00025": {
+        "value": "`Invalid X-Amz-Date`",
+        "sourceValue": "`Invalid X-Amz-Date`",
+        "kind": "inline code"
+      },
+      "keep00026": {
+        "value": "`YYYYMMDDTHHMMSSZ`",
+        "sourceValue": "`YYYYMMDDTHHMMSSZ`",
+        "kind": "inline code"
+      },
+      "keep00027": {
+        "value": "`AccessDenied`",
+        "sourceValue": "`AccessDenied`",
+        "kind": "inline code"
+      },
+      "keep00028": {
+        "value": "`Missing X-Amz-Date`",
+        "sourceValue": "`Missing X-Amz-Date`",
+        "kind": "inline code"
+      },
+      "keep00029": {
+        "value": "`InvalidAccessKeyId`",
+        "sourceValue": "`InvalidAccessKeyId`",
+        "kind": "inline code"
+      },
+      "keep00030": {
+        "value": "`api.dosya.dev/s3`",
+        "sourceValue": "`api.dosya.dev/s3`",
+        "kind": "inline code"
+      },
+      "keep00031": {
+        "value": "`timedatectl`",
+        "sourceValue": "`timedatectl`",
+        "kind": "inline code"
+      },
+      "keep00032": {
+        "value": "`w32tm`",
+        "sourceValue": "`w32tm`",
+        "kind": "inline code"
+      },
+      "keep00033": {
+        "value": "`dosya-help-check`",
+        "sourceValue": "`dosya-help-check`",
+        "kind": "inline code"
+      },
+      "keep00034": {
+        "value": "`us-east-1`",
+        "sourceValue": "`us-east-1`",
+        "kind": "inline code"
+      },
+      "keep00035": {
+        "value": "`s3.addressing_style`",
+        "sourceValue": "`s3.addressing_style`",
+        "kind": "inline code"
+      },
+      "keep00036": {
+        "value": "`path`",
+        "sourceValue": "`path`",
+        "kind": "inline code"
+      },
+      "keep00037": {
+        "value": "`aws configure --profile dosya-help-check`",
+        "sourceValue": "`aws configure --profile dosya-help-check`",
+        "kind": "inline code"
+      },
+      "keep00038": {
+        "value": "`aws configure set s3.addressing_style path --profile dosya-help-check`",
+        "sourceValue": "`aws configure set s3.addressing_style path --profile dosya-help-check`",
+        "kind": "inline code"
+      },
+      "keep00039": {
+        "value": "`ws_example`",
+        "sourceValue": "`ws_example`",
+        "kind": "inline code"
+      },
+      "keep00040": {
+        "value": "`X-Amz-Expires`",
+        "sourceValue": "`X-Amz-Expires`",
+        "kind": "inline code"
+      },
+      "keep00041": {
+        "value": "`X-Amz-Date`",
+        "sourceValue": "`X-Amz-Date`",
+        "kind": "inline code"
+      },
+      "keep00042": {
+        "value": "`DOSYA…`",
+        "sourceValue": "`DOSYA…`",
+        "kind": "inline code"
+      },
+      "keep00043": {
+        "value": "`/s3`",
+        "sourceValue": "`/s3`",
+        "kind": "inline code"
+      },
+      "keep00044": {
+        "value": "`--profile`",
+        "sourceValue": "`--profile`",
+        "kind": "inline code"
+      },
+      "keep00045": {
+        "value": "`aws configure list --profile dosya-help-check`",
+        "sourceValue": "`aws configure list --profile dosya-help-check`",
+        "kind": "inline code"
+      },
+      "keep00046": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00047": {
+        "value": "<a class=\"process-diagram-link\" href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"process-diagram-link\" href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00048": {
+        "value": "<picture class=\"process-diagram\">",
+        "sourceValue": "<picture class=\"process-diagram\">",
+        "kind": "HTML tag"
+      },
+      "keep00049": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00050": {
+        "value": "<img src=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" alt=\"Process diagram: distinguish signature mismatch from presigned expiry, check the actual signer, create a fresh request and test a read-only bucket list.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00051": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00052": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00053": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00054": {
+        "value": "<a class=\"process-diagram-full\" href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"process-diagram-full\" href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-fix-signature-time-error-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00055": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00056": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00057": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00058": {
+        "value": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html",
+        "sourceValue": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html",
+        "kind": "link destination"
+      },
+      "keep00059": {
+        "value": "/integrations/s3-aws-cli-connect",
+        "sourceValue": "/integrations/s3-aws-cli-connect",
+        "kind": "link destination"
+      },
+      "keep00060": {
+        "value": "/integrations/s3-connect",
+        "sourceValue": "/integrations/s3-connect",
+        "kind": "link destination"
+      },
+      "keep00061": {
+        "value": "/troubleshooting/s3",
+        "sourceValue": "/troubleshooting/s3",
+        "kind": "link destination"
+      },
+      "keep00062": {
+        "value": "**Code**",
+        "sourceValue": "**Code**",
+        "kind": "catalog UI label",
+        "catalogContext": "Raw XML element name, not translated UI label."
+      },
+      "keep00063": {
+        "value": "**Message**",
+        "sourceValue": "**Message**",
+        "kind": "catalog UI label",
+        "catalogContext": "Raw XML element name, not translated UI label."
+      },
+      "keep00064": {
+        "value": "**Profil → API anahtarları**",
+        "sourceValue": "**Profile → API keys**",
+        "kind": "catalog UI label"
+      },
+      "keep00065": {
+        "value": "**S3 kimlik bilgileri → Etkinleştir**",
+        "sourceValue": "**S3 credentials → Enable**",
+        "kind": "catalog UI label"
+      },
+      "keep00066": {
+        "value": "**Etkin · göster**",
+        "sourceValue": "**Active · show**",
+        "kind": "catalog UI label"
+      }
+    },
+    "sourceHash": "5c769c8d6f1ef4b7220942d153bbb28a166154c9e9a22d95dd2e41450d873f7e",
+    "translationDate": "2026-10-22",
+    "targetEofNormalization": {
+      "reason": "Single target EOF newline before initial independent review."
+    }
+  }
+}

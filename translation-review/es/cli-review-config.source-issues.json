@@ -1,0 +1,41 @@
+{
+  "article": "cli-review-config",
+  "sourcePreserved": true,
+  "publication": "draft",
+  "issues": [
+    {
+      "fields": [
+        "body8"
+      ],
+      "claim": "No-argument and JSON config forms return api_key: <redacted> when a stored key exists.",
+      "actual": "JSON form includes the redacted marker, but non-JSON all-config output omits the api_key field entirely. Both avoid exposing the secret.",
+      "evidence": [
+        "apps/cli/src/commands/config-cmd.ts:redact/configGet"
+      ],
+      "handling": "Preserved English marker claim in Spanish; no source or CLI behavior changes."
+    },
+    {
+      "fields": [
+        "body22"
+      ],
+      "claim": "Check overrides without printing their contents.",
+      "actual": "The immutable source example hides DOSYA_API_KEY contents but prints DOSYA_API_BASE.",
+      "evidence": [
+        "apps/help/src/content/articles/cli-review-config.md"
+      ],
+      "handling": "Preserved exact code example and source claim; no command execution."
+    },
+    {
+      "fields": [
+        "body14"
+      ],
+      "claim": "Production API base is https://api.dosya.dev.",
+      "actual": "DEFAULT_API_BASE agrees, while configHelp still contains obsolete default https://dosya.dev.",
+      "evidence": [
+        "apps/cli/src/config.ts:DEFAULT_API_BASE",
+        "apps/cli/src/commands/config-cmd.ts:HELP"
+      ],
+      "handling": "Correct source guide remains authoritative; CLI help defect recorded separately without runtime mutation."
+    }
+  ]
+}

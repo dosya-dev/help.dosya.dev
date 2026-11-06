@@ -1,0 +1,48 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Lister les dossiers et fichiers avec l’API REST",
+    "summary": "Appelez GET /api/files avec une clé de lecture, parcourez un espace de travail ou dossier par pages et interprétez les refus d’accès, verrouillages, masquages et limites de portée.",
+    "verification": "Code source examiné le 14/10/2026. Paramètres de requête, bornes de pagination, champs de réponse, tri, contrôles d’espace de travail et de dossier, masquage et verrouillage des dossiers, permissions de rôle et restrictions REST vérifiés dans {keep00000} ; {keep00001} ; {keep00002} ; {keep00003} ; {keep00004} ; {keep00005} ; {keep00006} ; {keep00007} ; et {keep00008}. Preuves issues du dépôt local uniquement, sans requête en production. Exemple corrigé le 22/10/2026 : export de DOSYA_WORKSPACE_ID pour l’exemple Python de pagination. Propagation vérifiée dans un shell local isolé, sans requête API.",
+    "keyword0": "requête GET /api/files",
+    "keyword1": "API lister les fichiers du stockage cloud",
+    "keyword2": "liste de fichiers avec l’API REST",
+    "keyword3": "API pagination des fichiers",
+    "keyword4": "identifiant de dossier folder_id",
+    "alt8": "Processus REST de liste de fichiers : identifiant d’espace de travail et clé de lecture, métadonnées paginées et vérifications des limites d’accès.",
+    "alt9": "Sélecteur d’autorisations de clé API dosya : Read only permet de lister les métadonnées des dossiers et fichiers via REST.",
+    "body0": "Utilisez {keep00012} pour lister les dossiers et fichiers visibles à un emplacement de l’espace de travail. La réponse fournit métadonnées, fil d’Ariane, permissions et pagination des fichiers. Elle ne renvoie aucun octet de fichier et ne crée pas de lien de partage.",
+    "body2": "## Identifiants et conditions d’accès",
+    "body4": "Créez une clé API **Read only** ou {keep00093}, avec {keep00094} autorisé sous {keep00095}. Limitez-la à l’espace de travail voulu si l’intégration ne doit pas en énumérer d’autres. Les clés API ordinaires avec ancrage de dossier sont refusées sur REST. Utilisez ici une restriction à un espace de travail sans ancrage de dossier.",
+    "body6": "La clé restreint les droits du compte qui l’a créée. Ce compte doit rester membre de l’espace de travail et son rôle doit inclure {keep00013}. Les restrictions de dossier, les règles de masquage, les verrouillages complets et l’appartenance sont vérifiés avant de renvoyer la liste.",
+    "body8": "Une clé {keep00096} ne peut pas appeler ce point de terminaison GET. Le refus précise l’opération exacte : {keep00014}.",
+    "body10": "{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}{keep00074}{keep00075}{keep00076}Listez la racine d’un espace de travail connu, suivez la pagination et vérifiez que le contenu restreint ou masqué n’apparaît pas dans la réponse. {keep00077}Ouvrir la capture en taille réelle{keep00078}.{keep00079}{keep00080}",
+    "body12": "## Étapes",
+    "body14": "Définissez le secret de façon privée et utilisez un identifiant d’espace de travail renvoyé par {keep00015} :\n{keep00009}",
+    "body16": "{keep00016} est obligatoire : son absence renvoie {keep00017}. Sans {keep00018}, la route liste la racine de l’espace de travail ou celle autorisée au membre humain si son accès est limité à un dossier.",
+    "body18": "Le JSON d’une réponse réussie contient :",
+    "body20": "- {keep00019} : métadonnées des dossiers enfants de l’emplacement actuel.\n- {keep00020} : page actuelle de métadonnées de fichiers, dont les identifiants utilisés par les autres routes de fichiers.\n- {keep00021} : libellés de dossiers de la racine au dossier courant lors de la consultation d’un sous-dossier.\n- {keep00022} et la valeur résolue de {keep00023}.\n- {keep00024}, {keep00025} et {keep00026} selon le rôle actuel de l’appelant et l’état du dossier.\n- {keep00027}, {keep00028}, {keep00029} et {keep00030}.",
+    "body22": "Dossiers et fichiers sont dans des tableaux distincts. {keep00031} et {keep00032} décrivent la page de fichiers, pas le nombre de dossiers enfants.",
+    "body24": "{keep00081}{keep00082}{keep00083}{keep00084}{keep00085}Une clé **Read only** suffit pour lister et empêche ce même identifiant d’importer, déplacer, partager ou supprimer du contenu. {keep00086}Ouvrir la capture en taille réelle{keep00087}.{keep00088}{keep00089}",
+    "body26": "## Lister un sous-dossier ou filtrer par nom",
+    "body28": "Passez l’identifiant d’un dossier connu pour lister ses enfants directs :\n{keep00010}",
+    "body30": "Les espaces aux extrémités de {keep00033} sont retirés, puis les noms sont comparés sans tenir compte de la casse. Les jokers sont du texte de recherche, pas des motifs SQL bruts. Un membre restreint qui nomme un dossier hors de la sous-arborescence autorisée reçoit {keep00034} avec HTTP 403.",
+    "body32": "Les clés de tri prises en charge sont {keep00035}, {keep00036}, {keep00037}, {keep00038}, {keep00039}, {keep00040}, {keep00041}, {keep00042}, {keep00043}, {keep00044}, {keep00045}, {keep00046} et {keep00047}. Utilisez {keep00048} ou {keep00049} avec une clé seule. Les anciennes valeurs {keep00050}, {keep00051}, {keep00052} et {keep00053} sont aussi acceptées. Un tri inconnu est remplacé sans risque par un tri du plus récent au plus ancien.",
+    "body34": "## Récupérer toutes les pages de fichiers",
+    "body36": "La taille de page par défaut est 100. {keep00054} est borné à **10–500** et {keep00055} commence à 1. Continuez jusqu’à ce que la page renvoyée atteigne {keep00056} :\n{keep00011}",
+    "body38": "Les fichiers peuvent changer entre les pages à décalage. Pour un export stable, évitez les renommages, importations et suppressions simultanés, puis dédupliquez les lignes recueillies par identifiant de fichier.",
+    "body40": "## Interpréter les refus d’accès et verrouillages",
+    "body42": "| Réponse | Signification et action suivante |\n| --- | --- |\n| **401**, {keep00057} ou message signalant une clé invalide | Rétablissez le jeton au porteur complet et vérifiez son expiration ou sa révocation. |\n| **403**, {keep00058} | Créez une clé dont les protocoles incluent API REST. |\n| **403**, {keep00059} | Vérifiez l’identifiant d’espace de travail et rétablissez l’appartenance. Une clé ne peut pas l’accorder. |\n| **403**, {keep00060} | Le rôle actuel n’a pas {keep00061}. Demandez sa modification à un administrateur de l’espace de travail. |\n| **403** avec {keep00062} et {keep00063} | Déverrouillez le dossier par un processus autorisé et fournissez son jeton {keep00064} actuel si l’intégration prend en charge les dossiers verrouillés. |\n| **404**, {keep00065} | Le dossier n’existe pas pour ce demandeur, y compris s’il est masqué ou sous un ancêtre masqué. N’en déduisez pas la présence de contenu masqué. |",
+    "body44": "Les fichiers et dossiers masqués sont exclus des résultats ordinaires, sauf si l’appelant peut gérer ce contenu. Un dossier {keep00066} reste listable. La réponse définit {keep00067} pour que les clients puissent masquer les actions de téléchargement.",
+    "body46": "## Résultat attendu",
+    "body48": "Chaque requête renvoie HTTP 200 avec uniquement les dossiers et fichiers visibles par le propriétaire de l’identifiant à l’emplacement demandé. Suivre {keep00068} donne les fichiers accessibles sans télécharger d’octets ni modifier l’espace de travail.",
+    "body50": "## Guides associés",
+    "body52": "- [Commencer avec l’API REST]({keep00090})\n- [Choisir une clé API autorisant la lecture]({keep00091})\n- [Traiter les erreurs API et la pagination]({keep00092})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "catalog": "Read only reste inchangé : le catalogue fournit Read-only, mais pas ce libellé exact."
+    }
+  }
+}

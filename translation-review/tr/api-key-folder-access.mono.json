@@ -1,0 +1,132 @@
+{
+  "title": {
+    "text": "API anahtarını çalışma alanındaki bir klasörle sınırlayın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "WebDAV veya S3 erişimini tek klasöre bağlayıp görünen alt ağacı doğrulayın. Kök klasörü çöpe taşımanın veya kalıcı silmenin etkisini öğrenin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/api/src/pages/webdav/[...path].ts, apps/api/src/pages/webdav/[...path].anchor-homes.unit.test.ts, apps/api/src/pages/s3/[...path].ts, apps/api/src/pages/s3/[...path].unit.test.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/access/gate.ts, apps/api/src/middleware.ts, apps/api/src/lib/access/folder-scoped-keys.ts, apps/ftp-server/src/sftp.ts ve apps/web/src/components/api-keys/api-keys-section.tsx üzerinden yerel inceleme yapıldı. Üretim durumu: kök klasör davranışı yayımdan sonra canlı ortamda yeniden kontrol edilmeli.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "klasör kapsamlı API anahtarı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "çalışma alanı anahtarı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "kök klasör",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "kısıtlı erişim bilgisi",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "bulut depolama",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Dört panelde kök klasör seçilir. WebDAV veya bir kez gösterilen S3 erişim bilgileri hazırlanır. Protokolün rol izni kontrol edilir. Kardeş klasör yolu reddedilir.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Çalışma alanı, klasör ve protokol sınırları için dosya.dev API anahtarı kısıtlamaları.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Kök klasör seçmek, o klasör ve alt öğelerini erişim bilgisinin görünür kökü yapar. Bu kısıtlama WebDAV ve S3 ağ geçitlerinde uygulanır. REST veya SFTP üzerinde uygulanmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" alt=\"Dört panelde kök klasör seçilir. WebDAV veya bir kez gösterilen S3 erişim bilgileri hazırlanır. Protokolün rol izni kontrol edilir. Kardeş klasör yolu reddedilir.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde kök klasör seçilir. WebDAV veya bir kez gösterilen S3 erişim bilgileri hazırlanır. Protokolün rol izni kontrol edilir. Kardeş klasör yolu reddedilir. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Desteklenen birleşim",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**Profil → API anahtarları** açıp **Yeni API anahtarı** seçin. **Kısıtlamalar ve geçerlilik süresi** bölümünü genişletin. **Nelere erişebilsin?** altında çalışma alanını seçip **Klasör seç…** kullanın. Seçicinin başlığı **Anahtarı bir klasörle sınırla**, onay seçeneği **Klasör seç** olarak görünür.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Protokoller altında **WebDAV** veya **S3 ağ geçidi** seçin. Çalışma alanı rolü WebDAV için `access_webdav`, S3 için `access_s3` içermelidir. Normal REST, `This API key is anchored at a folder and can only be used over WebDAV or the S3 gateway` içeren JSON döndürür. SFTP istemcisi ise ağ geçidi kimlik doğrulama veya istek hatasını bildirir.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Geçici bir çalışma alanı ağacı hazırlayın. Hedef kök klasöre bir dosya, kardeş klasöre başka dosya koyun.\n2. Anahtar penceresinde gereken işlem iznini seçin. Çalışma alanıyla sınırlayın. **Klasör seç…** ile kök klasörü seçip WebDAV veya S3 izni verin.\n3. WebDAV için `dos_…` gizli anahtarını oluşturun. S3 için kaydedilen anahtarı genişletin. **S3 kimlik bilgileri** altında **Etkinleştir** seçin. Bir kez gösterilen **Erişim anahtarı kimliği**, **Gizli erişim anahtarı**, **Uç nokta** ve **Bölge** bilgilerini kopyalayın.\n4. Üye rolünde ilgili protokol izni olduğunu doğrulayın. WebDAV sürücüsünü bağlayın veya S3 çalışma alanına erişin. Görünen kökün seçilen klasörden başlamasını doğrulayın.\n5. Seçilen anahtar iznine göre o alt ağaçtaki izinli test öğesini okuyun veya yazın.\n6. Kardeş klasör yolunu isteyip reddedildiğini doğrulayın. Sınırı kaydettikten sonra geçici anahtarı geçersiz kılın.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Kök klasörün yaşam döngüsü",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Kapsam, protokol, mevcut üye rolü, kilitler ve diğer anahtar koşulları uygulanmaya devam eder. WebDAV `This API key is not permitted to use WebDAV` veya `This role is not permitted to use WebDAV` gibi metin döndürür. S3 eşdeğer ağ geçidi veya rol mesajını içeren XML `AccessDenied` döndürür. Üyenin kendi klasör sınırı erişim bilgisini daha da daraltabilir. Uyumsuz birleşim `This API key is anchored outside your permitted folder` döndürür.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Kök klasör çöpe taşındığında WebDAV ve S3, `This API key's anchor folder is no longer available` yanıtını verir. Klasörü geri yüklemek kimliğini yeniden kullanılabilir yapabilir. Kök klasörü veya onu içeren alt ağacı kalıcı silmek oraya bağlı tüm anahtarları siler. REST/S3 kimlik doğrulama önbelleklerini temizler. Anahtarların kaldırılması geri alınamaz.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body20": {
+    "text": "Mevcut kök klasörü taşımak veya yeniden adlandırmak saklanan klasör kimliğini korur. İstemciler yeni kapsamlı anahtar almak yerine aynı alt ağacı yeni yerinde veya adıyla görür.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Protokol kökü seçilen klasörü ve alt öğelerini gösterir. Kardeş klasör verisine erişilemez. Çöpe taşınan veya kalıcı silinen kök klasör erişimi genişletmek yerine reddeder.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"Çalışma alanı, klasör ve protokol sınırları için dosya.dev API anahtarı kısıtlamaları.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Kök klasörü uygun işlem izniyle birlikte kullanın. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [API anahtarı oluşturma ve yönetme](/developers/api-key)\n- [Anahtar izni seçme](/developers/api-key-scopes)\n- [Üyeyi bir klasörle sınırlama](/workspaces/folder-access)\n",
+    "changed": false,
+    "why": ""
+  }
+}

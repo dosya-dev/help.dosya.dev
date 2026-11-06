@@ -1,0 +1,33 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Cancellation does not guarantee that every temporary storage teardown succeeds.",
+  "entries": [
+    {
+      "keys": [
+        "body12",
+        "body18"
+      ],
+      "sourceClaim": "Partial remote-download storage is cleaned up; a winning cancellation removes partial storage.",
+      "currentImplementation": "performCancelCleanup awaits cleanupR2 before setting cancelled, but abortMultipart swallows abort errors and cleanupR2 swallows head/delete errors. A cancelled row proves no incomplete file was registered or exposed, not successful removal of every temporary part/object. The monitor guide already gives the best-effort qualification.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/remote-download/durable-object.ts",
+          "symbols": [
+            "performCancelCleanup",
+            "cleanupR2",
+            "abortMultipart"
+          ]
+        },
+        {
+          "file": "apps/help/src/content/articles/remote-download-monitor.md",
+          "sections": [
+            "Read each state",
+            "Error labels and recovery"
+          ]
+        }
+      ],
+      "resolution": "Qualify English cancellation cleanup as best-effort and distinguish temporary-object removal from the no-incomplete-file registration guarantee. Update affected locales together before publication. German preserves the current English meaning."
+    }
+  ]
+}

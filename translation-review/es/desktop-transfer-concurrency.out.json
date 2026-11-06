@@ -1,0 +1,45 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Ajusta las transferencias simultáneas de escritorio",
+    "summary": "Ajusta las transferencias simultáneas y el ancho de banda de sincronización. Comprueba cuántas tareas se ejecutan y su velocidad sin sobrecargar el ordenador.",
+    "verification": "Revisión de `{keep00000}`, `{keep00001}`, `transfer-concurrency.ts` y ajustes en directo del semáforo en `index.ts` el 14/10/2026. No se probó el comportamiento de producción para esta revisión.",
+    "keyword0": "transferencias simultáneas de escritorio",
+    "keyword1": "sincronización avanzada de escritorio",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Ajuste de Máx. transferencias simultáneas en escritorio, guardado y comprobación del progreso en directo.",
+    "alt8": "Actividad de Sincronización de escritorio con operaciones fechadas para evaluar el cambio de transferencias simultáneas.",
+    "body0": "Usa {keep00026} para equilibrar velocidad y uso de CPU, memoria, disco y red. {keep00027} indica un intervalo de 1–10 y empieza en 3. Tómalo como intervalo recomendado: el guardado actual acepta cualquier número positivo, también fracciones y valores superiores a 10. El motor aplica el ajuste en cuanto lo guardas; no hace falta reiniciar el trabajo activo.",
+    "body2": "{keep00003}\n  {keep00004}\n    {keep00005}{keep00006}{keep00007}{keep00008}\n  {keep00009}\n  {keep00010}Ajusta las transferencias simultáneas de base en Ajustes de Sincronización, guarda y evalúa con una subida o descarga real, no solo con el número. {keep00011}Abrir captura a tamaño completo{keep00012}.{keep00013}\n{keep00014}",
+    "body4": "## Antes de empezar",
+    "body6": "- No cambies una carpeta importante durante la prueba. Usa un emparejamiento con varios archivos desechables para poder transferir varios a la vez.\n- Anota los valores actuales de {keep00028}, {keep00029} y {keep00030} antes de editarlos.\n- Confirma que el emparejamiento no esté {keep00031}, {keep00032}, {keep00033}, {keep00034} o {keep00035}. El ajuste no permite saltarse esos estados.\n- Es un ajuste de sincronización para todo el dispositivo, no un control de plan ni rol de espacio de trabajo. El miembro con sesión iniciada sigue necesitando permiso para leer y escribir los archivos en la nube implicados.",
+    "body8": "## Pasos",
+    "body10": "1. Abre {keep00036}, pulsa {keep00037} y busca {keep00038}.\n2. Introduce un entero de **1** a **10**, el intervalo que anuncia el control. Empieza por **3**, su valor inicial. Usa 1–2 si el ordenador o la conexión tienen pocos recursos; aumenta de uno en uno mientras ambos respondan bien. Aunque el guardado y el motor aceptan fracciones positivas y valores mayores de 10, no están validados como ajustes admitidos y pueden generar cantidades de tareas inesperadas.\n3. Si el problema es el ancho de banda, ajusta {keep00039} o {keep00040}. **0** significa sin límite; cada límite se comparte entre todas las transferencias, no se concede por archivo.\n4. Pulsa {keep00041}. Aparece {keep00042}. La aplicación guarda las velocidades en bytes por segundo y actualiza el control de transferencias activo.\n5. Vuelve a {keep00043}, pulsa {keep00044} en el emparejamiento de prueba y observa el progreso. La fila puede mostrar porcentaje, archivos o bytes, velocidad y tiempo estimado. Abre {keep00045} para distinguir análisis y comparación de la transferencia de bytes.",
+    "body12": "{keep00015}\n  {keep00016}{keep00017}{keep00018}\n  {keep00019}Actividad indica si el emparejamiento compara, analiza, sube o descarga mientras evalúas el nuevo número de transferencias simultáneas. {keep00020}Abrir captura a tamaño completo{keep00021}.{keep00022}\n{keep00023}",
+    "body14": "El número es un valor base. No garantiza esa cantidad exacta de solicitudes de red en todo momento. La sincronización general usa el valor positivo guardado en su semáforo de transferencias entre emparejamientos. Los lotes directos con URL firmada redondean primero hacia abajo y calculan grupos mayores: para archivos normales o mixtos usan {keep00002}; para archivos de **256 KiB o menos**, hasta el doble, con un máximo de 16. Con el valor inicial 3, los máximos son 6 tareas normales y 12 para archivos pequeños. Un solo archivo, el análisis, los límites de solicitudes de la API o de ancho de banda pueden dejar capacidad sin usar.",
+    "body16": "## Resultado esperado",
+    "body18": "Tras {keep00046}, un ciclo de prueba con trabajo pendiente continúa con el nuevo límite del dispositivo. Los archivos llegan al destino que exige el modo y la aplicación sigue respondiendo. No hay contador separado de tareas de subida directa calculadas: verifica archivos completados, velocidad y errores, sin deducir la simultaneidad de una sola barra.",
+    "body20": "## Solución de problemas",
+    "body22": "**El valor funciona de forma inesperada.** Vuelve a un entero de 1 a 10. El control anuncia ese intervalo, pero el guardado no exige un entero ni aplica el máximo. No uses cero para indicar sin límite: solo significa eso en los dos campos de ancho de banda.",
+    "body24": "**Un valor mayor va más lento.** Vuelve al anterior. Muchos archivos pequeños, la carga del disco, los límites de solicitudes del servidor o un límite compartido de ancho de banda pueden hacer inútiles las tareas extra. Una fila {keep00047} se reanuda según el plazo de reintento del servidor.",
+    "body26": "**Las transferencias siguen una a una.** Confirma que haya varios archivos aptos listos a la vez. Un archivo grande, una fase de análisis, un conflicto o una cola de un archivo no demuestran trabajo en paralelo.",
+    "body28": "**Los ajustes se guardan, pero hay archivos con errores.** Despliega **N archivos sin sincronizar** en Resumen y lee cada motivo. El ajuste no corrige permisos, límites de almacenamiento, bloqueos ni una ruta local no disponible.",
+    "body30": "## Guías relacionadas",
+    "body32": "- [Diagnostica la sincronización]({keep00024})\n- [Elige el modo]({keep00025})\n"
+  },
+  "terms": [
+    {
+      "en": "transfer concurrency",
+      "es": "transferencias simultáneas",
+      "pos": "noun f pl",
+      "where": "Desktop sync transfer scheduling and base setting; conceptual prose follows actual Máx. transferencias simultáneas catalog label.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body14": {
+      "term": "Presigned direct batches use signed URLs. General sync worker/semaphore technical explanation, not peer-to-peer product feature."
+    }
+  }
+}

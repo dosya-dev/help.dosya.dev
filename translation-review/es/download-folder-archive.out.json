@@ -1,0 +1,51 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Descarga una carpeta de la nube como archivo comprimido ZIP",
+    "summary": "Descarga una carpeta de dosya con sus rutas anidadas, identifica contenido protegido o vacío y resuelve los límites exactos de tamaño y número de archivos del archivo comprimido.",
+    "verification": "Se verificaron la acción contextual de carpeta, las reglas de entradas recursivas y los rechazos en {keep00000}, {keep00001} y {keep00002}. Solo pruebas del repositorio local; sin solicitudes en producción. Comprobación puntual el 23/10/2026 con {keep00003}, {keep00004} y {keep00005}: ZIP respeta accesos personales a carpetas antecesoras, pero excluye siempre archivos con modo propio view_only/full_lock. Desbloquear la vista previa no altera ese modo guardado. Se conserva la fecha de revisión completa; sin descarga en producción.",
+    "keyword0": "descargar carpeta de la nube",
+    "keyword1": "archivo comprimido ZIP de carpeta",
+    "keyword2": "descargar árbol de carpetas",
+    "keyword3": "descarga de almacenamiento en la nube",
+    "alt7": "Acción Download del menú de carpeta y descarga ZIP por transmisión que conserva las rutas de archivos anidadas.",
+    "alt8": "Fila de carpeta de dosya lista para descargar un archivo comprimido desde Archivos.",
+    "body0": "Descargar una carpeta crea un ZIP por transmisión con los archivos descargables de esa carpeta y sus subcarpetas. Conserva las rutas hasta cada archivo incluido. Las carpetas descendientes vacías no aparecen: el ZIP contiene entradas de archivos, no entradas independientes de carpetas.",
+    "body2": "Necesitas un rol del espacio de trabajo con **download_files**. La acción {keep00033} de la carpeta no aparece sin ese permiso. El archivo comprimido no revela contenido tras límites ocultos o bloqueados. Antes de descargar, desbloquea las carpetas antecesoras con contraseña a las que tengas acceso. Para incluir un archivo, un gestor con permiso debe quitar expresamente su modo propio {keep00034} o {keep00035}. Desbloquear su vista previa para ti no basta.",
+    "body4": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Inicia el archivo comprimido desde la fila de carpeta, espera la descarga y compara la jerarquía extraída con dosya. {keep00018}Abrir captura a tamaño completo{keep00019}.{keep00020}{keep00021}",
+    "body6": "## Pasos",
+    "body8": "1. En {keep00036}, confirma el espacio de trabajo y ve a la carpeta superior.\n2. Abre primero la carpeta que vas a descargar si necesitas revisar su contenido. Vuelve a la superior cuando la lista sea correcta.\n3. Abre el menú de acciones de la fila y elige {keep00037}. En el menú que se abre al hacer clic derecho, aparece entre {keep00038} y {keep00039}.\n4. El navegador abre la solicitud de archivo comprimido y empieza a guardar {keep00006}. Si se acepta el adjunto, la pestaña temporal suele cerrarse al pasar a la lista de descargas.\n5. Espera a que el navegador marque el archivo como completado antes de abrirlo, moverlo o renombrarlo.",
+    "body10": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Una sola carpeta seleccionada sigue siendo una solicitud de archivo comprimido, aunque su árbol tenga muchos descendientes. {keep00027}Abrir captura a tamaño completo{keep00028}.{keep00029}{keep00030}",
+    "body12": "## Nombres incluidos y elementos protegidos",
+    "body14": "En el ZIP, la ruta de cada archivo incluido empieza con el nombre de la carpeta elegida y conserva los segmentos hasta ese archivo. dosya normaliza cada segmento para que pueda extraerse de forma segura. Las rutas coincidentes se conservan con nombres numerados, sin sobrescribirse.",
+    "body16": "Se excluyen archivos en {keep00040}, archivos bloqueados con contraseña y contenido oculto fuera de tu vista disponible. Así el archivo comprimido no revela que existe un nombre protegido. Si esperabas uno, revisa su bloqueo y cada antecesora. Desbloquear una carpeta para ti puede permitir descendientes aptos, pero un archivo con modo propio {keep00041} o {keep00042} sigue excluido aunque desbloquees su vista previa. Pide a un gestor con permiso que quite su bloqueo solo si se pretende permitir descargas y solicita otro archivo comprimido.",
+    "body18": "## Límites de descarga de carpetas",
+    "body20": "La preparación del archivo comprimido rechaza árboles con más de **10.000 archivos descargables** con **«Too many files to archive at once (max 10000)»**. El tamaño de origen total no puede superar **5 GiB**; el rechazo es **«Archive too large (max 5 GiB)»**. Son límites por ZIP, independientes del espacio libre en tu ordenador.",
+    "body22": "Una carpeta realmente vacía devuelve **«This folder is empty - there's nothing to download.»**. Si seleccionaste varias carpetas vacías con la acción en lote, devuelve **«These folders are empty - there's nothing to download.»**. Una carpeta protegida o no disponible puede devolver **«No items found»**, sin explicar qué se ocultó.",
+    "body24": "## Resultado esperado",
+    "body26": "Extrae el ZIP en un directorio local nuevo. Compara el nombre de la carpeta superior, las rutas descendientes y una muestra de tamaños de archivos con Archivos. No borres la carpeta de la nube hasta que el archivo comprimido se abra, estén las ramas previstas y se lean archivos representativos.",
+    "body28": "Si un archivo del ZIP desapareció del almacén de objetos pero seguía en la base de datos, dosya añade el aviso {keep00007} en su ruta. Por ejemplo, {keep00008} pasa a {keep00009}. El aviso indica que faltan los bytes originales en este ZIP. Prueba {keep00043} del archivo individual; si también falla, indica a soporte el nombre visible del archivo.",
+    "body30": "## Guías relacionadas",
+    "body32": "- [Gestiona una descarga de carpeta grande]({keep00031})\n- [Verifica el ZIP descargado]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body2": {
+      "free": "download_files es un identificador de permiso del código, no una etiqueta traducible."
+    },
+    "body20": {
+      "decimal": "10.000 es diez mil, con punto de miles español.",
+      "nbsp": "5 GiB dentro de la respuesta API inglesa conserva sus bytes; fuera del literal se usa espacio no separable."
+    },
+    "body22": {
+      "free": "Los rechazos API se conservan en inglés. Los dos mensajes de carpeta vacía incluyen un punto en la cita fuente; se conserva aunque la API real no lo incluye.",
+      "term": "Download solo aparece dentro de rechazos API ingleses conservados exactamente; no es instrucción traducible."
+    },
+    "verification": {
+      "term": "Source check describe inspección de código, no origen de importación."
+    },
+    "body26": {
+      "term": "Match aquí es comparar rutas y tamaños, no una coincidencia de búsqueda del editor definida en el glosario."
+    }
+  }
+}

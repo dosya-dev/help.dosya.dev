@@ -1,0 +1,41 @@
+{
+  "target": "de",
+  "results": {
+    "title": "dosya-API-Anfragelimits behandeln",
+    "summary": "Lesen Sie die Anfragelimit-Header von dosya, beachten Sie Retry-After und ergänzen Sie eine begrenzte Zufallswartezeit. Wiederholen Sie sicher, statt bei 429 ständig neu anzufragen.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/api/src/middleware.ts; apps/api/src/lib/rate-limit.ts; apps/api/src/lib/usage/enforce.ts; apps/cli/src/client.ts geprüft. Kein Lasttest in Produktion.",
+    "keyword0": "API-Anfragelimits behandeln",
+    "keyword1": "Entwicklerbetrieb",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Anfragelimit-Header prüfen, Retry-After lesen, nur sichere Aktionen wiederholen und drei Wartezeiten auf je 60 Sekunden begrenzen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen für Anfragelimits.",
+    "body0": "dosya setzt mehrere Limits durch. Allgemeiner angemeldeter Verkehr und Uploads erlauben 300 Anfragen pro Minute und Konto, Listen 600 pro Minute. Für angemeldeten IP-Verkehr gelten außerhalb der Desktop-Synchronisierungsausnahme 600 pro Minute. Ein API-Schlüssel kann zusätzlich ein eigenes Minutenkontingent haben.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Anfragelimit-Header prüfen, Retry-After lesen, nur sichere Aktionen wiederholen und drei Wartezeiten auf je 60 Sekunden begrenzen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Anfragelimit-Header prüfen, Retry-After lesen, nur sichere Aktionen wiederholen und drei Wartezeiten auf je 60 Sekunden begrenzen. <a class=\"workflow-map-full\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Lassen Sie den Client Antwortstatus und Header bewahren. Ein JSON-Parser allein verliert das Wiederholungssignal.\n- Entscheiden Sie, ob die Anfrage sicher wiederholbar ist. Lesen ist meist sicher. Änderungen brauchen einen routenspezifischen Nachweis oder eine Idempotenzzusage.\n- Halten Sie Parallelität unter der dokumentierten Grenze. Wiederholungen ersetzen keine Steuerung.",
+    "body8": "## Schritte",
+    "body10": "1. Prüfen Sie jede Antwort auf `X-RateLimit-Limit`, `X-RateLimit-Remaining` und `X-RateLimit-Reset`. Der allgemeine Begrenzer liefert diese Header auch bei Erfolg.\n2. Lesen Sie bei 429 zuerst `Retry-After`, dann den Inhalt. Ein API-Schlüssel kann `This API key has exceeded its requests-per-minute limit` melden. Dabei ist nur `Retry-After` garantiert.\n3. Warten Sie die Serverfrist und ergänzen Sie eine kleine Zufallswartezeit, damit parallele Worker nicht gemeinsam fortfahren. Begrenzen Sie fehlerhafte oder überlange Werte passend zur Jobfrist.\n4. Wiederholen Sie danach Lesen oder einen idempotenten Upload. Prüfen Sie bei ungewissem Verschieben, Umbenennen, Papierkorbverschieben oder anderen Änderungen den entfernten Zustand, statt automatisch zu wiederholen.\n5. Begrenzen Sie die Versuche. dosya CLI wiederholt höchstens dreimal. Ersatzwartezeiten sind 1, 3 und 8 Sekunden. Ein gültiges `Retry-After` wird auf 60 Sekunden begrenzt.\n6. Notieren Sie Route, Status, Versuch und Wartezeit ohne Zugangsdaten. Senken Sie Parallelität, wenn 429 nach einem vollen Rücksetzfenster wiederkehrt.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen für Anfragelimits.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die in dieser Anleitung zu Anfragelimits genannten API- und SDK-Einstiege. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der Client wartet, bis wieder Kapazität besteht, und beendet Versuche nach seinem begrenzten Budget. Die Automatisierung unterscheidet API-Schlüsselkontingente von Konto- oder IP-Limits. Dabei setzt sie nicht voraus, dass die Header identisch sind.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**`Retry-After` fehlt.** Nutzen Sie vorsichtige exponentielle Wartezeiten mit Zufallsanteil. Die CLI nutzt ersatzweise 1, 3 und 8 Sekunden.",
+    "body22": "**Eine Änderung überschreitet die Wartefrist vor der Statusantwort.** Lesen Sie die Ressource oder den Bestätigungsendpunkt. Wiederholen Sie nur bei dokumentierter Idempotenz der Aktion.",
+    "body24": "**429 bleibt nach dem Zurücksetzen.** Senken Sie Parallelität und prüfen Sie die Minutenbegrenzung des API-Schlüssels. Ein neuer API-Schlüssel hebt Konto- oder IP-Limits nicht auf.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n- [Webhook-Zustellungen prüfen](/developers/webhook-deliveries)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body22": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body24": {
+      "term": "A replacement API key does not lift account/IP limits; hebt … nicht auf retains that prohibition. This is not a missing Entfernen control."
+    }
+  }
+}

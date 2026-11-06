@@ -1,0 +1,47 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Failed-submission guide overstates absence after client failure and narrows request editing to the owner.",
+  "entries": [
+    {
+      "keys": [
+        "body0",
+        "body30"
+      ],
+      "sourceClaim": "A failed item has not reached the live owner upload list; connection dropped / Nothing was saved is treated as authoritative absence.",
+      "currentImplementation": "xhr.onerror reports a client transport failure, but the server may already have committed a small upload or multipart completion before the response is lost. The newer review-uploads source correctly requires checking receipt and destination before retrying.",
+      "evidence": [
+        {
+          "file": "src/pages/upload-request/[token].astro",
+          "symbol": "xhr.onerror resolves The connection dropped. Nothing was saved."
+        },
+        {
+          "file": "apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts",
+          "symbol": "file creation commits before the successful response"
+        },
+        {
+          "file": "apps/help/src/content/articles/request-review-uploads.md",
+          "symbol": "lost response or client interruption does not establish absence"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "body22"
+      ],
+      "sourceClaim": "Only the owner can extend the request or create another one.",
+      "currentImplementation": "Expiry editing and creation follow membership, own/all request management, upload permission and destination scope; authorized non-owner members can perform these actions.",
+      "evidence": [
+        {
+          "file": "apps/web/src/components/file-request-edit-dialog.tsx",
+          "symbol": "request edit permissions"
+        },
+        {
+          "file": "apps/api/src/pages/api/file-requests/[id].ts",
+          "symbol": "PATCH mayManageOwn and upload_files field delegation checks"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales to distinguish client failure from confirmed server absence and use authorized request managers rather than owner-only authority. German preserves source fidelity pending coordinated correction."
+}

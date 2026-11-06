@@ -1,0 +1,40 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Recupere a entrega de webhook após indisponibilidade do receptor",
+    "summary": "Restaure o receptor de webhook, verifique com um teste controlado, reative o endpoint e reenvie manualmente os eventos necessários que falharam, sem duplicatas.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. O comportamento em produção de “Recupere a entrega de webhook após indisponibilidade do receptor” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "recuperar webhook após indisponibilidade",
+    "keyword1": "confiabilidade do receptor de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: restaurar o receptor, comprovar com teste do endpoint desativado, reativar a entrega e reenviar manualmente só eventos necessários que falharam.",
+    "alt8": "Referência para recuperar a entrega de webhook após indisponibilidade: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "A recuperação do receptor envolve duas tarefas separadas: retomar entregas futuras e decidir quais eventos antigos que falharam ainda precisam de reenvio. Reativar o endpoint não processa a fila de entregas já encerradas.",
+    "body2": "⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧Quatro painéis: restaurar o receptor, comprovar com teste do endpoint desativado, reativar a entrega e reenviar manualmente só eventos necessários que falharam. ⟦KEEPTOKENS⟧Abrir captura de tela em tamanho original⟦KEEPTOKENT⟧.⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧",
+    "body4": "## Etapas",
+    "body6": "1. Restaure o receptor HTTPS público. Confirme que verifica a assinatura usando o segredo atual, grava o evento de forma durável e responde 2xx dentro do tempo limite de dez segundos do dosya.\n2. Em ⟦KEEPTOKENAH⟧, localize o endpoint. Um incidente persistente mostra ⟦KEEPTOKENAI⟧, a contagem de tentativas falhas, a hora de desativação e ⟦KEEPTOKENAJ⟧.\n3. Ainda desativado, escolha ⟦KEEPTOKENAK⟧. A rota de teste envia uma requisição assinada real mesmo se ⟦KEEPTOKENG⟧ for falso. Abra ⟦KEEPTOKENAL⟧ e espere a nova linha mostrar ⟦KEEPTOKENAM⟧, sem confiar no aviso de agendamento.\n4. Selecione ⟦KEEPTOKENAN⟧ só após essa prova. A atualização zera ⟦KEEPTOKENH⟧ e remove ⟦KEEPTOKENI⟧, mas não muda entregas já marcadas como ⟦KEEPTOKENAO⟧.\n5. Analise as linhas antigas da mais recente para a mais antiga. Escolha ⟦KEEPTOKENAP⟧ só para eventos de negócio de que o receptor ainda precisa. Cada reenvio tem outro ID de entrega, mas mantém o ID do evento e os dados originais. A deduplicação por ID de evento deve estar ativa.\n6. Gere um evento controlado de um tipo selecionado e verifique o ⟦KEEPTOKENAQ⟧ da entrega normal. Confirme o estado de negócio recuperado uma única vez. Documente os eventos que falharam e foram deixados sem reenvio de propósito.",
+    "body8": "Cada entrega recebe no máximo seis tentativas: a inicial e outras após 30 segundos, 2 minutos, 10 minutos, 1 hora e 6 horas. Quinze tentativas consecutivas que falham desativam o endpoint. Uma verificação posterior, feita a cada dez minutos, marca as linhas pendentes restantes como erro com ⟦KEEPTOKENJ⟧. Cada execução examina até 50 endpoints com problemas. Num incidente grande, podem ser necessárias outras execuções até encerrar a fila de todos os endpoints desativados.",
+    "body10": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧Referência para recuperar a entrega de webhook após indisponibilidade: visão geral da API REST do dosya com links Get API Key e View SDKs. ⟦KEEPTOKENAB⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAC⟧.⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧",
+    "body12": "## Resultado esperado",
+    "body14": "O receptor corrigido passa num teste controlado antes de o endpoint retomar o tráfego futuro. Reativar zera os contadores do incidente. Os eventos antigos selecionados manualmente são recuperados sem mudanças posteriores duplicadas.",
+    "body16": "**Uma linha com erro continua assim após reativar.** É esperado. Use ⟦KEEPTOKENAR⟧ no evento específico após conferir seu efeito no negócio.",
+    "body18": "**O teste funciona, mas eventos novos não chegam.** Confirme que o cartão está ⟦KEEPTOKENAS⟧, os tipos de evento desejados continuam selecionados e a ação que gera o evento ocorreu no mesmo espaço de trabalho.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Verifique assinaturas de webhook](⟦KEEPTOKENAF⟧)\n- [Confira entregas](⟦KEEPTOKENAG⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "catalog": "Get API Key and View SDKs are exact English screenshot controls, not a claim of localized screenshot text.",
+      "term": "Get API Key is the actual English screenshot link, retained exactly rather than presented as localized."
+    },
+    "body10": {
+      "catalog": "English reference screenshot links remain exact.",
+      "term": "Get API Key is the actual English screenshot link, retained exactly rather than presented as localized."
+    },
+    "body6": {
+      "term": "New describes another delivery row/ID, not the Files Novo menu."
+    }
+  }
+}

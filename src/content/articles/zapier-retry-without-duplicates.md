@@ -2,14 +2,14 @@
 {
   "articleId": "hc-zapier-retry-without-duplicates",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Retry a Zap without duplicate side effects",
   "summary": "Check Dosya after an ambiguous Zapier failure, identify idempotent upload retries, and avoid replaying actions that can create duplicate links.",
   "category": "integrations",
   "articleSlug": "zapier-retry-without-duplicates",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/zapier/src/lib/files.js, apps/zapier/src/creates/upload-file.js, apps/zapier/src/creates/create-share-link.js, apps/api/src/pages/api/upload/file.ts, apps/zapier/test/acceptance.dedupe.test.js. Production behavior for “Retry a Zap without duplicate side effects” was not exercised; this revision is awaiting publication.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Source-reviewed locally on 2026-10-23, including the 50 MiB (52,428,800-byte) direct-upload ceiling against apps/zapier/src/lib/files.js, apps/zapier/src/creates/upload-file.js, apps/zapier/src/creates/create-share-link.js, apps/api/src/pages/api/upload/file.ts, apps/zapier/test/acceptance.dedupe.test.js. Production behavior for “Retry a Zap without duplicate side effects” was not exercised; this revision is awaiting publication.",
   "related": [
     "hc-zapier-connect",
     "hc-zapier-troubleshoot"
@@ -35,7 +35,7 @@ A failed Zapier task does not always mean Dosya rejected the write. If the netwo
 5. If the result already exists, continue downstream with its recorded ID or URL rather than replaying creation. If it does not exist and the error proves rejection, retry only the failed step.
 6. After recovery, verify one intended artifact and inspect for extras. Revoke any unintended share link; do not delete a duplicate file until confirming no later step references its ID.
 
-The direct **Upload File** action is limited to 50 MB; larger inputs fail with guidance to use **Upload File From URL**. A size refusal is definitive and safe to correct, while a timeout after a write remains ambiguous.
+The direct **Upload File** action is limited to 50 MiB (52,428,800 bytes); larger inputs fail with guidance to use **Upload File From URL**. A size refusal is definitive and safe to correct, while a timeout after a write remains ambiguous.
 
 <figure class="help-screenshot"><a href="/screenshots/zapier-integration-overview-2026-10-13.webp"><img src="/screenshots/zapier-integration-overview-2026-10-13.webp" alt="Reference for “Retry a Zap without duplicate side effects”: Dosya Zapier integration overview page." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Reference for “Retry a Zap without duplicate side effects”: Dosya Zapier integration overview page. <a href="/screenshots/zapier-integration-overview-2026-10-13.webp">Open full-size screenshot</a>.</figcaption></figure>
 

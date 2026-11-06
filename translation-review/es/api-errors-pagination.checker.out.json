@@ -1,0 +1,39 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Gestiona errores y paginación de la API REST",
+    "summary": "Procesa páginas numéricas sin omitir archivos, clasifica fallos de la API de dosya por estado y cuerpo y reintenta solo operaciones que se puedan repetir con seguridad.",
+    "verification": "Revisión local del 15/10/2026 frente a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧ y ⟦KEEPTOKEND⟧. Estado en producción: aún no se ha comparado el flujo reescrito de errores y paginación con respuestas reales.",
+    "keyword0": "errores y paginación de API",
+    "keyword1": "flujos de archivos por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Cuatro paneles: solicita la página 1, avanza según total_pages, clasifica errores con cabeceras y coteja IDs de archivo únicos tras reintentos seguros.",
+    "alt8": "Referencia sobre errores y paginación de API REST: selector de permisos de claves de API de dosya con el acceso concedido a una integración.",
+    "body0": "Un cliente fiable distingue el estado de paginación, fallos de autenticación, rechazos de autorización, conflictos y límites temporales. dosya no usa un token de continuación para listar archivos.",
+    "body2": "⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧Cuatro paneles: solicita la página 1, avanza según total_pages, clasifica errores con cabeceras y coteja IDs de archivo únicos tras reintentos seguros. ⟦KEEPTOKENAN⟧Abrir captura a tamaño completo⟦KEEPTOKENAO⟧.⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧",
+    "body4": "## Modelo de respuesta",
+    "body6": "El JSON correcto suele incluir ⟦KEEPTOKENE⟧. Los fallos suelen usar ⟦KEEPTOKENF⟧. Errores estructurados como ⟦KEEPTOKENG⟧ pueden añadir campos. Conserva el estado HTTP y el cuerpo de error completo en registros sin datos sensibles.",
+    "body8": "⟦KEEPTOKENH⟧ usa ⟦KEEPTOKENI⟧ y ⟦KEEPTOKENJ⟧. El objeto ⟦KEEPTOKENK⟧ de la respuesta contiene ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧ y ⟦KEEPTOKENO⟧.",
+    "body10": "## Pasos",
+    "body12": "1. Solicita la página 1 con espacio de trabajo, carpeta, filtro, orden y ⟦KEEPTOKENP⟧ fijos. Mantén esos parámetros de consulta durante toda la ejecución.\n2. Procesa cada archivo por ⟦KEEPTOKENQ⟧, guarda el número de página actual y lee ⟦KEEPTOKENR⟧ de esa misma respuesta.\n3. Incrementa ⟦KEEPTOKENS⟧ hasta que la página procesada coincida con ⟦KEEPTOKENT⟧. No busques campos de cursor de paginación, continuación ni ⟦KEEPTOKENU⟧.\n4. Ante una respuesta fallida, registra estado, ⟦KEEPTOKENV⟧, ⟦KEEPTOKENW⟧ y cabeceras de límite de solicitudes sin guardar el token Bearer.\n5. Reintenta respuestas 429 y 503 recuperables tras ⟦KEEPTOKENX⟧. Repite solicitudes GET y HEAD, o partes multiparte que admitan reintentos documentados. Antes de repetir un cambio, inspecciona el estado.\n6. Coteja los IDs de archivo procesados al acabar y deja visibles los fallos pendientes en vez de marcar toda la página como completada.",
+    "body14": "## Reglas de estado y espera",
+    "body16": "Un 401 ⟦KEEPTOKENY⟧ exige revisar credencial o caducidad. Un fallo temporal de consulta de autenticación devuelve 503 ⟦KEEPTOKENZ⟧ con ⟦KEEPTOKENAA⟧. Un 403 puede deberse a ámbito, protocolo, espacio de trabajo fijado, rol, bloqueo u otra regla de acceso. Un 404 puede ocultar deliberadamente un recurso oculto o restringido. Un 409 indica un conflicto de estado. El cuerpo de un 429 dice ⟦KEEPTOKENAB⟧.",
+    "body18": "La mayoría de respuestas API incluyen ⟦KEEPTOKENAC⟧, ⟦KEEPTOKENAD⟧ y ⟦KEEPTOKENAE⟧. Las consultas periódicas autenticadas de archivos tienen un límite de 600 por minuto y usuario y pasan también por el de 600 cada 60 segundos por IP. El tráfico REST general y el inicio de subidas usan 300 por minuto y usuario. Un límite menor del plan o la clave puede aplicarse antes.",
+    "body20": "La paginación de archivos usa desplazamientos. Insertar o eliminar durante el recorrido puede desplazar páginas posteriores. Pausa los cambios simultáneos para una exportación estable y elimina duplicados por ID si no es posible.",
+    "body22": "## Resultado esperado",
+    "body24": "Cada página numérica se procesa como máximo una vez por ejecución y se coteja cada ID de archivo. Los reintentos esperan el plazo indicado por el servidor y los rechazos permanentes conservan datos para resolverlos.",
+    "body26": "⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧Referencia sobre errores y paginación de API REST: selector de permisos de claves de API de dosya con el acceso concedido a una integración. ⟦KEEPTOKENAW⟧Abrir captura a tamaño completo⟦KEEPTOKENAX⟧.⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧",
+    "body28": "## Guías relacionadas",
+    "body30": "- [Empieza con la API REST](⟦KEEPTOKENBA⟧)\n- [Ámbitos de claves de API](⟦KEEPTOKENBB⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "free": "Preserves the historical local review date and production validation limitations; no live requests were made for this translation."
+    },
+    "body12": {
+      "term": "end means the end of this API traversal, not the support-chat action covered by the scoped finalizar term. «al acabar» keeps the instruction."
+    }
+  }
+}

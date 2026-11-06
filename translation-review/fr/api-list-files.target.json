@@ -1,0 +1,224 @@
+[
+  {
+    "key": "title",
+    "context": "Titre du guide, en texte brut sans mise en forme.",
+    "max": 80,
+    "text": "Lister les dossiers et fichiers avec l’API REST"
+  },
+  {
+    "key": "summary",
+    "context": "Résumé du guide, en texte brut sans mise en forme.",
+    "max": 189,
+    "text": "Appelez GET /api/files avec une clé de lecture, parcourez un espace de travail ou dossier par pages et interprétez les refus d’accès, verrouillages, masquages et limites de portée."
+  },
+  {
+    "key": "verification",
+    "context": "Note interne de vérification. Conservez exactement les chemins, les noms des tests et les dates.",
+    "max": 1125,
+    "text": "Code source examiné le 14/10/2026. Paramètres de requête, bornes de pagination, champs de réponse, tri, contrôles d’espace de travail et de dossier, masquage et verrouillage des dossiers, permissions de rôle et restrictions REST vérifiés dans apps/api/src/pages/api/files/index.ts ; apps/api/src/lib/listing/folder-listing-core.ts ; apps/api/src/lib/paging.ts ; apps/api/src/lib/list-sort.ts ; apps/api/src/lib/access/rest-scope.ts ; apps/api/src/lib/access/rest-scope.unit.test.ts ; apps/api/src/pages/api/files/index.homes.unit.test.ts ; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts ; et apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Preuves issues du dépôt local uniquement, sans requête en production. Exemple corrigé le 22/10/2026 : export de DOSYA_WORKSPACE_ID pour l’exemple Python de pagination. Propagation vérifiée dans un shell local isolé, sans requête API."
+  },
+  {
+    "key": "keyword0",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "requête GET /api/files"
+  },
+  {
+    "key": "keyword1",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "API lister les fichiers du stockage cloud"
+  },
+  {
+    "key": "keyword2",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "liste de fichiers avec l’API REST"
+  },
+  {
+    "key": "keyword3",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "API pagination des fichiers"
+  },
+  {
+    "key": "keyword4",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "identifiant de dossier folder_id"
+  },
+  {
+    "key": "alt8",
+    "context": "Texte alternatif de la capture d’écran. Décrivez l’écran anglais en français sans laisser entendre que ses commandes sont traduites.",
+    "max": 159,
+    "text": "Processus REST de liste de fichiers : identifiant d’espace de travail et clé de lecture, métadonnées paginées et vérifications des limites d’accès."
+  },
+  {
+    "key": "alt9",
+    "context": "Texte alternatif de la capture d’écran. Décrivez l’écran anglais en français sans laisser entendre que ses commandes sont traduites.",
+    "max": 141,
+    "text": "Sélecteur d’autorisations de clé API dosya : Read only permet de lister les métadonnées des dossiers et fichiers via REST."
+  },
+  {
+    "key": "body0",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 315,
+    "text": "Utilisez `GET https://api.dosya.dev/api/files` pour lister les dossiers et fichiers visibles à un emplacement de l’espace de travail. La réponse fournit métadonnées, fil d’Ariane, permissions et pagination des fichiers. Elle ne renvoie aucun octet de fichier et ne crée pas de lien de partage."
+  },
+  {
+    "key": "body2",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Identifiants et conditions d’accès"
+  },
+  {
+    "key": "body4",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Accès total**\",\"**API REST**\",\"**Protocoles**\"]",
+    "max": 406,
+    "text": "Créez une clé API **Read only** ou **Accès total**, avec **API REST** autorisé sous **Protocoles**. Limitez-la à l’espace de travail voulu si l’intégration ne doit pas en énumérer d’autres. Les clés API ordinaires avec ancrage de dossier sont refusées sur REST. Utilisez ici une restriction à un espace de travail sans ancrage de dossier."
+  },
+  {
+    "key": "body6",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 323,
+    "text": "La clé restreint les droits du compte qui l’a créée. Ce compte doit rester membre de l’espace de travail et son rôle doit inclure `access_files`. Les restrictions de dossier, les règles de masquage, les verrouillages complets et l’appartenance sont vérifiés avant de renvoyer la liste."
+  },
+  {
+    "key": "body8",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Importation uniquement**\"]",
+    "max": 215,
+    "text": "Une clé **Importation uniquement** ne peut pas appeler ce point de terminaison GET. Le refus précise l’opération exacte : `This credential's scope is 'upload' and cannot perform GET /api/files`."
+  },
+  {
+    "key": "body10",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Les textes alternatifs des images sont revus dans leurs entrées dédiées : [\"alt8\"]. Recopiez ici le balisage des images et leurs attributs alt à l’identique, même si une entrée dédiée est réécrite. Révisez le texte et les légendes qui entourent les images.",
+    "max": 1508,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" alt=\"Processus REST de liste de fichiers : identifiant d’espace de travail et clé de lecture, métadonnées paginées et vérifications des limites d’accès.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Listez la racine d’un espace de travail connu, suivez la pagination et vérifiez que le contenu restreint ou masqué n’apparaît pas dans la réponse. <a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Étapes"
+  },
+  {
+    "key": "body14",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 775,
+    "text": "Définissez le secret de façon privée et utilisez un identifiant d’espace de travail renvoyé par `GET /api/workspaces` :\n\n```bash\nread -r -s -p 'API key: ' DOSYA_API_KEY\nprintf '\\n'\nexport DOSYA_API_KEY\nexport DOSYA_WORKSPACE_ID='ws_REPLACE_ME'\n\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'per_page=100' \\\n  --data-urlencode 'sort=name' \\\n  --data-urlencode 'dir=asc' \\\n  -o files-page-1.json\n\npython3 -m json.tool files-page-1.json\n```"
+  },
+  {
+    "key": "body16",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 268,
+    "text": "`workspace_id` est obligatoire : son absence renvoie `workspace_id is required`. Sans `folder_id`, la route liste la racine de l’espace de travail ou celle autorisée au membre humain si son accès est limité à un dossier."
+  },
+  {
+    "key": "body18",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "Le JSON d’une réponse réussie contient :"
+  },
+  {
+    "key": "body20",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 561,
+    "text": "- `folders` : métadonnées des dossiers enfants de l’emplacement actuel.\n- `files` : page actuelle de métadonnées de fichiers, dont les identifiants utilisés par les autres routes de fichiers.\n- `breadcrumbs` : libellés de dossiers de la racine au dossier courant lors de la consultation d’un sous-dossier.\n- `workspace_id` et la valeur résolue de `folder_id`.\n- `can_lock`, `can_hide` et `folder_view_only` selon le rôle actuel de l’appelant et l’état du dossier.\n- `pagination.page`, `per_page`, `total_files` et `total_pages`."
+  },
+  {
+    "key": "body22",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 166,
+    "text": "Dossiers et fichiers sont dans des tableaux distincts. `total_files` et `total_pages` décrivent la page de fichiers, pas le nombre de dossiers enfants."
+  },
+  {
+    "key": "body24",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Les textes alternatifs des images sont revus dans leurs entrées dédiées : [\"alt9\"]. Recopiez ici le balisage des images et leurs attributs alt à l’identique, même si une entrée dédiée est réécrite. Révisez le texte et les légendes qui entourent les images.",
+    "max": 757,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"Sélecteur d’autorisations de clé API dosya : Read only permet de lister les métadonnées des dossiers et fichiers via REST.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Une clé **Read only** suffit pour lister et empêche ce même identifiant d’importer, déplacer, partager ou supprimer du contenu. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body26",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Lister un sous-dossier ou filtrer par nom"
+  },
+  {
+    "key": "body28",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 580,
+    "text": "Passez l’identifiant d’un dossier connu pour lister ses enfants directs :\n\n```bash\nDOSYA_FOLDER_ID='fld_REPLACE_ME'\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode \"folder_id=$DOSYA_FOLDER_ID\" \\\n  --data-urlencode 'q=invoice' \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'per_page=100'\n```"
+  },
+  {
+    "key": "body30",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 393,
+    "text": "Les espaces aux extrémités de `q` sont retirés, puis les noms sont comparés sans tenir compte de la casse. Les jokers sont du texte de recherche, pas des motifs SQL bruts. Un membre restreint qui nomme un dossier hors de la sous-arborescence autorisée reçoit `This folder is outside the folder you're confined to` avec HTTP 403."
+  },
+  {
+    "key": "body32",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 457,
+    "text": "Les clés de tri prises en charge sont `name`, `size`, `created`, `modified`, `taken`, `type`, `extension`, `version`, `uploader`, `region`, `origin`, `shares` et `comments`. Utilisez `dir=asc` ou `dir=desc` avec une clé seule. Les anciennes valeurs `newest`, `oldest`, `largest` et `smallest` sont aussi acceptées. Un tri inconnu est remplacé sans risque par un tri du plus récent au plus ancien."
+  },
+  {
+    "key": "body34",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Récupérer toutes les pages de fichiers"
+  },
+  {
+    "key": "body36",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 1160,
+    "text": "La taille de page par défaut est 100. `per_page` est borné à **10–500** et `page` commence à 1. Continuez jusqu’à ce que la page renvoyée atteigne `pagination.total_pages` :\n\n```python\nimport json, os, urllib.parse, urllib.request\n\nbase = 'https://api.dosya.dev/api/files'\nworkspace = os.environ['DOSYA_WORKSPACE_ID']\nkey = os.environ['DOSYA_API_KEY']\npage = 1\n\nwhile True:\n    query = urllib.parse.urlencode({\n        'workspace_id': workspace,\n        'page': page,\n        'per_page': 500,\n        'sort': 'name',\n        'dir': 'asc',\n    })\n    req = urllib.request.Request(base + '?' + query,\n        headers={'Authorization': 'Bearer ' + key})\n    with urllib.request.urlopen(req) as response:\n        body = json.load(response)\n    for item in body['files']:\n        print(item['id'], item['name'], item['size_bytes'])\n    if page >= body['pagination']['total_pages']:\n        break\n    page += 1\n```"
+  },
+  {
+    "key": "body38",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 223,
+    "text": "Les fichiers peuvent changer entre les pages à décalage. Pour un export stable, évitez les renommages, importations et suppressions simultanés, puis dédupliquez les lignes recueillies par identifiant de fichier."
+  },
+  {
+    "key": "body40",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Interpréter les refus d’accès et verrouillages"
+  },
+  {
+    "key": "body42",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 1237,
+    "text": "| Réponse | Signification et action suivante |\n| --- | --- |\n| **401**, `Not authenticated` ou message signalant une clé invalide | Rétablissez le jeton au porteur complet et vérifiez son expiration ou sa révocation. |\n| **403**, `This API key is not permitted to use the api surface` | Créez une clé dont les protocoles incluent API REST. |\n| **403**, `Not a member of this workspace` | Vérifiez l’identifiant d’espace de travail et rétablissez l’appartenance. Une clé ne peut pas l’accorder. |\n| **403**, `You don't have access to the files page` | Le rôle actuel n’a pas `access_files`. Demandez sa modification à un administrateur de l’espace de travail. |\n| **403** avec `error: \"folder_locked\"` et `lock_mode: \"full_lock\"` | Déverrouillez le dossier par un processus autorisé et fournissez son jeton `ut` actuel si l’intégration prend en charge les dossiers verrouillés. |\n| **404**, `Folder not found` | Le dossier n’existe pas pour ce demandeur, y compris s’il est masqué ou sous un ancêtre masqué. N’en déduisez pas la présence de contenu masqué. |"
+  },
+  {
+    "key": "body44",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 323,
+    "text": "Les fichiers et dossiers masqués sont exclus des résultats ordinaires, sauf si l’appelant peut gérer ce contenu. Un dossier `view_only` reste listable. La réponse définit `folder_view_only: true` pour que les clients puissent masquer les actions de téléchargement."
+  },
+  {
+    "key": "body46",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Résultat attendu"
+  },
+  {
+    "key": "body48",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 309,
+    "text": "Chaque requête renvoie HTTP 200 avec uniquement les dossiers et fichiers visibles par le propriétaire de l’identifiant à l’emplacement demandé. Suivre `pagination.total_pages` donne les fichiers accessibles sans télécharger d’octets ni modifier l’espace de travail."
+  },
+  {
+    "key": "body50",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Guides associés"
+  },
+  {
+    "key": "body52",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 254,
+    "text": "- [Commencer avec l’API REST](/developers/rest-api-quickstart)\n- [Choisir une clé API autorisant la lecture](/developers/api-key-scopes)\n- [Traiter les erreurs API et la pagination](/developers/api-errors-pagination)\n"
+  }
+]

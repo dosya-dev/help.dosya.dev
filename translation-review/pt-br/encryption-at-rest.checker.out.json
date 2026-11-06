@@ -1,0 +1,88 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Entender a criptografia em repouso e em trânsito",
+    "summary": "Saiba como arquivos comuns do dosya usam AES-256 em repouso, como as conexões protegem dados em trânsito e quando usar a criptografia no dispositivo do Vault.",
+    "verification": "Revisado em 2026-10-15 com a Política de privacidade publicada, ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, o código atual da API do Vault e a documentação do protocolo. Esta é uma explicação da arquitetura. Nenhuma chave de criptografia de produção ou dado de cliente foi acessado.",
+    "keyword0": "criptografia de armazenamento na nuvem",
+    "keyword1": "criptografia AES-256 em repouso",
+    "keyword2": "armazenamento de arquivos criptografados",
+    "keyword3": "envio de arquivos por TLS",
+    "keyword4": "segurança do dosya",
+    "keyword5": "criptografia no dispositivo",
+    "alt9": "Mapa dos limites da criptografia: transporte HTTPS ou SSH, armazenamento comum criptografado e proteção do Vault no dispositivo.",
+    "body0": "Arquivos no armazenamento comum do dosya são protegidos no serviço de armazenamento com ⟦KEEPTOKENU⟧. As conexões protegem os dados em trânsito: os serviços HTTPS exigem **TLS 1.2 ou superior**, e os clientes atuais compatíveis negociam **TLS 1.3**. Sessões SFTP usam **SSH**, em vez de TLS.",
+    "body2": "Criptografia em repouso e no dispositivo resolvem problemas diferentes. Arquivos comuns chegam ao dosya por uma conexão criptografada e são protegidos pela criptografia do armazenamento no servidor. O **Vault** acrescenta criptografia no dispositivo: o dispositivo criptografa o conteúdo antes do envio, e o serviço armazena dados criptografados.",
+    "body4": "⟦KEEPTOKENE⟧⟦KEEPTOKENF⟧⟦KEEPTOKENG⟧⟦KEEPTOKENH⟧⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧Escolha o armazenamento conforme a proteção necessária: transporte e servidor bastam ou o arquivo precisa ser criptografado primeiro no seu dispositivo? ⟦KEEPTOKENM⟧Abrir captura de tela em tamanho original⟦KEEPTOKENN⟧.⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧",
+    "body6": "## Passos: escolher a proteção adequada",
+    "body8": "1. Classifique o arquivo de acordo com a sensibilidade, as necessidades de colaboração e recuperação e as regras que sua organização deve seguir.\n2. Use o armazenamento comum quando precisar da interface normal de Arquivos, prévias, integrações, compartilhamento e recuperação da conta.\n3. Confirme que os endpoints web e de API usam ⟦KEEPTOKENC⟧. No cliente SFTP, use ⟦KEEPTOKEND⟧ por SSH.\n4. Use o **Vault** quando o conteúdo precisar ser criptografado no dispositivo antes de chegar ao dosya e você puder gerenciar uma senha do Vault e uma chave de recuperação separadas.\n5. Guarde a chave de recuperação do Vault fora do navegador conectado antes de colocar conteúdo insubstituível em um Espaço criptografado.\n6. Teste a opção com um arquivo não sensível, baixe-o pelo cliente que você pretende usar e confira o arquivo resultante antes de adotar o fluxo de trabalho.",
+    "body10": "## O que cada camada protege",
+    "body12": "A **criptografia em trânsito** protege a conexão entre o cliente e o dosya. HTTPS usa TLS. SFTP usa SSH. Essa camada reduz a exposição na rede, mas termina no serviço que recebe a requisição.",
+    "body14": "A **criptografia em repouso** protege os objetos de arquivos comuns armazenados com AES-256. É uma proteção do armazenamento no servidor. Não significa que um arquivo comum seja criptografado de ponta a ponta nem impede acessos permitidos por sua conta, função no espaço de trabalho, integração, chave de API ou link de compartilhamento.",
+    "body16": "A **criptografia no dispositivo do Vault** protege o arquivo antes da transferência. A senha do Vault ou a chave de recuperação desbloqueia a identidade local de criptografia. Perder ambas pode tornar o conteúdo ilegível para sempre. O dosya não pode redefinir essa senha como redefine a senha da conta.",
+    "body18": "## Limites práticos de segurança",
+    "body20": "- Um link de compartilhamento protegido por senha controla o acesso ao arquivo comum armazenado. Não transforma esse arquivo em dados criptografados do Vault.\n- Uma chave de API, conexão WebDAV, gateway S3 ou sessão SFTP só acessa conteúdo comum permitido pelas restrições da conta, função, espaço de trabalho e chave. Arquivos do Vault ficam fora desses meios de conexão.\n- A criptografia não protege uma sessão desbloqueada de quem controla o dispositivo. Bloqueie o Vault, saia em aparelhos compartilhados, ative a verificação em duas etapas e revogue sessões desconhecidas.\n- Baixar um arquivo do Vault cria uma cópia local descriptografada no destino escolhido. Proteja ou exclua essa cópia em texto em claro conforme a política do seu dispositivo.",
+    "body22": "## Resultado esperado",
+    "body24": "Você identifica a proteção de cada etapa, explica quem pode desbloquear o armazenamento escolhido e seleciona armazenamento comum ou Vault sem confundir criptografia no servidor com criptografia no dispositivo.",
+    "body26": "## Perguntas frequentes",
+    "body28": "### Todos os arquivos enviados são criptografados?",
+    "body30": "Arquivos comuns são criptografados em trânsito e em repouso. Arquivos do Vault têm também criptografia no dispositivo antes do envio.",
+    "body32": "### AES-256 em repouso equivale à criptografia de ponta a ponta?",
+    "body34": "Não. AES-256 é a cifra usada em repouso nos arquivos comuns armazenados. A proteção de ponta a ponta depende de onde ocorre a criptografia e de quem tem as chaves. O Vault é o fluxo de trabalho do dosya feito para oferecer essa proteção mais forte.",
+    "body36": "### Qual protocolo protege o tráfego SFTP?",
+    "body38": "SFTP funciona sobre SSH. Não usa HTTPS nem TLS nessa sessão.",
+    "body40": "## Guias relacionados",
+    "body42": "- [Entender o Vault do dosya](⟦KEEPTOKENQ⟧)\n- [Criar e desbloquear sua identidade do Vault](⟦KEEPTOKENR⟧)\n- [Conectar um cliente SFTP](⟦KEEPTOKENS⟧)\n- [Revisar notificações de segurança](⟦KEEPTOKENT⟧)"
+  },
+  "terms": [
+    {
+      "en": "encryption at rest",
+      "pt-BR": "criptografia em repouso",
+      "pos": "noun f",
+      "where": "protection of stored data; actual desktop onboarding label",
+      "rejected": []
+    },
+    {
+      "en": "encryption in transit",
+      "pt-BR": "criptografia em trânsito",
+      "pos": "noun f",
+      "where": "protection of network connection",
+      "rejected": []
+    },
+    {
+      "en": "client-side encryption",
+      "pt-BR": "criptografia no dispositivo",
+      "pos": "noun f",
+      "where": "Vault content encrypted locally before reaching dosya",
+      "rejected": []
+    },
+    {
+      "en": "server-side encryption",
+      "pt-BR": "criptografia no servidor",
+      "pos": "noun f",
+      "where": "ordinary storage protection distinct client-side Vault boundary",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source refers to program code, rendered código atual da API; it is neither import origem nor article attribution fonte."
+    },
+    "body0": {
+      "decimal": "TLS1.2 and TLS1.3 are exact protocol version identifiers, not decimal quantities."
+    },
+    "body2": {
+      "term": "Reach means files arrive at dosya, rendered chegam; API-key reach field alcance is not involved."
+    },
+    "body20": {
+      "term": "Saia is the você imperative of the approved infinitive sair. It directs signing out on shared hardware."
+    },
+    "body14": {
+      "term": "In this field, '**Encryption at rest** protects stored ordinary file objects with AES-256. It is server-side storage protection. It does not mean an ordin' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence."
+    },
+    "body34": {
+      "term": "In this field, '. AES-256 describes the at-rest cipher used for stored ordinary files. End-to-end protection depends on where encryption occurs and who holds the keys; Va' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence."
+    }
+  }
+}

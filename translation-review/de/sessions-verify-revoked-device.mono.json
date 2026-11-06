@@ -1,0 +1,97 @@
+{
+  "title": {
+    "text": "Prüfen, ob eine widerrufene Sitzung beendet ist",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie, ob widerrufene Browser- oder App-Zugangsdaten aus Dosya verschwinden und nach wirksamer Cache-Invalidierung keine neue authentifizierte Anfrage mehr erlauben.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Lokal anhand von apps/api/src/pages/api/me/sessions/[id].ts, apps/api/src/pages/api/me/sessions/index.ts und apps/api/src/lib/mobile-auth.ts geprüft. Das Sitzungsverhalten in der Produktion wurde nicht getestet. Gezielte Quellkorrektur am 2026-10-23 anhand von apps/api/src/pages/api/me/sessions/index.ts, apps/api/src/pages/api/me/sessions/[id].ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts und apps/api/src/lib/kv-cache.ts geprüft. Die Widerrufsprüfung berücksichtigt die Cache-Ausbreitung, statt die Ablehnung der unmittelbar nächsten Anfrage zu versprechen. Das bisherige Prüfdatum des Gesamtartikels und die Aufnahmen behalten ihren ursprünglichen Umfang. Es wurde keine Kontoaktion in der Produktion ausgeführt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "widerrufene Sitzung prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "aktive Sitzungen verwalten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "sicherer Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Widerruf prüfen: aktualisierte Sitzungsliste, authentifizierte Anfrage auf dem entfernten Gerät und abgelehnter Zugriff.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Sitzungsliste mit zwei „Unknown device“-Browserzeilen, „Current“-Markierung und Schaltfläche „Revoke all other sessions“.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein erfolgreicher Widerruf entfernt eine Browsersitzung oder markiert eine mobile Token-Familie als widerrufen. Danach beginnt die Invalidierung des zugehörigen Authentifizierungs-Caches. Andere bereits aktive Worker-Isolate oder Edge-Caches können die Zugriffsfreigabe kurzzeitig beibehalten. Die gerade anfragenden Zugangsdaten können nicht das Ziel sein.",
+    "changed": true,
+    "why": "Die vorübergehende Fortgeltung der Zugriffsfreigabe wird natürlich beschrieben."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/sessions-verify-revoked-device-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/sessions-verify-revoked-device-help-workflow-2026-10-14.webp\" alt=\"Widerruf prüfen: aktualisierte Sitzungsliste, authentifizierte Anfrage auf dem entfernten Gerät und abgelehnter Zugriff.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Zur Prüfung muss die Zielzeile fehlen und eine Serveranfrage abgelehnt werden. Eine zuvor geladene Ansicht kann weiterhin sichtbar bleiben. <a href=\"/screenshots/sessions-verify-revoked-device-help-workflow-2026-10-14.webp\">Bildschirmaufnahme in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Laden Sie nach dem Widerruf auf dem vertrauenswürdigen Gerät **Profil → Sitzungen** neu. Prüfen Sie, ob die Zielzeile verschwunden ist.\n2. Haben Sie **Alle anderen Sitzungen beenden** verwendet, muss **Aktuell** erhalten bleiben. Auch verknüpfte Erweiterungen des aufrufenden Geräts können bestehen bleiben, da sie dasselbe Gerät vertreten.\n3. Laden Sie auf dem widerrufenen Gerät eine private Route neu oder führen Sie eine authentifizierte Aktion aus. Bereits geladene Ansichten können bis zum nächsten Serverkontakt sichtbar bleiben. Das allein belegt keinen Zugriff.\n4. Nach wirksamer Cache-Invalidierung ist für eine neue Anfrage eine Anmeldung nötig, oder es wird ein Authentifizierungsfehler gemeldet. Ein Telefon, dessen Zugangsdaten widerrufen wurden, verliert seine Token-Familie einschließlich verknüpfter Dateien-Erweiterungen.\n5. Prüfen Sie die App- oder Push-Mitteilung **A session was signed out**. Sie benennt das Ziel anhand des gespeicherten Browsers/Betriebssystems, der Zeitangabe und der geografischen Angabe oder ersatzweise der IP. Dieses gewöhnliche Ereignis wird nicht per E-Mail gesendet.\n6. Kehrt nach einer neuen Anmeldung eine Zeile zurück, vergleichen Sie deren neue Zeit. Eine berechtigte Neuanmeldung erzeugt neue Zugangsdaten.",
+    "changed": true,
+    "why": "Anfrageergebnis, widerrufene Zugangsdaten und Merkmale der Mitteilung werden grammatisch eindeutig beschrieben."
+  },
+  "body8": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/sessions-review-2026-10-10.webp\"><img src=\"/screenshots/sessions-review-2026-10-10.webp\" alt=\"Sitzungsliste mit zwei „Unknown device“-Browserzeilen, „Current“-Markierung und Schaltfläche „Revoke all other sessions“.\" width=\"1160\" height=\"730\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Abbildung zeigt unter der Sammelaktion zwei Firefox-Sitzungen mit geografischen Angaben, IP-Adresse und „active now“. <a href=\"/screenshots/sessions-review-2026-10-10.webp\">Bildschirmaufnahme in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Der Bildtext verwendet den passenden Begriff für die angezeigten Sitzungen."
+  },
+  "body10": {
+    "text": "Nach wirksamer Cache-Invalidierung endet der künftige Serverzugriff. Bereits im Cache gespeicherte oder heruntergeladene Inhalte lassen sich so nicht zurückholen. Geht es um lokal verbliebene Inhalte, nutzen Sie die Fernlöschung des Geräts.",
+    "changed": true,
+    "why": "Der Artikel vervollständigt die Ergebnisbeschreibung."
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Der widerrufene Eintrag fehlt in der neu geladenen Liste. Nach wirksamer Cache-Invalidierung erlauben seine alten Zugangsdaten keine neue authentifizierte Anfrage. Erneutes Anmelden ist nötig. Die Mitteilung zum einzelnen Gerät beschreibt die widerrufenen Zugangsdaten, nicht das vertrauenswürdige Gerät, von dem aus der Widerruf erfolgte. Der Sammelwiderruf nennt stattdessen die Gesamtanzahl der Geräte.",
+    "changed": true,
+    "why": "Widerrufene Zugangsdaten und das für den Widerruf verwendete Gerät werden natürlich unterschieden."
+  },
+  "body16": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "- [Aktive Sitzungen prüfen](/account/sessions)\n- [Andere Sitzungen widerrufen](/account/revoke-other-sessions)\n",
+    "changed": false,
+    "why": ""
+  }
+}

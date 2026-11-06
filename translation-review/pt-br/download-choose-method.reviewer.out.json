@@ -1,0 +1,86 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Escolher entre download direto e arquivo compactado ZIP",
+    "summary": "Baixe um arquivo da nuvem diretamente ou reúna pastas e itens selecionados em um ou mais arquivos compactados ZIP em fluxo, dentro dos limites do dosya.",
+    "verification": "Código revisado localmente em 2026-10-14 em apps/web/src/pages/files.tsx, apps/web/src/lib/archive-download.ts, apps/web/src/lib/archive-download.test.ts, apps/web/src/pages/files.download.test.tsx, apps/api/src/pages/api/files/[id]/download.ts, apps/api/src/pages/api/files/download-archive.ts, apps/api/src/pages/api/files/download-archive.access.unit.test.ts, apps/api/src/pages/api/files/download-archive.get.unit.test.ts, apps/api/src/pages/api/files/download-archive.repo.unit.test.ts, apps/api/src/lib/archive-stream.ts e apps/api/src/lib/archive-stream.unit.test.ts. Conferidos os controles de download direto e Baixar ZIP, o fluxo dos arquivos compactados, os limites de divisão de requisições e do servidor, a filtragem silenciosa de entradas inacessíveis, a resposta 404 normal quando todas são inacessíveis e os avisos de ausência exclusivos de falhas de leitura de objetos. A captura atual do menu de arquivo foi inspecionada. O mapa genérico do fluxo de trabalho foi removido, sem ser apresentado como interface do produto. Verificação pontual do código em 2026-10-23: conferido que a visibilidade de Baixar no menu em apps/web/src/pages/files.tsx depende de download_files, mas apps/api/src/pages/api/files/[id]/download.ts recusa separadamente alvos só para visualização ou inacessíveis. A distinção entre ação ausente e ação visível recusada foi conferida. Mantida a data da revisão integral original. Não foi feito download em produção.",
+    "keyword0": "download direto de arquivo",
+    "keyword1": "baixar arquivo compactado ZIP",
+    "keyword2": "baixar pasta da nuvem",
+    "keyword3": "download em lote da nuvem",
+    "keyword4": "limite de arquivo compactado ZIP",
+    "keyword5": "dosya Baixar ZIP",
+    "alt9": "Menu de linha em Files da dosya aberto para annual-report.pdf, com a ação direta Download visível.",
+    "body0": "Use **Baixar** em um arquivo para obter o conteúdo e o nome atuais sem um arquivo compactado. Use a ação de download de uma pasta ou selecione vários itens e escolha **Baixar ZIP** para reunir tudo preservando a estrutura de pastas. Uma seleção grande pode chegar em vários arquivos ZIP.",
+    "body2": "## Passos",
+    "body4": "### Escolher o método adequado",
+    "body6": "| O que você precisa | Ação | O que chega |\n| --- | --- | --- |\n| Um arquivo atual | Abra o menu do arquivo e escolha **Baixar** | O próprio arquivo, com o nome atual |\n| Uma pasta | Abra o menu da pasta e escolha a ação de download | Um ZIP com o conteúdo acessível da pasta |\n| Vários arquivos ou pastas selecionados | Marque suas caixas de seleção e escolha **Baixar ZIP** | Um ou mais arquivos ZIP em fluxo |\n| Uma versão antiga de arquivo | Abra o histórico de versões e baixe a versão desejada | A versão histórica escolhida, fora deste fluxo de trabalho de Arquivos |",
+    "body8": "Selecionar um único arquivo pela caixa de seleção e escolher **Baixar ZIP** ainda solicita um arquivo compactado. Abra o menu de três pontos ou clique com o botão direito no arquivo para baixá-lo diretamente.",
+    "body10": "### Antes de baixar",
+    "body12": "- Abra **Arquivos** no espaço de trabalho ao qual o conteúdo pertence.\n- Confirme que sua função tem permissão para baixar. O dosya oculta os controles normais de download sem `download_files`.\n- Confira o armazenamento livre do dispositivo e o local de download configurado no navegador.\n- Revise a seleção de vários itens antes de iniciar. O servidor inclui os descendentes que você pode baixar de cada pasta. Uma linha selecionada pode representar milhares de arquivos.\n- Mantenha os arquivos na nuvem até conferir o resultado local. Baixar cria uma cópia local, sem remover o item armazenado.",
+    "body14": "### Baixar um arquivo diretamente",
+    "body16": "1. Encontre o arquivo em **Arquivos** e confira o espaço de trabalho ativo e o caminho de navegação.\n2. Abra o menu de três pontos ou clique com o botão direito na linha do arquivo e encontre **Baixar**.\n3. Escolha **Baixar** para esse arquivo.\n4. Siga o processo de salvamento do navegador. Ele pode pedir um local ou salvar na pasta Downloads configurada.\n5. Abra o resultado e compare nome e tamanho em bytes com o item da nuvem.",
+    "body18": "O download direto dispensa extrair o ZIP e é a opção mais clara para um arquivo. O navegador define o local final no dispositivo. O dosya não salva o resultado em outra pasta na nuvem.",
+    "body20": "### Baixar uma pasta ou seleção como ZIP",
+    "body22": "1. Em **Arquivos**, marque as linhas desejadas e confira a quantidade de itens no primeiro nível na barra de seleção antes de escolher **Baixar ZIP**.\n2. Escolha **Baixar ZIP**.\n3. Para uma requisição de arquivo compactado, o dosya informa **O navegador está preparando seu ZIP.**\n4. Se precisar dividir a seleção, o dosya informa **Itens demais para um único arquivo. Serão preparados _N_ arquivos ZIP.** Só permita vários downloads se a quantidade corresponder ao que você solicitou.\n5. Aguarde todos os arquivos compactados anunciados, abra cada ZIP e compare sua árvore de pastas com a seleção.",
+    "body24": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/download-single-action-2026-10-12.webp\"><img src=\"/screenshots/download-single-action-2026-10-12.webp\" alt=\"Menu de linha em Files da dosya aberto para annual-report.pdf, com a ação direta Download visível.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>O menu da linha de <strong>annual-report.pdf</strong> mostra <strong>Download</strong>, que retorna o próprio arquivo. Feche o menu e marque as caixas de seleção só quando quiser um pacote ZIP. <a href=\"/screenshots/download-single-action-2026-10-12.webp\">Abrir captura de tela em tamanho real</a>.</figcaption>\n</figure>",
+    "body26": "## Limites de arquivos compactados e divisão",
+    "body28": "- O app web inclui no máximo 300 IDs selecionados por requisição de arquivo compactado.\n- Um clique pode iniciar no máximo 20 downloads separados. Se a seleção exigir mais, a página informa quantas partes seriam necessárias e pede para selecionar menos itens.\n- Cada ZIP gerado pelo servidor pode conter no máximo 10.000 entradas e 5 GiB de dados de origem. Uma pasta pode ultrapassar qualquer limite após contar os descendentes.\n- Os ZIPs chegam ao navegador como um fluxo. A preparação não cria uma segunda cópia armazenada no seu espaço de trabalho do dosya.\n- As entradas usam o modo sem compressão, em vez de comprimir a mídia de novo. Não presuma que o ZIP será muito menor que os arquivos de origem.",
+    "body30": "Se uma parte falhar, tente de novo com um grupo menor em vez de reiniciar toda a seleção. Uma única pasta selecionada ainda pode ultrapassar o limite por arquivo compactado. Abra-a e baixe subpastas ou grupos menores de arquivos.",
+    "body32": "## Resultado esperado",
+    "body34": "Para um download direto de arquivo, confira o nome local, o tamanho e o app que o abre. Para um arquivo compactado, confira todas as partes ZIP, extraia em uma pasta temporária e compare a lista de entradas e os caminhos com todos os itens desejados que você pode baixar.",
+    "body36": "Uma entrada de texto **MISSING -** indica que o item passou pela filtragem de acesso, mas seu objeto não pôde ser lido do armazenamento durante o fluxo ZIP. Itens ocultos, bloqueados ou inacessíveis são filtrados antes de criar as entradas. Podem faltar em um ZIP concluído sem aviso **MISSING -**. Guarde o arquivo compactado com esse aviso e tente baixar diretamente o arquivo indicado. Se o download direto também falhar, contate o suporte.",
+    "body38": "## Solução de problemas",
+    "body40": "**Baixar não aparece no menu.** Confira se a função tem permissão para baixar e se você está na tela de Arquivos ativos. A ação Baixar pode estar visível, mas isso não garante que a requisição passe nas verificações de bloqueio, ocultação, função e pastas superiores. Um arquivo só para visualização pode mostrar a ação e recusar o download. Peça a um proprietário ou administrador para conferir a função e o estado do item.",
+    "body42": "**A requisição ZIP mostra `Too many files to archive at once (max 10000)`.** Divida a pasta ou seleção em grupos com menos entradas após expandir as pastas.",
+    "body44": "**O navegador mostra `Archive too large (max 5 GiB)`.** Selecione menos dados de origem no total. O limite se aplica a cada requisição ZIP, não ao tamanho após a compressão.",
+    "body46": "**A requisição retorna `No items found`.** Não restou item para baixar após as verificações atuais de acesso, ou os IDs selecionados estão desatualizados. Confira o espaço de trabalho e a seleção. Peça ao proprietário para conferir os estados de ocultação e bloqueio configurados. Uma seleção só de itens inacessíveis normalmente recebe essa resposta 404, sem revelar o estado que a bloqueou.",
+    "body48": "**Só alguns dos ZIPs anunciados chegaram.** Confira a permissão de downloads automáticos e a lista de downloads do navegador. Tente de novo só o grupo que faltou, com menos itens selecionados.",
+    "body50": "**O arquivo compactado ZIP abre, mas falta um item desejado.** Compare a lista de entradas com a seleção. Um item inacessível pode ser filtrado enquanto os permitidos geram um ZIP concluído sem aviso **MISSING -**. Já um aviso **MISSING -** visível indica falha de leitura do objeto após as verificações de acesso.",
+    "body52": "## Guias relacionados",
+    "body54": "- [Baixar um ou vários arquivos da nuvem](/uploading/download-files)\n- [Conferir um arquivo compactado baixado](/uploading/verify-downloaded-archive)\n- [Resolver problemas ao baixar uma pasta](/uploading/folder-download-troubleshoot)\n- [Remover uma cópia baixada de um computador compartilhado](/uploading/download-clean-up-local-copy)\n- [Confirmar o espaço de trabalho e a pasta de envio](/uploading/upload-confirm-workspace)\n"
+  },
+  "terms": [
+    {
+      "en": "bulk download",
+      "pt-BR": "download em lote",
+      "pos": "noun m",
+      "where": "downloading several selected cloud files or folders",
+      "rejected": []
+    },
+    {
+      "en": "storage mode (ZIP)",
+      "pt-BR": "modo sem compressão",
+      "pos": "noun m",
+      "where": "ZIP STORE mode writes archive entries without recompressing media",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed/source check refers to code (Código revisado / verificação do código). Live Download/Download ZIP are Baixar/Baixar ZIP. View-only denotes explanatory só para visualização, preserving the access distinction. Workflow is fluxo de trabalho."
+    },
+    "body12": {
+      "term": "Location is the browser download destination, rendered local de download. It is not the storage-selector Local or file-editor breadcrumb Caminho."
+    },
+    "body16": {
+      "term": "Location is a browser-selected save destination (local), distinct the editor breadcrumb Caminho and storage selector Local."
+    },
+    "body18": {
+      "term": "Location is a device-local save destination (local final no dispositivo), not the file-editor breadcrumb label Caminho."
+    },
+    "body28": {
+      "decimal": "10.000 is Brazilian thousands grouping for the integer ten thousand entries, not a decimal point."
+    },
+    "body22": {
+      "term": "Item is rendered in its normal Brazilian plural itens in quantidade de itens no primeiro nível. The exact split-toast catalog output is retained with documented _N_."
+    },
+    "body34": {
+      "term": "Item is rendered in normal plural itens in todos os itens desejados, preserving the permission-limited comparison scope."
+    },
+    "body30": {
+      "term": "Split describes one part of the divided download selection (uma parte), not the text editor Split control Dividir."
+    }
+  }
+}

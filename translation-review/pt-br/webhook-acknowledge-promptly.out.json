@@ -1,0 +1,45 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Confirme uma entrega de webhook rapidamente",
+    "summary": "Verifique a assinatura do webhook do dosya sobre o corpo bruto, salve o evento de forma durável e responda 2xx antes do tempo limite de dez segundos.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} e {keep00007}. O comportamento em produção de “Confirme uma entrega de webhook rapidamente” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "confirmar webhook rapidamente",
+    "keyword1": "confiabilidade do receptor de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: conferir a janela de 300 segundos da data e hora e assinatura do corpo bruto, salvar trabalho de forma durável, responder 2xx em dez segundos e confirmar Success.",
+    "alt8": "Referência para confirmar uma entrega de webhook rapidamente: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "O dosya considera toda resposta HTTP 2xx bem-sucedida. O receptor tem dez segundos para verificar e confirmar a requisição. Por isso, aceite o evento de forma durável na própria requisição e deixe as tarefas de negócio demoradas para depois.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Quatro painéis: conferir a janela de 300 segundos da data e hora e assinatura do corpo bruto, salvar trabalho de forma durável, responder 2xx em dez segundos e confirmar Success. {keep00024}Abrir captura de tela em tamanho original{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Etapas",
+    "body6": "1. Leia os bytes intactos e o cabeçalho {keep00008} antes de interpretar JSON. Separe os valores {keep00009} e calcule HMAC-SHA256 sobre {keep00010} com o segredo de assinatura do endpoint.\n2. Interprete {keep00011} como inteiro seguro e recuse se estiver a mais de 300 segundos do relógio do receptor. Compare o hash calculado com {keep00012} em tempo constante. Assinatura antiga, malformada ou divergente não pode colocar os dados na fila.\n3. Capture {keep00013}, {keep00014} e {keep00015}. Efetive a gravação do evento bruto verificado e de seu registro de idempotência por ID em armazenamento durável.\n4. Envie uma resposta 2xx vazia ou sem dados sensíveis assim que a transação for efetivada. Termine chamadas de API, tarefas de mídia, notificações e outros efeitos lentos num worker após confirmar.\n5. Mantenha a requisição completa abaixo de dez segundos. Tempo limite excedido, erro de rede, 3xx que resta após um redirecionamento permitido ou qualquer status fora de 2xx é registrado como tentativa falha.\n6. Em {keep00039}, abra {keep00040} e verifique {keep00041}, status de resposta e uma tentativa. O dosya guarda até 500 caracteres da resposta. Nunca repita segredo nem dados privados no corpo da confirmação.",
+    "body8": "Após a primeira tentativa falhar, ela pode ser repetida em 30 segundos, depois em 2 minutos, 10 minutos, 1 hora e 6 horas. A rotina de repetição roda a cada dez minutos. A tentativa pode ocorrer depois do primeiro horário previsto.",
+    "body10": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Referência para confirmar uma entrega de webhook rapidamente: visão geral da API REST do dosya com links Get API Key e View SDKs. {keep00033}Abrir captura de tela em tamanho original{keep00034}.{keep00035}{keep00036}",
+    "body12": "## Resultado esperado",
+    "body14": "Uma entrega válida é aceita uma vez de forma durável e recebe 2xx antes dos dez segundos. {keep00042} mostra {keep00043}. O processamento lento continua de forma independente, sem provocar repetições.",
+    "body16": "**Requisições válidas esgotam o tempo.** Deixe o trabalho para depois de efetivar a fila durável e confira tempos limite do proxy ou plataforma. Aumentar o trabalho no receptor não muda o limite de dez segundos do dosya.",
+    "body18": "**A assinatura difere.** Calcule o hash dos bytes exatos recebidos, com os espaços, não do JSON serializado de novo. Verifique com o segredo atual do endpoint.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Verifique assinaturas de webhook]({keep00037})\n- [Confira entregas]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "catalog": "Named English workflow-map controls remain English; actual prose controls use complete BR values."
+    },
+    "alt8": {
+      "catalog": "Get API Key/View SDKs are English screenshot labels and remain unchanged.",
+      "term": "Get API Key is an English screenshot control retained exact."
+    },
+    "body6": {
+      "term": "Separe means parsing the signature fields, not editor Dividir view."
+    },
+    "body10": {
+      "term": "Get API Key is an English screenshot control retained exact."
+    },
+    "body16": {
+      "term": "Deixe o trabalho para depois is deferring processing after durable queue commit, not file mover."
+    }
+  }
+}

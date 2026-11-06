@@ -1,0 +1,40 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Limita las transferencias simultáneas de rclone",
+    "summary": "Reduce archivos y flujos de descarga paralelos de rclone, prueba una copia WebDAV controlada y usa los datos de Retry-After para elegir una concurrencia estable.",
+    "verification": "Código revisado en local el 14/10/2026: {keep00000}, {keep00001}, {keep00002} y {keep00003}. No se hicieron pruebas de carga en producción.",
+    "keyword0": "limitar transferencias simultáneas de rclone",
+    "keyword1": "automatización con rclone",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro pasos: comprueba la dirección con una simulación, limita transferencias y comprobaciones, desactiva flujos multihilo y conserva Retry-After.",
+    "alt8": "Referencia de «Limita las transferencias simultáneas de rclone»: página de rclone en dosya.",
+    "body0": "rclone suele transferir cuatro archivos en paralelo. Al descargar archivos grandes de la nube al ordenador, puede abrir además cuatro flujos por intervalos al superar 256 MiB. {keep00004} por sí solo no garantiza una sola descarga activa de dosya.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Cuatro pasos: comprueba la dirección con una simulación, limita transferencias y comprobaciones, desactiva flujos multihilo y conserva Retry-After. {keep00020}Abrir captura a tamaño completo{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Pasos",
+    "body6": "1. Empieza con una carpeta sin información confidencial. Anota comando, versión de rclone, dirección y límites de transferencia de clave de API o rol.\n2. Simula las mismas rutas con {keep00005}. Cambiar la concurrencia no corrige un origen y un destino invertidos.\n3. Para subidas o copias normales, empieza con {keep00006}. Aumenta un valor cada vez, solo tras una ejecución medida sin errores.\n4. Al descargar de dosya a local, añade {keep00007} si cada archivo debe usar un solo flujo por intervalos: {keep00008}.\n5. Busca HTTP {keep00009} y conserva {keep00010}. Reducir la concurrencia no evita límites diarios de transferencia de salida, almacenamiento, solicitudes ni tamaño por archivo.\n6. Registra tiempo transcurrido, errores finales y código de salida. Conserva los ajustes mínimos que cumplen el plazo de la tarea sin alcanzar repetidamente el límite de solicitudes.",
+    "body8": "Cada GET WebDAV en flujo continuo, incluidos los intervalos, ocupa su propia plaza de uso. El tráfico de protocolo evita los máximos de llamadas y concurrencia impuestos por el plan, pero respeta los límites explícitos de clave y rol. Las subidas siguen sujetas a almacenamiento y políticas de archivos.",
+    "body10": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Referencia de «Limita las transferencias simultáneas de rclone»: página de rclone en dosya. {keep00029}Abrir captura a tamaño completo{keep00030}.{keep00031}{keep00032}",
+    "body12": "## Resultado esperado",
+    "body14": "La transferencia termina sin {keep00011}, tiempos de espera agotados o rechazos de plaza sin explicar. Las opciones registradas limitan archivos paralelos y, al descargar, los flujos internos de un archivo grande.",
+    "body16": "Si el servidor indica una espera, respétala sin iniciar ejecuciones solapadas. Una muestra correcta con baja concurrencia seguida de fallos al aumentarla indica que debes volver al último valor estable, no añadir reintentos ilimitados.",
+    "body18": "## Guías relacionadas",
+    "body20": "- [Usa rclone con dosya]({keep00033})\n- [Simula una sincronización con rclone]({keep00034})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is code verification, not import origin."
+    },
+    "body0": {
+      "term": "Remote-to-local means cloud to computer, not named rclone remote configuration."
+    },
+    "body8": {
+      "term": "Usage slot is one concurrent transfer permit, not a family-plan place. Storage and file gates preserved."
+    },
+    "body14": {
+      "term": "Slot means concurrent transfer permit, not a family plan seat."
+    }
+  }
+}

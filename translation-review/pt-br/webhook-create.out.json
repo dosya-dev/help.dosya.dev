@@ -1,0 +1,98 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Crie um endpoint de webhook",
+    "summary": "Cadastre um webhook do espaço de trabalho pelo app ou REST, verifique eventos assinados, teste a entrega e trate novas tentativas, limites de endpoints, renovação do segredo e exclusão.",
+    "verification": "Fontes revisadas em 2026-10-14. Evidências: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}, {keep00017}, {keep00018}, {keep00019}, {keep00020}, {keep00021}, {keep00022}, {keep00023}, {keep00024}, {keep00025} e {keep00026}. Contratos e testes do repositório verificados localmente, sem usar requisições nem credenciais de produção.",
+    "keyword0": "criar webhook",
+    "keyword1": "endpoint de webhook",
+    "keyword2": "segredo de webhook",
+    "keyword3": "armazenamento na nuvem",
+    "alt7": "Fluxo de trabalho para criar um endpoint de webhook: informar URL e eventos documentados, gerar um evento inofensivo e conferir a entrega.",
+    "body0": "Configure um webhook de armazenamento na nuvem para receber notificações JSON assinadas no seu receptor HTTPS público. O dosya aceita {keep00030}, {keep00031} e {keep00032}. Criar o endpoint o ativa imediatamente. Prepare o receptor e o armazenamento privado de segredos antes de depender de eventos de produção.",
+    "body2": "## Requisitos de acesso e do receptor",
+    "body4": "Escolha o espaço de trabalho cujas atividades devem chegar ao seu servidor. Gerenciar webhooks exige participação e **manage_settings**. As funções padrão de proprietário e administrador permitem isso, assim como uma função personalizada com essa permissão. Uma credencial REST também precisa de {keep00110}, acesso ao protocolo API REST e espaço de trabalho fixado compatível com o endpoint. Chaves só de leitura ou só de envio não gerenciam webhooks.",
+    "body6": "A URL do receptor deve usar HTTPS e resolver para endereços acessíveis publicamente. Localhost, redes privadas e endereços não permitidos são recusados, mesmo se o DNS mudar após a criação do endpoint. Você pode usar um túnel HTTPS público de desenvolvimento se o destino passar na validação. Não é possível cadastrar {keep00033}.",
+    "body8": "O limite é **16 endpoints por espaço de trabalho**, incluindo inativos. No plano gratuito, cada usuário pode criar **3 endpoints no total entre seus espaços de trabalho**, contados por criador. O limite do espaço de trabalho é conferido antes do gratuito. Só exclua um endpoint sem uso após decidir se precisa do histórico de entregas dele.",
+    "body10": "{keep00095}{keep00096}{keep00097}{keep00098}{keep00099}{keep00100}{keep00101}{keep00102}Fluxo de trabalho para criar um endpoint de webhook: informar URL e eventos documentados, gerar um evento inofensivo e conferir a entrega. {keep00103}Abrir captura de tela em tamanho original{keep00104}.{keep00105}{keep00106}",
+    "body12": "## Etapas: crie pelo app",
+    "body14": "1. Abra [**Integrações → Webhooks**]({keep00107}) com o espaço de trabalho pretendido ativo.\n2. Selecione {keep00111}. Em {keep00112}, informe {keep00113}.\n3. Em {keep00114}, escolha pelo menos um entre {keep00115}, {keep00116} e {keep00117}. Adicione **Descrição** se ajudar a reconhecer o receptor depois.\n4. Selecione {keep00118}. O formulário recusa endereço sem HTTPS com {keep00034} e seleção vazia de eventos com {keep00035}\n5. Em {keep00119}, selecione {keep00120} e guarde o valor {keep00036} na configuração de segredos do receptor antes de fechar. Ele não será mostrado de novo.\n6. O cartão deve mostrar {keep00121} e os nomes de eventos selecionados. Selecione {keep00122} e confira {keep00123} e os registros do receptor.",
+    "body16": "O botão de teste envia um evento sintético {keep00037} com {keep00038}, {keep00039}, {keep00040} e {keep00041}, sem criar arquivo real. O teste é enviado mesmo que o endpoint só receba outro tipo de evento. Prepare o receptor para tratar esse evento explicitamente. O aviso {keep00124} confirma o disparo. Uma entrega bem-sucedida e o registro verificado no receptor confirmam o recebimento.",
+    "body18": "## Cadastre e teste por REST",
+    "body20": "Defina {keep00042} de forma privada com uma chave autorizada de acesso total. Troque os exemplos de espaço de trabalho e receptor pelos valores reais:",
+    "body24": "{keep00043} é um exemplo que não funciona. A resposta **201** contém {keep00044} e {keep00045} com {keep00046}, {keep00047}, {keep00048}, {keep00049}, {keep00050}, {keep00051}, {keep00052}, {keep00053} e {keep00054}. Copie {keep00055} para a configuração privada do receptor, nunca para o campo de chave de API. O segredo de assinatura de webhook verifica eventos de saída. Não é token de autenticação REST.",
+    "body26": "Leia {keep00056} e envie o teste após salvar o segredo:",
+    "body30": "A resposta do teste retorna {keep00057}. A entrega ainda pode estar em curso. A lista mostra status, tentativas, código de resposta e erros registrados. Remova {keep00058} após guardar o segredo exibido uma vez. {keep00059} lista endpoints sem revelar segredos.",
+    "body32": "## Verifique cada requisição recebida",
+    "body34": "O receptor recebe um HTTP **POST** com {keep00060}, {keep00061} e estes cabeçalhos:",
+    "body36": "- {keep00062}\n- {keep00063}: ID estável do evento\n- {keep00064}: nome do evento\n- {keep00065}: ID do registro de entrega",
+    "body38": "O envelope JSON contém {keep00066}, {keep00067}, {keep00068} em segundos Unix, {keep00069} e {keep00070}. Um evento de envio fornece {keep00071}, {keep00072}, {keep00073} em bytes, {keep00074}, {keep00075} e {keep00076}. Ele notifica o receptor, sem incluir bytes do arquivo nem conceder permissão para baixá-lo.",
+    "body40": "Verifique HMAC-SHA256 com o segredo de assinatura sobre {keep00077}. Preserve os bytes originais da requisição antes de interpretar o JSON. Serializá-lo de novo pode mudar a assinatura. Compare em tempo constante e recuse datas e horas a mais de **300 segundos** do seu relógio. Esta função Node.js usa só a criptografia integrada:",
+    "body44": "Só interprete e coloque o evento na fila após verificar com sucesso. Salve um registro de deduplicação pela chave {keep00078} do envelope antes de aplicar efeitos de negócio. Tentativas automáticas mantêm a identidade de evento/entrega. Reenvios manuais usam outro ID de entrega para o mesmo evento e dados. Responder 2xx antes de aceitar o evento de forma durável traz o risco de confirmar um trabalho que você pode perder depois.",
+    "body46": "## Prazos de entrega e recuperação",
+    "body48": "Qualquer resposta **2xx** marca sucesso. O receptor tem tempo limite de **10 segundos**. Aceite rapidamente e encaminhe o processamento demorado para uma fila durável. Respostas fora de 2xx, tempo esgotado e falhas na validação da URL contam como tentativas falhas. Um redirecionamento permitido pode ser seguido. Um segundo falha. Uma URL direta e estável facilita o diagnóstico.",
+    "body50": "São **6 tentativas no total**, não seis repetições após a primeira. A primeira é imediata. Após falhas sucessivas, os intervalos são **30 segundos, 2 minutos, 10 minutos, 1 hora e 6 horas**, contados da tentativa anterior que falhou. Agendamento e rede podem somar atrasos. Esses não são prazos garantidos de entrega.",
+    "body52": "Um endpoint é desativado após **15 tentativas consecutivas com falha entre os eventos**. Um sucesso zera essa sequência. Corrija o receptor, confira {keep00125} e use {keep00126} no cartão desativado. Reativar zera o contador de falhas. Não reative um receptor com o mesmo problema.",
+    "body54": "Para uma entrega retida, use {keep00127} no registro expandido ou {keep00079}. Isso cria outro registro de entrega, mantendo ID e dados do evento original. Mantenha a deduplicação para não duplicar tarefa, fatura ou ação externa ao repetir uma notificação. Testes e reenvios permitem, cada um, **20 chamadas por usuário a cada 300 segundos**. Respeite {keep00080} da resposta **429**.",
+    "body56": "## Erros de configuração e mudanças irreversíveis",
+    "body58": "| Falha | Solução |\n| --- | --- |\n| **400**, {keep00081} | Corrija HTTPS, DNS ou o problema de validação indicado. A URL é conferida ao cadastrar e entregar. |\n| **400**, {keep00082} | Envie pelo menos um identificador de evento aceito. |\n| **400**, {keep00083} | Use exatamente {keep00084}, {keep00085} ou {keep00086}. |\n| **403**, {keep00087} | Use uma credencial autorizada de acesso total. Só mudar a função não amplia uma chave restrita. |\n| **403**, {keep00088} | Peça **manage_settings** ao administrador do espaço de trabalho. |\n| **400**, {keep00089} | Confira os endpoints do espaço de trabalho, incluindo desativados. |\n| **403**, {keep00090} | Confira os endpoints criados por você em todos os espaços de trabalho. |\n| **404**, {keep00091} ou {keep00092} | Confirme IDs e vínculo com o endpoint antes de repetir. |",
+    "body60": "{keep00128} gera outro segredo de assinatura e invalida o anterior imediatamente, sem período de carência. Prepare o receptor para aceitar logo o substituto, salve o valor revelado e remova o antigo. O equivalente REST é {keep00093}, que retorna {keep00094} uma vez e permite **10 renovações por usuário por hora**. Se perder a exibição, renove de novo.",
+    "body62": "{keep00129} pode mudar URL, eventos, descrição e estado ativo. {keep00130} pede confirmação e remove permanentemente o endpoint **e seu histórico de entregas**, sem volta. Excluir impede entregas futuras a ele, mas não recolhe eventos nem dados já recebidos em outro servidor.",
+    "body64": "O trecho da resposta do receptor pode ficar registrado com até **500 caracteres**. Retorne uma confirmação curta e neutra, sem credenciais nem dados confidenciais. Registre IDs de evento/entrega e erros sem dados sensíveis, em vez de segredos, assinaturas ou dados sensíveis completos. Após o teste sintético, envie um evento real inofensivo entre os selecionados. Confirme que o evento foi aceito uma única vez antes de ativar ações de produção posteriores.",
+    "body66": "## Resultado esperado",
+    "body68": "O endpoint está **Ativo** no espaço de trabalho escolhido. O receptor verifica a assinatura e salva um registro de evento. **Ver entregas** mostra sucesso no teste sintético e em um evento inofensivo selecionado. O receptor guarda o segredo de forma privada. As listagens de endpoints não o revelam.",
+    "body70": "## Guias relacionados",
+    "body72": "- [Configure a autenticação REST]({keep00108})\n- [Crie ou revogue uma chave de API de integração]({keep00109})\n"
+  },
+  "terms": [
+    {
+      "en": "deduplication",
+      "pt-BR": "deduplicação",
+      "pos": "noun f",
+      "where": "recording stable webhook event identity before business effects to prevent duplicate processing across automatic retries and manual redelivery",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body14": {
+      "catalog": "Descrição is actual primary label split from Description(optional) at parentheses in EndpointFormDialog, matched exact BR leading label. Inline-code English form errors remain immutable canonical source literals. Navigation Integrações→Webhooks uses actual web catalog labels.",
+      "term": "Protected actual endpoint UI labels are copied exactly and are not visible to masked prose check."
+    },
+    "body68": {
+      "catalog": "Actual endpoint badge integrations-webhooks.status.active.webhook=Ativo; actual deliveries action integrations-webhooks.action.deliveries=Ver entregas copied whole."
+    },
+    "alt7": {
+      "term": "Gerar/disparo is triggering a synthetic event, not Zapier automation gatilho."
+    },
+    "body4": {
+      "term": "manage_settings is literal permission identifier; glossary configurações names UI settings, not the identifier. Chegar ao servidor describes delivery direction, not a key alcance noun."
+    },
+    "body10": {
+      "term": "Gerar/disparo is triggering a synthetic event, not Zapier automation gatilho."
+    },
+    "body16": {
+      "term": "Gerar/disparo is triggering a synthetic event, not Zapier automation gatilho. Recebimento is receipt of a webhook delivery, not a billing recibo."
+    },
+    "body24": {
+      "term": "Copie is imperative of copying a secret; glossary cópia is a filename suffix. Exemplo que não funciona is the domain placeholder, not a synced-file representação local."
+    },
+    "body38": {
+      "term": "Conceder permissão is action authorization, not sealed cryptographic grant."
+    },
+    "body40": {
+      "term": "Node.js is exact runtime name, not an n8n nó."
+    },
+    "body44": {
+      "term": "Outro ID is the new delivery ID; Novo is the creation-menu label."
+    },
+    "body48": {
+      "term": "Mande processamento para fila is routing work, not file mover action."
+    },
+    "body58": {
+      "term": "manage_settings is literal permission identifier; glossary configurações names UI settings, not the identifier. Peça permission is a workspace authorization request, not an API requisição."
+    },
+    "body64": {
+      "fidelity": "Restore accepted-once verification, stronger than receipt alone, before downstream production effects."
+    }
+  }
+}

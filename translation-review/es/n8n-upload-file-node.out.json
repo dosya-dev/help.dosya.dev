@@ -1,0 +1,63 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Sube un archivo desde un proceso de n8n",
+    "summary": "Configura File → Upload con un archivo como entrada binaria, una clave de acceso completo y tu espacio de trabajo. Verifica metadatos, transferencias multiparte, reintentos y versiones.",
+    "verification": "Revisión de código del 14/10/2026. No se usó una cuenta de producción ni se instaló un cliente nativo. Afirmaciones comprobadas en {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010} y {keep00011}. Proceso del cliente externo contrastado con https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httpRequest/, https://docs.n8n.io/integrations/community-nodes/installation/gui-install/ y https://docs.n8n.io/code/expressions/. Los diagramas claros/oscuros representan controles y resultados documentados, sin capturas de interfaz.",
+    "keyword0": "subir archivo a almacenamiento en la nube con n8n",
+    "keyword1": "campo Input Data Field Name",
+    "keyword2": "datos binarios de n8n",
+    "keyword3": "subida multiparte de n8n",
+    "keyword4": "error No workspace selected",
+    "alt8": "Subida binaria de archivos n8n: HTTP Request devuelve data, File Upload de dosya apunta a una carpeta y la salida incluye id, tamaño y versión.",
+    "body0": "El nodo **dosya.dev** de n8n sube un archivo binario de un paso anterior al espacio de trabajo elegido. Selecciona {keep00055} y **Operation → Upload**. Una URL en un campo JSON no es la entrada binaria que espera esta operación.",
+    "body2": "## Configura el nodo y la credencial",
+    "body4": "En n8n alojado por ti, un Owner/Admin puede abrir **Settings → Community Nodes → Install**, introducir **n8n-nodes-dosya**, revisar la aceptación de código comunitario y elegir {keep00056}. La instancia debe permitir paquetes comunitarios. El paquete actual es **0.1.1** y exige Node.js **20.15 o posterior**. Si falta el nodo, revisa la instalación y la política del administrador, en vez de buscar el destino en otro nodo.",
+    "body6": "Crea una credencial **dosya.dev API**. Su único campo secreto es **API Key**. En dosya, en {keep00057}, crea una clave con ámbito {keep00058}, {keep00059} activo y sin carpeta de referencia. Puedes limitarla al espacio de trabajo del proceso. Usa el secreto completo, no su prefijo visible. La prueba rechaza una clave de solo lectura con **This key is read-only. Uploads, folders and share links need a key with Full access scope.** Las claves solo de subida no superan las operaciones de cuenta/listado que usa el nodo.",
+    "body8": "El rol en el espacio de trabajo del propietario de la clave debe permitir subidas y el destino debe estar dentro de la restricción de carpeta del miembro. Acceso completo es un ámbito de credencial, no un rol de administrador. Siguen aplicándose la caducidad, las direcciones/horas permitidas, la cuota de almacenamiento, la política de tipos y los límites explícitos de tamaño/transferencia. El nodo no los elude.",
+    "body10": "{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}{keep00046}{keep00047}{keep00048}El nombre de la propiedad binaria viene de la pestaña Binary del nodo anterior. Es distinto de File Name del archivo subido. {keep00049}Abrir captura a tamaño completo{keep00050}.{keep00051}{keep00052}",
+    "body12": "## Pasos para un proceso con un archivo pequeño",
+    "body14": "1. Añade un activador manual y un nodo **HTTP Request**. Usa **GET** con una URL HTTPS directa a un archivo pequeño que controles. En **Options → Response**, elige **Response Format → File** y **Put Output in Field → data**. Ejecútalo y abre **Binary** en la salida. Verifica que {keep00012} contiene los bytes, el nombre y el tipo previstos. No incluyas secretos en la URL.\n2. Conecta un nodo **dosya.dev** y elige la credencial **dosya.dev API** guardada. Configura {keep00060} y **Operation → Upload**.\n3. Configura {keep00061} con **From List** o **By ID** ({keep00013}). Pon el destino en {keep00062}. Déjalo vacío o elige {keep00063} para la raíz del espacio de trabajo. Los ID de carpeta empiezan por {keep00014}. Si eres miembro limitado a una carpeta, elige una donde puedas escribir, sin dar por accesible la raíz.\n4. Pon {keep00015} en **Input Data Field Name**. Si el nodo anterior usa {keep00016} u otro nombre, introduce esa propiedad exacta de Binary. Es el nombre del campo, no el del archivo ni una expresión JSON que devuelva una URL.\n5. Pon en {keep00064} un nombre de prueba único con extensión, como {keep00017}. Si lo dejas vacío, se conserva el nombre entrante. Si tampoco existe, se usa {keep00018}. Si tu nombre carece de extensión, se añade la del binario si existe.\n6. Ejecuta una vez el nodo de dosya. Compara {keep00019}, {keep00020}, {keep00021}, {keep00022} y {keep00023} devueltos con el destino previsto antes de activar ejecuciones programadas o por evento.",
+    "body16": "Para nombres variables, cambia {keep00065} a una expresión como {keep00024} si el JSON entrante contiene {keep00025}. Los localizadores de espacio de trabajo/carpeta admiten **By ID** asignados desde pasos anteriores. Los parámetros se resuelven por elemento. Una expresión vacía no elige destino. Resource y Operation son opciones fijas, no expresiones.",
+    "body18": "## Verifica el resultado",
+    "body20": "Abre {keep00066} de dosya en el espacio de trabajo y la carpeta elegidos. Confirma el nombre único, el tamaño y el contenido. La salida de la subida son metadatos JSON, no bytes ni URL pública. Incluye {keep00026}, {keep00027}, {keep00028}, {keep00029}, {keep00030}, {keep00031}, {keep00032}, {keep00033}, {keep00034}, {keep00035}, {keep00036} y {keep00037}. En la raíz, {keep00038}.",
+    "body22": "Un nombre nuevo crea un archivo. Un nombre visible existente en la misma carpeta crea otra versión del archivo. {keep00039} indica si la versión devuelta supera 1. Usar otro nombre evita que la prueba sustituya el contenido actual de un archivo existente. Subir no crea un enlace para compartir: usa un paso {keep00067} solo si quieres compartirlo.",
+    "body24": "## Tamaño, tiempos y nuevas ejecuciones",
+    "body26": "Hasta **52.428.800 bytes (50 MiB)** se usa una petición. Los binarios mayores usan una sesión multiparte con partes secuenciales del tamaño devuelto por dosya. Los binarios guardados en n8n se leen como flujo. Los base64 integrados ya están en memoria. La subida multiparte evita el máximo de una petición, pero siguen limitándola el plan, el espacio de trabajo o la clave y la capacidad del servidor n8n.",
+    "body28": "Subida, partes y finalización permiten {keep00068} por petición. Las peticiones API normales, **60 segundos**. Las peticiones transitorias seguras se intentan hasta **3 veces**. Las esperas por límite de solicitudes de más de **30 segundos** se notifican al proceso, sin bloquear indefinidamente el nodo. Usa un nodo Wait o una política de reintentos deliberada para esperas mayores.",
+    "body30": "La subida de una petición deriva una clave de idempotencia de ejecución, nodo, elemento, destino, nombre y contenido. Reintentar la misma subida puede devolver el resultado guardado con {keep00040}. Otra ejecución usa otra clave y el mismo nombre puede crear una versión. Las partes pueden reintentarse sin riesgo, pero un inicio o finalización ambiguos no se reenvían solos. Si falla, intenta abortar la sesión multiparte abierta. Revisa dosya antes de repetir una ejecución cuyo tiempo de espera se agotó: no presupongas que no se guardó ningún archivo.",
+    "body32": "## Corrige el campo o respuesta que falla",
+    "body34": "| Fallo | Acción |\n| --- | --- |\n| **No workspace selected** | Elige Workspace o corrige el ID asignado. **Workspace IDs start with ws_** indica ID manuales no válidos. |\n| Falta entrada binaria para la subida | Ejecuta el paso que genera el archivo y revisa Binary. Copia la propiedad en Input Data Field Name. Un elemento solo JSON no sube archivos. |\n| **dosya.dev did not accept the API key** | Sustituye la clave errónea, caducada o revocada en la credencial. |\n| 403 con **anchored at a folder** | Usa una clave con API activa y sin carpeta de referencia. Estas restricciones funcionan en WebDAV/S3, no en este nodo REST. |\n| Otro 403 o destino invisible | Revisa el espacio al que se limita la clave, el rol del miembro y el acceso a carpetas. Cambiar File Name no arregla un permiso caducado. |\n| 413 | Revisa la restricción real de tamaño del plan, espacio de trabajo o clave. Multiparte no la elude. |\n| Rechazo por almacenamiento | Libera espacio o pide al administrador que amplíe el límite. El límite del espacio no siempre es un problema que exija cambiar de plan. |\n| **dosya.dev did not open a multi-part upload** | Reintenta tras revisar el estado del servicio. Si persiste, conserva los datos de ejecución para soporte. |\n| 429 | Respeta la espera, reduce ejecuciones simultáneas o añade Wait entre lotes. |",
+    "body36": "## Resultado esperado",
+    "body38": "Cada elemento completado devuelve metadatos para el destino correcto, contrastables con el binario original. Desconectar la credencial de n8n o revocar su clave detiene futuros usos de API. Los archivos subidos siguen en dosya, incluidas las versiones de ejecuciones anteriores.",
+    "body40": "## Guías relacionadas",
+    "body42": "- [Conecta dosya con n8n]({keep00053})\n- [Crea un proceso en n8n]({keep00054})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source is code review provenance; version identifiers remain exact."
+    },
+    "body4": {
+      "decimal": "Exact package/Node.js version identifiers are not decimal quantities."
+    },
+    "body8": {
+      "term": "Full access describes credential ámbito and no administration escalation."
+    },
+    "body26": {
+      "decimal": "52.428.800 is Spanish thousands grouping; 50 MiB exactly equals source byte limit."
+    },
+    "title": {
+      "term": "Sube is imperative morphology of glossary subir."
+    },
+    "body6": {
+      "term": "pin means restrict an API key to one workspace, not personal group pointer acceso."
+    },
+    "body16": {
+      "term": "support is capability of locators, rendered admiten, not support team."
+    },
+    "body34": {
+      "term": "replace means substitute a credential, not find-bar Reemplazar."
+    }
+  }
+}

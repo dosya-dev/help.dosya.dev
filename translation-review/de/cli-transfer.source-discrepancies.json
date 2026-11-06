@@ -1,0 +1,41 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Current missing-workspace error and resumed segmented-download ETag behavior differ from source help.",
+  "entries": [
+    {
+      "articles": [
+        "cli-transfer"
+      ],
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Workspace ID required. Use -w <id> or set default: dosya workspace use <id>",
+      "currentImplementation": "upload rejects missing context with Workspace ID required. Use --workspace <id> or set a default: dosya config set default_workspace <id>. The documented alternative commands are functional, but the quoted exact error is stale.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/commands/upload.ts",
+          "symbol": "upload resolvedWorkspace guard"
+        }
+      ]
+    },
+    {
+      "articles": [
+        "cli-transfer"
+      ],
+      "keys": [
+        "body28",
+        "body30"
+      ],
+      "sourceClaim": "After transfer the CLI checks the saved content against a recognized origin ETag, with unknown formats skipped or explicit --no-verify.",
+      "currentImplementation": "originEtag starts null and is populated only by probeRangeSupport in the !resuming branch. A resumed segmented download reaches finishDownload with null ETag, so verifyIntegrity skips verification even when verify=true. The CLI does not restore or refetch ETag for that path.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/commands/download.ts",
+          "symbol": "download originEtag, !resuming range probe, finishDownload and verifyIntegrity"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales to update the exact error and either implement ETag capture/verification for resumed segmented downloads or document that exception. German keeps source claims in an unpublished draft."
+}

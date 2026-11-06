@@ -1,0 +1,39 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Desconectar um cliente SFTP com segurança",
+    "summary": "Conclua todas as transferências SFTP na fila, espere a resposta final de fechamento, desconecte a sessão e remova ou revogue com segurança a chave de API salva.",
+    "verification": "Código revisado localmente em 2026-10-14 contra {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Nenhuma sessão SFTP de produção foi desconectada nem credencial revogada. Correção específica do código conferida em 2026-10-23 contra {keep00005}, {keep00006}, {keep00007}, {keep00008} e {keep00009}. Distingue TTLs do cache SFTP da propagação separada do cache de autorização da API. Qualifica a latência configurável de listagem e a substituição de versões quando aplicável. A data de revisão do artigo completo e as capturas de tela mantêm seu escopo original. Nenhuma ação de produção foi executada.",
+    "keyword0": "SFTP desconectar com segurança",
+    "keyword1": "detalhes de confiabilidade da conexão SFTP",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Fluxo de quatro etapas: esperar o fechamento das transferências na fila, desconectar identificadores SFTP abertos, remover a credencial salva no dispositivo e revogar a chave dedicada.",
+    "alt8": "Visão geral SFTP do dosya com as etapas visíveis Get API Key, Connect on port 2222 e Transfer usadas antes de encerrar a sessão do cliente.",
+    "body0": "Uma transferência não está concluída com segurança só porque a barra chegou a 100% pela primeira vez. O dosya mantém envios SFTP temporariamente em memória até o cliente fechar o identificador do arquivo. Só uma resposta CLOSE de sucesso confirma a gravação na nuvem. Fechar a conexão antes pode não deixar arquivo remoto. Um download interrompido pode deixar uma cópia local incompleta.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Fluxo de quatro etapas: esperar o fechamento das transferências na fila, desconectar identificadores SFTP abertos, remover a credencial salva no dispositivo e revogar a chave dedicada. {keep00023}Abrir captura de tela em tamanho original{keep00024}.{keep00025}{keep00026}",
+    "body4": "Antes de desconectar, veja se a fila tem envios, downloads ou só entradas concluídas. Um envio ainda pode falhar em CLOSE porque o acesso ao espaço de trabalho mudou, o armazenamento ou uma política recusou o arquivo, ou o serviço retornou erro de API. Um download só acaba quando o cliente local grava a contagem de bytes esperada.",
+    "body6": "## Etapas",
+    "body8": "1. Pare de adicionar tarefas à fila SFTP. Espere até todas as transferências necessárias saírem do estado ativo ou de nova tentativa. Guarde mensagens de falha que citem {keep00010}, {keep00011}, {keep00012}, status 2, 3 ou 4.\n2. Para envio, atualize ou liste de novo o destino e compare nome e tamanho remotos com a origem local. Para download, compare o tamanho local ou compare a soma de verificação local com a de uma cópia reconhecidamente íntegra.\n3. Feche editores remotos e identificadores de arquivo abertos antes de encerrar a sessão. No prompt OpenSSH, use {keep00013}. Num cliente gráfico, escolha o comando normal de desconexão, em vez de encerrar o processo.\n4. Confirme que não há transferência na fila nem sessão dosya ativa no cliente. Se ele ainda reconectar automaticamente, desative a sincronização em segundo plano desse site salvo ou remova-o da lista de inicialização do cliente.\n5. Remova a senha {keep00014} salva no armazenamento privado de credenciais do cliente quando o acesso deste computador precisar terminar. Excluir a senha salva não invalida cópias da mesma chave de API guardadas em outros locais.\n6. Para encerrar o acesso, abra {keep00038}, selecione a chave dedicada e escolha {keep00039}. A confirmação é {keep00040}. O SFTP guarda logins bem-sucedidos em cache por até 60 segundos, mas a autorização da API tem caches separados. Após a invalidação se propagar, reconecte e tente uma operação inofensiva para verificar a recusa. 60 segundos não são um limite total de revogação.",
+    "body10": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Visão geral SFTP do dosya com as etapas visíveis Get API Key, Connect on port 2222 e Transfer usadas antes de encerrar a sessão do cliente. {keep00032}Abrir captura de tela em tamanho original{keep00033}.{keep00034}{keep00035}",
+    "body12": "Revogar a chave impede operações posteriores, mas não exclui arquivos já transferidos. Encerrar a sessão também não cancela uma alteração na nuvem que já retornou CLOSE de sucesso. Verifique o destino antes de decidir se precisa limpar algo.",
+    "body14": "Se a fila travar, preserve o nome da operação e a mensagem do servidor, com tamanho limitado. O dosya converte respostas 403 da API em {keep00041}, respostas 404 da API em **No such file** e demais falhas em status 4. Textos com formato de chave são ocultados, e mensagens têm no máximo 180 caracteres.",
+    "body16": "## Resultado esperado",
+    "body18": "O cliente não tem identificador de arquivo ativo nem transferência na fila. Os bytes finais dos arquivos necessários foram verificados, e a sessão está fechada. Credenciais removidas localmente deixam de estar nesse dispositivo. Uma chave revogada é recusada numa nova conexão ou operação autenticada após a invalidação do cache se propagar.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Conectar um cliente SFTP]({keep00036})\n- [Resolver problemas de SFTP]({keep00037})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Workflow is a four-stage illustrated instruction flow, fluxo de quatro etapas, distinct from n8n automation workflow fluxo de trabalho."
+    },
+    "body2": {
+      "term": "Workflow is the four-stage illustrated disconnect procedure, fluxo de quatro etapas, not an n8n automation."
+    },
+    "body8": {
+      "term": "Receipt is the actual success toast confirmation Chave revogada, introduced as confirmação, not a billing recibo. The exact catalog toast remains protected."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Masaüstü derin bağlantı sorununu giderin",
+    "summary": "macOS, Windows ve Linux’ta dosya.dev kimlik doğrulama ve senkronizasyon klasörü bağlantılarını inceleyin. Desteklenmeyen, süresi dolmuş veya güvensiz hedefleri reddedin.",
+    "verification": "apps/desktop/src/main/deep-link.ts, apps/desktop/src/main/deep-link-path.ts, apps/desktop/src/main/index.ts, apps/desktop/build/installer.nsh ve apps/desktop/tests/e2e/deep-link-protocol.spec.ts üzerinden yerel olarak incelendi. Üretimde OAuth dönüşleri veya işletim sistemi protokol kaydı denenmedi.",
+    "keyword0": "masaüstü derin bağlantı sorunu giderme",
+    "keyword1": "masaüstü gezinme ve bildirimler",
+    "keyword2": "dosya.dev yardımı",
+    "keyword3": "masaüstü bulut depolama",
+    "alt7": "Dört panel: derin bağlantıyı sınıflandırma, sistemde açmayı yeniden deneme, süresi dolan dönüşü yeniden başlatma, güvenli mutlak senkronizasyon yolunu doğrulama.",
+    "alt8": "Geçerli kimlik doğrulama dönüşü sonrası veya desteklenen senkronizasyon klasörü bağlantısı açılmadan önce dosya.dev masaüstü genel bakışı.",
+    "body0": "Masaüstü istemcisi iki `dosya://` hedefini kabul eder: kimlik doğrulama dönüşü ve yerel senkronizasyon klasörü isteği. Diğer yollar tarayıcıya yönlendirilmez. Önce hangi desteklenen bağlantının başarısız olduğunu belirleyin.",
+    "body4": "**Başlamadan önce**",
+    "body6": "- Kimlik doğrulama dönüşü belirteç içerebildiğinden tam bağlantıyı özel tutun.\n- dosya.dev uygulamasının kurulu olduğunu doğrulayın. Senkronizasyon için oturum gerekir. Kimlik doğrulama dönüşü ise oturum açmanın parçasıdır.",
+    "body8": "## Adımlar",
+    "body10": "1. Bağlantının `dosya://auth/callback?token=…&state=…` mı, `dosya://sync?path=…` mi olduğunu belirleyin. Diğer sunucu veya yollar desteklenmez, sayfa açılmadan yok sayılabilir.\n2. Hiçbir şey açılmazsa dosya.dev uygulamasını bir kez başlatıp yeniden deneyin. Paketlenmiş derlemeler şemayı kaydeder. Windows protokol istemcisi kaydını başlangıçta ayrıca onarır. macOS `open-url` kullanır, Windows/Linux URL’yi argüman olarak alır.\n3. Kimlik doğrulama dönüşünde eski URL’yi yinelemek yerine oturum açmayı yeniden başlatın. Dönüş için bekleyen tek kullanımlık `state` gerekir. Eksik veya uyuşmayan durum reddedilir.\n4. Geçerli dönüşten sonra istemcinin oturum açılmış genel bakışa ulaştığını doğrulayın. Oturum çerezi 30 gün için ayarlanır. Dönüş belirtecini bildirime yapıştırmayın.\n5. Senkronizasyon bağlantısında `path` değerinin var olan mutlak dizini belirttiğini doğrulayın. Çözümlenen değer en fazla 1.000 karakter olmalı, kontrol karakteri, NUL veya `..` yol bölümü içermemelidir.\n6. Doğrulanan bağlantıyı yeniden deneyip dosya.dev uygulamasının `/sync?localPath=…` yolunu açtığını doğrulayın. Uygulama kapalıyken gelen bağlantılar arayüzün hazır olmasını bekler. Bozuk ve desteklenmeyen bağlantılar tarayıcıya yönlendirilmez, reddedilir.",
+    "body14": "## Beklenen sonuç",
+    "body16": "Geçerli kimlik doğrulama dönüşü bekleyen oturum açmayı tamamlar. Geçerli senkronizasyon bağlantısı, denetlenen yerel dizinle Senkronizasyon sayfasını açar. Katmanlı kodlama reddedilmeden önce en fazla beş kez çözümlenir.",
+    "body18": "dosya.dev bir kez açıldığı hâlde sistem başka programı açıyorsa veya hiçbir şey yapmıyorsa o sisteme uygun paketlenmiş istemciyi onarın veya yeniden kurun. Uygulama içinde “tarayıcıda aç” kurtarma yolu yoktur.",
+    "body20": "## İlgili rehberler",
+    "body22": "- [Masaüstü sistem tepsisini kullanın](/desktop/desktop-system-tray)\n- [Masaüstü güncellemelerini denetleyin](/desktop/desktop-check-updates)\n",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" alt=\"Dört panel: derin bağlantıyı sınıflandırma, sistemde açmayı yeniden deneme, süresi dolan dönüşü yeniden başlatma, güvenli mutlak senkronizasyon yolunu doğrulama.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Protokolün bağlantıyı uygulamaya iletmesini, tek kullanımlık kimlik doğrulama durumundan ve sıkı senkronizasyon yolu doğrulamasından ayrı değerlendirin. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"Geçerli kimlik doğrulama dönüşü sonrası veya desteklenen senkronizasyon klasörü bağlantısı açılmadan önce dosya.dev masaüstü genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Desteklenen özel bağlantıyı tarayıcı sekmesiyle değil, ulaşılan oturum açılmış uygulama durumuyla doğrulayın. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>"
+  },
+  "terms": [
+    {
+      "en": "deep link",
+      "tr": "derin bağlantı",
+      "pos": "noun",
+      "where": "custom application URL linking to an authentication callback or sync route",
+      "rejected": []
+    },
+    {
+      "en": "authentication callback",
+      "tr": "kimlik doğrulama dönüşü",
+      "pos": "noun",
+      "where": "desktop custom-scheme return from browser authentication, not the sign-in page itself",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "expired doğal Türkçe sıfat çekimiyle süresi dolmuş/dolan şeklinde kullanılır."
+    },
+    "alt7": {
+      "term": "expired doğal Türkçe sıfat çekimiyle süresi dolmuş/dolan şeklinde kullanılır."
+    },
+    "body6": {
+      "term": "sync activity burada senkronizasyon yapma anlamındadır, etkinlik kaydı değildir."
+    },
+    "body10": {
+      "decimal": "1.000 karakter tam sayıdır, nokta Türkçe binlik ayıracıdır."
+    }
+  },
+  "generator": "native-agent"
+}

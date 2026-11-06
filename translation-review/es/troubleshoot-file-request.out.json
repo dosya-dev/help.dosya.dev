@@ -1,0 +1,75 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve una subida de archivos rechazada o incompleta a una solicitud",
+    "summary": "Relaciona el error exacto con su causa, recupera una transferencia interrumpida y confirma si dosya recibió el archivo antes de reintentar.",
+    "verification": "Código revisado localmente el 14/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009} y sus pruebas específicas. Se confirmaron mensajes exactos, selección multiparte a 50 MiB, partes de 10 MiB, tres tareas de archivo y tres de parte por archivo, reintento en la misma página desde parte 1 con confirmación idempotente de partes existentes, nuevo desbloqueo, retirada de sesión y liberación de plaza independientes sin garantía, comprobación de recibidos entre pestañas y retirada pública definitiva. Las capturas inspeccionadas siguen siendo válidas.",
+    "keyword0": "subida a solicitud de archivos fallida",
+    "keyword1": "solicitud de archivos rechazada",
+    "keyword2": "subida incompleta de cliente",
+    "keyword3": "reintentar subida interrumpida",
+    "keyword4": "límite de archivos de solicitud",
+    "keyword5": "mensaje de error de subida",
+    "keyword6": "cuota de almacenamiento en la nube",
+    "alt10": "Solicitud de archivos pública con un SVG aceptado listo para transferir y un EXE rechazado por la regla de extensión.",
+    "alt11": "Formulario de solicitud con extensiones y máximos de tamaño y cantidad configurados para recibir archivos.",
+    "body0": "Lee el mensaje junto al archivo antes de iniciar otra transferencia. dosya revisa nombre, bytes, plazas restantes, estado, bloqueo de destino y almacenamiento del espacio de trabajo en distintos momentos. Reintentar solo ayuda tras un fallo de conexión; no elude las reglas ni reabre una solicitud cerrada.",
+    "body2": "## Pasos: identifica dónde se detuvo la subida",
+    "body4": "| Fase | Prueba en la página | Significado |\n| --- | --- | --- |\n| Antes de subir | Motivo rojo bajo el nombre preparado | No se enviaron bytes de ese archivo |\n| Durante la subida | Porcentaje, después {keep00034} y error | El navegador no completó la transferencia |\n| Después de subir | Pasa a recibidos con fecha y la página dice que quien lo pidió ya lo tiene | dosya registró el archivo |\n| Tras reabrir | Aparece con una fecha anterior con {keep00035} | Este navegador o enlace de destinatario ve el envío completado |",
+    "body6": "Si se corta la conexión puede aparecer **The connection dropped. Nothing was saved.** Es el texto de error de red del navegador, no prueba de que el servidor no completara antes de perder la respuesta. Mantén abierta la página original para conservar archivo y sesión multiparte. Abre la misma solicitud en otra pestaña y revisa los recibidos. Reintenta en la original solo si ningún comprobante confirma que se completó.",
+    "body8": "## Resuelve archivos rechazados antes de transferir",
+    "body10": "La página pública de subida comprueba lo básico antes de habilitar **Upload N files**:",
+    "body12": "- {keep00053} indica extensiones permitidas y un nombre sin sufijo. Pregunta al propietario qué formato real enviar.\n- **.exe is not accepted here - send .pdf, .docx** indica extensión final fuera de **Accepts**. Cambiar la extensión del nombre no cambia el formato del contenido.\n- **84 MB is over the 50 MB limit for this request** compara un archivo con el máximo **Per file**.\n- {keep00054} rechaza cero bytes.\n- **There is no slot left on this request** indica que completados y reservas activas consumieron {keep00036}.",
+    "body14": "Quita la fila rechazada, corrige el problema y elige el archivo otra vez. Las extensiones no distinguen mayúsculas. El servidor aún puede rechazarlo si otra persona ocupa la última plaza o el propietario cambia reglas tras cargar la página.",
+    "body16": "{keep00010}\n  {keep00011}\n    {keep00012}\n  {keep00013}\n  {keep00014}El archivo aceptado sigue preparado. La fila rechazada indica la regla de extensión que hay que corregir. {keep00015}Abrir captura a tamaño completo{keep00016}.{keep00017}\n{keep00018}",
+    "body18": "## Relaciona errores del servidor y acciones del propietario",
+    "body20": "| Error o estado | Qué cambió | Recuperación |\n| --- | --- | --- |\n| **This request has expired** | Pasó el plazo | El propietario puede poner fecha futura o {keep00037} |\n| **This request was closed** | Se revocó | No se puede deshacer; debe crear otra solicitud |\n| **This request has reached its file limit.** | La reserva atómica de subida no encontró plazas | Aumentar o vaciar {keep00038}, o crear otra |\n| **This upload request can no longer accept files.** | Destino o antecesora en bloqueo completo | Quitar o cambiar bloqueo configurado, o editar destino |\n| **File is too large. Maximum size is N MB** | Tamaño medido o declarado supera máximo actual | Enviar un archivo menor permitido o pedir cambiar el límite |\n| **File type .ext is not allowed. Accepted: ...** | Extensión final rechazada | Enviar un formato listado |\n| Mensaje de límite de almacenamiento del espacio de trabajo | Falta asignación disponible en destino | Liberar almacenamiento definitivamente, cambiar cuota o elegir otro espacio |",
+    "body22": "El propietario puede abrir {keep00039}, elegir la solicitud y usar {keep00040} para revisar {keep00041}, {keep00042}, {keep00043}, {keep00044} y {keep00045}. Editar no restaura un token revocado.",
+    "body24": "{keep00019}\n  {keep00020}\n    {keep00021}\n  {keep00022}\n  {keep00023}Compara el archivo fallido con los controles actuales de extensión, tamaño por archivo y total de archivos del propietario antes de reintentar. {keep00024}Abrir captura a tamaño completo{keep00025}.{keep00026}\n{keep00027}",
+    "body26": "## Recupera una transferencia interrumpida",
+    "body28": "Los archivos de más de 50 MiB usan sesión reanudable. dosya crea partes de 10 MiB y envía hasta tres por archivo a la vez, con hasta tres archivos simultáneos. Si la página cargada conserva archivo de origen e ID de sesión, {keep00046} reutiliza la sesión, pero repite solicitudes desde la parte 1. El navegador reenvía cada parte. Si el servidor ya registró su número, devuelve el resultado guardado sin volver a escribir sus bytes en el almacén de objetos.",
+    "body30": "1. Deja abierta la pestaña y conserva el archivo original en el dispositivo.\n2. Cuando falle la fila, lee el error exacto.\n3. Restablece una conexión estable y pulsa {keep00047} en esa fila.\n4. Si hay contraseña y aparece **Your access timed out**, introduce la actual y pulsa **Unlock and continue**. Los archivos restantes siguen; los recibidos completados no cambian.\n5. Espera el comprobante fechado y el mensaje de que quien lo pidió ya tiene el archivo.",
+    "body32": "Actualizar cierra la cola en memoria y descarta el acceso a objetos File seleccionados. Una página nueva no reconstruye esa misma sesión desde disco. Tras recargar, revisa el comprobante. Si no está el archivo, selecciónalo e inicia otra subida.",
+    "body34": "Los pequeños usan una solicitud, sin sesión multiparte. No pueden reanudar desde un byte anterior. Reintentar envía todo el archivo tras confirmar que falta en los recibidos.",
+    "body36": "## Cancela, descarta o retira",
+    "body38": "- {keep00048} detiene solicitudes activas del navegador. Un elemento preparado queda disponible para reenviar.\n- Quitar una fila multiparte fallida intenta abortarla en el servidor sin garantía. Retirar la sesión y liberar plaza son escrituras independientes sin garantía: cualquiera puede quedar pendiente aunque el punto de conexión de aborto responda éxito. Una contraseña rechazada o solicitud inactiva puede detener la llamada antes de ambas. Si no se retira, la sesión pendiente o con una subida en curso queda para la limpieza de sesiones obsoletas. Si no se libera la plaza, puede seguir contando sin reducción automática por antigüedad; el propietario o soporte de dosya quizá deba conciliarla. Si ya se completó, abortar devuelve conflicto y el archivo conserva legítimamente su plaza.\n- Quitar un elemento preparado que nunca empezó solo cambia la lista del navegador.\n- Quitar un elemento anterior en {keep00049} lo retira. Solo puede hacerlo el mismo token de destinatario o identidad de visitante que lo subió.",
+    "body40": "Retirar purga definitivamente el archivo del espacio de trabajo, versiones y elementos compartidos asociados, reduce el contador y libera almacenamiento medido. No va a {keep00050}: ni remitente ni propietario lo recuperan de la papelera. Borrar como propietario desde {keep00051} es distinto: mueve a papelera, sigue ocupando almacenamiento y no devuelve plaza a la solicitud.",
+    "body42": "La retirada pública deja de funcionar al caducar o revocar la solicitud. Pregunta al propietario por conservación si ya se cerró.",
+    "body44": "## Contraseña e invitación",
+    "body46": "La contraseña de solicitud es distinta de la de cuenta. Se permiten cinco intentos por token e IP cada 15 minutos. Al superarlos, indica desbloqueo pausado 15 minutos. Un desbloqueo correcto da 30 minutos de acceso a ese navegador.",
+    "body48": "La invitación por correo añade un token de destinatario a la URL. Asocia subidas al correo invitado sin enviar ni comprobar código de buzón. Reenviarla puede atribuir envíos ajenos a ese correo. Usa el enlace original para seguimiento, sin tomar {keep00052} como prueba de identidad.",
+    "body50": "## Resultado esperado",
+    "body52": "La transferencia solo está completa cuando el archivo recibido aparece con fecha y la confirmación incluye cantidad, tamaño recibido, hora y referencia. El propietario también debe verlo en la tabla de subidas y carpeta de destino.",
+    "body54": "Si aún falla una prueba pequeña permitida, envía al propietario título, hora y zona horaria, navegador, tamaño aproximado, extensión real del archivo y mensaje exacto con los datos sensibles ocultos. No publiques URL, contraseña ni contenido. Debe verificar estado, acceso al destino y almacenamiento del espacio de trabajo antes de contactar con [soporte de dosya]({keep00028}).",
+    "body56": "## Guías relacionadas",
+    "body58": "- [Subir archivos mediante una solicitud]({keep00029})\n- [Fija tipos, tamaños y cantidad de archivos]({keep00030})\n- [Protege una solicitud con contraseña]({keep00031})\n- [Edita o cierra una solicitud]({keep00032})\n- [Comprende el almacenamiento del espacio de trabajo]({keep00033})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Revisión de código describe implementación, no origen de importación."
+    },
+    "body6": {
+      "free": "El error de red es inglés hardcoded y se conserva sin dar por cierta su afirmación de que no se guardó nada."
+    },
+    "body10": {
+      "free": "Upload N files se conserva como control citado por el EN aunque ya no exista en la implementación actual; discrepancia documentada."
+    },
+    "body12": {
+      "nbsp": "Los espacios de 84 MB y 50 MB dentro del error inglés hardcoded conservan el literal exacto.",
+      "free": "Accepts/Per file y errores públicos son ingleses sin catálogo español."
+    },
+    "body20": {
+      "free": "Errores API y títulos públicos hardcoded permanecen en inglés, con reglas y consecuencias de recuperación intactas."
+    },
+    "body30": {
+      "free": "Your access timed out y Unlock and continue son controles públicos ingleses sin catálogo español."
+    },
+    "summary": {
+      "term": "Match significa relacionar error y causa, no la coincidencia de búsqueda del editor."
+    },
+    "body18": {
+      "term": "Match significa relacionar errores y acciones, no una coincidencia de búsqueda del editor."
+    }
+  }
+}

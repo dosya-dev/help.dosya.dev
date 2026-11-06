@@ -1,0 +1,35 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Mueve un archivo por API REST con seguridad",
+    "summary": "Mueve un archivo de forma atómica por API REST, resuelve rechazos de ámbito, bloqueos y conflictos de nombre y verifica su ID estable y carpeta superior con lecturas específicas.",
+    "verification": "Revisión local del 15/10/2026 frente a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ y ⟦KEEPTOKENF⟧. No se modificó ni se probó el entorno de producción.",
+    "keyword0": "mover archivo por API",
+    "keyword1": "precauciones al cambiar datos por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: anota IDs de archivo y destino, prepara la solicitud, interpreta el 200 o rechazo y verifica la carpeta superior devuelta.",
+    "alt8": "Página de dosya para desarrolladores con accesos a API y SDK para mover un archivo por API REST con seguridad.",
+    "body0": "⟦KEEPTOKENG⟧ cambia la carpeta superior de un archivo y conserva su ID y versiones. Envía ⟦KEEPTOKENH⟧ con el ID de destino o ⟦KEEPTOKENI⟧ para la raíz del espacio de trabajo. Añade ⟦KEEPTOKENJ⟧ solo si la misma solicitud atómica también debe cambiar el nombre.",
+    "body2": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧El diagrama muestra cómo anotar IDs de archivo y destino, preparar la solicitud, interpretar el 200 o rechazo y verificar el mismo ID de archivo bajo la carpeta superior devuelta. ⟦KEEPTOKENAJ⟧Abrir captura a tamaño completo⟦KEEPTOKENAK⟧.⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧",
+    "body4": "## Antes de empezar",
+    "body6": "- Usa una clave de API REST de acceso completo. Las de solo lectura o subida no pueden mover archivos.\n- Tu rol del espacio de trabajo debe incluir ⟦KEEPTOKENK⟧. Si la solicitud también lleva ⟦KEEPTOKENL⟧, necesita ⟦KEEPTOKENM⟧.\n- Anota ID de archivo, carpeta actual y carpeta de destino. Usa un archivo desechable para probar la automatización.\n- El destino debe pertenecer al mismo espacio de trabajo y ser visible para quien solicita.",
+    "body8": "## Pasos",
+    "body10": "1. Lee primero el archivo y el destino. Anota ID de archivo, carpeta actual e ID exacto de destino antes de enviar el cambio.\n2. Prepara el JSON con destino: ⟦KEEPTOKENN⟧. Usa ⟦KEEPTOKENO⟧ para la raíz o añade ⟦KEEPTOKENP⟧ para mover y cambiar el nombre a la vez.\n3. Envía ⟦KEEPTOKENQ⟧ con ⟦KEEPTOKENR⟧ y ⟦KEEPTOKENS⟧. No reintentes a ciegas si se pierde la respuesta.\n4. Exige HTTP 200 y lee ⟦KEEPTOKENT⟧. Un 400 puede indicar que el archivo ya está ahí, 403 un rechazo de permiso o bloqueo, 404 un recurso no disponible y 409 un conflicto de nombre en la misma carpeta.\n5. Envía ⟦KEEPTOKENU⟧. Confirma que el mismo ID muestra el ⟦KEEPTOKENV⟧ previsto y el nombre opcional nuevo. Propaga ⟦KEEPTOKENW⟧ si se devolvió. Solo ordena lecturas en D1. Los metadatos del contenido pueden venir del repositorio del espacio de trabajo.\n6. Lista la carpeta anterior y la de destino si el trabajo posterior depende de su contenido. Sigue solo si la anterior omite el ID y el destino lo contiene.",
+    "body12": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧La página general para desarrolladores ofrece los accesos a API y SDK citados en «Mueve un archivo por API REST con seguridad». ⟦KEEPTOKENAS⟧Abrir captura a tamaño completo⟦KEEPTOKENAT⟧.⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧",
+    "body14": "## Resultado esperado",
+    "body16": "La API devuelve 200 con ⟦KEEPTOKENX⟧. Una lectura específica de metadatos muestra el ID original del archivo bajo la carpeta superior elegida. Si también se cambió el nombre, el resultado verificado muestra el indicado.",
+    "body18": "## Problemas",
+    "body20": "**La solicitud devuelve 409.** Elige otro ⟦KEEPTOKENY⟧ o resuelve el elemento existente en el destino antes de reintentar.",
+    "body22": "**La solicitud devuelve 403.** Revisa ⟦KEEPTOKENZ⟧, añade ⟦KEEPTOKENAA⟧ si cambias el nombre y comprueba bloqueos. Cambiar el ámbito de la clave de API no evita controles de rol ni bloqueo del espacio de trabajo.",
+    "body24": "**Se perdió la respuesta.** Lee el archivo antes de enviar otro cambio. Esta ruta no tiene clave de idempotencia. Un destino verificado indica que la primera solicitud ya se confirmó.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Usa operaciones de carpeta](⟦KEEPTOKENAW⟧)\n- [Empieza con la API REST](⟦KEEPTOKENAX⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "term": "membership here is whether the FILE is included in the old/destination folder listing, not a person's workspace membership covered by pertenencia. «depende de su contenido» and both explicit ID checks retain that file/folder relation."
+    }
+  }
+}

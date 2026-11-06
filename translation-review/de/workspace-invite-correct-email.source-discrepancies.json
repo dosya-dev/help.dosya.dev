@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Wrong-email replacement guide implies a folder restriction can be chosen while creating an email invitation.",
+  "entries": [
+    {
+      "keys": ["summary", "body14", "body20"],
+      "sourceClaim": "Choose the intended role and any folder boundary in the replacement invitation flow; the pending replacement has the correct access boundary.",
+      "currentImplementation": "The email invitation dialog accepts email addresses and a role only. The create handler stores recipient, role, token, dates and inviter, with no folder boundary. Acceptance inserts the membership without a root folder. Folder access must be configured afterward through the separate member-access workflow and its permission. The English invite-team guide already states this distinction.",
+      "evidence": [
+        {"file": "apps/web/src/pages/teams.tsx", "symbol": "InviteModal email form and sendInvite"},
+        {"file": "apps/api/src/pages/api/team/invite.ts", "symbol": "POST payload and INSERT INTO invites"},
+        {"file": "apps/api/src/pages/api/invite/[token].ts", "symbol": "POST buildMemberWriteStatements"},
+        {"file": "apps/api/src/lib/workspace.ts", "symbol": "buildMemberInsert"},
+        {"file": "apps/help/src/content/articles/invite-team.md", "section": "The invitation dialog selects a role, not a folder restriction"}
+      ]
+    }
+  ],
+  "resolution": "Correct English and affected locales together: choose the role in the invite dialog, configure intended folder access separately after acceptance, and verify it in the recipient session. German remains a faithful unpublished draft pending coordinated source correction. No source articles or release approvals were changed."
+}

@@ -1,0 +1,52 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Profildaten und Kontoeinstellungen ändern",
+    "summary": "Öffnen Sie die Profileinstellungen, ändern Sie Kontodaten und prüfen Sie, was bei reinen OAuth-Konten gilt und welche Sicherheitsänderungen andere Geräte abmelden.",
+    "verification": "Lokal anhand von apps/web/src/pages/profile/index.tsx, apps/web/src/pages/profile/identity.tsx, apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me/name.ts, apps/api/src/pages/api/me/avatar.ts, apps/api/src/lib/access/rest-scope.ts und apps/api/src/lib/auth-guards.ts geprüft. Keine Profildaten im Produktivsystem geändert. Absatz zur Oberflächensprache am 2026-10-22 anhand von apps/web/src/pages/profile/appearance.tsx, apps/web/src/components/language-field.tsx und apps/web/src/components/language-menu.tsx geprüft.",
+    "keyword0": "Profil",
+    "keyword1": "Namen ändern",
+    "keyword2": "E-Mail-Adresse ändern",
+    "keyword3": "Avatar",
+    "keyword4": "Kontoeinstellungen",
+    "keyword5": "Benachrichtigungen",
+    "keyword6": "sicherer Cloud-Speicher",
+    "keyword7": "Dosya-Hilfe",
+    "alt11": "Profilübersicht in vier Schritten: Profile, Avatar unter 2 MB, Change email und Abfrage des aktuellen Passworts.",
+    "alt12": "Dosya-Seite Identity mit Full name, Save, bestätigter E-Mail-Adresse, Beitrittsdatum und Workspace-Anzahl.",
+    "body0": "Die Kontoeinstellungen sind in Dosya auf eigene Profilseiten verteilt. Die linke Leiste am Desktop enthält **Identität**, **Darstellung**, **Passwort & 2FA**, **API-Schlüssel**, **Sitzungen**, **Mitteilungen**, **Integrationen**, **Verbundene KI-Apps**, Workspace-Mitgliedschaften, Datenschutz und Kontolöschung. In schmalen Browserfenstern auf dem Telefon zeigt /profile dieselben Ziele als Liste. Die Webeinstellungen nutzen die angemeldete Sitzung. Über die API können Schlüssel mit vollem Zugriff derzeit den Anzeigenamen mit `PUT /api/me/name` ändern und mit `POST /api/me/avatar` einen Avatar hochladen. Eingeschränkte Schlüssel dürfen beides nicht. Änderungen an E-Mail, Passwort, 2FA, Sitzungen, Datenschutz und Kontolöschung unterliegen jeweils eigenen Prüfungen, die eine Sitzung voraussetzen.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/profile-settings-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/profile-settings-help-workflow-2026-10-14.webp\" alt=\"Profilübersicht in vier Schritten: Profile, Avatar unter 2 MB, Change email und Abfrage des aktuellen Passworts.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Karten zeigen, wie Sie Profile öffnen, einen kleinen Avatar wählen, die E-Mail-Adresse ändern und das aktuelle Passwort eingeben. <a href=\"/screenshots/profile-settings-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Schritte",
+    "body6": "1. Öffnen Sie **Profil → Identität**. Prüfen Sie Namen, E-Mail-Adresse und Avatar des angemeldeten Kontos sowie Beitrittsmonat und Workspace-Anzahl.\n2. Ändern Sie den Namen und wählen Sie **Speichern**. Ein Name, der nach dem Entfernen führender und nachgestellter Leerzeichen leer ist, wird nicht übermittelt. Bei Erfolg erscheint **Gespeichert — Ihr Name wurde aktualisiert.**\n3. Wählen Sie zum Ersetzen des Avatars das Foto. Die Dateiauswahl im Browser akzeptiert PNG, JPEG, WebP oder GIF. Dateien über 2 MB weist der Client mit **Datei zu groß — Das Bild muss kleiner als 2 MB sein.** zurück.\n4. Behandeln Sie die E-Mail-Änderung als Sicherheitsvorgang. Geben Sie die neue Adresse ein, bestätigen Sie Ihr aktuelles Passwort und geben Sie den sechsstelligen Code aus dem neuen Posteingang ein. Er gilt 10 Minuten und erlaubt 5 Versuche. Zwischen Codeanforderungen liegen 30 Sekunden Wartezeit. Bis zur Bestätigung bleibt die alte Adresse die Anmeldekennung. Reine OAuth-Konten müssen vor der E-Mail-Änderung ein Passwort festlegen.\n5. Nutzen Sie **Passwort & 2FA** für Passwort und zweite Faktoren. Ein nur mit Google, GitHub oder Apple erstelltes Konto zeigt **Nicht festgelegt** und **Passwort festlegen**. Ein festgelegtes Passwort ergänzt die Anmeldung per E-Mail und Passwort.\n6. Prüfen Sie nach einer Passwortänderung **Sitzungen**. Die Änderung erhält die Zugangsdaten des Aufrufers und widerruft sofort die anderer Browser und Mobilgeräte.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-profile-identity-2026-10-12.webp\"><img src=\"/screenshots/account-profile-identity-2026-10-12.webp\" alt=\"Dosya-Seite Identity mit Full name, Save, bestätigter E-Mail-Adresse, Beitrittsdatum und Workspace-Anzahl.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Identitätskarte zeigt den gespeicherten Kontonamen über der bestätigten, schreibgeschützten E-Mail-Adresse und den Mitgliedschaftsangaben. <a href=\"/screenshots/account-profile-identity-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body10": "Wählen Sie die Oberflächensprache unter **Profil → Darstellung → Sprache**. Die Auswahl wird in diesem Browser gespeichert. Die Kontolöschung hat eine eigene Seite für kritische Aktionen und gehört nicht zu einer gewöhnlichen Profiländerung.",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Nach jeder gespeicherten Änderung wird das Profil neu geladen und eine Erfolgsmeldung angezeigt. Identitätsänderungen gelten für das Konto in allen Workspaces. Sicherheitsvorgänge können den Kontoinhaber per E-Mail informieren und Zugangsdaten anderer Geräte widerrufen. Änderungen an Avatar oder Anzeigename ändern weder gespeicherte Dateien noch Workspace-Rollen.",
+    "body16": "## Weitere Anleitungen",
+    "body18": "- [Zwei-Faktor-Authentifizierung einrichten](/account/two-factor)\n- [Aktive Sitzungen prüfen](/account/sessions)\n- [API-Schlüssel erstellen](/developers/api-key)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Update is the desktop software-update noun in the glossary. Here update means changing account details, rendered as ändern."
+    },
+    "verification": {
+      "term": "Source-verified names factual verification provenance, not the remote-import Quelle control."
+    },
+    "alt11": {
+      "term": "Screenshot describes a workflow diagram, not a geographic Karte. Avatar identifies the shown image. The visible Change email label is English because the screenshot is English."
+    },
+    "alt12": {
+      "term": "Save is the English label actually visible in this English screenshot. Beitrittsdatum expresses member-since; the image also shows Workspace-Anzahl."
+    },
+    "body0": {
+      "term": "Updating a display name is ändern, not the desktop software noun Update."
+    },
+    "body6": {
+      "term": "Edit describes changing the name; it does not identify a Bearbeiten button. Catalog controls and exact composite success/error toasts are copied from the actual web catalog."
+    },
+    "body10": {
+      "term": "An ordinary profile edit is a Profiländerung, not the Bearbeiten command."
+    }
+  }
+}

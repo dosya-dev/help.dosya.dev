@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "S3 üzerinden klasör ve önek listeleme",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Çalışma alanını önek ve eğik çizgi ayıracıyla listeleyin. Her 1.000 anahtarlık sayfayı izleyin. Dosya nesnelerini klasör ortak öneklerinden ayırın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "“S3 üzerinden klasör ve önek listeleme”, 2026-10-14 tarihinde yayımlanmış uygulamayla yerelde incelendi: `apps/api/src/lib/s3/operations/list-buckets.ts`, `apps/api/src/lib/s3/operations/list-objects.ts`, `apps/api/src/pages/s3/[...path].ts`. Üretim arayüzü `apps/web/src/router.tsx` ve ilgili API işleyicileriyle yönlendirilir. Yayımlanmamış davranış anlatılmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "S3 önek listeleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "S3 uyumlu istemci işlemleri",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardımı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama entegrasyonu",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "S3 klasör/önek listeleme akışı: Kova için görünen ad değil tam çalışma alanı kimliğini kullanın. Eğik çizgi ayıracıyla en fazla 1.000 anahtar isteyin. Alt önekin harf büyüklüğünü ve son eğik çizgisini koruyun. IsTruncated false olana kadar devam belirteçleriyle sayfaları izleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "S3 klasör ve önek listeleme örneği: dosya.dev S3 uyumlu erişim genel görünümü.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya.dev her çalışma alanını kimliğiyle adlandırılmış S3 kovasına eşler. Dosya ve klasör adları anahtar olur. Eğik çizgi ayıracı, doğrudan alt dosyaları nesne, klasörleri `CommonPrefixes` olarak döndürür.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14.webp\" alt=\"S3 klasör/önek listeleme akışı: Kova için görünen ad değil tam çalışma alanı kimliğini kullanın. Eğik çizgi ayıracıyla en fazla 1.000 anahtar isteyin. Alt önekin harf büyüklüğünü ve son eğik çizgisini koruyun. IsTruncated false olana kadar devam belirteçleriyle sayfaları izleyin.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>S3 klasör ve önek listeleme akışı: Kova için görünen ad değil tam çalışma alanı kimliğini kullanın. Eğik çizgi ayıracı ve sayfa sınırıyla en fazla 1.000 anahtar isteyin. Alt öneki tam harf büyüklüğü ve son eğik çizgisiyle kullanın. Devam belirteçlerini sayfa sayfa izleyin. IsTruncated false olduğunda durun. <a class=\"workflow-map-full\" href=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-list-prefixes-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "S3’e izin veren, okuma veya tam erişim iznine sahip API anahtarı kullanın. Yalnızca yükleme anahtarı istemci bağlantısı için kovaları listeleyebilir. Nesne listeleme ise **AccessDenied: API key scope 'upload' cannot list files** döndürür. Üye rolü hem S3 hem dosya erişimine izin vermeli.",
+    "changed": true,
+    "why": "Anlatım doğal Türkçe söz dizimine uygun hâle getirildi."
+  },
+  "body8": {
+    "text": "Kök klasöre bağlı anahtar o klasörden mantıksal kök olarak başlar. Önekler köke görelidir. Gizli üst yolu başlarına eklemeyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Kovaları listeleyip çalışma alanının tam `wks_…` değerini seçin. Görünen adını kullanmayın.\n2. Kökü `delimiter=/` ile isteyin. `max-keys` en fazla `1000` olsun.\n3. Dönen `Contents` kayıtlarını `CommonPrefixes` değerlerinden ayırın. Ortak önek `/` ile biter ve dosya.dev klasörüdür.\n4. `photos/` gibi alt önek seçin. Sonraki listelemede harf büyüklüğünü ve sondaki eğik çizgiyi aynen koruyun.\n5. `IsTruncated` true ise sonraki V2 isteğine `NextContinuationToken` verin. V1 istemcileri `NextMarker` ile sürdürmelidir.\n6. Yalnızca son sayfa kesilmediğini bildirdiğinde durun. Tam kümeyi dosya.dev’deki izinli klasörle karşılaştırın.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-s3-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-s3-overview-2026-10-13.webp\" alt=\"S3 klasör ve önek listeleme örneği: dosya.dev S3 uyumlu erişim genel görünümü.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>S3 klasör ve önek listeleme örneği: dosya.dev S3 uyumlu erişim genel görünümü. <a href=\"/screenshots/developer-s3-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "İstemci ilk 1.000 sonuçtan sonrasını atlamadan erişilebilir dosya.dev ağacında ilerler. Tam dosya öneki yalnızca o dosyayı döndürür. Kısmi ad öneki aynı düzeydekileri süzer. Olmayan önek, kova köküne genişlemek yerine boş sonuç verir.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Kova görünüp içeriği görünmüyorsa API anahtarının izin kapsamını, üyenin dosya iznini, gizli dosya kurallarını ve kök klasörünü kontrol edin. Çalışma alanına bağlı anahtar yalnızca o alanı listeler.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [S3 istemcisi bağlama](/integrations/s3-connect)\n- [S3 izinlerini kısıtlama](/developers/s3-permissions)",
+    "changed": false,
+    "why": ""
+  }
+}

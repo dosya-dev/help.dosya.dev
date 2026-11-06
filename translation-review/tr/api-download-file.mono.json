@@ -1,0 +1,177 @@
+{
+  "title": {
+    "text": "REST API ile dosya indirin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "İmzalı REST indirme URL adresi alın. Süresini veya dosya sürümünü seçin. Baytları alıp doğrulayın. Kilit, izin ve kullanım sorunlarını çözün.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde kaynak incelemesi yapıldı. Kanıtlar: apps/api/src/pages/api/files/[id]/download-url.ts; apps/api/src/lib/download-ttl.ts; apps/api/src/lib/download-ttl.unit.test.ts; apps/api/src/lib/files/download-grant-core.ts; apps/api/src/pages/api/files/[id]/download-url.access.unit.test.ts; apps/api/src/lib/files/version-one.ts; apps/api/src/pages/api/files/[id]/unlock.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/pages/api/files/index.ts; apps/api/src/middleware.ts; apps/api/src/lib/r2-presign.ts; apps/api/src/lib/usage/enforce.ts; apps/api/src/lib/usage/plan-limits.ts; apps/web/src/components/api-keys/create-key-dialog.tsx. Depodaki kurallar ve testler yerel olarak doğrulandı. Üretim ortamına istek gönderilmedi, canlı erişim bilgileri kullanılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "REST API erişimi",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "dosya indirme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "bulut depolama",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "imzalı indirme URL adresi",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "API kimlik doğrulama",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "“REST API ile dosya indirin” akışı: izinli indirme URL adresini isteyip hemen kullanın. İnen baytların kaynak dosyayla eşleştiğini doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Saklanan dosyayı REST API ile iki istekte indirin. Önce `GET /api/files/{file_id}/download-url` üzerinden izinli geçici URL alın. Sonra o URL ile depolamadan indirin. İzin yanıtı JSON biçimindedir. Dosya baytları veya yönlendirme değildir. Adresi gizli tutun. Elinde bulunduran herkes süresi dolana kadar izinli nesneyi alabilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## İndirme izniniz olan dosyayı seçin",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "**REST API** etkin **Salt okunur** veya **Tam erişim** API anahtarı kullanın. Gerekiyorsa **Profil → API anahtarları → Yeni API anahtarı** altında oluşturun. Bir kez gösterilen pencereyi kapatmadan tam belirteci kaydedin. Çalışma alanı bağı anahtarı sınırlayabilir. Normal klasöre bağlı anahtar bu protokolde reddedilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Dosya kimliğini bulmak için `GET /api/files?workspace_id=WORKSPACE_ID` kullanın. Belirli klasöre bakıyorsanız `folder_id` ekleyin. Dosya üyesi olduğunuz çalışma alanında, üye klasör sınırları içinde, size görünür ve indirilebilir olmalıdır. Rolünüz dosya sayfasına erişim iznini ve **download_files** iznini içermelidir. Önizleyebilmek yeterli değildir.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body8": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-download-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-download-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-download-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-download-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-download-file-workflow-map-2026-10-14.webp\" alt=\"“REST API ile dosya indirin” akışı: izinli indirme URL adresini isteyip hemen kullanın. İnen baytların kaynak dosyayla eşleştiğini doğrulayın.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>“REST API ile dosya indirin” akışı: izinli indirme URL adresini isteyip hemen kullanın. İnen baytların kaynak dosyayla eşleştiğini doğrulayın. <a class=\"workflow-map-full\" href=\"/screenshots/api-download-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-download-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-download-file-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar: indirme iznini isteyip kullanma",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "`DOSYA_API_KEY` değerini özel olarak ayarlayın. Aşağıdaki dosya yer tutucusunu değiştirin. Bash örneği curl ve Python 3 kullanır. İzin yanıtını özel dosya izinleriyle saklar. İmzalı URL adresini yazdırmaz:\n\n```bash\nset -e\numask 077\nDOSYA_FILE_ID='REPLACE_WITH_FILE_ID'\nDOSYA_GRANT_FILE=$(mktemp)\ncurl --fail-with-body --silent --show-error \\\n  \"https://api.dosya.dev/api/files/$DOSYA_FILE_ID/download-url\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -o \"$DOSYA_GRANT_FILE\"\npython3 - \"$DOSYA_GRANT_FILE\" <<'PYTHON'\nimport json, sys\nfrom urllib.request import urlopen\ngrant = json.load(open(sys.argv[1]))\nwith urlopen(grant[\"url\"]) as response, open(\"dosya-download.bin\", \"wb\") as output:\n    while chunk := response.read(1024 * 1024):\n        output.write(chunk)\nfrom pathlib import Path\nactual = Path(\"dosya-download.bin\").stat().st_size\nif actual != grant[\"size\"]:\n    raise SystemExit(f\"Size mismatch: received {actual}, expected {grant['size']}\")\nprint(\"Downloaded\", grant[\"name\"], \"bytes:\", actual, \"region:\", grant[\"region\"])\nPYTHON\nrm -f \"$DOSYA_GRANT_FILE\"\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "İzin isteği başarısızsa eski JSON dosyasını okumak yerine durun. Örnek Python **3.8 veya sonrası** gerektirir. `dosya-download.bin` dosyasına yazar. Önceki indirmeyi koruyacaksanız yeniden çalıştırmadan başka yerel çıktı adı seçin.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Başarılı **200** izin yanıtı yalnız gereken alanları içerir: `url`, bayt cinsinden `size`, `name` ve `region`. Bu yolda `ok: true` yoktur. `url` adresini tüm imza parametreleriyle döndüğü gibi kullanın. Depolama isteğine dosya.dev API anahtarını eklemeyin. İzin adımı erişiminizi denetler. Depolama isteği URL imzasını kullanır.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body18": {
+    "text": "İnen boyutu `size` ile karşılaştırın. Daha güçlü bütünlük kontrolü için yerel SHA-256 ile güvenilir kaynak özetini karşılaştırın. Yalnız aynı ad veya uzunluk içerik eşitliğini kanıtlamaz. Seçilen dosya/sürüm kimliğini doğrulama sonucuyla saklayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## URL süresi, sürümler ve kullanım sayımı",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "| Sorgu parametresi | Desteklenen davranış |\n| --- | --- |\n| `ttl` | Tam sayı saniye. Varsayılan **300 saniye (5 dakika)**. Pozitif değer en fazla **3.600 saniye (1 saat)** olur. Eksik, geçersiz veya pozitif olmayan değerde 300 kullanılır. |\n| `version` | Pozitif sürüm numarası o kayıtlı sürümü seçer. Mevcut dosya için göndermeyin. Var olmayan geçerli sürüm **404** `Version not found` döndürür. |\n| `region` | İsteğe bağlı beklenen bölge. Eşleşmezse **404** `File not found` döner. Dosyayı yeni konuma yönlendirmez. |\n| `ut` | Gerekiyorsa bu kişinin tam kilitli dosyası için geçerli kilit açma belirteci. Rol veya görünürlük denetimini atlatmaz. |",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Örneğin `/api/files/FILE_ID/download-url?version=1&ttl=3600`, ilk sürümü bir saatlik URL ile ister. Daha önce hiç düzenlenmemiş dosyanın ilk sürümü, eski sürüm kaydı olmasa da desteklenir. Açık pozitif tam sayı kullanın. Bozuk `version` girdisi güvenilir sürüm seçme yolu değildir.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "Geçerlilik süresi ilk GET kadar sonraki Range istekleri için de önemlidir. Uzun süren indirme veya medya oynatmada bir saatlik üst sınıra kadar yeterli TTL isteyin. Depolama süresi dolmuş URL adresini reddederse hâlâ izinli erişim bilgisiyle yeni izin alın. Eski URL süre parametrelerini düzenlemek imzayı geçersiz kılar.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "Geçerli anahtar/plan indirme baytı hakkından seçilen sürümün tam boyutu **izin verildiği anda** düşülür. Hiç almasanız veya yalnız aralık okusanız da sayılır. Tekrarlı izinler hakkı birkaç kez tüketebilir. Her parça için yeni URL istemek yerine süresi dolmamış özel izni iş içinde önbelleğe alın. İndirme denetim olayı iznin verildiğini kaydeder. Alıcının tüm baytları aldığını kanıtlamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "## Erişilemeyen indirmeyi araştırın",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "| Durum ve hata | Anlamı ve çözüm |\n| --- | --- |\n| **401**, `Invalid or expired API key` | Yeni izin istemeden eksik, geçersiz kılınmış veya süresi dolmuş belirteci değiştirin. |\n| **403**, `Access denied` | Dosyanın çalışma alanına üye değilsiniz. |\n| **403**, `This file is outside the folder you're confined to` | Üyeliğin klasör sınırı bu dosyayı dışlar. |\n| **403**, `You don't have download permission` | Yöneticiden indirme izni isteyin. Önizleme izni yerine geçemez. |\n| **403**, `This file is view-only and cannot be downloaded` | Yalnız görüntüleme kilidine uyun. Uç nokta indirilebilir bayt vermez. |\n| **403**, `This file is locked. Enter the lock password to access it.` | Yetkili kilit açma akışından geçerli belirteç alıp `ut` gönderin. |\n| **403**, `Invalid or expired unlock token. Please re-enter the password.` | Yetkili kilit açmayı tekrarlayın. Eski belirteç artık geçersizdir. |\n| **404**, `File not found` | Kimlik ve varsa bölgeyi kontrol edin. Gizli içerik ve kilitli üst klasörler bilerek eksik içerikle aynı yanıtı verir. |\n| `Retry-After` içeren **429** | Belirtilen saniye kadar bekleyin. Anahtarın istek veya indirme baytı sınırı URL oluşmadan izni reddedebilir. |\n| **500**, `Download failed: …` | URL imzalanamadı. Hassas bilgileri çıkarılmış hatayı saklayıp sonra deneyin. Depolama ayrıntıları veya erişim bilgilerini günlüklerde yayımlamayın. |",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "Tam kilitli dosyayı `POST /api/files/{file_id}/unlock` ve JSON `{\"password\":\"REPLACE_WITH_LOCK_PASSWORD\"}` ile açabilirsiniz. Dönen `unlock_token` **bir saat** geçerlidir, çağırana aittir ve kilidi kaldırmaz. Bu POST tam kapsam gerektirir. Salt okunur REST anahtarı çağıramaz. Parola adımında ayrıca izinli tam erişimli anahtar veya oturum açılmış uygulama kullanın. Belirteci gizli tutun. Tekrarlı parola tahmini yapmayın. Kilit açma istek sıklığı sınırlıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "URL imzalanmadan çalışma alanı üyeliği, dosya sayfası erişimi, klasör sınırı, indirme izni, gizli/üst klasör kilitleri, dosya kilidi, sürüm ve bayt hakkı denetlenir. İznin süresinin dolması dosyayı silmez. İndirme paylaşım bağlantısı oluşturmaz veya seçili alıcıya bildirim göndermez.",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "## İnen kopyayı ve URL adresini koruyun",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "API anahtarını geçersiz kılmak yeni kimlik doğrulamalı izinleri engeller. Önceden verilmiş depolama URL adresini iptal etmez. Kısa TTL süresinin dolmasını bekleyin. İmzalı adresleri ekran görüntüsü, sorun raporu, sorgu günlüğü veya analizlere koymayın. Gizli bilgiler varken kabuk komutlarını izleme açıkken çalıştırmayın.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body42": {
+    "text": "Yerel dosya artık kontrolünüzde ayrı kopyadır. Buluttaki dosyayı silmek veya değiştirmek bu kopyayı kaldırmaz. Kullanımdan sonra geçici izin dosyasını kaldırın. İndirilen veriyi içeriğin gerektirdiği izinlerle saklayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "Yerel çıktıda seçilen dosya sürümü ve izin yanıtının bildirdiği boyut vardır. Saklanan dosya çalışma alanında kalır. Geçici URL yalnız süresi boyunca erişim verir. İndirilen kopya o süreden bağımsız kullanılabilir kalır.",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "- [REST API kimlik doğrulama ve çalışma alanı listeleme](/developers/rest-api-quickstart)\n- [İndirme izninde kullanılan erişim bilgisini yönetme](/developers/api-key)\n",
+    "changed": false,
+    "why": ""
+  }
+}

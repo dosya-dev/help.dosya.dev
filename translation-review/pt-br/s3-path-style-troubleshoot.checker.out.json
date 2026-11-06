@@ -1,0 +1,52 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Resolver erros de endpoint e endereçamento por caminho S3",
+    "summary": "Mantenha o ID do espaço de trabalho no caminho da requisição sob o endpoint /s3, corrija os padrões de host virtual e teste de novo com segurança usando uma credencial S3 permitida.",
+    "verification": "Revisão local de “Resolver erros de endpoint e endereçamento por caminho S3” conforme a implementação lançada em 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`, `⟦KEEPTOKEND⟧`. A interface de produção continua nas rotas de `⟦KEEPTOKENE⟧` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+    "keyword0": "resolver endereçamento por caminho S3",
+    "keyword1": "operações de cliente compatível com S3",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas para resolver erros de endpoint e endereçamento por caminho S3: inspecione /s3 e o ID do espaço de trabalho no caminho, preserve ambos. Troque o endpoint AWS ou da raiz da API por https://api.dosya.dev/s3. Ative o endereçamento por caminho no cliente, mantenha o bucket no caminho da requisição. Repita uma listagem de pouca profundidade, registre o status S3 e o código de erro exatos.",
+    "alt8": "Referência para resolver erros de endpoint e endereçamento por caminho S3: visão geral do acesso compatível com S3 do dosya.",
+    "body0": "O gateway do dosya está em ⟦KEEPTOKENF⟧, então os clientes devem manter o bucket do espaço de trabalho no caminho da URL. O estilo de host virtual muda o host e omite o segmento do bucket esperado pela rota do gateway.",
+    "body2": "⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧Este mapa mostra como resolver erros de endpoint e endereçamento por caminho S3: de “Inspecione /s3 e o ID do espaço de trabalho no caminho, preserve ambos.”, passa por “Troque o endpoint AWS ou da raiz da API por ⟦KEEPTOKENAS⟧” e “Ative o endereçamento por caminho no cliente, mantenha o bucket no caminho da requisição.” e termina em “Repita uma listagem de pouca profundidade, registre o status S3 e o código de erro exatos.”. ⟦KEEPTOKENAD⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAE⟧.⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧",
+    "body4": "## Antes de começar",
+    "body6": "Não inclua o segredo S3 em capturas de tela ou logs. Antes de mudar configurações de rede, confirme que a chave de API de origem permite S3 e não expirou.",
+    "body8": "No módulo S3 do rclone, a configuração funcional lançada usa ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧ e ⟦KEEPTOKENJ⟧. O ponto de corte testado para envios grandes é ⟦KEEPTOKENK⟧.",
+    "body10": "## Etapas",
+    "body12": "1. Inspecione a URL da requisição que falhou e confira se deveria ser ⟦KEEPTOKENL⟧ no host ⟦KEEPTOKENM⟧.\n2. Troque qualquer endpoint padrão da AWS ou valor ⟦KEEPTOKENN⟧ sem caminho por ⟦KEEPTOKENO⟧.\n3. Ative o endereçamento por caminho no cliente: ⟦KEEPTOKENP⟧, ⟦KEEPTOKENQ⟧ ou ⟦KEEPTOKENR⟧, conforme a ferramenta.\n4. Defina a região como ⟦KEEPTOKENS⟧ e o bucket como o ID literal do espaço de trabalho do dosya.\n5. Repita um ⟦KEEPTOKENT⟧ no bucket ou uma listagem de pouca profundidade. Se só o rclone retornar **SignatureDoesNotMatch**, defina ⟦KEEPTOKENU⟧ para não assinar um cabeçalho reescrito antes de chegar ao servidor.\n6. Confirme que a requisição bem-sucedida chega ao bucket pretendido. Execute então uma operação de objeto com escopo restrito e inspecione sua chave exata.",
+    "body14": "⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧Referência para resolver erros de endpoint e endereçamento por caminho S3: visão geral do acesso compatível com S3 do dosya. ⟦KEEPTOKENAM⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAN⟧.⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧",
+    "body16": "## Resultado esperado",
+    "body18": "O cliente envia e assina o caminho real do gateway. O dosya interpreta o espaço de trabalho como bucket, e a requisição chega ao roteamento S3, em vez de chegar a uma rota de API sem relação ou a um host virtual.",
+    "body20": "Se a autenticação ainda falhar, distinga **InvalidAccessKeyId** de **SignatureDoesNotMatch**. O primeiro exige um ID de acesso atual. O segundo exige conferir o segredo, o caminho base, os cabeçalhos assinados, o relógio e a canonicalização do cliente.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Conectar um cliente S3](⟦KEEPTOKENAQ⟧)\n- [Restringir permissões S3](⟦KEEPTOKENAR⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "virtual-host style (S3)",
+      "pt-BR": "estilo de host virtual",
+      "pos": "noun m",
+      "where": "S3 bucket addressing in hostname rather than gateway request path",
+      "rejected": []
+    },
+    {
+      "en": "canonicalization (SigV4)",
+      "pt-BR": "canonicalização",
+      "pos": "noun f",
+      "where": "Deterministic client/server normalization of request path, query and headers before SigV4 signing",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "The illustrated four-stage workflow map is mapa de quatro etapas, distinct from the glossary scope of n8n automation fluxo de trabalho. Each depicted stage and qualifier is retained."
+    },
+    "body8": {
+      "term": "Módulo S3 do rclone is the same storage access implementation; módulo is contextually complete here, not a server backend tier or a quoted label."
+    }
+  }
+}

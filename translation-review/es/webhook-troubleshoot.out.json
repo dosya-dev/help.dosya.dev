@@ -1,0 +1,88 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve fallos en los envíos de webhooks de dosya",
+    "summary": "Resuelve fallos de webhooks: conexión, firmas, tiempos de espera, respuestas HTTP, reintentos, desactivación automática, duplicados, reenvíos y renovación de claves secretas.",
+    "verification": "Código revisado el 14/10/2026: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}. No se contactó con ningún receptor externo. Solo pruebas del repositorio local; ninguna solicitud a producción.",
+    "keyword0": "fallo de webhook de dosya",
+    "keyword1": "X-Dosya-Signature no coincide",
+    "keyword2": "tiempo de espera y reintento de webhook",
+    "keyword3": "webhook desactivado automáticamente",
+    "alt7": "Diagnóstico de webhooks: revisa la fila, cruza los registros del receptor por ID de envío, verifica el HMAC del cuerpo sin modificar, corrige la respuesta y reenvía una vez.",
+    "alt8": "Página de Zapier de dosya: diferencia la automatización de Zapier de un punto de conexión de webhook propio y su registro Deliveries.",
+    "body0": "Usa la tabla {keep00048} del punto de conexión y el registro del receptor para el mismo envío. La tabla indica evento, creación, estado, respuesta, intentos y próximo reintento. El receptor debe registrar los ID no secretos de evento y envío. Nunca desactives la verificación en producción para diagnosticar un fallo de firma.",
+    "body2": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Conserva un envío fallido mientras reparas el receptor. Reenvíalo solo cuando el receptor pueda autenticar el evento y guardarlo de forma duradera. {keep00032}Abrir captura a tamaño completo{keep00033}.{keep00034}{keep00035}",
+    "body4": "## Pasos",
+    "body6": "1. Abre {keep00049} en el espacio de trabajo al que pertenece el punto de conexión.\n2. Confirma que la tarjeta indique {keep00050} e incluya el evento esperado: {keep00008}, {keep00009} o {keep00010}.\n3. Despliega {keep00051}, abre la fila fallida y anota el tipo de evento, los ID de envío y evento, el estado de respuesta, los intentos, el próximo reintento, el error y un fragmento de respuesta sin datos sensibles.\n4. Compara la hora del intento con los registros del receptor y del proxy o servidor perimetral. Si no llegó la solicitud, revisa la validación de URL/DNS/SSRF, la conectividad o el proxy previo. Si llegó y se rechazó, revisa la verificación o el procesamiento del receptor.",
+    "body8": "Administrar webhooks exige pertenecer al espacio de trabajo y tener **manage_settings**. Los propietarios y administradores con roles predefinidos cumplen el requisito. Si falta Webhooks o recibes 403 {keep00060}, corrige el rol del espacio de trabajo. Renovar una clave no amplía los permisos de ese miembro.",
+    "body10": "## Localiza el fallo entre dosya y el receptor",
+    "body12": "| Síntoma | Solución |\n| --- | --- |\n| Crear o editar la URL devuelve **Endpoint URL not allowed: …** | Usa un receptor HTTPS público. Se rechazan localhost, redes privadas y destinos DNS/IP no permitidos al registrar y enviar. |\n| El receptor no recibe POST | Revisa la URL guardada, el DNS público, TLS, la ruta del proxy, el cortafuegos y el estado **Activo**. Busca errores de validación de URL en el envío. |\n| El receptor devuelve 3xx | Configura la URL HTTPS final y estable. dosya sigue como máximo una redirección permitida. La segunda se registra como fallo. |\n| Se agota el tiempo de espera | Confirma tras autenticar el evento y guardarlo en una cola duradera. El receptor tiene 10 segundos. Haz el trabajo largo de forma asíncrona. |\n| Respuesta 4xx/5xx | Busca {keep00011} en los registros. Corrige la ruta y devuelve cualquier 2xx solo tras aceptar. Todo código distinto de 2xx es un intento fallido. |\n| La firma no coincide | Verifica los bytes intactos con el secreto {keep00012} actual. No analices ni reformatees JSON antes de calcular HMAC. |\n| El punto de conexión indica {keep00052} | Corrige y prueba el receptor. Pulsa {keep00053}. Reactivar pone a cero los fallos consecutivos, sin reparar lo ya fallido. |\n| El evento se procesa dos veces | Elimina duplicados por {keep00013} del evento en el sobre. Los reintentos conservan ese ID. Reenviar a mano crea una fila nueva para el mismo evento, con los mismos datos del evento. |",
+    "body14": "dosya firma {keep00014} con HMAC-SHA256. La cabecera es {keep00015}. Compara el resumen en tiempo constante y rechaza marcas de tiempo a más de 300 segundos del reloj del receptor. Registra también {keep00016}, {keep00017} y {keep00018}. Ninguna sustituye la verificación de la firma.",
+    "body16": "Si usaste {keep00054}, el secreto anterior dejó de funcionar al instante. Actualiza el receptor con el valor recién revelado: no hay periodo de solapamiento. Si lo pierdes, debes renovarlo otra vez. No registres firmas ni secretos en los registros de solicitudes.",
+    "body18": "## Consulta los plazos de reintento",
+    "body20": "Cada envío tiene seis intentos en total. El primero es inmediato; tras los fallos, siguen a los 30 segundos, 2 minutos, 10 minutos, 1 hora y 6 horas. La programación y la red pueden añadir demora. Tras el sexto fallo, el envío queda fallido.",
+    "body22": "Quince intentos fallidos consecutivos entre distintos eventos desactivan el punto de conexión. Cualquier éxito pone a cero esa racha. Reactívalo solo cuando pueda superar una prueba controlada o volverá a fallar.",
+    "body24": "dosya guarda como máximo 500 caracteres del cuerpo de respuesta del receptor. Devuelve una confirmación breve y neutra. No incluyas credenciales, trazas de pila ni contenido privado en esa respuesta.",
+    "body26": "## Envía una prueba controlada",
+    "body28": "Pulsa {keep00055}. Crea un evento sintético {keep00019} con {keep00020}, ID de archivo {keep00021}, nombre {keep00022} y tamaño 12. Se envía aunque el punto de conexión solo esté suscrito a otro evento. El receptor debe reconocer la marca de prueba y no tratarlo como contenido real.",
+    "body30": "El aviso {keep00056} solo confirma que la prueba está en cola. Actualiza {keep00057}, espera a {keep00058} y verifica que el receptor guardó un único evento autenticado. Las rutas de prueba y reenvío manual permiten cada una 20 llamadas por usuario cada 300 segundos. Si recibes 429, respeta {keep00023}.",
+    "body32": "Tras la prueba sintética, provoca un evento inocuo al que esté suscrito el punto de conexión. Confirma su espacio de trabajo y los metadatos incluidos en los datos del evento. Comprueba que el trabajo posterior ocurrió una sola vez.",
+    "body34": "## Reenvía con seguridad",
+    "body36": "Usa {keep00059} solo tras comprobar si la solicitud original ya cambió el estado posterior. Si se agota el tiempo de espera o se pierde la respuesta, el receptor puede tener éxito aunque dosya registre un fallo. Busca primero por ID de evento, haz que el manejador sea idempotente y pon un solo reenvío en cola. **Reenvío en cola — Se ha programado un nuevo intento de envío.** no indica el resultado final. Revisa la fila nueva.",
+    "body38": "Eliminar el punto de conexión borra su historial de envíos de forma definitiva y no puede retirar los datos del evento ya recibidos. Conserva pruebas no secretas antes de borrarlo. Renovar la clave secreta también es inmediato e irreversible para la anterior.",
+    "body40": "{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}Para un receptor HTTPS propio, usa **Integraciones → Webhooks** y su registro de envíos. La página de invitación de Zapier mostrada tiene otro flujo de conexión e historial. {keep00041}Abrir captura a tamaño completo{keep00042}.{keep00043}{keep00044}",
+    "body42": "## Resultado esperado",
+    "body44": "Un envío de prueba nuevo llega al punto de conexión HTTPS previsto, supera una vez la verificación de firma del cuerpo sin modificar y responde con éxito antes de agotar el tiempo de espera, sin duplicar efectos.",
+    "body46": "## Contacta con soporte con pruebas relacionadas",
+    "body48": "Facilita los ID del punto de conexión, evento y envío; el tipo de evento; la hora UTC/local del intento; el estado de respuesta; los intentos; el fragmento o error sin datos sensibles; el framework del receptor; y si llegó al servidor perimetral y a la app. Excluye la clave secreta de firma, la firma completa, las cabeceras de autorización, los campos privados de los datos del evento y las credenciales.",
+    "body50": "## Guías relacionadas",
+    "body52": "- [Crea un webhook]({keep00045})\n- [Verifica las firmas]({keep00046})\n- [Revisa los envíos]({keep00047})\n"
+  },
+  "terms": [
+    {
+      "en": "payload",
+      "es": "datos del evento",
+      "pos": "noun m pl",
+      "where": "webhook envelope and delivery data; exact JSON field names remain unchanged",
+      "rejected": []
+    },
+    {
+      "en": "signing secret",
+      "es": "clave secreta de firma",
+      "pos": "noun f",
+      "where": "webhook HMAC key; actual integrations-webhooks.heading.signingSecret catalog",
+      "rejected": []
+    },
+    {
+      "en": "timeout",
+      "es": "tiempo de espera",
+      "pos": "noun m",
+      "where": "webhook HTTP receiver deadline; prose uses agotarse el tiempo de espera for expiry",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed es revisión del código, no Origen de una importación."
+    },
+    "body8": {
+      "free": "manage_settings es el identificador real del permiso. La respuesta 403 sin localización se devuelve literalmente por requireWebhookAdmin.",
+      "term": "Pertenecer es la forma verbal natural de pertenencia al espacio de trabajo; conserva el mismo requisito de membership."
+    },
+    "body12": {
+      "free": "Endpoint URL not allowed: … es el mensaje inglés real de registro de URL. Activo, Reactivar y el aviso de desactivación copian el catálogo de la pantalla."
+    },
+    "body36": {
+      "free": "El aviso copia integrations-webhooks.feedback.redeliveryQueued y aNewDeliveryAttemptHasBeenScheduled, comprobados en el manejador redeliver."
+    },
+    "alt7": {
+      "term": "Match aquí significa cruzar registros por ID de envío, no una coincidencia de búsqueda del editor de texto."
+    },
+    "body10": {
+      "term": "Match significa relacionar el fallo con el punto donde se produjo, no una coincidencia de búsqueda en el editor."
+    },
+    "body32": {
+      "term": "Trigger aquí es el verbo provocar un evento, no el sustantivo activador de una automatización."
+    }
+  }
+}

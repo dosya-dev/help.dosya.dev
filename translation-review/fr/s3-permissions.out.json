@@ -1,0 +1,52 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Restreignez les identifiants S3 et vérifiez les accès",
+    "summary": "Limitez un identifiant S3 par droits, protocole, espace de travail, dossier, adresse, horaires et usage, puis vérifiez les opérations sur objets autorisées et refusées.",
+    "verification": "Sources vérifiées le 14/10/2026. Contrôles de clés API, création d’identifiants S3, droits de rôles, ancrages, erreurs de portée, paramètres de connexion et limites de requêtes vérifiés dans {keep00000} ; {keep00001} ; {keep00002} ; {keep00003} ; {keep00004} ; {keep00005} ; {keep00006} ; {keep00007} ; {keep00008} ; {keep00009} ; {keep00010} ; {keep00011} et {keep00012}. Sources locales du dépôt uniquement. Aucune requête de production exécutée. Correction ciblée vérifiée le 22/10/2026 dans {keep00013}, {keep00014}, {keep00015} et {keep00016} : distinction entre refus d’usage XML et limitation distincte de requêtes JSON, correction de l’ordre des contrôles de la passerelle et conseils de nouvelle tentative adaptés au motif du refus. La date de relecture de l’article complet et les captures conservent leur portée initiale. Aucune requête distante exécutée.",
+    "keyword0": "droits S3",
+    "keyword1": "erreur S3 AccessDenied",
+    "keyword2": "clé S3 limitée à un dossier",
+    "keyword3": "clé S3 en lecture seule",
+    "keyword4": "identifiants S3 à privilèges minimaux",
+    "alt8": "Processus S3 à privilèges minimaux : droits de la clé API et périmètre de dossiers, puis test d’objet autorisé et test refusé à la limite du périmètre.",
+    "alt9": "Restrictions de création de clé API dosya : protocoles, espace de travail, périmètre de dossiers et expiration.",
+    "body0": "Une requête S3 doit passer tous les contrôles de l’identifiant et de l’espace de travail. Les droits de la clé API limitent l’opération. {keep00076} doit autoriser la passerelle S3. Les paramètres d’espace de travail et de dossier limitent l’emplacement. Le rôle actuel de l’appelant dans l’espace de travail peut encore réduire l’accès. Créer un identifiant ne permet pas de contourner un changement ultérieur de rôle ou d’appartenance.",
+    "body2": "## Étapes",
+    "body4": "dosya propose trois niveaux de droits de clé API pour S3 :",
+    "body6": "| Droits | Usage S3 prévu | Opérations volontairement refusées |\n| --- | --- | --- |\n| **Read only** | Lister les compartiments et objets, consulter les métadonnées, télécharger les objets. | Les importations renvoient {keep00019}. La suppression et la copie exigent aussi l’accès total. |\n| {keep00077} | Ajouter des objets sans exposer le contenu stocké. | Le listage renvoie {keep00020}, la lecture {keep00021}. |\n| {keep00078} | Lire, importer, copier, déplacer via les opérations client prises en charge et supprimer si le rôle le permet aussi. | Les droits du rôle, verrous, ancrages, limites d’usage et règles d’espace de travail restent applicables. |",
+    "body8": "Supprimer un objet S3 place le fichier dosya dans la corbeille et renvoie 204, sans libérer aussitôt le stockage. La clé doit avoir {keep00079} et le rôle doit autoriser {keep00022} ou {keep00023} pour cet objet. Traitez {keep00024} comme une action destructrice, même si une récupération reste possible dans la corbeille.",
+    "body10": "## Créez une clé au périmètre restreint",
+    "body12": "1. Connectez-vous, ouvrez [Profil → Clés API]({keep00072}) et sélectionnez {keep00080}.\n2. Saisissez un nom propre au client dans {keep00081}, puis choisissez **Read only**, {keep00082} ou {keep00083} dans {keep00084}\n3. Dépliez {keep00085}, puis ouvrez {keep00086}\n4. Dans {keep00087}, choisissez {keep00088} et cochez {keep00089}. Si S3 reste décoché, l’activation des identifiants affiche {keep00090} et la passerelle renvoie {keep00025}.\n5. Sélectionnez le bon {keep00091}. Choisissez {keep00092} pour ne rendre visibles que ce dossier et ses descendants. Avec un ancrage, ce dossier devient la racine S3.\n6. Configurez {keep00093}, activez {keep00094} ou ajoutez des limites dans {keep00095} si les besoins du client sont stables. Les champs d’usage vides n’imposent pas de limite explicite à la clé. Les plafonds du forfait et du rôle peuvent toujours s’appliquer.\n7. Choisissez une expiration, relisez la phrase décrivant la clé et sélectionnez {keep00096}. Enregistrez la valeur {keep00026} affichée une seule fois.\n8. Dépliez la nouvelle clé. À côté de {keep00097}, sélectionnez {keep00098} et enregistrez les valeurs {keep00027} et {keep00028} révélées. Le secret ne peut pas être récupéré ensuite.",
+    "body14": "Les identifiants S3 héritent de la portée, du périmètre, des conditions liées à la source, de l’expiration et des limites d’usage de la clé. S’ils existent déjà, l’activation renvoie {keep00029} Les clés API ne sont plus modifiables après création. Utilisez {keep00099}, créez une clé de remplacement corrigée, testez-la, puis révoquez l’ancienne clé.",
+    "body16": "{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}{keep00057}{keep00058}Vérifiez une opération S3 requise et une requête sans risque hors du périmètre déclaré de la clé avant de déplacer des données de production. {keep00059}Ouvrir la capture en taille réelle{keep00060}.{keep00061}{keep00062}",
+    "body18": "{keep00063}{keep00064}{keep00065}{keep00066}{keep00067}Sélectionnez explicitement la passerelle S3, puis restreignez l’identifiant au plus petit espace de travail ou dossier nécessaire au client. {keep00068}Ouvrir la capture en taille réelle{keep00069}.{keep00070}{keep00071}",
+    "body20": "## Configurez le client",
+    "body22": "Utilisez {keep00030}, la région {keep00031} et l’ID de l’espace de travail comme nom de compartiment. Un nom d’affichage n’identifie pas un compartiment.\n{keep00017}",
+    "body24": "Avec un ancrage de dossier, les chemins partent du dossier choisi. N’ajoutez pas son chemin depuis l’application web : cela chercherait un enfant de même nom sous l’ancrage.",
+    "body26": "## Testez l’intérieur et l’extérieur du périmètre",
+    "body28": "Utilisez un fichier non confidentiel et les commandes adaptées à la portée choisie :\n{keep00018}",
+    "body30": "Émettez ensuite une requête sans risque censée être refusée : lister avec une clé d’importation seule, importer avec une clé de lecture seule, viser un autre espace de travail avec une clé restreinte, ou un chemin voisin hors de l’ancrage de dossier. Attendez une erreur S3 XML HTTP 403 avec {keep00032}. La tentative dans un autre espace de travail renvoie {keep00033}.",
+    "body32": "Le rôle dans l’espace de travail doit inclure {keep00100}. Lister les objets exige aussi l’accès à la page des fichiers ; télécharger exige {keep00034}, importer exige {keep00035} et créer automatiquement les dossiers manquants exige {keep00036}. Les refus correspondants incluent {keep00037}, {keep00038}, {keep00039}, {keep00040} et {keep00041}.",
+    "body34": "Les limites distinctes de fréquence autorisent 600 requêtes par minute par utilisateur et 1 200 par minute par IP. La passerelle contrôle d’abord les limites explicites d’usage des requêtes de la clé et du rôle. Un refus d’usage renvoie HTTP {keep00042}, XML {keep00043} et {keep00044}. Les limites de fréquence distinctes renvoient HTTP {keep00045}, JSON {keep00046} et {keep00047}. Lisez le motif et respectez {keep00048}. Réduisez les transferts simultanés si leur nombre cause le refus. Attendre ou remplacer un identifiant valide ne reconstitue pas un quota d’octets épuisé.",
+    "body36": "## Expiration, ancrages et révocation",
+    "body38": "Une clé API expirée ne peut servir ni à l’authentification ni à la création d’identifiants S3. Si le dossier d’ancrage est mis à la corbeille ou supprimé, les requêtes échouent avec {keep00049}. Un membre ensuite limité à un autre dossier ne peut pas utiliser un ancrage d’identifiant hors de cette sous-arborescence autorisée.",
+    "body40": "Révoquer la clé API empêche son jeton au porteur et sa clé d’accès S3 associée de s’authentifier. C’est irréversible. Configurez donc le client S3 avec un remplacement testé avant de retirer un identifiant utilisé par une sauvegarde ou une automatisation. Les fichiers déjà importés restent dans dosya. La révocation ne les supprime ni ne les rappelle.",
+    "body42": "## Résultat attendu",
+    "body44": "L’opération requise réussit dans le compartiment et le dossier choisis. La requête prévue hors périmètre ou hors portée renvoie {keep00050}. La ligne de la clé indique ses droits, S3, son périmètre, son expiration et sa dernière utilisation : vous pouvez auditer et révoquer cet identifiant indépendamment.",
+    "body46": "## Guides associés",
+    "body48": "- [Connectez un client compatible S3]({keep00073})\n- [Choisissez les droits de lecture, d’importation ou d’accès total]({keep00074})\n- [Ancrez une clé à un dossier]({keep00075})"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "supported décrit les opérations prises en charge, pas l’assistance. Read only est le libellé exact non présent au catalogue français."
+    },
+    "body30": {
+      "term": "issue désigne le verbe émettre une requête, pas un problème."
+    },
+    "body34": {
+      "term": "byte allowance désigne ici le quota d’octets de transfert, pas le quota mensuel d’importation distante. Octets se lit en prose sans symbole d’unité."
+    }
+  }
+}

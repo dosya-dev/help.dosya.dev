@@ -1,0 +1,61 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Use a saída JSON da CLI do dosya",
+    "summary": "Use --json para comprovantes de execução específicos da CLI do dosya. Mantenha avisos fora de stdout e confira o objeto documentado de cada comando, sem presumir esquema único.",
+    "verification": "Revisado localmente em 2026-10-15 com base em {keep00000}, {keep00001}, {keep00002} e {keep00003}. Comandos de produção não foram executados.",
+    "keyword0": "saída JSON da CLI",
+    "keyword1": "fluxos de trabalho avançados da CLI do dosya",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: pedir JSON com fluxos separados, guardar o código do processo, interpretar a estrutura específica e validar campos obrigatórios.",
+    "alt8": "Visão geral da CLI do dosya com referências de instalação e comandos para usar a saída JSON da CLI.",
+    "body0": "Passe {keep00004} ou {keep00005} para obter JSON formatado em stdout. O dosya não usa um esquema universal {keep00006} para a saída de todos os comandos. {keep00007} emite o objeto do usuário, comandos de listagem mantêm a estrutura da API e o de uso monta o próprio relatório.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}O diagrama mostra como pedir JSON com fluxos separados, guardar o código do processo, interpretar a estrutura específica e validar campos obrigatórios. {keep00024}Abrir captura de tela em tamanho original{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Antes de começar",
+    "body6": "- Confirme que o comando oferece os campos necessários ao script. Execute uma vez com dados descartáveis ou em uma operação só de leitura.\n- Capture stderr à parte. Avisos e depuração continuam lá, mesmo em modo JSON.\n- {keep00008} oculta a chave de API salva. O JSON serve ao diagnóstico, sem permitir reproduzir a credencial.",
+    "body8": "## Etapas",
+    "body10": "1. Faça uma consulta só de leitura, como {keep00009}, redirecionando stdout e stderr para arquivos separados.\n2. Guarde o código de saída antes de interpretar. Um comando com saída diferente de zero pode deixar stdout vazio ou incompleto, mesmo se stderr explicar a falha.\n3. Interprete a estrutura real no nível superior. Em {keep00010}, leia os campos de usuário diretamente. Em {keep00011}, confira o objeto que envolve a listagem, sem esperar as mesmas chaves.\n4. Selecione só valores obrigatórios com {keep00012} para que um campo ausente faça o script falhar. Evite guardar a resposta inteira de uma conta ou arquivo se um ID basta.\n5. Mantenha stderr no registro da tarefa e o JSON de stdout no comprovante de execução para o script. Nunca junte com {keep00013} antes de interpretar JSON.\n6. Valide o significado do resultado, como o ID do espaço de trabalho desejado ou o ID do arquivo retornado, antes de iniciar um comando dependente.",
+    "body12": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}A visão geral da CLI fornece as referências de instalação e comandos usadas em “Use a saída JSON da CLI do dosya”. {keep00033}Abrir captura de tela em tamanho original{keep00034}.{keep00035}{keep00036}",
+    "body14": "## Resultado esperado",
+    "body16": "Um comando bem-sucedido grava um documento JSON válido e específico em stdout. Progresso e avisos ficam em stderr. O script confere o código de saída e os campos obrigatórios.",
+    "body18": "## Resolva problemas",
+    "body20": "**{keep00014} informa JSON inválido.** Confirme que stdout e stderr não foram unidos. Confira o código de saída original.",
+    "body22": "**Falta um campo de outro comando.** Leia a estrutura de saída deste comando. Não há envelope universal de resultado.",
+    "body24": "**O valor da chave está oculto.** É esperado em {keep00015}. Obtenha segredos do armazenamento que os forneceu, não da saída de diagnóstico da CLI.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Instale a CLI]({keep00037})\n- [Transfira com a CLI]({keep00038})\n"
+  },
+  "terms": [
+    {
+      "en": "command receipt (CLI)",
+      "pt-BR": "comprovante de execução",
+      "pos": "noun m",
+      "where": "command-specific structured CLI result, including partial-success or failure results; not proof of overall success or a billing receipt",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "Status is the original numeric process exit código de saída, not a service availability status. All exit classes/counts remain explicit. Workflow panels describe the procedure, not an n8n workflow product object."
+    },
+    "body2": {
+      "term": "Status is the original numeric process exit código de saída, not a service availability status. All exit classes/counts remain explicit."
+    },
+    "body16": {
+      "term": "Status is the original numeric process exit código de saída, not a service availability status. All exit classes/counts remain explicit."
+    },
+    "body0": {
+      "term": "Request means pedir JSON output, not sending a protocol requisição."
+    },
+    "body28": {
+      "term": "Transfer is the verb Transfira, covering upload/download, not noun transferência."
+    },
+    "body6": {
+      "term": "In this field, '- `config get` redacts the stored API key, so its JSON is safe for diagnosis but cannot reproduce the credential.' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence."
+    },
+    "body10": {
+      "term": "Read-only probe means a diagnostic query such as whoami, rendered consulta só de leitura. It is neither guarded remote-download discovery nor desktop session recovery. Listing wrapper is the JSON object enclosing the listing, explicitly objeto que envolve a listagem, not a program executing AWS CLI."
+    }
+  }
+}

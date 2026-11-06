@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Eine Datei über die REST-API umbenennen",
+    "changed": true,
+    "why": "Der Bindestrich in REST-API entspricht der üblichen deutschen Zusammenschreibung."
+  },
+  "summary": {
+    "text": "Benennen Sie Dateien anhand ihrer ID um und prüfen Sie den Namen. Elternordner und Identität bleiben erhalten. Klären Sie Sperren, Berechtigungen und Namenskonflikte, bevor Sie fortfahren.",
+    "changed": true,
+    "why": "Die Umstellung macht die Prüfhandlung und die erhaltenen Eigenschaften natürlicher verständlich."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/files/[id]/rename.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/repo/resolve.ts; apps/api/src/lib/db.ts; apps/api/src/middleware.ts; apps/api/src/lib/validation-policy.generated.ts geprüft. Produktion nicht geändert.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Datei per API umbenennen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST-API-Änderungen absichern",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: aktuelle Datei lesen, geprüften Namen vorbereiten, Umbenennungsantwort auswerten und dieselbe ID mit gleichem Elternordner erneut lesen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Umbenennen einer Datei über die REST-API.",
+    "changed": true,
+    "why": "Der Bindestrich in REST-API entspricht der üblichen deutschen Zusammenschreibung."
+  },
+  "body0": {
+    "text": "`PUT /api/files/:id/rename` ändert den gespeicherten Namen. Datei-ID, Elternordner und Versionsverlauf bleiben erhalten. Die Erweiterung gehört zu `name`. Ihre Änderung kann beeinflussen, wie Clients die Datei einordnen oder in der Vorschau öffnen.",
+    "changed": true,
+    "why": "„Bleiben erhalten“ vervollständigt den elliptischen Satz idiomatisch."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rename-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: aktuelle Datei lesen, geprüften Namen vorbereiten, Umbenennungsantwort auswerten und dieselbe ID mit gleichem Elternordner erneut lesen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: aktuelle Datei lesen, geprüften Namen vorbereiten, Umbenennungsantwort auswerten und dieselbe ID mit gleichem Elternordner erneut lesen. <a class=\"workflow-map-full\" href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Nutzen Sie einen API-Schlüssel mit Vollzugriff und eine Workspace-Rolle mit `rename_files`.\n- Lesen Sie die aktuelle Datei, um ID, Elternordner, Sperrzustand und Namen zu kennen.\n- Der neue Name muss nach dem Entfernen äußerer Leerzeichen 1–255 Zeichen lang sein. Er darf weder `/`, `\\` noch C0-Steuerzeichen enthalten und nicht nur aus `.` oder `..` bestehen.",
+    "changed": true,
+    "why": "Der unvollständige Längensatz wird zu einer klaren Vorgabe mit allen Einschränkungen."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Rufen Sie `GET /api/files/file_id` auf und behalten Sie die Eltern-ID. Ist die Erweiterung wichtig, nennen Sie sie ausdrücklich im neuen Namen.\n2. Erstellen Sie den genauen JSON-Inhalt, etwa `{\"name\":\"Q4 forecast.pdf\"}`. Anführungszeichen und spitze Klammern sind erlaubt. Clients müssen JSON trotzdem richtig maskieren.\n3. Senden Sie `PUT /api/files/file_id/rename` mit Bearer-Autorisierung und `Content-Type: application/json`. Trennen Sie den Aufruf von unverbundener Stapelarbeit.\n4. Verlangen Sie HTTP 200 und `{ \"ok\": true, \"name\": \"Q4 forecast.pdf\" }`. 400 steht für ungültige Eingabe, 403 für Berechtigungs-, Rollen- oder Sperrablehnung, 404 für nicht verfügbar, 409 für einen Namenskonflikt unter demselben Elternordner.\n5. Lesen Sie dieselbe Datei-ID erneut. `name` muss geändert, die Eltern-ID gleich sein. Geben Sie geliefertes `X-D1-Bookmark` für D1-Prüfungen weiter. Es garantiert keine Reihenfolge für Workspace-Objektinhalte.\n6. Öffnen oder laden Sie die umbenannte Datei bei geänderter Erweiterung herunter. So erkennen Sie versehentlich geänderte Endungen trotz intakter Bytes.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Umbenennen einer Datei über die REST-API.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine Datei über die REST-API umbenennen“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Die Bildbeschreibung und der zitierte Anleitungstitel übernehmen die natürliche REST-API-Schreibweise."
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Die Erfolgsantwort nennt den normalisierten Namen. Ein neuer Metadatenabruf zeigt dieselbe Datei-ID mit gleichem Elternordner und neuem Namen. Die Versionen bleiben dieser ID zugeordnet.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Server liefert 400.** Entfernen Sie äußere Leerzeichen. Prüfen Sie Länge, Schräg-/Rückstriche, Steuerzeichen sowie `.` und `..`.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Server liefert 409.** Ein Element im selben Elternordner hat den Namen. Wählen Sie einen anderen oder klären Sie dieses Element vor einer neuen Anfrage.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Server liefert 403.** Prüfen Sie API-Schlüssel-Vollzugriff, `rename_files` und dass die Datei für den Anfragenden nicht gesperrt ist.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Ordneraktionen verwenden](/developers/api-folder-operations)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Restrinja credenciais S3 e verifique o acesso",
+    "summary": "Limite uma credencial S3 por permissão, protocolo, espaço de trabalho, pasta, endereço, horário e uso. Comprove operações de objeto permitidas e recusadas.",
+    "verification": "Código revisado em 2026-10-14. Conferidos controles de chave de API, criação de credenciais S3, permissões de função, pastas de acesso restrito, erros de escopo, endpoint e limites de requisições em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧, ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧ e ⟦KEEPTOKENM⟧. Só evidência do repositório local, sem requisição em produção. Correção pontual conferida em 2026-10-22 com ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧ e ⟦KEEPTOKENQ⟧: distinguir recusas XML de uso dos limites separados de requisições em JSON, corrigir a ordem das verificações do gateway e condicionar novas tentativas ao motivo da recusa. A data da revisão do artigo inteiro e as capturas mantêm o escopo original. Nenhuma requisição remota foi executada.",
+    "keyword0": "permissões S3",
+    "keyword1": "erro AccessDenied do S3",
+    "keyword2": "chave S3 restrita a pasta",
+    "keyword3": "chave S3 só de leitura",
+    "keyword4": "credenciais S3 com acesso mínimo necessário",
+    "alt8": "Fluxo S3 com acesso mínimo necessário: permissão e alcance de pasta da chave de API, teste permitido de objeto e teste recusado fora do limite.",
+    "alt9": "Restrições de New API key no dosya, com Protocols, Workspace, alcance de pasta e validade.",
+    "body0": "Uma requisição S3 precisa passar por todos os limites da credencial e do espaço de trabalho. A permissão da chave de API limita a operação. ⟦KEEPTOKENBY⟧ precisa permitir o gateway S3. Configurações de espaço de trabalho e pasta restringem o local. A função atual do solicitante nesse espaço pode restringir mais o acesso. Criar a credencial com sucesso não prevalece sobre mudanças posteriores de função ou participação.",
+    "body2": "## Etapas",
+    "body4": "O dosya oferece três permissões de chave de API para S3:",
+    "body6": "| Permissão | Uso previsto no S3 | Operações recusadas de propósito |\n| --- | --- | --- |\n| **Read only** | Listar buckets e objetos, conferir metadados e baixar objetos. | Envios retornam ⟦KEEPTOKENT⟧. Excluir e copiar também exigem Acesso total. |\n| ⟦KEEPTOKENBZ⟧ | Adicionar novos objetos sem expor conteúdo armazenado. | Listar retorna ⟦KEEPTOKENU⟧. Ler retorna ⟦KEEPTOKENV⟧. |\n| ⟦KEEPTOKENCA⟧ | Ler, enviar, copiar, mover por operações compatíveis do cliente e excluir se a função também permitir. | Permissões da função, bloqueios, pastas de acesso restrito, limites de uso e política do espaço de trabalho continuam valendo. |",
+    "body8": "Excluir um objeto S3 move o arquivo do dosya para a lixeira e retorna 204, sem liberar armazenamento de imediato. A chave precisa de ⟦KEEPTOKENCB⟧, e a função, de ⟦KEEPTOKENW⟧ ou ⟦KEEPTOKENX⟧ para o objeto. Trate ⟦KEEPTOKENY⟧ como ação destrutiva, mesmo que ainda seja possível recuperar pela lixeira.",
+    "body10": "## Crie uma chave com acesso restrito",
+    "body12": "1. Entre em [Perfil → Chaves de API](⟦KEEPTOKENBU⟧) e selecione ⟦KEEPTOKENCC⟧.\n2. Em ⟦KEEPTOKENCD⟧, dê um nome específico para o cliente. Em ⟦KEEPTOKENCG⟧, escolha **Read only**, ⟦KEEPTOKENCE⟧ ou ⟦KEEPTOKENCF⟧.\n3. Expanda ⟦KEEPTOKENCH⟧ e abra ⟦KEEPTOKENCI⟧.\n4. Em ⟦KEEPTOKENCJ⟧, escolha ⟦KEEPTOKENCK⟧ e marque ⟦KEEPTOKENCL⟧. Deixar S3 desmarcado faz a ativação da credencial mostrar ⟦KEEPTOKENCM⟧ e o gateway retornar ⟦KEEPTOKENZ⟧.\n5. Selecione o ⟦KEEPTOKENCN⟧ exato. Escolha ⟦KEEPTOKENCO⟧ se o cliente só deve ver essa pasta e suas descendentes. Em uma chave restrita a uma pasta, a escolhida vira a raiz S3.\n6. Adicione ⟦KEEPTOKENCP⟧, ⟦KEEPTOKENCQ⟧ ou limites em ⟦KEEPTOKENCR⟧ se o cliente tiver requisitos estáveis. Campos de uso vazios não impõem limite explícito à chave, mas os limites do plano e da função ainda podem valer.\n7. Escolha a validade, confira a frase que descreve a chave e selecione ⟦KEEPTOKENCS⟧. Guarde o valor ⟦KEEPTOKENAA⟧ mostrado uma única vez.\n8. Expanda a chave nova. Ao lado de ⟦KEEPTOKENCT⟧, selecione ⟦KEEPTOKENCU⟧ e guarde ⟦KEEPTOKENAB⟧ e ⟦KEEPTOKENAC⟧ revelados. Não será possível recuperar o segredo depois.",
+    "body14": "Credenciais S3 herdam escopo, alcance, condições de origem, validade e limites de uso da chave. Se já existirem credenciais, a ativação retorna ⟦KEEPTOKENAD⟧ Chaves de API não podem ser editadas após a criação. Use ⟦KEEPTOKENCV⟧, crie a substituta corrigida, teste-a e revogue a antiga.",
+    "body16": "⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧⟦KEEPTOKENBF⟧⟦KEEPTOKENBG⟧Comprove uma operação S3 necessária e uma requisição inofensiva fora do limite declarado da chave antes de mover dados de produção. ⟦KEEPTOKENBH⟧Abrir captura de tela em tamanho original⟦KEEPTOKENBI⟧.⟦KEEPTOKENBJ⟧⟦KEEPTOKENBK⟧",
+    "body18": "⟦KEEPTOKENBL⟧⟦KEEPTOKENBM⟧⟦KEEPTOKENBN⟧⟦KEEPTOKENBO⟧⟦KEEPTOKENBP⟧Selecione o gateway S3 explicitamente e restrinja a credencial ao menor espaço de trabalho ou pasta necessário ao cliente. ⟦KEEPTOKENBQ⟧Abrir captura de tela em tamanho original⟦KEEPTOKENBR⟧.⟦KEEPTOKENBS⟧⟦KEEPTOKENBT⟧",
+    "body20": "## Configure o cliente",
+    "body22": "Use o endpoint ⟦KEEPTOKENAE⟧, a região ⟦KEEPTOKENAF⟧ e o ID do espaço de trabalho como nome do bucket. O nome de exibição não identifica o bucket.",
+    "body26": "Em uma chave restrita a uma pasta, os caminhos começam na pasta escolhida. Não inclua antes dela o caminho do app web. Isso buscaria uma pasta filha com o mesmo nome dentro da pasta de acesso restrito.",
+    "body28": "## Teste os dois lados do limite",
+    "body30": "Use um arquivo sem dados confidenciais e comandos adequados ao escopo escolhido:",
+    "body34": "Depois, faça uma requisição inofensiva que deva falhar: listar com chave só de envio, enviar com chave só de leitura, usar outro ID de espaço de trabalho numa chave vinculada ou pedir um caminho irmão fora da pasta de acesso restrito. Espere um erro XML do S3 com HTTP 403 e ⟦KEEPTOKENAG⟧. Tentar outro espaço de trabalho retorna ⟦KEEPTOKENAH⟧.",
+    "body36": "A função no espaço de trabalho precisa incluir ⟦KEEPTOKENCW⟧. Listar objetos também exige acesso à página de arquivos. Baixar exige ⟦KEEPTOKENAI⟧. Enviar exige ⟦KEEPTOKENAJ⟧. Criar automaticamente pastas ausentes no caminho exige ⟦KEEPTOKENAK⟧. Recusas relevantes incluem ⟦KEEPTOKENAL⟧, ⟦KEEPTOKENAM⟧, ⟦KEEPTOKENAN⟧, ⟦KEEPTOKENAO⟧ e ⟦KEEPTOKENAP⟧.",
+    "body38": "Limites separados de requisições permitem 600 por minuto por usuário e 1.200 por minuto por IP. Antes deles, o gateway confere limites explícitos de uso de requisições da chave e da função. Uma recusa por uso da chave ou da função retorna HTTP ⟦KEEPTOKENAQ⟧, XML ⟦KEEPTOKENAR⟧ e ⟦KEEPTOKENAS⟧. Os limites separados retornam HTTP ⟦KEEPTOKENAT⟧, JSON ⟦KEEPTOKENAU⟧ e ⟦KEEPTOKENAV⟧. Leia o motivo da resposta e respeite ⟦KEEPTOKENAW⟧. Reduza a simultaneidade se esse for o motivo da recusa. Aguardar ou substituir uma credencial válida não repõe uma cota de bytes esgotada.",
+    "body40": "## Validade, restrições a uma pasta e revogação",
+    "body42": "Uma chave de API expirada não autentica nem emite credenciais S3. Se a pasta de acesso restrito escolhida for movida para a lixeira ou removida, as requisições falham com ⟦KEEPTOKENAX⟧. Um membro depois restrito a outra pasta não pode usar uma credencial vinculada fora da subárvore permitida.",
+    "body44": "Revogar a chave de API impede a autenticação de seu token Bearer e da chave de acesso S3 vinculada. A revogação não pode ser desfeita. Atualize o cliente S3 com uma credencial substituta testada antes de remover uma credencial usada por backup ou automação. Arquivos já enviados continuam no dosya. Revogar não os exclui nem os recupera.",
+    "body46": "## Resultado esperado",
+    "body48": "A operação necessária funciona dentro do bucket e da pasta escolhidos. A requisição planejada fora do limite ou com escopo errado retorna ⟦KEEPTOKENAY⟧. A linha da chave identifica permissão, protocolo S3, alcance, validade e último uso, permitindo auditar e revogar a credencial de forma independente.",
+    "body50": "## Guias relacionados",
+    "body52": "- [Conecte um cliente compatível com S3](⟦KEEPTOKENBV⟧)\n- [Escolha permissão de leitura, envio ou acesso total](⟦KEEPTOKENBW⟧)\n- [Restrinja uma chave a uma pasta](⟦KEEPTOKENBX⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Endpoint settings shortened to endpoint in code-verification metadata; remote request is requisição remota, not rclone named connection."
+    },
+    "alt8": {
+      "term": "Workflow rendered fluxo with full access context, not generic fluxo de trabalho label."
+    },
+    "alt9": {
+      "term": "New API key, Protocols and Workspace are English screenshot labels, retained exact without claiming captured BR controls."
+    },
+    "body6": {
+      "term": "Copy action is copiar, not noun cópia."
+    },
+    "body12": {
+      "term": "New key means chave nova, not Novo create-menu label."
+    },
+    "body18": {
+      "term": "Pin means restrinja a credencial ao espaço ou pasta, not map pin marcador."
+    },
+    "body26": {
+      "term": "Anchor means access-confining folder, pasta de acesso restrito, not comment marker."
+    },
+    "body38": {
+      "decimal": "1.200 is Brazilian thousands grouping for1200, not decimal fraction.",
+      "term": "S3 protocol request simultaneidade preserves key/role admission limits and plan exemptions. The glossary transferências simultâneas names a desktop transfer setting."
+    },
+    "body42": {
+      "term": "Anchor means access-confining folder, pasta de acesso restrito, not comment marker."
+    },
+    "body52": {
+      "term": "Anchor a key is restrinja uma chave a uma pasta, not comment marker."
+    }
+  }
+}

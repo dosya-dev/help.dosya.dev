@@ -1,0 +1,56 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Imposer une expiration aux liens de partage de l’espace de travail",
+    "summary": "Fixez une durée maximale aux liens de partage de l’espace de travail. Testez la réduction des durées excessives ou du choix Jamais, et distinguez plafond et expiration par défaut.",
+    "verification": "Texte et comportement vérifiés dans {keep00000}, components/share-modal.tsx, {keep00001}, lib/share/expiry.ts, create.ts, update.ts et les tests liés. Examen limité au dépôt, sans modification de politique en production.",
+    "keyword0": "expiration obligatoire dans l’espace de travail",
+    "keyword1": "application des politiques d’espace de travail",
+    "keyword2": "politique d’expiration des liens de partage",
+    "keyword3": "stockage cloud en équipe",
+    "alt7": "Politique d’expiration des liens de partage : fixer le maximum de l’espace de travail et vérifier qu’un nouveau lien réglé sur Jamais est ramené à cette limite.",
+    "alt8": "Paramètres Sécurité de l’espace : Durée maximale avant expiration des liens de partage et Expiration par défaut des liens de partage sur deux lignes.",
+    "body0": "dosya impose l’expiration par {keep00023}. Dès qu’une durée positive est définie, un nouveau lien ne peut être permanent. Le choix d’une date plus lointaine ou de {keep00024} est ramené au maximum de l’espace de travail sans avertissement.",
+    "body2": "Ce plafond diffère du réglage {keep00025}. La valeur par défaut est présélectionnée et modifiable par la personne qui partage. Le maximum est la limite finale côté serveur.",
+    "body4": "{keep00003}{keep00004}{keep00005}{keep00006}{keep00007}Choisissez une valeur positive pour {keep00026}, enregistrez, puis examinez l’expiration réelle renvoyée pour un lien jetable. {keep00008}Voir la capture en taille réelle{keep00009}.{keep00010}{keep00011}",
+    "body6": "## Commandes disponibles",
+    "body8": "Les paramètres proposent ces maximums : {keep00027}, {keep00028}, {keep00029}, {keep00030}, {keep00031} et {keep00032}. {keep00033} lève le plafond de l’espace de travail sans rendre les liens permanents : la boîte de partage démarre toujours sur son choix par défaut.",
+    "body10": "{keep00034} propose {keep00035}, {keep00036}, {keep00037}, {keep00038}, {keep00039} et {keep00040}. Sans valeur par défaut de l’espace de travail, la boîte web démarre sur 7 jours. La valeur enregistrée doit être un entier de 1 à 3 650 jours, sans dépasser le maximum de l’espace.",
+    "body12": "Les rôles intégrés Propriétaire et Admin peuvent modifier les deux champs. Un rôle personnalisé exige {keep00041} et {keep00042}. Le service commun de partage applique le plafond aux liens de fichiers, dossiers, ensembles et liens créés par e-mail.",
+    "body14": "## Étapes",
+    "body16": "1. Activez l’espace de travail voulu et ouvrez {keep00043}.\n2. Repérez {keep00044}, décrit par {keep00045}\n3. Choisissez la plus longue durée permise par votre organisation, puis la commande Enregistrer voisine.\n4. Réglez {keep00046} au plafond ou en dessous. La valeur par défaut guide le partage courant : ce n’est pas la limite imposée.\n5. Ouvrez un fichier non confidentiel et créez un partage jetable. Dans {keep00047}, choisissez volontairement {keep00048} ou une date dépassant le maximum.\n6. Terminez le partage et examinez son expiration réelle dans Partagé ou les statistiques du lien. L’horodatage renvoyé doit être au plus {keep00002}.\n7. Modifiez ce lien jetable et essayez une autre expiration excessive. La même règle limite la modification d’expiration, en conservant le jeton du lien.\n8. Après avoir noté le résultat, sélectionnez {keep00049} pour le lien de test. Un lien révoqué ne peut plus être modifié.",
+    "body18": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}Le maximum impose un plafond. La valeur par défaut voisine ne détermine que le choix initial de la boîte de partage. {keep00017}Voir la capture en taille réelle{keep00018}.{keep00019}{keep00020}",
+    "body20": "## Calcul du délai et liens existants",
+    "body22": "Le maximum se calcule à la création du lien ou à la modification de son expiration. Un plafond de 7 jours vaut l’heure Unix actuelle plus 7 × 86 400 secondes. Une date d’expiration doit aussi être à au moins 60 secondes et au plus 3 650 jours du moment présent.",
+    "body24": "Enregistrer un nouveau maximum ne modifie pas les liens restés intacts. Un lien existant permanent ou de longue durée conserve son horodatage jusqu’à modification de son expiration, révocation ou expiration par ailleurs. Auditez séparément les liens actuels en durcissant la politique de l’espace de travail.",
+    "body26": "Les créateurs au forfait gratuit ont déjà un plafond de sept jours au titre de l’utilisation raisonnable, même si le champ de l’espace de travail indique {keep00050}. Si les deux règles s’appliquent, l’expiration la plus proche l’emporte.",
+    "body28": "Les destinataires n’utilisent le lien que jusqu’à l’expiration finale enregistrée, pas jusqu’à la date excessive demandée. La réduction étant silencieuse, examinez toute réponse de création réussie. Sa réussite seule ne prouve pas le maintien de la date demandée.",
+    "body30": "## Dépannage",
+    "body32": "{keep00055} Obtenez l’accès à la page Paramètres et {keep00051}, ou demandez à un Propriétaire/Admin d’appliquer le plafond.",
+    "body34": "**default share expiry cannot be longer than this workspace's share link cap of … days.** Ramenez la valeur par défaut au plafond ou en dessous, ou relevez d’abord le maximum.",
+    "body36": "**default share expiry days must be a whole number between 1 and 3650, or empty for no default.** Utilisez un choix prédéfini ou effacez la valeur par défaut. Le maximum de l’espace de travail reste indépendant.",
+    "body38": "**Expiry must be at least a minute in the future.** Choisissez une date plus lointaine. Un décalage d’horloge client/serveur peut invalider une date presque immédiate.",
+    "body40": "**L’expiration est limitée à 3 650 jours à compter d’aujourd’hui.** Choisissez une date antérieure. Le plafond absolu de 10 ans vaut si {keep00052} indique {keep00053}.",
+    "body42": "**Un ancien lien indique encore Jamais.** Le maximum n’est pas rétroactif. Modifiez son expiration selon la politique ou révoquez-le et recréez-le.",
+    "body44": "## Résultat attendu",
+    "body46": "Tout nouveau lien de l’espace de travail expire au plus tard au maximum configuré, même en choisissant {keep00054}. La valeur par défaut reste une préférence initiale visible. Les anciens liens sont traités explicitement, sans supposer leur modification.",
+    "body48": "## Guides connexes",
+    "body50": "- [Définir les politiques d’espace de travail]({keep00021})\n- [Choisir les rôles]({keep00022})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body34": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais.",
+      "term": "Workspace et share link figurent uniquement dans le message anglais exact, conservé sans traduction cataloguée."
+    },
+    "body36": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais."
+    },
+    "body38": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais."
+    },
+    "body40": {
+      "free": "Message issu du modèle common.error.expiryCannotBeMoreThanMaxDaysDaysFromNow, avec le paramètre 3650 de la source."
+    }
+  }
+}

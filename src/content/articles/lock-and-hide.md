@@ -2,16 +2,30 @@
 {
   "articleId": "hc-lock-hide",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "Locking or hiding a file and understanding access",
   "summary": "Choose view-only, password locking or role-based hiding, and understand how each setting changes workspace and share-link access.",
   "category": "files",
   "articleSlug": "lock-and-hide",
   "status": "published",
   "lastReviewed": "2026-10-12",
-  "verification": "Verified the current English Files page, lock and hide dialogs, web/API source and focused access-control tests on 2026-10-12. Screenshots use an isolated local owner workspace with controlled current-API fixtures and fictional members. The review confirmed unlocked, view-only and password modes; the eight-character password minimum and one-hour unlock; hide-everyone, user and role targeting; hide-files permission behavior; inherited folder restrictions; and exclusion of hidden or fully locked descendants from folder shares. Production files and real recipient accounts were not used.",
-  "related": ["hc-file-comments", "hc-folder-link", "hc-named-recipients", "hc-review-duplicates"],
-  "keywords": ["lock file", "hide file", "view only", "password lock", "hidden from users", "hidden from roles", "folder share exclusions", "file access"]
+  "verification": "Verified the current English Files page, lock and hide dialogs, web/API source and focused access-control tests on 2026-10-12. Screenshots use an isolated local owner workspace with controlled current-API fixtures and fictional members. The review confirmed unlocked, view-only and password modes; the eight-character password minimum and one-hour unlock; hide-everyone, user and role targeting; hide-files permission behavior; inherited folder restrictions; and exclusion of hidden or fully locked descendants from folder shares. Production files and real recipient accounts were not used. Narrow source check on 2026-10-23: Verified apps/api/src/pages/api/files/[id]/editor-config.ts and apps/api/src/lib/repo/file-rename.ts, file-move.ts and file-delete.ts: a temporary file-password read grant leaves the own lock mode unchanged and does not authorize these mutations; clarified the comparison table. Original full-article review date retained; no production access change.",
+  "related": [
+    "hc-file-comments",
+    "hc-folder-link",
+    "hc-named-recipients",
+    "hc-review-duplicates"
+  ],
+  "keywords": [
+    "lock file",
+    "hide file",
+    "view only",
+    "password lock",
+    "hidden from users",
+    "hidden from roles",
+    "folder share exclusions",
+    "file access"
+  ]
 }
 ---
 Locking controls what someone can do after they find an item. Hiding controls whether selected workspace members can find or open it at all. Use **View only** or **Password** when the item should remain visible with tighter access, and use **Hide** when it should disappear for everybody, specific users or specific roles.
@@ -41,7 +55,7 @@ These controls reduce ordinary access. Anything displayed on a screen can still 
   <figcaption>Choose the access behavior you need. View only keeps the item visible while removing download and edit access; Password requires a secret before opening. <a href="/screenshots/file-lock-modes-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
 </figure>
 
-An accepted password unlock lasts one hour for that member. A full lock on a folder also applies through its descendant tree. Remove the lock when ordinary workspace access should resume.
+An accepted password unlock lasts one hour for that member and leaves the stored lock in place. For a file, this read-access grant does not enable every mutation: the current editor refuses the file’s own **Password** mode, and rename, move and delete reject an own lock until a permitted manager removes it. A full lock on a folder also applies through its descendant tree. Remove the lock when ordinary workspace access should resume.
 
 ## Hide an item from workspace members
 
@@ -66,7 +80,7 @@ An accepted password unlock lasts one hour for that member. A full lock on a fol
 | --- | --- | --- | --- | --- |
 | Unlocked | Yes, when normal access allows | Yes | Yes, when role permissions allow | Continue under their own settings |
 | View only | Yes | Yes | No download or edit through the protected item | Preview-only behavior applies; screen capture remains possible |
-| Password | Yes, with a lock indicator | Only after unlock | Only after unlock and other permissions | Stop working while the target is fully locked |
+| Password | Yes, with a lock indicator | Only after unlock | Download after unlock and other permissions; editing and mutations may still require lock removal | Stop working while the target is fully locked |
 | Hidden | No for the targeted viewer | No | No | Hidden or locked descendants are excluded from folder shares; direct access is also gated |
 
 Role permissions, folder confinement and parent-folder rules still apply in every row. A lock or hide setting cannot grant access someone did not already have.

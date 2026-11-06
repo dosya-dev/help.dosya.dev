@@ -1,0 +1,55 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "REST omitted folder_id/parent_id root descriptions need the human-member confinement qualification for listing, upload and folder creation/verification.",
+  "entries": [
+    {
+      "articles": [
+        "api-list-files-pagination",
+        "rest-api-quickstart",
+        "api-upload-file",
+        "api-create-folder-verify-parent"
+      ],
+      "keys": [
+        "body6",
+        "rest-api-quickstart:body16",
+        "api-upload-file:body10",
+        "api-upload-file:body18",
+        "api-create-folder-verify-parent:body12"
+      ],
+      "sourceClaim": "Omit folder_id for workspace root. The quickstart also introduces its omitted-folder example as reading a workspace root; its later confinement sentence does not explicitly explain anchor substitution. The full upload guide also calls its omitted-folder discovery listing the workspace root and describes the no-folder test upload as targeting the workspace root. The folder-creation verification guide also describes omitted parent_id as workspace root for both creation and child-folder verification.",
+      "currentImplementation": "folderListingCore substitutes membership.root_folder_id when a human member has a confined root and the request omits folder_id. Such a listing starts at that member’s permitted anchor, not the whole workspace root. The full api-list-files source already states this qualification. This human-member rule is independent of the ordinary API-key folder anchor that prevents REST use. Upload open.ts similarly substitutes memberAnchor when folderId is null. The sample upload therefore targets a confined member’s assigned root when one exists. Folder creation resolves an omitted parent_id to memberAnchor, and folderChildrenCore resolves an omitted parentId to the same anchor. A confined member’s visible creation/listing root is therefore its assigned root, not the workspace root.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/listing/folder-listing-core.ts",
+          "symbol": "memberAnchor substitution when folderId is null"
+        },
+        {
+          "file": "apps/api/src/pages/api/files/index.ts",
+          "symbol": "folder_id parsing and folderListingCore call"
+        },
+        {
+          "file": "apps/help/src/content/articles/api-list-files.md",
+          "section": "Steps: workspace_id and omitted folder_id explanation"
+        },
+        {
+          "file": "apps/api/src/lib/upload/open.ts",
+          "symbol": "judgeSessionOpen: null folderId becomes memberAnchor"
+        },
+        {
+          "file": "apps/api/src/lib/repo/contract/sessions.contract.unit.test.ts",
+          "symbol": "openGated memberAnchor default folder contract"
+        },
+        {
+          "file": "apps/api/src/pages/api/folders/index.ts",
+          "symbol": "createPathGated with parentId and memberAnchor"
+        },
+        {
+          "file": "apps/api/src/lib/listing/folder-children-core.ts",
+          "symbol": "effectiveParentId defaults to memberAnchor"
+        }
+      ]
+    }
+  ],
+  "resolution": "Qualify the English REST root-listing/upload descriptions and affected locales to say accessible root, resolving to a confined member’s permitted anchor. German retains the source root descriptions in unpublished drafts until coordinated correction. This does not establish access to other folders."
+}

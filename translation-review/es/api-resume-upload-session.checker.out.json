@@ -1,0 +1,41 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Reanuda una subida por API interrumpida",
+    "summary": "Reanuda subidas multiparte por API según los números de parte guardados, reintenta partes ausentes con seguridad y completa solo cuando estén todas las partes de 10 MiB previstas.",
+    "verification": "Revisión local del 15/10/2026 frente a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧ y ⟦KEEPTOKENH⟧. No se probó en producción.",
+    "keyword0": "reanudar sesión de subida por API",
+    "keyword1": "sesiones de subida por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: carga el estado de sesión, sube las partes que faltan, acepta una parte repetida con seguridad y completa tras recibir todas las previstas.",
+    "alt8": "Página de dosya para desarrolladores con accesos a API y SDK para reanudar una subida por API interrumpida.",
+    "body0": "dosya usa la subida multiparte por encima de 50 MiB. El cliente puede pedirla para un archivo menor no vacío con ⟦KEEPTOKENI⟧. Las sesiones usan partes de 10 MiB y se reanudan por número de parte subida, no por desplazamiento de bytes.",
+    "body2": "⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧El diagrama muestra cómo cargar el estado de sesión, subir las partes que faltan, aceptar una parte repetida con seguridad y completar tras recibir todas las previstas. ⟦KEEPTOKENAL⟧Abrir captura a tamaño completo⟦KEEPTOKENAM⟧.⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧",
+    "body4": "## Antes de empezar",
+    "body6": "- Conserva ⟦KEEPTOKENJ⟧, archivo de origen, ⟦KEEPTOKENK⟧ declarado y cualquier hash de contenido hasta completar con éxito.\n- Reanuda con el mismo usuario de dosya en el mismo espacio de trabajo, con la sesión original y archivo sin cambios. Puedes usar una clave de API de sustitución autorizada. No tiene que ser la que inició la sesión.\n- Una sesión pendiente sin iniciar queda sujeta a depuración tras 10 minutos. El trabajo multiparte puede retirarse tras 24 horas sin que llegue una parte. El ciclo de siete días del contenedor es un respaldo. Las filas de sesiones completadas o fallidas pueden depurarse tras siete días. El estado es la referencia, sin plazo de caducidad garantizado.",
+    "body8": "## Pasos",
+    "body10": "1. Llama a ⟦KEEPTOKENL⟧. Lee ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧, ⟦KEEPTOKENQ⟧, ⟦KEEPTOKENR⟧, ⟦KEEPTOKENS⟧ y ⟦KEEPTOKENT⟧ si al completar ya se generó uno.\n2. Si el estado ya indica finalización y existe ⟦KEEPTOKENU⟧, verifica ese archivo en vez de subir más. Para una sesión activa, identifica los números que faltan entre 1 y ⟦KEEPTOKENV⟧.\n3. Sitúa la lectura del origen local en ⟦KEEPTOKENW⟧ y sube solo cada parte ausente a ⟦KEEPTOKENX⟧. La final puede ser menor de 10 MiB.\n4. Trata una respuesta correcta de parte repetida con ⟦KEEPTOKENY⟧ como una confirmación, no como una duplicación. Vuelve a leer el estado tras fallos de transporte. El servidor puede haber guardado la parte antes de cortarse la conexión.\n5. Envía ⟦KEEPTOKENZ⟧ solo cuando el estado liste todas las partes previstas. Si dice ⟦KEEPTOKENAA⟧, vuelve a calcular las ausentes.\n6. Exige el ID de archivo del comprobante final y obtén sus metadatos. Compara tamaño final medido o hash configurado. Borra el registro local de reanudación solo tras verificarlo.",
+    "body12": "⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧La página general para desarrolladores ofrece los accesos a API y SDK citados en «Reanuda una subida por API interrumpida». ⟦KEEPTOKENAU⟧Abrir captura a tamaño completo⟦KEEPTOKENAV⟧.⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧",
+    "body14": "## Resultado esperado",
+    "body16": "Cada número de parte previsto aparece en el estado. Completar devuelve el comprobante de archivo guardado y una lectura de metadatos muestra el objeto final. Reenviar una parte registrada no añade otra.",
+    "body18": "## Problemas",
+    "body20": "**El estado no existe o caducó.** Inicia otra sesión solo tras confirmar que la anterior ya no se puede reanudar.",
+    "body22": "**El archivo de origen cambió en local.** Cancela la reanudación. Los números de parte de unos bytes no sirven para completar otros con seguridad.",
+    "body24": "**La finalización informa de partes ausentes.** Usa ⟦KEEPTOKENAB⟧ como referencia, sube solo las partes que faltan y completa otra vez. No conviertas ⟦KEEPTOKENAC⟧ en reanudación por desplazamiento de bytes.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Sube mediante la API](⟦KEEPTOKENAY⟧)\n- [Empieza con la API REST](⟦KEEPTOKENAZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body28": {
+      "term": "Sube is the tú imperative of fixed verb subir for the Help link action."
+    },
+    "body6": {
+      "term": "credential here is explicitly a replacement API key, not the glossary browser/mobile credential. «clave de API de sustitución autorizada» preserves the same-user/same-workspace authorization and does not broaden session ownership."
+    },
+    "body24": {
+      "term": "sube is the required tú imperative of fixed upload verb subir, not a different action."
+    }
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-referrals-earn",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Earn and check referral storage",
-  "summary": "Earn 5 GB for each of five qualifying friends, understand the seven-day and 50 MB rules, and accurately track pending, held or credited rewards.",
+  "summary": "Earn 5 GB for each of five qualifying friends, understand the seven-day and 50 MiB requirements, and track the visible qualification statuses.",
   "category": "account",
   "articleSlug": "referral-storage",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally verified against apps/web/src/pages/referrals.tsx, apps/api/src/lib/referral-bonus.ts, apps/api/src/lib/referral-rules.ts, and apps/api/src/lib/referrals.ts on 2026-10-14. Production referral crediting was not exercised.",
+  "verification": "Locally verified against apps/web/src/pages/referrals.tsx, apps/api/src/lib/referral-bonus.ts, apps/api/src/lib/referral-rules.ts, and apps/api/src/lib/referrals.ts on 2026-10-14. Production referral crediting was not exercised. The visible referral statuses and size-threshold wording were source-checked on 2026-10-22 against apps/web/src/api/referrals.ts, apps/web/src/pages/referrals.tsx, apps/api/src/lib/referral-rules.ts, apps/api/src/lib/constants.ts, and packages/i18n/web/en.catalog.json. The page currently labels the threshold as 50 MB; the enforced threshold is 50 MiB.",
   "related": [
     "hc-referrals-troubleshoot",
     "hc-free-plan",
@@ -34,8 +34,8 @@ The referral program adds 5 GB per qualifying friend for at most five credited f
 ## Steps
 
 1. Open **Refer friends** and select **Copy** beside **Your invite link**. The label changes to **Copied** for two seconds.
-2. Ask the friend to create their own account through that link, verify their email, keep the account for at least seven days, and own at least 50 MB of stored data.
-3. Return to **Invited friends**. Dosya checks qualification daily and displays a masked email plus a status such as pending, credited, held, blocked, expired, or revoked.
+2. Ask the friend to create their own account through that link, verify their email, keep the account for at least seven days, and own at least 50 MiB of stored data. The page currently says 50 MB; the enforced threshold is 50 MiB.
+3. Return to **Invited friends**. Dosya checks qualification daily and displays a masked email plus **Waiting for activity**, **Under review**, **Counted**, or **Not eligible**. Internal status names are not shown.
 4. Confirm the progress text **[count] of 5 friends counted** and **+[size] earned**.
 5. Open Billing and find **Referral bonus** in **Storage ledger**; it contributes to the bold total.
 
@@ -48,7 +48,7 @@ Unqualified referrals expire after 30 days. Same-network referrals can be blocke
 
 Each eligible friend adds exactly 5 GB until the five-reward ceiling is reached, and the Billing total includes the credited bonus.
 
-**Failed to load your referrals. Please try again.** means the summary request failed. A pending row before day seven or 50 MB is expected; held and blocked results require review rather than repeated invitations.
+**Failed to load your referrals. Please try again.** means the summary request failed. A **Waiting for activity** row before day seven or 50 MiB is expected. **Under review** means the referral awaits review; **Not eligible** does not disclose the private eligibility reason. Repeated invitations do not resolve either state.
 
 ## Related guides
 

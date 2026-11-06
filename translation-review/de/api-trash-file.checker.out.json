@@ -1,0 +1,45 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine Datei per API in den Papierkorb verschieben",
+    "summary": "Verschieben Sie eine Datei mit trash_only idempotent in den Papierkorb und prüfen Sie die Gelöscht-Liste. Wiederholen Sie keinen bloßen DELETE, der sonst alle Versionen endgültig löscht.",
+    "verification": "Am 2026-10-15 lokal anhand von ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧ geprüft. Keine Produktionsdaten gelöscht.",
+    "keyword0": "Datei per API in Papierkorb verschieben",
+    "keyword1": "REST-API-Änderungen absichern",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: nicht gelöschte Datei lesen, wiederherstellbar löschen, die sichere Antwort prüfen und dieselbe ID im Papierkorb finden.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Verschieben einer Datei in den Papierkorb.",
+    "body0": "Nutzen Sie ⟦KEEPTOKENE⟧ für wiederherstellbares Löschen in Automatisierungen. So lässt sich der Aufruf idempotent wiederholen. Ein bloßer DELETE hängt vom Zustand ab: Er verschiebt eine nicht gelöschte Datei in den Papierkorb, löscht eine bereits dort liegende Datei aber endgültig.",
+    "body2": "⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧Vier Schritte: nicht gelöschte Datei lesen, wiederherstellbar löschen, die sichere Antwort prüfen und dieselbe ID im Papierkorb finden. ⟦KEEPTOKENW⟧Screenshot in voller Größe öffnen⟦KEEPTOKENX⟧.⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧",
+    "body4": "## Vor dem Start",
+    "body6": "- Nutzen Sie einen API-Schlüssel mit Vollzugriff. Die Workspace-Rolle braucht ⟦KEEPTOKENF⟧ für Dateien des Anfragenden oder ⟦KEEPTOKENG⟧ für Dateien anderer Personen.\n- Notieren Sie Datei-ID, Name, Versionszahl und aktuellen Elternordner vor dem Löschen.\n- Gelöschte Elemente belegen bis zum endgültigen Löschen weiter Speicher. Endgültiges Löschen ist nicht rückgängig zu machen.",
+    "body8": "## Schritte",
+    "body10": "1. Lesen Sie die Zielmetadaten und prüfen Sie die ID im gewünschten Workspace. Stoppen Sie bei einer bereits gelöschten Datei, sofern der Auftrag diesen Zustand nicht ausdrücklich behandelt.\n2. Senden Sie ⟦KEEPTOKENH⟧ mit Bearer-Token. Lassen Sie ⟦KEEPTOKENI⟧ weg. Beide Flags dürfen nicht kombiniert werden.\n3. Akzeptieren Sie beim ersten Papierkorbverschieben ⟦KEEPTOKENJ⟧. Eine sichere Wiederholung kann ⟦KEEPTOKENK⟧ liefern.\n4. Fragen Sie ⟦KEEPTOKENL⟧ ab und finden Sie dieselbe ID. Das Fehlen in der normalen Liste reicht nicht als Beleg. Filter und Seiten können Elemente ebenfalls verbergen.\n5. Speichern Sie die Papierkorbantwort beim Auftrag. Senden Sie keinen zweiten bloßen DELETE als allgemeine Wiederholung. Der Server würde den Papierkorbzustand als Anlass zum endgültigen Löschen werten.\n6. Senden Sie ⟦KEEPTOKENM⟧ nur bei ausdrücklich genehmigtem endgültigem Entfernen. Prüfen Sie, ob die Datei aus der Gelöscht-Liste verschwunden ist. Diese Aktion und alle Versionen sind nicht wiederherstellbar.",
+    "body12": "⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine Datei per API in den Papierkorb verschieben“. ⟦KEEPTOKENAF⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAG⟧.⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Die sichere Anfrage verschiebt eine nicht gelöschte Datei in den Papierkorb. Wiederholung meldet ⟦KEEPTOKENN⟧ statt endgültigem Löschen. Die Speichernutzung sinkt erst nach separat angefordertem endgültigem Löschen.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Datei fehlt in der Gelöscht-Liste.** Prüfen Sie Seiten, Workspace und Antwortstatus vor einer Wiederholung.",
+    "body22": "**Anfrage liefert 403.** Prüfen Sie Vollzugriff, Berechtigung für eigene/fremde Dateien und Sperrregeln.",
+    "body24": "**Antwort auf bloßen DELETE verloren.** Prüfen Sie die normale und die Gelöscht-Liste, bevor Sie den Aufruf wiederholen. Wiederholen Sie ihn nur mit Absicherung, falls das Element bereits im Papierkorb liegen könnte.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Ordneraktionen verwenden](⟦KEEPTOKENAJ⟧)\n- [REST-API-Schnellstart](⟦KEEPTOKENAK⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body2": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body10": {
+      "term": "Interpreting trashed state as an instruction to purge is the bare-DELETE route contract, not an extra authorization grant. The same full API-key scope, ownership permission and lock requirements remain in Before you start. This is issuing/sending a DELETE request, not a support-chat rating Anliegen. This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg.",
+      "sourceAccuracy": "See api-trash-file.source-discrepancies.json: the source deleted=1 request omits required workspace_id. Preserve the exact request pending coordinated source/locales correction; German unpublished."
+    },
+    "body22": {
+      "term": "This is the permission for own versus other file uploads, not Workspace-Inhaberschaft. The explicit distinction between delete_own_files and delete_any_file remains."
+    }
+  }
+}

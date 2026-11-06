@@ -1,0 +1,137 @@
+{
+  "title": {
+    "text": "REST API yükleme oturumu oluşturun",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Doğru hedef, boyut, kapsam ve çok parçalı ayarlarla REST API yüklemesi başlatın. Bayt göndermeden önce dönen oturumu inceleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts ve src/pages/developer/api.astro üzerinden yerel inceleme yapıldı. Üretim durumu: yeni oturum talimatları canlı ortamda doğrulanmayı bekliyor.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API yükleme oturumu oluşturma",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST API yükleme oturumları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panelde çalışma alanı ve klasör seçilir. Yükleme başlatma alanları gönderilir. 201 oturumu kontrol edilir. Tek PUT veya 10 MiB çok parçalı aktarıma geçilir.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "REST API yükleme oturumu oluşturma başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Yükleme oturumunu yalnız hedef ve erişim bilgisi sınırları belli olduktan sonra oluşturun. REST temel adresi `https://api.dosya.dev/api` olur. İstekler `Authorization: Bearer dos_…` ile kimlik doğrular.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" alt=\"Dört panelde çalışma alanı ve klasör seçilir. Yükleme başlatma alanları gönderilir. 201 oturumu kontrol edilir. Tek PUT veya 10 MiB çok parçalı aktarıma geçilir.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde çalışma alanı ve klasör seçilir. Yükleme başlatma alanları gönderilir. 201 oturumu kontrol edilir. Tek PUT veya 10 MiB çok parçalı aktarıma geçilir. <a class=\"workflow-map-full\" href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-upload-session-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Gereksinimler",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**REST API** izni olan **Yalnızca yükleme** veya **Tam erişim** anahtar kullanın. Çalışma alanı bağı REST ile uyumludur. Kök klasör kısıtlaması uyumlu değildir. Klasöre bağlı anahtarlar yükleme yolu çalışmadan reddedilir.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body8": {
+    "text": "Normal REST yüklemesi mevcut çalışma alanı rolünde hem `upload_files` hem `access_upload` gerektirir. Yalnız SFTP ağ geçidi yükleme sayfası denetimini atlar. Ayrı `access_sftp` izni o protokolü yönetir. REST rol denetimlerinden biri geçmezse dosya.dev `You don't have upload permission in this workspace` veya `You don't have access to the upload page` döndürebilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Hedef çalışma alanını seçin. Dosya klasör altında olacaksa o klasörün `fld_…` kimliğini kaydedin.\n2. `workspace_id`, `file_name` ve bayt cinsinden `file_size` içeren JSON ile `POST /api/upload/init` gönderin. `folder_id` yalnız kök dışı hedef için eklenir.\n3. Biliyorsanız `mime_type` ekleyin. Varsayılanı `application/octet-stream` olur. `file_id` ve `expected_version` bilinçli sürüm değiştirme içindir. `force_multipart` Boolean olmalıdır.\n4. 201 yanıtında aynı çalışma alanını, temizlenmiş dosya adını, bildirilen boyutu, MIME türünü, uzantıyı, bölgeyi ve yeni `session_id` değerini kontrol edin.\n5. `resumable` okuyun. `null` ise `upload_url` adresine tek PUT gönderin. Nesneyse `part_upload_url`, `complete_url` ve `status_url` değerlerini kullanın.\n6. Oturum ayrıntılarını yerel aktarım durumuyla saklayın. Yalnız dönen hedef ve aktarım biçimi beklenen yüklemeyle eşleşince bayt göndermeye başlayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## İstek kuralları ve sınırlar",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Dosya adı doğrulamadan önce temizlenir. En fazla 255 karakter olabilir. Doğru sayısal `file_size` verin. Eksikse sıfır sayılır. Negatif değer reddedilir. Varsa `expected_version` negatif olmayan tam sayı olmalıdır. `force_multipart:true` sıfır bayttan büyük dosya gerektirir.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "50 MiB üzerindeki dosyalar otomatik olarak çok parçalı yüklenir. Daha küçük dosya `force_multipart:true` ile bu yolu seçebilir. Çok parçalı oturumlar 10 MiB parçalar kullanıp `total_parts` bildirir. Daha küçük normal oturumlar `resumable:null` döndürür.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body20": {
+    "text": "Başlatma; depolama kotası, anahtarın en büyük dosya boyutu, çalışma alanı uzantı ve boyut kuralları, üye depolaması, hedef klasör, kilitler ve eşzamanlılığı da denetler. Bu uç noktada ayrı `Idempotency-Key` üstbilgisi yoktur.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "API, HTTP 201 ile `ok:true`, benzersiz `session_id`, `upload_url`, normalleştirilmiş dosya bilgileri ve çok parçalı talimat nesnesi veya `resumable:null` döndürür. Yalnız oturumun varlığı dosyanın tamamlandığı anlamına gelmez.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "`workspace_id is required`, `file_name is required` ve `file_size must not be negative` bozuk girdiyi belirtir. `force_multipart must be a boolean` ve `force_multipart requires a file_size greater than 0` çok parçalı ayar hatalarını açıklar. Kök klasör belirten 403, anahtarın REST ile uyumsuz bu kısıtlama olmadan yeniden oluşturulmasını gerektirir.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"REST API yükleme oturumu oluşturma başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“REST API yükleme oturumu oluşturun” için başvuru: Get API Key ve View SDKs bağlantılarını gösteren dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "- [API ile yükleme](/developers/api-upload-file)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n",
+    "changed": false,
+    "why": ""
+  }
+}

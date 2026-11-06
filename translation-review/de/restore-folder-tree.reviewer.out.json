@@ -1,0 +1,49 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Gelöschten Ordnerbaum wiederherstellen",
+    "summary": "Stellen Sie einen gelöschten Ordnerbaum im ursprünglichen Ordner oder Workspace-Stamm wieder her. Prüfen Sie automatische Namenszusätze und alle Unterelemente.",
+    "verification": "Lokal anhand von apps/web/src/pages/files.tsx, apps/desktop/src/renderer/pages/FileBrowserPage.tsx, apps/api/src/pages/api/folders/[id]/index.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/lib/folder-trash.unit.test.ts und Ordner-Wiederherstellungstests geprüft. Produktionsverhalten bei dieser Dokumentationsänderung nicht getestet.",
+    "keyword0": "Gelöschten Ordnerbaum wiederherstellen",
+    "keyword1": "Papierkorb und Wiederherstellung",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "keyword4": "Dateiverwaltung",
+    "alt8": "dosya-Ordnerwiederherstellung: gelöschten Stammordner wählen, Ziel und Namen klären und verschachtelten Baum zurückbringen.",
+    "alt9": "dosya-Ansicht Gelöscht mit Wiederherstellen am Stamm eines Ordnerbaums.",
+    "body0": "Das Wiederherstellen eines gelöschten Stammordners bringt die Ordner und Dateien dieses Löschvorgangs zurück. dosya behält die verschachtelten Beziehungen bei und ermittelt dann den aktuellen Zielordner und Namen des Stammordners.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14.webp\" alt=\"dosya-Ordnerwiederherstellung: gelöschten Stammordner wählen, Ziel und Namen klären und verschachtelten Baum zurückbringen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Der ursprüngliche Unterbaum wird als Ganzes wiederhergestellt. Bei Bedarf wird er im Workspace-Stamm wiederhergestellt oder erhält einen Namenszusatz. <a class=\"workflow-map-full\" href=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/restore-folder-tree-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Öffnen Sie **Gelöscht** im Workspace des gelöschten Ordners. Der Papierkorb gilt pro Workspace.\n- Für die Wiederherstellung gelten die Löschberechtigungen: Für eigene Ordner brauchen Sie `delete_own_files`, für fremde `delete_any_file`.\n- Wählen Sie den gelöschten Stammordner, kein damit erfasstes Unterelement. Eine Unterordneranfrage meldet **This folder was deleted as part of another folder - restore that one instead**.\n- Endgültiges Löschen lässt sich nicht rückgängig machen. Fehlt der Stamm nach abgeschlossenem endgültigem Löschen unter Gelöscht, kann dieser Vorgang ihn nicht wiederherstellen.",
+    "body8": "## Schritte",
+    "body10": "1. Suchen Sie unter **Gelöscht** den gelöschten Stammordner. Wählen Sie **Wiederherstellen** im Menü oder in der Auswahlleiste.\n2. Warten Sie auf **Wiederhergestellt**. Die Webmeldung nennt den gewählten endgültigen Ordnernamen und weist darauf hin, falls der Ordner im Workspace-Stamm wiederhergestellt wurde.\n3. Öffnen Sie den ursprünglichen übergeordneten Ordner. Ist er aktiv, finden Sie den wiederhergestellten Stamm dort.\n4. Ist er gelöscht oder fehlt, suchen Sie im Workspace-Stamm.\n5. War der ursprüngliche Name bereits von einem aktiven Nachbarordner belegt, suchen Sie nach `name (2)`, `name (3)` und weiteren freien Zusätzen.\n6. Öffnen Sie den Stamm, prüfen Sie stichprobenartig Unterordner und Dateien und vergleichen Sie deren Anzahlen mit den erwarteten Werten.\n7. Erstellen Sie noch benötigte Freigaben neu. Beim Löschen widerrufene Links bleiben nach der Wiederherstellung widerrufen.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/deleted-items-2026-10-12.webp\"><img src=\"/screenshots/deleted-items-2026-10-12.webp\" alt=\"dosya-Ansicht Gelöscht mit Wiederherstellen am Stamm eines Ordnerbaums.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Wählen Sie den Stammeintrag dieses Löschvorgangs. Unterelemente lassen sich aus diesem Baum nicht unabhängig wiederherstellen. <a href=\"/screenshots/deleted-items-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Ordner und alle durch diesen gelöschten Stammordner markierten Datensätze kehren durch eine Wiederherstellung in aktive Ansichten zurück. Die Speicherbelegung steigt nicht, weil die Bytes im Papierkorb weiterhin mitgezählt wurden. Der Ausblendungsstatus und die verschachtelte Zuordnung bleiben erhalten. Nur der Stamm kann einen neuen Zielordner oder konfliktfreien Namen erhalten.",
+    "body18": "## Fehlerbehebung",
+    "body20": "- **You don’t have permission to restore this folder.** Nutzen Sie ein Konto, dessen Rolle die nötige Löschberechtigung für eigene oder fremde Elemente hat.\n- **Der Ordner liegt im Stamm.** Sein ursprünglicher Zielordner ist nicht aktiv. Die Webmeldung nennt den Workspace-Stamm. Stellen Sie den ursprünglichen Ordner wieder her oder erstellen Sie ihn neu und verschieben Sie dann den Ordner.\n- **Der Name ist anders.** Ein Nachbarordner belegte ihn. dosya sucht den ersten freien Zahlenzusatz bis `(99)`, danach bei Bedarf einen Zeitstempelzusatz.\n- **Eine WordPress-Sicherungssperre verweigert das Ziel.** Der ursprüngliche aktive Zielordner liegt unter einer Aufbewahrungssperre. Klären Sie den Sicherungszustand vor einem neuen Wiederherstellungsversuch.\n- **Erwartete Inhalte fehlen.** Zurück kommen genau die von diesem Stamm erfassten Dateien und Ordner. Früher separat gelöschte Elemente haben eigene Einträge unter Gelöscht und müssen separat wiederhergestellt werden.\n- **Der zweite Versuch meldet keinen Papierkorbordner.** Die erste Anfrage hat den Stamm bereits aktiviert. Laden Sie Dateien neu, statt erneut abzusenden.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Gelöschte Elemente wiederherstellen](/files/restore-deleted)\n- [Dateien endgültig löschen](/files/permanently-delete-files)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": " Update here is a documentation Änderung, not the desktop software noun Update."
+    },
+    "alt8": {
+      "term": " Trash is represented by the exact German Gelöscht view and the qualified gelöschter Stammordner; no competing trash-feature name is introduced."
+    },
+    "alt9": {
+      "term": " View is the Gelöscht interface Ansicht, not the Ansehen permission or share Aufruf."
+    },
+    "body0": {
+      "term": " Trash is represented by the exact German Gelöscht view and the qualified gelöschter Stammordner; no competing trash-feature name is introduced."
+    },
+    "body6": {
+      "term": " Recovery path means Rückweg, not a filesystem Pfad."
+    },
+    "body16": {
+      "term": " Hidden settings are described specifically as retained Verbergung, not a renamed Einstellungen page."
+    }
+  }
+}

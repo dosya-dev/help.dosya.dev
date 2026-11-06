@@ -1,0 +1,59 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Upload-only failure recovery control and retained scope; German preserves English pending coordinated correction.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Both local/archive and upload-only failures lead to Retry now on the status card, preserving the failed scope.",
+      "currentImplementation": "StatusCard uses Retry now/action retry only for failed backups without a completed local row. An upload-only failure marks the existing row and caution, then the card returns Back up now/action backup. ListAssembler preserves retry_scope only for action retry, and backups.js opens the normal scope chooser for action backup. The universal retry/scope claim must distinguish these paths.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php",
+          "lines": [
+            61,
+            67
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php",
+          "lines": [
+            98,
+            104
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php",
+          "lines": [
+            158,
+            166
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/StatusCard.php",
+          "lines": [
+            195,
+            201
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ListAssembler.php",
+          "lines": [
+            76,
+            78
+          ]
+        },
+        {
+          "file": "apps/wordpress/assets/js/backups.js",
+          "lines": [
+            376,
+            388
+          ]
+        }
+      ],
+      "resolution": "Correct English and affected locales together: failed-before-local completion may use Retry now; upload-only failures use the current Back up now workflow and explicitly selected scope. No German-only behavioral correction."
+    }
+  ]
+}

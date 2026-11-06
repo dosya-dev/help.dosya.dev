@@ -1,0 +1,69 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve problemas de conexión o transferencia SFTP con dosya",
+    "summary": "Resuelve fallos SFTP: clave del servidor SSH, contraseña, restricciones, rol, ruta, cierre de subida, tamaño, cuota, límite de solicitudes y transferencias cortadas.",
+    "verification": "Código revisado el 2026-10-14: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}. No se verificaron la huella SSH de producción ni una sesión SFTP real. Corrección puntual contrastada el 2026-10-23 con {keep00011}, {keep00012}, {keep00013}, {keep00014} y {keep00015}. Se distinguieron los TTL de caché SFTP de la propagación de cachés de autorización API. Se matizaron el retraso configurable de listados y la sustitución de versiones donde correspondía. La fecha de revisión completa y las capturas conservan su alcance original. No se actuó en producción.",
+    "keyword0": "fallo de autenticación SFTP de dosya",
+    "keyword1": "permiso denegado en SFTP",
+    "keyword2": "fallo de cierre SFTP",
+    "keyword3": "cambio de clave del servidor SFTP",
+    "alt7": "Recuperación SFTP: verificación del servidor SSH y contraseña, listado del espacio de trabajo, transferencia de prueba, respuesta CLOSE y comprobación del archivo en la nube.",
+    "alt8": "Diálogo de restricciones de claves de API: permiso SFTP, espacio de trabajo fijado, ámbito, caducidad y restricciones de carpeta o IP incompatibles.",
+    "body0": "Identifica si falla antes de autenticar, al listar un espacio de trabajo, durante la transferencia de bytes o al cerrar el archivo en el servidor. dosya confirma la subida SFTP en {keep00057}. Que la barra del cliente llegue al 100 % no prueba que se haya aceptado el archivo en la nube.",
+    "body2": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}{keep00041}Un listado prueba el inicio de sesión y el acceso a la ruta. La muestra subida solo está completa si CLOSE se acepta y sus bytes descargados de la nube coinciden. {keep00042}Abrir captura a tamaño completo{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Pasos",
+    "body6": "| Ajuste | Valor de dosya |\n| --- | --- |\n| Protocolo | SFTP / SSH File Transfer Protocol |\n| Servidor | {keep00016} |\n| Puerto | {keep00017} |\n| Usuario | Correo de la cuenta del propietario de la clave de API, con las mismas mayúsculas |\n| Autenticación | Contraseña |\n| Contraseña | Clave de API {keep00018} completa |\n| Directorio inicial | {keep00019} |",
+    "body8": "La pasarela no acepta la contraseña de cuenta de dosya, tokens OAuth/MCP, claves públicas SSH, FTP ni FTPS. No ofrece un intérprete de comandos interactivo. En OpenSSH, {keep00020} en mayúscula elige el puerto. {keep00021} en minúscula tiene otro significado.",
+    "body10": "Crea una clave exclusiva en {keep00058}. Debe permitir **SFTP**, fijarse a un espacio de trabajo accesible si está restringida y usar {keep00065} para listar/descargar o {keep00059} para escribir. Una clave {keep00060} no puede listar, algo necesario para casi todos los clientes SFTP. La pasarela rechaza claves ancladas a carpetas y restricciones de IP permitidas. Fija un espacio de trabajo. Siguen aplicándose la caducidad, el horario y las restricciones de uso explícitas.",
+    "body12": "## Comprueba la identidad del servidor aparte de la contraseña",
+    "body14": "En la primera conexión, compara el nombre del servidor, el puerto, el tipo de clave y la huella con un valor fiable obtenido de soporte de dosya o tu administrador por otro canal. Esta guía no publica una huella de producción certificada.",
+    "body16": "Si el cliente muestra **REMOTE HOST IDENTIFICATION HAS CHANGED!**, detente. Confirma un cambio legítimo de clave antes de modificar {keep00022}. Sustituir la clave de API no corrige una clave del servidor distinta. Desactivar su comprobación elimina la protección del aviso.",
+    "body18": "## Corrige fallos de autenticación",
+    "body20": "Revisa el correo exacto, la clave completa, el protocolo SFTP, el espacio de trabajo fijado y la caducidad. Cinco contraseñas incorrectas desde una misma dirección de origen durante el periodo de seguimiento pueden bloquearla 15 minutos. Deja de probar al azar, corrige la credencial y espera a que caduque el bloqueo antes de reintentar una vez.",
+    "body22": "Por defecto, el servidor cierra a los 30 segundos una conexión sin autenticar. Un fallo temporal de verificación API no cuenta como contraseña errónea. Anota la hora del cliente y reintenta una vez antes de sustituir una clave que sabes que funciona.",
+    "body24": "Las cachés SFTP de acceso correcto y de permisos del rol duran hasta 60 segundos cada una. La autorización API tiene cachés propias. Ese plazo no garantiza una revocación total. Tras revocar una clave o cambiar un rol, espera a que se propague la invalidación y verifica el rechazo con una conexión nueva y una operación inocua. Un canal abierto no prueba que una operación posterior pueda confirmarse.",
+    "body26": "## Interpreta mensajes de rutas y permisos",
+    "body28": "- {keep00061} indica que al rol activo le falta {keep00023}. Pide a un propietario/administrador que cambie ese rol.\n- **access to that workspace is not permitted for this credential** (estado 3): pertenencia, espacio fijado o rol no permiten esa ruta.\n- **no such file or directory** (estado 2): nombre mal escrito o recurso oculto para esa credencial. Vuelve a {keep00024} y usa un nombre o slug de espacio de trabajo devuelto allí.\n- **the parent directory does not exist or is not writable by this credential**: necesitas un destino existente y permiso de creación/subida.\n- **this server supports open for reading or writing, not append or read-write**: el cliente eligió un modo de añadir/reanudar no admitido.",
+    "body30": "La raíz lista espacios de trabajo permitidos. No tiene la colección WebDAV {keep00062}. No puedes crear espacios por SFTP. {keep00025} y {keep00026} se aceptan sin cambiar permisos de dosya. No se admiten enlaces simbólicos.",
+    "body32": "## Diagnostica la finalización de la subida",
+    "body34": "El máximo desplegado actual es **352 MiB (369.098.752 bytes)** por subida SFTP. Un despliegue puede anunciar un valor menor. La política de archivos del espacio de trabajo, el almacenamiento disponible y los límites de clave o rol pueden rechazar archivos más pequeños.",
+    "body36": "| Resultado | Acción |\n| --- | --- |\n| **write past the 352 MB per-file limit** (u otro valor mostrado) | Usa un método de subida de dosya adecuado para el archivo completo. Cambiar el desplazamiento de escritura no elude el máximo. |\n| **close failed: API 403 …** | Lee el motivo adjunto de permiso/política. Que WRITE funcione no confirma el guardado en la nube. |\n| **close failed: API 429 (rate limited - back off and retry) …** | Detén transferencias paralelas, espera y reintenta el archivo entero cuando quede cuota o un hueco disponible. |\n| **access to this workspace was revoked while the upload was in flight** | Recupera una pertenencia/rol autorizados o elige otro destino permitido. No reanudes el identificador parcial. |\n| {keep00027} genérico | Guarda la operación y el mensaje acotado del servidor. API 403 equivale a permiso denegado, 404 a archivo inexistente y otros fallos a estado 4. |",
+    "body38": "La subida se almacena temporalmente en la sesión SFTP y se guarda al cerrar. Una subida vacía no crea ningún archivo. Si se interrumpe, no hay reanudación persistente en el servidor. Evita {keep00063}, **Append**, {keep00028} y {keep00029}. Reinicia desde cero, mejor con un nombre nuevo de prueba: reabrir no carga los bytes anteriores.",
+    "body40": "Sustituir una ruta existente puede añadir una versión de archivo y cambiar los bytes actuales. {keep00030} y eliminar carpetas llevan contenido apto a la papelera y revocan enlaces para compartir asociados. La retención es de siete días para propietarios con plan gratuito y 30 para otros planes. Vaciarla definitivamente es irreversible.",
+    "body42": "## Resultado esperado",
+    "body44": "1. Conecta y ejecuta {keep00031} y {keep00032} en {keep00033}.\n2. Entra en el espacio de trabajo con el nombre devuelto y lista una carpeta existente.\n3. Descarga un archivo conocido e inocuo y compara sus bytes en local.\n4. Si tienes permiso, sube una muestra no vacía de nombre único y espera el resultado final del cierre.\n5. Actualiza {keep00064} en dosya, compara el nombre y el tamaño y descarga la copia en la nube para comprobar su SHA-256.",
+    "body46": "Los cambios hechos por otro protocolo pueden tardar en aparecer hasta que caduque la caché de directorios configurada: 10 segundos por defecto. Espera el intervalo aplicable y vuelve a listar antes de avisar de datos desactualizados.",
+    "body48": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}Revisa la clave exacta usada como contraseña SFTP. Aunque sea válida, puede rechazarse por su ámbito o sus restricciones de alcance. {keep00051}Abrir captura a tamaño completo{keep00052}.{keep00053}{keep00054}",
+    "body50": "Facilita a soporte estos datos: cliente/versión, servidor y puerto, operación, espacio de trabajo/ruta sin nombres privados, estado/mensaje, tamaño del archivo, fecha con hora y zona horaria, y si falló el inicio de sesión, WRITE o CLOSE. Nunca adjuntes la clave de API, contenido del campo de contraseña ni bytes privados.",
+    "body52": "## Guías relacionadas",
+    "body54": "- [Conecta SFTP]({keep00055})\n- [Revoca una clave]({keep00056})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed indica revisión de código, no origen de importación. Fechas de evidencia y alcance separados de actividad real."
+    },
+    "body30": {
+      "free": "All es el nombre fijo de la colección WebDAV, no el filtro Todos del catálogo web. CLOSE es operación SFTP y Resume/Append son controles externos sin catálogo."
+    },
+    "body40": {
+      "term": "Trash retention es retención de archivos, fuera de retention (backup) del catálogo WordPress."
+    },
+    "alt8": {
+      "term": "Workspace pin significa fijar la clave a un espacio de trabajo; no es pin (group item), cuyo término acceso solo rige grupos personales."
+    },
+    "body20": {
+      "term": "Workspace pin significa fijar la clave a un espacio de trabajo; no es pin (group item), cuyo término acceso solo rige grupos personales."
+    },
+    "body28": {
+      "term": "Workspace pin significa fijar la clave a un espacio de trabajo; no es pin (group item), cuyo término acceso solo rige grupos personales."
+    },
+    "body34": {
+      "decimal": "369.098.752 es el entero 369098752 con separador de miles español; no una cifra decimal. La unidad MiB y 352 se conservan."
+    },
+    "body44": {
+      "term": "Sube es la forma imperativa tú de subir, la acción del glosario; no se sustituye por un sustantivo en la instrucción."
+    }
+  }
+}

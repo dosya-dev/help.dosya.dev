@@ -1,0 +1,35 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Group-level All but newest adds older rows without clearing an existing newest selection; page-level control replaces selection.",
+  "affectedArticles": [
+    "duplicates-select-all-but-newest",
+    "review-duplicates",
+    "duplicates-delete-selected"
+  ],
+  "entries": [
+    {
+      "keys": [
+        "body0",
+        "body8",
+        "body18"
+      ],
+      "sourceClaim": "The shortcut leaves the first/newest row unchecked in each scoped group, including the group-level action.",
+      "currentImplementation": "The page-level button replaces the selected set with allButNewest(groups), excluding every first row. The per-group button copies the existing selected set and only adds g.files.slice(1); it does not delete g.files[0].id. A previously checked newest copy stays checked after that per-group action. The all-copies warning still applies.",
+      "evidence": [
+        {
+          "file": "apps/web/src/pages/duplicates.tsx",
+          "symbols": [
+            "setSelected(new Set(allButNewest(groups)))",
+            "for (const f of g.files.slice(1)) next.add(f.id)"
+          ]
+        },
+        {
+          "file": "apps/web/src/lib/duplicates.ts",
+          "symbol": "allButNewest"
+        }
+      ],
+      "resolution": "Qualify English and affected locales: page-level action replaces selection, group-level action adds older copies and requires checking/removing a prior newest selection manually. Preserve the warning and independent manual control. German remains unpublished."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Remplacer une clé API d’automatisation",
+    "summary": "Remplacez l’identifiant d’une automatisation sans interruption, testez le nouveau secret et révoquez l’ancienne clé pour que les requêtes suivantes utilisent l’accès voulu.",
+    "verification": "Code source examiné localement le 14/10/2026 dans apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/pages/api/me/api-keys/index.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/api-key-limits.ts. Le comportement de « Remplacer une clé API d’automatisation » n’a pas été testé en production. Révision en attente de publication. Correction vérifiée localement le 22/10/2026 dans apps/web/src/lib/api-keys.ts (emptyDraft et draftFromKey), apps/web/src/lib/api-keys.test.ts, apps/web/src/pages/profile/api.tsx et apps/web/src/pages/profile/shared.tsx. Navigation par Profil, limites dupliquées vides et valeur N’expire jamais confirmées. L’image historique du processus a été examinée visuellement ; ses limites sont décrites ci-dessous. Aucune requête en production.",
+    "keyword0": "rotation de clé API d’automatisation",
+    "keyword1": "automatisation Zapier et n8n",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration de stockage cloud",
+    "alt7": "Ancien schéma de rotation en quatre étapes : entrée Settings et limites supposées copiées. Utilisez désormais Profil → Clés API. Dupliquer les paramètres laisse les limites d’usage vides et l’expiration sur N’expire jamais.",
+    "body0": "Remplacez une clé API en gardant l’ancienne et la nouvelle actives juste le temps du test. Les clés dosya ne sont pas modifiables. Le secret `dos_…` complet n’est affiché qu’une fois : enregistrez-le directement dans le champ chiffré d’identifiant de l’automatisation.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14.webp\" alt=\"Ancien schéma de rotation en quatre étapes : entrée Settings et limites supposées copiées. Utilisez désormais Profil → Clés API. Dupliquer les paramètres laisse les limites d’usage vides et l’expiration sur N’expire jamais.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Cet ancien schéma utilise Settings et suppose les limites d’usage copiées. Suivez les étapes actuelles : ouvrez **Profil → Clés API**, puis rétablissez explicitement les limites et l’expiration après **Dupliquer les paramètres**. La dernière étape révoque toujours l’ancienne clé et vérifie le remplacement. <a class=\"workflow-map-full\" href=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/automation-rotate-api-key-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Étapes",
+    "body6": "1. Ouvrez **Profil → Clés API**, développez la clé de l’automatisation et notez **Autorisation**, **Protocoles**, **Périmètre d’accès**, l’expiration, les IP autorisées et les horaires.\n2. Choisissez **Dupliquer les paramètres** et donnez un nom distinct au remplacement. Vérifiez les droits, protocoles, périmètre, plages IP et horaires préremplis. Les limites d’usage sont vides et l’expiration est initialement réglée sur **N’expire jamais**. Ressaisissez les valeurs voulues avant de créer la clé. Réduisez l’accès si l’automatisation nécessite moins de droits.\n3. Copiez la nouvelle clé dans la boîte **La clé … est prête** avant de fermer. dosya ne pourra plus révéler ce secret.\n4. Remplacez l’identifiant dans Zapier, n8n ou le système appelant. Lancez une lecture ou importation conforme à la portée de la clé et confirmez sa réussite.\n5. Revenez à la liste et comparez **Dernière utilisation**. Confirmez que la nouvelle clé a bien été utilisée pour le test, sans résultat en cache.\n6. Développez l’ancienne ligne, choisissez **Révoquer**, confirmez la suppression irréversible et relancez la même automatisation pour prouver que seule la nouvelle clé fonctionne.",
+    "body8": "Une clé révoquée est refusée dès que son entrée de cache est effacée. L’interface confirme **Clé révoquée** et indique que tout outil l’utilisant encore sera refusé. Un compte gratuit peut avoir 3 clés, et tout compte est plafonné à 20. Révoquez donc une clé inutilisée si la création signale ce plafond. Révoquer une clé `wp_site` déconnecte aussi le site WordPress : remplacez ces identifiants via le processus de connexion du site.",
+    "body10": "## Résultat attendu",
+    "body12": "La nouvelle ligne porte les restrictions voulues et l’automatisation de production réussit avec son nouveau secret. Les requêtes utilisant l’ancienne clé reçoivent un refus d’authentification. Gardez le secret dans le stockage d’identifiants de l’automatisation, pas dans une note de tâche ni un journal d’exécution.",
+    "body14": "## Guides associés",
+    "body16": "- [Connecter Zapier](/integrations/zapier)\n- [Connecter n8n](/integrations/n8n-connect)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "free": "Settings est le libellé anglais visible dans l’image historique, conservé pour expliquer son écart avec le parcours actuel Profil → Clés API.",
+      "term": "Duplicate settings est le libellé Dupliquer les paramètres du catalogue, pas un doublon de fichier."
+    },
+    "body2": {
+      "free": "Settings est le libellé anglais de l’image historique, précisément signalé comme ancien.",
+      "term": "Settings désigne le libellé anglais de l’image historique, conservé pour expliquer pourquoi il ne correspond pas au parcours actuel."
+    },
+    "body6": {
+      "free": "Le titre profile.heading.createddraftnameIsReady est La clé {createdDraftName} est prête. Les points de suspension représentent le nom de clé dynamique."
+    }
+  }
+}

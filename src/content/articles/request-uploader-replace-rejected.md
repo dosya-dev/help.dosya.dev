@@ -2,14 +2,14 @@
 {
   "articleId": "hc-request-uploader-replace-rejected",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Replace a rejected file-request item",
-  "summary": "Remove a preflight-rejected request item, stage a compliant replacement, and retry transfer failures without resending files already received.",
+  "summary": "Remove a preflight-rejected request item, add a compliant replacement that uploads automatically, and retry failures without resending received files.",
   "category": "sharing",
   "articleSlug": "request-uploader-replace-rejected",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token]/multipart/init.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/part/[partNumber].ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts.",
+  "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token]/multipart/init.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/part/[partNumber].ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts. Narrow automatic-upload correction source-checked on 2026-10-22 against src/pages/upload-request/[token].astro (addFiles, start, render, cancellation and receipt paths), apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts and focused public-request tests. Accepted additions start automatically, active rows show percentage/bytes, cancellation removes active rows and Cancel all drops waiting rows. Historical staging/ready captures and workflow maps were visually inspected; obsolete references were removed, and retained images describe only the matching inspected state. The full-article lastReviewed date is unchanged. No production request or upload was made.",
   "related": [
     "hc-request-upload",
     "hc-request-troubleshoot"
@@ -31,18 +31,16 @@ A rejected row was never uploaded. Read its exact reason, remove it, and add a c
 1. Read the red text beneath the item. Preflight messages include **This file is empty**, **There is no slot left on this request**, missing or disallowed extension text, and the exact per-file size comparison.
 2. If the row is rejected before upload, use its remove icon. Rejected items consume no request slot and send no bytes, so removing one does not delete anything from Dosya.
 3. Prepare a replacement that fixes the named cause: add an accepted extension, export nonempty content, reduce the individual size, or ask the sender to raise a full request’s limit.
-4. Add the replacement with the file picker, folder picker, drag and drop, paste, or the mobile photo/camera controls. Confirm its row no longer shows **cannot be sent**.
-5. Choose **Upload 1 file** or the current queue count. Previously completed files live above the dated divider and are not put back into the active queue.
-6. For a row marked failed after transfer began, choose **Retry** instead. Large-file retries reuse the resumable session and safely resend its 10 MiB parts; the server treats repeated part numbers idempotently. Discard aborts the session and releases its reserved slot.
-
-<figure class="help-screenshot"><a href="/screenshots/request-upload-ready-2026-10-12.webp"><img src="/screenshots/request-upload-ready-2026-10-12.webp" alt="Public request page with ready and rejected files listed together before submission." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>The ledger keeps rejected items visibly separate from uploadable rows, so replace only the row whose message identifies the failed rule. <a href="/screenshots/request-upload-ready-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
+4. Check the replacement before adding it with the file picker, folder picker, drag and drop, paste or the mobile photo/camera controls. An accepted replacement starts uploading automatically. There is no separate Upload button. Confirm its row no longer shows **cannot be sent**, then watch its progress.
+5. Wait for the replacement’s successful checkmark and receipt. Previously completed files remain above the dated divider and are not put back into the active queue.
+6. For a row marked failed after transfer began, check the receipt and returning prior submissions before choosing **Retry** when the outcome is uncertain. On the same loaded page, large-file retries reuse the session but reattempt every 10 MiB part from part 1. The server acknowledges already recorded part numbers without another object-store upload. **Discard _filename_** attempts to abort the session and release its slot; neither a local removal nor an abort response guarantees immediate slot recovery. See the upload guide for completed-session and expired-access cases.
 
 ## Expected result
 
 The invalid local item never leaves the browser, the corrected replacement uploads once, and earlier successful files remain in the received ledger.
 
 A 403 pauses remaining rows and opens **Your access timed out**; re-enter the request password to continue.
-A connection failure can show **The connection dropped. Nothing was saved.** on a small-file request.
+A connection failure can show **The connection dropped. Nothing was saved.** on a small-file request. That client message is not proof that the server stored nothing before losing its response. Check returning submissions and ask the sender to verify the destination before an ambiguous retry.
 
 ## Related guides
 

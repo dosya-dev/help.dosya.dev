@@ -1,0 +1,58 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen Ordner zu Favoriten hinzufügen",
+    "summary": "Erstellen Sie eine Ordnerverknüpfung über Dosyas REST-API: Aktuelle Web- und Mobilclients bieten Dateifavoriten, aber keine Schaltfläche für Ordnerfavoriten.",
+    "verification": "Am 2026-10-14 im lokalen Quellcode geprüft: apps/api/src/pages/api/favourites.ts, apps/api/src/pages/api/favourites.unit.test.ts, apps/api/src/lib/access/rest-scope.ts, apps/web/src/components/files-sidebar.tsx, apps/web/src/pages/files.tsx, apps/mobile/src/files/FolderActionsSheet.tsx, apps/mobile/src/files/api.ts und apps/mobile/app/favourites.tsx. Keine schreibende Produktiv-API-Anfrage gesendet.",
+    "keyword0": "Ordner favorisieren",
+    "keyword1": "Favoriten und Gruppen",
+    "keyword2": "Dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "keyword4": "Dateiverwaltung",
+    "alt8": "Ordnerfavorit per REST: Workspace- und Ordner-IDs führen zum persönlichen Verweis, geprüft in mobiler Liste oder API-Antwort.",
+    "alt9": "Organisationsfunktionen mit der verfügbaren Alternative Add to group für Ordner ohne grafische Favoritenfunktion.",
+    "body0": "Das aktuelle Datenmodell unterstützt persönliche Ordnerfavoriten. Die geprüften Web- und Mobil-Dateimenüs bieten für Ordner aber kein **Zu Favoriten hinzufügen**. Für eine rein grafische Bedienung nutzen Sie eine persönliche Gruppe. Erfahrene Mitglieder können den Ordnerverweis per REST-API erstellen.",
+    "body2": "Ein Ordnerfavorit verweist auf den vorhandenen Ordner. Er kopiert keine Inhalte, ändert keinen übergeordneten Ordner, belegt keinen zusätzlichen Speicher und erteilt niemandem Zugriff.",
+    "body4": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/favourite-folder-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" alt=\"Ordnerfavorit per REST: Workspace- und Ordner-IDs führen zum persönlichen Verweis, geprüft in mobiler Liste oder API-Antwort.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Erstellen Sie mit vollen, an den Workspace gebundenen API-Zugangsdaten einen Ordnerverweis und lesen Sie ihn zurück, ohne den Ordnerbaum zu ändern. <a class=\"workflow-map-full\" href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body6": "## Bevor Sie beginnen",
+    "body8": "- Bevorzugen Sie **Gruppe hinzufügen** für eine Verknüpfung rein im Client. Ordner-Aktionsmenüs im Browser und in der mobilen App unterstützen Gruppen.\n- Ermitteln Sie für POST die Workspace-ID und die ID eines nicht gelöschten Ordners. Nutzen Sie einen Bearer-API-Schlüssel mit `full`-Berechtigungsumfang, API-Zugriff und Bindung an denselben Workspace. `read`, `upload`, `clipper` oder `wp_site` erlauben dieses POST nicht.\n- Der Schlüsselinhaber muss ein unbeschränktes Workspace-Mitglied sein. POST prüft Mitgliedschaft, Zielsichtbarkeit und übergeordnete vollständige Sperren, aber nicht die Dateiseiten-Berechtigung der Rolle.\n- Lesen ist strenger: GET `/api/favourites` verweigert beschränkten Mitgliedern den Zugriff und verlangt Dateiseiten-Zugriff, bevor es sichtbare, entsperrte Zeilen liefert.\n- Speichern Sie keine Zugangsdaten im Terminalverlauf, in Screenshots oder Supportnachrichten.",
+    "body10": "## Schritte",
+    "body12": "1. Legen Sie das Geheimnis in einer geschützten Umgebungsvariablen ab und senden Sie die Anfrage mit Ihren tatsächlichen IDs:",
+    "body14": "       curl --fail-with-body --request POST \"https://api.dosya.dev/api/favourites\" \\\n         -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n         -H \"Content-Type: application/json\" \\\n         --data '{\"workspace_id\":\"ws_...\",\"folder_id\":\"fld_...\"}'",
+    "body16": "2. Erstmaliges erfolgreiches Hinzufügen liefert HTTP 201 mit einem Objekt mit ok: true und der neuen Favoritenzeilen-ID.\n3. Prüfen Sie mit GET /api/favourites?workspace_id=ws_.... Hat die Rolle Dateiseiten-Zugriff, steht das Objekt im folders-Array mit echtem folder_id, folder_name, übergeordneter ID und Erstellungszeit.\n4. Mobil kann **Einstellungen → Favoriten** diese API-Ordnerzeilen anzeigen. Die Browser-Seitenleiste liest derzeit nur das files-Array der Antwort und zeigt den Ordner daher nicht.\n5. Öffnen Sie den Ordner mobil oder über seinen normalen Dateipfad und prüfen Sie die ursprüngliche Pfadnavigation und die Inhalte.",
+    "body18": "Ein zweites POST für dasselbe Konto und denselben Ordner meldet HTTP 409 mit „Already in favourites.“ Ein unbekanntes oder verborgenes Ziel meldet „Folder not found.“ Eine übergeordnete vollständige Sperre ergibt „folder_locked“; an einen anderen Workspace gebundene API-Zugangsdaten erhalten „This API key is pinned to a different workspace.“",
+    "body20": "<figure class=\"help-screenshot\"><a href=\"/screenshots/organize-create-group-2026-10-12.webp\"><img src=\"/screenshots/organize-create-group-2026-10-12.webp\" alt=\"Organisationsfunktionen mit der verfügbaren Alternative Add to group für Ordner ohne grafische Favoritenfunktion.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Für die tägliche Navigation stellt eine persönliche Gruppe die Ordnerverknüpfung in aktuellen grafischen Clients bereit. <a href=\"/screenshots/organize-create-group-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body22": "## Erwartetes Ergebnis",
+    "body24": "Der Server speichert einen persönlichen Favoriteneintrag für den Ordner. Der Originalordner behält Speicherort, Inhalt und Berechtigungen. Wer die GET-Prüfung auf Mitgliedschaft und Dateizugriff besteht, kann den Eintrag lesen; mobil lässt sich die gelieferte Zeile anzeigen, in der aktuellen Browser-Seitenleiste nicht.",
+    "body26": "Entfernen ist umkehrbar und betrifft nur den Verweis: DELETE /api/favourites mit demselben workspace_id und folder_id; bei Bedarf stellt erneutes POST ihn wieder her.",
+    "body28": "## Fehlerbehebung",
+    "body30": "**Unter Dateien fehlt ein Ordnerstern.** Das ist das aktuelle erwartete Clientverhalten. Nutzen Sie **Gruppe hinzufügen** oder die REST-Anfrage oben.",
+    "body32": "**POST wird vor Erreichen des Ordners abgelehnt.** Prüfen Sie `full`-Umfang und API-Zugriff des Bearer-Schlüssels. REST-Operationen außer GET erfordern standardmäßig vollen Umfang, sofern keine engere Routenausnahme gilt; Favoriten-POST hat keine.",
+    "body34": "**GET meldet „Not a member“ oder verweigert Dateizugriff.** Prüfen Sie Workspace-ID, Schlüsselbindung, aktive Mitgliedschaft ohne Ordnerbeschränkung und Dateiseiten-Berechtigung der Rolle. Diese GET-Regeln machen einen erfolgreichen POST-Verweis nicht rückwirkend ungültig.",
+    "body36": "**Die Anfrage meldet ein Duplikat.** Wiederholen Sie sie nicht. Lesen Sie den vorhandenen Favoriteneintrag: Der Server erlaubt nur einen Verweis je Mitglied und Ordner.",
+    "body38": "## Verwandte Anleitungen",
+    "body40": "- [Dateien organisieren](/files/organize-files)\n- [Dateien suchen](/files/search-files)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "free": "Internes ISO-Prüfdatum unverändert."
+    },
+    "body14": {
+      "free": "Entire indented curl command manually protected as keep00043 per root authorization: immutable shell syntax and nested URL token preserved exactly; no source syntax corrections.",
+      "identical": "Immutable indented curl code deliberately identical to English; exact command roundtrip verified including URL, shell variable, headers, JSON, indentation and source syntax."
+    },
+    "alt9": {
+      "term": "Add to group ist die unveränderte englische Screenshot-Kontrolle; kein übersetztes Label behauptet."
+    },
+    "body18": {
+      "term": "Vollständige Sperre beschreibt den gesperrten Zustand. Raw API messages Already in favourites, Folder not found, folder_locked and pinned-workspace refusal remain English with original source quotation punctuation. API-Zugangsdaten benennt den gebundenen API-Schlüssel, nicht den rclone-Token."
+    },
+    "body24": {
+      "term": "Originalordner meint das bestehende Objekt, keine Import-Quelle."
+    },
+    "body26": {
+      "term": "DELETE /api/favourites und folder_id sind unveränderte REST-Syntax/Bezeichner; Entfernen ist nur das Löschen des persönlichen Verweises."
+    }
+  }
+}

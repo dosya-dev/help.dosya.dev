@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Büyük S3 aktarımını güvenle doğrulayın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Büyük nesneyi çok parçalı yükleyin, parça ve erişim bilgisi sınırlarına uyun; yüklemeyi tamamlayın veya iptal edip kayıtlı boyutu ve ETag’i doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "“Büyük S3 aktarımını güvenle doğrulayın”, 2026-10-14 tarihinde yayımlanmış uygulamayla yerelde incelendi: `apps/api/src/lib/s3/operations/create-multipart.ts`, `apps/api/src/lib/s3/operations/upload-part.ts`, `apps/api/src/lib/s3/operations/complete-multipart.ts`, `packages/prod-smoke/src/rclone-config.ts`. Üretim arayüzü `apps/web/src/router.tsx` ve ilgili API işleyicileriyle yönlendirilir; yayımlanmamış davranış anlatılmaz. Eşik birimi düzeltmesi, 2026-10-22 tarihinde apps/api/src/lib/s3/operations/upload-part.ts üzerinden dar kapsamda doğrulandı: MAX_BUFFERED_PART_BYTES, 50 * 1024 * 1024 bayttır; dolayısıyla belleğe alma eşiği 50 MiB’dir. Tam makale inceleme tarihi ve mevcut görseller asıl kapsamını korur. Uzak aktarım yapılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "büyük S3 aktarımını doğrulama",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "S3 uyumlu bağlantı güvenilirliği ayrıntıları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardımı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama entegrasyonu",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Büyük S3 aktarımı haritası: rclone profilinde çok parçalı yükleme eşiğini 64Mi yaparak denenmiş yolu zorlayın. Parçaları 1–10.000 aralığında, her birini en fazla 5 GiB tutun. Tüm ETag’ler varsa tamamlayın, yoksa iptal edin. HEAD ile boyutu kaynakla karşılaştırıp ETag’i doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Büyük S3 aktarımını doğrulama örneği: dosya.dev S3 uyumlu erişim genel görünümü.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Büyük S3 nesneleri çok parçalı yüklenmelidir. Denenmiş dosya.dev rclone ayarı `64Mi` eşiğinde geçiş yapar; ağ geçidi 1–10.000 parça numarası kabul eder ve her parçayı 5 GiB ile sınırlar.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14.webp\" alt=\"Büyük S3 aktarımı haritası: rclone profilinde çok parçalı yükleme eşiğini 64Mi yaparak denenmiş yolu zorlayın. Parçaları 1–10.000 aralığında, her birini en fazla 5 GiB tutun. Tüm ETag’ler varsa tamamlayın, yoksa iptal edin. HEAD ile boyutu kaynakla karşılaştırıp ETag’i doğrulayın.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Büyük S3 aktarımını doğrulama akışı: rclone profilinde eşiği 64Mi yaparak denenmiş çok parçalı yolu kullanın. Parça numaralarını 1–10.000 arasında ve her parçayı en fazla 5 GiB tutun. Yalnızca her parçanın ETag’i varsa tamamlayın; yoksa yüklemeyi iptal edin. Tamamlanan nesneyi HEAD ile inceleyin, kaynak bayt sayısını ve ETag’i doğrulayın. <a class=\"workflow-map-full\" href=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-verify-large-transfer-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Kaynağın bayt boyutunu, hedef kova ve anahtarı, istemcinin çok parçalı yükleme ayarlarını kaydedin. Tamamlanana kadar yeterli depolama alanı tutun. Erişim bilgisi ve rol dosya boyutu sınırları, ağ geçidi toplam boyutu görebildiğinde değerlendirilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "50 MiB’ye kadar parçalar belleğe alınır ve depolamaya yazılırken yeniden denenir. Büyük parçalar doğrudan akıtılır; aynı istekte tüketilmiş gövdeleri yeniden gönderilemez. İstemci hatalı parça numarasını yeniden denemelidir. Kaydedilen parçalar silinsin ve ayrılan eşzamanlı aktarım yeri boşalsın diye tamamlanmamış yükleme açıkça iptal edilmelidir.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. İstemcinin çok parçalı yükleme eşiğini tek istek aktarım tavanının altına ayarlayın; rclone için yayımlanan `upload_cutoff = 64Mi` değerini kullanın.\n2. Tam çalışma alanı kovasına ve kök klasöre göreli anahtara yüklemeyi başlatın; erişim bilgilerini açığa çıkarmadan dönen yükleme kimliğini kaydedin.\n3. Başarılı parça yanıtlarını ve ETag’lerini izleyin. Parça numaralarını 1–10.000 arasında, her bildirilen boyutu en fazla 5 GiB tutun.\n4. Hatalı parçada aynı numarayı yeniden deneyin. Aktarımdan vazgeçerseniz eksik bırakmak yerine AbortMultipartUpload gönderin.\n5. Yüklemeyi tamamlayıp başarılı CompleteMultipartUpload yanıtını doğrulayın. Tamamlama; izin kapsamını, rolü, kotayı, yedek kilidini ve toplam boyut sınırlarını yeniden kontrol eder.\n6. `HEAD` ile kayıtlı `Content-Length` değerini kaynak baytlarıyla karşılaştırın. Çok parçalı ETag’i kaydedin; daha güçlü doğrulama gerekirse içeriği indirip veya örnekleyerek kontrol edin.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-s3-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-s3-overview-2026-10-13.webp\" alt=\"Büyük S3 aktarımını doğrulama örneği: dosya.dev S3 uyumlu erişim genel görünümü.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Büyük S3 aktarımını güvenle doğrulama örneği: dosya.dev S3 uyumlu erişim genel görünümü. <a href=\"/screenshots/developer-s3-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "İstenen anahtarda kaynak bayt sayısıyla tam bir dosya.dev dosyası görünür. Çok parçalı ETag, beklenen çok parçalı biçimde birleştirme onayıdır; tüm dosyanın MD5 sağlama toplamı değildir.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Tamamlama **QuotaExceeded**, **EntityTooLarge**, kilit reddi veya **NoSuchUpload** döndürürse dosyanın kaydedildiğini varsaymayın. Engeli giderin, hâlâ etkin yüklemeyi iptal edip temiz çok parçalı oturum başlatın. Mevcut tamamlama yolu, erişim bilgisi ve rol dosya boyutu sınırlarıyla kotayı uygular; çalışma alanının `max_file_size_gb` ayarını uygulamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [S3 uyumlu araçlarla bağlanın](/integrations/s3-connect)\n- [S3 erişim sorunlarını giderin](/troubleshooting/s3)\n",
+    "changed": false,
+    "why": ""
+  }
+}

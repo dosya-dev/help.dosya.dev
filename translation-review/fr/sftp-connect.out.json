@@ -1,0 +1,71 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Connectez un client SFTP",
+    "summary": "Réglez l’hôte, le port et le mot de passe SFTP, vérifiez la clé d’hôte SSH et testez les transferts de l’espace de travail dans les limites de la passerelle.",
+    "verification": "Revu le 14/10/2026 sur {keep00000} ; {keep00001} ; {keep00002} ; {keep00003} ; {keep00004} ; {keep00005} ; {keep00006} ; {keep00007} ; {keep00008} ; {keep00009} ; {keep00010} ; {keep00011} ; {keep00012} ; {keep00013} ; {keep00014} ; {keep00015} ; {keep00016} ; {keep00017} ; {keep00018} ; {keep00019} ; {keep00020} ; {keep00021}. Connexion et schéma tirés des sources, sans empreinte de production ni certification d’un client réel. OPEN/CLOSE inspectés : les descripteurs d’écriture commencent vides, CLOSE à zéro octet n’importe rien et la passerelle actuelle ne permet pas de reprise durable d’importation. Références officielles : https://man.openbsd.org/sftp.1 ; https://man.openbsd.org/ssh_config.5. Correction ciblée vérifiée le 23/10/2026 sur {keep00022}, {keep00023}, {keep00024}, {keep00025} et {keep00026}. Durées de cache SFTP distinguées de la propagation des caches d’autorisation API. Latence de liste configurable et remplacement de version précisés si applicable. Date de revue complète et captures gardent leur portée initiale. Aucune action en production.",
+    "keyword0": "connexion SFTP",
+    "keyword1": "hôte SFTP",
+    "keyword2": "identifiant SFTP",
+    "keyword3": "stockage cloud",
+    "alt7": "Connexion SFTP : hôte sftp.dosya.dev, port 2222, vérification de clé d’hôte, choix d’espace de travail et comparaison des octets de test.",
+    "body0": "Connectez-vous à **sftp.dosya.dev**, port **2222**, en **SFTP sur SSH**. Utilisez l’adresse e-mail de votre compte dosya et une clé API complète comme mot de passe. Ce service ne gère que les fichiers : ni FTP, ni FTPS, ni interpréteur SSH interactif.",
+    "body2": "## Créez les identifiants utilisables par ce client",
+    "body4": "Dans l’application web, choisissez l’espace de travail et ouvrez **Intégrations → SFTP**. Si {keep00070} apparaît, demandez l’accès au propriétaire ou à l’administrateur avant de créer un profil client. Le rôle distingue l’accès SFTP des droits d’importation, de téléchargement et de suppression.",
+    "body6": "Ouvrez {keep00071}. Sous {keep00072}, nommez la clé pour cet ordinateur. Choisissez **Read only** pour lister et télécharger, ou {keep00073} pour importer et gérer. Sélectionnez {keep00074}, cochez **SFTP** et la restriction {keep00075} voulue. Générez la clé et conservez son secret affiché une seule fois en lieu privé.",
+    "body8": "Ne choisissez pas {keep00076} pour un identifiant SFTP : les clés ancrées à un dossier sont refusées par ce protocole. Les clés restreintes à un espace de travail sont acceptées. {keep00077} ne permet pas les requêtes de liste de ce guide de connexion. Évitez aussi les restrictions d’IP : la passerelle appelle l’API pour vous. Celle-ci ne peut vérifier votre adresse originale et refuse une clé restreinte par IP. L’expiration, les horaires actifs et les restrictions d’usage applicables restent à respecter.",
+    "body10": "## Configurez la connexion",
+    "body12": "| Paramètre client | Valeur dosya |\n| --- | --- |\n| Protocole | SFTP / SSH File Transfer Protocol |\n| Hôte | {keep00028} |\n| Port | {keep00029} |\n| Utilisateur | Adresse e-mail du propriétaire de la clé, casse identique |\n| Authentification | Mot de passe |\n| Mot de passe | Clé API {keep00030} complète |\n| Dossier initial | {keep00031} pour la liste des espaces de travail |",
+    "body14": "Le serveur accepte l’authentification par mot de passe, pas par clé publique SSH. Votre adresse e-mail n’est pas un nom d’espace de travail. Le mot de passe du compte ne permet pas cet accès. Enregistrez la clé uniquement dans le magasin privé d’identifiants du client.",
+    "body16": "{keep00056}{keep00057}{keep00058}{keep00059}{keep00060}{keep00061}{keep00062}{keep00063}Utilisez l’authentification par mot de passe avec la clé API, puis choisissez l’espace de travail avant le transfert test. {keep00064}Ouvrir la capture en taille réelle{keep00065}.{keep00066}{keep00067}",
+    "body18": "Avec OpenSSH, séparez l’adresse e-mail de l’hôte avec l’option utilisateur SSH :\n{keep00027}",
+    "body20": "Remplacez l’adresse e-mail donnée en exemple par la vôtre. Saisissez la clé API seulement à l’invite du mot de passe. Les commandes, les scripts et l’historique du terminal ne doivent contenir aucun secret. {keep00032} choisit le port SFTP. {keep00033} en minuscule a un autre sens. Installez le client sur votre ordinateur.",
+    "body22": "## Vérifiez l’hôte avant l’authentification",
+    "body24": "Une première connexion peut afficher une empreinte de clé d’hôte SSH et demander de lui faire confiance. La clé d’hôte identifie le serveur, la clé API votre compte. Avant d’accepter, comparez l’hôte, le port, le type de clé et l’empreinte à une référence obtenue de l’assistance dosya ou de votre administrateur par un canal distinct. Ce guide ne fournit pas d’empreinte de production certifiée. Récupérer une clé avec {keep00034} seul ne prouve pas l’identité.",
+    "body26": "Si {keep00081} apparaît, arrêtez-vous et confirmez un changement légitime avant de modifier les hôtes connus. N’utilisez pas {keep00035} comme solution courante. La confiance enregistrée est indépendante du mot de passe client. Changer la clé API ne résout pas une différence de clé d’hôte.",
+    "body28": "## Étapes : parcourez et vérifiez un transfert",
+    "body30": "1. Connectez-vous, puis utilisez {keep00036} et {keep00037}. À {keep00038}, SFTP liste les espaces de travail accessibles à cette clé et ce rôle, sans collections All ni vues intelligentes WebDAV.\n2. Utilisez {keep00039} avec un nom listé. L’identifiant lisible de l’espace de travail fonctionne aussi. {keep00040} affiche ses dossiers et fichiers réels.\n3. Entrez dans un dossier de destination existant, ou créez-en un temporaire avec {keep00041} si autorisé. La racine SFTP ne permet pas de créer des espaces de travail.\n4. Importez un échantillon local non vide au nom unique avec {keep00042}. Attendez la fin et la réponse finale de fermeture éventuelle. La passerelle valide l’importation à la fermeture : 100 % peut précéder la fin cloud.\n5. Vérifiez le nom et la taille dans {keep00078} de dosya, dans le même espace de travail et le même dossier. Téléchargez avec {keep00043} et comparez les octets ou les empreintes SHA-256 des deux fichiers.\n6. Reconnectez-vous et relistez pour vérifier l’emplacement enregistré. Les changements d’un autre client peuvent tarder : le cache de dossiers dure 10 secondes par défaut, mais les absences sont vérifiées à nouveau.",
+    "body32": "En lecture seule, validez un échantillon distant connu avec {keep00044}. Les téléchargements ordinaires peuvent lire par décalage. Dès 64 Mio, les lectures utilisent des plages bornées : le délai du premier octet et le débit peuvent varier. Ni commande de hachage serveur ni session shell ne sont disponibles. Calculez les empreintes sur la source locale et la copie téléchargée.",
+    "body34": "## Résultat attendu",
+    "body36": "Le chemin de l’espace de travail liste les fichiers voulus et le téléchargement test est identique à l’original. Un échantillon importé devient un fichier ordinaire dans Fichiers seulement après validation cloud réussie, pas un lien de partage public.",
+    "body38": "## Opérations acceptées et limites",
+    "body40": "La passerelle gère liste/stat, {keep00045}, {keep00046}, {keep00047}, renommage/déplacement, {keep00048} et {keep00049}. Les requêtes d’attributs {keep00050}/{keep00051} sont acquittées sans modifier les droits de l’espace de travail dosya. Les liens symboliques et shell/exec SSH sont incompatibles. Un client qui cherche un shell doit continuer en mode SFTP seul.",
+    "body42": "La configuration fournie plafonne l’importation à **352 Mio (369 098 752 octets)**. Un déploiement peut abaisser ce plafond : son erreur indique la valeur active en Mo. Ce plafond est indépendant du stockage cloud total du forfait. Les règles de taille/extension de l’espace de travail, le stockage restant et les limites explicites d’usage d’identifiant ou de rôle peuvent refuser un fichier plus petit. Les comptes gratuits et payants peuvent utiliser SFTP. Les plafonds de requêtes et de simultanéité du forfait sont exclus pour ce protocole, mais le trafic sortant quotidien et les limites explicites s’appliquent. Commencez par un transfert et réduisez la simultanéité si le service signale une limitation.",
+    "body44": "Les importations sont gardées en mémoire dans la session SFTP jusqu’à CLOSE. Une importation vide ne crée actuellement aucun fichier. Un transfert interrompu n’a pas de reprise durable. **N’utilisez pas Resume, Append, {keep00052} ni {keep00053} à l’importation** : le serveur ne recharge pas le début existant à l’ouverture en écriture. Recommencez le fichier entier au décalage zéro, de préférence sous un nouveau nom.",
+    "body46": "Importer un fichier complet sous un nom existant transmet son identifiant au circuit d’importation avec versions dosya. Cela peut remplacer les octets courants et ajouter une version. L’historique garde 10 versions par défaut, sauf configuration différente, avec conservation/nettoyage. Gardez des originaux indépendants avant remplacement. {keep00054} et la suppression de dossiers affectent le cloud, mettent les éléments admissibles à la corbeille et révoquent leurs liens de partage. Conservation : sept jours pour les propriétaires utilisant le forfait gratuit, 30 pour les autres forfaits. La purge est irréversible. Restaurer ne réactive pas une ancienne URL de partage révoquée.",
+    "body48": "## Diagnostiquez les refus",
+    "body50": "| Message ou statut | Action |\n| --- | --- |\n| Échec d’authentification par mot de passe | Vérifiez la casse exacte de l’adresse e-mail, la clé API complète, le protocole SFTP, l’espace de travail imposé, l’expiration et les restrictions de dossier/IP. Des essais répétés d’identifiants peuvent bloquer temporairement l’IP. |\n| {keep00079} | Demandez l’accès à l’espace de travail. Changer de client ne contourne pas le rôle. |\n| {keep00082} (statut SFTP 3) | Vérifiez l’appartenance à l’espace de travail et le droit SFTP du rôle. |\n| {keep00083} (statut 2) | Vérifiez le nom d’espace de travail listé et le chemin. Une ressource invisible peut paraître absente. |\n| {keep00084} | Entrez dans un espace de travail/dossier existant et vérifiez les droits de création/importation. |\n| {keep00085} (ou autre valeur active) | Utilisez l’importation web ou un protocole adapté au fichier dépassant le plafond. Ne contournez pas la limite en fractionnant les décalages. |\n| {keep00086} ou {keep00087} | Examinez le détail des droits/règles ou attendez. WRITE réussi ne prouve pas que CLOSE pouvait valider. |\n| {keep00088} | La validation finale a été refusée. Contactez le propriétaire au lieu de reprendre l’écriture partielle. |",
+    "body52": "SFTP traduit le code 403 de l’API en refus d’accès, 404 en fichier absent et les autres échecs en statut 4. Le client peut n’afficher que ces noms génériques. Les détails serveur sont limités à 180 caractères et masquent les secrets au format d’une clé. Notez l’opération, l’erreur et l’heure sans exposer d’identifiants.",
+    "body54": "## Déconnectez et révoquez",
+    "body56": "Utilisez {keep00055} ou déconnectez le client. Retirez séparément les identifiants enregistrés et révoquez la clé dédiée dans {keep00080} à la fin de l’accès. Les caches SFTP de connexion réussie et de droits de rôle durent chacun jusqu’à 60 secondes. L’autorisation API a ses propres caches : 60 secondes ne constituent donc pas un délai maximal de révocation. Après propagation, reconnectez-vous et vérifiez le refus de l’action voulue. Une connexion déjà ouverte ne prouve pas qu’une clé révoquée peut encore valider des opérations. Révoquer ne supprime pas les fichiers existants de l’espace de travail.",
+    "body58": "## Guides associés",
+    "body60": "- [Récupérez un transfert SFTP interrompu]({keep00068})\n- [Configuration et restrictions des clés API]({keep00069})"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. support signifie permettre une reprise, pas l’assistance."
+    },
+    "alt7": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité."
+    },
+    "body30": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité."
+    },
+    "body32": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. issue est le verbe émettre des lectures, pas un problème d’assistance."
+    },
+    "body42": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité."
+    },
+    "body36": {
+      "term": "matches décrit l’égalité du contenu, pas une occurrence de recherche."
+    },
+    "body12": {
+      "term": "File appartient au nom technique SSH File Transfer Protocol, conservé exact."
+    },
+    "body56": {
+      "term": "end désigne la fin de l’accès, pas l’action terminer une conversation."
+    }
+  }
+}

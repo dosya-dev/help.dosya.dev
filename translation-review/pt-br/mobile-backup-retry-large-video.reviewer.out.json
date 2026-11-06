@@ -1,0 +1,41 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Tentar de novo um vídeo grande no backup do celular",
+    "summary": "Entenda por que um vídeo grande foi ignorado, mude o limite de tamanho do backup no celular e conheça a limitação atual de nova tentativa antes de contar com ela.",
+    "verification": "Código-fonte revisado localmente em 2026-10-14: apps/mobile/app/backup-failed.tsx, apps/mobile/app/backup-settings.tsx, apps/mobile/src/backup/orchestrator.ts, apps/mobile/src/backup/ledger.ts. O comportamento em produção não foi testado. Esta revisão aguarda publicação.",
+    "keyword0": "tentar de novo vídeo grande no backup do celular",
+    "keyword1": "detalhes de recuperação do backup no celular",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem",
+    "alt7": "Fluxo de trabalho de backup de vídeo grande: seção de tamanho em Failed items, mudança de Skip large files, nova execução e resultado atual sem nova tentativa para um registro já ignorado.",
+    "body0": "Um vídeo acima do limite configurado é registrado como `skipped_large`, não como erro de envio. O app para celular mostra a linha ignorada e a configuração de tamanho. Porém, a lógica atual do registro não devolve uma linha já ignorada à fila após mudar essa configuração.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14.webp\" alt=\"Fluxo de trabalho de backup de vídeo grande: seção de tamanho em Failed items, mudança de Skip large files, nova execução e resultado atual sem nova tentativa para um registro já ignorado.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Fluxo de trabalho de backup de vídeo grande: confira **Skipped by your size limit**, escolha um valor adequado em **Skip large files**, execute o backup de novo e considere que o app atual não redefine uma linha já ignorada. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-backup-retry-large-video-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "As opções de **Ignorar arquivos grandes** são **Sem limite**, **Acima de 200 MB**, **> 1 GB** e **> 5 GB**. Aumentar o limite pode incluir vídeos recém-descobertos, mas **Retry all** só afeta linhas no estado `error`.",
+    "body6": "## Passos",
+    "body8": "1. Abra **Backup**, toque na contagem **Falhou** e encontre o vídeo em **Ignorados pelo limite**.\n2. Confira o nome, o tamanho em bytes e a mensagem salva antes de mudar as regras de backup.\n3. Volte a **Ajustes do backup**, abra **Ignorar arquivos grandes** e escolha um limite maior que o tamanho do vídeo ou **Sem limite**.\n4. Mantenha **Vídeos** e a pasta do aparelho que contém o vídeo selecionados. Confirme o espaço de trabalho de destino antes de outra execução.\n5. Inicie o backup de novo e acompanhe **Pendente**, o anel e a atividade para ver os vídeos recém-elegíveis.\n6. Se esse vídeo continuar entre os ignorados, use **Relatar estas falhas** ou entre em contato com o suporte. O app lançado não tem controle para redefinir uma linha `skipped_large` do registro.",
+    "body10": "### Por que não aparece uma nova tentativa",
+    "body12": "A tela de falhas oferece **Alterar limite de tamanho** para linhas ignoradas, em vez de **Retry all**. A função de nova tentativa em lote redefine só linhas `error`. Nas varreduras seguintes, o mecanismo também ignora mídias já marcadas como `skipped_large`. Por isso, mudar só o limite não devolve esse registro histórico à fila.",
+    "body14": "Não exclua o original do aparelho durante o teste. Um vídeo ignorado não foi copiado para o dosya. Não há aviso de sucesso nem linha concluída para protegê-lo.",
+    "body16": "### Outras condições que podem pausar uma transferência grande",
+    "body18": "O limite de tamanho é separado das regras de rede e energia. Com **Somente Wi-Fi** ativo, uma execução pode mostrar **Pausado, aguardando Wi-Fi**. Com **Somente carregando**, pode esperar pelo carregador. Uma execução manual pode começar apesar das regras de início. Mas mudar a rede ou o carregador durante a execução ainda pode deixar os envios em espera até a condição ser restabelecida.",
+    "body20": "## Resultado esperado",
+    "body22": "Vídeos novos abaixo do limite revisto podem entrar na fila de backup. O vídeo antes ignorado pode continuar listado como grande demais porque o app atual não redefine essa linha. Considere que ele não tem backup até aparecer em **Arquivos** na nuvem e abrir corretamente.",
+    "body24": "## Guias relacionados",
+    "body26": "- [Tentar de novo os itens de backup com falha](/files/mobile-backup-retry-failed)\n- [Resolver problemas de backup em segundo plano](/troubleshooting/mobile-background-backup)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "New run is feminine nova execução in prose, not create-menu Novo."
+    },
+    "body4": {
+      "term": "Status is an internal ledger estado, not service availability status.",
+      "literal": "Retry all is canonical abbreviated count-bearing control absent as exact standalone catalog label and stays English."
+    },
+    "body12": {
+      "literal": "Retry all omits the required count from actual backup.action.retryAllError. Keep canonical English and record source-owner reconciliation."
+    }
+  }
+}

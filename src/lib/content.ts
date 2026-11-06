@@ -1,7 +1,8 @@
+import {locales,localePath,type Locale} from './locales';
 import categoryFeaturedLinks from '../data/category-featured-links.json';
 
 export type ArticleMeta = {
-  articleId:string;locale:'en';revision:number;title:string;summary:string;
+  articleId:string;locale:Locale;revision:number;title:string;summary:string;
   category:string;articleSlug:string;status:'draft'|'published';lastReviewed:string;
   verification:string;related:string[];keywords:string[];
 };
@@ -73,10 +74,10 @@ export function parseArticle(raw:string):{data:ArticleMeta;body:string} {
   const match=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);if(!match)throw Error('Missing JSON frontmatter.');
   const data=JSON.parse(match[1]) as ArticleMeta;
   const date=/^\d{4}-\d{2}-\d{2}$/.test(data.lastReviewed)&&!isNaN(Date.parse(data.lastReviewed));
-  if(data.locale!=='en'||!/^hc-[a-z0-9-]+$/.test(data.articleId)||!categories[data.category]||
+  if(!locales.includes(data.locale)||!/^hc-[a-z0-9-]+$/.test(data.articleId)||!categories[data.category]||
     !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.articleSlug)||!Number.isSafeInteger(data.revision)||data.revision<1||
     !['draft','published'].includes(data.status)||!date||!data.title?.trim()||!data.summary?.trim()||!data.verification?.trim()||
-    !Array.isArray(data.related)||!Array.isArray(data.keywords))throw Error('Invalid English help metadata.');
+    !Array.isArray(data.related)||!Array.isArray(data.keywords))throw Error('Invalid help metadata.');
   return {data,body:match[2]};
 }
 type SearchableArticle={
@@ -146,7 +147,17 @@ function matchesIntentPhrase(groups:string[][],phrase:string):boolean {
   return phraseTerms.every(term=>groups.some(group=>group.some(candidate=>editDistanceAtMostOne(candidate,term))));
 }
 
-export function searchArticles<T extends SearchableArticle>(articles:T[],query:string):T[] {
+export function searchArticles<T extends SearchableArticle>(articles:T[],query:string,locale:Locale='en',includeDrafts=false):T[] {
+  if(locale!=='en'){
+    const normalize=(text:string)=>text.toLocaleLowerCase(locale).replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const terms=normalize(query).split(' ').filter(Boolean).slice(0,12);
+    if(!terms.length)return [];
+    return articles.filter(a=>a.status==='published'||(includeDrafts&&a.status==='draft')).map(article=>{
+      const title=normalize(article.title),summary=normalize(article.summary),keywords=normalize((article.keywords??[]).join(' ')),body=normalize(article.body??'');
+      const scores=terms.map(term=>title.includes(term)?28:keywords.includes(term)?18:summary.includes(term)?10:body.includes(term)?1:0);
+      return {article,matched:scores.every(score=>score>0),score:scores.reduce<number>((a,b)=>a+b,0)};
+    }).filter(a=>a.matched).sort((a,b)=>b.score-a.score||a.article.title.localeCompare(b.article.title,locale)).map(a=>a.article);
+  }
   const normalizedQuery=normalizeSearchText(query),groups=queryGroups(query);if(!groups.length)return [];
   const intent=SEARCH_INTENTS.find(rule=>rule.phrases.some(phrase=>
     normalizedQuery.includes(phrase)||matchesIntentPhrase(groups,phrase)
@@ -182,4 +193,4 @@ export function searchArticles<T extends SearchableArticle>(articles:T[],query:s
   }).filter(result=>result.allCoverage===groups.length||result.article.articleId===intent);
   return matches.sort((a,b)=>b.score-a.score||a.article.title.localeCompare(b.article.title,'en')).map(result=>result.article);
 }
-export const articlePath=(a:{category:string;articleSlug:string})=>`/${a.category}/${a.articleSlug}`;
+export const articlePath=(a:{category:string;articleSlug:string;locale?:Locale})=>localePath(`/${a.category}/${a.articleSlug}`,a.locale??'en');

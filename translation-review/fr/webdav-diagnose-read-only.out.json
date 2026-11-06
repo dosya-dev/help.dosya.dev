@@ -1,0 +1,51 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Diagnostiquer un montage WebDAV en lecture seule",
+    "summary": "Identifiez la cause d’un montage WebDAV dosya en lecture seule : portée de clé API, rôle dans l’espace de travail, vue intelligente ciblée, ancrage de dossier et verrous du contenu.",
+    "verification": "Sources examinées localement le 2026-10-14 dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} et {keep00006}. Aucune écriture tentée en production.",
+    "keyword0": "diagnostiquer WebDAV en lecture seule",
+    "keyword1": "fiabilité de la connexion WebDAV",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration du stockage cloud",
+    "alt7": "Processus en quatre étapes : relever l’action WebDAV refusée, vérifier la portée pour le verbe, tester sous All ou dans l’arborescence ancrée et vérifier les verrous du produit.",
+    "alt8": "Page WebDAV dosya dont l’étape Browse indique Open, edit, save files après connexion du montage.",
+    "body0": "Un montage peut lister les fichiers mais refuser les modifications pour plusieurs raisons : clé API en **Lecture seule**, rôle dans l’espace de travail sans droit d’importer, de créer, de renommer, de déplacer ou de supprimer, cible dans une vue intelligente en lecture seule, fichier ou dossier parent verrouillé, Vault ou sauvegarde WordPress verrouillés.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Processus en quatre étapes : relever l’action WebDAV refusée, vérifier la portée pour le verbe, tester sous All ou dans l’arborescence ancrée et vérifier les verrous du produit. {keep00016}Voir la capture en taille réelle{keep00017}.{keep00018}{keep00019}",
+    "body4": "Sans ancrage, {keep00031} représente l’arborescence réelle modifiable. {keep00032}, {keep00033}, {keep00034}, {keep00035} et {keep00036} sont des vues à plat en lecture seule, même si le fichier est modifiable via {keep00037}. Un montage ancré à un dossier n’a pas de vue intelligente réservée : un vrai dossier nommé Documents reste ordinaire.",
+    "body6": "## Étapes",
+    "body8": "1. Reproduisez une opération sans risque avec un dossier vide ou un petit fichier au nom unique. Relevez le statut HTTP ou le texte du client. Notez l’action en échec : liste, téléchargement, importation, création de dossier, renommage, déplacement ou suppression.\n2. Dans {keep00038}, vérifiez l’{keep00039} de l’identifiant. **Lecture seule** interdit PUT, MKCOL, MOVE, DELETE et LOCK. {keep00040} permet d’importer, mais pas de télécharger. MOVE/renommage et DELETE exigent {keep00041}.\n3. Vérifiez que la clé inclut WebDAV, atteint cet espace de travail ou cet ancrage et respecte ses conditions d’IP, d’horaires actifs, d’utilisation, de taille et de simultanéité. Vérifiez ensuite que le rôle autorise WebDAV et l’action exacte demandée sur le fichier.\n4. Si le chemin commence par un libellé de vue intelligente, retestez dans le dossier réel du fichier sous {keep00042}. Lire dans {keep00043} ou {keep00044} ne prouve pas que la vue accepte les écritures.\n5. Vérifiez les verrous de la cible et du parent. dosya renvoie 423 pour un fichier verrouillé, un ancêtre scellé, une sauvegarde protégée ou une destination refusant du nouveau contenu. Déverrouillez via la fonction du produit concernée, pas avec un jeton LOCK WebDAV.\n6. Une fois la cause corrigée, réessayez une fois, puis actualisez le client et Fichiers dans dosya. Supprimez l’élément de test seulement après avoir confirmé la validation réelle de sa création ou de son importation.",
+    "body10": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Page WebDAV dosya dont l’étape Browse indique Open, edit, save files après connexion du montage. {keep00025}Voir la capture en taille réelle{keep00026}.{keep00027}{keep00028}",
+    "body12": "Messages serveur exacts courants : **API key scope 'read' cannot upload files**, **Upload not allowed**, **Folder creation not allowed**, **API key scope must be 'full' to move/rename**, **Delete not allowed**, **This is a read-only smart view** et **This role is not permitted to use WebDAV**. Un 412 indique une précondition liée à un état modifié, pas un accès en lecture seule. Un 429 indique une limite d’utilisation ou de requêtes : respectez {keep00007}.",
+    "body14": "Élargir la portée d’une clé ne contourne ni un rôle restrictif dans l’espace de travail ni un verrou de contenu. Préférez une clé dédiée aux seules opérations nécessaires au client.",
+    "body16": "## Résultat attendu",
+    "body18": "La clé, le rôle, le chemin, la condition ou le verrou responsable est identifié. Après une correction autorisée, une écriture de test réussit dans {keep00045} ou l’arborescence ancrée et apparaît dans Fichiers de dosya. Sinon, le montage reste volontairement en lecture seule.",
+    "body20": "## Guides associés",
+    "body22": "- [Se connecter avec WebDAV]({keep00029})\n- [Résoudre les erreurs WebDAV de verrou et de droits]({keep00030})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Matching signifie vérifier la portée qui autorise le verbe HTTP, pas une occurrence de recherche."
+    },
+    "body2": {
+      "term": "Matching signifie vérifier la portée qui autorise le verbe HTTP, pas une occurrence de recherche."
+    },
+    "body0": {
+      "free": "Lecture seule est profile.label.readOnly dans web/fr.json, source actuelle Read-only anciennement Read only, même contrôle de portée de clé API."
+    },
+    "body8": {
+      "free": "Lecture seule est profile.label.readOnly dans web/fr.json, source actuelle Read-only anciennement Read only, même contrôle de portée de clé API."
+    },
+    "body12": {
+      "term": "Folder, upload et API key sont uniquement dans les messages serveur exacts non localisés, vérifiés dans put.ts109/122, mkcol.ts25, move.ts18, delete.ts52, views.ts109 et route326.",
+      "free": "Tous les messages anglais sont les réponses HTTP exactes utiles au diagnostic, pas des libellés localisés."
+    },
+    "alt8": {
+      "free": "Browse et Open, edit, save files citent le texte exact de la capture anglaise."
+    },
+    "body10": {
+      "free": "Browse et Open, edit, save files citent le texte exact de la capture anglaise."
+    }
+  }
+}

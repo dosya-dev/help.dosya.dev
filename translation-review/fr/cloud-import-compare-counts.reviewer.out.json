@@ -1,0 +1,49 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Comparer les nombres d’éléments d’une importation cloud",
+    "summary": "Vérifiez le bilan d’une importation cloud : total découvert, fichiers terminés, en échec et ignorés. Contrôlez ensuite les fichiers livrés à la racine de l’espace de travail.",
+    "verification": "Sources examinées localement le 2026-10-14 dans apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/web/src/components/cloud-import/import-progress-card.tsx, apps/web/src/stores/cloud-imports.ts, apps/web/src/lib/cloud-import-toasts.ts, apps/api/src/pages/api/cloud/imports/index.ts et apps/api/src/lib/cloud-import/discover.ts. Aucune importation lancée en production.",
+    "keyword0": "comparer les nombres d’éléments d’une importation cloud",
+    "keyword1": "totaux de migration du stockage cloud",
+    "keyword2": "fichiers en échec d’importation",
+    "keyword3": "éléments cloud ignorés",
+    "alt7": "Processus de rapprochement d’importation cloud distinguant les racines sélectionnées, les fichiers découverts, terminés et en échec, et les éléments non pris en charge ignorés.",
+    "alt8": "Vue Files de dosya après une importation Google Drive, pour comparer les éléments livrés aux totaux d’importation cloud relevés.",
+    "body0": "Le nombre à côté de **Sélection** compte les racines cochées dans le sélecteur du fournisseur, pas les fichiers qui arriveront. Un dossier coché peut contenir de nombreux descendants. dosya découvre d’abord cette sous-arborescence, puis établit le total de fichiers utilisé pour le transfert.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp\" alt=\"Processus de rapprochement d’importation cloud distinguant les racines sélectionnées, les fichiers découverts, terminés et en échec, et les éléments non pris en charge ignorés.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Rapprochez les totaux après la découverte. Gardez les éléments non pris en charge ignorés séparés du total de fichiers pris en charge. <a href=\"/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Comprendre chaque nombre",
+    "body6": "- **Sélection : N** compte les fichiers et dossiers cochés soumis depuis Google Drive, OneDrive ou Dropbox. Un dossier sélectionné est une seule racine, même avec des milliers de fichiers. La requête accepte au plus **500** racines sélectionnées.\n- **Préparation de l’importation · Fichiers trouvés : N** est un compteur de découverte croissant. La barre reste volontairement indéterminée, car le dénominateur final est inconnu.\n- **Fichiers en cours d’importation : C sur T** indique la fin de la découverte. `T` inclut les fichiers pris en charge sélectionnés directement ou découverts dans les dossiers sélectionnés.\n- **Terminés** compte les fichiers livrés. **En erreur** compte les fichiers pris en charge non livrés. Un échec de transfert ordinaire devient définitif à la troisième tentative échouée ; un refus de politique ou une destination de sauvegarde verrouillée peut provoquer un échec immédiat.\n- **Éléments ignorés** est un décompte séparé des objets du fournisseur non pris en charge découverts pendant le parcours. Ils ne sont pas inclus dans `T`.",
+    "body8": "Pour les fichiers pris en charge, **terminés + échoués = total**. N’ajoutez pas les éléments ignorés à `total`. Le nombre de racines sélectionnées dans le sélecteur n’a pas à correspondre à l’une de ces valeurs.",
+    "body10": "## Étapes",
+    "body12": "1. Avant de choisir **Importer**, relevez **Sélection : N · Importation dans racine de l’espace** en bas et notez quelles entrées cochées sont des dossiers.\n2. Après **Importation lancée**, observez la carte active. Pendant **Préparation de l’importation**, attendez la découverte au lieu de comparer la valeur changeante au nombre de dossiers du fournisseur.\n3. Quand la carte affiche **Fichiers en cours d’importation : C sur T**, relevez `T`. La page actualise les tâches actives toutes les **5 secondes**.\n4. Gardez l’application ouverte jusqu’à la notification finale. **Importation terminée** donne le nombre d’éléments terminés et ajoute ceux des éléments ignorés et en échec s’ils sont non nuls.\n5. Avec `T` relevé, vérifiez que `completed + failed` est égal à `T`. Notez `skipped` sur une ligne distincte.\n6. Ouvrez **Fichiers** à la racine de l’espace de travail actif. Comptez des fichiers livrés représentatifs dans chaque dossier racine importé et comparez les noms et les chemins à ceux du compte du fournisseur.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/import-google-import-result-2026-10-11.webp\"><img src=\"/screenshots/import-google-import-result-2026-10-11.webp\" alt=\"Vue Files de dosya après une importation Google Drive, pour comparer les éléments livrés aux totaux d’importation cloud relevés.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Vérifiez dans l’arborescence de destination que la notification de fin correspond aux fichiers réellement livrés, surtout si des échecs ou éléments ignorés ont été signalés. <a href=\"/screenshots/import-google-import-result-2026-10-11.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body16": "## Si les nombres semblent incohérents",
+    "body18": "Les tâches terminées disparaissent de la carte active. L’interface web n’a pas de panneau persistant pour consulter les totaux passés : relevez le total en cours et la notification finale pendant l’opération. Si vous manquez la notification, inspectez la destination sans inventer un total à partir de **Sélection : N**.",
+    "body20": "Les documents natifs peuvent afficher **sera importé au format .pdf**, `.xlsx`, `.docx` ou `.pptx`. Comptez le fichier dosya exporté, sans compter aussi le document source. Un conflit de nom à destination n’écrase pas le fichier en silence : cet élément finit dans le compteur **En erreur**. Les entrées marquées **Importation impossible** ne sont pas cochables directement ; les descendants non pris en charge découverts dans un dossier sélectionné sont comptés comme **éléments ignorés**.",
+    "body22": "Annuler arrête le travail restant sans retirer les fichiers déjà terminés. Une tâche en échec peut aussi laisser les éléments précédemment livrés à destination. Vérifiez l’arborescence cloud avant de réessayer : une nouvelle importation crée une nouvelle tâche, pas une reprise atomique de l’ancien résultat.",
+    "body24": "## Résultat attendu",
+    "body26": "Le total relevé pour les fichiers pris en charge égale le nombre de fichiers terminés plus celui des fichiers en échec. Les éléments ignorés sont documentés séparément et l’arborescence livrée contient les fichiers comptés comme terminés. Chaque écart est relié à un élément identifié, échoué, ignoré, exporté ou déjà livré, et non au nombre initial de racines sélectionnées.",
+    "body28": "## Guides associés",
+    "body30": "- [Suivre la progression d’une importation](/integrations/import-progress)\n- [Vérifier la structure des dossiers](/integrations/cloud-import-verify-folders)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "free": "Files désigne le nom affiché dans la capture anglaise."
+    },
+    "body6": {
+      "free": "Les libellés dynamiques reprennent les catalogues exacts sélection, préparation, progression et ignorés, avec N/C/T comme valeurs explicatives."
+    },
+    "body12": {
+      "free": "Les libellés composent les catalogues exacts sélection + racine de l’espace, préparation et progression, avec N/C/T comme valeurs explicatives."
+    },
+    "body18": {
+      "free": "Sélection : N reprend le préfixe exact du pied du sélecteur, N est la valeur explicative."
+    },
+    "body20": {
+      "free": "sera importé au format .pdf vient de common.label.willImportAsExportasext avec .pdf, valeur de l’extension.",
+      "term": "Import apparaît uniquement dans le libellé exact de conversion sera importé au format .pdf, pas comme nom commun importation."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "target": "de",
+  "results": {
+    "title": "AWS CLI mit dosya S3 verbinden",
+    "summary": "Richten Sie ein eigenes AWS-CLI-Profil für dosyas pfadbasierten S3-Endpunkt ein. Testen Sie Listen, Upload, Download und Vergleich einer Datei. Entfernen Sie die Testdatei sicher.",
+    "verification": "Am 2026-10-14 anhand lokaler Implementierung und Tests geprüft. Lokale Nachweise: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}, {keep00017}, {keep00018}, {keep00019}. Offizielle Referenzen: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/list-objects-v2.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.html. Externe Befehle stammen aus dem Quellcode und wurden, soweit angegeben, mit temporären lokalen Testdaten geprüft. Keine Produktionszugangsdaten oder entfernten Schreibzugriffe verwendet. Bestehende Aufnahmen behalten ihren ursprünglichen Prüfumfang. Ergänzende offizielle Quelle geprüft: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Prüfanpassung: frühere Abbildung durch ein aus den Quellen abgeleitetes Ablaufdiagramm zur aktuellen Anleitung ersetzt. Beide 1200x675-Darstellungen auf abgeschnittenen Text sowie schmale Ansicht und Vollbild geprüft. Diagramme zeigen Befehlsphasen, keine erfundene App-Oberfläche. Drosselungsantworten: {keep00020}, {keep00021}.",
+    "keyword0": "AWS CLI S3-kompatibler Endpunkt",
+    "keyword1": "AWS-Profil",
+    "keyword2": "Pfadbasierte Adressierung",
+    "keyword3": "dosya-S3-Upload",
+    "alt7": "Ablaufdiagramm: eigenes AWS-Profil einrichten, Workspace-Bucket auflisten, neue Testdatei hochladen und prüfen, danach herunterladen und Bytes vergleichen.",
+    "body0": "Testen Sie dosya S3 mit einem eigenen benannten AWS-CLI-Profil, ohne normale AWS-Zugangsdaten zu ändern. Diese Anleitung listet einen Workspace auf, lädt eine eindeutig benannte Textdatei hoch, lädt sie herunter und vergleicht die Bytes. Direkte {keep00027}-Aufrufe machen den Kleindateitest gut prüfbar.",
+    "body2": "{keep00061}{keep00062}{keep00063}{keep00064}{keep00065}{keep00066}{keep00067}{keep00068}Ablaufdiagramm: eigenes AWS-Profil einrichten, Workspace-Bucket auflisten, neue Testdatei hochladen und prüfen, danach herunterladen und Bytes vergleichen. {keep00069}Screenshot in voller Größe öffnen{keep00070}.{keep00071}{keep00072}",
+    "body4": "## Vor dem Start",
+    "body6": "Installieren Sie AWS CLI v2 nach der [AWS-Plattformanleitung]({keep00073}). Führen Sie dann {keep00028} aus. Die Shellbeispiele nutzen macOS-/Linux-POSIX-Syntax. {keep00029}-Befehle laufen auch in PowerShell. Ersetzen Sie dort lokale Prüfungen mit {keep00030}, {keep00031} und {keep00032} durch die entsprechenden Befehle.",
+    "body8": "Öffnen Sie im gewünschten dosya-Workspace {keep00089} und kopieren Sie die {keep00090}-ID. Endpunkt: {keep00033}, Region: {keep00034}, Adressierung: {keep00091}. Es gibt kein WebDAV-Präfix {keep00035}. Bei Ordneranker beginnen Objektschlüssel darunter. Nutzen Sie {keep00036} innerhalb des Ankers, nicht {keep00037}.",
+    "body10": "Erstellen Sie Zugangsdaten über {keep00078}. Wählen Sie für alle drei Tests {keep00079}, den gewünschten {keep00080} und {keep00081} unter {keep00082}. Erstellen Sie den API-Schlüssel, klappen Sie die Zeile auf und wählen Sie {keep00083}. Kopieren Sie {keep00084} und {keep00085} aus dem Dialog. {keep00038} ist kein AWS-CLI-Geheimnis. Das S3-Geheimnis erscheint nur bei Erstellung. {keep00086} kann es danach nicht abrufen. Erstellen Sie bei Verlust einen Ersatz-API-Schlüssel mit neuem S3-Paar, stellen Sie die Clients um und widerrufen Sie danach den alten API-Schlüssel.",
+    "body12": "Ihre Rolle muss S3, Dateilisten, Upload und Download erlauben. Neue verschachtelte Präfixe brauchen zusätzlich Ordnererstellung. Nutzung im kostenlosen Tarif ist innerhalb der Kontingente erlaubt. Kostenlose Konten dürfen drei API-Schlüssel haben, insgesamt gilt eine Obergrenze von 20. Ausdrückliche Zugriffs- und Nutzungsbeschränkungen gelten bei jedem Befehl weiter.",
+    "body14": "## Schritte: ein privates Profil einrichten",
+    "body16": "1. **Wählen Sie ein noch nicht vorhandenes Profil.** Diese Anleitung nutzt {keep00039}. Prüfen Sie zuerst {keep00040}. Nutzen Sie durchgehend einen anderen Namen, wenn das Profil bereits zu einer Verbindung gehört.\n2. **Geben Sie das Paar interaktiv ein.** Führen Sie aus:\n{keep00022}",
+    "body18": "Geben Sie die erzeugte S3-Zugriffsschlüssel-ID, ihr S3-Geheimnis, {keep00041} und {keep00042} ein. Nutzen Sie keine Zugangsdaten als Befehlsargumente und nehmen Sie die Dateien nicht ins Repository auf. Die Eingabe hält das Geheimnis aus dem Shell-Befehlsverlauf. Nutzen Sie dennoch keine aufgezeichnete Terminalsitzung. Die AWS-CLI-Einrichtung garantiert keine maskierte Eingabe.",
+    "body20": "AWS CLI speichert das Paar standardmäßig in {keep00043}, Einstellungen in {keep00044}, auch unter Windows im eigenen Stammordner. Das sind lokale Dateien, kein verschlüsselter Passworttresor. Beschränken Sie sie nach der Einrichtung in einem privaten Unix-Konto:\n{keep00023}",
+    "body22": "3. **Stellen Sie für dieses Profil pfadbasierte S3-Adressierung ein.** Das ändert nur dessen Konfiguration:\n{keep00024}",
+    "body24": "Erwartet werden {keep00045} und {keep00046}. Jeder entfernte Befehl unten setzt {keep00047} ausdrücklich. Ohne diese Option kann die Anfrage AWS statt dosya erreichen. Prüfen Sie diese Zugangsdaten nicht mit einem STS-Identitätsbefehl. dosya bietet ein S3-Gateway, kein AWS STS.",
+    "body26": "4. **Prüfen Sie die gewählten Quellen privat.** Führen Sie {keep00048} aus. In dieser Anleitung mit ausdrücklich benanntem Profil müssen Zugangsdaten aus der gemeinsamen Datei für Zugangsdaten und die Region aus dessen Konfiguration stammen. Befehle ohne {keep00049} lösen anders auf und können Umgebungszugangsdaten wählen. Behalten Sie die Profiloption bei jedem Test. Die Ausgabe verdeckt die meisten Zugangsdatenzeichen, gehört aber trotzdem nur in private Diagnosen. Siehe [AWS-Zugangsdaten-Priorität]({keep00074}).",
+    "body28": "## Schritte: Testdatei auflisten, hoch- und herunterladen",
+    "body30": "Ersetzen Sie überall {keep00050} durch die kopierte Workspace-ID und {keep00051} durch einen nachweislich unbenutzten neuen Namen. Nutzen Sie einen entbehrlichen lokalen Arbeitsordner. Wählen Sie keinen bestehenden wichtigen Objektschlüssel. PUT kann dessen Inhalt durch eine neue dosya-Version ersetzen.\n{keep00025}",
+    "body32": "{keep00052} fordert eine kleine Listenseite an. Ein leerer erlaubter Stamm kann ohne Contents sein. Das beweist nicht, dass keine weiteren Seiten existieren. Größere Durchläufe müssen allen Seiten folgen. Das Gateway begrenzt eine Seite auf 1.000 Einträge.",
+    "body34": "PUT liefert gewöhnlich JSON mit {keep00092}, HEAD enthält {keep00093}. GET schreibt die Zieldatei und gibt Antwortmetadaten aus. Die Testzeile oben hat einschließlich Zeilenumbruch 31 Bytes. Wählen Sie auch zum Download einen neuen Dateinamen. Eine bestehende lokale Ausgabe kann überschrieben werden. {keep00053} bleibt bei gleichen Dateien ohne Ausgabe und endet mit null. Vergleichen Sie in PowerShell {keep00054} mit {keep00055}. Prüfen Sie {keep00056} sofort nach jedem nativen AWS-Befehl. In POSIX-Shells nutzen Sie sofort {keep00057}. Spätere Befehle ersetzen den Status.",
+    "body36": "Prüfen Sie in dosya-{keep00087} denselben Dateinamen und dieselbe Größe im gewählten Workspace oder API-Schlüsselanker. CLI-Status null und gleiche heruntergeladene Bytes sind der Verbindungstest. Multipart-ETags sind keine normalen MD5-Hashes. Dieses Verfahren gibt Empfängern keinen öffentlichen Link.",
+    "body38": "## Erwartetes Ergebnis und bewusste Bereinigung",
+    "body40": "Sie haben ein eigenes Profil mit erfolgreicher direkter Bucket-Liste und bytegenau geprüftem Testdownload. Behalten Sie es nur bei geplanter weiterer Nutzung. Halten Sie die Zugangsdaten-Dateien privat.",
+    "body42": "Prüfen Sie zum Entfernen **nur dieser bekannten Testdatei** Bucket und Objektschlüssel erneut. Führen Sie dann aus:\n{keep00026}",
+    "body44": "DeleteObject liefert auch bei fehlendem Objektschlüssel 204. Ein stilles Ergebnis beweist nicht, dass das Objekt vorher existierte. Tatsächliches Löschen verschiebt die Datei in den dosya-Papierkorb und widerruft Freigaben. Speicher wird nicht sofort frei. Die Aufbewahrungsfrist richtet sich nach dem Tarif des Inhabers: sieben Tage bei kostenlosen Tarifen, 30 Tage bei bezahlten. Endgültige Bereinigung zerstört die wiederherstellbaren Bytes.",
+    "body46": "Wählen Sie zum Stilllegen der Verbindung {keep00088} am zugehörigen API-Schlüssel. Das ist nicht rückgängig zu machen und sperrt das S3-Paar. Cloud-Daten bleiben. Entfernen Sie nur den Block {keep00058} aus der lokalen Zugangsdaten-Datei und {keep00059} aus der Konfiguration. Prüfen Sie vorher das richtige Profil. Löschen Sie keine gemeinsam genutzten AWS-Konfigurationsdateien. Entfernen Sie lokale Testdateien erst nach allen noch nötigen Prüfungen.",
+    "body48": "## Fehlerbehebung",
+    "body50": "**AccessDenied beim Auflisten oder Herunterladen.** Reiner Upload-Zugriff reicht nicht. Prüfen Sie API-Zugriffsumfang, S3-Protokoll, Workspace-Bindung, Mitgliedsrolle, Adress- und Zeitfensterbeschränkungen. Die S3-Stammliste nutzt normale Dateipfade statt WebDAV-Sammlungsnamen.",
+    "body52": "**SignatureDoesNotMatch.** Prüfen Sie, ob Zugriffsschlüssel-ID und Geheimnis aus demselben S3-Dialog stammen. Der Client muss genau den gesendeten Endpunkt, die Region und den Pfad signieren. Proxy-Umschreibungen oder ein vom Aufrufer gewähltes anderes Profil können auch bei richtig gespeichertem Profil scheitern.",
+    "body54": "**Nutzungs- oder Eingangsdrosselung.** 429 XML {keep00094} kommt von API-Schlüssel-/Rollennutzung. Lesen Sie Message und beachten Sie vorhandenes Retry-After. Bei Parallelitätsablehnung weniger gleichzeitig übertragen. Wiederholungen füllen kein Bytekontingent auf. Die separate Eingangsdrosselung liefert 429 JSON {keep00095} mit Retry-After bei verbrauchten 600 Anfragen/Minute pro Person oder 1.200/Minute pro IP. Warten Sie diese Frist und verteilen Sie anfragereiche Aufträge zeitlich. Workspace-Speicher-/Dateiregeln und täglicher Egress sind separate Grenzen.",
+    "body56": "**Ein Sicherungsclient benötigt Bucket-Versionierung oder Object Lock.** Diese AWS-Einstellungen sind hier nicht unterstützt. Pfadbasierte Adressierung ergänzt sie nicht. Gleichnamige Uploads nutzen dosya-Historie: standardmäßig 10 Versionen, Bereinigung und sieben Tage Aufbewahrung gealterter Versionen bei kostenlosen Inhabern. Das sind keine AWS-S3-Versions-IDs. Behalten Sie unabhängige Originale.",
+    "body58": "Stellen Sie vollständige Zugangsdaten, signierte Anfrage-URLs oder ungeschwärzte {keep00060}-Ausgabe nie in öffentliche Fehlermeldungen. Bei Uhrzeit- oder URL-Ablehnungen siehe die Anleitung zu Signaturzeitfehlern.",
+    "body60": "## Weitere Anleitungen",
+    "body62": "- [S3-Einstellungen, unterstützte Aktionen und Berechtigungsfehler]({keep00075})\n- [S3-Signatur und Gültigkeitsfehler beheben]({keep00076})\n- [AWS-CLI-Konfigurationsreferenz]({keep00077})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Historical evidence, official references, temporary-fixture scope and diagram inspection remain provenance. This translation does not claim fresh CLI or production execution."
+    },
+    "body32": {
+      "number": "English 1,000 becomes German 1.000; page limit unchanged.",
+      "decimal": "German thousands point: 1.000 or 10.000 preserves English 1,000 or 10,000; this is not a decimal fraction."
+    },
+    "body54": {
+      "number": "English 1,200 becomes German 1.200; per-user and per-IP throttles remain separate.",
+      "decimal": "German thousands point: 1.000 or 10.000 preserves English 1,000 or 10,000; this is not a decimal fraction."
+    },
+    "body8": {
+      "term": "Bucket and path are literal English connection-code/config values on the specified surfaces, not invented German app labels."
+    },
+    "body26": {
+      "term": "Shared means the AWS credentials file shared by named profiles, not dosya Freigaben. Resolution path is credential selection, not a filesystem Pfad."
+    },
+    "body28": {
+      "term": "The compound imperative hoch- und herunterladen preserves both upload and download steps."
+    },
+    "body46": {
+      "term": "Shared means an AWS config file used by multiple profiles, not a dosya share. Only the named profile blocks are removed."
+    },
+    "body56": {
+      "term": "Object Lock is a named unsupported AWS feature, not the dosya sperren action."
+    },
+    "body58": {
+      "term": "Issue means a public bug report, not the support-chat Anliegen field."
+    },
+    "summary": {
+      "term": " The German separable imperative richten … ein, Einrichtung or explicit setting values retains the same client setup action."
+    },
+    "body10": {
+      "term": "Ersatz-API-Schlüssel describes replacing lost credentials, not the text-editor Ersetzen action. It preserves creating a new pair, migrating clients and then revoking the old key."
+    }
+  }
+}

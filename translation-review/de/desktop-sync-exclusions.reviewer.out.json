@@ -1,0 +1,106 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Dateien und Ordner von der Desktop-Synchronisierung ausschließen",
+    "summary": "Prüfen Sie die Standardausschlüsse. Fügen Sie vor dem Verknüpfen Namen oder unterstützte Platzhaltermuster hinzu und testen Sie, ob passende Dateien übersprungen werden.",
+    "verification": "Desktop-Assistenten, gemeinsame Ausschlusslogik von Scanner und Dateiüberwachung, IPC-Prüfung und Standardmuster am 2026-10-12 geprüft. Screenshot von Advanced aus lokaler macOS-App. Exakte Namen, Suffix- und Präfixplatzhalter sowie am Stamm verankerte absolute Pfade anhand von Quellcode und Unittests geprüft. Kein neuer durchgängiger Ausschluss-Übertragungstest in Produktion. Darstellung und wiederholte Texte anhand bestehender Schritte und Screenshot-Inhalte geprüft; Migration: apps/help/scripts/rewrite-task-copy.mjs. Produktverhalten und Bilder unverändert.",
+    "keyword0": "Desktop-Synchronisierung Ausschlüsse",
+    "keyword1": "Ausschlussmuster",
+    "keyword2": "Ordner ausschließen",
+    "keyword3": "node_modules ausschließen",
+    "keyword4": "Platzhalter",
+    "keyword5": "Cache-Dateien",
+    "alt9": "Advanced im Desktop-Assistenten mit Ausschlussmustern für Dateien und Ordner, Mustereingabe, Reset to defaults und Start syncing.",
+    "body0": "Legen Sie beim Hinzufügen eines Synchronisierungsordners unter **Erweitert** Ausschlüsse fest. Die Liste wird im Paar gespeichert und gilt für den ersten Scan und spätere Dateiüberwachung. Passende Einträge werden durch dieses Paar nicht hochgeladen, heruntergeladen oder gelöscht.",
+    "body2": "## Vor dem Start",
+    "body4": "- Entscheiden Sie, ob das Paar den Eintrag auf beiden Seiten unberücksichtigt lassen darf. Ausschlüsse gelten für das Paar, unabhängig von der sonstigen Übertragungsrichtung des Modus.\n- Nutzen Sie zuerst einen entbehrlichen Testordner. Legen Sie eine passende und eine ähnlich benannte, nicht passende Datei an, um die Grenze zu prüfen.\n- Prüfen Sie die sichtbaren Vorgaben. Der Assistent beginnt mit gängigen Entwicklungs-, System- und temporären Namen. Jede sichtbare Vorgabe lässt sich entfernen.\n- Erhalten oder verwalten Sie eine vorhandene Kopie in dosya separat. Ein neuer Ausschluss entfernt keine Cloud-Datei.",
+    "body6": "## Schritte: Ausschlüsse beim Einrichten hinzufügen",
+    "body8": "1. Öffnen Sie **Synchronisierung** und wählen Sie **Synchronisierungsordner hinzufügen**.\n2. Wählen Sie Cloud-Ordner und lokalen Ordner, dann **Fortfahren**.\n3. Wählen Sie Modus und Konfliktregel und fahren Sie zu **Erweitert** fort.\n4. Prüfen Sie jeden Eintrag unter **Ausgeschlossene Dateien und Ordner**.\n5. Geben Sie ein unterstütztes Muster ein und wählen Sie **Hinzufügen**. Wiederholen Sie dies für weitere Muster.\n6. Entfernen Sie eine Vorgabe nur, um passende Dateien bewusst einzuschließen. **Auf Standardwerte zurücksetzen** stellt die Anfangsliste wieder her.\n7. Wählen Sie **Synchronisierung starten**. Prüfen Sie **Aktivität** und beide Ordner anhand der passenden und der ähnlich benannten, nicht passenden Datei.",
+    "body10": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-sync-advanced-2026-10-10.webp\">\n    <img src=\"/screenshots/desktop-sync-advanced-2026-10-10.webp\" alt=\"Advanced im Desktop-Assistenten mit Ausschlussmustern für Dateien und Ordner, Mustereingabe, Reset to defaults und Start syncing.\" width=\"512\" height=\"630\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>Die Ausschlussliste ist vor dem Start des Paars sichtbar. Fügen Sie jeweils ein Muster hinzu. Entfernen Sie einen Eintrag nur, wenn passende Dateien eingeschlossen werden sollen. <a href=\"/screenshots/desktop-sync-advanced-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>\n</figure>",
+    "body12": "## Unterstützte Musterformen",
+    "body14": "| Muster | Passende Einträge |\n| --- | --- |\n| `node_modules` | Datei oder Ordner mit genau diesem Namen in beliebiger Tiefe. Ein übersprungener Ordner umfasst seinen Unterbaum. |\n| `.env` | Exakter Punktdatei- oder Ordnername in beliebiger Tiefe. |\n| `*.log` | Namen mit Endung `.log`. |\n| `test_*` | Namen mit Anfang `test_`. |\n| `/bin` | Nur dieser exakte absolute Dateisystempfad, kein Projektordner namens `bin`. |",
+    "body16": "Muster sind einfache Namensregeln, keine vollständige Sprache für reguläre Ausdrücke. Ein Muster mit einem Platzhalter in der Mitte wie `foo*bar` wird an die Dateiüberwachung weitergegeben. Beim ersten Scan werden aber nur exakte Namen, `*.suffix`, `prefix*` und exakte absolute Pfade unterstützt. Nutzen Sie die dokumentierten Formen für gleiches Verhalten bei Scan und Überwachung.",
+    "body18": "## Ein Muster auf korrekte Wirkung prüfen",
+    "body20": "Legen Sie für `*.log` im lokalen Testordner `excluded.log` und `included.log.txt` an. Nach dem ersten Abgleich sollte die `.log`-Datei im Cloud-Ziel fehlen, die ähnlich benannte Datei aber erscheinen. Prüfen Sie **Aktivität** auf einen gegebenenfalls erfassten Überspringgrund.",
+    "body22": "Legen Sie für eine Ordnernamensregel wie `cache` je eine unkritische Datei in `cache/` und `cache-copy/` ab. Der exakte Ordner `cache` samt Unterbaum wird übersprungen. `cache-copy` sollte weiter berücksichtigt werden.",
+    "body24": "## Grenzen und vorhandene Dateien",
+    "body26": "Ein Ausschluss bestimmt, was dieses Paar zur Übertragung berücksichtigt. Er löscht keine vorhandene Cloud-Kopie und blendet sie nicht nachträglich unter Dateien aus. Verwalten Sie sie separat, nachdem Sie geprüft haben, dass Sie sie nicht mehr benötigen.",
+    "body28": "Die aktuelle Übersicht bietet keinen Editor für gespeicherte Ausschlüsse. Pausieren Sie zum Ändern das Paar, notieren Sie Modus und Ziele, entfernen Sie es und erstellen Sie es mit der gewünschten Liste neu. Lokale und Cloud-Dateien bleiben erhalten. Das neue Paar führt einen neuen Vergleich durch.",
+    "body30": "## Stets übersprungene technische Einträge",
+    "body32": "Das Modul überspringt stets eigene temporäre Synchronisierungsmarker, kurzlebige Office-/Editor-Sperrdateien, Editor-Sicherungsdateien mit Endung `~`, macOS-AppleDouble-Begleitdateien und die echten virtuellen Dateisystemwurzeln `/proc`, `/sys`, `/dev` und `/run`. Diese Schutzregeln sind keine entfernbaren Vorgaben.",
+    "body34": "## Erwartetes Ergebnis",
+    "body36": "Der passende Testeintrag wird nicht übertragen. Die ähnlich benannte Datei wird normal übertragen. Der Ausschluss gilt beim Abschluss nicht als Dateifehler.",
+    "body38": "## Fehlerbehebung",
+    "body40": "**Ein Muster schließt zu viel aus.** Vergleichen Sie die unterstützten Formen und testen Sie einen ähnlich benannten, nicht passenden Eintrag. Sichern Sie wichtige Kopien. Entfernen Sie das Paar und erstellen Sie es mit engerem Muster neu.",
+    "body42": "**Eine passende Datei ist schon in der Cloud.** Der Ausschluss löschte sie nicht. Sie wurde früher oder anders hochgeladen oder gehört zu einem anderen Paar. Prüfen Sie Aktivität und verwalten Sie die Kopie separat.",
+    "body44": "**Eine Datei wurde nicht übersprungen.** Prüfen Sie, ob das Muster vor **Synchronisierung starten** vorlag und die Datei im lokalen Ordner dieses Paars liegt. Prüfen Sie Groß-/Kleinschreibung und nutzen Sie eine dokumentierte Musterform.",
+    "body46": "**Trotz entfernter Vorgabe wird der Eintrag übersprungen.** Gewisse temporäre und virtuelle Systemeinträge werden zum sicheren Betrieb stets übersprungen. Prüfen Sie sonst, ob ein weiteres Muster passt.",
+    "body48": "**Ich muss eine gespeicherte Liste ändern.** Notieren Sie Cloud-Ordner, lokalen Pfad und Modus. Pausieren und entfernen Sie das Paar. Erstellen Sie es mit korrigierten Ausschlüssen neu.",
+    "body50": "## Häufige Fragen",
+    "body52": "### Löscht ein Ausschluss vorhandene Dateien in dosya?",
+    "body54": "Nein. Passende Einträge entfallen bei künftigen Übertragungen dieses Paars. Vorhandene Cloud-Dateien bleiben, bis jemand sie separat verwaltet.",
+    "body56": "### Lässt sich ein absoluter Systempfad ohne gleichnamige Projektordner ausschließen?",
+    "body58": "Ja. Der führende Schrägstrich bindet das Muster an den exakten absoluten Pfad. `/bin` passt nicht zum Projektordner `bin`.",
+    "body60": "### Sind Ausschlüsse eine Sicherungsrichtlinie?",
+    "body62": "Nein. Sie legen die Übertragungsmenge dieses Paars fest. Sichern Sie wichtige Dateien separat, auch bewusst ausgeschlossene Einträge.",
+    "body64": "## Weitere Anleitungen",
+    "body66": "- [Desktop-Synchronisierung einrichten](/desktop/sync-folder)\n- [Desktop-Synchronisierungsmodus wählen](/desktop/sync-modes)\n- [Synchronisierung mit Probleme und Aktivität prüfen](/desktop/sync-issues)\n"
+  },
+  "terms": [
+    {
+      "en": "filesystem watcher",
+      "de": "Dateiüberwachung",
+      "pos": "noun f",
+      "where": "Help: filesystem change monitoring used by desktop sync; ordinary process, not an invented UI control",
+      "rejected": []
+    },
+    {
+      "en": "exclusion pattern",
+      "de": "Ausschlussmuster",
+      "pos": "noun n",
+      "where": "Help: saved name/wildcard/absolute-path rule excluding files from one desktop sync pair",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Historical Advanced screenshot name and test scope retained; not a new production test."
+    },
+    "alt9": {
+      "term": "Advanced, Reset to defaults and Start syncing are exact English screenshot controls."
+    },
+    "body0": {
+      "term": "Legen Sie … fest is the idiomatic exclusion-rule instruction; this is not an Einrichten button."
+    },
+    "body4": {
+      "term": "Matching means satisfying an exclusion pattern, not a search Treffer. Passende/nicht passende Datei retains the test boundary."
+    },
+    "body8": {
+      "term": "Modus refers to the sync mode in this whole flow; passend here means the exclusion-pattern test, not search Treffer."
+    },
+    "body20": {
+      "term": "Matching file means one whose name satisfies the pattern, not a search Treffer."
+    },
+    "body28": {
+      "term": "Bietet keinen Editor describes the absence of editing existing exclusions, not the Bearbeiten permission or button."
+    },
+    "body36": {
+      "term": "Passender Testeintrag / ähnlich benannte Datei preserves matching vs near-matching patterns; no search Treffer is meant."
+    },
+    "body40": {
+      "term": "Ein ähnlich benannter, nicht passender Eintrag expresses the exact near-match exclusion test; no search Treffer is meant."
+    },
+    "body42": {
+      "term": "Hochgeladen is the inflected upload verb. Anders hochgeladen retains another upload path, not a filesystem Pfad."
+    },
+    "body46": {
+      "term": "Ob ein weiteres Muster passt expresses exclusion matching, not a search Treffer."
+    },
+    "body58": {
+      "term": "Passt nicht is the exclusion-match verb; not the search-hit noun Treffer."
+    },
+    "body62": {
+      "term": "Dieses Paar refers to this established Synchronisierungspaar; backup boundary remains explicit."
+    }
+  }
+}

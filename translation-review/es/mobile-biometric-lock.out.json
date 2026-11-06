@@ -1,0 +1,52 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Activa el bloqueo biométrico de la app",
+    "summary": "Protege la app móvil con un dato biométrico registrado en el dispositivo, prueba el bloqueo tras pasar a segundo plano y recupera el acceso si deja de estar disponible.",
+    "verification": "Revisado el 14/10/2026 en el código local de {keep00000}, {keep00001}, {keep00002}, {keep00003} y sus pruebas Jest específicas. No se probaron el diálogo biométrico ni la alternativa del sistema en un dispositivo físico o servicio de producción.",
+    "keyword0": "bloqueo biométrico de dosya",
+    "keyword1": "app de almacenamiento en la nube con Face ID",
+    "keyword2": "bloqueo con huella en Android",
+    "keyword3": "seguridad de la cuenta móvil",
+    "keyword4": "desbloquear dosya",
+    "alt8": "Proceso desde el interruptor de Seguridad hasta la prueba de desbloqueo al volver de segundo plano.",
+    "alt9": "Identidad del perfil de dosya para verificar qué cuenta tiene la sesión iniciada y está protegida por el bloqueo local.",
+    "body0": "{keep00028} protege la interfaz de dosya con la sesión iniciada en un móvil. Usa los datos biométricos ya registrados en el sistema operativo. No sustituye la contraseña ni activa la verificación en dos pasos, ni cambia el cifrado de archivos en la nube ni revoca sesiones.",
+    "body2": "Toda cuenta con la sesión iniciada puede usarlo, con cualquier plan o rol del espacio de trabajo. dosya oculta toda la sección {keep00029} si el dispositivo indica que no tiene hardware biométrico o ninguna identidad registrada.",
+    "body4": "{keep00004}{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}Activa la preferencia local, pasa dosya a segundo plano y vuelve para verificar el bloqueo real. {keep00012}Abrir captura a tamaño completo{keep00013}.{keep00014}{keep00015}",
+    "body6": "## Antes de empezar",
+    "body8": "- Registra Face ID, Touch ID o un dato biométrico compatible con Android en los ajustes de seguridad del móvil.\n- Inicia sesión en la cuenta de dosya que quieras proteger mientras la app esté abierta.\n- Recuerda la contraseña de dosya y conserva cualquier método de recuperación de la verificación en dos pasos. El bloqueo de app no recupera la cuenta.\n- Termina o pausa tareas con archivos sensibles antes de probarlo para que cancelar el diálogo no interrumpa una acción que revisabas.",
+    "body10": "## Pasos",
+    "body12": "1. En dosya, abre {keep00030}.\n2. Elige {keep00031}, con la descripción {keep00032}. La pantalla se titula {keep00033}.\n3. En {keep00034}, activa {keep00035}. La preferencia se guarda al instante. La implementación actual no pide confirmar el registro en ese momento.\n4. Pasa dosya completamente a segundo plano abriendo otra app. Mostrar solo el diálogo biométrico del sistema crea un estado inactivo, no un paso real a segundo plano. Por eso, tras desbloquearse, dosya no repite el diálogo en bucle.\n5. Vuelve a dosya. El sistema muestra el diálogo con {keep00036}.\n6. Completa la comprobación biométrica registrada. Si se cancela o falla, dosya muestra {keep00037} y un botón {keep00038}. Púlsalo para reintentar.\n7. Vuelve a {keep00039} y confirma que {keep00040} sigue activado tras reiniciar la app con normalidad.",
+    "body14": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}Comprueba la identidad del perfil antes de probar un bloqueo local en un móvil compartido. {keep00021}Abrir captura a tamaño completo{keep00022}.{keep00023}{keep00024}",
+    "body16": "## Resultado esperado",
+    "body18": "Al volver a la app después de haberla pasado a segundo plano, se exige autenticación local antes de mostrar las pestañas con la sesión iniciada. Si se supera, la app se abre al instante. Si se cancela o falla, queda visible {keep00041} con otra acción {keep00042}.",
+    "body20": "## Consecuencias para el dispositivo y la cuenta",
+    "body22": "- La preferencia se guarda en el almacenamiento seguro de la instalación. Cerrar sesión o borrar los datos al cambiar de cuenta conserva la preferencia a propósito: también protege la siguiente cuenta del móvil.\n- Si el hardware biométrico deja de estar disponible o se eliminan todos los datos registrados, dosya permite entrar sin bloqueo para evitar un acceso imposible. Regístralos otra vez en el sistema y revisa el interruptor.\n- La app no envía una plantilla biométrica a dosya. El puente de autenticación local de Expo solo devuelve si la comprobación del sistema se superó.\n- El bloqueo se aplica al iniciar la app y al volver de segundo plano. Es independiente del token de acceso de una hora y de la sesión móvil renovable de 60 días.\n- Desactivar el interruptor quita la preferencia local al instante y no exige permiso del espacio de trabajo.",
+    "body24": "## Solución de problemas",
+    "body26": "**Falta la sección Bloqueo de app.** Solo se muestra si el sistema indica que hay hardware compatible y un dato biométrico registrado. Configúralo en los ajustes de seguridad del sistema y vuelve a {keep00043}.",
+    "body28": "**No apareció un diálogo al activar el interruptor.** Es lo previsto. Pasa dosya a segundo plano, vuelve y prueba el bloqueo.",
+    "body30": "**Sigue la pantalla Bloqueado.** Pulsa {keep00044} y completa el diálogo del sistema. Si la identidad registrada ya no funciona, cierra dosya, vuelve a configurarla o quítala en los ajustes del sistema y abre la app. Sin datos biométricos utilizables, se abre sin bloqueo para revisar el interruptor.",
+    "body32": "**Cambiar de cuenta no desactivó la opción.** El bloqueo es local a propósito. Desactiva {keep00045} en la sesión nueva si no conviene al nuevo usuario.",
+    "body34": "## Guías relacionadas",
+    "body36": "- [Inicia sesión en dosya desde el móvil]({keep00025})\n- [Revisa y revoca sesiones]({keep00026})\n- [Cambia de cuenta en la app móvil]({keep00027})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "sources are code review provenance, not import source."
+    },
+    "body8": {
+      "term": "2FA written out as verificación en dos pasos."
+    },
+    "body12": {
+      "term": "background is app state, not support presence."
+    },
+    "body0": {
+      "term": "replace means account password substitution, not find-bar Reemplazar."
+    },
+    "body26": {
+      "term": "source means app implementation provenance, not remote import source."
+    }
+  }
+}

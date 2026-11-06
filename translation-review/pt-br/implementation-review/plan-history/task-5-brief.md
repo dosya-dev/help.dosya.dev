@@ -1,0 +1,9 @@
+### Task 5: Catalog label prefixes discovered during authoring
+
+**Files:** `apps/help/scripts/translate-help.mjs`, `apps/help/test/translate-help-portuguese.test.ts`. Do not mutate root-authored batches/results/sidecars/glossary or canonical inputs.
+
+- [ ] Reproduce account-workspaces protected keep00044: English documentation **Joined** is only the literal prefix of actual web `profile.label.joinedWjoinedAt` = `Joined {wJoined_at}`. Actual Portuguese catalog is `Entrada: {wJoined_at}`, shown by `apps/web/src/pages/profile/workspaces.tsx`; current generic **Entrou em** is the wrong visible label.
+- [ ] Extend validated catalog annotations with explicit `part: "prefix"`, retaining full-label default. Accept a prefix only when the complete canonical English and Portuguese templates each consist of a nonempty literal prefix followed by the same single named trailing interpolation, and the exact documented source label equals the English literal prefix. Emit only the Portuguese literal prefix, retaining punctuation (`**Entrada:**`). Keep catalog-key/source-file/uses/sourceValue validation and existing screenshot/English-only conflict protections.
+- [ ] Reject wrong literal, different variable, arbitrary substring, multi-placeholder/ICU shapes and invalid part values before target artifacts change. Removing an annotation restores baseline. Raw sidecar and resolved assembly changes remain bound by existing freshness guards.
+- [ ] Write failing real-catalog regression first, implement only this fix, verify existing full/template annotation regressions plus affected translator tests, and commit only owned files. Existing 787 extracted field/token/source/template shapes stay unchanged.
+- [ ] Independent task review; root applies the actual annotation and continues the held article. No publication or source/catalog writes.

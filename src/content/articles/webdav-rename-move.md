@@ -2,14 +2,14 @@
 {
   "articleId": "hc-webdav-rename-move",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Rename and move files over WebDAV",
   "summary": "Rename or move a Dosya file over WebDAV with a full-access key, confirm the required role permissions, and prevent accidental destination overwrites.",
   "category": "integrations",
   "articleSlug": "webdav-rename-move",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webdav/methods/move.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/lib/webdav/views.ts, apps/api/src/lib/webdav/listing-cache.ts, apps/api/src/lib/backup-lock.ts, and apps/api/src/pages/webdav/[...path].ts. No production resource was renamed or moved.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webdav/methods/move.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/lib/webdav/views.ts, apps/api/src/lib/webdav/listing-cache.ts, apps/api/src/lib/backup-lock.ts, and apps/api/src/pages/webdav/[...path].ts. No production resource was renamed or moved. Narrow source check on 2026-10-23: Verified apps/api/src/lib/webdav/methods/move.ts and its move.repo.unit.test.ts, apps/api/src/lib/repo/repo-d1/files.ts, apps/api/src/lib/workspace-do/repo/files.ts and apps/api/src/pages/api/files/[id]/index.ts restore path: MOVE overwrite soft-deletes the displaced file and revokes shares; the row can be restored before purge after normal access checks and resolution of a live-name conflict. Restore does not reactivate revoked share links. Replaced the blanket irreversible-location claim with that distinction. Original full-article review date retained; no production write.",
   "related": [
     "hc-webdav-connect",
     "hc-webdav-cyberduck"
@@ -39,7 +39,7 @@ Perform the operation in **All** or an anchored mount's real tree. The unanchore
 
 <figure class="help-screenshot"><a href="/screenshots/developer-webdav-overview-2026-10-13.webp"><img src="/screenshots/developer-webdav-overview-2026-10-13.webp" alt="Dosya WebDAV landing page showing the mounted-drive connection and Browse stage where file actions begin." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Dosya WebDAV landing page showing the mounted-drive connection and Browse stage where file actions begin. <a href="/screenshots/developer-webdav-overview-2026-10-13.webp">Open full-size screenshot</a>.</figcaption></figure>
 
-MOVE treats overwrite as allowed unless the client sends `Overwrite: F`. If a file already exists and overwrite proceeds, Dosya soft-deletes that destination, revokes its share links, and returns 204 after replacement; the role needs delete-own or delete-any permission according to the destination owner. A new destination returns 201. To avoid this irreversible current-location change and share revocation, choose an unused name.
+MOVE treats overwrite as allowed unless the client sends `Overwrite: F`. If a file already exists and overwrite proceeds, Dosya soft-deletes that destination, revokes its share links, and returns 204 after replacement; the role needs delete-own or delete-any permission according to the destination owner. A new destination returns 201. The displaced file remains recoverable from Trash until permanent purge, subject to normal restore permissions; first resolve any live-name conflict at its original location. Restoring that file does not recreate its revoked share links. Choose an unused name to avoid displacing another file and revoking its shares.
 
 Different resource types cannot overwrite each other. Invalid or missing destinations return 400/409, a hidden source appears as 404, and a concurrent collision returns **Conflict: resource was modified concurrently, retry the move**.
 

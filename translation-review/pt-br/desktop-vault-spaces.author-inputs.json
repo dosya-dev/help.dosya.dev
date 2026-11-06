@@ -1,0 +1,55 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "2f9317a48c746fd2a0774db06204c96981f89d42709e9d758bf5b56b7a820271",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 25,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/desktop-vault-spaces.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/desktop-vault-spaces.json",
+  "catalogsRead": [
+    "packages/i18n/desktop/en.catalog.json",
+    "packages/i18n/desktop/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/desktop/src/renderer/components/vault/VaultBrowser.tsx",
+    "apps/desktop/src/renderer/components/vault/VaultSpaces.tsx",
+    "apps/desktop/src/renderer/lib/use-narrow-window.ts",
+    "apps/desktop/src/renderer/lib/vault/store.ts:417-582",
+    "apps/api/src/pages/api/e2ee/my-workspaces.ts"
+  ],
+  "catalogDecisions": [
+    "All protected labels verified at real VaultBrowser/VaultSpaces/store callsites and desktop BR catalog, including full missing-shared/open-space errors. Screenshot labels remain English."
+  ],
+  "sourceIssues": [
+    {
+      "fields": [
+        "body10"
+      ],
+      "sourceFile": "apps/api/src/pages/api/e2ee/my-workspaces.ts:24-28; apps/desktop/src/renderer/lib/vault/store.ts:551-562",
+      "evidence": "Canonical says legacy Spaces without stored workspace association appear under My Spaces. Existing locally created legacy entries can, but a newly discovered legacy Space has null scope and createdByMe=false, hence shared=true and Shared with me. Translation preserves canonical generalization; source-owner should qualify it.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "fields": [
+        "body26"
+      ],
+      "sourceFile": "apps/desktop/src/renderer/lib/vault/store.ts:484-500",
+      "evidence": "Canonical says browsing does not upload or rename. Opening calls reconcileWorkspaceName; when remote name is absent and local known name is not a stub it invokes engine.renameWorkspace(known.name), writing encrypted name metadata. Translation preserves canonical promise pending source-owner reconciliation.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ],
+  "authorReadiness": {
+    "fields": 25,
+    "canonicalErrors": 0,
+    "unexplainedWarnings": 0,
+    "allExpandedFieldsInspected": true,
+    "maskedAndExpandedUtf16WithinMax": true
+  }
+}

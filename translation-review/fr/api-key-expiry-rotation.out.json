@@ -1,0 +1,44 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Remplacer une clé API avant son expiration",
+    "summary": "Dupliquez les paramètres disponibles d’une clé qui expire, rétablissez limites et expiration, validez le remplacement, puis révoquez l’ancien secret sans interruption.",
+    "verification": "Vérification locale le 15/10/2026 à partir de {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} et {keep00007}. En production : cette séquence de remplacement et révocation n’a pas encore été réexécutée.",
+    "keyword0": "expiration et rotation de clé API",
+    "keyword1": "opérations développeur",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre volets : dupliquer les paramètres, rétablir limites et expiration, déployer le nouveau secret et attendre cinq minutes avant de vérifier le refus de la clé révoquée.",
+    "alt8": "Référence « Remplacer une clé API avant son expiration » : vue d’ensemble API REST dosya, liens Get API Key et View SDKs.",
+    "body0": "La rotation exige un chevauchement : créez et validez le remplacement pendant que la clé actuelle fonctionne, puis révoquez l’ancien identifiant une fois tous les clients migrés.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Quatre volets : dupliquer les paramètres, rétablir limites et expiration, déployer le nouveau secret et attendre cinq minutes avant de vérifier le refus de la clé révoquée. {keep00018}Ouvrir la capture en taille réelle{keep00019}.{keep00020}{keep00021}",
+    "body4": "## Avant la rotation",
+    "body6": "Ouvrez {keep00033} à {keep00008} et développez la clé qui expire. L’interface indique **Expire _date_** pour une date future et signale les clés expirant sous 30 jours. Les clés expirées comptent toujours dans le plafond de 3 du forfait gratuit et le plafond absolu de 20.",
+    "body8": "Les clés ne se modifient pas. {keep00034} ouvre un brouillon de remplacement, mais l’expiration est réglée sur {keep00035} et les limites d’usage sont vides, car la route de liste ne les renvoie pas. Les secrets S3 ne sont pas copiés.",
+    "body10": "## Étapes",
+    "body12": "1. Recensez tous les clients de l’ancienne clé : protocole, espace de travail, périmètre de dossiers, restrictions d’IP ou d’horaires et plafonds d’usage notés hors de dosya.\n2. Sélectionnez {keep00036}, renommez la clé pour identifier la rotation, puis vérifiez {keep00037} sans supposer que tous les champs ont été copiés.\n3. Ressaisissez les limites de requêtes par minute, téléchargement par jour, taille de fichier et transferts simultanés. Choisissez explicitement {keep00038}, {keep00039} ou {keep00040}.\n4. Sélectionnez {keep00041}, copiez le secret {keep00009}, affiché une seule fois dans la boîte **La clé … est prête**, et créez séparément des identifiants S3 si le client utilise cette passerelle.\n5. Déployez le remplacement un client à la fois et vérifiez une requête autorisée réelle ainsi que le périmètre attendu avant de retirer l’ancien secret.\n6. Développez l’ancienne ligne, choisissez {keep00042}, lisez l’avertissement d’irréversibilité, confirmez et vérifiez que l’ancien identifiant est refusé tandis que le nouveau fonctionne.",
+    "body14": "## Délais et récupération",
+    "body16": "L’authentification vérifie l’expiration au chargement d’une clé ; son cache dure 300 secondes. Traitez l’échéance affichée comme l’heure d’arrêt et anticipez la rotation, sans compter sur le cache pour prolonger l’accès. La révocation supprime définitivement la ligne et programme la suppression des entrées de cache REST et S3. Arrêtez l’ancien client, attendez jusqu’à cinq minutes pour le cache et vérifiez le refus avant de considérer l’ancien secret inutilisable partout.",
+    "body18": "Avec 3 clés sur un compte gratuit, supprimez une clé inutile ou passez à un forfait supérieur pour libérer de la place. Tous les forfaits plafonnent à 20 clés : à 20, il faut supprimer un identifiant confirmé inutilisé. Une mise à niveau ne relève pas ce plafond. Ne révoquez pas la clé active pour faire de la place sans solution de remplacement sûre.",
+    "body20": "## Résultat attendu",
+    "body22": "L’intégration fonctionne avec le nouveau secret et les restrictions rétablies. L’ancienne clé n’est plus utilisée et renvoie une erreur d’authentification après sa révocation irréversible.",
+    "body24": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Référence « Remplacer une clé API avant son expiration » : vue d’ensemble de l’API REST dosya avec les liens **Get API Key** et **View SDKs**. {keep00027}Ouvrir la capture en taille réelle{keep00028}.{keep00029}{keep00030}",
+    "body26": "## Guides associés",
+    "body28": "- [Démarrage rapide de l’API REST]({keep00031})\n- [Examiner les envois de webhooks]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "free": "profile.status.expiresKexpiresAt traduit Expires {date} par Expire {date} ; date représente ici la valeur dynamique."
+    },
+    "body12": {
+      "free": "Le titre complet profile.heading.createddraftnameIsReady est La clé {createdDraftName} est prête ; les points de suspension représentent le nom dynamique."
+    },
+    "summary": {
+      "term": "Duplicate est le verbe dupliquer les paramètres, pas un doublon de fichier."
+    },
+    "body18": {
+      "term": "Upgrade est une modification de forfait en prose, rendue par « passez à un forfait supérieur » et « mise à niveau », pas le libellé du bouton Mettre à niveau."
+    }
+  }
+}

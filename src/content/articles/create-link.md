@@ -2,14 +2,14 @@
 {
   "articleId": "hc-create-link",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Create a secure file sharing link",
   "summary": "Create and test a cloud file sharing URL with the right recipient access, password, expiry, download controls and workspace policy.",
   "category": "sharing",
   "articleSlug": "create-link",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/components/share-modal.tsx, apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/api/src/pages/api/files/[id]/share.ts, apps/api/src/pages/api/files/share-bundle.ts, apps/api/src/lib/share/create.ts, apps/api/src/lib/share/expiry.ts, apps/api/src/lib/share/recipients.ts, apps/api/src/lib/share/downloads.ts, apps/api/src/lib/share/download-session.ts, apps/api/src/lib/share/egress.ts, apps/api/src/lib/share/lock-gate.ts, apps/api/src/lib/share/view-only-image.ts, apps/api/src/lib/share/view-only-image.unit.test.ts, public share routes and focused tests. Verified current labels, role and workspace gates, public versus restricted recipients, password/expiry/download limits and preview byte-session counting, format-specific View-only image delivery, Free-plan ceilings, configured locks versus personal unlocks, notification outcomes, separate link-result and email-send completion paths, immediate revocation and the current unsaved By-link title field. Existing creation and result captures were inspected and remain accurate.",
+  "lastReviewed": "2026-10-23",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/components/share-modal.tsx, apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/api/src/pages/api/files/[id]/share.ts, apps/api/src/pages/api/files/share-bundle.ts, apps/api/src/lib/share/create.ts, apps/api/src/lib/share/expiry.ts, apps/api/src/lib/share/recipients.ts, apps/api/src/lib/share/downloads.ts, apps/api/src/lib/share/download-session.ts, apps/api/src/lib/share/egress.ts, apps/api/src/lib/share/lock-gate.ts, apps/api/src/lib/share/view-only-image.ts, apps/api/src/lib/share/view-only-image.unit.test.ts, public share routes and focused tests. Verified current labels, role and workspace gates, public versus restricted recipients, password/expiry/download limits and preview byte-session counting, format-specific View-only image delivery, Free-plan ceilings, configured locks versus personal unlocks, notification outcomes, separate link-result and email-send completion paths, immediate revocation and the By-link title and message payload fields and their stored share-page values. Correction checked 2026-10-23 against apps/web/src/components/share-modal.tsx:348-350,409-410; apps/api/src/pages/api/files/[id]/share.ts; apps/api/src/lib/share/create.ts:91-93,214-216,373,435; and apps/api/src/lib/share/create.unit.test.ts:505-507. The current By-link request persists trimmed title and message on the share.. Existing creation and result captures were inspected and remain accurate.",
   "related": [
     "hc-password-link",
     "hc-named-recipients",
@@ -65,7 +65,7 @@ In **Files**, choose **Share** on a completed file, select **By link** for a pub
    - **View only.** blocks the normal attachment download and serves eligible inline previews. JPEG, PNG and HEIC are re-encoded as WebP with the longest edge capped at 1,600 px. WebP, AVIF, GIF, SVG, BMP and ICO lack that server decoder and can be shown inline as their original bytes, so View only does not promise that every image preview withholds the source bytes. Any visible material can still be captured.
    - **Remove photo metadata.** strips location, camera and capture-time metadata from delivered photos while leaving the workspace original unchanged.
    - **Download limit (optional)** accepts a whole number from 1 through 10,000. The first eligible preview or download byte session claims one slot, including a View-only preview. Later Range requests for that same file within its one-hour signed session reuse the claim; a new browser or later session can consume another.
-4. The current dialog also displays **Title (optional)**. The current **By link** request does not persist that field, so do not rely on it to identify or secure the public delivery. Use the target name and the row in **Shared**.
+4. The current dialog also displays **Title (optional)**. The current **By link** request saves the trimmed **Title (optional)** and message with the share and displays them on the recipient page. Set a clear title when the filename alone does not identify the delivery; verify the saved values in **Shared** after creation.
 
 <figure class="help-screenshot">
   <a href="/screenshots/share-password-2026-10-10.webp">

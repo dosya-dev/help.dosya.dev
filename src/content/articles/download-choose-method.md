@@ -2,14 +2,14 @@
 {
   "articleId": "hc-download-choose-method",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Choose a direct download or ZIP archive",
   "summary": "Download one cloud file directly, or package folders and selected items as one or more streamed ZIP archives within Dosya's archive limits.",
   "category": "uploading",
   "articleSlug": "download-choose-method",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/files.tsx, apps/web/src/lib/archive-download.ts, apps/web/src/lib/archive-download.test.ts, apps/web/src/pages/files.download.test.tsx, apps/api/src/pages/api/files/[id]/download.ts, apps/api/src/pages/api/files/download-archive.ts, apps/api/src/pages/api/files/download-archive.access.unit.test.ts, apps/api/src/pages/api/files/download-archive.get.unit.test.ts, apps/api/src/pages/api/files/download-archive.repo.unit.test.ts, apps/api/src/lib/archive-stream.ts and apps/api/src/lib/archive-stream.unit.test.ts. Verified direct-file and Download ZIP controls, streamed archive behavior, split-request ceilings, server archive limits, silent filtering of inaccessible entries, the ordinary all-inaccessible 404 response and object-read-only missing notes. The current single-file menu capture was inspected; the generic workflow map was removed rather than presented as product UI.",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/files.tsx, apps/web/src/lib/archive-download.ts, apps/web/src/lib/archive-download.test.ts, apps/web/src/pages/files.download.test.tsx, apps/api/src/pages/api/files/[id]/download.ts, apps/api/src/pages/api/files/download-archive.ts, apps/api/src/pages/api/files/download-archive.access.unit.test.ts, apps/api/src/pages/api/files/download-archive.get.unit.test.ts, apps/api/src/pages/api/files/download-archive.repo.unit.test.ts, apps/api/src/lib/archive-stream.ts and apps/api/src/lib/archive-stream.unit.test.ts. Verified direct-file and Download ZIP controls, streamed archive behavior, split-request ceilings, server archive limits, silent filtering of inaccessible entries, the ordinary all-inaccessible 404 response and object-read-only missing notes. The current single-file menu capture was inspected; the generic workflow map was removed rather than presented as product UI. Narrow source check on 2026-10-23: Verified apps/web/src/pages/files.tsx file-menu Download visibility depends on download_files, while apps/api/src/pages/api/files/[id]/download.ts separately refuses view-only and other inaccessible targets; distinguished a missing action from a visible action that is refused. Original full-article review date retained; no production download.",
   "related": [
     "hc-download-files",
     "hc-verify-downloaded-archive",
@@ -90,7 +90,7 @@ A **MISSING -** text entry means an item passed access filtering but its object 
 
 ## Troubleshooting
 
-**Download is absent from the menu.** Your role may lack download permission, or the item may be view-only, hidden, deleted or blocked by a lock. Ask an owner or admin to check the role and item state.
+**Download is absent from the menu.** Confirm that the role has download permission and that you are in the live Files view. A visible Download action is not proof that the request will pass the item’s lock, hidden, role and ancestor checks; a view-only file can show the action and then refuse the download. Ask an owner or admin to check the role and item state.
 
 **The ZIP request says `Too many files to archive at once (max 10000)`.** Divide the folder or selection into groups with fewer expanded entries.
 

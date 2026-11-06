@@ -1,0 +1,53 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Verifica un cambio por API antes del siguiente paso",
+    "summary": "Verifica cada escritura API con su comprobante y una lectura del estado esperado. Usa marcadores D1 solo para ordenar las partes de la solicitud que usan D1.",
+    "verification": "Revisión local del 15/10/2026 frente a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧ y ⟦KEEPTOKENH⟧. No se ejecutaron cambios en producción.",
+    "keyword0": "verificar cambios por API",
+    "keyword1": "precauciones al cambiar datos por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: define el estado esperado, guarda el comprobante, limita marcadores D1 a la ordenación en D1 y compara una lectura de verificación específica.",
+    "alt8": "Página de dosya para desarrolladores con accesos a API y SDK para verificar un cambio por API antes del siguiente paso.",
+    "body0": "Una respuesta 2xx prueba que la ruta cumplió su contrato. Una lectura específica prueba que el siguiente paso puede ver el estado esperado. ⟦KEEPTOKENI⟧ de dosya ordena lecturas de sesión D1. El contenido de archivos puede estar en un objeto de espacio de trabajo fuera de esa ordenación.",
+    "body2": "⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧El diagrama muestra cómo definir el estado esperado, guardar el comprobante, limitar ⟦KEEPTOKENJ⟧ a la ordenación en D1 y comparar una lectura de verificación específica. ⟦KEEPTOKENV⟧Abrir captura a tamaño completo⟦KEEPTOKENW⟧.⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧",
+    "body4": "## Antes de empezar",
+    "body6": "- Define el estado esperado antes del cambio: ID exacto, carpeta superior, nombre, estado eliminado, versión o tamaño en bytes.\n- Conoce cómo se comporta la ruta al repetirla. La subida en una sola operación tiene clave de idempotencia. Un DELETE de archivo sin opciones puede purgarlo definitivamente en la segunda llamada.\n- Guarda estado y cuerpo de respuesta como comprobante. Conserva ⟦KEEPTOKENK⟧, si aparece, para lecturas posteriores en D1.",
+    "body8": "## Pasos",
+    "body10": "1. Lee el recurso y anota ID y estado actuales. Descarta suposiciones locales obsoletas antes de convertirlas en una escritura.\n2. Envía un cambio de alcance limitado. Exige estado y campos documentados, como ⟦KEEPTOKENL⟧ al mover o renombrar, o un comprobante de archivo subido.\n3. Guarda ⟦KEEPTOKENM⟧ si la respuesta lo incluye. Envíalo en la siguiente solicitud para ordenar su sesión D1. No crea ordenación entre sistemas de almacenamiento para un objeto de espacio de trabajo.\n4. Haz la lectura de verificación propia del cambio: obtén el mismo ID tras mover o renombrar, consulta eliminados tras enviar a la papelera o lee el ID que devolvió la subida.\n5. Compara la lectura con el estado esperado declarado. Un listado anterior vacío no prueba que el elemento exista en su nuevo estado previsto.\n6. Guarda el comprobante y el estado verificado antes de la siguiente acción dependiente. Si no puedes verificarlo, pausa e inspecciona en vez de repetir una escritura insegura.",
+    "body12": "⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧La página general para desarrolladores ofrece los accesos a API y SDK citados en «Verifica un cambio por API antes del siguiente paso». ⟦KEEPTOKENAE⟧Abrir captura a tamaño completo⟦KEEPTOKENAF⟧.⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧",
+    "body14": "## Resultado esperado",
+    "body16": "Comprobante y lectura específica coinciden en recurso y estado confirmado. La automatización posterior solo empieza al ver el estado esperado de esa operación. Un marcador D1 solo ayuda cuando la lectura usa D1.",
+    "body18": "## Problemas",
+    "body20": "**El cambio se completó, pero la lectura parece obsoleta.** Confirma el mismo ID y espacio de trabajo. Propaga el marcador D1 de respuesta para estado en D1. Evalúa el contenido del objeto de espacio de trabajo según la respuesta de la ruta.",
+    "body22": "**Se perdió la respuesta.** Lee primero. Repite solo si la ruta documenta idempotencia o la condición previa observada prueba que la solicitud original no se confirmó.",
+    "body24": "**La ubicación anterior está vacía.** Comprueba por ID el destino o el listado de eliminados. La ausencia no basta como estado esperado.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Usa operaciones de carpeta](⟦KEEPTOKENAI⟧)\n- [Empieza con la API REST](⟦KEEPTOKENAJ⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "postcondition",
+      "es": "estado esperado",
+      "pos": "noun m",
+      "where": "API mutation verification: exact resource ID, parent, name, deletion state, version or byte size the verification read must show before dependent work",
+      "rejected": []
+    },
+    {
+      "en": "precondition",
+      "es": "condición previa",
+      "pos": "noun f",
+      "where": "API mutation replay: observed condition before a write used to determine whether the earlier operation committed",
+      "rejected": []
+    },
+    {
+      "en": "bookmark (D1 session)",
+      "es": "marcador D1",
+      "pos": "noun m",
+      "where": "D1 session read ordering carried in X-D1-Bookmark; not book-reader or saved-connection bookmarks and not a cross-storage consistency guarantee",
+      "rejected": []
+    }
+  ],
+  "notes": {}
+}

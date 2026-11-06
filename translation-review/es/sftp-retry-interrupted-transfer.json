@@ -1,0 +1,356 @@
+{
+  "batch": {
+    "target": "es",
+    "mode": "help",
+    "screen": "Complete help article flow: Retry an interrupted SFTP transfer. Recover an interrupted SFTP transfer by resuming only an unchanged download, restarting uploads from byte zero, and verifying complete bytes.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Retry an interrupted SFTP transfer",
+        "context": "HELP MODE: Plain-text title metadata of the integrations guide; no Markdown formatting. Article flow: Retry an interrupted SFTP transfer. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Recover an interrupted SFTP transfer by resuming only an unchanged download, restarting uploads from byte zero, and verifying complete bytes.",
+        "context": "HELP MODE: Plain-text summary metadata of the integrations guide; no Markdown formatting. Article flow: Retry an interrupted SFTP transfer. Preserve every limit, condition, permission and consequence.",
+        "max": 177
+      },
+      {
+        "key": "verification",
+        "source": "Source-reviewed locally on 2026-10-14 against {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, and {keep00005}. No production transfer was interrupted. Narrow source correction checked 2026-10-23 against {keep00006}, {keep00007}, {keep00008}, {keep00009} and {keep00010}. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
+        "context": "HELP MODE: Plain-text verification metadata of the integrations guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 1028
+      },
+      {
+        "key": "keyword0",
+        "source": "sftp retry interrupted transfer",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry an interrupted SFTP transfer.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "SFTP connection reliability details",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry an interrupted SFTP transfer.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "Dosya help",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry an interrupted SFTP transfer.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "cloud storage integration",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry an interrupted SFTP transfer.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Four-step workflow for classifying an interrupted transfer, resuming only an unchanged download, restarting an incomplete upload, and verifying the CLOSE result and bytes.",
+        "context": "HELP MODE: Screenshot alternative text for Retry an interrupted SFTP transfer. Describe the shown English screen in Spanish (Spain); do not claim its controls are localized.",
+        "max": 214
+      },
+      {
+        "key": "alt8",
+        "source": "Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery.",
+        "context": "HELP MODE: Screenshot alternative text for Retry an interrupted SFTP transfer. Describe the shown English screen in Spanish (Spain); do not claim its controls are localized.",
+        "max": 138
+      },
+      {
+        "key": "body0",
+        "source": "Download recovery and upload recovery are different on the current SFTP gateway. Reads accept offsets, so a client can resume an unchanged remote download. Write handles start empty and are committed only at CLOSE; the server does not reload an existing prefix, so upload Resume, Append, {keep00011}, and {keep00012} can produce missing-prefix bytes and must not be used.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 455
+      },
+      {
+        "key": "body2",
+        "source": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}Four-step workflow for classifying an interrupted transfer, resuming only an unchanged download, restarting an incomplete upload, and verifying the CLOSE result and bytes. {keep00021}Open full-size screenshot{keep00022}.{keep00023}{keep00024}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1745
+      },
+      {
+        "key": "body4",
+        "source": "An interrupted upload that never reached a successful CLOSE normally leaves no committed remote file. If the client lost the response after the commit, a complete file or new version may already exist; inspect Dosya before replaying to avoid an unnecessary replacement.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 337
+      },
+      {
+        "key": "body6",
+        "source": "## Steps",
+        "context": "HELP MODE: Section heading in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body8",
+        "source": "1. Record whether the failed operation was upload or download, the source and destination paths, the last client message, and the sizes currently visible on both sides. Do not press a generic {keep00036} button yet.\n2. For a download, confirm the remote name, byte size, and version have not changed since the partial local copy began. If any value changed, delete or quarantine the partial local file and restart from byte zero.\n3. Resume an unchanged download with the client's offset-read feature, then compare the final size and a local checksum with a trusted source. Dosya serves large reads from a bounded range cache once the file is at least 64 MiB.\n4. For an upload, inspect the target folder in Dosya {keep00037} and relist it over SFTP. Keep any already complete destination; otherwise restart the entire local file from offset zero under a unique temporary name.\n5. Wait for the restarted upload's final CLOSE response, then compare name and size in the remote listing and download it back for a checksum check. Only after verification should you replace or remove another copy.\n6. If the retry returns API 429, honor the reported backoff; if CLOSE is ambiguous after a network or 5xx error, inspect the destination again before another write. Preserve both files when their contents differ.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1627
+      },
+      {
+        "key": "body10",
+        "source": "{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery. {keep00030}Open full-size screenshot{keep00031}.{keep00032}{keep00033}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 723
+      },
+      {
+        "key": "body12",
+        "source": "A complete upload to an existing name follows Dosya's versioned write path and can replace current bytes while retaining a prior version under retention rules. Restarting to a new name avoids changing the existing file’s current bytes until verification is complete. Empty uploads are not committed by the current gateway.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 403
+      },
+      {
+        "key": "body14",
+        "source": "The deployed upload ceiling is 352 MiB, and workspace policy, remaining storage, role limits, or credential limits can refuse a smaller file. A failure above the active cap requires another supported upload path rather than offset tricks.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 298
+      },
+      {
+        "key": "body16",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body18",
+        "source": "An unchanged download resumes to a complete verified local file, or an upload restarts from byte zero and commits exactly one verified remote copy. No partial prefix is treated as a valid Dosya upload.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 252
+      },
+      {
+        "key": "body20",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body22",
+        "source": "- [Connect an SFTP client]({keep00034})\n- [Troubleshoot SFTP]({keep00035})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Retry an interrupted SFTP transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 125
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-sftp-retry-interrupted-transfer",
+      "locale": "en",
+      "revision": 6,
+      "title": "Retry an interrupted SFTP transfer",
+      "summary": "Recover an interrupted SFTP transfer by resuming only an unchanged download, restarting uploads from byte zero, and verifying complete bytes.",
+      "category": "integrations",
+      "articleSlug": "sftp-retry-interrupted-transfer",
+      "status": "published",
+      "lastReviewed": "2026-10-14",
+      "verification": "Source-reviewed locally on 2026-10-14 against apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/src/sftp.stale-read.unit.test.ts, packages/test-harness/tests/sftp.int.test.ts, and apps/help/src/content/articles/sftp-resume-transfer.md. No production transfer was interrupted. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
+      "related": [
+        "hc-sftp-connect",
+        "hc-sftp-troubleshoot"
+      ],
+      "keywords": [
+        "sftp retry interrupted transfer",
+        "SFTP connection reliability details",
+        "Dosya help",
+        "cloud storage integration"
+      ]
+    },
+    "body": "Download recovery and upload recovery are different on the current SFTP gateway. Reads accept offsets, so a client can resume an unchanged remote download. Write handles start empty and are committed only at CLOSE; the server does not reload an existing prefix, so upload Resume, Append, `reput`, and `put -a` can produce missing-prefix bytes and must not be used.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" alt=\"Four-step workflow for classifying an interrupted transfer, resuming only an unchanged download, restarting an incomplete upload, and verifying the CLOSE result and bytes.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four-step workflow for classifying an interrupted transfer, resuming only an unchanged download, restarting an incomplete upload, and verifying the CLOSE result and bytes. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nAn interrupted upload that never reached a successful CLOSE normally leaves no committed remote file. If the client lost the response after the commit, a complete file or new version may already exist; inspect Dosya before replaying to avoid an unnecessary replacement.\n\n## Steps\n\n1. Record whether the failed operation was upload or download, the source and destination paths, the last client message, and the sizes currently visible on both sides. Do not press a generic **Resume** button yet.\n2. For a download, confirm the remote name, byte size, and version have not changed since the partial local copy began. If any value changed, delete or quarantine the partial local file and restart from byte zero.\n3. Resume an unchanged download with the client's offset-read feature, then compare the final size and a local checksum with a trusted source. Dosya serves large reads from a bounded range cache once the file is at least 64 MiB.\n4. For an upload, inspect the target folder in Dosya **Files** and relist it over SFTP. Keep any already complete destination; otherwise restart the entire local file from offset zero under a unique temporary name.\n5. Wait for the restarted upload's final CLOSE response, then compare name and size in the remote listing and download it back for a checksum check. Only after verification should you replace or remove another copy.\n6. If the retry returns API 429, honor the reported backoff; if CLOSE is ambiguous after a network or 5xx error, inspect the destination again before another write. Preserve both files when their contents differ.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nA complete upload to an existing name follows Dosya's versioned write path and can replace current bytes while retaining a prior version under retention rules. Restarting to a new name avoids changing the existing file’s current bytes until verification is complete. Empty uploads are not committed by the current gateway.\n\nThe deployed upload ceiling is 352 MiB, and workspace policy, remaining storage, role limits, or credential limits can refuse a smaller file. A failure above the active cap requires another supported upload path rather than offset tricks.\n\n## Expected result\n\nAn unchanged download resumes to a complete verified local file, or an upload restarts from byte zero and commits exactly one verified remote copy. No partial prefix is treated as a valid Dosya upload.\n\n## Related guides\n\n- [Connect an SFTP client](/integrations/sftp-connect)\n- [Troubleshoot SFTP](/troubleshooting/sftp)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/ftp-server/src/sftp.ts",
+        "sourceValue": "apps/ftp-server/src/sftp.ts",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/ftp-server/src/api.ts",
+        "sourceValue": "apps/ftp-server/src/api.ts",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/ftp-server/src/streaming-writer.ts",
+        "sourceValue": "apps/ftp-server/src/streaming-writer.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/ftp-server/src/sftp.stale-read.unit.test.ts",
+        "sourceValue": "apps/ftp-server/src/sftp.stale-read.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "packages/test-harness/tests/sftp.int.test.ts",
+        "sourceValue": "packages/test-harness/tests/sftp.int.test.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "apps/help/src/content/articles/sftp-resume-transfer.md",
+        "sourceValue": "apps/help/src/content/articles/sftp-resume-transfer.md",
+        "kind": "source file path"
+      },
+      "keep00006": {
+        "value": "apps/ftp-server/src/api.ts",
+        "sourceValue": "apps/ftp-server/src/api.ts",
+        "kind": "source file path"
+      },
+      "keep00007": {
+        "value": "apps/ftp-server/src/access.ts",
+        "sourceValue": "apps/ftp-server/src/access.ts",
+        "kind": "source file path"
+      },
+      "keep00008": {
+        "value": "apps/ftp-server/src/config.ts",
+        "sourceValue": "apps/ftp-server/src/config.ts",
+        "kind": "source file path"
+      },
+      "keep00009": {
+        "value": "apps/api/src/lib/api-key-auth.ts",
+        "sourceValue": "apps/api/src/lib/api-key-auth.ts",
+        "kind": "source file path"
+      },
+      "keep00010": {
+        "value": "apps/api/src/lib/kv-cache.ts",
+        "sourceValue": "apps/api/src/lib/kv-cache.ts",
+        "kind": "source file path"
+      },
+      "keep00011": {
+        "value": "`reput`",
+        "sourceValue": "`reput`",
+        "kind": "inline code"
+      },
+      "keep00012": {
+        "value": "`put -a`",
+        "sourceValue": "`put -a`",
+        "kind": "inline code"
+      },
+      "keep00013": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00014": {
+        "value": "<a class=\"workflow-map-link\" href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-link\" href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00015": {
+        "value": "<picture class=\"workflow-map\">",
+        "sourceValue": "<picture class=\"workflow-map\">",
+        "kind": "HTML tag"
+      },
+      "keep00016": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00017": {
+        "value": "<img src=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" alt=\"Four-step workflow for classifying an interrupted transfer, resuming only an unchanged download, restarting an incomplete upload, and verifying the CLOSE result and bytes.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00018": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00019": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00020": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00021": {
+        "value": "<a class=\"workflow-map-full\" href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-full\" href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-retry-interrupted-transfer-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00022": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00023": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00024": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00025": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00026": {
+        "value": "<a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00027": {
+        "value": "<img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"{text_alt8}\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"Dosya SFTP overview with the Transfer card showing put and get, the two directions classified before recovery.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00028": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00029": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00030": {
+        "value": "<a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00031": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00032": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00033": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00034": {
+        "value": "/integrations/sftp-connect",
+        "sourceValue": "/integrations/sftp-connect",
+        "kind": "link destination"
+      },
+      "keep00035": {
+        "value": "/troubleshooting/sftp",
+        "sourceValue": "/troubleshooting/sftp",
+        "kind": "link destination"
+      },
+      "keep00036": {
+        "value": "**Resume**",
+        "sourceValue": "**Resume**",
+        "kind": "catalog UI label",
+        "catalogValue": "**Resume**"
+      },
+      "keep00037": {
+        "value": "**Archivos**",
+        "sourceValue": "**Files**",
+        "kind": "catalog UI label"
+      }
+    },
+    "sourceHash": "9b8945d5dc1d53631311e990ef3fb5d4ddca142854a50b49b1551f83b99a97ec",
+    "translationDate": "2026-10-28"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Reddedilen veya eksik dosya isteği yüklemesini düzeltin",
+    "summary": "Tam dosya isteği hatasını nedeniyle eşleştirin. Kesilen aktarımı kurtarıp yeniden denemeden önce dosya.dev uygulamasının dosyayı alıp almadığını doğrulayın.",
+    "verification": "2026-10-14 tarihinde {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009} ve odaklı birim testleriyle yerel kaynak incelemesi yapıldı. Tam ziyaretçi iletileri, 50 MiB çok parçalı seçim, 10 MiB parçalar, üç dosya/üç dosya içi parça işçisi, aynı sayfada 1. parçadan yeniden deneme ve kayıtlı parçanın tekrar yazmadan onaylanması, erişim kilidini yeniden açma, ayrı ve garanti edilmeyen oturumu kullanımdan kaldırma/kontenjan boşaltma sonuçları, sekmeler arası alındı kontrolü ve ziyaretçinin kalıcı geri çekmesi doğrulandı. Mevcut görüntüler incelendi ve doğru kaldığı görüldü.",
+    "keyword0": "dosya isteği yüklemesi başarısız",
+    "keyword1": "dosya isteği reddedildi",
+    "keyword2": "eksik istemci yüklemesi",
+    "keyword3": "kesilen yüklemeyi yeniden deneme",
+    "keyword4": "istek dosya sınırı",
+    "keyword5": "yükleme hata iletisi",
+    "keyword6": "bulut depolama kotası",
+    "alt10": "Aktarıma hazır kabul edilmiş SVG ve uzantı kuralıyla reddedilmiş EXE gösteren herkese açık dosya isteği.",
+    "alt11": "Gelen dosyalar için izinli uzantı, en büyük dosya boyutu ve dosya sayısı ayarlarıyla dosya isteği formu.",
+    "body0": "Yeni aktarım başlatmadan dosyanın yanındaki iletiyi kullanın. dosya.dev ad, bayt boyutu, kalan istek yeri, istek durumu, hedef kilidi ve alan depolamasını farklı noktalarda kontrol eder. Yeniden deneme yalnızca bağlantı hatasından sonra yararlıdır. Kuralı aşamaz veya kapalı isteği açamaz.",
+    "body2": "## Adımlar: yüklemenin durduğu aşamayı bulun",
+    "body4": "| Aşama | Sayfadaki kanıt | Anlamı |\n| --- | --- | --- |\n| Yüklemeden önce | Hazırlanan dosya adının altında kırmızı neden | O dosya için bayt gönderilmedi |\n| Yükleme sırasında | Satır yüzde, sonra {keep00034} ve hata gösterir | Tarayıcı aktarımı tamamlayamadı |\n| Yüklemeden sonra | Dosya tarihli alındı listesine geçer; sayfa isteği açanın dosyayı aldığını söyler | dosya.dev dosyayı kaydetti |\n| Yeniden açınca | Dosya önceki tarih altında {keep00035} ile görünür | Bu tarayıcı veya alıcı bağlantısı tamamlanmış gönderimi görebilir |",
+    "body6": "Bağlantı koparsa sayfa **The connection dropped. Nothing was saved.** gösterebilir. Bu, tarayıcının ağ hatası ifadesidir; yanıt kaybolmadan sunucunun bitirmediğini kanıtlamaz. Seçili dosya ve varsa çok parçalı oturum korunsun diye asıl sayfayı açık tutun. Aynı isteği başka sekmede açıp alınan dosya geçmişini inceleyin. Yalnızca tamamlanmayı doğrulayan alındı yoksa asıl sayfada yeniden deneyin.",
+    "body8": "## Aktarımdan önce reddedilen dosyayı düzeltin",
+    "body10": "Herkese açık sayfa **Upload N files** açılmadan aynı temel kontrolleri yapar:",
+    "body12": "- {keep00053}, istekte uzantı listesi olduğunu ama dosya adında uzantı olmadığını belirtir. Hangi gerçek biçimi sağlamanız gerektiğini sahibine sorun.\n- **.exe is not accepted here - send .pdf, .docx** gibi ileti, son adın uzantısının **Accepts** dışında olduğunu belirtir. İlgisiz içeriği yeniden adlandırmak dönüştürmez.\n- **84 MB is over the 50 MB limit for this request** gibi ileti dosyayı gösterilen **Per file** üst sınırıyla karşılaştırır.\n- {keep00054}, sıfır baytlık öğeyi reddeder.\n- **There is no slot left on this request**, tamamlanan dosya ve devam eden ayrılmış oturumların {keep00036} değerine ulaştığını belirtir.",
+    "body14": "Reddedilen satırı kaldırın, belirtilen sorunu düzeltip dosyayı yeniden seçin. Uzantı karşılaştırması büyük/küçük harf ayrımı yapmaz. Sayfa yüklendikten sonra başka yükleyen son yeri alır veya sahip kural değiştirirse sunucu dosyayı yine reddedebilir.",
+    "body16": "{keep00010}\n  {keep00011}\n    {keep00012}\n  {keep00013}\n  {keep00014}Kabul edilen dosya hazır kalır. Reddedilen satır düzeltilmesi gereken uzantı kuralını belirtir. {keep00015}Tam boy ekran görüntüsünü aç{keep00016}.{keep00017}\n{keep00018}\n",
+    "body18": "## Sunucu hatasını sahibin yapacağı işlemle eşleştirin",
+    "body20": "| Hata veya durum | Değişen koşul | Çözüm |\n| --- | --- | --- |\n| **This request has expired** | Son tarih geçti | Sahip tarihi geleceğe veya {keep00037} değerine alabilir |\n| **This request was closed** | Sahip isteği iptal etti | İptal geri alınamaz; yeni istek gerekir |\n| **This request has reached its file limit.** | Atomik yer ayırma kapasite bulamadı | Sahip {keep00038} değerini artırır veya sınırı kaldırır veya yeni istek oluşturur |\n| **This upload request can no longer accept files.** | Hedef veya üst klasör tam kilitlendi | Sahip yapılandırılmış kilidi kaldırır/değiştirir veya hedefi değiştirir |\n| **File is too large. Maximum size is N MB** | Ölçülen/bildirilen boyut mevcut üst sınırı aştı | Daha küçük izinli dosya sağlayın veya sahibinden sınırı değiştirmesini isteyin |\n| **File type .ext is not allowed. Accepted: ...** | Sunucu son uzantıyı reddetti | Listelenen biçimlerden birini gönderin |\n| Alan depolama sınırı iletisi | Alıcı alanda yeterli tahsis yok | Sahip kalıcı temizlik yapar, alan sınırını değiştirir veya başka alan seçer |",
+    "body22": "Sahip {keep00039} bölümünde isteği açıp {keep00040} ile {keep00041}, {keep00042}, {keep00043}, {keep00044} ve {keep00045} ayarlarını kontrol edebilir. Düzenlemek iptal edilmiş belirteci geri getirmez.",
+    "body24": "{keep00019}\n  {keep00020}\n    {keep00021}\n  {keep00022}\n  {keep00023}Yeniden denemeden hatalı dosyayı sahibin güncel uzantı, dosya başına boyut ve toplam dosya kontrolleriyle karşılaştırın. {keep00024}Tam boy ekran görüntüsünü aç{keep00025}.{keep00026}\n{keep00027}\n",
+    "body26": "## Kesilen aktarımı kurtarın",
+    "body28": "50 MiB üzeri dosyalar devam edilebilir oturum kullanır. dosya.dev bunları 10 MiB parçalara ayırır; dosya başına en fazla üç parçayı ve en fazla üç dosyayı eşzamanlı işler. Aynı yüklü sayfa kaynak dosyayı ve oturum kimliğini tutarken {keep00046} aynı oturumu kullanır ama istekleri 1. parçadan başlatır. Tarayıcı her parçayı yeniden ister. Sunucu parça numarasını kaydetmişse baytları nesne depolamaya tekrar yazmadan kayıtlı sonucu döndürür.",
+    "body30": "1. İstek sekmesini açık, asıl dosyayı cihazda hazır tutun.\n2. Satır hatalı duruma geçince tam hatayı okuyun.\n3. Kararlı bağlantıyı sağlayıp o satırda {keep00047} seçeneğini seçin.\n4. İstek parolalıysa ve **Your access timed out** görünüyorsa güncel istek parolasını girip **Unlock and continue** seçeneğini seçin. Kalan dosyalar devam eder; tamamlanan alındı satırları tamamlanmış kalır.\n5. Tarihli alındıyı ve isteği açanın dosyayı aldığını belirten iletiyi bekleyin.",
+    "body32": "Yenileme tarayıcının bellek kuyruğunu kapatır ve seçili File nesnelerine erişimi kaldırır. Yeni sayfa aynı devam edilebilir oturumu diskten kuramaz. Yenilemeden sonra alındıyı kontrol edin. Dosya yoksa yeniden seçip yeni yükleme başlatın.",
+    "body34": "Küçük dosyalar çok parçalı oturum yerine tek istek kullanır. Önceki bayttan devam edemez. Alındıda olmadığını doğruladıktan sonra yeniden deneme küçük dosyanın tümünü tekrar gönderir.",
+    "body36": "## İptal, kaldırma veya geri çekme",
+    "body38": "- {keep00048}, etkin tarayıcı isteklerini durdurur. Hazır öğe yeniden gönderilebilir kalır.\n- Hatalı çok parçalı satırı kaldırmak sunucuda iptali dener. Oturumu kullanımdan kaldırma ve istek yerini boşaltma ayrı, garanti edilmeyen yazmalardır. Uç nokta başarılı yanıtlasa bile biri bekleyebilir. Yanlış parola veya etkin olmayan istek, ikisi de yapılmadan çağrıyı durdurabilir. Oturum kullanımdan kaldırılamazsa bekleyen/yüklenen oturum eski oturum temizliğine kalır. Yer boşaltılamazsa otomatik süre düşümü olmadan bir yer sayılmaya devam edebilir. Sayıyı sahip veya dosya.dev desteği düzeltmek zorunda kalabilir. Oturum tamamlandıysa iptal çakışma döndürür; kayıtlı dosya yerini haklı olarak tutar.\n- Hiç başlamamış hazır öğeyi kaldırmak yalnızca tarayıcı listesini değiştirir.\n- Önceki {keep00049} öğesinin yanındaki kaldırma kontrolü geri çekmedir. Yalnızca yükleyenle aynı alıcı belirteci veya tarayıcı ziyaretçi kimliğinde kullanılabilir.",
+    "body40": "Geri çekme alan dosyasını, sürümlerini ve bağlı paylaşımları kalıcı olarak siler; istek sayısını azaltır ve ölçülen alanı boşaltır. Dosya {keep00050} bölümüne taşınmaz; yükleyen veya sahip dosya.dev çöp kutusundan geri getiremez. Sahibin alınan dosyayı {keep00051} üzerinden silmesi farklıdır: normal işlem çöp kutusuna taşır, saklanırken alan tüketir ve isteğe yer iade etmez.",
+    "body42": "Herkese açık geri çekme, istek süresi dolunca veya iptal edilince çalışmaz. İstek kapandıysa saklama konusunu sahibine sorun.",
+    "body44": "## Parola ve davet kontrolleri",
+    "body46": "İstek parolası dosya.dev hesap parolasından ayrıdır. İstek belirteci ve istemci IP’si başına 15 dakikada beş kilit açma denemesi vardır. Sınırdan sonra sayfa kilit açmanın 15 dakika duraklatıldığını söyler. Başarılı açma o tarayıcıya 30 dakika istek erişimi verir.",
+    "body48": "E-postalı davet URL’ye alıcı belirteci ekler. Gelen kutusu kodu göndermeden veya kontrol etmeden yüklemeyi davetli adresle ilişkilendirir. Bu URL’yi iletmek başka kişinin gönderimini davetli adrese yazabilir. Doğru izleme için alıcının asıl bağlantısını kullanın. Ancak {keep00052} kimlik kanıtı değildir.",
+    "body50": "## Beklenen sonuç",
+    "body52": "Aktarım ancak dosya tarihli kayıt listesinde görününce ve onay damgası sayı, alınan boyut, saat ve istek referansını içerince tamamdır. Sahip de isteğin yükleme tablosunda ve hedef klasörde görmelidir.",
+    "body54": "İzinli küçük test hâlâ başarısızsa sahibine istek başlığını, saati/saat dilimini, tarayıcıyı, yaklaşık boyutu, gerçek uzantıyı ve gizli bilgileri çıkarılmış tam iletiyi gönderin. URL, parola veya içeriği yayımlamayın. Sahip [dosya.dev desteğine]({keep00028}) başvurmadan istek durumunu, hedef erişimini ve alan depolamasını doğrulamalıdır.",
+    "body56": "## İlgili rehberler",
+    "body58": "- [Dosya isteği üzerinden yükleyin]({keep00029})\n- [İstek tür, boyut ve sayı sınırlarını belirleyin]({keep00030})\n- [Dosya isteğini parolayla koruyun]({keep00031})\n- [Dosya isteğini düzenleyin veya kapatın]({keep00032})\n- [Çalışma alanı depolamasını anlayın]({keep00033})\n"
+  },
+  "terms": [
+    {
+      "en": "receipt (file request)",
+      "tr": "alındı",
+      "pos": "noun",
+      "where": "Dated confirmation record of a completed public file-request upload; distinct from payment receipt makbuz and CLI result receipt sonuç kaydı.",
+      "rejected": []
+    },
+    {
+      "en": "session retirement (upload)",
+      "tr": "oturumu kullanımdan kaldırma",
+      "pos": "noun",
+      "where": "Retiring an unfinished multipart upload session during abort; separate from releasing its reserved file-request slot and from closing the entire file request.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Alındı denotes a completed upload confirmation, not a payment makbuz; part1 must remain numeric in provenance."
+    },
+    "keyword5": {
+      "term": "İleti denotes an error message, not chat."
+    },
+    "body0": {
+      "term": "Alan means workspace; ileti is the per-file error."
+    },
+    "body4": {
+      "term": "Alındı is the upload confirmation record, not a payment receipt. Retry/Received remain literal public-page controls."
+    },
+    "body6": {
+      "term": "Alındı is upload confirmation, not payment receipt. The misleading raw network error is quoted and explicitly qualified."
+    },
+    "body12": {
+      "term": "İleti is the literal public error message, not chat."
+    },
+    "body20": {
+      "term": "Alan is receiving workspace; edit is revising a deadline rather than a quoted control. Kalıcı temizlik means irreversible storage release; ileti is a quota error."
+    },
+    "body22": {
+      "term": "Restore token means reactivate it; düzenlemek geri getirmez explicitly denies it, not file restoration."
+    },
+    "body28": {
+      "term": "Nesne depolama names object storage; session reuse and no duplicate byte writes remain explicit."
+    },
+    "body30": {
+      "term": "Keep open is açık tutun, not workspace leaving; restore connection is sağlayın. İleti is the confirmation and alındı is upload receipt."
+    },
+    "body32": {
+      "term": "Alındı is the dated file-request receipt, not payment receipt."
+    },
+    "body34": {
+      "term": "Alındı is the file-request completion record, checked before whole-file retry."
+    },
+    "body38": {
+      "term": "Kimlik is the visitor identity, not extension Profil bilgileri. Session retirement is separate from slot release."
+    },
+    "body40": {
+      "term": "Alan refers to workspace; ölçülen alanı boşaltır refers to measured storage. Permanent withdrawal remains separate from owner soft delete."
+    },
+    "body48": {
+      "term": "Kimlik kanıtı refers to uploader identity proof, not extension profile data."
+    },
+    "body54": {
+      "term": "Alan is workspace, içerik is file bytes, and ileti is the exact redacted error."
+    }
+  },
+  "generator": "native-agent"
+}

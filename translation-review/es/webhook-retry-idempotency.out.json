@@ -1,0 +1,38 @@
+{
+  "target": "es",
+  "results": {
+    "keyword1": "operaciones para desarrolladores",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "body4": "## Pasos",
+    "body12": "## Resultado esperado",
+    "body20": "## Guías relacionadas",
+    "title": "Reintenta envíos de webhooks con seguridad",
+    "summary": "Aplica idempotencia por ID de evento en una transacción para gestionar seis intentos de dosya. Las solicitudes repetidas deben cambiar una sola vez el estado del sistema receptor.",
+    "keyword0": "reintentos e idempotencia de webhooks",
+    "alt7": "Cuatro paneles: registrar el ID de evento en una transacción, aplicar un solo efecto, confirmar recepción tras guardar y resistir los seis intentos de dosya.",
+    "alt8": "«Reintenta envíos de webhooks con seguridad»: API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "Los reintentos son normales. El receptor debe poder ejecutar un evento más de una vez con seguridad. El ID de evento es el identificador estable de la operación en dosya. El ID de envío identifica un registro de intento y puede cambiar en un reenvío manual.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Cuatro paneles: registrar el ID de evento en una transacción, aplicar un solo efecto, confirmar recepción tras guardar y resistir los seis intentos de dosya. {keep00016}Abrir captura a tamaño completo{keep00017}.{keep00018}{keep00019}",
+    "body6": "1. Verifica {keep00004} con el cuerpo original. Exige que {keep00005} coincida con {keep00006} del cuerpo antes de iniciar la transacción de la operación.\n2. Inserta el ID de evento en una tabla de idempotencia que impida duplicarlo, dentro de la misma transacción que aplica el cambio posterior. Guarda el estado del procesamiento y una referencia al resultado sin datos sensibles para recuperarlo.\n3. Si hay un conflicto de clave única, lee el resultado confirmado y devuelve 2xx sin repetir el cambio. No uses solo {keep00007} como clave: {keep00031} asigna otro valor.\n4. Guarda el trabajo de forma persistente antes de confirmar la recepción. Un fallo del receptor antes de confirmar la transacción permite reintentar con seguridad. Guardar el efecto y su marca por separado deja un intervalo en el que el siguiente intento puede duplicar el estado.\n5. Prueba una vez el flujo de fallo. dosya hace un intento inicial y, si sigue fallando, programa cinco más tras 30 segundos, 2 minutos, 10 minutos, 1 hora y 6 horas. La tarea puede ejecutarse después del momento previsto.\n6. Deja que el reintento funcione y abre {keep00032}. Confirma un único resultado, el ID de evento compartido, el número de intentos y {keep00033}, sin próximo reintento.",
+    "body8": "Un 2xx detiene los reintentos. Un estado distinto de 2xx, error de red, redirección no permitida o tiempo de espera de diez segundos agotado suma un fallo al contador de fallos consecutivos. 15 fallos seguidos desactivan el punto de conexión.",
+    "body10": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}«Reintenta envíos de webhooks con seguridad»: API REST de dosya con enlaces Get API Key y View SDKs. {keep00025}Abrir captura a tamaño completo{keep00026}.{keep00027}{keep00028}",
+    "body14": "Las solicitudes repetidas del mismo evento crean el único resultado posterior previsto o devuelven el ya confirmado. Puedes seguir observando los intentos sin que se conviertan en operaciones adicionales.",
+    "body16": "**El efecto ocurrió dos veces.** Une el registro de idempotencia y el cambio en una operación atómica. Repara los duplicados existentes antes de reenviar el evento.",
+    "body18": "**Un evento problemático se reintenta una y otra vez.** Guarda de forma persistente y aislada los datos verificados del evento y decide cómo confirmar su recepción. Responder con un fallo consume los seis intentos y contribuye a la desactivación automática.",
+    "body22": "- [Primeros pasos con la API REST]({keep00029})\n- [Inspecciona los envíos de webhooks]({keep00030})\n",
+    "verification": "Código revisado localmente el 14/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003}. No se probó en producción «Reintenta envíos de webhooks con seguridad». Esta revisión está pendiente de publicación."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is local source-code review, not remote-import source. The original review date and no-production/pending-publication scope are retained."
+    },
+    "alt8": {
+      "term": "Get API Key and View SDKs remain literal English screenshot links because there is no Spanish catalog for that developer surface. No borrowing labels from another application."
+    },
+    "body10": {
+      "term": "Get API Key and View SDKs remain literal English screenshot links because there is no Spanish catalog for that developer surface. No borrowing labels from another application."
+    }
+  }
+}

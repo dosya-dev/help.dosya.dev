@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cloud-import-reconnect-expired",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Reconnect an expired cloud import account",
   "summary": "Recover a provider connection rejected by the remote service, complete a fresh OAuth round trip, and verify the same identity can browse again.",
   "category": "integrations",
   "articleSlug": "cloud-import-reconnect-expired",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/cloud-import/use-cloud-browser.ts, apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/api/src/pages/api/cloud/browse.ts, apps/api/src/lib/cloud-import/tokens.ts, apps/api/src/pages/api/cloud/callback/[provider].ts. Production behavior for “Reconnect an expired cloud import account” was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/cloud-import/use-cloud-browser.ts, apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/api/src/pages/api/cloud/browse.ts, apps/api/src/lib/cloud-import/tokens.ts, apps/api/src/pages/api/cloud/callback/[provider].ts. Production behavior for “Reconnect an expired cloud import account” was not exercised; this revision is awaiting publication. Narrow import-control label recheck on 2026-10-22 against apps/web/src/pages/integrations/google.tsx, apps/web/src/pages/integrations/onedrive.tsx and apps/web/src/pages/integrations/dropbox.tsx: provider pages use provider-specific import labels. The full-article lastReviewed date is unchanged.",
   "related": [
     "hc-cloud-import-connect",
     "hc-cloud-import-progress"
@@ -28,7 +28,7 @@ Dosya shows the reconnect state only when browsing receives a 401 with `RECONNEC
 
 ## Steps
 
-1. Open **Import files** and confirm the exact message **This account needs to be reconnected before you can import.**
+1. Open the import picker using the provider page’s provider-specific import button and confirm the exact message **This account needs to be reconnected before you can import.**
 2. Choose **Reconnect**, which starts the same signed OAuth flow used for a new connection.
 3. At the cloud provider, select the stale Dosya row’s email, and approve read access.
 4. Return to the provider page and verify **Connected accounts** shows that email once rather than assuming the callback alone succeeded.

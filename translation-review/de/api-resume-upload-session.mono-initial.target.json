@@ -1,0 +1,146 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Einen unterbrochenen API-Upload fortsetzen"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 193,
+    "text": "Setzen Sie Multipart-API-Uploads anhand gespeicherter Teilenummern fort. Wiederholen Sie fehlende Teile sicher und schließen Sie erst ab, wenn alle erwarteten Teile von 10 MiB vorliegen."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 566,
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/upload/init.ts; apps/api/src/pages/api/upload/[sessionId]/status.ts; apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].ts; apps/api/src/pages/api/upload/[sessionId]/complete.ts; apps/api/src/lib/upload/session-id.ts; apps/api/src/lib/upload/stale-multiparts.ts; apps/api/src/pages/api/billing/cron.ts; apps/api/src/middleware.ts geprüft. Produktion wurde nicht angesprochen."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API-Uploadsitzung fortsetzen"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "REST-API-Uploadsitzungen"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "dosya-Hilfe"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Cloud-Speicher-API"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 203,
+    "text": "Vier Schritte: Sitzungsstatus laden, fehlende Teilenummern hochladen, wiederholten Teil sicher bestätigen und erst mit allen erwarteten Teilen abschließen."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 120,
+    "text": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Fortsetzen eines unterbrochenen API-Uploads."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 292,
+    "text": "dosya wählt Multipart für Uploads über 50 MiB. Für kleinere nicht leere Dateien kann ein Client es mit `force_multipart: true` anfordern. Multipart nutzt Teile von 10 MiB. Fortgesetzt wird anhand hochgeladener Teilenummern, nicht anhand eines Byteversatzes."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1705,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Sitzungsstatus laden, fehlende Teilenummern hochladen, wiederholten Teil sicher bestätigen und erst mit allen erwarteten Teilen abschließen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Sitzungsstatus laden, fehlende Teilenummern hochladen, wiederholten Teil sicher bestätigen und erst mit allen erwarteten Teilen abschließen. <a class=\"workflow-map-full\" href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Vor dem Start"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 865,
+    "text": "- Behalten Sie `session_id`, Quelldatei, angegebene `file_size` und einen vorhandenen Inhaltshash bis zum erfolgreichen Abschluss.\n- Setzen Sie als dasselbe dosya-Mitglied im selben Workspace mit ursprünglicher Sitzung und unveränderter Datei fort. Berechtigte Ersatz-API-Schlüssel sind erlaubt. Es muss nicht der API-Schlüssel sein, der die Sitzung erstellt hat.\n- Eine nie gestartete ausstehende Sitzung kann nach 10 Minuten bereinigt werden. Multipart-Arbeit kann nach 24 Stunden ohne gespeicherten Teil stillgelegt werden. Der siebentägige Multipart-Lebenszyklus des Buckets dient als letzte Absicherung. Abgeschlossene oder gescheiterte Sitzungszeilen können nach sieben Tagen gelöscht werden. Maßgeblich ist der Status, keine zugesagte Gültigkeitsfrist."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Schritte"
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1577,
+    "text": "1. Rufen Sie `GET /api/upload/session_id/status` auf. Lesen Sie `status`, `size_bytes`, `part_size`, `total_parts`, `bytes_uploaded`, `uploaded_parts`, `has_multipart` und die beim Abschluss erzeugte `file_id`.\n2. Meldet der Status bereits den Abschluss mit `file_id`, prüfen Sie diese Datei, statt weiter hochzuladen. Berechnen Sie bei aktiver Sitzung die fehlenden Ganzzahlen von 1 bis `total_parts`.\n3. Springen Sie in der lokalen Quelldatei zu `(partNumber - 1) × part_size`. Laden Sie nur fehlende Teile an `PUT /api/upload/session_id/part/partNumber` hoch. Der letzte darf kürzer als 10 MiB sein.\n4. Eine erfolgreiche Wiederholung mit `already_uploaded: true` bestätigt den Teil und erzeugt kein Duplikat. Lesen Sie nach Übertragungsfehlern den Status erneut. Der Server kann den Teil vor dem Verbindungsabbruch gespeichert haben.\n5. Senden Sie `POST /api/upload/session_id/complete` erst, wenn der Status alle erwarteten Teile nennt. Bei `Only N of M parts uploaded. Upload remaining parts before completing.` berechnen Sie fehlende Teile erneut.\n6. Verlangen Sie die Datei-ID der Abschlussantwort. Rufen Sie Metadaten ab und vergleichen Sie endgültige gemessene Größe oder festgelegten Hash. Löschen Sie die lokalen Fortsetzungsdaten erst danach."
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 725,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum Fortsetzen eines unterbrochenen API-Uploads.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Einen unterbrochenen API-Upload fortsetzen“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Erwartetes Ergebnis"
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 249,
+    "text": "Der Status nennt jede erwartete Teilenummer. Der Abschluss liefert die Antwort zur gespeicherten Datei. Ein Metadatenabruf zeigt das fertige Objekt. Erneutes Senden eines gespeicherten Teils fügt keinen zweiten Teil hinzu."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Fehlerbehebung"
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 153,
+    "text": "**Status fehlt oder ist abgelaufen.** Starten Sie erst eine neue Sitzung, wenn feststeht, dass die alte nicht mehr fortsetzbar ist."
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 156,
+    "text": "**Die lokale Quelldatei hat sich geändert.** Brechen Sie das Fortsetzen ab. Teilenummern einer Bytefolge können eine andere nicht sicher abschließen."
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 228,
+    "text": "**Abschluss meldet fehlende Teile.** Verlassen Sie sich auf `uploaded_parts`. Laden Sie nur fehlende Nummern hoch und schließen Sie erneut ab. Leiten Sie aus `bytes_uploaded` keinen Byteversatz zum Fortsetzen ab."
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Weitere Anleitungen"
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use Sie for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 147,
+    "text": "- [Über die API hochladen](/developers/api-upload-file)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n"
+  }
+]

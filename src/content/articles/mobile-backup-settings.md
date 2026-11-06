@@ -2,16 +2,26 @@
 {
   "articleId": "hc-mobile-backup-settings",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Change mobile backup settings",
   "summary": "Choose which phone media is backed up, when transfers may run, and which workspaces receive new copies without moving or replacing earlier uploads.",
   "category": "files",
   "articleSlug": "mobile-backup-settings",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified from local source in apps/mobile/app/backup-settings.tsx, apps/mobile/src/backup/settings.ts, filters.ts, policy.ts, folders.ts, cleanup.ts, and their tests. Production behavior was not queried; this revision awaits publication.",
-  "related": ["hc-mobile-backup-setup", "hc-upload-states", "hc-mobile-backup-network"],
-  "keywords": ["mobile backup settings", "Wi-Fi backup", "video backup", "cloud storage", "file backup"]
+  "verification": "Verified from local source in apps/mobile/app/backup-settings.tsx, apps/mobile/src/backup/settings.ts, filters.ts, policy.ts, folders.ts, cleanup.ts, and their tests. Production behavior was not queried; this revision awaits publication. Narrow label check on 2026-10-23: apps/mobile/src/backup/ui/CoverageRing.tsx uses common.action.startBackup (Start backup) for the manual start action; behavior unchanged.",
+  "related": [
+    "hc-mobile-backup-setup",
+    "hc-upload-states",
+    "hc-mobile-backup-network"
+  ],
+  "keywords": [
+    "mobile backup settings",
+    "Wi-Fi backup",
+    "video backup",
+    "cloud storage",
+    "file backup"
+  ]
 }
 ---
 Mobile **Backup settings** control future scans and transfers. They do not move files already in cloud storage or restore originals removed from the phone.
@@ -39,7 +49,7 @@ Cloud copies always go to `Mobile Backup/<device name>/Camera Roll/YYYY/MM`, bas
 
 The next eligible asset follows the saved media, date, size, network, power, and workspace rules. A destination change creates future copies in the new workspace; earlier cloud files stay where they were uploaded.
 
-If a new rule appears ignored, wait for any already-queued work to finish, then run **Back up now** with a newly eligible test photo. A storage-limit, membership, or upload-permission error pauses automatic runs until the cause is fixed and a manual retry clears the pause.
+If a new rule appears ignored, wait for any already-queued work to finish, then run **Start backup** with a newly eligible test photo. A storage-limit, membership, or upload-permission error pauses automatic runs until the cause is fixed and a manual retry clears the pause.
 
 Items already marked **Skipped by your size limit** remain historical `skipped_large` rows in the current mobile implementation, even after the limit is raised. The changed limit governs newly evaluated assets; use the regular Files upload flow for an already skipped original when it must be copied immediately.
 

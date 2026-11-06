@@ -1,0 +1,39 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Renommer et déplacer des fichiers via WebDAV",
+    "summary": "Renommez ou déplacez un fichier dosya via WebDAV avec une clé d’accès total, vérifiez les droits requis du rôle et évitez d’écraser une destination par erreur.",
+    "verification": "Sources examinées localement le 2026-10-14 dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} et {keep00005}. Aucune ressource renommée ou déplacée en production. Contrôle ciblé le 2026-10-23 : vérification de {keep00006}, de son test move.repo.unit.test.ts, de {keep00007}, de {keep00008} et du chemin de restauration de {keep00009}. L’écrasement par MOVE met le fichier remplacé à la corbeille et révoque ses partages. Sa ligne reste restaurable avant purge, après les contrôles d’accès habituels et la résolution d’un conflit de nom avec un élément actif. La restauration ne réactive pas les liens de partage révoqués. L’affirmation générale d’irréversibilité de l’emplacement a été remplacée par cette distinction. Date de revue complète conservée ; aucune écriture en production.",
+    "keyword0": "renommer déplacer WebDAV",
+    "keyword1": "opérations sur un lecteur WebDAV monté",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration du stockage cloud",
+    "alt7": "Processus en quatre étapes : vérifier les droits d’accès total, choisir une destination libre, effectuer un MOVE WebDAV et vérifier les dossiers source et destination.",
+    "alt8": "Page WebDAV dosya montrant la connexion du lecteur monté et l’étape Browse où commencent les actions sur les fichiers.",
+    "body0": "WebDAV utilise une requête MOVE pour renommer, changer de dossier ou faire les deux. dosya exige une clé API {keep00034}. Le rôle dans l’espace de travail doit autoriser le renommage si le nom change, l’importation si le parent change et la suppression si une destination existante doit être écrasée.",
+    "body2": "{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}Processus en quatre étapes : vérifier les droits d’accès total, choisir une destination libre, effectuer un MOVE WebDAV et vérifier les dossiers source et destination. {keep00019}Voir la capture en taille réelle{keep00020}.{keep00021}{keep00022}",
+    "body4": "Effectuez l’opération dans {keep00035} ou l’arborescence réelle d’un montage ancré. Sans ancrage, les vues {keep00036}, {keep00037}, {keep00038}, {keep00039} et {keep00040} sont en lecture seule : elles ne peuvent servir ni de source ni de destination MOVE.",
+    "body6": "## Étapes",
+    "body8": "1. Vérifiez que la clé a {keep00041}, inclut WebDAV et atteint l’espace de travail actuel. Le rôle doit autoriser le renommage pour changer le nom, et l’importation pour déplacer le fichier vers un autre dossier.\n2. Inspectez la source dans Fichiers de dosya et choisissez un nom final inutilisé à destination. Notez les dossiers source et destination, le nom, la taille et la version actuelle avant l’opération.\n3. Vérifiez les verrous de fichier, d’ancêtre, de Vault ou de sauvegarde WordPress sur la cible et les deux arborescences. Une source protégée ou une destination scellée renvoie 423 et doit être déverrouillée dans dosya.\n4. Renommez ou faites glisser l’élément une seule fois dans le client WebDAV, puis attendez le résultat MOVE. La destination doit rester sur la même origine WebDAV dosya et dans l’espace de travail ou l’ancrage monté.\n5. Actualisez les anciens et nouveaux dossiers. Vérifiez que l’ancien chemin ne se résout plus et qu’un seul élément au nom et à la taille prévus apparaît à destination.\n6. Ouvrez Fichiers dans dosya à destination et vérifiez l’élément. Si le client signale 409 ou 412, actualisez et conciliez les modifications simultanées avant un autre déplacement.",
+    "body10": "{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}Page WebDAV dosya montrant la connexion du lecteur monté et l’étape Browse où commencent les actions sur les fichiers. {keep00028}Voir la capture en taille réelle{keep00029}.{keep00030}{keep00031}",
+    "body12": "MOVE autorise l’écrasement sauf si le client envoie {keep00010}. Si un fichier existe et est écrasé, dosya met cette destination à la corbeille, révoque ses liens de partage et renvoie 204 après remplacement. Le rôle doit permettre de supprimer ses propres fichiers ou ceux de tous, selon le propriétaire de la destination. Une nouvelle destination renvoie 201. Le fichier remplacé reste récupérable dans la corbeille jusqu’à sa purge définitive, selon les droits habituels de restauration. Résolvez d’abord tout conflit de nom avec un élément actif à son emplacement initial. Le restaurer ne recrée pas ses liens de partage révoqués. Choisissez un nom libre pour éviter de remplacer un autre fichier et de révoquer ses partages.",
+    "body14": "Des ressources de types différents ne peuvent pas s’écraser mutuellement. Une destination invalide ou absente renvoie 400/409 ; une source masquée, 404 ; un conflit simultané, **Conflict: resource was modified concurrently, retry the move**.",
+    "body16": "## Résultat attendu",
+    "body18": "Un MOVE place le fichier dans le dossier voulu, sous le nom voulu. L’ancien chemin disparaît ; WebDAV et Fichiers dans dosya concordent. Aucune destination existante n’a été écrasée sans que cette action et ses effets sur la corbeille et les liens de partage soient explicitement voulus.",
+    "body20": "## Guides associés",
+    "body22": "- [Se connecter avec WebDAV]({keep00032})\n- [Connecter dosya à Cyberduck]({keep00033})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "free": "Browse est l’étape exacte visible dans la capture anglaise."
+    },
+    "body10": {
+      "free": "Browse est l’étape exacte visible dans la capture anglaise."
+    },
+    "body14": {
+      "nbsp": "Le deux-points dans Conflict: resource was modified concurrently, retry the move conserve le message serveur exact, non localisé.",
+      "free": "Le message de conflit simultané est conservé exactement pour permettre le diagnostic."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Çalışma alanı yükleme boyutu ilkesini ayarlama",
+    "summary": "Yüklenen tek bir dosyanın üst sınırını belirleyin, GiB cinsinden boyut denetimini ve farklı yükleme yollarını öğrenin, üretim verisini riske atmadan sınırı deneyin.",
+    "verification": "⟦A⟧, ⟦B⟧, upload-limits.ts, lib/upload/extension-policy.ts, init-gates.ts, measured-quota.ts ve sınır testleri temel alınarak 2026-10-14 tarihinde yerel ortamda doğrulandı. Üretim ayarı değiştirilmedi ve yükleme denenmedi.",
+    "keyword0": "çalışma alanı yükleme boyutu ilkesi",
+    "keyword1": "çalışma alanı ilkesi uygulama",
+    "keyword2": "dosya yükleme boyutu sınırı",
+    "keyword3": "ekip bulut depolama",
+    "alt7": "Çalışma alanına yüklenen dosyanın üst sınırını tam GB olarak belirleme ve sınırın altı ile üstündeki dosyaları deneme akışı.",
+    "alt8": "Üst sınırlar ayarındaki “Yüklenen dosya boyutu sınırı” satırı ve o satıra özgü Kaydet denetimi.",
+    "body0": "⟦Z⟧, çalışma alanında tek dosya için geçerli üst sınırdır. Hesap depolama alanından, toplam çalışma alanı kotasından, üye başına depolamadan, eşzamanlı yükleme sınırlarından ve API kimlik bilgisi sınırlarından bağımsız uygulanır.",
+    "body2": "Değer GB olarak gösterilir ancak ikili bayt üzerinden denetlenir: girilen bir GB, 1.073.741.824 bayta eşittir. Üst sınırla aynı boyuttaki dosya bu kuralı geçer; bir bayt fazlası reddedilir.",
+    "body4": "⟦F⟧⟦G⟧⟦H⟧⟦I⟧⟦J⟧⟦AA⟧ değerini kaydedin ve sınırı, bayt boyutları kesin olarak bilinen geçici dosyalarla doğrulayın. ⟦K⟧Tam boy ekran görüntüsünü aç⟦L⟧.⟦M⟧⟦N⟧",
+    "body6": "## İzin ve değer kuralları",
+    "body8": "Yerleşik Sahip ve Yönetici rolleri bu alanı değiştirebilir. Özel rol için hem ⟦AB⟧ hem ⟦AC⟧ gerekir. Ayarı düzenleyemeyen üyeler de dosya göndermeden önce geçerli yükleme kısıtını görebilir.",
+    "body10": "Uygulanabilir bir ilke için en az 1 GB tam sayı kullanın. API, depolamayla ilgili ayarları tam GB’ye yuvarlar; bu sınırı temizlemek için alanın boş bırakılmasına izin verir ve çalışma alanı sahibinin etkin depolama hakkını aşan sayıyı reddeder. Negatif veya sayı olmayan girdi kabul edilmez. ⟦C⟧ girmek sıfır baytlık sınır oluşturup boş olmayan tüm dosyaları engeller; dosya başına çalışma alanı sınırı istemiyorsanız alanı boş bırakın.",
+    "body12": "Sunucu, devam ettirilebilir yüklemeyi başlatmadan önce beyan edilen boyutu denetler; tamamlandığında alınan gerçek baytları da yeniden kontrol eder. Dosya boyutunu düşük bildirmek ilkeyi aşamaz. Aynı boyut denetimi normal yükleme oturumlarının yanı sıra toplu işlem, senkronizasyon ve içe aktarma gibi ölçülen bayt yollarını kapsar; istemci veya protokol ayrıca daha düşük sınır uygulayabilir.",
+    "body14": "## Adımlar",
+    "body16": "1. Kuralın uygulanacağı çalışma alanına geçin ve ⟦AD⟧ sayfasını açın.\n2. ⟦AE⟧ satırını bulun. Birimin **GB** olduğunu ve ⟦AF⟧ veya ⟦AG⟧ ayarını düzenlemediğinizi doğrulayın.\n3. Onaylanan tam GB değerini girin. Çalışma alanı sahibinin geçerli hakkı için planda gösterilen kapasiteyi aşmayın.\n4. Bu satırın yanındaki Kaydet simgesini seçin. Başarı bildirimi ⟦AH⟧ ve ⟦AI⟧ metnini gösterir.\n5. ⟦AJ⟧ sayfasını yenileyin ve aynı değerin geldiğini doğrulayın.\n6. Sınırın oldukça altındaki geçici bir dosyayı yükleyin. Tamamlandığını ve kesin bayt boyutunun doğru olduğunu doğrulayın.\n7. ⟦D⟧ değerinden büyük ikinci bir geçici dosya deneyin. Sunucu bunu çalışma alanı boyut sınırı mesajıyla reddetmeli ve tamamlanmış dosya olarak yayımlamamalıdır.\n8. Depolama hesabındaki baytları serbest bırakmanız gerekiyorsa kabul edilen test dosyasını silin ve çöp kutusunu boşaltın.",
+    "body18": "⟦O⟧⟦P⟧⟦Q⟧⟦R⟧⟦S⟧Dosya başına üst sınırın kendine ait ayrı izin ve Kaydet işlemi vardır; bunu değiştirmek hesap veya çalışma alanının toplam kapasitesini artırmaz. ⟦T⟧Tam boy ekran görüntüsünü aç⟦U⟧.⟦V⟧⟦W⟧",
+    "body20": "## Kullanıcıların ve istemcilerin gördükleri",
+    "body22": "- Ön denetim yanıtları, kimliği doğrulanmış çalışma alanı üyelerine ⟦E⟧ bilgisini sunar; böylece istemciler yükleme öncesinde uyarabilir.\n- Çalışma alanı kuralını aşan dosya **⟦LITERALB⟧** yanıtını alır.\n- Daha sıkı bayt sınırı olan kimlik bilgisi önce kendi HTTP 413 yanıtını verebilir. Hem kimlik bilgisi hem çalışma alanı kuralı geçilmelidir.\n- Çok parçalı gövde, başlatma sırasında bildirilen boyutla eşleşmelidir; büyük gövde **⟦LITERALC⟧** yanıtını alabilir.\n- Özel küçük toplu işlem uç noktası, çalışma alanı ayarı daha yüksek olsa bile dosya başına bağımsız 5 MiB aktarım sınırına sahiptir ve **⟦LITERALD⟧** yanıtını verebilir.",
+    "body24": "Bu değer düşürüldüğünde mevcut dosyalar ve tamamlanmış sürümler yeniden boyutlandırılmaz veya silinmez. Yeni sınır, mevcut dosya adına yüklenen yeni sürüm dahil, bundan sonra bayt ekleyen işlemlere uygulanır.",
+    "body26": "## Sorun giderme",
+    "body28": "⟦AK⟧ Ayrıntılı izinle birlikte Ayarlar sayfası erişimini çalışma alanı sahibinden isteyin veya yetkili yöneticiden kuralı kaydetmesini isteyin.",
+    "body30": "**⟦LITERALE⟧** Metni ve negatif değerleri kaldırın. Tam GB cinsinden sayı girin veya çalışma alanına özel dosya üst sınırı tanımlamamak için alanı boş bırakın.",
+    "body32": "**⟦LITERALF⟧** Değeri planda belirtilen sınıra indirin. Tek dosya geçerli depolama alanı hakkının tamamını aşamaz.",
+    "body34": "**Sınırın altında olduğu düşünülen dosya reddediliyor.** İşletim sisteminin yuvarlanmış gösterimi yerine gerçek bayt boyutunu kontrol edin; ardından kimlik bilgisi, plan, toplam çalışma alanı, üye başına depolama, uzantı ve toplu aktarım sınırlarını inceleyin.",
+    "body36": "**Kaydet bildirimi görünmüyor.** Arayüz **Kaydedilemedi** mesajını gösterir ve sunucudaki önceki değeri korur. Yeni değere güvenmeden önce Ayarlar sayfasını yenileyin.",
+    "body38": "## Beklenen sonuç",
+    "body40": "Kaydedilen tam GB sınırı yenilemeden sonra da görünür. Sınırın altındaki veya tam boyutundaki denetimli dosya bu kuralı geçebilir; büyük dosya çalışma alanında tamamlanmış öğe olmadan reddedilir. Mevcut dosyalar ayar değişikliğiyle silinmez.",
+    "body42": "## İlgili kılavuzlar",
+    "body44": "- [Çalışma alanı ilkelerini ayarlayın](⟦X⟧)\n- [Rolleri seçin](⟦Y⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "body2": {
+      "decimal": "1.073.741.824, kaynakta 1,073,741,824 bayt olarak verilen aynı tam bayt sayısının Türkçe binlik gösterimidir."
+    },
+    "body30": {
+      "term": "“Leave the field blank” means keep the UI field empty; Turkish “alanı boş bırakın” is the natural instruction. “Ayrılın” would tell the reader to exit the field or page."
+    }
+  }
+}

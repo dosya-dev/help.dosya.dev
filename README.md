@@ -80,3 +80,41 @@ public issue.
 | [browser-extensions](https://github.com/dosya-dev/browser-extensions) | Browser extension - Save to dosya for Chrome, Edge, Firefox | Source-available |
 | [dosya-js](https://github.com/dosya-dev/dosya-js) | Official JavaScript SDK | MIT |
 | [dosya-java](https://github.com/dosya-dev/dosya-java) | Official Java SDK | MIT |
+
+## Translations and release checks
+
+English retains its existing URLs. Turkish uses `/tr`; translations share page
+components and stable article IDs but have independent revisions. Turkish source
+files live in `src/content/translations/tr/`. Only published translations appear in
+routes, search indexes, sitemap, and language alternates. Drafts never fall back to
+English content under a Turkish URL.
+
+`npm run prepare:content` reports missing, draft, current, and stale translations in
+`generated/translation-coverage.json`. `current` means the source revision/digest
+matches; it is not a claim that a person reviewed the text.
+
+For a release, run `npm run build:release`. It regenerates content, requires full
+published English-to-Turkish coverage and matching source digests, validates review
+evidence, creates local Turkish social images, and builds the site. Normal `npm run
+build` remains available for draft development and is not a release sign-off.
+
+Review evidence belongs in `translation-review/release.json`, keyed by
+`tr:<articleId>`. Each entry records `contentHash`, `translationHash` (translated metadata and body), `sourceHash`, and `monolingual`,
+`meaning` objects with `accepted`, `reviewer`, and `date` fields. Native release
+sign-off can be recorded once for the language in `nativeReviews.tr`, with the same
+acceptance fields and `corpusHash` from `releaseCorpusHash(catalog, "tr")`. A changed
+corpus invalidates that sign-off. Per-article `native` evidence is also accepted.
+Acceptance must refer to the actual text; a changed digest requires new review.
+Independent AI passes do not replace the native reviewer required by dosya-translate.
+
+Install the renderer once with `npx playwright install chromium` in the help package.
+The renderer uses the help package’s dependencies and bundled public fonts in both repositories.
+Use `npm run og:translations` to refresh Turkish images locally. English images
+remain served from R2; Turkish images are static assets under `/og/tr/`. Both image
+generation modes refresh that same Turkish destination. No image upload is needed
+for the Turkish-only command.
+
+Translation batches and review reports live under `translation-review/tr`. The
+monorepo-only `scripts/translate-help.mjs` tool requires `.claude/skills/dosya-translate`
+and the shared language catalogs; the public help mirror builds already assembled
+Markdown without those authoring resources. Never publish generated drafts directly.

@@ -1,0 +1,117 @@
+{
+  "title": {
+    "text": "Eine KI-App trennen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Widerrufen Sie die KI-Freigabe. Warten Sie die einminütige Cache-Frist ab und prüfen Sie den Zugriffsentzug. Sichern Sie API-Schlüssel, Sitzungen und schon kopierte Daten gesondert.",
+    "changed": true,
+    "why": "Ersetzt die unklare Formulierung zur Cache-Dauer durch zwei vollständige Prüfschritte."
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/profile/shared.tsx, apps/web/src/pages/profile/index.tsx, apps/web/src/pages/profile/ai-apps.tsx, apps/web/src/pages/profile/ai-apps.test.tsx, apps/api/src/pages/api/me/ai-connections/index.ts, apps/api/src/pages/api/me/ai-connections/[id].ts, apps/api/src/lib/oauth/connections.ts, apps/api/src/lib/oauth/connections.unit.test.ts, apps/api/src/lib/oauth/token-cache.ts, apps/api/src/lib/oauth/token-cache.unit.test.ts und apps/api/src/lib/oauth/server.ts im Quellcode geprüft. Auflisten, Widerruf und einminütigen Cache validierter Token anhand von Repository-Code und Tests geprüft. Keine Produktionsfreigabe widerrufen.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "KI-App trennen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "App-Zugriff widerrufen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Verbundene Apps",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "KI-Zugriff widerrufen: Client und Workspace zuordnen, eine Freigabe trennen und die frühere Verbindung testen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "API-Schlüsselbeschränkungen zur Unterscheidung wiederverwendbarer API-Zugangsdaten von einer getrennten KI-OAuth-Freigabe.",
+    "changed": true,
+    "why": "Ergänzt den Artikel für eine grammatisch vollständige Gegenüberstellung."
+  },
+  "body0": {
+    "text": "Das Trennen der Verbindung löscht eine OAuth-Freigabe. Ein in einem laufenden Worker-Isolat bereits validiertes Token kann bis zu 60 Sekunden weiter funktionieren. Danach scheitert eine erneute Validierung. Das Trennen der Verbindung meldet keine Browsersitzungen ab, widerruft keine API-Schlüssel, berührt keine anderen KI-Einträge und löscht keine außerhalb dosya kopierten Daten.",
+    "changed": true,
+    "why": "Vervollständigt die Satzgegenstände und ergänzt den Artikel vor Validierung."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" alt=\"KI-Zugriff widerrufen: Client und Workspace zuordnen, eine Freigabe trennen und die frühere Verbindung testen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Prüfen Sie App und Workspace vor **Verbindung trennen**. Lassen Sie vor dem abschließenden Zugriffstest den Cache validierter Token auslaufen. <a class=\"workflow-map-full\" href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Zugriffsentzug",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Stoppen Sie laufende Vorgänge im Client, wenn ein unvollständiger Lesezugriff zu Verwirrung führen würde. Ein in diesem Worker-Isolat bereits validiertes Token kann nach dem Widerruf noch höchstens 60 Sekunden akzeptiert werden.\n- Notieren Sie den zu entfernenden Eintrag. Die Liste zeigt App-Name, Workspace-Name, relative Verbindungszeit und Berechtigungen, neueste Verbindung zuerst.\n- Sichern Sie benötigte Inhalte im Client selbst. dosya kontrolliert die Freigabe, nicht den Chatverlauf, den lokalen Cache, Exporte oder gespeicherte Kopien der App.\n- Diese Einstellung erfordert eine interaktive angemeldete Sitzung. API-Schlüssel oder App-Token dürfen andere Freigaben weder auflisten noch verwalten.",
+    "changed": true,
+    "why": "Formuliert die Anweisung zum Stoppen direkt und glättet Artikel und Wortwahl bei extern gespeicherten Inhalten."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Öffnen Sie das Kontomenü und **Profil**.\n2. Wählen Sie in der Profilnavigation **Verbundene KI-Apps**. Die direkte Route ist `/profile/ai-apps`.\n3. Suchen Sie den Eintrag der zu widerrufenden Verbindung nach App und Workspace. Prüfen Sie bei ähnlichen Namen **Lesezugriff auf Dateien** und optional **Tarif und Speicher**.\n4. Wählen Sie dort **Verbindung trennen**. Es folgt kein zweiter Bestätigungsdialog. Mit diesem Klick widerrufen Sie die Freigabe.\n5. Warten Sie auf **App getrennt**. Die Meldung nennt den Client und bestätigt den fehlenden Lesezugriff auf den Workspace. Danach lädt die Liste neu.\n6. Warten Sie mindestens 60 Sekunden. Lesen Sie im KI-Client erneut eine unkritische Datei. Er sollte eine neue Autorisierung verlangen oder fehlenden Zugriff melden.\n7. Nutzt der Client auch einen dosya-API-Schlüssel, behandeln Sie ihn unter **Profil → API-Schlüssel** gesondert. Prüfen Sie bei Verdacht auf unbefugte Anmeldung außerdem **Sitzungen**.",
+    "changed": true,
+    "why": "Benennt den Gegenstand des Widerrufs und ergänzt fehlende Artikel."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"API-Schlüsselbeschränkungen zur Unterscheidung wiederverwendbarer API-Zugangsdaten von einer getrennten KI-OAuth-Freigabe.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Das Trennen der OAuth-Verbindung widerruft keine hier erstellten API-Schlüssel. Entfernen Sie einen separaten API-Schlüssel nur, wenn derselbe Client auch damit eingerichtet war. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Übernimmt den korrigierten Alternativtext und formuliert den Satzgegenstand natürlich."
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Nach dem Neuladen verschwindet der gewählte Eintrag. Andere Clients und Workspaces bleiben unverändert. Der Server hat die Freigabe entfernt. Sobald der Validierungscache innerhalb von 60 Sekunden verfällt, scheitern zuvor ausgestellte Token. dosya protokolliert außerdem ein erfolgreiches `mcp_grant_revoked`-Ereignis in diesem Workspace.",
+    "changed": true,
+    "why": "Ergänzt den Artikel und erklärt vollständig, dass andere Verbindungen unverändert bleiben."
+  },
+  "body18": {
+    "text": "Dieselbe Freigabe lässt sich nicht wiederherstellen. Starten Sie im KI-Client eine neue Verbindung und prüfen Sie erneut die Zustimmung. Sie können andere optionale Berechtigungen wählen. Bereits durch die alte Verbindung empfangene Daten lassen sich so weder zurückholen noch begrenzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Wenn das Trennen nicht abgeschlossen wird",
+    "changed": true,
+    "why": "Ergänzt den für die substantivierte Handlung nötigen Artikel."
+  },
+  "body22": {
+    "text": "- **Verbindung ließ sich nicht trennen · Not found** bedeutet, dass die Freigabe in der Liste dieses Kontos fehlte. Möglicherweise wurde sie bereits entfernt oder die Seite ist veraltet. Laden Sie vor der Wahl eines anderen Eintrags neu.\n- **Could not disconnect right now. Try again in a moment.** erscheint bei Fehlern beim Auflisten oder Widerrufen durch den Dienst. Behandeln Sie den Eintrag als aktiv, bis ein neuer Versuch gelingt und er verschwindet.\n- **Connected apps could not be loaded. Try again in a moment.** bedeutet, dass die Liste nicht geladen wurde. Die Leermeldung wird dann bewusst nicht gezeigt.\n- **Keine KI-Apps verbunden.** erscheint erst nach erfolgreichem Laden ohne Freigaben und zeigt auch die MCP-Adresse für späteres Verbinden.\n- Liest der frühere Client direkt nach dem erfolgreichen Trennen weiter, warten Sie mehr als 60 Sekunden und testen Sie einen neuen Lesezugriff. Danach fortbestehender Zugriff deutet auf einen anderen Eintrag, separaten API-Schlüssel, gespeicherten Dateiinhalt oder ein anderes dosya-Konto hin.",
+    "changed": true,
+    "why": "Beseitigt den unpassenden gemeinsamen Satzbau, präzisiert den Erfolgsbezug und vervollständigt deutet auf mit hin."
+  },
+  "body24": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "- [KI-App verbinden](/integrations/ai-app-connect)\n- [Sitzungen prüfen](/account/sessions)\n",
+    "changed": false,
+    "why": ""
+  }
+}

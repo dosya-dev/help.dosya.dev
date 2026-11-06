@@ -22,10 +22,10 @@ const BUCKET='dosya-help-og';
 const app=resolve(import.meta.dirname,'..'),repo=resolve(app,'../..');
 const outDir=join(app,'.og-cache'),manifestPath=join(app,'src/data/og-images.json');
 const force=process.argv.includes('--force'),upload=!process.argv.includes('--no-upload');
-const {chromium}=createRequire(join(repo,'package.json'))('playwright');
+const {chromium}=createRequire(join(app,'package.json'))('playwright');
 const wrangler=(...args)=>execFileSync(join(repo,'node_modules/.bin/wrangler'),['r2',...args],{cwd:app,stdio:'inherit'});
 
-const font=file=>`data:font/woff2;base64,${readFileSync(join(repo,'packages/brand/fonts',file)).toString('base64')}`;
+const font=file=>`data:font/woff2;base64,${readFileSync(join(app,'public/fonts',file)).toString('base64')}`;
 const C={bg:'#131313',fg:'#ededed',mut:'#a1a1a1',bd:'#2c2c2c',green:'#22c55e'};
 const logo=`<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.2l2.1 2.6h6.7A2.5 2.5 0 0 1 21 10.1v7.4A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" fill="none" stroke="${C.fg}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16.6" cy="14.6" r="2.1" fill="${C.green}"/></svg>`;
 const template=`<!doctype html><html><head><meta charset="utf-8"><style>
@@ -52,6 +52,7 @@ body{width:1200px;height:630px;overflow:hidden;background:${C.bg};color:${C.fg};
 
 // Fill the template and pick the largest title size that keeps the card in balance.
 function fill(e){
+  document.querySelector('.brand span').textContent=e.brandLabel??'Help';
   const set=(id,text)=>{document.getElementById(id).textContent=text;};
   set('eyebrow',e.eyebrow);set('description',e.description);set('url',e.url);set('meta',e.meta);
   const title=document.getElementById('title');
@@ -64,9 +65,10 @@ function fill(e){
   lines(size);
 }
 
-const entries=ogEntries(app);
+const localTranslations=process.argv.includes('--local-translations');
+const entries=ogEntries(app).filter(e=>!localTranslations||e.locale).map(e=>({...e,brandLabel:e.locale?JSON.parse(readFileSync(join(app,`src/data/locales/${e.locale}.json`),'utf8'))['Help']??'Help':'Help'}));
 const previous=existsSync(manifestPath)?JSON.parse(readFileSync(manifestPath,'utf8')):{};
-const todo=entries.filter(e=>force||previous[e.path]?.hash!==e.hash);
+const todo=entries.filter(e=>force||previous[e.path]?.hash!==e.hash||(e.locale&&!existsSync(join(app,'public/og',e.file))));
 const current=new Set(entries.map(e=>e.file));
 const removed=[...new Set(Object.values(previous).map(e=>e.file))].filter(file=>!current.has(file));
 
@@ -77,7 +79,7 @@ if(todo.length){
   await page.evaluate(()=>document.fonts.ready);
   for(const [i,e] of todo.entries()){
     await page.evaluate(fill,e);
-    const file=join(outDir,e.file);
+    const file=join(e.locale?join(app,'public/og'):outDir,e.file);
     mkdirSync(dirname(file),{recursive:true});
     await page.screenshot({path:file,type:'jpeg',quality:84});
     // WhatsApp drops link previews whose image is over 300 KB.
@@ -86,12 +88,17 @@ if(todo.length){
   }
   await browser.close();
 }
-console.log(`og: ${entries.length} pages, ${todo.length} to upload, ${removed.length} to delete`);
+console.log(`og: ${entries.length} pages, ${todo.length} changed images, ${localTranslations?0:removed.length} obsolete entries`);
+if(localTranslations){
+  writeFileSync(manifestPath,JSON.stringify({...previous,...Object.fromEntries(entries.map(e=>[e.path,{file:e.file,hash:e.hash}]))},null,1)+'\n');
+  console.log('og: Translation images generated locally; nothing uploaded.');process.exit(0);
+}
 if(!upload){console.log(`og: --no-upload, images are in ${outDir}; R2 and the manifest are unchanged`);process.exit(0);}
 
-if(todo.length){
+if(todo.some(e=>!e.locale)){
+  mkdirSync(outDir,{recursive:true});
   const pairs=join(outDir,'upload.json');
-  writeFileSync(pairs,JSON.stringify(todo.map(e=>({key:`og/${e.file}`,file:join(outDir,e.file)}))));
+  writeFileSync(pairs,JSON.stringify(todo.filter(e=>!e.locale).map(e=>({key:`og/${e.file}`,file:join(outDir,e.file)}))));
   // The Worker sets the response cache headers; R2 only needs the type.
   wrangler('bulk','put',BUCKET,'--remote','-y','--ct','image/jpeg','-f',pairs);
 }

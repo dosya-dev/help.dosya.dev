@@ -1,0 +1,47 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve el acceso SFTP a una carpeta restringida",
+    "summary": "Diagnostica una restricción SFTP, distingue espacios de trabajo fijados de carpetas de referencia no admitidas y recupera el acceso sin volver a ampliar la clave.",
+    "verification": "Fuente revisada localmente el 14/10/2026 frente a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} y {keep00005}. No se cambió ninguna restricción de producción.",
+    "keyword0": "resolver acceso SFTP a carpeta restringida",
+    "keyword1": "fiabilidad de conexión SFTP",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro pasos: revisa las restricciones de la clave, detecta una carpeta de referencia incompatible, crea una clave SFTP fijada a un espacio de trabajo y prueba la ruta prevista.",
+    "alt8": "Página general de SFTP de dosya con Get API Key y las etapas de conexión por el puerto 2222 tras sustituir una credencial incompatible.",
+    "body0": "SFTP no admite credenciales de dosya limitadas a una carpeta. Rechaza deliberadamente su autenticación porque la pasarela no puede aplicar ese límite. Sí respeta la fijación a un espacio de trabajo, la pertenencia actual, la decisión {keep00006} del rol y sus permisos habituales sobre archivos.",
+    "body2": "{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}Cuatro pasos: revisa las restricciones de la clave, detecta una carpeta de referencia incompatible, crea una clave SFTP fijada a un espacio de trabajo y prueba la ruta prevista. {keep00019}Abrir captura a tamaño completo{keep00020}.{keep00021}{keep00022}",
+    "body4": "Esta distinción evita una solución peligrosa: quitar todas las restricciones para iniciar sesión expondría más espacios de trabajo de los necesarios. Sustituye solo la parte incompatible de la credencial y limita al mínimo la selección del protocolo SFTP, caducidad, horas activas, ámbito y alcance en espacios de trabajo.",
+    "body6": "## Pasos",
+    "body8": "1. Abre {keep00034}, busca la credencial del cliente que falla y despliega su configuración. Anota {keep00035}, {keep00036}, {keep00037}, caducidad, horas activas y prefijo de la clave sin revelar el secreto.\n2. Si {keep00038} indica una carpeta, deja de reintentar por SFTP. El formulario indica que esa restricción funciona con WebDAV o la pasarela S3. SFTP la rechaza en vez de ignorarla.\n3. Crea otra clave para el mismo cliente. Incluye **SFTP**, fíjala al {keep00039} necesario, deja {keep00040} sin asignar y {keep00041} vacío: la pasarela no puede reenviar la dirección original del cliente.\n4. Elige **Solo lectura** para listar y descargar o {keep00042} para escribir. Guarda el secreto que se muestra una sola vez. Confirma que el rol del usuario en ese espacio de trabajo permite SFTP y la acción prevista sobre archivos.\n5. Sustituye la contraseña del cliente, conservando {keep00007}, puerto {keep00008} y el correo exacto de la cuenta. Conecta en {keep00009}: el servidor lista raíces de espacios de trabajo permitidos, no una carpeta de referencia.\n6. Entra en el espacio de trabajo fijado y lista la carpeta de destino. Prueba a leer un archivo conocido o a escribir un archivo de prueba no vacío. Si funciona, revoca la clave incompatible anterior para impedir su reutilización por WebDAV o S3.",
+    "body10": "{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}Página general de SFTP de dosya con Get API Key y las etapas de conexión por el puerto 2222 tras sustituir una credencial incompatible. {keep00028}Abrir captura a tamaño completo{keep00029}.{keep00030}{keep00031}",
+    "body12": "{keep00043} en la ruta de un espacio de trabajo indica que el rol o la clave no pueden usarlo. **No such file or directory** indica que el segmento no existe en el árbol visible. Los nombres y slugs de espacios de trabajo distinguen mayúsculas. Mover o renombrar una carpeta puede invalidar un marcador antiguo del cliente aunque la clave sea correcta.",
+    "body14": "La nueva clave limita el acceso al espacio de trabajo elegido, no a una subcarpeta. Si necesitas un límite estricto por carpeta, usa WebDAV con una carpeta de referencia. SFTP no ofrece ese límite.",
+    "body16": "## Resultado esperado",
+    "body18": "La nueva clave se autentica por SFTP, {keep00010} muestra solo los espacios de trabajo permitidos y la ruta prevista funciona dentro del correspondiente. La credencial SFTP no conserva una carpeta de referencia ni una lista de IP permitidas no admitidas.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Conecta un cliente SFTP]({keep00032})\n- [Resuelve problemas de SFTP]({keep00033})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "term": "Replace means create replacement credentials, not the text-editor Reemplazar control."
+    },
+    "body8": {
+      "term": "Replace means rotate credentials, not the text-editor Reemplazar action. Retry is an action, not a connection object."
+    },
+    "body14": {
+      "term": "Replacement is a new key, not the text-editor replace control."
+    },
+    "body18": {
+      "term": "Replacement refers to the new credential, not a text-editor action."
+    },
+    "verification": {
+      "term": "Source means locally reviewed source code, not remote-import origen."
+    },
+    "body0": {
+      "term": "Pin means workspace confinement, not a personal group-item acceso."
+    }
+  }
+}

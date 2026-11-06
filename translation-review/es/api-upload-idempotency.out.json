@@ -1,0 +1,53 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Usa claves de idempotencia para subidas por API",
+    "summary": "Usa una clave de idempotencia UUID v4 para subidas en una sola operación, distingue respuestas repetidas de tareas en curso y evita reutilizar la clave para otros bytes.",
+    "verification": "Revisión local del 15/10/2026 frente a {keep00000}, {keep00001} y {keep00002}. No se crearon subidas en producción.",
+    "keyword0": "idempotencia de subidas por API",
+    "keyword1": "sesiones de subida por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: vincula una clave UUID v4, guarda el primer comprobante 201, reconoce una repetición idéntica y detente si se reutilizó la clave.",
+    "alt8": "Página de dosya para desarrolladores con accesos a API y SDK para usar claves de idempotencia en subidas por API.",
+    "body0": "La idempotencia de dosya se aplica a la ruta de subida en una sola operación {keep00003}. Envía un UUID v4 en {keep00004}. Las sesiones multiparte tienen su propio contrato de reanudación por número de parte.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}El diagrama muestra cómo vincular una clave UUID v4, guardar el primer comprobante 201, reconocer una repetición idéntica y detenerse si se reutilizó la clave. {keep00023}Abrir captura a tamaño completo{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Antes de empezar",
+    "body6": "- Genera un UUID v4 nuevo por cada subida lógica y guárdalo con la tarea hasta verificar el resultado.\n- Mantén el mismo espacio de trabajo, carpeta, nombre sin normalizar y {keep00005} en cada reintento. Forman la huella de la solicitud.\n- El cuerpo debe poder enviarse de nuevo antes de activar reintentos automáticos.",
+    "body8": "## Pasos",
+    "body10": "1. Crea un UUID v4 como {keep00006} y asócialo a la ruta local de origen y destino previsto.\n2. Envía {keep00007} con el {keep00008} exacto, el token Bearer, el cuerpo y {keep00009}.\n3. Ante HTTP 201, guarda el comprobante del archivo. El servidor conserva el registro de idempotencia completado 86.400 segundos. Un reintento coincidente puede recuperar la respuesta.\n4. Tras un fallo de transporte de resultado incierto, repite la solicitud idéntica con la misma clave. HTTP 200 y {keep00010} indican que dosya devolvió el resultado anterior sin crear otro archivo.\n5. Ante HTTP 409 con {keep00011}, sigue en curso otra solicitud coincidente. Espera y reintenta. Se puede asumir el control de un intento en curso abandonado tras 600 segundos.\n6. Ante 409 con código {keep00012}, detente. La clave se asoció a otro espacio de trabajo, carpeta, nombre sin normalizar o longitud declarada. Genera otra solo para una subida nueva.",
+    "body12": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}La página general para desarrolladores ofrece los accesos a API y SDK citados en «Usa claves de idempotencia para subidas por API». {keep00032}Abrir captura a tamaño completo{keep00033}.{keep00034}{keep00035}",
+    "body14": "## Resultado esperado",
+    "body16": "La primera subida aceptada devuelve 201. Repetir la misma solicitud devuelve el mismo resultado lógico con estado 200 y la cabecera de repetición. Una huella de la solicitud distinta se rechaza en vez de crear datos de resultado incierto.",
+    "body18": "## Problemas",
+    "body20": "**El cuerpo no se puede reenviar.** Guárdalo en un archivo temporal antes de la primera solicitud o desactiva reintentos automáticos.",
+    "body22": "**La respuesta es 409 sin código de reutilización.** Respeta {keep00013}. No crees otra clave mientras la operación original pueda completarse.",
+    "body24": "**Cambiaron los bytes del archivo, pero no su longitud.** Usa {keep00014} para comprobar integridad y otra clave de idempotencia para la nueva subida lógica.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Sube mediante la API]({keep00036})\n- [Empieza con la API REST]({keep00037})\n"
+  },
+  "terms": [
+    {
+      "en": "request fingerprint",
+      "es": "huella de la solicitud",
+      "pos": "noun f",
+      "where": "One-shot upload idempotency: tuple of workspace,folder,rawfilename and declaredlength; not a content hash or browser fingerprint",
+      "rejected": []
+    },
+    {
+      "en": "digest",
+      "es": "resumen",
+      "pos": "noun m",
+      "where": "Cryptographic byte-integrity digest such as SHA-256; not an article summary, and distinct from the exact API field names",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body10": {
+      "decimal": "86.400 is the integer86400seconds written with Spain thousands separator, not a decimal fraction."
+    },
+    "body28": {
+      "term": "Sube is the tú imperative of fixed verb subir, as required for a Help instruction/link. It preserves the upload action without replacing it with a noun."
+    }
+  }
+}

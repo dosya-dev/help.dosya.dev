@@ -1,0 +1,176 @@
+[
+  {
+    "key": "title",
+    "context": "Titre du guide, en texte brut sans mise en forme.",
+    "max": 80,
+    "text": "Dépanner un Vault qui ne se déverrouille pas"
+  },
+  {
+    "key": "summary",
+    "context": "Résumé du guide, en texte brut sans mise en forme.",
+    "max": 175,
+    "text": "Diagnostiquez état du chiffrement, mot de passe du Vault et clé de récupération sans exposer de secrets ni détruire le Vault par erreur."
+  },
+  {
+    "key": "verification",
+    "context": "Note interne de vérification. Conservez exactement les chemins, les noms des tests et les dates.",
+    "max": 812,
+    "text": "Nouvel essai de l’état d’identité, échec générique du mot de passe du Vault, échec de clé et garde-fous de réinitialisation destructive revus dans l’application web et le store locaux le 2026-10-12. Capture sans secret réel. Vérification ciblée du code source le 2026-10-23 : suppression de l’identité, des autorisations et adhésions du seul membre appelant, données partagées préservées dans apps/api/src/pages/api/e2ee/user-keys.ts et user-keys.delete.unit.test.ts ; portée de la perte d’accès irréversible corrigée. Réauthentification par mot de passe de compte/TOTP et refus explicite de la 2FA par e-mail confirmés. Date de revue globale initiale conservée ; aucune action Vault en production."
+  },
+  {
+    "key": "keyword0",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "Vault ne se déverrouille pas"
+  },
+  {
+    "key": "keyword1",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "mot de passe du Vault incorrect"
+  },
+  {
+    "key": "keyword2",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "clé de récupération refusée"
+  },
+  {
+    "key": "keyword3",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "erreur d’état du chiffrement"
+  },
+  {
+    "key": "keyword4",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "dépannage Vault"
+  },
+  {
+    "key": "keyword5",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "avertissement de destruction du Vault"
+  },
+  {
+    "key": "alt9",
+    "context": "Texte alternatif de la capture d’écran. Décrivez l’écran anglais en français sans laisser entendre que ses commandes sont traduites.",
+    "max": 172,
+    "text": "Déverrouillage Vault par clé de récupération : champ de clé, action Déverrouiller et option destructive de nouveau départ séparée en dessous."
+  },
+  {
+    "key": "body0",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 302,
+    "text": "L’échec se situe souvent à l’une de ces trois étapes : dosya ne peut vérifier l’existence de l’identité chiffrée, le mot de passe du Vault est refusé ou la clé de récupération est refusée. Identifiez l’étape avant tout changement."
+  },
+  {
+    "key": "body2",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Avant de commencer"
+  },
+  {
+    "key": "body4",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Détruire le Vault et recommencer**\"]",
+    "max": 539,
+    "text": "- Gardez ouverte toute session Vault déjà déverrouillée sur un appareil de confiance.\n- N’envoyez ni mot de passe du Vault ni clé de récupération à l’assistance et ne les collez que dans le formulaire de déverrouillage.\n- Vérifiez disposition du clavier, verrouillage des majuscules et sélection du gestionnaire de mots de passe.\n- Considérez **Détruire le Vault et recommencer** comme une perte définitive de données.\n- Résolvez tout doute de connexion ou d’état du service avant de retester les secrets à répétition."
+  },
+  {
+    "key": "body6",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Étapes : identifiez et corrigez l’échec"
+  },
+  {
+    "key": "body8",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Impossible de vérifier l’état du chiffrement.**\",\"**Réessayer**\",\"**Déverrouiller le Vault**\",\"**Utiliser la clé de récupération**\"]",
+    "max": 1100,
+    "text": "1. Ouvrez **Vault** et lisez exactement titre et erreur de la carte.\n2. Si elle indique **Impossible de vérifier l’état du chiffrement.**, vérifiez la connexion puis choisissez **Réessayer**. Ne créez pas d’identité : l’application n’a pas établi si celle existante est présente.\n3. Pour **Déverrouiller le Vault**, saisissez le mot de passe du Vault dédié, distinct de celui du compte dosya.\n4. S’il est refusé, vérifiez clavier et remplissage automatique, puis saisissez-le manuellement une fois. L’échec reste volontairement générique pour ne pas révéler de détails sur l’identité chiffrée.\n5. Si le mot de passe du Vault manque, choisissez **Utiliser la clé de récupération** et collez la clé complète sauvegardée à la configuration. Espaces et tirets sont ignorés.\n6. Après déverrouillage par clé, ouvrez ou téléchargez un fichier connu pour confirmer la bonne identité chiffrée."
+  },
+  {
+    "key": "body10",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Les textes alternatifs des images sont revus dans leurs entrées dédiées : [\"alt9\"]. Recopiez ici le balisage des images et leurs attributs alt à l’identique, même si une entrée dédiée est réécrite. Révisez le texte et les légendes qui entourent les images.",
+    "max": 810,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\"><img src=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\" alt=\"Déverrouillage Vault par clé de récupération : champ de clé, action Déverrouiller et option destructive de nouveau départ séparée en dessous.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Utilisez le mode clé de récupération uniquement avec la clé conservée à la configuration. Recommencer est destructif et ne récupère pas les fichiers chiffrés. <a href=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Résultat attendu"
+  },
+  {
+    "key": "body14",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 266,
+    "text": "Un mot de passe du Vault valide ou une clé valide ouvre les espaces chiffrés existants. Une nouvelle vérification réussie du chiffrement affiche le bon écran de configuration ou de déverrouillage sans écraser l’identité existante."
+  },
+  {
+    "key": "body16",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Limites et actions irréversibles"
+  },
+  {
+    "key": "body18",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 1169,
+    "text": "- dosya ne peut réinitialiser le mot de passe du Vault ni reconstruire une clé de récupération perdue.\n- Réinitialiser le mot de passe du compte ne déchiffre pas Vault.\n- Si la version actuelle signale le déverrouillage par clé indisponible, mettez à jour et réessayez ; ne détruisez pas Vault pour contourner un problème de version.\n- Détruire votre identité Vault retire définitivement votre accès par cette identité, vos autorisations et vos adhésions aux espaces. Les identités des autres membres et leur accès aux données partagées restent intacts. Sans membre restant, personne ne peut ouvrir l’espace.\n- La réinitialisation destructive exige mot de passe du compte, confirmation et code actuel d’application d’authentification si cette 2FA est active. La 2FA par e-mail ne permet pas l’opération : passez à une application d’authentification avant. Ces contrôles autorisent la destruction, sans déchiffrer les anciennes données."
+  },
+  {
+    "key": "body20",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Résolvez les erreurs signalées par les messages"
+  },
+  {
+    "key": "body22",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Réessayer**\"]",
+    "max": 220,
+    "text": "**Impossible de vérifier l’état du chiffrement.** Il s’agit d’un contrôle d’identité ou de connexion, pas d’une preuve d’absence d’identité. Choisissez **Réessayer** après rétablissement de la connexion."
+  },
+  {
+    "key": "body24",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Mot de passe du Vault incorrect ou identité introuvable.**\"]",
+    "max": 214,
+    "text": "**Mot de passe du Vault incorrect ou identité introuvable.** Confirmez le mot de passe du Vault dédié, le clavier et le compte. Si le mot de passe reste indisponible, utilisez la clé de récupération."
+  },
+  {
+    "key": "body26",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Impossible de déverrouiller votre Vault avec cette clé de récupération.**\"]",
+    "max": 277,
+    "text": "**Impossible de déverrouiller votre Vault avec cette clé de récupération.** Recopiez-la depuis l’original conservé en lieu sûr, retirez les espaces autour et vérifiez début et fin. Elle doit appartenir à l’identité Vault de ce compte."
+  },
+  {
+    "key": "body28",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 281,
+    "text": "**Le déverrouillage par clé de récupération n’est pas encore disponible dans cette version.** Mettez à jour ou rechargez le client, puis réessayez plus tard. Préservez les données chiffrées ; l’indisponibilité de ce parcours ne justifie pas une réinitialisation destructive."
+  },
+  {
+    "key": "body30",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 163,
+    "text": "**Un autre appareil est déverrouillé.** Gardez-le en ligne et téléchargez les fichiers essentiels avant toute action destructive."
+  },
+  {
+    "key": "body32",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 285,
+    "text": "**Les deux secrets sont perdus.** Cherchez l’historique du gestionnaire de mots de passe, les archives hors ligne et les appareils de confiance. Sans eux, l’assistance ne peut contourner le chiffrement. Ne recommencez que si vous pouvez abandonner tous les anciens fichiers chiffrés."
+  },
+  {
+    "key": "body34",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Guides associés"
+  },
+  {
+    "key": "body36",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 306,
+    "text": "- [Récupérer l’accès à dosya Vault](/files/vault-recovery)\n- [Configurer et déverrouiller dosya Vault](/files/vault-setup)\n- [Comprendre dosya Vault](/files/vault-overview)\n- [Récupérer l’accès au compte avec deux facteurs](/account/two-factor-recovery)\n"
+  }
+]

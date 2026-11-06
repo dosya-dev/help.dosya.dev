@@ -1,0 +1,50 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Crea un proceso seguro de archivos en n8n",
+    "summary": "Configura una operación de dosya con etiquetas reales. Prueba los datos del archivo de salida y revisa versiones de subida, esperas de reintento y enlaces duplicados.",
+    "verification": "Código revisado en local el 14/10/2026: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}. Se comprobaron el nodo y las pruebas HTTP simuladas. No se activó ningún proceso ni se crearon archivos o enlaces para compartir en producción.",
+    "keyword0": "proceso de n8n",
+    "keyword1": "automatización de archivos",
+    "keyword2": "subida desde n8n",
+    "keyword3": "subida de archivos",
+    "alt7": "Esquema seguro de automatización de archivos en n8n: salida del activador, destino de dosya, ejecución manual, revisión de la salida y activación.",
+    "alt8": "Configuración de Zapier en dosya frente a los controles Resource y Operation de un nodo dosya de n8n.",
+    "body0": "Crea el proceso de dosya para una operación explícita y revisa una ejecución manual antes de activarlo. El nodo comunitario tiene acciones, pero no activador de dosya. Empieza con un activador de n8n o de la aplicación anterior.",
+    "body2": "{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}Usa una entrada desechable para demostrar la asignación del campo binario, el destino y el efecto antes de dejar el activador sin supervisión. {keep00056}Abrir captura a tamaño completo{keep00057}.{keep00058}{keep00059}",
+    "body4": "## Elige la operación expresamente",
+    "body6": "| Recurso y operación | Entrada y efecto |\n| --- | --- |\n| {keep00072} | Lee un campo binario de entrada, por defecto {keep00010}, y lo guarda en {keep00073} y {keep00074}. Si ya existe un archivo del mismo nombre en esa carpeta, añade una versión. |\n| {keep00075} | Usa el ID de archivo elegido o asignado y escribe sus bytes en **Output Data Field Name** para otros nodos. |\n| **File → Get Many** | Lista una carpeta o {keep00076}. **Return All** recorre todas las páginas. Si no, **Limit** vale {keep00011} por defecto. |\n| {keep00077} | Crea la carpeta bajo **Parent Folder** o devuelve la existente. La opción de sustituir barras permite conservar nombres como {keep00012} en una sola carpeta. |\n| {keep00078} | Crea un enlace público de archivo o carpeta, con caducidad, código de acceso de al menos **8 caracteres** y {keep00079} opcionales. Cada llamada correcta crea otro enlace. |",
+    "body8": "Usa **From List** para un destino fijo. Usa **By ID** o una expresión si un nodo anterior aporta el ID. El identificador es más estable que el nombre visible.",
+    "body10": "## Pasos",
+    "body12": "1. Crea un proceso en n8n con un activador manual o específico de la aplicación. Obtén un elemento desechable para ver sus campos JSON y binarios.\n2. Añade **dosya.dev**, elige {keep00080} y **Operation** y la credencial dedicada **dosya.dev API**.\n3. Elige {keep00081} y {keep00082} de destino. Si no eliges carpeta o seleccionas {keep00083}, el destino es la raíz. Para descargar o compartir, basta un ID de destino asignado. {keep00084} solo sirve para explorar sus selectores.\n4. Para {keep00085}, revisa **Binary** del nodo anterior e indica el campo en **Input Data Field Name**. Son habituales {keep00013} y nombres de adjuntos de Gmail como {keep00014}. Deja {keep00086} vacío para conservar el nombre de entrada o asigna otro expresamente.\n5. Ejecuta solo el nodo dosya y revisa la salida antes de conectar pasos posteriores. La subida devuelve {keep00015}, {keep00016}, {keep00017}, {keep00018}, {keep00019}, {keep00020}, {keep00021}, {keep00022}, {keep00023}, {keep00024}, {keep00025} y {keep00026}.\n6. Añade bifurcaciones o un proceso de error para rechazos. Excluye credenciales y contenido de archivos de los mensajes. Conserva estado HTTP, frase de dosya e ID de ejecución de n8n.\n7. Prueba la misma entrada otra vez solo tras revisar los efectos descritos abajo. Confirma el resultado en la carpeta prevista de dosya y activa el proceso.",
+    "body14": "{keep00060}{keep00061}{keep00062}{keep00063}{keep00064}La captura es de Zapier. Crea el proceso en el editor de n8n con un nodo **dosya.dev** y verifica la salida en el registro de ejecución. {keep00065}Abrir captura a tamaño completo{keep00066}.{keep00067}{keep00068}",
+    "body16": "## Resultado esperado",
+    "body18": "La ejecución manual solo cambia el destino elegido y devuelve ID que otros pasos pueden asignar. En una subida, {keep00027} confirma que dosya verificó el SHA-256 aportado. {keep00028} identifica una versión del mismo nombre y {keep00029}, la repetición idempotente de una solicitud dentro de esa ejecución.",
+    "body20": "Crear una carpeta devuelve {keep00030} si reutilizó una existente del mismo nombre. Crear un enlace devuelve {keep00031}, {keep00032}, {keep00033}, {keep00034}, {keep00035}, {keep00036}, {keep00037} y {keep00038}. Envía el enlace solo tras comprobar destino y restricciones.",
+    "body22": "## Tiempos, reintentos y efectos al repetir",
+    "body24": "- Hasta **50 MiB** (**52.428.800 bytes**), se usa una solicitud de subida con suma de comprobación y tiempo de espera de **10 minutos**. Los archivos mayores usan partes de **10 MiB** (**10.485.760 bytes**) y se finalizan tras completar todas.\n- Las solicitudes normales tienen **60 segundos** de plazo. Para {keep00039}, se respeta {keep00040} hasta **30 segundos**, con **3 intentos en total**.\n- Lecturas autenticadas, incluida la solicitud de URL firmada de descarga temporal, creación de carpetas y partes de subida pueden reintentar una desconexión o {keep00041}, {keep00042} o {keep00043}. La descarga de bytes desde la URL tiene **10 minutos** de plazo y ningún reintento interno. Reejecuta el nodo tras revisar el fallo. Crear carpetas es seguro al repetir porque se reutiliza el nombre existente.\n- Una subida de una solicitud lleva una clave de idempotencia derivada de ejecución, nodo, destino, nombre y contenido. **Retry On Fail** de n8n en esa ejecución puede recibir la subida completada sin escribir dos veces.\n- **Create Share Link** no se reintenta tras un fallo de red ambiguo. Comprueba dosya antes de repetir: otro intento puede crear un segundo enlace activo.\n- Repetir todo el proceso crea otra ejecución. Subir con el mismo nombre añade otra versión y volver a compartir crea otra URL.",
+    "body26": "Activar el proceso hace que futuros eventos del activador generen efectos externos. Subir o crear carpetas puede cambiar el estado del espacio de trabajo compartido. Los destinatarios pueden abrir un enlace hasta su caducidad o revocación. Desactivar detiene ejecuciones nuevas de n8n, pero no quita archivos, versiones, carpetas ni enlaces ya creados.",
+    "body28": "## Fallos habituales",
+    "body30": "- **No workspace selected**, **No file selected** o {keep00087} indican un selector obligatorio vacío. Comprueba la expresión con el elemento fallido.\n- **The folder name is empty** indica que el nombre o su expresión no tenía un segmento válido.\n- **The access code is shorter than 8 characters** se valida antes de compartir. Alarga el código del destinatario.\n- Un {keep00044} genera **dosya.dev did not accept the API key**. Sustituye la credencial caducada, revocada o mal escrita.\n- Un {keep00045} puede indicar ámbito, permiso del miembro, espacio de trabajo fijado o carpeta de referencia no admitida. Sigue la frase concreta del servidor, sin ampliar todas las restricciones.\n- Un {keep00046} puede indicar ID erróneo, elemento borrado o en la papelera, o que la clave no puede verlo.\n- Un {keep00047} indica que se supera el máximo por archivo del plan, espacio de trabajo o clave de API. Los errores de almacenamiento remiten al propietario a facturación o al administrador del espacio de trabajo a su límite configurado.",
+    "body32": "## Guías relacionadas",
+    "body34": "- [Conecta n8n]({keep00069})\n- [Elige eventos de webhook]({keep00070})\n- [Sube archivos]({keep00071})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is code verification, not remote import origin."
+    },
+    "body18": {
+      "term": "Match SHA-256 means verify hash equality, not text-editor search hit."
+    },
+    "body24": {
+      "decimal": "52.428.800 and 10.485.760 are Spanish thousands grouping for exact byte counts."
+    },
+    "body30": {
+      "term": "Replace is substitute credential, not text-editor Reemplazar command. Pin is workspace key restriction, not personal group acceso."
+    },
+    "body34": {
+      "term": "Sube is tú imperative of fixed subir."
+    }
+  }
+}

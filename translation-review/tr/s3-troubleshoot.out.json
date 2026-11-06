@@ -1,0 +1,70 @@
+{
+  "target": "tr",
+  "translationReviewedAt": "2026-10-22",
+  "results": {
+    "title": "dosya.dev S3 kimlik doğrulama ve erişim sorunlarını giderin",
+    "summary": "S3 hata koduna göre erişim bilgilerini, SigV4 ayarlarını, çalışma alanı bağını, izinleri, dosya sınırlarını, kotayı veya istek sıklığı sınırını düzeltin.",
+    "verification": "2026-10-14 tarihinde {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009} üzerinden kaynak kod incelendi. Üretime S3 isteği gönderilmedi.",
+    "keyword0": "dosya.dev S3 SignatureDoesNotMatch",
+    "keyword1": "S3 InvalidAccessKeyId hatası",
+    "keyword2": "S3 AccessDenied hatası",
+    "keyword3": "S3 SlowDown hatası",
+    "alt7": "S3 tanılama sırası: DOSYA erişim çiftini ve SigV4 yol tabanlı profilini doğrulayın, bağlı çalışma alanını listeleyin, izin verilen tek nesne işlemini deneyin.",
+    "alt8": "S3 protokolü, çalışma alanı bağı, klasör erişimi, geçerlilik süresi ve kullanım koşullarının seçildiği dosya.dev Yeni API anahtarı kısıtlama formu.",
+    "body0": "İstemci profilini değiştirmeden önce S3 hata kodunun ve mesajının tamamını, HTTP durumunu ve istek zamanını kaydedin. Kimlik doğrulama; protokol izni, çalışma alanı bağı, üyelik, kök klasör, rol ve yükleme ilkesinden önce değerlendirilir. Bu yüzden bir katmanı düzeltince sıradaki ret ortaya çıkabilir.",
+    "body2": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}{keep00041}Önce kovayı veya öneki salt okunur olarak listeleyin. Kimliği, çalışma alanını ve görünürlüğü doğruladıktan sonra yükleme veya silme deneyin. {keep00042}Ekran görüntüsünü tam boyutta açın{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Adımlar",
+    "body6": "Güncel değerleri **Entegrasyonlar → S3** ve eşleşen API anahtarı satırından kopyalayın:",
+    "body8": "| İstemci alanı | Gerekli değer |\n| --- | --- |\n| Uç nokta | {keep00010} |\n| Bölge | {keep00011} |\n| İmzalama | AWS Signature Version 4 |\n| Adresleme | Yol tabanlı; JavaScript AWS SDK içinde {keep00012} |\n| Erişim anahtarı | {keep00013} ile başlayan oluşturulmuş kimlik; {keep00014} API anahtarı değil |\n| Gizli anahtar | Bu erişim kimliğiyle eşleşen 40 karakterli S3 sırrı |\n| Kova | Çalışma alanı adı değil, {keep00015} gibi tam çalışma alanı kimliği |",
+    "body10": "Kovayı sunucu adına eklemeyin. Klasörle kısıtlı anahtarda kova yine çalışma alanı kimliğidir; nesne anahtarları kök klasöre görelidir. Kök {keep00016} ise {keep00017} nesne anahtarı {keep00018} yoluna ulaşır. {keep00019} bölümünü yeniden eklemek yanlış iç içe yolda arama yapar.",
+    "body12": "S3 sırrı sonradan alınamaz. Satırda {keep00057} yazıyorsa ve istemcide saklanan sır kaybolduysa yeni anahtar ve erişim çifti gerekir. Bağlı istemcileri güncelleyin, yeni çifti doğrulayıp eski anahtarı geçersiz kılın. Geçersiz kılma kalıcıdır ancak dosyaları silmez.",
+    "body14": "## Tam yanıtla eşleştirin",
+    "body16": "| S3 sonucu | Kontrol edilecek neden | Çözüm |\n| --- | --- | --- |\n| {keep00020} / **The access key ID does not exist** | Yanlış erişim kimliği, geçersiz kılınmış veya süresi dolmuş anahtar ya da yapıştırılmış {keep00021} anahtarı | Doğru satırdan {keep00022} erişim kimliğini kopyalayın. Satır artık etkin değilse yeni çift oluşturun. |\n| {keep00023} / **The request signature does not match** | Sır erişim kimliğiyle eşleşmiyor veya istemci farklı uç nokta/yol/sorgu imzalamış | Eşleşen sırrı, uç noktayı, bölgeyi ve yol tabanlı adresleme ayarını yeniden girin. Hatalı isteği bırakıp SDK ile yeni istek imzalayın. |\n| {keep00024} / **This API key is not permitted to use the S3 gateway** | Anahtarın protokol kısıtı S3’ü kapsamıyor | Protokoller altında {keep00058} seçili anahtar oluşturun veya anahtarı yenisiyle değiştirin. |\n| **This API key is pinned to a different workspace** | Kova ile anahtarın çalışma alanı bağı uyuşmuyor | Bağlı çalışma alanı için gösterilen kova kimliğini kullanın veya dar kapsamlı başka anahtar oluşturun. |\n| **This role is not permitted to use the S3 gateway** | Üye rolünde S3 erişimi yok | Çalışma alanı sahibinden veya yöneticisinden role S3 izni vermesini isteyin. Daha geniş anahtar rolü geçersiz kılamaz. |\n| {keep00025}, eksik nesne veya beklenmedik boş liste | Yanlış çalışma alanı kimliği, klasöre göreli yol, üyelik kapsam sınırı, gizli/kilitli durum veya Çöp kutusu | İzin verilen kovayı/kökü listeleyip yolu dönen adlardan kurun. Anahtar sahibinin hesabında dosya.dev Dosyalar bölümüyle karşılaştırın. |\n| **Upload not allowed**, **Creating folders is not allowed** veya **Object is locked** | İzin kapsamı/rol işlemi engelliyor veya hedef kilitli | İzin verilen işlem/hedef seçin. Kullanıcının rolünü doğrulamadan anahtar kapsamını genişletmeyin. |\n| {keep00026} | Nesne, dosya boyutu ilkesini veya etkin anahtar/rol sınırını aşıyor | Dönen mesajı okuyun; kabul edilen dosya kullanın veya izinli yöneticiden gerçek sınırı değiştirmesini isteyin. |\n| {keep00027} | Çalışma alanında yeterli boş depolama yok | Başka çok parçalı yükleme başlatmadan önce alan boşaltın veya depolama hakkını artırın. |\n| 429 XML {keep00028} | Açık istek/aktarım/bayt kuralı işlemi reddetti | Varsa {keep00029} süresine uyun. Eşzamanlılık sınırında paralel aktarımları azaltın. Bayt hakları için sıfırlanma veya izinli sınır değişikliği gerekir. |\n| 429 JSON **Too many requests** | Girişteki sıklık sınırı kişi başına dakikada 600 veya IP başına dakikada 1.200 isteğe ulaştı | {keep00030} süresince durun, sorgulama/listeleme sıklığını azaltın ve aynı kimlik veya adresi kullanan istemcileri farklı zamanlarda çalıştırın. |",
+    "body18": "Önceden imzalanmış istekte {keep00031}, 1 ile 604.800 saniye arasında tam sayı olmalıdır. **Request has expired**, imzalı geçerlilik süresinin dolduğunu belirtir. Sorguyu değiştirmek yerine yeni URL oluşturun; imzalanmış parametreyi değiştirmek imzayı geçersiz kılar.",
+    "body20": "## Beklenen sonuç",
+    "body22": "1. Tam çalışma alanı kovasını veya izinli önekini listeleyin. Başarılı kova keşfi görünürlüğü kanıtlar; yükleme veya silme iznini kanıtlamaz.\n2. Zararsız olduğunu bildiğiniz tek nesneyi yeni yerel yola indirin; boyutunu veya SHA-256 değerini kaynakla karşılaştırın.\n3. Anahtar ve rol yüklemeye izin veriyorsa benzersiz adlı test verisini izinli, geçici öneke gönderin. HTTP 200 yanıtını bekleyin, ardından {keep00059} bölümünü yenileyip karşılaştırmak için nesneyi indirin.\n4. Başarısız çok parçalı yüklemeyi istemciden iptal edin. Yerel iptal, tamamlanmamış parçaları bırakabilir.",
+    "body24": "Liste, sayfa başına en fazla 1.000 kayıt döndürür; istemci devam belirteçlerini izlemelidir. Çok parçalı yüklemede parça numaraları 1–10.000 arasındadır, protokolde her parça en fazla 5 GiB olabilir. Ancak etkin nesne, depolama alanı, erişim bilgisi ve rol sınırlarınız çok daha düşük olabilir.",
+    "body26": "## Başarılı ama beklenmedik değişiklikleri anlayın",
+    "body28": "Mevcut dosya.dev yoluna yüklemek yeni dosya sürümü oluşturur. Bu, AWS sürüm kimliği değildir; sürüm geçmişi ve saklama kuralları geçerlidir. Uygun nesneyi silmek onu Çöp kutusuna taşır, paylaşım bağlantılarını geçersiz kılar ve nesne zaten yokken bile 204 döndürebilir. Çöp kutusu kalıcı silmeye kadar depolama alanı kullanır. Kalıcı silme geri alınamaz.",
+    "body30": "Ağ geçidinde AWS IAM/ACL yönetimi, yaşam döngüsü kuralları, çoğaltma, S3 sürümleme veya Object Lock/legal hold yoktur. Desteklenmeyen özelliklerin ayar yazmaları {keep00032} döndürür. Araç bu garantileri gerektiriyorsa erişim bilgilerini değiştirmek iş yükünü uyumlu yapmaz.",
+    "body32": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}S3 çiftinin bağlı olduğu anahtardaki protokol ve çalışma alanı kısıtlarını kontrol edin. Her kısıt imza doğrulamasından sonra da geçerlidir. {keep00051}Ekran görüntüsünü tam boyutta açın{keep00052}.{keep00053}{keep00054}",
+    "body34": "## Erişim bilgilerini açığa çıkarmadan destek isteyin",
+    "body36": "En küçük listeleme de sonuç vermiyorsa istemciyi/sürümü, uç noktayı, bölgeyi, adresleme modunu, kova kimliğini, yöntemi, nesne önekini, HTTP durumunu, S3 kodunu/mesajını, yaklaşık zamanı ve saat dilimini, anahtarın çalışma alanı/klasör kısıtını bildirin. İlkeniz gerektiriyorsa erişim kimliğini sansürleyin. Gizli anahtarı, {keep00033} başlığını, önceden imzalanmış sorguyu veya özel nesne yolunun tamamını asla göndermeyin.",
+    "body38": "## İlgili kılavuzlar",
+    "body40": "- [S3 bağlantısı kurun]({keep00055})\n- [S3 izinlerini kısıtlayın]({keep00056})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "term": "anchor is API key folder restriction, not a hyperlink or file destination UI action."
+    },
+    "body16": {
+      "decimal": "1.200 is the unchanged integer1200 expressed with Turkish thousands separator.",
+      "term": "owner and admin are separately named roles; yönetici preserves admin, not owner. scope means API credential permissions, user means authentication identity, live/missing object rules are not Live Photo badges. Expired is correctly inflected süresi dolmuş; build means construct object path, not software build; pin is workspace restriction."
+    },
+    "body18": {
+      "decimal": "604.800 seconds is the unchanged integer604800 with Turkish thousands separator."
+    },
+    "body24": {
+      "decimal": "1.000/10.000 are integer page/part counts with Turkish thousands points."
+    },
+    "alt8": {
+      "term": "pin is workspace restriction, not map marker."
+    },
+    "body0": {
+      "term": "Permission is inflected izni; pin is workspace binding, not geographic marker."
+    },
+    "body2": {
+      "term": "Identity is the authenticated key/user identity, not the account profile information section."
+    },
+    "body6": {
+      "term": "live means current configuration values, not Live Photo media."
+    },
+    "body22": {
+      "term": "leave means leaving incomplete multipart parts behind, not leaving a workspace."
+    },
+    "body36": {
+      "term": "never is a prohibition on sharing secrets, not the Süresiz expiry option."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Mitglieder-Upload bei erreichtem Kontingent prüfen",
+    "summary": "Klären Sie, warum ein Upload am Mitgliederkontingent scheitert. Vergleichen Sie Workspace und Konto. Entlasten Sie das Kontingent oder erhöhen Sie die Grenze vor dem nächsten Versuch.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/settings.tsx, apps/api/src/lib/quota.ts, apps/api/src/lib/upload/measured-quota.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/repo/repo-d1/gates.ts, apps/api/src/lib/workspace-do/repo/gates.ts und apps/api/src/lib/files/purge.ts geprüft. Keinen Produktionsupload wiederholt.",
+    "keyword0": "Workspace-Mitgliederspeicherkontingent",
+    "keyword1": "Workspace-Speichersteuerung",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher im Team",
+    "alt7": "Vier Schritte: Workspace-weite Mitgliedsregel, sofortige Senkung aktiver Belegung durch Papierkorb, allgemeine Löschabrechnung und Wiederholung.",
+    "alt8": "Referenz zum Mitgliederkontingent: dosya-Speicheraufteilung mit belegter und verfügbarer Workspace-Kapazität.",
+    "body0": "**Speicher pro Mitglied** zählt die einem hochladenden Mitglied zugerechneten Bytes. Das Kontingent kann Uploads dieses Mitglieds trotz freier Workspace-Kapazität blockieren. Die Regel gilt unabhängig von der Workspace-Gesamtgrenze.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Workspace-weite Mitgliedsregel, sofortige Senkung aktiver Belegung durch Papierkorb, allgemeine Löschabrechnung und Wiederholung.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Papierkorb senkt die aktive Belegung des hochladenden Mitglieds sofort. Workspace und Konto zählen Bytes bis zur endgültigen Löschung weiter. <a class=\"workflow-map-full\" href=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/workspace-storage-member-quota-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Notieren Sie Dateigröße, aktiven Workspace, hochladendes Konto und den vollständigen Fehler.\n- Zum Ändern der Einstellung benötigt die Rolle **Einstellungen aufrufen** und **Speicher pro Mitglied ändern**.\n- Dateien im Papierkorb zählen nicht mehr zur aktiven Mitgliedersumme. Workspace und Konto zählen sie bis zur endgültigen Löschung weiter. Diese lässt sich nicht rückgängig machen.",
+    "body8": "## Schritte",
+    "body10": "1. Prüfen Sie, ob **You’ve reached your _N_ GB per-member storage limit** erscheint statt einer Workspace- oder Kontomeldung.\n2. Öffnen Sie **Workspace-Einstellungen → Obergrenzen**. Lesen Sie **Speicher pro Mitglied** und **Gesamte Workspace-Speicherobergrenze**.\n3. Vergleichen Sie die zugerechneten Bytes plus die neue Datei mit der Mitgliedergrenze: 1 GB = 1.073.741.824 Bytes.\n4. Verschieben Sie entbehrliche Uploads dieses Mitglieds in den Papierkorb oder erhöhen Sie den zulässigen Grenzwert pro Mitglied.\n5. Wiederholen Sie den Vorgang, nachdem Sie aktive Einträge oder die Grenze geändert haben. Leeren Sie den Papierkorb endgültig nur, wenn auch Workspace oder Konto Speicher freigeben müssen.\n6. Versuchen Sie den fehlgeschlagenen Upload einzeln erneut und prüfen Sie, ob er innerhalb des übrigen Inhaberanspruchs abgeschlossen wird.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/storage-breakdown-2026-10-12.webp\"><img src=\"/screenshots/storage-breakdown-2026-10-12.webp\" alt=\"Referenz zum Mitgliederkontingent: dosya-Speicheraufteilung mit belegter und verfügbarer Workspace-Kapazität.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zum Mitgliederkontingent: Die dosya-Aufteilung zeigt belegte und verfügbare Workspace-Kapazität. <a href=\"/screenshots/storage-breakdown-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## Zusammenspiel der Grenzen",
+    "body16": "Eine erhöhte Mitgliedergrenze darf den Speicheranspruch des Inhabers aus seinem Tarif nicht übersteigen und umgeht keine Workspace-Gesamtgrenze. Für Uploads gelten Prüfungen zu Zugangsdaten, Rolle, Datei, Mitglied, Workspace und Konto.",
+    "body18": "Die abschließende Reservierung gemessener Bytes ist atomar. Zwei parallele Schreibaktionen können nicht dieselbe übrige Workspace-Kapazität beanspruchen. Eine erfolgreiche Wiederholung erhöht die Belegung um gespeicherte Bytes.",
+    "body20": "## Erwartetes Ergebnis",
+    "body22": "Die Wiederholung gelingt, wenn die dem Mitglied zugerechneten aktiven Bytes plus die neue Datei unter der Mitgliedergrenze und den beiden weiteren Speichergrenzen liegen. Der Papierkorb kann die Mitgliedergrenze entlasten; Workspace- und Kontosummen sinken erst nach endgültiger Löschung.",
+    "body24": "## Fehlerbehebung",
+    "body26": "**Die Mitgliedermeldung bleibt.** Prüfen Sie, ob die gelöschten Dateien von diesem Mitglied hochgeladen wurden und nicht mehr aktiv sind. Dateien anderer Personen senken die zugerechnete Summe dieses Mitglieds nicht.",
+    "body28": "**Jetzt meldet die API eine Workspace- oder Kontogrenze.** Die Mitgliedergrenze ist gelöst. Elemente im Papierkorb zählen in Workspace- und Kontosummen weiter. Löschen Sie Entbehrliches endgültig oder erhöhen Sie die begrenzende Obergrenze.",
+    "body30": "**Nur ein Client scheitert.** Prüfen Sie das zugangsspezifische Dateigrößenlimit und die Rollennutzungslimits dieser Oberfläche.",
+    "body32": "## Weitere Anleitungen",
+    "body34": "- [Speicherzuteilung prüfen](/workspaces/storage-allocation)\n- [Speichernutzung verstehen](/uploading/storage-usage)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": " Map is a workflow diagram, not the geographic photo Karte."
+    },
+    "alt8": {
+      "term": " The reference paragraph describes the member storage quota and capacity; its title carries the upload context without repeating the verb hochladen."
+    },
+    "body2": {
+      "term": " Storage in short labels/paragraphs is captured by capacity, usage, quota or the precise protected catalog/formula terms; no alternative UI storage label is introduced."
+    },
+    "body6": {
+      "term": " settings in provenance is an exact source filename. Other uses describe the settings editor, not an additional visible Einstellungen control. Storage in short labels/paragraphs is captured by capacity, usage, quota or the precise protected catalog/formula terms; no alternative UI storage label is introduced."
+    },
+    "body10": {
+      "decimal": "Dots separate thousands in exact integer byte quantities (for example1.073.741.824), not decimal fractions. Values match the English comma-separated integers.",
+      "term": " Update means live row/limit/counter changes, not a desktop software Update. Free space means remaining Speicherkapazität here, not an encrypted Vault Bereich."
+    },
+    "body12": {
+      "term": " The reference paragraph describes the member storage quota and capacity; its title carries the upload context without repeating the verb hochladen. Storage in short labels/paragraphs is captured by capacity, usage, quota or the precise protected catalog/formula terms; no alternative UI storage label is introduced."
+    },
+    "body30": {
+      "term": " Credential-specific limits are expressed as zugangsspezifisch; no API credential identifier or scope is changed."
+    }
+  }
+}

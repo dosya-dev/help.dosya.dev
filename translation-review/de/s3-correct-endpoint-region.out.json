@@ -1,0 +1,57 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Falschen S3-Endpunkt oder falsche Signaturregion korrigieren",
+    "summary": "Korrigieren Sie S3-Basispfad, pfadbasierte Adressierung, Workspace-Bucket und Signaturdaten. us-east-1 ist die veröffentlichte und getestete Client-Voreinstellung.",
+    "verification": "Am 2026-10-14 lokal für S3 anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003} mit der veröffentlichten Implementierung abgeglichen. Die Produktionsoberfläche wird weiterhin über {keep00004} und die zugehörigen API-Handler bereitgestellt. Beschrieben wird nur veröffentlichtes Verhalten.",
+    "keyword0": "S3 Endpunkt oder Region korrigieren",
+    "keyword1": "S3-kompatible Clients und Verbindungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "S3: Vier Schritte: https://api.dosya.dev/s3 mit dem Basispfad /s3 verwenden. Den veröffentlichten Wert us-east-1 nutzen, eine andere durchgehend gleich signierte Region wird ebenfalls akzeptiert. Pfadbasierte Adressierung mit {keep00043} aktivieren. Ein erlaubtes Präfix auflisten und die Objektschlüssel prüfen.",
+    "alt8": "Referenz zu S3-Endpunkt und Region: dosya-Übersicht zum S3-kompatiblen Zugriff.",
+    "body0": "Das S3-Gateway liegt unterhalb des dosya-API-Hosts. Die veröffentlichte Einrichtung nutzt {keep00005}, die Region {keep00006}, pfadbasierte Adressierung und die Workspace-ID als Bucket-Namen, etwa {keep00007}. Die Region füllt ein Pflichtfeld des Clients. Das Gateway erzwingt keine feste Signaturregion.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Vier Schritte: Endpunkt {keep00038} mit Basispfad /s3 verwenden. us-east-1 nutzen, auch eine andere durchgehend gleich signierte Region wird akzeptiert. Pfadbasierte Adressierung mit {keep00043} aktivieren. Ein erlaubtes Präfix auflisten und Objektschlüssel prüfen. {keep00023}Screenshot in voller Größe öffnen{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Vor dem Start",
+    "body6": "Verwenden Sie S3-Zugangsdaten, deren zugehöriger API-Schlüssel {keep00039} erlaubt. Die Person muss weiterhin Mitglied des Bucket-Workspace sein und eine Rolle mit S3-Zugriff haben. Zum Auflisten von Objekten ist zusätzlich Dateizugriff nötig.",
+    "body8": "Die Signaturregion ist eine Protokolleinstellung, kein physischer Speicherort der hochgeladenen Bytes. dosya speichert neue Objekte in der eingestellten Workspace-Region. Clientanleitung und Kompatibilitätsantwort nennen {keep00008}. Die Signaturprüfung leitet den Signaturschlüssel aus Region und Dienst im Zugangsdaten-Geltungsbereich jeder Anfrage ab.",
+    "body10": "## Schritte",
+    "body12": "1. Öffnen Sie das Clientprofil, ohne den geheimen Zugriffsschlüssel offenzulegen. Vergleichen Sie den Endpunkt Zeichen für Zeichen mit {keep00009}.\n2. Nutzen Sie {keep00010} für die veröffentlichte, in Produktion getestete Einrichtung. Eine andere Region ist für sich kein Fehler, wenn der Client sie im Zugangsdaten-Geltungsbereich und im Signaturschlüssel durchgehend gleich verwendet.\n3. Aktivieren Sie pfadbasierte Adressierung. Die Anfrage muss {keep00011} statt einer Workspace-Subdomain verwenden.\n4. Verwenden Sie die genaue von dosya gelieferte Workspace-ID als Bucket, weder Anzeigename noch Kurzname oder Ordnername.\n5. Testen Sie mit einer eng begrenzten Stammliste oder einer {keep00012}-Anfrage. Prüfen Sie bei {keep00040} geheimen Zugriffsschlüssel, kanonischen Pfad, Abfrage, signierte Header, Inhaltshash, Datum, Region und Dienst zusammen. Eine geänderte Region behebt keinen anderen Signaturfehler.\n6. Listen Sie nach Erfolg ein erlaubtes Testpräfix auf. Prüfen Sie die Objektschlüssel vor Rückkehr zum normalen Clientbetrieb.",
+    "body14": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Referenz zu S3-Endpunkt und Region: dosya-Übersicht zum S3-kompatiblen Zugriff. {keep00032}Screenshot in voller Größe öffnen{keep00033}.{keep00034}{keep00035}",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Der Client signiert den tatsächlichen Anfragepfad {keep00013} und erreicht den gewünschten Workspace-Bucket. Eine gültige Liste enthält nur durch API-Schlüssel, Mitgliedsrolle und optionalen Ordneranker erlaubte Workspaces und Objekte.",
+    "body20": "{keep00041} weist auf eine unbekannte oder widerrufene S3-Zugriffsschlüssel-ID hin. {keep00040} bedeutet unterschiedliche kanonische Anfragen oder Signaturschlüssel bei Client und Gateway. Das beweist nicht, dass eine andere Region als {keep00014} die Ursache ist. {keep00042} bedeutet eine falsche oder für diese Person nicht verfügbare Workspace-ID.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Mit S3-kompatiblen Werkzeugen verbinden]({keep00036})\n- [S3-Zugriff prüfen]({keep00037})\n"
+  },
+  "terms": [
+    {
+      "en": "signing key",
+      "de": "Signaturschlüssel",
+      "pos": "noun m",
+      "where": "Derived SigV4 HMAC key, distinct from the API key, object key and one-time secret.",
+      "rejected": []
+    },
+    {
+      "en": "canonical request",
+      "de": "kanonische Anfrage",
+      "pos": "noun f",
+      "where": "Normalized SigV4 request used to calculate a signature.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Historical source review and published production-tested client default retain their original scope; no new production test is claimed."
+    },
+    "alt7": {
+      "term": " This is a process diagram, not the geographic Karte view. The same exact /s3 endpoint is explicit as URL or address; no different service is introduced. The unchanged literal /s3/{workspace-id}/{key} path puts the same workspace bucket in the path."
+    },
+    "body0": {
+      "term": " The same exact /s3 endpoint is explicit as URL or address; no different service is introduced."
+    },
+    "body2": {
+      "term": " This is a process diagram, not the geographic Karte view. The unchanged literal /s3/{workspace-id}/{key} path puts the same workspace bucket in the path."
+    }
+  }
+}

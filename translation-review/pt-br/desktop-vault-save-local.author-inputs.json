@@ -1,0 +1,48 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "3ae9dcce58503e48ba833331e3379b0078e0abf334b546a576efb2403a34503e",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 23,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/desktop-vault-save-local.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/desktop-vault-save-local.json",
+  "catalogsRead": [
+    "packages/i18n/desktop/en.catalog.json",
+    "packages/i18n/desktop/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/desktop/src/main/vault-save.ts",
+    "apps/desktop/src/renderer/components/vault/UnlockGate.tsx",
+    "apps/desktop/src/renderer/components/vault/VaultBrowser.tsx:264-267",
+    "apps/desktop/src/renderer/lib/vault/store.ts:643-677",
+    "packages/e2ee-core/src/chunker.ts:49-51"
+  ],
+  "catalogDecisions": [
+    "All protected labels verified in actual desktop catalog and callsites, including main-process vault.window.saveDecryptedFile Salvar arquivo decifrado and common.description.savedToPath Salvo em {path}.",
+    "Screenshot Download and Save decrypted file remain English. Running plaintext consistently texto em claro."
+  ],
+  "authorReadiness": {
+    "fields": 23,
+    "canonicalErrors": 0,
+    "unexplainedWarnings": 0,
+    "allExpandedFieldsInspected": true,
+    "maskedAndExpandedUtf16WithinMax": true
+  },
+  "sourceIssues": [
+    {
+      "fields": [
+        "body14"
+      ],
+      "sourceFile": "apps/desktop/src/main/vault-save.ts:215-234; apps/desktop/src/renderer/lib/vault/store.ts:665-675",
+      "evidence": "Canonical says write or decryption failure removes partial plaintext. Write/decrypt paths call abort, but closeVaultSink deletes sink entry in finally even if file.close throws; subsequent store abort sees missing sink and cannot unlink that output. Translation preserves canonical claim; source owner should scope failure guarantee or verify this close-error edge.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ]
+}

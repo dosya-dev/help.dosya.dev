@@ -2,7 +2,7 @@
 {
   "articleId": "hc-desktop-problem-report",
   "locale": "en",
-  "revision": 6,
+  "revision": 8,
   "title": "Send a desktop problem report",
   "summary": "Send a signed-in desktop bug report with optional diagnostics, screenshot, and log tail while controlling exactly which private data is included.",
   "category": "desktop",
@@ -48,7 +48,7 @@ The desktop reporter creates a private support ticket on the signed-in account. 
 
 Diagnostics redact file URLs and common macOS, Linux, and Windows user paths to **<path>**, strip query strings from the page, and clamp every diagnostics string to 300 characters. The diagnostics panel states **Nothing from your files is included.** That promise covers the structured diagnostics; a screenshot can display visible file content, and the optional log can name files.
 
-The screenshot is sent as one JPEG named **window.jpg**. If capture fails or exceeds 4,500,000 bytes, the report still sends and Dosya shows **Screenshot skipped** with the reason. The support endpoint accepts up to three images under 5 MB each, but this desktop form supplies only the single window capture.
+The screenshot is sent as one JPEG named **window.jpg**. If capture fails or exceeds 4,500,000 bytes, the report still sends and Dosya shows **Screenshot skipped** with the reason. The support endpoint accepts up to three images of at most 5 MiB (5 × 1024 × 1024 bytes) each, but this desktop form supplies only the single window capture.
 
 ## Submission and recovery
 

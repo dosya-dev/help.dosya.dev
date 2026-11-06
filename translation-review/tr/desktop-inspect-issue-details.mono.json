@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Masaüstü senkronizasyon sorununu güvenle inceleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "İçeriği veya erişim bilgilerini açığa çıkarmadan masaüstü senkronizasyon çifti hatalarını, macOS izin kaybını, çakışma bildirimlerini ve dosya hatalarını okuyun.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "apps/desktop/src/renderer/pages/SyncPage.tsx, apps/desktop/src/main/sync/status-assembly.ts, apps/desktop/src/main/sync/status-assembly.test.ts ve apps/desktop/src/renderer/lib/report-problem-store.ts üzerinden yerel olarak incelendi. Üretimde senkronizasyon çifti yeniden denenmedi veya temizlenmedi.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "masaüstü sorun ayrıntılarını inceleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "masaüstü tanılama bilgileri ve kurtarma ayrıntıları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardımı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "masaüstü bulut depolama",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panel: sorun kartını okuma, macOS klasörünü yeniden seçme, senkronize olmayan dosyaları açma ve neden giderilince yeniden deneme.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Görünür hatayı zamanıyla ilişkilendirmek için Sorunlar ile kullanılan masaüstü senkronizasyon etkinliği ve durum alanı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Masaüstü senkronizasyonunda iki kanıt yeri vardır. **Sorunlar** çift hatalarını, izin kaybını, bildirimleri ve çözülmemiş çakışmaları gösterir. **Genel bakış**, `N files not synced` rozetinden dosya bazlı hata kayıtlarını açar.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" alt=\"Dört panel: sorun kartını okuma, macOS klasörünü yeniden seçme, senkronize olmayan dosyaları açma ve neden giderilince yeniden deneme.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Tam hata görünümünü ve yeniden deneme etiketini kullanın. Çift kartları, izin kurtarma ve dosya hata kayıtlarında farklı denetimler vardır. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "**Başlamadan önce**",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Senkronizasyon çiftinin ait olduğu çalışma alanında **Senkronizasyon** bölümünü açın.\n- Dosya içeriği veya erişim bilgilerini kopyalamayın. Yol ve adlar da özel olabilir. Yalnızca desteğin ihtiyaç duyduğu bilgileri paylaşın.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. **Sorunlar** içinde etkilenen bulut klasörünü bulun. Çift hata kartında klasör adı, tam hata, yerel yol, **Yeniden dene** ve **Sorunu bildir** vardır. Ayrı ayrıntı çekmecesi yoktur.\n2. `macOS needs permission to this folder again.` için **Klasörü yeniden seç** seçeneğini seçin. Bu Mac App Store durumunda sandbox erişim izni yenilenmelidir. Bilerek **Yeniden dene** sunulmaz.\n3. İşlemden önce durdurucu olmayan bildirimleri okuyun. Çakışma kopyasında **İki sürümü de göster** vardır. Zayıflayan izleme, atlanan dosyalar veya bekletilen silmeler normal yeniden denemeyle düzeltilemez.\n4. Satırda `N files not synced` varsa **Genel bakış** bölümüne dönüp rozeti açın. İstemci yalnızca en yeni 200 denemeyi listelese bile gerçek sayı görünür.\n5. Dosya başına yolu, mesajı, zaman damgası ipucunu ve **yeniden denenecek** veya **yeniden denenmeyecek** etiketini kaydedin. Etiketler geçici denemelerle motorun otomatik denemeyi bıraktığı kayıtları ayırır.\n6. Belirtilen nedeni giderince **Yeniden dene**, kalıcı ve görünmeyen kayıtlar dâhil çiftin tüm başarısız dosyalarını sıfırlar. **Temizle** yalnızca hata kayıtlarını temizler. Sonraki taramalar dosyaları yine deneyebilir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\" alt=\"Görünür hatayı zamanıyla ilişkilendirmek için Sorunlar ile kullanılan masaüstü senkronizasyon etkinliği ve durum alanı.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Özel dosya verilerini bildirime eklemeden seçilen çiftin tam hatasını yakın zamandaki etkinlikle ilişkilendirin. <a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Kanıt, sorunun tüm çifte mi, kayıp macOS iznine mi, çakışma/bildirime mi yoksa tekil dosyalara mı ait olduğunu gösterir. **Sorunu bildir**, çiftin hata mesajı önceden doldurulmuş sorun formunu açar.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Yeniden deneme başarılı olsa da dosyalar senkronize olana kadar satırlar listede kalır. Çift **Hata** durumunda kalırsa genel izin veya depolama alanı nedenleriyle tahmin yürütmeyin. Tam mesajı koruyup bildirim gönderin.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Masaüstü senkronizasyon sorunlarını giderin](/desktop/sync-issues)\n- [Masaüstü sorun bildirimi oluşturun](/desktop/desktop-problem-report)\n",
+    "changed": false,
+    "why": ""
+  }
+}

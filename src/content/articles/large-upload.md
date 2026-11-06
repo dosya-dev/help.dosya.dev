@@ -2,21 +2,34 @@
 {
   "articleId": "hc-large-upload",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Uploading large files with available storage",
   "summary": "Check storage and workspace limits, keep a large transfer running, and verify the completed file before removing the original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred.",
-  "related": ["hc-upload-files", "hc-upload-states", "hc-failed-upload", "hc-free-plan"],
-  "keywords": ["large file upload", "maximum file size", "remaining storage", "workspace upload limit", "multipart upload", "resumable upload", "storage quota"]
+  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed.",
+  "related": [
+    "hc-upload-files",
+    "hc-upload-states",
+    "hc-failed-upload",
+    "hc-free-plan"
+  ],
+  "keywords": [
+    "large file upload",
+    "maximum file size",
+    "remaining storage",
+    "workspace upload limit",
+    "multipart upload",
+    "resumable upload",
+    "storage quota"
+  ]
 }
 ---
 Dosya does not add a fixed per-file maximum to a plan. The effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.
 
-In the web app, a file larger than **50 MB** uses a resumable multipart session. It is divided into **10 MB** parts and the browser can send up to **four parts of that file concurrently**. Smaller files use one request and restart from zero after a reload. Keep the original file unchanged and available until verification finishes.
+In the web app, a file larger than **50 MiB** uses a resumable multipart session. It is divided into **10 MiB** parts and the browser can send up to **four parts of that file concurrently**. Smaller files use one request and restart from zero after a reload. Keep the original file unchanged and available until verification finishes.
 
 ## Before you start
 

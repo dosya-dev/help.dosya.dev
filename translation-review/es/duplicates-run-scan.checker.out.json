@@ -1,0 +1,42 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Ejecuta un análisis de duplicados exactos",
+    "summary": "Conoce cuándo funciona el análisis de archivos duplicados exactos: análisis limitado a D1, máximo de 256 MiB, progreso, visibilidad y significado de resultados vacíos.",
+    "verification": "Revisado en el código el 14/10/2026 con ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧ y ⟦KEEPTOKENI⟧. Se verificaron activación, limitación del analizador a D1 para data_home=do, programación cada dos minutos, consultas de página cada 15 segundos, límites de 100 candidatos y 384 MiB por ejecución, 256 MiB por archivo, tres intentos, acceso, visibilidad, máximo de grupos y etiquetas de vacío/error. Solo código y pruebas locales; no se probaron programación ni lecturas de objetos en producción.",
+    "keyword0": "ejecutar análisis de duplicados",
+    "keyword1": "Limpieza de archivos duplicados",
+    "keyword2": "Ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Análisis de duplicados en cuatro fases: activación por espacio de trabajo, huellas programadas, contador pendiente y grupos de contenido exacto.",
+    "alt8": "Duplicados de dosya con grupos de copias exactas, marcas de más reciente, carpetas, tamaños por grupo y bytes recuperables.",
+    "body0": "dosya busca duplicados exactos en segundo plano. Abrir ⟦KEEPTOKENAJ⟧ no inicia un análisis a petición y la web no tiene botón **Run scan**. Un operador o una sesión cuyo rol tenga permisos ⟦KEEPTOKENAK⟧ y ⟦KEEPTOKENAL⟧ debe activarlo mediante la API de ajustes del espacio de trabajo. Los clientes actuales no muestran ese interruptor.",
+    "body2": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧Al activar la búsqueda, dosya pone en cola los archivos aptos, calcula huellas por lotes programados y actualiza Duplicados mientras queda trabajo. ⟦KEEPTOKENU⟧Abrir captura a tamaño completo⟦KEEPTOKENV⟧.⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧",
+    "body4": "## Pasos",
+    "body6": "1. Confirma con el administrador que el análisis está activado y abre ⟦KEEPTOKENAM⟧ en el espacio de trabajo deseado. Necesitas ⟦KEEPTOKENAN⟧; si no, la API devuelve ⟦KEEPTOKENJ⟧. La página no muestra ⟦KEEPTOKENK⟧ y puede indicar ⟦KEEPTOKENAO⟧ con el análisis desactivado: una pantalla vacía no confirma la activación.\n2. Pide a un operador o a soporte que confirme dónde se almacena el contenido. El analizador programado sigue leyendo filas directamente de D1. Si ⟦KEEPTOKENL⟧ es ⟦KEEPTOKENM⟧, activar el ajuste reactiva la cola del objeto, pero el analizador limitado a D1 no la procesa: las huellas automáticas no están disponibles para esos archivos.\n3. Busca el indicador, como **La búsqueda de duplicados sigue en curso para 24 archivos.** Si hay pendientes, la web consulta cada 15 segundos. Puedes salir: el análisis se ejecuta según su programación si el espacio de trabajo usa almacenamiento D1.\n4. Deja que se vacíe una cola programada operativa. El cron de producción se ejecuta cada dos minutos y pide hasta 100 candidatos. Cada ejecución lee hasta 384 MiB de contenido apto; una cola grande puede necesitar varios ciclos.\n5. Revisa los grupos al aparecer. Primero se comparan tamaños y solo se leen bytes completos si hay otro archivo del mismo tamaño. Las huellas coincidentes forman un grupo exacto; pueden diferir nombres, extensiones y carpetas.\n6. Usa el control de carpeta de cada fila para examinar su ubicación. Se ordenan por creación, más reciente primero; la primera copia lleva ⟦KEEPTOKENAP⟧.\n7. Lee el total antes de limpiar. La respuesta incluye hasta los 100 grupos con más bytes recuperables. Si hay más, indica **Se muestran los 100 grupos más grandes de _N_. Al limpiarlos, aparecerán los siguientes.** Los totales de cabecera abarcan todos los grupos.",
+    "body8": "⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧Cada resultado agrupa coincidencias byte por byte y muestra ubicación de carpeta y orden de creación para decidir qué copia conservar. ⟦KEEPTOKENAD⟧Abrir captura a tamaño completo⟦KEEPTOKENAE⟧.⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧",
+    "body10": "Los archivos de más de 268.435.456 bytes (256 MiB) se marcan como demasiado grandes y esta versión no calcula su huella. Si falla el cálculo, se hacen como máximo tres intentos. ⟦KEEPTOKENAQ⟧ solo indica que no se conocen grupos exactos entre los archivos aptos y visibles; no prueba que los demasiado grandes o fallidos sean distintos.",
+    "body12": "En un espacio de trabajo ⟦KEEPTOKENN⟧, un contador que no baja concuerda con la limitación conocida. Las huellas existentes pueden formar grupos, pero esperar más ciclos no procesa las filas del objeto; contacta con soporte mientras no haya un analizador que use el repositorio.",
+    "body14": "El resultado respeta los límites del lector. Un miembro confinado solo ve su rama. Los archivos ocultos para él se quitan antes de agrupar, sin aparecer ni dejar grupos engañosos de un archivo. Con **Ocultar archivos y carpetas** se puede ver contenido oculto según la regla de visibilidad privilegiada.",
+    "body16": "Si falla la carga, muestra ⟦KEEPTOKENAR⟧ con ⟦KEEPTOKENAS⟧. ⟦KEEPTOKENAT⟧ indica trabajo apto pendiente. Al llegar a cero, el estado vacío muestra ⟦KEEPTOKENAU⟧ y ⟦KEEPTOKENAV⟧",
+    "body18": "## Resultado esperado",
+    "body20": "En un espacio de trabajo D1 con análisis activado, los archivos aptos se procesan automáticamente, baja el contador entre ejecuciones y aparecen grupos exactos sin cambiar el contenido. Un espacio de trabajo con ⟦KEEPTOKENO⟧ no llegará a ese resultado con el analizador actual. Calcular huellas no modifica archivos; solo se eliminan si eliges copias y confirmas moverlas a la papelera.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Revisa duplicados exactos](⟦KEEPTOKENAH⟧)\n- [Restaura archivos eliminados](⟦KEEPTOKENAI⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source review is local code inspection, not remote-import origen; scope refers to access boundaries, not an API-key ámbito."
+    },
+    "body10": {
+      "decimal": "268.435.456 is Spanish thousands formatting for the exact 268,435,456-byte cap."
+    },
+    "body14": {
+      "term": "Subtree is fixed rama; viewer boundaries are access restrictions."
+    },
+    "summary": {
+      "term": "storage refers to the D1 backend on which the exact-file scanner can operate, not quota or usage covered by the scoped almacenamiento term. «análisis limitado a D1» explicitly preserves the D1-only backend limitation; no storage capacity claim is removed."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Older MCP guides enumerate nine tools; the current server also registers search_content.",
+  "entries": [
+    {
+      "articles": [
+        "mcp-choose-client-config",
+        "mcp-connect",
+        "mcp-list-tools-resources",
+        "mcp-troubleshoot"
+      ],
+      "sourceClaim": "The connector exposes nine tools, and the detailed tool list is complete.",
+      "currentImplementation": "The tools array registers ten operations: list_workspaces, list_folder, search_files, search_content, get_file_info, read_file, get_download_link, get_account_info, search and fetch. buildServer registers every entry. search_content provides plan-gated content search in workspaces with AI search enabled.",
+      "evidence": [
+        {
+          "file": "apps/mcp/src/tools/index.ts",
+          "symbol": "tools array, including searchContentTool"
+        },
+        {
+          "file": "apps/mcp/src/server.ts",
+          "symbol": "buildServer registerTool loop"
+        },
+        {
+          "file": "apps/mcp/src/tools/search-content.ts",
+          "symbol": "searchContentTool definition and NOT_IN_PLAN/SWITCHED_OFF conditions"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English, affected locales and tool-count diagrams before publication. Include search_content with its actual plan/AI-search conditions, or remove stale fixed totals. German preserves the supplied source count and remains an unpublished draft. AI fidelity review does not establish source accuracy."
+}

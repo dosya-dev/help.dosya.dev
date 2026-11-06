@@ -1,0 +1,47 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Reintenta una transferencia SFTP interrumpida",
+    "summary": "Recupera una transferencia SFTP interrumpida: reanuda solo descargas sin cambios, reinicia subidas desde el byte cero y verifica todos los bytes.",
+    "verification": "Código revisado en local el 14/10/2026: ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ y ⟦KEEPTOKENF⟧. No se interrumpió ninguna transferencia de producción. Corrección puntual contrastada el 23/10/2026 con ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧ y ⟦KEEPTOKENK⟧. Se distinguieron TTL de cachés SFTP y propagación aparte de cachés de autorización API. Se matizaron latencia configurable de listados y sustitución de versiones cuando corresponde. La revisión integral y las capturas conservan su alcance original. No hubo acciones de producción.",
+    "keyword0": "reintentar transferencia SFTP interrumpida",
+    "keyword1": "fiabilidad de conexiones SFTP",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro pasos: identifica la transferencia interrumpida, reanuda solo una descarga sin cambios, reinicia la subida incompleta y verifica respuesta ⟦LITERALE⟧ y bytes.",
+    "alt8": "Página SFTP de dosya: tarjeta ⟦LITERALB⟧ con ⟦LITERALF⟧ y ⟦LITERALG⟧, las dos direcciones que hay que distinguir antes de recuperar.",
+    "body0": "La pasarela SFTP recupera descargas y subidas de forma distinta. Las lecturas admiten desplazamientos para reanudar una descarga remota sin cambios. Los identificadores de escritura empiezan vacíos y solo se guardan en ⟦LITERALE⟧. El servidor no recarga el prefijo existente. No uses ⟦LITERALC⟧, ⟦LITERALD⟧, ⟦KEEPTOKENL⟧ ni ⟦KEEPTOKENM⟧ para subir: pueden faltar los bytes del prefijo.",
+    "body2": "⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧Cuatro pasos: identifica la transferencia interrumpida, reanuda solo una descarga sin cambios, reinicia la subida incompleta y verifica respuesta ⟦LITERALE⟧ y bytes. ⟦KEEPTOKENV⟧Abrir captura a tamaño completo⟦KEEPTOKENW⟧.⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧",
+    "body4": "Una subida interrumpida sin ⟦LITERALE⟧ correcto normalmente no deja un archivo remoto guardado. Si el cliente perdió la respuesta tras guardarlo, puede existir un archivo completo o una versión nueva. Comprueba dosya antes de repetir para evitar una sustitución innecesaria.",
+    "body6": "## Pasos",
+    "body8": "1. Anota si falló subida o descarga, rutas de origen y destino, último mensaje y tamaños visibles a ambos lados. Aún no pulses un botón genérico ⟦KEEPTOKENAK⟧.\n2. Para descargas, confirma que nombre remoto, tamaño en bytes y versión no cambiaron desde que empezó la copia local parcial. Si cambió algo, borra o aísla esa copia y empieza desde el byte cero.\n3. Reanuda una descarga sin cambios con la lectura por desplazamientos del cliente. Compara tamaño final y suma de comprobación local con un origen fiable. dosya sirve lecturas grandes desde una caché de intervalos acotada cuando el archivo llega a 64 MiB.\n4. Para subidas, revisa la carpeta de destino en ⟦KEEPTOKENAL⟧ de dosya y vuelve a listar por SFTP. Conserva un destino ya completo. Si no lo está, reinicia todo el archivo local desde el desplazamiento cero con un nombre temporal único.\n5. Espera la respuesta ⟦LITERALE⟧ final de la subida reiniciada. Compara nombre y tamaño en el listado remoto y descárgala para verificar su suma de comprobación. Solo tras verificar debes sustituir o quitar otra copia.\n6. Ante API 429 respeta la espera indicada. Si ⟦LITERALE⟧ es ambiguo tras un error de red o 5xx, vuelve a revisar el destino antes de escribir otra vez. Conserva ambos archivos si difiere el contenido.",
+    "body10": "⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧Página SFTP de dosya: tarjeta ⟦LITERALB⟧ con ⟦LITERALF⟧ y ⟦LITERALG⟧, las dos direcciones que hay que distinguir antes de recuperar. ⟦KEEPTOKENAE⟧Abrir captura a tamaño completo⟦KEEPTOKENAF⟧.⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧",
+    "body12": "Una subida completa a un nombre de archivo existente usa versiones de dosya. Puede sustituir los bytes actuales y conservar una versión anterior según las reglas de retención. Reiniciar con otro nombre evita cambiar los bytes actuales hasta verificar. La pasarela actual no guarda subidas vacías.",
+    "body14": "El máximo de subida desplegado es 352 MiB. Políticas del espacio de trabajo, almacenamiento restante o límites de rol o credencial pueden rechazar un archivo menor. Si supera el máximo activo, usa otra vía de subida admitida, sin trucos con desplazamientos.",
+    "body16": "## Resultado esperado",
+    "body18": "La descarga sin cambios se reanuda hasta un archivo local completo verificado, o la subida reinicia desde el byte cero y guarda una sola copia remota verificada. Ningún prefijo parcial se trata como subida válida de dosya.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Conecta un cliente SFTP](⟦KEEPTOKENAI⟧)\n- [Resuelve problemas de SFTP](⟦KEEPTOKENAJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed means code review, not import origin. Scope is verification coverage, not API-key ámbito."
+    },
+    "body0": {
+      "term": "Remote download is server-side content, not a named rclone conexión remota."
+    },
+    "body4": {
+      "term": "Remote file is server-side file, not rclone conexión remota. Replacement is new current file bytes, not text-editor Reemplazar."
+    },
+    "body8": {
+      "term": "Remote name/listing is server data, not rclone conexión remota. Replace another copy means sustituir, not text-editor Reemplazar."
+    },
+    "body12": {
+      "term": "Version retention is outside WordPress backup conservación glossary scope; replacement is byte-versioning, not text-editor Reemplazar."
+    },
+    "body18": {
+      "term": "Remote copy means server-side file, not rclone conexión remota."
+    }
+  }
+}

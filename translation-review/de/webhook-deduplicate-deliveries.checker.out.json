@@ -1,0 +1,35 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Doppelte Webhook-Verarbeitung verhindern",
+    "summary": "Nutzen Sie dosyas Ereignis-ID als Idempotenzschlüssel in einer Transaktion. Automatische und manuelle Neuzustellung dürfen keine Folgeaktion doppelt auslösen.",
+    "verification": "Am 2026-10-14 lokal anhand von ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧ quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "keyword0": "Webhook-Zustellungen deduplizieren",
+    "keyword1": "Webhook-Empfänger zuverlässig betreiben",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Ereignis- und Zustellungs-IDs lesen, Ereignis-ID in einer Transaktion beanspruchen, Wiederholung auslassen und Versuche getrennt verfolgen.",
+    "alt8": "Referenz zur Webhook-Deduplizierung: dosya-REST-API-Übersicht mit ⟦KEEPTOKENAJ⟧ und ⟦KEEPTOKENAK⟧.",
+    "body0": "Nutzen Sie die Ereignis-ID für fachliche Idempotenz. Automatische Wiederholungen behalten beide IDs. Manuelle Neuzustellung vergibt bewusst eine neue Zustellungs-ID für dieselbe Ereignis-ID und exakt dieselben Nutzdaten.",
+    "body2": "⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧Vier Schritte: Ereignis- und Zustellungs-IDs lesen, Ereignis-ID in einer Transaktion beanspruchen, Wiederholung auslassen und Versuche getrennt verfolgen. ⟦KEEPTOKENS⟧Screenshot in voller Größe öffnen⟦KEEPTOKENT⟧.⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧",
+    "body4": "## Schritte",
+    "body6": "1. Prüfen Sie ⟦KEEPTOKENE⟧ anhand der Originalbytes. Lesen Sie danach ⟦KEEPTOKENF⟧ und vergleichen Sie den Wert mit der äußeren ⟦KEEPTOKENG⟧. Fehlende oder widersprüchliche Werte gelten als ungültige Eingabe.\n2. Starten Sie eine Datenbanktransaktion. Tragen Sie die Ereignis-ID in eine Tabelle mit Eindeutigkeitsbedingung ein. Speichern Sie Typ, erste Zustellungs-ID, Empfangszeit und Verarbeitungsstatus. Gewöhnliche Protokolle dürfen keine Nutzdaten enthalten.\n3. Bei einem Konflikt beim Einfügen prüfen Sie, ob der bestehende Eintrag festgeschrieben ist. Senden Sie dann 2xx. Wiederholen Sie die Folgeänderung nicht nur wegen einer anderen ⟦KEEPTOKENH⟧.\n4. Bei erfolgreichem Einfügen führen Sie die Zustandsänderung aus und schreiben den Idempotenzeintrag in derselben Transaktion oder atomaren Verarbeitung fest. So schließen Sie das Duplikatfenster bei Absturz zwischen Wirkung und Markierung.\n5. Behalten Sie jede Zustellungs-ID zur Diagnose im Versuchsprotokoll. Automatische Wiederholungen behalten sie. ⟦KEEPTOKENAH⟧ vergibt eine neue ⟦KEEPTOKENI⟧-ID, kopiert aber die ursprüngliche Ereignis-ID ⟦KEEPTOKENJ⟧.\n6. Erzwingen Sie einen Empfängerfehler, lassen Sie einen Wiederholungsversuch zu und wählen Sie dann ⟦KEEPTOKENAI⟧ in dieser Zeile. Alle Anfragen müssen zuordenbar bleiben. Die fachliche Tabelle darf sich für diese Ereignis-ID genau einmal ändern.",
+    "body8": "dosya erzeugt pro ausgelöstem Ereignis genau eine Ereignis-ID. Ein Ereignis kann mehrere abonnierte Endpunkte erreichen. Die Deduplizierung nach Ereignis-ID schützt daher auch dann, wenn ein Empfänger versehentlich mehrfach registriert wurde.",
+    "body10": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧Referenz zur Webhook-Deduplizierung: dosya-REST-API-Übersicht mit ⟦KEEPTOKENAJ⟧ und ⟦KEEPTOKENAK⟧. ⟦KEEPTOKENAB⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAC⟧.⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Für das erste geprüfte Ereignis wird genau eine Folgeaktion festgeschrieben. Automatische und manuell vorgemerkte Zustellungen erhalten 2xx, ohne die Aktion zu wiederholen. Die Zustellungs-IDs bleiben zur betrieblichen Nachverfolgung erhalten.",
+    "body16": "**Duplikate entstehen weiter.** Ereignis-ID-Beanspruchung und fachliche Änderung müssen dieselbe Transaktion nutzen. Ein getrenntes späteres Setzen von „verarbeitet“ kann nach der Änderung scheitern.",
+    "body18": "**Manuelle Neuzustellung wurde unerwartet ignoriert.** Bei einem schon abgeschlossenen Ereignis ist das richtig. Erstellen Sie einen neuen fachlichen Auftrag, wenn tatsächlich eine zweite Wirkung gewollt ist.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Webhook-Signaturen prüfen](⟦KEEPTOKENAF⟧)\n- [Zustellungen prüfen](⟦KEEPTOKENAG⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "The complete webhook guide title is implicit in its article-specific verification provenance."
+    },
+    "body6": {
+      "term": "Shared means the same event ID for these requests, not the Freigaben navigation. Receipt time is Empfangszeit, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    }
+  }
+}

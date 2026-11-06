@@ -1,0 +1,52 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Hassas dosya teslimini denetleyin",
+    "summary": "Hassas paylaşımın hedef kitlesini, parolasını, süresini, indirme ilkesini, alıcı doğrulamasını, olay kanıtını ve son iptal durumunu kontrol edin.",
+    "verification": "Yerel paylaşım listesi, analiz, geçersiz kılma yolu, genel çözümleyici ve erişim izni testleriyle doğrulandı: apps/web/src/pages/shared.tsx; apps/web/src/pages/share-analytics.tsx; apps/api/src/pages/api/shares/[id]/analytics.ts; apps/api/src/pages/api/shares/[id]/revoke.ts; apps/api/src/lib/repo/contract/shares.contract.unit.test.ts. Üretimdeki teslim değiştirilmedi.",
+    "keyword0": "teslim denetimi",
+    "keyword1": "hassas paylaşım",
+    "keyword2": "bağlantı erişimi incelemesi",
+    "keyword3": "dosya paylaşımı",
+    "alt7": "Bağlantı kimliği, alıcı kısıtları, güvenlik denetimleri, olay sınırları ve geri alınamaz iptali kapsayan hassas teslim denetimi.",
+    "alt8": "Alıcı doğrulamasını, anonim olayları, mevcut denetimleri ve iptal sonrası korunan geçmişi karşılaştırmak için teslim kanıtı özeti.",
+    "body0": "Teslim denetimi, tek bağlantının mevcut denetimlerini dosya.dev’in sakladığı kanıtlarla eşleştirir. Bir adresin kısıtlı paylaşımı doğruladığını ve açılma/indirme olduğunu gösterebilir. Cihazı kimin kullandığını kanıtlayamaz veya indirilen kopyayı geri alamaz.",
+    "body4": "## Adımlar",
+    "body6": "1. Tarayıcıda **Paylaşıldı → Paylaştıklarım** bölümünü açıp doğru teslimi bulun. Ad, bölge, geçerlilik süresi ve durumu eşleştirin. **Görüntülenme** hücresindeki tüm zamanların görüntülenme ve indirme sayısını kaydedin. Benzer adlar varsa denetim anahtarı olarak `/shared/{link_id}` yolunu veya görünen paylaşım URL’sini saklayın.\n2. Satırı seçip başlıktaki öğeyi, oluşturanı ve ne kadar önce oluşturulduğunu doğrulayın. URL’nin **URL'ye sahip herkese açık** mı yoksa **Davet edilen N adresle sınırlı** mı olduğunu kontrol edin. Gizli içerikte parola ayrıca iletilse de genel bağlantı hedef kitlesini belirlemez.\n3. **Bağlantı denetimleri** bölümünü okuyun. Bitiş veya geçerlilik zamanını, **Parola** durumunu, **Erişim** modunu ve **İndirmeler** değerini kaydedin. **Salt görüntüleme**, alıcı arayüzünün indirmeye izin vermediğini; **İzinli** izin verdiğini gösterir. Analiz, ayarlı üst sınırı, kalan indirmeyi veya **Paylaşıldı** listesinden kaydettiğiniz tüm zamanların sayısını göstermez.\n4. Kısıtlı paylaşımda **Davet edilenler** listesini onaylı adreslerle karşılaştırın. **Doğrulandı**, dosya baytları sunulmadan adresin tek kullanımlık kodu en az bir kez kabul ettiğini belirtir. **Açılmadı**, kayıtlı doğrulama olmadığını söyler. Davet e-postasının ulaştığını veya okunduğunu garanti etmez.\n5. **Zamana göre erişim** için ilgili **7 gün**, **30 gün** veya **90 gün** aralığını seçin. Grafik bu aralıkta günlük ilk açılma ve indirmeleri gösterir. **Paylaşıldı** listesindeki tüm zamanların sayılarının yerine kullanmayın. İlk açılmalar tekilleştirilir; aralık diğer analiz panellerini filtrelemez.\n6. **Erişim günlüğü** bölümünü inceleyin. En yeni başta, en fazla 25 satır döner. **Gösterilen olaylar: X/Y**, eski kanıtın ekranda eksik olup olmadığını belirtir. Özel denetim notunuz için gereken zamanı, **Açıldı** veya **İndirildi** olayını, kapalı sekiz karakterlik ziyaretçi tanımını, ülke bilgisinin bulunup bulunmadığını ve çözümlenmiş cihaz etiketini kaydedin.\n7. Alıcı doğrulamasını olaylardan ayrı tutun. Veritabanı davetli adresini görüntülenme/indirme satırına bağlamaz. Tek olay, belirli alıcının işlem yaptığını kanıtlamaz. Genel bağlantıda kimlik bilgisi daha azdır; tekil erişim geri döndürülemez IP özetinden çıkarılır.\n8. Olağandışı durumları süre sonu, indirme ilkesi ve beklenen alıcı zamanlamasıyla karşılaştırın. Eski/konumu bulunamayan olayın ülkesi olmayabilir. Aynı özetle dönüş yeni ilk açılma eklemez. Ülke özeti yalnızca yüklenen satırları kapsar. Sonuçların yanında bu sınırları belirtin.\n9. Teslim açık kalacaksa bağlantıyı değiştirmeyip durumu kaydedin. Sonlandırılacaksa **Geçersiz kıl** seçin, **Bu bağlantıyı geçersiz kıl** onay penceresini açın. Onayı okuyun: onayladığınız anda URL’ye sahip herkesin erişimi biter, erişim günlüğü korunur ve **Bu işlem geri alınamaz.**\n10. **Bağlantıyı geçersiz kıl** ile onaylayın. Başarıda **Bağlantı geçersiz kılındı — Paylaşım bağlantısı artık çalışmıyor.** görünür. Genel URL artık `410 Gone` döndürür; analiz yetkili inceleyenlere açık kalır. İptal, alıcı cihazlarına kaydedilmiş dosyaları geri çağıramaz.",
+    "body10": "## Roller ve hatalar",
+    "body12": "İnceleyen üye olmalı ve atanmış klasör alt ağacında kalmalıdır. **view_own_shares**, üyenin oluşturduğu bağlantıyı; **view_all_shares**, başka üyenin teslimini kapsar. Gizli veya kaldırılmış hedef, erişilemeyen içeriği açıklamak yerine **Share link not found** veya **Associated resource not found** döndürür.",
+    "body14": "Geçersiz kılmada aynı kapsam ve sahiplik kuralları, ayrıca paylaşım izni gerekir. Rette **You don't have permission to revoke this share link** gelebilir. Arayüzde başarısızsa **Geçersiz kılınamadı.** ile API mesajı veya **Paylaşım bağlantısı geçersiz kılınamadı. Yeniden deneyin.** görünür. Eski düğmeyi tamamlanmış işlem sanmamak için yeniden denemeden analizi açın.",
+    "body16": "## Beklenen sonuç",
+    "body18": "Denetim doğru teslimi belirler, denetimleri ve sınırları belirtilmiş kanıtı kaydeder. Etkin, süresi dolmuş veya iptal edilmiş olduğu açıkça görülür. İptalde alıcı erişimi kalıcı olarak biter; eski günlük satırları yetkili inceleme için kalır.",
+    "body20": "## İlgili kılavuzlar",
+    "body22": "- [Paylaşım bağlantısı analizini okuyun](/sharing/analytics)\n- [Belirli alıcıları kullanın](/sharing/named-recipients)\n- [İndirme olaylarını inceleyin](/sharing/share-review-download-events)\n- [Paylaşım bağlantısını geçersiz kılın](/sharing/revoke-link)\n",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audit-delivery-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/audit-delivery-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/audit-delivery-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audit-delivery-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audit-delivery-workflow-map-2026-10-14.webp\" alt=\"Bağlantı kimliği, alıcı kısıtları, güvenlik denetimleri, olay sınırları ve geri alınamaz iptali kapsayan hassas teslim denetimi.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>İncelemeyi tek bağlantıya bağlayın. Ayarları gözlenen olaylardan ayırın. Yalnızca kanıtlar ve iş kararı gerektiriyorsa erişimi bitirin. <a class=\"workflow-map-full\" href=\"/screenshots/audit-delivery-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/audit-delivery-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/audit-delivery-workflow-map-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/share-activity-overview-2026-10-12.webp\"><img src=\"/screenshots/share-activity-overview-2026-10-12.webp\" alt=\"Alıcı doğrulamasını, anonim olayları, mevcut denetimleri ve iptal sonrası korunan geçmişi karşılaştırmak için teslim kanıtı özeti.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Sonuçla birlikte kanıtın sınırını kaydedin: doğrulama bir adresi belirtir; tek tek açılma ve indirme satırları anonim kalır. <a href=\"/screenshots/share-activity-overview-2026-10-12.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Expiry is süre in concise summary with link scope explicit."
+    },
+    "verification": {
+      "term": "Live production is üretim, not a live-photo badge."
+    },
+    "alt7": {
+      "term": "Link identity means bağlantı kimliği, not profile identity."
+    },
+    "body6": {
+      "term": "Document is verb belirtin, not noun belge. Identity refers to identifying an audience, not profile section.",
+      "nbsp": "7 gün/30 gün/90 gün reproduce catalog labels with ordinary spaces."
+    },
+    "body12": {
+      "term": "Exact raw permission IDs and API diagnostics retained. Own-link scope is explicit."
+    },
+    "body14": {
+      "term": "Required share permission is paylaşım izni. Scope is klasör kapsamı context from previous paragraph."
+    },
+    "body18": {
+      "term": "Live is etkin; expired is inflected süresi dolmuş in outcome list."
+    }
+  },
+  "generator": "native-agent"
+}

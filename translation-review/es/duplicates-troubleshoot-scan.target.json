@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Soluciona problemas del análisis de duplicados"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 194,
+    "text": "Diagnostica resultados ausentes o atascados: estado del análisis, coincidencia exacta, límites de tamaño de archivo, reintentos y visibilidad del espacio de trabajo."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 360,
+    "text": "Revisado con apps/api/src/pages/api/duplicates.ts, apps/api/src/pages/api/internal/duplicate-hash-scan.ts, apps/api/src/lib/duplicates/plan.ts, apps/web/src/pages/duplicates.tsx, apps/cron/src/index.ts y apps/cron/wrangler.jsonc el 14/10/2026. No se inspeccionaron colas de producción."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "solucionar análisis de duplicados"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Limpieza de archivos duplicados"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Ayuda de dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "almacenamiento en la nube"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 187,
+    "text": "Cuatro pasos: abre Duplicados, espera al análisis, comprueba si los posibles duplicados son idénticos y actualiza resultados."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 105,
+    "text": "Duplicados con dos grupos de coincidencias exactas y resumen de 55 MB recuperables."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 268,
+    "text": "Los resultados solo aparecen cuando los archivos aptos tienen huellas de contenido. La página puede estar vacía mientras sigue el análisis o porque los posibles duplicados no son idénticos byte por byte."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 833,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicates-troubleshoot-scan-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/duplicates-troubleshoot-scan-help-workflow-2026-10-14.webp\" alt=\"Cuatro pasos: abre Duplicados, espera al análisis, comprueba si los posibles duplicados son idénticos y actualiza resultados.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>El diagrama distingue el retraso del análisis de un resultado válido donde archivos parecidos no son duplicados exactos. <a href=\"/screenshots/duplicates-troubleshoot-scan-help-workflow-2026-10-14.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 565,
+    "text": "**Reconoce el estado.** Mientras quedan candidatos, dosya muestra **Buscando duplicados en tus archivos** e indica que los resultados aparecen al avanzar el análisis. La web consulta cada 15 segundos. Un fallo muestra **No se pudieron cargar los duplicados.** con **Reintentar**. **No se encontraron duplicados** no es prueba suficiente: el análisis se activa por espacio de trabajo y la página muestra el mismo vacío si la API devuelve `scan_enabled: false`."
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Pasos"
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1795,
+    "text": "1. Verifica espacio de trabajo activo y alcance. Necesitas pertenencia y `access_files`; el confinamiento limita resultados a tu rama y los ocultos se filtran.\n2. Confirma que esté activado el análisis del espacio de trabajo. Empieza desactivado hasta que alguien con permiso `change_duplicate_scan` lo active. Si no ves el ajuste, pide a un propietario o a soporte que examine la respuesta `/api/duplicates?workspace_id=...`: `scan_enabled: false` indica que aún no hay veredicto de duplicados.\n3. Si aparece **Buscando duplicados en tus archivos**, espera al menos una consulta de 15 segundos y recarga. La tarea programada se ejecuta cada dos minutos; los archivos nuevos pueden no empezar al instante.\n4. Compara los archivos fuera de la vista previa. Un grupo requiere el mismo tamaño y huella de contenido; imágenes, exportaciones o documentos con distintos metadatos no son coincidencias exactas.\n5. Comprueba el tamaño. Cada ejecución acepta hasta 100 candidatos y 384 MiB en total. Un archivo de más de 256 MiB es demasiado grande para este analizador. Los fallidos dejan de reintentarse tras tres intentos.\n6. Si hay más de 100 grupos, solo se muestran los 100 mayores; los totales incluyen todos. Al limpiar los visibles aparecen otros inferiores.\n7. Usa **Reintentar** solo si falla la carga. Reintentar desde el navegador no supera los límites ni restablece los intentos agotados para calcular huellas."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 689,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicate-groups-2026-10-12.webp\"><img src=\"/screenshots/duplicate-groups-2026-10-12.webp\" alt=\"Duplicados con dos grupos de coincidencias exactas y resumen de 55 MB recuperables.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La captura muestra los grupos formados tras calcular huellas; es un estado distinto del análisis y el vacío. <a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 389,
+    "text": "**Limitación de almacenamiento actual.** El analizador programado lee filas compatibles de D1. No procesa archivos ni colas que solo estén en el almacenamiento de Durable Object; un resultado vacío allí puede reflejar la implementación actual, no contenido único."
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 380,
+    "text": "**Datos para soporte.** Anota ID del espacio de trabajo y archivos, tamaños en bytes, fechas de subida, si persiste **Buscando duplicados en tus archivos** y el error exacto de carga. No resubas archivos grandes solo para activar las huellas; consume más almacenamiento sin cambiar el límite por archivo."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 294,
+    "text": "Los archivos aptos idénticos acaban agrupados o se identifica la causa: análisis desactivado, alcance, visibilidad, tamaño, reintentos agotados, enrutamiento de almacenamiento no compatible o bytes distintos."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guías relacionadas"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 192,
+    "text": "- [Interpreta resultados de duplicados exactos](/files/review-duplicates)\n- [Recupera archivos tras solucionar duplicados](/files/restore-deleted)\n"
+  }
+]

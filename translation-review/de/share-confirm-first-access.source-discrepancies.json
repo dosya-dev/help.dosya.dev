@@ -1,0 +1,42 @@
+{
+  "article": "share-confirm-first-access",
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Manual source/UI alignment prerequisite before publication; English fidelity retained in unpublished German draft.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "The analytics page is owner-side; recipients do not receive its workspace-wide counters.",
+      "currentSourceBehavior": "The page and API are keyed by a single share-link id. Timeline, reach, recipient verification and log queries filter on that link id; these are per-link metrics available through workspace permission and scope checks, not workspace-wide aggregate counters. The unpublished German draft preserves the English scope wording pending coordinated correction.",
+      "correctionNeeded": "Describe the owner-side figures as per-link counters while retaining that recipients do not receive owner analytics. Correct English and affected translations together.",
+      "evidence": [
+        {
+          "file": "apps/web/src/pages/share-analytics.tsx",
+          "lines": [
+            108,
+            124
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/shares/[id]/analytics.ts",
+          "scope": "repo.shares.analytics(linkId, ...) and per-link response."
+        },
+        {
+          "file": "apps/api/src/lib/repo/repo-d1/shares.ts",
+          "lines": [
+            826,
+            840,
+            849,
+            856
+          ]
+        },
+        {
+          "file": "apps/help/src/content/articles/share-confirm-first-access.md",
+          "scope": "Step 1 calls the per-link counters workspace-wide."
+        }
+      ]
+    }
+  ]
+}

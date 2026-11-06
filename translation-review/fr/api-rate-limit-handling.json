@@ -1,0 +1,358 @@
+{
+  "batch": {
+    "target": "fr",
+    "mode": "help",
+    "screen": "Complete help article flow: Handle Dosya API rate limits. Read Dosya rate-limit headers, honor Retry-After, add bounded jitter, and retry safely without turning a temporary 429 into a tight request loop.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Handle Dosya API rate limits",
+        "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Handle Dosya API rate limits. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Read Dosya rate-limit headers, honor Retry-After, add bounded jitter, and retry safely without turning a temporary 429 into a tight request loop.",
+        "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Handle Dosya API rate limits. Preserve every limit, condition, permission and consequence.",
+        "max": 189
+      },
+      {
+        "key": "verification",
+        "source": "Reviewed locally on 2026-10-15 against {keep00000}, {keep00001}, {keep00002}, and {keep00003}. Production was not load-tested.",
+        "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 251
+      },
+      {
+        "key": "keyword0",
+        "source": "api rate limit handling",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle Dosya API rate limits.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "Developer operations",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle Dosya API rate limits.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "Dosya help",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle Dosya API rate limits.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "cloud storage API",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle Dosya API rate limits.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Four workflow panels show inspecting rate-limit headers, reading Retry-After, retrying only a safe operation, and capping three waits at 60 seconds.",
+        "context": "HELP MODE: Screenshot alternative text for Handle Dosya API rate limits. Describe the shown English screen in French; do not claim its controls are localized.",
+        "max": 193
+      },
+      {
+        "key": "alt8",
+        "source": "Dosya developer overview with API and SDK entry points for handle dosya api rate limits.",
+        "context": "HELP MODE: Screenshot alternative text for Handle Dosya API rate limits. Describe the shown English screen in French; do not claim its controls are localized.",
+        "max": 115
+      },
+      {
+        "key": "body0",
+        "source": "Dosya enforces more than one limit. General authenticated and upload traffic is limited to 300 requests per minute per user, listing traffic to 600 per minute, and authenticated IP traffic to 600 per minute outside the desktop-sync exception. An API key may also have its own requests-per-minute allowance.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 398
+      },
+      {
+        "key": "body2",
+        "source": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}The diagram covers inspecting rate-limit headers, reading Retry-After, retrying only a safe operation, and capping three waits at 60 seconds. {keep00020}Open full-size screenshot{keep00021}.{keep00022}{keep00023}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1663
+      },
+      {
+        "key": "body4",
+        "source": "## Before you start",
+        "context": "HELP MODE: Section heading in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body6",
+        "source": "- Make the caller preserve response status and headers; a JSON parser alone loses the retry signal.\n- Decide whether the request is safe to replay. Reads are usually safe; mutations need a route-specific receipt or idempotency contract.\n- Keep concurrency below the documented limit instead of relying on retries as flow control.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 428
+      },
+      {
+        "key": "body8",
+        "source": "## Steps",
+        "context": "HELP MODE: Section heading in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body10",
+        "source": "1. Inspect every response for {keep00004}, {keep00005}, and {keep00006}. The general limiter also includes those headers on successful requests.\n2. When status is 429, read {keep00007} before parsing the body. A per-key refusal can say {keep00008} and is only guaranteed to include {keep00009}.\n3. Pause for the server delay, then add a small random jitter so parallel workers do not wake together. Cap a malformed or excessive delay according to your job deadline.\n4. Retry a read or an idempotent upload after waiting. For an uncertain move, rename, trash, or other mutation, verify the remote state instead of replaying it automatically.\n5. Limit the retry count. Dosya CLI uses at most three retries, a fallback sequence of 1, 3, and 8 seconds, and caps a valid {keep00010} value at 60 seconds.\n6. Record the route, status, attempt number, and wait duration without logging credentials. Reduce concurrency when 429s recur after a complete reset window.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1347
+      },
+      {
+        "key": "body12",
+        "source": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}The developer overview supplies the API and SDK entry points referenced by “Handle Dosya API rate limits”. {keep00029}Open full-size screenshot{keep00030}.{keep00031}{keep00032}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 714
+      },
+      {
+        "key": "body14",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body16",
+        "source": "The client waits instead of spinning, succeeds after capacity returns, and stops after its bounded retry budget. Automation distinguishes a key-level allowance from the broader user or IP limiter without assuming identical headers.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 301
+      },
+      {
+        "key": "body18",
+        "source": "## Troubleshooting",
+        "context": "HELP MODE: Section heading in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body20",
+        "source": "**{keep00011} is absent.** Use a conservative exponential delay with jitter; the CLI’s fallback is 1, 3, then 8 seconds.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 159
+      },
+      {
+        "key": "body22",
+        "source": "**A mutation timed out before its status arrived.** Read the resource or receipt endpoint. Only replay when that operation documents idempotency.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 189
+      },
+      {
+        "key": "body24",
+        "source": "**429 continues after the reset.** Lower concurrency and inspect the API key’s configured requests-per-minute allowance. A new key does not remove user- or IP-level protection.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 229
+      },
+      {
+        "key": "body26",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body28",
+        "source": "- [REST API quickstart]({keep00033})\n- [Inspect webhook deliveries]({keep00034})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle Dosya API rate limits. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 156
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-api-rate-limit-handling",
+      "locale": "en",
+      "revision": 5,
+      "title": "Handle Dosya API rate limits",
+      "summary": "Read Dosya rate-limit headers, honor Retry-After, add bounded jitter, and retry safely without turning a temporary 429 into a tight request loop.",
+      "category": "developers",
+      "articleSlug": "api-rate-limit-handling",
+      "status": "published",
+      "lastReviewed": "2026-10-15",
+      "verification": "Reviewed locally on 2026-10-15 against apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/usage/enforce.ts, and apps/cli/src/client.ts. Production was not load-tested.",
+      "related": [
+        "hc-rest-api-connect",
+        "hc-webhook-deliveries"
+      ],
+      "keywords": [
+        "api rate limit handling",
+        "Developer operations",
+        "Dosya help",
+        "cloud storage API"
+      ]
+    },
+    "body": "Dosya enforces more than one limit. General authenticated and upload traffic is limited to 300 requests per minute per user, listing traffic to 600 per minute, and authenticated IP traffic to 600 per minute outside the desktop-sync exception. An API key may also have its own requests-per-minute allowance.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" alt=\"Four workflow panels show inspecting rate-limit headers, reading Retry-After, retrying only a safe operation, and capping three waits at 60 seconds.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>The diagram covers inspecting rate-limit headers, reading Retry-After, retrying only a safe operation, and capping three waits at 60 seconds. <a class=\"workflow-map-full\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Before you start\n\n- Make the caller preserve response status and headers; a JSON parser alone loses the retry signal.\n- Decide whether the request is safe to replay. Reads are usually safe; mutations need a route-specific receipt or idempotency contract.\n- Keep concurrency below the documented limit instead of relying on retries as flow control.\n\n## Steps\n\n1. Inspect every response for `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset`. The general limiter also includes those headers on successful requests.\n2. When status is 429, read `Retry-After` before parsing the body. A per-key refusal can say `This API key has exceeded its requests-per-minute limit` and is only guaranteed to include `Retry-After`.\n3. Pause for the server delay, then add a small random jitter so parallel workers do not wake together. Cap a malformed or excessive delay according to your job deadline.\n4. Retry a read or an idempotent upload after waiting. For an uncertain move, rename, trash, or other mutation, verify the remote state instead of replaying it automatically.\n5. Limit the retry count. Dosya CLI uses at most three retries, a fallback sequence of 1, 3, and 8 seconds, and caps a valid `Retry-After` value at 60 seconds.\n6. Record the route, status, attempt number, and wait duration without logging credentials. Reduce concurrency when 429s recur after a complete reset window.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Dosya developer overview with API and SDK entry points for handle dosya api rate limits.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>The developer overview supplies the API and SDK entry points referenced by “Handle Dosya API rate limits”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Expected result\n\nThe client waits instead of spinning, succeeds after capacity returns, and stops after its bounded retry budget. Automation distinguishes a key-level allowance from the broader user or IP limiter without assuming identical headers.\n\n## Troubleshooting\n\n**`Retry-After` is absent.** Use a conservative exponential delay with jitter; the CLI’s fallback is 1, 3, then 8 seconds.\n\n**A mutation timed out before its status arrived.** Read the resource or receipt endpoint. Only replay when that operation documents idempotency.\n\n**429 continues after the reset.** Lower concurrency and inspect the API key’s configured requests-per-minute allowance. A new key does not remove user- or IP-level protection.\n\n## Related guides\n\n- [REST API quickstart](/developers/rest-api-quickstart)\n- [Inspect webhook deliveries](/developers/webhook-deliveries)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}\n\n{text_body24}\n\n{text_body26}\n\n{text_body28}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/api/src/middleware.ts",
+        "sourceValue": "apps/api/src/middleware.ts",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/api/src/lib/rate-limit.ts",
+        "sourceValue": "apps/api/src/lib/rate-limit.ts",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/api/src/lib/usage/enforce.ts",
+        "sourceValue": "apps/api/src/lib/usage/enforce.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/cli/src/client.ts",
+        "sourceValue": "apps/cli/src/client.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "`X-RateLimit-Limit`",
+        "sourceValue": "`X-RateLimit-Limit`",
+        "kind": "inline code"
+      },
+      "keep00005": {
+        "value": "`X-RateLimit-Remaining`",
+        "sourceValue": "`X-RateLimit-Remaining`",
+        "kind": "inline code"
+      },
+      "keep00006": {
+        "value": "`X-RateLimit-Reset`",
+        "sourceValue": "`X-RateLimit-Reset`",
+        "kind": "inline code"
+      },
+      "keep00007": {
+        "value": "`Retry-After`",
+        "sourceValue": "`Retry-After`",
+        "kind": "inline code"
+      },
+      "keep00008": {
+        "value": "`This API key has exceeded its requests-per-minute limit`",
+        "sourceValue": "`This API key has exceeded its requests-per-minute limit`",
+        "kind": "inline code"
+      },
+      "keep00009": {
+        "value": "`Retry-After`",
+        "sourceValue": "`Retry-After`",
+        "kind": "inline code"
+      },
+      "keep00010": {
+        "value": "`Retry-After`",
+        "sourceValue": "`Retry-After`",
+        "kind": "inline code"
+      },
+      "keep00011": {
+        "value": "`Retry-After`",
+        "sourceValue": "`Retry-After`",
+        "kind": "inline code"
+      },
+      "keep00012": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00013": {
+        "value": "<a class=\"workflow-map-link\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-link\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00014": {
+        "value": "<picture class=\"workflow-map\">",
+        "sourceValue": "<picture class=\"workflow-map\">",
+        "kind": "HTML tag"
+      },
+      "keep00015": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00016": {
+        "value": "<img src=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" alt=\"Four workflow panels show inspecting rate-limit headers, reading Retry-After, retrying only a safe operation, and capping three waits at 60 seconds.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00017": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00018": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00019": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00020": {
+        "value": "<a class=\"workflow-map-full\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-full\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00021": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00022": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00023": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00024": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00025": {
+        "value": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00026": {
+        "value": "<img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"{text_alt8}\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Dosya developer overview with API and SDK entry points for handle dosya api rate limits.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00027": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00028": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00029": {
+        "value": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00030": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00031": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00032": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00033": {
+        "value": "/developers/rest-api-quickstart",
+        "sourceValue": "/developers/rest-api-quickstart",
+        "kind": "link destination"
+      },
+      "keep00034": {
+        "value": "/developers/webhook-deliveries",
+        "sourceValue": "/developers/webhook-deliveries",
+        "kind": "link destination"
+      }
+    },
+    "sourceHash": "fe4cb1bca8462b684624914506b35e7d00ba6208b9437aff247f3da7f0daf2d3",
+    "translationDate": "2026-10-28"
+  }
+}

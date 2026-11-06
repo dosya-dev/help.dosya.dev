@@ -1,0 +1,93 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve problemas de autenticación y acceso S3 en dosya",
+    "summary": "Usa el código de error S3 para corregir credenciales, ajustes SigV4, restricciones de espacio de trabajo, permisos, límites de archivo, cuota o límites de solicitudes.",
+    "verification": "Código revisado el 14/10/2026: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧. No se hicieron solicitudes S3 a producción.",
+    "keyword0": "dosya S3 SignatureDoesNotMatch",
+    "keyword1": "error S3 InvalidAccessKeyId",
+    "keyword2": "error S3 AccessDenied",
+    "keyword3": "error S3 SlowDown",
+    "alt7": "Diagnóstico S3: valida las credenciales DOSYA y el perfil SigV4 por ruta, lista el espacio de trabajo fijado y prueba una operación de objeto permitida.",
+    "alt8": "Formulario New API key de dosya: clave de API con protocolo S3, espacio de trabajo fijado, carpetas accesibles, caducidad y condiciones de uso.",
+    "body0": "Guarda el código de error S3 completo, el mensaje, el estado HTTP y la hora antes de cambiar el perfil. La autenticación se evalúa antes que el permiso de protocolo, el espacio de trabajo fijado, la pertenencia, la carpeta de referencia, el rol y la política de subida. Corregir una capa puede revelar el rechazo de la siguiente.",
+    "body2": "⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧Empieza por listar un contenedor o prefijo en solo lectura. Prueba a subir o eliminar solo tras confirmar la identidad, el espacio de trabajo y la visibilidad. ⟦KEEPTOKENAQ⟧Abrir captura a tamaño completo⟦KEEPTOKENAR⟧.⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧",
+    "body4": "## Pasos",
+    "body6": "Copia los valores actuales de **Integraciones → S3** y de la fila de su clave de API:",
+    "body8": "| Campo del cliente | Valor requerido |\n| --- | --- |\n| Punto de conexión | ⟦KEEPTOKENK⟧ |\n| Región | ⟦KEEPTOKENL⟧ |\n| Firma | AWS Signature Version 4 |\n| Direccionamiento | Direccionamiento por ruta; ⟦KEEPTOKENM⟧ en el SDK de AWS para JavaScript |\n| Clave de acceso | ID generado que empieza por ⟦KEEPTOKENN⟧, no la clave de API ⟦KEEPTOKENO⟧ |\n| Clave secreta | Secreto S3 de 40 caracteres asociado a ese ID de acceso |\n| Contenedor | ID exacto del espacio de trabajo, como ⟦KEEPTOKENP⟧, no su nombre |",
+    "body10": "No pongas el contenedor en el nombre del host. Una clave restringida a una carpeta mantiene el ID del espacio de trabajo como contenedor. Las claves de objeto son relativas a la carpeta de referencia: si es ⟦KEEPTOKENQ⟧, ⟦KEEPTOKENR⟧ llega a ⟦KEEPTOKENS⟧. Añadir ⟦KEEPTOKENT⟧ otra vez busca en una ruta anidada incorrecta.",
+    "body12": "La clave secreta S3 no se puede recuperar después. Si la fila indica ⟦KEEPTOKENBF⟧ y perdiste el secreto del cliente, crea otra clave y otro par de credenciales. Actualiza los clientes, confirma la sustitución y revoca la clave anterior. La revocación es definitiva, pero no elimina archivos.",
+    "body14": "## Identifica la respuesta exacta",
+    "body16": "| Resultado S3 | Causa que revisar | Solución |\n| --- | --- | --- |\n| ⟦KEEPTOKENU⟧ / **⟦LITERALB⟧** | ID erróneo, clave revocada/caducada o clave ⟦KEEPTOKENV⟧ pegada | Copia el ID de acceso ⟦KEEPTOKENW⟧ de la fila correcta. Si ya no está activa, crea otro par. |\n| ⟦KEEPTOKENX⟧ / **⟦LITERALC⟧** | El secreto no corresponde al ID o se firmó otro punto de conexión, ruta o consulta | Introduce el secreto asociado, el punto de conexión, la región y el direccionamiento por ruta. Descarta la solicitud fallida y deja que el SDK firme otra. |\n| ⟦KEEPTOKENY⟧ / **⟦LITERALD⟧** | La restricción de protocolo excluye S3 | Crea o sustituye la clave con ⟦KEEPTOKENBG⟧ seleccionado en **Protocolos**. |\n| **⟦LITERALE⟧** | No coinciden el contenedor y el espacio fijado en la clave | Usa el ID del contenedor del espacio fijado o crea otra clave con restricción igualmente concreta. |\n| **⟦LITERALF⟧** | Al rol del miembro le falta el permiso de acceso S3 | Pide al propietario o administrador que conceda el permiso S3 al rol. Una clave más amplia no anula el rol. |\n| ⟦KEEPTOKENZ⟧, objeto ausente o lista inesperadamente vacía | ID de espacio incorrecto, ruta relativa a carpeta, pertenencia restringida, estado oculto/bloqueado o papelera | Lista el contenedor/raíz permitido y forma la ruta con los nombres devueltos. Compara con **Archivos** en la cuenta del propietario de la clave. |\n| **⟦LITERALG⟧**, **⟦LITERALH⟧** u **⟦LITERALI⟧** | El ámbito/rol impide la operación o el destino está bloqueado | Elige una operación y un destino permitidos. No amplíes la clave sin confirmar el rol del usuario. |\n| ⟦KEEPTOKENAA⟧ | El objeto supera la política de tamaño o el límite activo de clave/rol | Lee el mensaje, usa un archivo admitido o pide a un administrador autorizado que cambie el límite real. |\n| ⟦KEEPTOKENAB⟧ | Falta almacenamiento disponible en el espacio de trabajo | Libera espacio o aumenta su cuota de almacenamiento antes de otra subida multiparte. |\n| 429 XML ⟦KEEPTOKENAC⟧ | Una regla explícita de solicitudes, transferencias o bytes rechaza la operación | Respeta ⟦KEEPTOKENAD⟧ si aparece. Reduce transferencias paralelas si el límite es de concurrencia. Las cuotas de bytes exigen un reinicio o un cambio autorizado del límite. |\n| 429 JSON **⟦LITERALJ⟧** | El acceso inicial alcanzó 600 solicitudes/minuto por usuario o 1.200/minuto por IP | Espera lo indicado en ⟦KEEPTOKENAE⟧, consulta/lista con menor frecuencia y escalona clientes con esa identidad o dirección. |",
+    "body18": "En una solicitud prefirmada, ⟦KEEPTOKENAF⟧ debe ser un entero entre 1 y 604.800 segundos. **⟦LITERALK⟧** indica que terminó su vigencia firmada. Genera otra URL: cambiar un parámetro firmado de la consulta invalida la firma.",
+    "body20": "## Resultado esperado",
+    "body22": "1. Lista el contenedor exacto del espacio de trabajo o el prefijo permitido. Descubrir el contenedor prueba la visibilidad, no el permiso para subir o eliminar.\n2. Descarga un objeto conocido e inocuo en una ruta local nueva y compara el tamaño o el SHA-256 con el original.\n3. Si la clave y el rol permiten subir, envía datos de prueba con nombre único a un prefijo autorizado y desechable. Espera HTTP 200, actualiza ⟦KEEPTOKENBH⟧ y descarga el objeto para compararlo.\n4. Aborta desde el cliente toda subida multiparte fallida. Cancelarla localmente puede dejar partes incompletas.",
+    "body24": "La lista devuelve hasta 1.000 entradas por página: el cliente debe seguir los tokens de continuación. Los números de parte multiparte van de 1 a 10.000 y cada parte del protocolo admite hasta 5 GiB. Los límites efectivos de objeto, almacenamiento, credencial y rol pueden ser mucho menores.",
+    "body26": "## Comprueba los cambios correctos pero inesperados",
+    "body28": "Subir a una ruta existente de dosya crea una versión nueva del archivo. No es un ID de versión AWS; siguen vigentes el historial y las reglas de retención. Eliminar un objeto admitido lo mueve a la papelera, revoca sus enlaces para compartir y puede devolver 204 aunque ya no exista. La papelera ocupa almacenamiento hasta el vaciado, que es irreversible.",
+    "body30": "La pasarela no ofrece administración AWS IAM/ACL, reglas de ciclo de vida, replicación, versiones S3 ni Object Lock/retención legal. Escribir configuraciones no admitidas devuelve ⟦KEEPTOKENAG⟧. Si tu herramienta exige esas garantías, cambiar credenciales no hará compatible ese trabajo.",
+    "body32": "⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧Revisa las restricciones de protocolo y espacio de trabajo en la clave a la que pertenece el par S3. Todas siguen vigentes después de verificar la firma. ⟦KEEPTOKENAZ⟧Abrir captura a tamaño completo⟦KEEPTOKENBA⟧.⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧",
+    "body34": "## Contacta con soporte sin exponer credenciales",
+    "body36": "Si falla incluso un listado mínimo, facilita el cliente y la versión, punto de conexión, región, modo de direccionamiento, ID del contenedor, método, prefijo de objeto, estado HTTP, código/mensaje S3, hora y zona horaria, y si la clave restringe espacio de trabajo o carpeta. Oculta el ID de acceso si tu política lo exige. Nunca envíes la clave secreta, la cabecera ⟦KEEPTOKENAH⟧, una consulta prefirmada ni la ruta privada completa del objeto.",
+    "body38": "## Guías relacionadas",
+    "body40": "- [Conecta S3](⟦KEEPTOKENBD⟧)\n- [Restringe los permisos S3](⟦KEEPTOKENBE⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "bucket",
+      "es": "contenedor",
+      "pos": "noun m",
+      "where": "S3 workspace bucket; actual integrations-s3.label.thenOperateOnYourWorkspaceBucket catalog",
+      "rejected": []
+    },
+    {
+      "en": "path style",
+      "es": "direccionamiento por ruta",
+      "pos": "noun m",
+      "where": "S3 addressing with bucket in URL path rather than hostname; forcePathStyle remains exact code",
+      "rejected": []
+    },
+    {
+      "en": "continuation token",
+      "es": "token de continuación",
+      "pos": "noun m",
+      "where": "S3 listing pagination; protocol query field names remain exact",
+      "rejected": []
+    },
+    {
+      "en": "secret key",
+      "es": "clave secreta",
+      "pos": "noun f",
+      "where": "S3 credential paired with access key ID; actual profile.description.secretKeyIsNotRetrievableRevokeAndRecreateTheKey catalog",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed significa código revisado, no origen de importación."
+    },
+    "body6": {
+      "free": "Integraciones copia common.heading.integrations; S3 es el nombre real de integración."
+    },
+    "body16": {
+      "free": "Los errores en inglés son mensajes S3/backend exactos, no textos con catálogo. Protocolos copia profile.label.protocols; Pasarela S3 copia profile.label.s3Gateway; Archivos copia common.heading.files. La fijación de workspace es restricción de clave, distinta de pin personal de grupo.",
+      "decimal": "1.200 es el separador de miles español para 1,200 solicitudes por IP, no un decimal.",
+      "term": "Replace significa sustituir una clave de API, no la acción Reemplazar de la barra de búsqueda; issue es crear/emitir una clave, no el sustantivo problema de soporte."
+    },
+    "body0": {
+      "term": "Pin aquí restringe la clave a un workspace (espacio de trabajo fijado); no es pin de un grupo personal, traducido acceso."
+    },
+    "body14": {
+      "term": "Match aquí es identificar la respuesta exacta, no una coincidencia de búsqueda del editor."
+    },
+    "body18": {
+      "decimal": "604.800 es el número entero de segundos, con punto español de miles; equivale exactamente a 604,800 del original."
+    },
+    "body24": {
+      "decimal": "1.000 y 10.000 usan el separador de miles español y conservan los límites enteros originales 1,000 y 10,000."
+    },
+    "body28": {
+      "term": "Retention aquí es la retención de versiones de archivo de dosya, no el periodo de conservación de copias de seguridad de WordPress al que se limita el término retention (backup)."
+    }
+  }
+}

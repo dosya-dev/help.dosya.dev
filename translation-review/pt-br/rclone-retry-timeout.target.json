@@ -1,0 +1,122 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Resolver novas tentativas e tempo limite no rclone"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 190,
+    "text": "Classifique falhas WebDAV de autenticação, bloqueio, limites e tempo limite no rclone. Limite as tentativas e confira antes de repetir uma execução possivelmente parcial."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 466,
+    "text": "Código revisado localmente em 2026-10-14: apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/auth.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/backup-lock.unit.test.ts e apps/help/src/content/articles/rclone-copy.md. Apenas contratos locais de falha foram revisados. Nenhuma nova tentativa ou transferência em produção foi executada."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "rclone nova tentativa tempo limite"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "fluxos de trabalho avançados com rclone"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ajuda do dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "integração de armazenamento na nuvem"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 189,
+    "text": "Fluxo de trabalho em quatro etapas: registre a falha detalhada, corrija recusas permanentes, respeite Retry-After e confira o destino antes de repetir."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 111,
+    "text": "Referência de “Resolver novas tentativas e tempo limite no rclone”: visão geral do rclone dosya."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 273,
+    "text": "Separe recusas permanentes WebDAV de falhas transitórias. Autenticação, escopo, permissões, caminho e bloqueios exigem correção. `429` e certas falhas de serviço podem justificar nova tentativa com espera e limite."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1633,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" alt=\"Fluxo de trabalho em quatro etapas: registre a falha detalhada, corrija recusas permanentes, respeite Retry-After e confira o destino antes de repetir.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Fluxo de trabalho em quatro etapas: registre a falha detalhada, corrija recusas permanentes, respeite Retry-After e confira o destino antes de repetir. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Etapas"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1265,
+    "text": "1. Repita uma vez o comando com falha usando `-vv --log-file /protected/path/rclone.log`. Registre o primeiro status HTTP e a mensagem sem expor credenciais.\n2. Pare de repetir `401 Unauthorized`, `403`, `404 Resource not found` ou `423 Locked`. Corrija primeiro chave/e-mail, permissão de protocolo ou função, caminho ou bloqueio do dosya.\n3. Para `429`, respeite `Retry-After` e confirme que outra instância do agendador não está em execução. Reduza `--transfers` e `--checkers` se requisições paralelas causaram o limite.\n4. Para tempo limite de transporte ou erros transitórios do servidor, escolha controles finitos como `--retries 3 --low-level-retries 3 --timeout 1m`. Guarde o registro e o status de saída final.\n5. Antes de repetir uma gravação, liste o destino. A substituição WebDAV pode já ter criado uma nova versão do arquivo, mesmo que o cliente tenha perdido a resposta.\n6. Repita só o menor subconjunto com falha. Compare nomes, tamanhos e bytes representativos. Não considere a tarefa concluída só porque um item posterior teve sucesso."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 340,
+    "text": "O dosya retorna `503` com `Retry-After: 5` quando uma alteração WebDAV esgota o limite de tentativas por ocupação do repositório. `429` pode indicar política de requisições, transferências ou saída de dados. Aumentar o tempo limite não corrige chave vencida, item bloqueado ou cota diária esgotada."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 695,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Referência de “Resolver novas tentativas e tempo limite no rclone”: visão geral do rclone dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência de “Resolver novas tentativas e tempo limite no rclone”: visão geral do rclone dosya. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 275,
+    "text": "A execução corrigida limita as tentativas, respeita os intervalos do servidor, evita repetições paralelas sem pausa e termina com o conteúdo do destino conferido. Recusas permanentes continuam sem novas tentativas até que a restrição que as causa seja alterada."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 280,
+    "text": "Uma execução com saída diferente de zero pode deixar arquivos ou versões anteriores gravados, pois uma operação com vários arquivos não é transacional. Guarde registros e confira o destino antes de tentar de novo, sobretudo após atingir o tempo limite em um PUT."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guias relacionados"
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 129,
+    "text": "- [Copiar com rclone](/integrations/rclone)\n- [Baixar com rclone](/integrations/rclone-download)\n"
+  }
+]

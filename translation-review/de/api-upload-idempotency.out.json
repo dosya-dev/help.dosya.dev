@@ -1,0 +1,43 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Idempotenzschlüssel für API-Uploads verwenden",
+    "summary": "Sichern Sie Einzeluploads mit einem UUID-v4-Idempotenzschlüssel ab. Unterscheiden Sie wiederholte von laufenden Anfragen und lehnen Sie Wiederverwendung für andere Bytes ab.",
+    "verification": "Am 2026-10-15 lokal anhand von {keep00000}; {keep00001}; {keep00002} geprüft. Keine Produktionsuploads erstellt.",
+    "keyword0": "API-Upload-Idempotenz",
+    "keyword1": "REST-API-Uploadsitzungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: UUID-v4-Idempotenzschlüssel binden, erste 201-Antwort behalten, identische Wiederholung erkennen und bei zweckfremder Wiederverwendung stoppen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zu Idempotenzschlüsseln für API-Uploads.",
+    "body0": "Die dosya-Idempotenz gilt für die Einzeluploadroute {keep00003}. Senden Sie eine UUID v4 in {keep00004}. Multipart-Sitzungsrouten haben eigene Regeln zum Fortsetzen anhand von Teilenummern.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Vier Schritte: UUID-v4-Idempotenzschlüssel binden, erste 201-Antwort behalten, identische Wiederholung erkennen und bei zweckfremder Wiederverwendung stoppen. {keep00023}Screenshot in voller Größe öffnen{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Vor dem Start",
+    "body6": "- Erzeugen Sie je logischem Upload eine neue UUID v4. Speichern Sie sie mit dem Auftrag, bis das Ergebnis geprüft ist.\n- Lassen Sie Workspace, Ordner, rohen Dateinamen und {keep00005} bei Wiederholungen unverändert. Diese Werte bilden den Anfragefingerabdruck.\n- Aktivieren Sie automatische Wiederholung erst, wenn sich der Anfrageinhalt erneut senden lässt.",
+    "body8": "## Schritte",
+    "body10": "1. Erzeugen Sie eine UUID v4 wie {keep00006}. Ordnen Sie sie einem lokalen Quellpfad und dem geplanten Ziel zu.\n2. Senden Sie {keep00007} mit der genauen {keep00008}, Bearer-Token, Inhalt und {keep00009}.\n3. Speichern Sie bei HTTP 201 die gelieferte Dateiantwort. Der Server bewahrt abgeschlossene Idempotenzdatensätze 86.400 Sekunden auf. Eine passende Wiederholung kann die Antwort wieder abrufen.\n4. Wiederholen Sie nach unklarem Übertragungsfehler dieselbe Anfrage mit demselben Idempotenzschlüssel. HTTP 200 mit {keep00010} bedeutet, dass dosya das frühere Ergebnis ohne zweite Datei lieferte.\n5. Bei HTTP 409 mit {keep00011} läuft noch eine passende Anfrage. Warten Sie und wiederholen Sie. Nach 600 Sekunden kann ein verlassener laufender Anspruch übernommen werden.\n6. Stoppen Sie bei 409 mit Code {keep00012}. Der Idempotenzschlüssel gehörte zu anderem Workspace, Ordner, rohem Dateinamen oder angegebener Länge. Erzeugen Sie nur für einen neuen Upload einen neuen.",
+    "body12": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Idempotenzschlüssel für API-Uploads verwenden“. {keep00032}Screenshot in voller Größe öffnen{keep00033}.{keep00034}{keep00035}",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der erste angenommene Upload liefert 201. Eine identische Wiederholung liefert dasselbe logische Ergebnis mit Status 200 und Wiederholungsheader. Ein abweichender Fingerabdruck wird abgelehnt, statt uneindeutige Daten zu erzeugen.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Inhalt lässt sich nicht erneut senden.** Speichern Sie ihn vor der ersten Anfrage temporär als Datei oder deaktivieren Sie automatische Wiederholung.",
+    "body22": "**Antwort 409 ohne Wiederverwendungscode.** Beachten Sie {keep00013}. Erzeugen Sie keinen neuen Idempotenzschlüssel, solange die ursprüngliche Aktion noch laufen könnte.",
+    "body24": "**Dateibytes geändert, Länge gleich.** Nutzen Sie {keep00014} zur Integritätsprüfung und einen neuen Idempotenzschlüssel für den neuen logischen Upload.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Über die API hochladen]({keep00036})\n- [REST-API-Schnellstart]({keep00037})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body2": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body10": {
+      "decimal": "86.400 uses German thousands grouping and is exactly the source retention of 86,400 seconds, not a decimal fraction.",
+      "term": "This is a server in-progress idempotency claim or processing ownership, not Workspace-Inhaberschaft. The abandoned claim can be taken over after exactly 600 seconds. This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg.",
+      "sourceAccuracy": "See api-upload-idempotency.source-discrepancies.json. Preserve the source claim in this unpublished draft; coordinate source/locales before release."
+    }
+  }
+}

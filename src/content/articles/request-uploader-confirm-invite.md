@@ -2,14 +2,14 @@
 {
   "articleId": "hc-request-uploader-confirm-invite",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Verify a file-request invitation before uploading",
   "summary": "Confirm the sender, workspace, recipient address, request rules and final receipt before releasing files through a client upload invitation.",
   "category": "sharing",
   "articleSlug": "request-uploader-confirm-invite",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against src/pages/upload-request/[token].astro, apps/api/src/lib/email/file-request-templates.ts, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/unlock.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/lib/upload-request/visitor.ts, apps/api/src/lib/upload-request/uploader-folder.ts and focused public-request tests. Confirmed what locked and open pages disclose, recipient-token attribution without inbox verification, visible rules and reference, stage-versus-receipt behavior, prior-upload recognition and permanent original-uploader withdrawal. Existing staged-transfer capture remains accurate.",
+  "verification": "Local source-reviewed on 2026-10-14 against src/pages/upload-request/[token].astro, apps/api/src/lib/email/file-request-templates.ts, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/unlock.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/lib/upload-request/visitor.ts, apps/api/src/lib/upload-request/uploader-folder.ts and focused public-request tests. Confirmed what locked and open pages disclose, recipient-token attribution without inbox verification, visible rules and reference, selection-versus-receipt behavior, prior-upload recognition and permanent original-uploader withdrawal. The earlier manual-staging capture is obsolete and is removed in the automatic-upload correction below. Narrow automatic-upload correction source-checked on 2026-10-22 against src/pages/upload-request/[token].astro (addFiles, start, render, cancellation and receipt paths), apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts and focused public-request tests. Accepted additions start automatically, active rows show percentage/bytes, cancellation removes active rows and Cancel all drops waiting rows. Historical staging/ready captures and workflow maps were visually inspected; obsolete references were removed, and retained images describe only the matching inspected state. The full-article lastReviewed date is unchanged. No production request or upload was made.",
   "related": [
     "hc-request-upload",
     "hc-request-password",
@@ -66,25 +66,18 @@ Five attempts are allowed for the request token and client IP within 15 minutes.
 
 After unlocking, repeat the sender, recipient and file-rule checks because those details were hidden before entry.
 
-## Inspect the files in This transfer
+## Review files before adding them, then monitor This transfer
 
-Select **Browse files**, **Choose a folder**, or the available photo/camera action on a touch device. Selection only stages local files in the browser.
+Accepted files start uploading as soon as you add them. There is no final Upload button. Before confirming a picker selection, dropping files or pasting them onto the page:
 
-Before choosing the final upload action:
+1. Check every intended filename and its contents on your device. Exclude unrelated or confidential files before adding them.
+2. **Check transfer sizes.** Compare each source file with the request’s per-file limit and keep the selection within the remaining slots.
+3. **Inspect folder paths.** Check the source folder tree so only intended descendants are included.
+4. Complete **Your name (optional)** only when the label will help the recipient; it is free text and is not verified.
+5. Select **Browse files**, **Choose a folder**, or the available photo/camera action on a touch device. Confirming the selection adds files and starts accepted rows automatically.
+6. Watch **This transfer** for progress, rejection reasons and successful checkmarks. A waiting row can be removed; an active row can be canceled. Neither cancellation nor the absence of a receipt proves that no server copy exists.
 
-1. Read every filename under **This transfer**.
-2. **Check transfer sizes.** Compare the displayed byte total and each file size with what you selected.
-3. **Inspect folder paths.** Expand the visual path for files selected from a folder.
-4. **Remove unintended files.** Delete anything unrelated or confidential from the staged transfer.
-5. **Resolve file rejections.** Read and correct every red message before upload.
-6. Complete **Your name (optional)** only when the label will help the recipient; it is free text and is not verified.
-
-The owner has not received a staged item. Transfer begins only after you choose **Upload N files**.
-
-<figure class="help-screenshot">
-  <a href="/screenshots/request-staged-2026-10-10.webp"><img src="/screenshots/request-staged-2026-10-10.webp" alt="Public file-request page showing an earlier received item and one newly selected sample under This transfer before upload." width="840" height="920" loading="lazy" decoding="async" /></a>
-  <figcaption>Review the newly staged filename under <strong>This transfer</strong>; the earlier dated receipt is already stored, while the staged line has not been sent. <a href="/screenshots/request-staged-2026-10-10.webp">Open full-size screenshot</a>.</figcaption>
-</figure>
+A listed filename alone is not proof of delivery. Transfer may already be running; use successful rows, the receipt and returning prior submissions to confirm the outcome.
 
 For an unfamiliar collection, a small non-confidential sample can confirm that the request accepts the expected format. Do not use identity documents, passwords or production secrets as a test.
 

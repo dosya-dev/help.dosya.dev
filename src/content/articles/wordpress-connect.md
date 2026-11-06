@@ -2,13 +2,13 @@
 {
   "articleId": "hc-wordpress-connect",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Connect a WordPress site",
   "summary": "Connect dosya Backup from wp-admin, choose an allowed workspace, approve the site, and verify its restricted backup key, folder, and status.",
   "category": "integrations",
   "articleSlug": "wordpress-connect",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-10-23",
   "verification": "Source-reviewed 2026-10-14; no production site was connected. Claims checked against apps/wordpress/README.md; apps/wordpress/src/Wp/Plugin.php; apps/wordpress/src/Wp/Connector.php; apps/wordpress/src/Wp/Admin/Connect.php; apps/wordpress/src/Wp/Admin/ViewModel/ConnectCard.php; apps/web/src/pages/connect/wordpress.tsx; apps/api/src/lib/wp/connect.ts; apps/api/src/lib/plans.ts; apps/api/src/pages/api/wp/connect/authorize.ts; and apps/web/src/pages/connect/wordpress.test.tsx. Workflow diagrams describe the verified controls and results rather than a production capture.",
   "related": [
     "hc-cloud-import-connect",
@@ -31,7 +31,7 @@ Connect the dosya Backup plug-in from WordPress, choose where its off-site copie
 - The plug-in requires WordPress 6.0 or newer, PHP 7.4 or newer, 64-bit PHP, and MySQL or MariaDB through `mysqli`. It does not require PHP's ZIP extension.
 - In a single-site installation, sign in with a role that has WordPress's `manage_options` capability. For multisite, use a network administrator with `manage_network_options`.
 - The Dosya account approving the request must be an unconfined member of the chosen workspace with both `create_folders` and `upload_files`. A folder-confined member cannot place the site folder at the workspace root.
-- The plan controls active sites, retention, and protection: Free is 1 site / 7 days / 24 hours; Starter 3 / 30 / 72; Plus 10 / 90 / 168; Pro 25 / 180 / 336; Business unlimited / 365 / 720.
+- Plans set the connected-site cap and retention/protection ceilings: Free 1 site / 7 days / 24 hours; Starter 3 / 30 / 72; Plus 10 / 90 / 168; Pro 25 / 180 / 336; Business unlimited / 365 / 720. These are plan limits, not automatically assigned connection settings. New connections currently start with 7-day retention and 24-hour protection, capped by the effective plan. Read the connected site's **Retention** and **Protection** facts for its actual values.
 
 ## Steps
 

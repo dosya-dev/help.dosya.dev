@@ -1,0 +1,35 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Separa perfiles de la CLI de dosya",
+    "summary": "Aísla credenciales con raíces XDG distintas o claves de entorno y verifica la cuenta y el espacio de trabajo de destino antes de cada tarea de la CLI.",
+    "verification": "Revisado localmente el 15/10/2026 con {keep00000}, {keep00001}, {keep00002} y {keep00003}. No se cambiaron perfiles en producción.",
+    "keyword0": "separar perfiles de CLI",
+    "keyword1": "automatización con la CLI de dosya",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: crea raíces XDG privadas, inicia sesión sin una opción de perfil inexistente, comprueba whoami y fija el espacio de trabajo.",
+    "alt8": "Vista general de la CLI de dosya con instalación y comandos para separar perfiles.",
+    "body0": "La CLI no guarda perfiles con nombre ni tiene la opción {keep00004}. Aísla identidades con directorios {keep00005} distintos o inyecta valores {keep00006} diferentes en cada proceso.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}El diagrama muestra cómo crear raíces XDG privadas, iniciar sesión sin una opción de perfil inexistente, comprobar whoami y fijar el espacio de trabajo. {keep00030}Abrir captura a tamaño completo{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Antes de empezar",
+    "body6": "- El archivo XDG habitual es {keep00007}. Sin configuración XDG, se usa {keep00008}.\n- La prioridad de claves es {keep00009}, después {keep00010} y luego la configuración. La URL base del entorno tiene prioridad sobre el valor guardado y el predeterminado.\n- La CLI crea su directorio con modo 0700 y el archivo con 0600. Los permisos existentes demasiado amplios generan un aviso.",
+    "body8": "## Pasos",
+    "body10": "1. Crea una raíz privada por identidad, como {keep00011} y {keep00012}, y restringe cada directorio superior al propietario de la cuenta.\n2. Define {keep00013} para la identidad deseada y guarda su clave mediante stdin, no como argumento literal. No inventes {keep00014}: el analizador no la admite.\n3. Ejecuta {keep00015} y comprueba el ID de cuenta esperado antes de modificar datos.\n4. Indica el espacio de trabajo expresamente en comandos que lo admitan o verifica el actual devuelto por la lectura correspondiente. Aislar la configuración no elige un espacio de trabajo.\n5. En tareas efímeras, usa preferentemente {keep00016} del almacén de secretos del planificador y una raíz XDG vacía y aislada. Recuerda que {keep00017} tiene prioridad sobre ambas fuentes.\n6. Registra la etiqueta no secreta del perfil, la raíz, el ID de cuenta verificado y el ID del espacio de trabajo. Impide la ejecución si algún valor difiere de la definición de la tarea.",
+    "body12": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}La vista general de la CLI ofrece instalación y referencias de comandos para «Separa perfiles de la CLI de dosya». {keep00039}Abrir captura a tamaño completo{keep00040}.{keep00041}{keep00042}",
+    "body14": "## Resultado esperado",
+    "body16": "Cada proceso obtiene la clave prevista de una raíz privada o del entorno, verifica la cuenta y actúa solo en el espacio de trabajo comprobado expresamente. No necesita una opción de perfiles inexistente.",
+    "body18": "## Solución de problemas",
+    "body20": "**Aparece otra cuenta.** Busca un {keep00018} o {keep00019} con mayor prioridad antes de editar el archivo de configuración.",
+    "body22": "**La CLI avisa de permisos.** Restaura 0700 en el directorio y 0600 en {keep00020}. Comprueba después quién es el propietario.",
+    "body24": "**Dos tareas siguen interfiriendo.** Usa valores {keep00021} distintos y evita exportar una clave compartida en el shell superior.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Autentica la CLI de dosya]({keep00043})\n- [Usa la salida JSON de la CLI]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "term": "Support significa que el analizador admite una opción, no el equipo de soporte."
+    }
+  }
+}

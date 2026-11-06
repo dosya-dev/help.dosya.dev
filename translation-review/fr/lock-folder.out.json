@@ -1,0 +1,44 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Verrouiller un dossier par mot de passe",
+    "summary": "Définissez un mot de passe de dossier de huit caractères, comprenez les blocages hérités et testez le déverrouillage personnel d’une heure sans partager le secret.",
+    "verification": "Vérification du code le 2026-10-14 avec {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010} et {keep00011}. Contrôles : libellés, minimum de huit caractères hors espaces aux extrémités, droit lock_files, limites distinctes par isolate et persistantes, verrouillage complet hérité, jeton personnel d’une heure et effets sur partage/synchronisation. Code local et tests ciblés uniquement ; aucun dossier de production verrouillé.",
+    "keyword0": "verrouiller un dossier",
+    "keyword1": "protection des fichiers et dossiers",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "keyword4": "gestion des fichiers",
+    "alt8": "Processus de mot de passe de dossier dosya : menu Verrouiller, mode Mot de passe, minimum de huit caractères et déverrouillage par un membre pour une heure.",
+    "alt9": "Dialogue Verrouiller le dossier de dosya : choix Déverrouillé, Lecture seule et Mot de passe, avec saisie du secret.",
+    "body0": "Le mot de passe d’un dossier protège celui-ci et ses descendants des membres n’ayant pas déverrouillé ce parent. Il complète l’appartenance à l’espace, les droits de rôle, les restrictions à un dossier et le masquage. Connaître le secret ne crée pas d’appartenance et n’accorde pas un droit absent du rôle.",
+    "body2": "{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Appliquez {keep00042} à un dossier connu, puis testez le blocage et le déverrouillage d’une heure propre à un membre avant de vous fier à cette limite. {keep00027}Ouvrir la capture en taille réelle{keep00028}.{keep00029}{keep00030}",
+    "body4": "## Étapes",
+    "body6": "1. Dans {keep00043}, faites un clic droit sur le dossier et choisissez {keep00044}. Le menu n’apparaît que si la liste indique que votre rôle peut verrouiller ; l’API exige **Verrouiller des fichiers et dossiers**, sinon elle renvoie {keep00012}.\n2. Vérifiez le badge de dossier dans {keep00045} : nom, nombre de fichiers et taille totale connue. Un verrou existant peut afficher {keep00046} ou le membre et l’heure relative de sa mise en place.\n3. Choisissez {keep00047}. La description précise que l’ouverture exige un mot de passe, qu’aucun ajout n’est possible sous verrou, que les liens de contenu cessent de fonctionner et que le déverrouillage dure une heure.\n4. Saisissez au moins huit caractères après retrait des espaces de début et de fin. Les espaces internes comptent. Le client indique **Utilisez au moins 8 caractères.** ; le serveur refuse une valeur plus courte avec {keep00013}.\n5. Conservez le secret dans un gestionnaire de mots de passe approuvé, puis choisissez {keep00048}. {keep00049} confirme que l’ouverture exige désormais ce secret.\n6. Quittez le dossier et rouvrez-le. La page affiche **Le dossier « _Folder_ » est verrouillé** ou {keep00050}, un champ {keep00051}, {keep00052} et {keep00053}.\n7. Saisissez le bon secret. Ce membre reçoit un jeton d’accès personnel de 3 600 secondes. Testez un second membre séparément : le jeton d’autrui ne lui ouvre pas le dossier.",
+    "body8": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}Le dialogue propose aussi {keep00054}, qui autorise la navigation et l’aperçu mais bloque les téléchargements, et {keep00055}, qui retire le verrou. {keep00036}Ouvrir la capture en taille réelle{keep00037}.{keep00038}{keep00039}",
+    "body10": "Un verrouillage complet se propage à tous les sous-dossiers. Avant déverrouillage du parent verrouillé, les lectures de fichiers, les métadonnées, les déplacements, les suppressions et les ajouts internes sont contrôlés. Les instantanés de synchronisation excluent les arborescences à mot de passe et en lecture seule. La création et l’utilisation des partages publics n’empruntent pas le jeton personnel du membre : les liens des descendants restent bloqués tant que le parent garde son mot de passe.",
+    "body12": "Un membre ayant **Verrouiller des fichiers et dossiers** n’a pas besoin du secret pour changer la protection dans le dialogue. Choisir à nouveau {keep00056} sur un verrou existant exige {keep00057} et {keep00058} ; la nouvelle valeur remplace l’ancienne. {keep00059} définit le mode stocké sur {keep00060}, contrairement à la saisie du mot de passe pour un accès temporaire.",
+    "body14": "L’API de déverrouillage applique d’abord une limite par isolate : cinq requêtes pour le même dossier et la même IP sur 900 secondes. Cette couche peu coûteuse peut renvoyer {keep00014}, HTTP 429 et l’en-tête {keep00015}. Ses compteurs ne sont pas partagés entre isolates Worker : elle est distincte du verrou persistant suivant.",
+    "body16": "Chaque mauvais mot de passe augmente aussi le compteur stocké du dossier, quels que soient le délai entre essais et l’IP. Le cinquième crée un blocage de 900 secondes, mais renvoie encore {keep00016} ; les demandes suivantes atteignant le contrôle stocké renvoient {keep00017} Un bon secret, son remplacement ou le retrait du verrou réinitialise ce compteur persistant. {keep00018} peut plutôt indiquer un dossier hors de votre sous-arborescence ou masqué pour vous.",
+    "body18": "## Résultat attendu",
+    "body20": "Le dossier conserve le mode {keep00061}. Les membres non vérifiés ne peuvent entrer dans son arborescence ; un bon identifiant l’ouvre uniquement au membre demandeur pour une heure. Retirer ou remplacer le verrou reste une action explicite distincte.",
+    "body22": "## Guides associés",
+    "body24": "- [Verrouiller et masquer les fichiers]({keep00040})\n- [Règles de l’espace de travail]({keep00041})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "date": "Date de provenance exacte.",
+      "term": "Source-reviewed et local source signifient code local vérifié, pas source d’importation distante."
+    },
+    "body6": {
+      "catalog": "Lock files désigne le droit lock_files dont le libellé actuel est common.label.lockFilesFolders. Minimum et titre dynamique suivent common.description.useAtLeastMinLockPasswordLengthCharacters et files.label.foldernameIsLocked."
+    },
+    "body12": {
+      "catalog": "Même droit lock_files, libellé réel common.label.lockFilesFolders."
+    },
+    "body14": {
+      "term": "Worker est le nom de la plateforme Cloudflare Worker dont les isolates ne partagent pas leurs compteurs, pas une unité d’exécution de la file des transferts dosya."
+    }
+  }
+}

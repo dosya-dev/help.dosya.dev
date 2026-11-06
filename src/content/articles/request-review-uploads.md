@@ -2,14 +2,14 @@
 {
   "articleId": "hc-request-review-uploads",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Review files submitted to a request",
   "summary": "Review file-request uploads by name, size, uploader, and time across web and native clients, then handle unexpected files without losing evidence.",
   "category": "sharing",
   "articleSlug": "request-review-uploads",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified against apps/web/src/pages/file-request-detail.tsx; apps/desktop/src/renderer/pages/FileRequestsPage.tsx; apps/mobile/app/file-requests/[id].tsx; apps/api/src/pages/api/file-requests/[id]/uploads.ts; and apps/api/src/lib/repo/repo-d1/requests.ts. Production behavior was not exercised.",
+  "verification": "Verified against apps/web/src/pages/file-request-detail.tsx; apps/desktop/src/renderer/pages/FileRequestsPage.tsx; apps/mobile/app/file-requests/[id].tsx; apps/api/src/pages/api/file-requests/[id]/uploads.ts; and apps/api/src/lib/repo/repo-d1/requests.ts. Production behavior was not exercised. Narrow upload-outcome correction checked 2026-10-22 against src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts, and apps/api/src/pages/api/file-requests/[id]/uploads.ts: a lost response or client interruption does not establish absence after server-side completion; verify receipt and visible destination before retrying. Existing full-article review date and captures retain their original scope. No production upload was run.",
   "related": [
     "hc-file-request",
     "hc-request-manage"
@@ -61,7 +61,7 @@ Every visible upload is matched to an expected file or isolated for follow-up, w
 
 ## Troubleshooting
 
-**The page says “No files uploaded yet.”** Check the request title and workspace, then confirm that the sender reached a completed receipt. A staged, rejected, cancelled, or interrupted item is not an upload.
+**The page says “No files uploaded yet.”** Check the request title and workspace, then compare the sender’s completed receipt with the request upload list and destination. Selecting a file does not prove completion. If a transfer was interrupted or cancelled, or its response was lost, refresh the request and inspect the destination before assuming the file is absent: the server may already have committed it.
 
 **Search reports “No uploads match your search.”** Clear the search term and reset sorting. This message means the current filter found nothing, rather than proving the request has no files.
 

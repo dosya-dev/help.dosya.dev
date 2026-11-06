@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Troubleshoot a Dosya SFTP connection or transfer",
   "summary": "Resolve SFTP host-key, password, key restriction, role, path, upload-close, size, quota, throttling, and interrupted-transfer failures.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. No production SSH host fingerprint or live SFTP session was verified.",
+  "verification": "Source-reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. No production SSH host fingerprint or live SFTP session was verified. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -54,7 +54,7 @@ Check the exact email, full key, SFTP protocol selection, workspace pin and expi
 
 The server drops an unauthenticated connection after 30 seconds by default. A transient API verification failure is not counted as a bad password, so capture the client time and retry once rather than rotating a known-good key immediately.
 
-Successful key authentication and role permission checks can each remain cached for up to 60 seconds. After revoking a key or changing a role, reconnect after that interval to verify the new boundary. An already-open channel does not prove a later operation can still commit.
+The SFTP successful-login and role-permission caches each last up to 60 seconds. API authorization has separate caches, so this interval is not a total revocation guarantee. After revoking a key or changing a role, verify refusal with a fresh connection and harmless operation after invalidation settles. An already-open channel does not prove a later operation can still commit.
 
 ## Interpret path and permission messages
 
@@ -90,7 +90,7 @@ Replacing an existing path can add a Dosya file version and change its current b
 4. If permitted, upload one non-empty uniquely named sample and wait for the final close result.
 5. Refresh Dosya **Files**, compare name and size, then download the cloud copy and verify its SHA-256.
 
-Directory changes made through another protocol can take up to the 10-second cache interval to appear. Wait once and list again before reporting a stale view.
+Directory changes made through another protocol can lag until the configured directory cache expires; its default is 10 seconds. Wait for the applicable interval and list again before reporting a stale view.
 
 <figure class="help-screenshot"><a href="/screenshots/api-key-restrictions-2026-10-10.webp"><img src="/screenshots/api-key-restrictions-2026-10-10.webp" alt="Dosya API-key restriction dialog used to check SFTP protocol permission, workspace pin, scope, expiry, and incompatible folder or IP restrictions." width="582" height="867" loading="lazy" decoding="async" /></a><figcaption>Inspect the exact key used as the SFTP password; a valid secret can still be refused by its scope or reach restrictions. <a href="/screenshots/api-key-restrictions-2026-10-10.webp">Open full-size screenshot</a>.</figcaption></figure>
 

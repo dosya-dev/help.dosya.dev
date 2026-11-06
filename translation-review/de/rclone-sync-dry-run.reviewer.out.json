@@ -1,0 +1,93 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen rclone-Synchronisierungsprobelauf ausführen",
+    "summary": "Prüfen Sie mit rclone sync --dry-run eine einseitige Spiegelung samt vorgesehenen Übertragungen und Löschungen. Führen Sie den echten Befehl erst nach Prüfung aus.",
+    "verification": "Am 2026-10-15 lokal quellengeprüft anhand von apps/web/src/pages/integrations/rclone.tsx; apps/web/src/lib/integrations.ts; src/pages/developer/rclone.astro; apps/help/src/content/articles/rclone-copy-vs-sync.md; apps/api/src/lib/webdav/methods/delete.ts; und packages/prod-smoke/src/rclone-config.ts. Native und S3-Ersatzkonfiguration sowie Probelaufbeispiele lokal geprüft. Keine Produktionssynchronisierung ausgeführt.",
+    "keyword0": "rclone-Synchronisierungsprobelauf",
+    "keyword1": "Vorschau einer Cloud-Speicher-Spiegelung",
+    "keyword2": "Vorgesehene rclone-Löschungen",
+    "keyword3": "dosya-rclone-Remote",
+    "alt7": "Vier rclone-Schritte: integriertes dosya-Backend oder S3-Ersatz wählen, beide Dateibäume festhalten, Synchronisierungsprobelauf prüfen und echten Befehl separat freigeben.",
+    "alt8": "dosya-rclone-Integrationsseite mit integriertem dosya-Backend, Remote-Konfigurationsfeldern, S3-Ersatz und Beispielbefehlen.",
+    "body0": "`rclone sync` gleicht den zweiten Pfad dem ersten an. Dateien nur im Ziel können gelöscht werden. Prüfen Sie daher jedes Mal Richtung und Vorschau des genauen Pfadpaars. Mit `--dry-run` meldet rclone vorgesehene Aktionen, ohne zu kopieren, zu ersetzen oder zu löschen.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14.webp\" alt=\"Vier rclone-Schritte: integriertes dosya-Backend oder S3-Ersatz wählen, beide Dateibäume festhalten, Synchronisierungsprobelauf prüfen und echten Befehl separat freigeben.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Richten Sie das in Ihrem rclone-Build verfügbare Backend ein. Sichern Sie beide Listen und prüfen Sie jede vorgesehene Löschung, bevor Sie <code>--dry-run</code> entfernen. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-sync-dry-run-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## rclone ohne Fork einrichten",
+    "body6": "Das dosya-Backend ist in aktuellen rclone-Versionen enthalten. Installieren Sie keinen dosya-spezifischen Fork. Starten Sie die normale Einrichtung:\n\n```sh\nrclone config\n```",
+    "body8": "Erstellen Sie einen API-Schlüssel mit den für die Richtung nötigen Berechtigungen. Ein Cloud-Ziel für Uploads und Löschungen erfordert **Vollzugriff** und die entsprechenden Workspace-Rollenberechtigungen. Eine Cloud-Quelle, die nur lokal heruntergeladen wird, kann **Nur lesbar** nutzen. Halten Sie den API-Schlüssel aus Terminalverlauf und weitergegebenen Protokollen heraus.",
+    "body10": "Wählen Sie einen neuen Remote. Nennen Sie ihn `dosya` und wählen Sie **dosya** aus der Backend-Liste. Geben Sie auf Nachfrage die gewünschte Workspace-ID und den API-Schlüssel ein. Prüfen Sie den nativen Remote vor der Spiegelung:\n\n```sh\nrclone lsf dosya:\n```",
+    "body12": "Fehlt **dosya** in der Backend-Liste, aktualisieren Sie rclone oder richten Sie das normale S3-Backend als Ersatz gemäß der [rclone-Dokumentation von dosya](https://dosya.dev/developer/rclone/) ein:\n\n```sh\nrclone config create dosya s3 \\\n  provider=Other \\\n  access_key_id=dos_your_access_key \\\n  secret_access_key=your_secret_access_key \\\n  endpoint=https://api.dosya.dev/s3 \\\n  region=us-east-1\n\nrclone lsf dosya:WORKSPACE_ID\n```",
+    "body14": "Die folgenden Befehle nutzen den nativen Pfad `dosya:/mirror-check`. Beim S3-Ersatz nutzen Sie `dosya:WORKSPACE_ID/mirror-check`, weil die Workspace-ID der Bucket ist.",
+    "body16": "## Schritte",
+    "body18": "1. Führen Sie `rclone config` aus. Wählen Sie das integrierte Backend **dosya** und prüfen Sie `rclone lsf dosya:`. Fehlt es, richten Sie den S3-Ersatz ein und listen Sie stattdessen `dosya:WORKSPACE_ID`.\n2. Erstellen Sie eine kleine bekannte lokale Quelle wie `./sample-source` und ein isoliertes Cloud-Ziel wie `dosya:/mirror-check`. Sichern Sie alles, was dort bereits liegt.\n3. Listen Sie lokale Quelle und Ziel `dosya:` rekursiv auf. Sichern Sie die Ausgabe:\n\n   ```sh\n   rclone lsf ./sample-source --recursive\n   rclone lsf dosya:/mirror-check --recursive\n   ```",
+    "body20": "4. Starten Sie die Vorschau mit ausführlichen Aktionszeilen:\n\n   ```sh\n   rclone sync ./sample-source dosya:/mirror-check --dry-run --progress -vv\n   ```",
+    "body22": "5. Prüfen Sie jeden zum Kopieren, Ersetzen oder Löschen markierten Pfad. **Skipped copy as --dry-run is set** bestätigt die Simulation. Soll eine Datei, die nur im Ziel liegt, erhalten bleiben, stoppen Sie. Nutzen Sie `rclone copy` oder verschieben Sie sie aus der Spiegelung.\n6. Wiederholen Sie die Vorschau nach Änderungen an Filtern, Quellinhalt, aktuellem Ordner oder Ziel. Führen Sie erst nach dieser zweiten Prüfung den echten Befehl aus, indem Sie `--dry-run` selbst entfernen:\n\n   ```sh\n   rclone sync ./sample-source dosya:/mirror-check --progress -vv\n   ```",
+    "body24": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"dosya-rclone-Integrationsseite mit integriertem dosya-Backend, Remote-Konfigurationsfeldern, S3-Ersatz und Beispielbefehlen.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Aktuelle rclone-Versionen enthalten das native Backend <code>dosya:</code>. Das S3-Gateway bleibt für ältere Builds verfügbar, die es nicht auflisten. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body26": "## Regeln für Löschen und Wiederherstellen",
+    "body28": "Bei leerer oder falscher Quelle kommt jeder Zieleintrag zur Löschung infrage. Filter bestimmen die Spiegelungsmenge neu. `--delete-excluded` erlaubt auch das Löschen ausgeschlossener Zielinhalte. rclone vermeidet nach Übertragungsfehlern normalerweise Ziellöschungen. `--ignore-errors` lockert diesen Schutz. Ergänzen Sie keines der Flags, um ungeklärte Vorschauaktionen zu umgehen.",
+    "body30": "Vertauschte Pfade ändern das Risiko. Dieser Befehl synchronisiert den Remote dosya mit einem lokalen Ordner und kann Dateien löschen, die nur lokal bestehen:\n\n```sh\nrclone sync dosya:/mirror-check ./sample-download --dry-run --progress -vv\n```",
+    "body32": "dosya kann Daten nicht wiederherstellen, die nur auf Ihrem Rechner gelöscht wurden. Halten Sie vor Freigabe dieser Richtung eine unabhängige lokale Sicherung bereit. Eine echte Synchronisierung zum nativen Ziel `dosya:` entfernt jedes zur Löschung bestimmte Element in zwei Schritten: zuerst in dosyas Papierkorb, danach endgültig, um Speicher freizugeben. Der Papierkorb kann vom Backend entfernte, nur im Ziel bestehende Elemente nicht zurückholen. Sichern Sie daher vor dem echten Befehl eine unabhängige Kopie.",
+    "body34": "Der Probelauf selbst lässt sich rückgängig machen, da er nichts schreibt. Der echte Befehl ist nicht transaktional. Übertragungen können vor einem späteren Fehler gelingen. Wiederholung nimmt frühere Änderungen nicht zurück.",
+    "body36": "## Echten Durchlauf prüfen",
+    "body38": "Erfassen Sie den Rückgabecode. Listen Sie das Ziel erneut auf und vergleichen Sie Bytes, ohne eine Seite zu ändern:\n\n```sh\necho $?\nrclone lsf dosya:/mirror-check --recursive\nrclone check ./sample-source dosya:/mirror-check --download\n```",
+    "body40": "Rückgabecode `0` bedeutet, dass keine verbleibenden Fehler gemeldet wurden. Er belegt keine Dateiübertragung. Bei anderen Rückgabecodes können bereits teilweise Änderungen erfolgt sein. Prüfen Sie die dosya-Ordner und die gesicherte Vorher-Liste vor einer Wiederholung. Löschungen des nativen Backends sind bereits endgültig aus dem Papierkorb entfernt.",
+    "body42": "## Erwartetes Ergebnis",
+    "body44": "Der Probelauf meldet die genaue einseitige Spiegelung und lässt beide Dateibäume unverändert. Nach einer später freigegebenen echten Synchronisierung entspricht das Ziel der Quelle, einschließlich beabsichtigter Löschung zusätzlicher Zieleinträge. `rclone check` findet keine Inhaltsunterschiede.",
+    "body46": "## Weitere Anleitungen",
+    "body48": "- [Mit rclone kopieren](/integrations/rclone)\n- [Mit rclone herunterladen](/integrations/rclone-download)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body34": {
+      "term": "Reversibility describes the source claim that this preview writes nothing; it is not rollback of a live command."
+    },
+    "body6": {
+      "term": "Backend means rclone storage implementation. The literal dosya product/backend identifier is unchanged; no new release validation is claimed."
+    },
+    "summary": {
+      "term": " The literal sync command and same synchronization context are preserved; this provenance or command-only passage does not invent another app feature."
+    },
+    "keyword2": {
+      "term": " Plan is the reader’s intended future action, not a billing Tarif."
+    },
+    "alt7": {
+      "term": " Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "alt8": {
+      "term": " Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body0": {
+      "term": " Match means comparing account identity, paths or content, not a search Treffer."
+    },
+    "body2": {
+      "term": " The separable German imperative richten Sie … ein or noun Einrichtung preserves the same external rclone configuration step, not a web Einrichten control. Save means securely retaining the full API key or recording command listings, not a Speichern form control."
+    },
+    "body8": {
+      "term": " Shared means diagnostic logs given to others, not provider shared drives or dosya Freigaben navigation."
+    },
+    "body10": {
+      "term": " Storage means the external rclone backend selection, not a dosya storage-quota counter. The same backend is selected. Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body12": {
+      "term": " The separable German imperative richten Sie … ein or noun Einrichtung preserves the same external rclone configuration step, not a web Einrichten control. Update describes refreshing source credentials or a row, not a software Update. Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body18": {
+      "term": " The separable German imperative richten Sie … ein or noun Einrichtung preserves the same external rclone configuration step, not a web Einrichten control. Save means securely retaining the full API key or recording command listings, not a Speichern form control. Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body24": {
+      "term": " Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body28": {
+      "term": " Plan is the reader’s intended future action, not a billing Tarif."
+    },
+    "body30": {
+      "term": " The stated operation is deletion by sync or removing a CLI flag. German löschen or entfernen retains that operation, not detaching a workspace object. Match means comparing account identity, paths or content, not a search Treffer."
+    },
+    "body40": {
+      "term": " Leave means retaining the stated files, logs or successful work, not leaving a Workspace."
+    },
+    "body44": {
+      "term": " Plan is the reader’s intended future action, not a billing Tarif."
+    }
+  }
+}

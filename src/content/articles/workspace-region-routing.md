@@ -2,13 +2,13 @@
 {
   "articleId": "hc-workspace-region-routing",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Understand workspace storage region and routing",
   "summary": "Confirm the workspace location chosen at creation, understand regional placement and routing, and migrate data safely when another location is needed.",
   "category": "workspaces",
   "articleSlug": "region-and-routing",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-10-23",
   "verification": "Verified locally on 2026-10-14 against apps/web/src/pages/create-workspace.tsx and settings.tsx, apps/api/src/pages/api/regions.ts, workspaces/index.ts, workspaces/[id]/index.ts, lib/workspace/region.ts, lib/workspace-do/location.ts, and their tests. No production request was made.",
   "related": [
     "hc-create-workspace-region",
@@ -42,7 +42,7 @@ The catalog currently contains 46 city choices across North America, South Ameri
 2. Open **Settings → Workspace info** and read the read-only **Location** row. It displays the city label and, when different, its stored region code in parentheses.
 3. Compare that value with the region recorded in your organization's data-location decision. Do not infer storage location from latency, IP geolocation or an integration's endpoint string.
 4. If the current location is acceptable, leave it unchanged; there is no location Save control.
-5. When a different location is required, open **Create new workspace**, choose the destination **Location**, and optionally set a storage limit that fits the unallocated account capacity.
+5. When a different location is required, open **Create workspace**, choose the destination **Location**, and optionally set a storage limit that fits the unallocated account capacity.
 6. Copy or upload a controlled sample into the new workspace. Verify its file name, exact byte size, content and selected destination workspace before moving the full data set.
 7. Under **Destination access**, re-create membership, API credentials, share links, file requests and automation targets as needed. Those workspace-bound records do not become destination resources merely because file bytes were copied.
 8. Keep the source until file counts and bytes have been reconciled and recipients or integrations use the new links. Deleting the source workspace permanently removes its remaining files, versions, Trash, shares and members.

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-download-verify-file",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Verify a downloaded file by name and size",
   "summary": "Compare the downloaded file with Dosya File details by name and displayed size, then open the local copy to confirm the intended item arrived.",
   "category": "uploading",
   "articleSlug": "download-verify-file",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-15; production behavior was not exercised for this revision. Verified against: apps/web/src/components/file-detail-panel.tsx; apps/web/src/components/file-viewer.tsx; apps/web/src/pages/files.tsx; apps/api/src/pages/api/files/[id]/download.ts.",
+  "verification": "Source-reviewed locally on 2026-10-15; production behavior was not exercised for this revision. Verified against: apps/web/src/components/file-detail-panel.tsx; apps/web/src/components/file-viewer.tsx; apps/web/src/pages/files.tsx; apps/api/src/pages/api/files/[id]/download.ts. Narrow source check on 2026-10-23: Verified apps/web/src/pages/files.tsx handleDownload, apps/web/src/components/file-detail-panel.tsx and apps/web/src/components/file-viewer.tsx Download links omit the personal file token; apps/api/src/pages/api/files/[id]/download.ts requires ut for the file’s own full_lock but resolves ancestor-folder grants by viewer identity. Original full-article review date retained; no production download.",
   "related": [
     "hc-download-files",
     "hc-verify-downloaded-archive"
@@ -22,7 +22,6 @@
   ]
 }
 ---
-
 A single-file **Download** opens `/api/files/:id/download`, which checks membership, Files access, the `download_files` permission, confinement, hidden state, and locks. An accepted request redirects to a signed object URL that lasts 300 seconds. Downloading does not alter the Dosya item.
 
 Dosya's **File details** panel shows the stored name and a human-readable size. Use those values to identify the browser result; Dosya does not display or attach a checksum for this manual comparison.
@@ -44,7 +43,7 @@ Dosya's **File details** panel shows the stored name and a human-readable size. 
 
 The local file represents the selected Dosya item: its original name is recognizable, its size agrees with File details after unit rounding, and a trusted application can read it. The source remains in its workspace.
 
-A locally appended name such as `report (1).pdf` normally means the browser avoided overwriting an existing local file; verify the size and content rather than assuming a Dosya rename. **This file is view-only and cannot be downloaded** requires a different item or a lock change by an authorized member. For **This file is locked. Enter the lock password to access it**, unlock the current file in Dosya and start a new download from that view.
+A locally appended name such as `report (1).pdf` normally means the browser avoided overwriting an existing local file; verify the size and content rather than assuming a Dosya rename. **This file is view-only and cannot be downloaded** requires a different item or a lock change by an authorized member. For **This file is locked. Enter the lock password to access it**, the direct API requires the issued personal file-unlock token on the download request. The current Files menu, details Download button and viewer header Download do not send that token, so unlocking the preview and clicking those controls again is not sufficient. Use a client that sends the valid token, or ask a permitted manager to remove the file’s lock only if normal download access is intended. Password-protected ancestor folders use a separate personal grant resolved by your account.
 
 ## Related guides
 

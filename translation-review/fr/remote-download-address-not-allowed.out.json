@@ -1,0 +1,40 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Comprenez l’erreur « Adresse non autorisée » du téléchargement à distance",
+    "summary": "Remplacez l’adresse locale, privée, non HTTPS ou redirigée bloquée par une URL HTTPS publique de fichier, puis vérifiez que dosya accepte la nouvelle tâche de téléchargement.",
+    "verification": "Revue locale le 2026-10-14 du guide « Comprenez l’erreur Adresse non autorisée du téléchargement à distance » face à l’implémentation publiée : `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. L’interface de production reste routée par `{keep00004}` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit.",
+    "keyword0": "téléchargement à distance adresse non autorisée",
+    "keyword1": "détails des erreurs de téléchargement à distance",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration stockage cloud",
+    "alt7": "Processus en quatre étapes : inspectez l’URL refusée et ses redirections, notez le protocole, l’hôte, le port et l’adresse finale. Écartez les destinations locales et privées : HTTPS public et port 443 requis. Envoyez une seule fois l’URL publique du fichier avec Fetch file et attendez la notification. Exigez Download started comme confirmation et repérez la nouvelle ligne Queued correspondante.",
+    "alt8": "Vue d’ensemble de Remote Downloads dans dosya, pour comprendre l’erreur d’adresse non autorisée du téléchargement à distance.",
+    "body0": "dosya n’accepte que des sources HTTPS publiques pour les téléchargements côté serveur. La protection refuse les adresses à risque avant de créer une tâche. Le refus apparaît donc dans la notification {keep00039} avec **This address isn’t allowed**, sans tâche en erreur dans le tableau.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Ce processus explique le refus d’une adresse de téléchargement à distance. Inspectez l’URL refusée et ses redirections, puis notez le protocole, l’hôte, le port et l’adresse finale. Écartez les destinations locales et privées : HTTPS public et port 443 requis. Envoyez une seule fois l’URL publique du fichier avec Récupérer le fichier et attendez la notification. Exigez Téléchargement lancé comme confirmation et repérez la nouvelle ligne Queued correspondante. {keep00024}Agrandir la capture d’écran{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Avant de commencer",
+    "body6": "Ouvrez **Intégrations → Téléchargement à distance** dans l’espace de travail voulu. Vous devez en être membre et votre rôle doit autoriser l’ajout de fichiers. Obtenez une URL source dont le propriétaire autorise la récupération par le serveur dosya.",
+    "body8": "La protection refuse les protocoles autres que HTTPS, les ports explicites autres que {keep00005} et les hôtes {keep00006}, {keep00007} ou {keep00008}. En IPv4, elle bloque le bouclage, les adresses privées, la liaison locale, le NAT opérateur, l’origine de dosya et la plage multicast/réservée {keep00009}. En IPv6, elle bloque {keep00010}, {keep00011}, {keep00012}, {keep00013}, ainsi que les formes IPv4 mappées ou compatibles contenant une IPv4 bloquée. Les réponses DNS sont aussi contrôlées, de même que chaque redirection. Cinq redirections sont autorisées.",
+    "body10": "## Étapes",
+    "body12": "1. Copiez l’adresse refusée dans une note privée. Repérez le protocole, le nom d’hôte, le port éventuel et la destination des redirections sans exposer les jetons inclus.\n2. Remplacez {keep00014} par une véritable URL de téléchargement {keep00015} fournie par le service. Modifier le texte ne suffit pas si cette URL HTTPS se résout toujours vers une adresse bloquée.\n3. Retirez tout port autre que 443. Évitez les noms de machines locales, adresses de routeurs, points d’accès cloud privés et URL redirigées vers un réseau interne.\n4. Testez la nouvelle URL dans une fenêtre privée. Elle doit renvoyer un fichier public sans VPN, DNS local, cookies ni connexion interactive.\n5. Collez-la dans le champ de Téléchargement à distance, gardez la destination voulue et cliquez une fois sur {keep00040}.\n6. Exigez la notification {keep00041} et une nouvelle ligne {keep00042}. Si le refus persiste, inspectez chaque redirection au lieu de renvoyer l’URL d’origine en boucle.",
+    "body14": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Vue d’ensemble de Remote Downloads dans dosya, pour comprendre l’erreur d’adresse non autorisée du téléchargement à distance. {keep00033}Agrandir la capture d’écran{keep00034}.{keep00035}{keep00036}",
+    "body16": "## Résultat attendu",
+    "body18": "dosya accepte la source HTTPS publique et crée une tâche en attente. Vous pouvez fermer le navigateur après la notification de réussite : le transfert s’exécute sur les serveurs dosya.",
+    "body20": "Un échec de résolution DNS affiche **Couldn’t reach that URL**. Une URL publique redirigée vers une destination privée reste refusée comme adresse à risque. L’essai bloqué ne prend ni une des trois places de tâche active ni une place du quota de 20 tâches par jour glissant : aucune tâche n’a été insérée.",
+    "body22": "## Guides associés",
+    "body24": "- [Résolvez les problèmes de téléchargement à distance]({keep00037})\n- [Lancez un téléchargement à distance]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Receipt est une confirmation de lancement et match désigne la ligne correspondante, pas un reçu de facturation ni une occurrence de recherche."
+    },
+    "body2": {
+      "term": "Receipt et match désignent la confirmation de lancement et la ligne correspondante, pas un reçu de facturation ni une occurrence de recherche."
+    },
+    "body20": {
+      "term": "Daily allowance est ici le quota glissant de tâches de téléchargement à distance, pas le quota mensuel d’importation.",
+      "free": "Le message réseau API est directement affiché par apiErrorMessage et reste en anglais, avec la typographie de la source."
+    }
+  }
+}

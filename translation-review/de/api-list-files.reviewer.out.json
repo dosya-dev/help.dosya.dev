@@ -1,0 +1,60 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Ordner und Dateien über die REST-API auflisten",
+    "summary": "Rufen Sie GET /api/files mit Lesezugriff auf. Blättern Sie durch einen Workspace oder Ordner und unterscheiden Sie Zugriffs-, Sperr-, Sichtbarkeits- und Berechtigungsfehler.",
+    "verification": "Am 2026-10-14 quellengeprüft. Abfrageparameter, Seitengrenzen, Antwortfelder, Sortierung, Workspace-/Ordnergrenzen, verborgene und gesperrte Ordner, Rollen und REST-Berechtigungen anhand von apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts geprüft. Nur Repository-Belege, keine Produktionsanfrage. Beispielkorrektur am 2026-10-22: DOSYA_WORKSPACE_ID für das Python-Seitenbeispiel exportiert. Übergabe in isolierter lokaler Shell ohne API-Anfragen geprüft.",
+    "keyword0": "GET /api/files aufrufen",
+    "keyword1": "Dateien im Cloud-Speicher per API auflisten",
+    "keyword2": "REST-API-Dateiliste",
+    "keyword3": "API-Dateiseiten",
+    "keyword4": "folder_id verwenden",
+    "alt8": "REST-Dateiliste: von Workspace-ID und lesendem API-Schlüssel über seitenweise Metadaten zur Prüfung der Zugriffsgrenzen.",
+    "alt9": "dosya-API-Schlüsselberechtigung Nur lesbar zum Auflisten von Ordner- und Dateimetadaten über REST.",
+    "body0": "Listen Sie mit `GET https://api.dosya.dev/api/files` sichtbare Ordner und Dateien an einer Stelle im Workspace auf. Die Antwort enthält Metadaten, Pfadnavigation, Berechtigungen und Dateiseiten. Sie liefert keine Dateibytes und erstellt keinen Freigabelink.",
+    "body2": "## Zugangsdaten und Zugriff",
+    "body4": "Erstellen Sie einen API-Schlüssel mit **Nur lesbar** oder **Vollzugriff** und unter **Protokolle** erlaubter **REST API**. Binden Sie den gewünschten Workspace, wenn andere nicht auflistbar sein sollen. Gewöhnliche API-Schlüssel mit Ordneranker werden über REST abgelehnt. Nutzen Sie hier eine Workspace-Bindung ohne Ordneranker.",
+    "body6": "Für den API-Schlüssel gelten höchstens die Zugriffsberechtigungen des Kontos, mit dem er erstellt wurde. Das Konto muss weiterhin Mitglied im Workspace sein. Die Rolle muss `access_files` erlauben. Ordnerbeschränkungen, Regeln für verborgene Ordner, vollständige Sperren und die Mitgliedschaft gelten vor der Ausgabe.",
+    "body8": "Ein API-Schlüssel mit **Nur Upload** kann diesen GET-Endpunkt nicht aufrufen. Die Ablehnung nennt genau die Aktion: `This credential's scope is 'upload' and cannot perform GET /api/files`.",
+    "body10": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" alt=\"REST-Dateiliste: von Workspace-ID und lesendem API-Schlüssel über seitenweise Metadaten zur Prüfung der Zugriffsgrenzen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Listen Sie einen bekannten Workspace-Stammordner auf, folgen Sie den Seiten und prüfen Sie, dass gesperrte oder verborgene Inhalte nicht ausgegeben werden. <a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "## Schritte",
+    "body14": "Hinterlegen Sie das Geheimnis vertraulich. Nutzen Sie eine von `GET /api/workspaces` gelieferte Workspace-ID:\n\n```bash\nread -r -s -p 'API key: ' DOSYA_API_KEY\nprintf '\\n'\nexport DOSYA_API_KEY\nexport DOSYA_WORKSPACE_ID='ws_REPLACE_ME'\n\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'per_page=100' \\\n  --data-urlencode 'sort=name' \\\n  --data-urlencode 'dir=asc' \\\n  -o files-page-1.json\n\npython3 -m json.tool files-page-1.json\n```",
+    "body16": "`workspace_id` ist Pflicht. Ohne diesen Wert kommt `workspace_id is required`. Ohne `folder_id` beginnt die Route am Workspace-Stammordner. Bei einem ordnerbeschränkten Konto beginnt sie am zugewiesenen Stammordner des Mitglieds.",
+    "body18": "Die erfolgreiche JSON-Antwort enthält:",
+    "body20": "- `folders`: Metadaten direkter Unterordner an der aktuellen Stelle.\n- `files`: aktuelle Dateimetadatenseite mit IDs für weitere Dateirouten.\n- `breadcrumbs`: Ordnernamen vom Stamm zum aktuellen Unterordner.\n- `workspace_id` und die aufgelöste `folder_id`.\n- `can_lock`, `can_hide` und `folder_view_only` für aktuelle Rolle und Ordnerzustand.\n- `pagination.page`, `per_page`, `total_files` und `total_pages`.",
+    "body22": "Ordner und Dateien stehen in getrennten Arrays. `total_files` und `total_pages` beschreiben die Dateiseite, nicht die Zahl der Unterordner.",
+    "body24": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"dosya-API-Schlüsselberechtigung Nur lesbar zum Auflisten von Ordner- und Dateimetadaten über REST.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>**Nur lesbar** reicht zum Auflisten aus. Dieselben Zugangsdaten können keine Inhalte hochladen, verschieben, freigeben oder löschen. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body26": "## Unterordner auflisten oder nach Namen filtern",
+    "body28": "Geben Sie eine bekannte Ordner-ID an, um dessen direkte Inhalte aufzulisten:\n\n```bash\nDOSYA_FOLDER_ID='fld_REPLACE_ME'\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode \"folder_id=$DOSYA_FOLDER_ID\" \\\n  --data-urlencode 'q=invoice' \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'per_page=100'\n```",
+    "body30": "`q` wird an den Rändern gekürzt und ohne Groß-/Kleinschreibung mit Namen verglichen. Platzhalterzeichen gelten als Suchtext, nicht als rohe SQL-Muster. Nennt ein beschränktes Mitglied ausdrücklich einen Ordner außerhalb seines Teilbaums, kommt HTTP 403 mit `This folder is outside the folder you're confined to`.",
+    "body32": "Sortierschlüssel: `name`, `size`, `created`, `modified`, `taken`, `type`, `extension`, `version`, `uploader`, `region`, `origin`, `shares` und `comments`. Nutzen Sie einen Sortierschlüssel mit `dir=asc` oder `dir=desc`. Auch `newest`, `oldest`, `largest` und `smallest` sind erlaubt. Unbekannte Eingaben liefern neueste Einträge zuerst.",
+    "body34": "## Alle Dateiseiten abrufen",
+    "body36": "Standard sind 100 Einträge je Seite. `per_page` wird auf **10–500** begrenzt. `page` beginnt bei 1. Fahren Sie fort, bis die gelieferte Seite `pagination.total_pages` erreicht:\n\n```python\nimport json, os, urllib.parse, urllib.request\n\nbase = 'https://api.dosya.dev/api/files'\nworkspace = os.environ['DOSYA_WORKSPACE_ID']\nkey = os.environ['DOSYA_API_KEY']\npage = 1\n\nwhile True:\n    query = urllib.parse.urlencode({\n        'workspace_id': workspace,\n        'page': page,\n        'per_page': 500,\n        'sort': 'name',\n        'dir': 'asc',\n    })\n    req = urllib.request.Request(base + '?' + query,\n        headers={'Authorization': 'Bearer ' + key})\n    with urllib.request.urlopen(req) as response:\n        body = json.load(response)\n    for item in body['files']:\n        print(item['id'], item['name'], item['size_bytes'])\n    if page >= body['pagination']['total_pages']:\n        break\n    page += 1\n```",
+    "body38": "Dateien können sich zwischen Versatzseiten ändern. Vermeiden Sie für einen stabilen Export gleichzeitiges Umbenennen, Hochladen und Löschen. Entfernen Sie doppelte Einträge anhand der Datei-ID.",
+    "body40": "## Zugriffs- und Sperrantworten verstehen",
+    "body42": "| Antwort | Bedeutung und nächster Schritt |\n| --- | --- |\n| **401**, `Not authenticated` oder Ungültigkeitsmeldung | Vollständiges Bearer-Token wiederherstellen. Gültigkeit und Widerruf prüfen. |\n| **403**, `This API key is not permitted to use the api surface` | API-Schlüssel mit erlaubter REST API erstellen. |\n| **403**, `Not a member of this workspace` | Workspace-ID prüfen und Mitgliedschaft wiederherstellen. Ein API-Schlüssel verleiht keine Mitgliedschaft. |\n| **403**, `You don't have access to the files page` | Der Rolle fehlt `access_files`. Einen Workspace-Admin um Anpassung bitten. |\n| **403** mit `error: \"folder_locked\"` und `lock_mode: \"full_lock\"` | Ordner berechtigt entsperren und dessen aktuelles `ut`-Token senden, wenn die Integration gesperrte Ordner unterstützt. |\n| **404**, `Folder not found` | Ordner für diesen Anfragenden nicht vorhanden, auch bei verborgenem Ordner oder verborgenem übergeordnetem Ordner. Daraus keine verborgenen Inhalte ableiten. |",
+    "body44": "Verborgene Dateien und Ordner fehlen in normalen Ergebnissen, sofern keine Berechtigung zur Verwaltung verborgener Inhalte besteht. Ein `view_only`-Ordner ist weiterhin auflistbar. `folder_view_only: true` lässt Clients Downloadaktionen ausblenden.",
+    "body46": "## Erwartetes Ergebnis",
+    "body48": "Jede Anfrage liefert HTTP 200 nur mit Ordnern und Dateien, die das erstellende Konto an dieser Stelle sehen darf. Das Durchblättern bis `pagination.total_pages` liefert alle zugänglichen Dateien, ohne Bytes herunterzuladen oder den Workspace zu ändern.",
+    "body50": "## Weitere Anleitungen",
+    "body52": "- [Mit der REST API starten](/developers/rest-api-quickstart)\n- [API-Schlüssel mit Lesezugriff wählen](/developers/api-key-scopes)\n- [API-Fehler und Seiten behandeln](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword4": {
+      "term": "folder_id is an immutable query identifier in a search keyword, not a visible Ordner control."
+    },
+    "body0": {
+      "term": "This is the current position in the workspace folder tree, not a physical storage region or session geography."
+    },
+    "body4": {
+      "term": "Hier refers to the file-list endpoint introduced by its exact route. No endpoint or operation is changed."
+    },
+    "body20": {
+      "term": "This is the current position in the workspace folder tree, not a physical storage region or session geography."
+    },
+    "body48": {
+      "term": "This identifies the account that created the API key, not the workspace Inhaber role. No credential can add membership or permissions. This is the current position in the workspace folder tree, not a physical storage region or session geography. The credential is the specific API key or its creating account in this whole-file-list context. The statement preserves the same access intersection and does not substitute a browser session."
+    }
+  }
+}

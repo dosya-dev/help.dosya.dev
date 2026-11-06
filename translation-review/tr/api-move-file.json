@@ -1,0 +1,433 @@
+{
+  "batch": {
+    "target": "tr",
+    "mode": "help",
+    "screen": "Complete help article flow: Move a file through the REST API safely. Move a file atomically with the REST API, handle scope, lock, and name conflicts, then verify its stable ID and parent with route-specific reads.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Move a file through the REST API safely",
+        "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Move a file through the REST API safely. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Move a file atomically with the REST API, handle scope, lock, and name conflicts, then verify its stable ID and parent with route-specific reads.",
+        "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Move a file through the REST API safely. Preserve every limit, condition, permission and consequence.",
+        "max": 174
+      },
+      {
+        "key": "verification",
+        "source": "Reviewed locally on 2026-10-15 against {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, and {keep00005}. Production was not changed or exercised.",
+        "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 354
+      },
+      {
+        "key": "keyword0",
+        "source": "api move file",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Move a file through the REST API safely.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "REST API mutation safeguards",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Move a file through the REST API safely.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "Dosya help",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Move a file through the REST API safely.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "cloud storage API",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Move a file through the REST API safely.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Four workflow panels show recording the file and destination IDs, building the move body, interpreting the 200 or refusal, and verifying the returned parent.",
+        "context": "HELP MODE: Screenshot alternative text for Move a file through the REST API safely. Describe the shown English screen in Turkish; do not claim its controls are localized.",
+        "max": 189
+      },
+      {
+        "key": "alt8",
+        "source": "Dosya developer overview with API and SDK entry points for move a file through the rest api safely.",
+        "context": "HELP MODE: Screenshot alternative text for Move a file through the REST API safely. Describe the shown English screen in Turkish; do not claim its controls are localized.",
+        "max": 119
+      },
+      {
+        "key": "body0",
+        "source": "{keep00006} changes a file’s parent without changing its ID or versions. Send {keep00007} as a destination folder ID, or {keep00008} for the workspace root. Add {keep00009} only when the same atomic request should also rename the file.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 287
+      },
+      {
+        "key": "body2",
+        "source": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}The diagram covers recording the file and destination IDs, building the move body, interpreting the 200 or refusal, and verifying the same file ID under its returned parent. {keep00035}Open full-size screenshot{keep00036}.{keep00037}{keep00038}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1488
+      },
+      {
+        "key": "body4",
+        "source": "## Before you start",
+        "context": "HELP MODE: Section heading in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body6",
+        "source": "- Use a full-access REST API key; read-only and upload-only keys cannot move files.\n- Your workspace role must include {keep00010}. A request that also supplies {keep00011} requires {keep00012}.\n- Record the file ID, its current folder, and the destination folder. Pick a disposable file when testing automation.\n- The destination must belong to the same workspace and must be visible to the caller.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 480
+      },
+      {
+        "key": "body8",
+        "source": "## Steps",
+        "context": "HELP MODE: Section heading in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body10",
+        "source": "1. Read the file and destination first. Record the file ID, current parent, and exact destination ID before sending the mutation.\n2. Prepare JSON with the destination: {keep00013}. Use {keep00014} for root, or add {keep00015} for a combined move and rename.\n3. Send {keep00016} with {keep00017} and {keep00018}. Do not retry blindly after a lost response.\n4. Require HTTP 200 and read {keep00019}. A 400 can mean the file is already in that folder, 403 covers permission or lock refusal, 404 hides an unavailable resource, and 409 reports a same-folder name conflict.\n5. Send {keep00020} and confirm the same ID reports the intended {keep00021} and optional new name. Carry {keep00022} when the mutation returned one, but treat it only as ordering for D1-backed reads; file content metadata can come from the workspace repository.\n6. List both the former and destination parents if downstream work depends on membership. Continue only when the old parent omits the ID and the destination contains it.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1376
+      },
+      {
+        "key": "body12",
+        "source": "{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}The developer overview supplies the API and SDK entry points referenced by “Move a file through the REST API safely”. {keep00044}Open full-size screenshot{keep00045}.{keep00046}{keep00047}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 686
+      },
+      {
+        "key": "body14",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body16",
+        "source": "The API returns 200 with {keep00023}; a route-specific metadata read shows the original file ID under the chosen parent. A combined rename exposes the supplied name in that verified result.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 226
+      },
+      {
+        "key": "body18",
+        "source": "## Troubleshooting",
+        "context": "HELP MODE: Section heading in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body20",
+        "source": "**The request returns 409.** Choose a different {keep00024}, or resolve the existing item in the destination before retrying.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 144
+      },
+      {
+        "key": "body22",
+        "source": "**The request returns 403.** Check {keep00025}, add {keep00026} for a combined rename, and inspect lock state. Changing API-key scope does not bypass a workspace role or lock.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 218
+      },
+      {
+        "key": "body24",
+        "source": "**The response was lost.** Read the file before sending another mutation. The move route has no idempotency key; a verified destination means the first request already committed.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 214
+      },
+      {
+        "key": "body26",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body28",
+        "source": "- [Use folder operations]({keep00048})\n- [REST API quickstart]({keep00049})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Move a file through the REST API safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 142
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-api-move-file",
+      "locale": "en",
+      "revision": 5,
+      "title": "Move a file through the REST API safely",
+      "summary": "Move a file atomically with the REST API, handle scope, lock, and name conflicts, then verify its stable ID and parent with route-specific reads.",
+      "category": "developers",
+      "articleSlug": "api-move-file",
+      "status": "published",
+      "lastReviewed": "2026-10-15",
+      "verification": "Reviewed locally on 2026-10-15 against apps/api/src/pages/api/files/[id]/move.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/files/index.ts, apps/api/src/lib/repo/resolve.ts, apps/api/src/lib/db.ts, and apps/api/src/middleware.ts. Production was not changed or exercised.",
+      "related": [
+        "hc-api-folder-operations",
+        "hc-rest-api-connect"
+      ],
+      "keywords": [
+        "api move file",
+        "REST API mutation safeguards",
+        "Dosya help",
+        "cloud storage API"
+      ]
+    },
+    "body": "`PUT /api/files/:id/move` changes a file’s parent without changing its ID or versions. Send `folder_id` as a destination folder ID, or `null` for the workspace root. Add `name` only when the same atomic request should also rename the file.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" alt=\"Four workflow panels show recording the file and destination IDs, building the move body, interpreting the 200 or refusal, and verifying the returned parent.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>The diagram covers recording the file and destination IDs, building the move body, interpreting the 200 or refusal, and verifying the same file ID under its returned parent. <a class=\"workflow-map-full\" href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Before you start\n\n- Use a full-access REST API key; read-only and upload-only keys cannot move files.\n- Your workspace role must include `upload_files`. A request that also supplies `name` requires `rename_files`.\n- Record the file ID, its current folder, and the destination folder. Pick a disposable file when testing automation.\n- The destination must belong to the same workspace and must be visible to the caller.\n\n## Steps\n\n1. Read the file and destination first. Record the file ID, current parent, and exact destination ID before sending the mutation.\n2. Prepare JSON with the destination: `{\"folder_id\":\"folder_destination\"}`. Use `{\"folder_id\":null}` for root, or add `\"name\":\"renamed.pdf\"` for a combined move and rename.\n3. Send `PUT /api/files/file_id/move` with `Authorization: Bearer $DOSYA_API_KEY` and `Content-Type: application/json`. Do not retry blindly after a lost response.\n4. Require HTTP 200 and read `{ \"ok\": true, \"name\": \"…\" }`. A 400 can mean the file is already in that folder, 403 covers permission or lock refusal, 404 hides an unavailable resource, and 409 reports a same-folder name conflict.\n5. Send `GET /api/files/file_id` and confirm the same ID reports the intended `folder_id` and optional new name. Carry `X-D1-Bookmark` when the mutation returned one, but treat it only as ordering for D1-backed reads; file content metadata can come from the workspace repository.\n6. List both the former and destination parents if downstream work depends on membership. Continue only when the old parent omits the ID and the destination contains it.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Dosya developer overview with API and SDK entry points for move a file through the rest api safely.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>The developer overview supplies the API and SDK entry points referenced by “Move a file through the REST API safely”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Expected result\n\nThe API returns 200 with `ok: true`; a route-specific metadata read shows the original file ID under the chosen parent. A combined rename exposes the supplied name in that verified result.\n\n## Troubleshooting\n\n**The request returns 409.** Choose a different `name`, or resolve the existing item in the destination before retrying.\n\n**The request returns 403.** Check `upload_files`, add `rename_files` for a combined rename, and inspect lock state. Changing API-key scope does not bypass a workspace role or lock.\n\n**The response was lost.** Read the file before sending another mutation. The move route has no idempotency key; a verified destination means the first request already committed.\n\n## Related guides\n\n- [Use folder operations](/developers/api-folder-operations)\n- [REST API quickstart](/developers/rest-api-quickstart)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}\n\n{text_body24}\n\n{text_body26}\n\n{text_body28}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/api/src/pages/api/files/[id]/move.ts",
+        "sourceValue": "apps/api/src/pages/api/files/[id]/move.ts",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/api/src/pages/api/files/[id]/index.ts",
+        "sourceValue": "apps/api/src/pages/api/files/[id]/index.ts",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/api/src/pages/api/files/index.ts",
+        "sourceValue": "apps/api/src/pages/api/files/index.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/api/src/lib/repo/resolve.ts",
+        "sourceValue": "apps/api/src/lib/repo/resolve.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "apps/api/src/lib/db.ts",
+        "sourceValue": "apps/api/src/lib/db.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "apps/api/src/middleware.ts",
+        "sourceValue": "apps/api/src/middleware.ts",
+        "kind": "source file path"
+      },
+      "keep00006": {
+        "value": "`PUT /api/files/:id/move`",
+        "sourceValue": "`PUT /api/files/:id/move`",
+        "kind": "inline code"
+      },
+      "keep00007": {
+        "value": "`folder_id`",
+        "sourceValue": "`folder_id`",
+        "kind": "inline code"
+      },
+      "keep00008": {
+        "value": "`null`",
+        "sourceValue": "`null`",
+        "kind": "inline code"
+      },
+      "keep00009": {
+        "value": "`name`",
+        "sourceValue": "`name`",
+        "kind": "inline code"
+      },
+      "keep00010": {
+        "value": "`upload_files`",
+        "sourceValue": "`upload_files`",
+        "kind": "inline code"
+      },
+      "keep00011": {
+        "value": "`name`",
+        "sourceValue": "`name`",
+        "kind": "inline code"
+      },
+      "keep00012": {
+        "value": "`rename_files`",
+        "sourceValue": "`rename_files`",
+        "kind": "inline code"
+      },
+      "keep00013": {
+        "value": "`{\"folder_id\":\"folder_destination\"}`",
+        "sourceValue": "`{\"folder_id\":\"folder_destination\"}`",
+        "kind": "inline code"
+      },
+      "keep00014": {
+        "value": "`{\"folder_id\":null}`",
+        "sourceValue": "`{\"folder_id\":null}`",
+        "kind": "inline code"
+      },
+      "keep00015": {
+        "value": "`\"name\":\"renamed.pdf\"`",
+        "sourceValue": "`\"name\":\"renamed.pdf\"`",
+        "kind": "inline code"
+      },
+      "keep00016": {
+        "value": "`PUT /api/files/file_id/move`",
+        "sourceValue": "`PUT /api/files/file_id/move`",
+        "kind": "inline code"
+      },
+      "keep00017": {
+        "value": "`Authorization: Bearer $DOSYA_API_KEY`",
+        "sourceValue": "`Authorization: Bearer $DOSYA_API_KEY`",
+        "kind": "inline code"
+      },
+      "keep00018": {
+        "value": "`Content-Type: application/json`",
+        "sourceValue": "`Content-Type: application/json`",
+        "kind": "inline code"
+      },
+      "keep00019": {
+        "value": "`{ \"ok\": true, \"name\": \"…\" }`",
+        "sourceValue": "`{ \"ok\": true, \"name\": \"…\" }`",
+        "kind": "inline code"
+      },
+      "keep00020": {
+        "value": "`GET /api/files/file_id`",
+        "sourceValue": "`GET /api/files/file_id`",
+        "kind": "inline code"
+      },
+      "keep00021": {
+        "value": "`folder_id`",
+        "sourceValue": "`folder_id`",
+        "kind": "inline code"
+      },
+      "keep00022": {
+        "value": "`X-D1-Bookmark`",
+        "sourceValue": "`X-D1-Bookmark`",
+        "kind": "inline code"
+      },
+      "keep00023": {
+        "value": "`ok: true`",
+        "sourceValue": "`ok: true`",
+        "kind": "inline code"
+      },
+      "keep00024": {
+        "value": "`name`",
+        "sourceValue": "`name`",
+        "kind": "inline code"
+      },
+      "keep00025": {
+        "value": "`upload_files`",
+        "sourceValue": "`upload_files`",
+        "kind": "inline code"
+      },
+      "keep00026": {
+        "value": "`rename_files`",
+        "sourceValue": "`rename_files`",
+        "kind": "inline code"
+      },
+      "keep00027": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00028": {
+        "value": "<a class=\"workflow-map-link\" href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-link\" href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00029": {
+        "value": "<picture class=\"workflow-map\">",
+        "sourceValue": "<picture class=\"workflow-map\">",
+        "kind": "HTML tag"
+      },
+      "keep00030": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00031": {
+        "value": "<img src=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" alt=\"Four workflow panels show recording the file and destination IDs, building the move body, interpreting the 200 or refusal, and verifying the returned parent.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00032": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00033": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00034": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00035": {
+        "value": "<a class=\"workflow-map-full\" href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-full\" href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-move-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-move-file-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00036": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00037": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00038": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00039": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00040": {
+        "value": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00041": {
+        "value": "<img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"{text_alt8}\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Dosya developer overview with API and SDK entry points for move a file through the rest api safely.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00042": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00043": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00044": {
+        "value": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00045": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00046": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00047": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00048": {
+        "value": "/developers/api-folder-operations",
+        "sourceValue": "/developers/api-folder-operations",
+        "kind": "link destination"
+      },
+      "keep00049": {
+        "value": "/developers/rest-api-quickstart",
+        "sourceValue": "/developers/rest-api-quickstart",
+        "kind": "link destination"
+      }
+    },
+    "sourceHash": "1d8ce1789748e20f356d4711bd1da0c897ba89f2bf61225ae28b8aabdc882882",
+    "translationDate": "2026-10-22"
+  }
+}

@@ -1,0 +1,2 @@
+# Independent review
+Reviewer /root/pt_br_task12_review, freshcontext/read-only. Ready subject to fullsuite. NoCritical/Important/Minor; declinedtojudge:[]. Exact3fieldreference/samecaller/surface/provenance/keypresence/fullplainENBR enforced; completeparentENequality/case/budgets/atomicguards retained. Independentfocused7passed27skipped, syntax/scopeddiffchecks0. Fullsuitestillstartupatreviewtime.

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-mobile-backup-charging",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Keep backup running while charging",
   "summary": "Use Only while charging for automatic backup, know what a manual run bypasses, and understand the five-minute hold after power is disconnected.",
   "category": "files",
   "articleSlug": "mobile-backup-charging",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/backup-settings.tsx, apps/mobile/src/backup/policy.ts, apps/mobile/src/backup/orchestrator.ts, and apps/mobile/app/(tabs)/backup.tsx. Production behavior was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/backup-settings.tsx, apps/mobile/src/backup/policy.ts, apps/mobile/src/backup/orchestrator.ts, and apps/mobile/app/(tabs)/backup.tsx. Production behavior was not exercised; this revision is awaiting publication. Narrow label check on 2026-10-23: apps/mobile/src/backup/ui/CoverageRing.tsx uses common.action.startBackup (Start backup) for the manual start action; behavior unchanged.",
   "related": [
     "hc-mobile-backup-setup",
     "hc-mobile-backup-settings"
@@ -22,7 +22,7 @@
   ]
 }
 ---
-The **Only while charging** switch controls automatic starts and active-run holds. A manual **Back up now** test intentionally bypasses that charging requirement for the current run.
+The **Only while charging** switch controls automatic starts and active-run holds. A manual **Start backup** test intentionally bypasses that charging requirement for the current run.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-backup-charging-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-backup-charging-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-backup-charging-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-backup-charging-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-backup-charging-workflow-map-2026-10-14.webp" alt="Light-theme four-step map showing Mobile Backup settings, a charging rule, run-state verification, and refresh." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>The workflow visibly opens Mobile Backup settings, changes the charging rule, checks how the run state explains pauses, and reopens the view. <a class="workflow-map-full" href="/screenshots/mobile-backup-charging-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-backup-charging-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-backup-charging-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 
@@ -41,7 +41,7 @@ Automatic backup also checks connectivity, **Wi-Fi only**, and a built-in 20% ba
 
 **Manual-run exception**
 
-Tapping **Back up now** skips the charging-only gate for that run and does not change the saved switch. Use that manual path when you deliberately want to continue unplugged. It can also offer a one-time cellular override for Wi-Fi-only, so read that prompt before proceeding.
+Tapping **Start backup** skips the charging-only gate for that run and does not change the saved switch. Use that manual path when you deliberately want to continue unplugged. It can also offer a one-time cellular override for Wi-Fi-only, so read that prompt before proceeding.
 
 Stopping or timing out does not erase unfinished source media. Confirm backed-up bytes in **Files** before using any delete-after-backup option or removing originals yourself.
 

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-desktop-sync-local-disk-space",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Recover desktop sync when local disk space is low",
   "summary": "Recover a download blocked by low disk space: reserve its bytes plus Dosya\u2019s 256 MiB margin, retry the transfer, and verify the final local file.",
   "category": "desktop",
@@ -30,7 +30,7 @@ Dosya checks free space before downloading. The destination volume must hold the
 
 Find the affected pair or file in **Sync**. The exact preflight message is **Low disk space: {freeMB} MB free, need ~{needMB} MB. Free up space to continue syncing.** This guard applies to downloads; an upload-only action does not need a local destination copy.
 
-A download writes resumable data under `.dosya-sync-tmp` and renames the completed file into place. Dosya cleans abandoned temporary entries when the pair starts, but the final file and temporary work still need space on the same destination volume.
+A download writes resumable data to a temporary sibling file whose name ends in `.dosya-sync-tmp`, with a `.meta` sidecar, then renames the completed file into place. Dosya cleans abandoned temporary entries when the pair starts, but the final file and temporary work still need space on the same destination volume.
 
 ## Steps
 

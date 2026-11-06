@@ -1,0 +1,106 @@
+{
+  "title": {
+    "text": "Iniciar um download por URL direta",
+    "changed": false
+  },
+  "summary": {
+    "text": "Inicie um download no servidor por uma URL HTTPS direta de arquivo, escolha a pasta no dosya e resolva recusas de permissão, tamanho, cota ou URL.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Revisão local do código-fonte em 2026-10-14 conforme apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts e apps/api/src/lib/ingest/register.ts. Nenhuma URL externa nem espaço de trabalho em produção foi acessado.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "download por URL direta",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "envio de arquivo pelo servidor",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "armazenamento na nuvem buscar URL",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "limites de download por URL no dosya",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Fluxo de início de download por URL com URL HTTPS direta de arquivo, destino Home ou pasta selecionada, botão Fetch file e linha de tarefa na fila.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Página Remote Downloads do dosya com campo de URL, seletor de destino Home, controle Fetch file e tabela de tarefas.",
+    "changed": false
+  },
+  "body0": {
+    "text": "O download por URL busca um arquivo HTTPS público nos servidores do dosya e o registra na pasta escolhida do espaço de trabalho. A transferência não usa a conexão do navegador. Você pode fechar a página após iniciar a tarefa.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-download-start-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/remote-download-start-help-workflow-2026-10-14.webp\" alt=\"Fluxo de início de download por URL com URL HTTPS direta de arquivo, destino Home ou pasta selecionada, botão Fetch file e linha de tarefa na fila.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Envie um objeto HTTPS que possa ser baixado diretamente para a pasta pretendida e confirme que o dosya cria uma tarefa no servidor, na fila. <a href=\"/screenshots/remote-download-start-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Requisitos e limites",
+    "changed": false
+  },
+  "body6": {
+    "text": "Sua função precisa dar permissão para adicionar arquivos ao destino. Membros restritos a uma pasta só podem buscar arquivos para a subárvore permitida. Cota de armazenamento do espaço de trabalho, limite por arquivo, extensões permitidas ou bloqueadas e regras de backup bloqueado se aplicam antes ou na conclusão.",
+    "changed": false
+  },
+  "body8": {
+    "text": "A origem deve ser uma URL `https` com resolução pública que retorne bytes de arquivo e tamanho positivo. Páginas de compartilhamento do Google Drive ou Dropbox são HTML e são recusadas. Obtenha um endereço direto de download. O dosya segue até **5 redirecionamentos** e verifica cada destino pelas regras de proteção contra endereços privados.",
+    "changed": true,
+    "why": "Expressa naturalmente a aplicação das regras de proteção a cada destino."
+  },
+  "body10": {
+    "text": "Até **3** tarefas de download por URL podem rodar ao mesmo tempo num espaço de trabalho, que pode iniciar **20** numa janela móvel de **24 horas**. Remover uma linha antiga não libera sua vaga diária. Origens com suporte a intervalos e ETag forte podem chegar a **1 TB**. Origens sem retomada têm limite de **10 GiB**. Uma política com limite menor no espaço de trabalho pode recusar ambos os casos.",
+    "changed": true,
+    "why": "Esclarece que o limite da política pode ser menor, não a própria política."
+  },
+  "body12": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body14": {
+    "text": "1. Mude para o espaço de trabalho de destino e abra **Integrações → Remote Downloads**.\n2. Cole a URL direta no campo que mostra `https://example.com/big-file.zip`.\n3. Deixe o botão de pasta em **Início** para a raiz do espaço ou selecione-o para abrir **Baixar na pasta**. Escolha uma pasta fora da lixeira e pressione **Selecionar**.\n4. Selecione **Baixar arquivo**. O dosya verifica primeiro a URL, o tamanho informado, o tipo de conteúdo, o suporte a intervalos, a cota e a política do espaço.\n5. Aguarde **Download iniciado**. A mensagem informa: **O dosya está baixando o arquivo para você. Você pode fechar esta página.** Uma nova linha aparece com status **queued**.",
+    "changed": true,
+    "why": "Completa os artigos na lista de verificações iniciais."
+  },
+  "body16": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Página Remote Downloads do dosya com campo de URL, seletor de destino Home, controle Fetch file e tabela de tarefas.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A página inicial reúne envio de URL, escolha de destino e primeiro status na fila numa visualização específica do espaço de trabalho. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body18": {
+    "text": "## Resolver uma recusa ao iniciar",
+    "changed": false
+  },
+  "body20": {
+    "text": "- **Não foi possível iniciar o download – You don't have permission to add files** exige mudar a função ou o destino.\n- **That looks like a web page, not a file – paste a direct link to the file itself** indica que a origem retornou HTML.\n- **The server didn't report a file size, so this link can't be fetched** indica que o dosya não pôde determinar o tamanho positivo exigido do arquivo.\n- **This address isn't allowed** indica que o destino de rede é privado, de loopback ou não permitido por outro motivo.\n- **This file is too large to fetch** indica que a estratégia de transferência excedeu o limite de 1 TB com retomada ou 10 GiB em fluxo.\n- **Only 3 downloads can run at once - wait for one to finish** é o limite simultâneo. **Daily limit of 20 remote downloads reached** só deixa de se aplicar quando inícios anteriores saem da janela móvel de um dia.\n- **Folder not found in this workspace** indica que o destino selecionado está desatualizado, na lixeira ou em outro espaço de trabalho.",
+    "changed": true,
+    "why": "Descreve naturalmente a condição indicada pelo erro de endereço recusado."
+  },
+  "body22": {
+    "text": "O nome salvo vem de `Content-Disposition`, quando disponível, ou da URL final. Ele é normalizado para um só segmento de caminho com até 200 caracteres. Se já houver um arquivo ativo com esse nome, o novo ganha um sufixo, como `report (2).pdf`. O existente não é substituído.",
+    "changed": false
+  },
+  "body24": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body26": {
+    "text": "O aviso temporário inicial aparece. A linha mais recente mostra o nome normalizado, status `queued`, zero bytes transferidos e o destino escolhido registrado no espaço de trabalho. Nenhum arquivo aparece em **Arquivos** até o servidor chegar a **Concluído** e registrar o objeto concluído.",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body30": {
+    "text": "- [Baixar uma URL remota](/integrations/remote-download)\n- [Entender os limites de armazenamento](/uploading/storage-usage)\n",
+    "changed": false
+  }
+}

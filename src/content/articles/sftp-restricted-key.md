@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-restricted-key",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Connect with SFTP using a restricted key",
   "summary": "Create an SFTP-only Dosya API key, connect on port 2222 with your account email, and understand which restrictions block SFTP authentication.",
   "category": "integrations",
   "articleSlug": "sftp-restricted-key",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/lib/access/anchor.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, and apps/ftp-server/src/sftp.ts. No production SFTP login was attempted.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/lib/access/anchor.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, and apps/ftp-server/src/sftp.ts. No production SFTP login was attempted. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key-protocols"
@@ -72,7 +72,7 @@ Then run `sftp dosya` and provide the API key interactively.
 - A successful login followed by a denied workspace path means that workspace is outside the key pin, outside your membership confinement, or lacks the SFTP role permission.
 - A read-only key can connect and download but write operations fail. Granting **Full access** still does not bypass workspace upload/delete permissions or content locks.
 - Dosya exposes the SFTP subsystem only. Shell and remote-exec channels are refused, so commands such as `ssh host command` are not a supported connectivity test.
-- Revocation can take up to **60 seconds** to affect a fresh login because successful authentication is briefly cached. Existing operations also recheck workspace access at sensitive points.
+- SFTP caches successful logins for up to **60 seconds**, and API authorization has separate caches. This is not a total revocation bound; after invalidation settles, verify refusal with a fresh connection and harmless operation. Existing operations also recheck workspace access at sensitive points.
 
 Revoking or expiring this API key stops future access; it does not delete files already transferred. A delete performed through a permitted full-access session is a real cloud mutation and must be recovered through the applicable Dosya retention path, when available.
 

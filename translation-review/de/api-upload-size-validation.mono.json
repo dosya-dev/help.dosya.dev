@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Dateigröße beim API-Upload prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie angegebene und gemessene Uploadgrößen. Ergänzen Sie SHA-256 zur Integritätsprüfung und lesen Sie die endgültige gemessene Bytezahl aus der Dateiantwort von dosya.",
+    "changed": true,
+    "why": "Die Genitivkonstruktion „dosyas Dateiantwort“ ist grammatisch holprig; die Umstellung bewahrt den Bezug."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/upload/file.ts; apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/measured-body.ts; apps/api/src/lib/upload/extension-policy.ts; apps/api/src/lib/usage/enforce.ts; apps/api/src/middleware.ts geprüft. Keine Produktionsuploads erstellt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Uploadgröße prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST-API-Uploadsitzungen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Quelle messen, Einzelupload oder fortsetzbaren Transfer wählen, SHA-256 prüfen und die gespeicherte Größe in der Antwort bestätigen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Dateigrößenprüfung beim API-Upload.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya prüft die angegebene Größe vor Annahme von Bytes und misst den Inhalt beim Lesen. Einzeluploads brauchen eine dezimale `Content-Length`. Dateien über 50 MiB müssen Uploadsitzungen nutzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Quelle messen, Einzelupload oder fortsetzbaren Transfer wählen, SHA-256 prüfen und die gespeicherte Größe in der Antwort bestätigen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Quelle messen, Einzelupload oder fortsetzbaren Transfer wählen, SHA-256 prüfen und die gespeicherte Größe in der Antwort bestätigen. <a class=\"workflow-map-full\" href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Prüfen Sie `max_file_size_bytes` des API-Schlüssels, das Workspace-Speicherkontingent und `max_file_size_gb` des Workspaces. REST-Uploads wenden keine Dateigrößengrenze auf Rollenebene an.\n- Der API-Schlüssel muss den gewählten Workspace erreichen. Die Mitgliedsrolle muss für REST-Uploads `upload_files` und `access_upload` erlauben.\n- Berechnen Sie einen SHA-256-Hash mit 64 Hexzeichen in Kleinschreibung, wenn durchgehend identische Bytes nötig sind.\n- `Content-Length` ist eine Eingangsprüfung, kein Beleg der gespeicherten Größe. Die endgültige Antwort nennt tatsächlich empfangene Bytes.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Messen Sie die Quelle vor der Übertragung. Nutzen Sie bis einschließlich 50 MiB Einzelupload. Initialisieren Sie darüber einen fortsetzbaren Upload.\n2. Senden Sie beim Einzelupload `Content-Length` nur aus Ziffern. Fehlende oder ungültige Länge liefert 411. Über 50 MiB kommt 413 mit `Files over 50 MB use /api/upload/init and the resumable upload`.\n3. Ergänzen Sie, falls verfügbar, `X-Dosya-Sha256: digest`. Abweichung liefert 400 mit `hash_mismatch` und erwartetem sowie empfangenem Wert.\n4. Senden Sie den Inhalt und behalten Sie Status und JSON-Fehler. Überschreitet der gemessene Inhalt den erlaubten Puffer, kann 413 mit `upload_declared_size_mismatch` kommen.\n5. Beachten Sie Richtlinienablehnungen wörtlich: `This API key does not permit files larger than N bytes (max_file_size_bytes)`, `File exceeds the X GB size limit for this workspace` oder die Speicherkontingentantwort.\n6. Lesen Sie bei Erfolg tatsächliche gespeicherte Größe und Datei-ID aus der Antwort. Rufen Sie dann Metadaten ab. Lehnen Sie Erfolg nicht allein wegen weniger empfangener als angegebener Bytes ab. Entscheiden Sie anhand von Messwert und Hash.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Dateigrößenprüfung beim API-Upload.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Dateigröße beim API-Upload prüfen“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Zulässiger Inhalt erzeugt eine Dateiantwort mit einer gemessenen Größe, die zu den Metadaten passt. Eine optionale SHA-256-Prüfung bestätigt die Byteintegrität. Zu große, unerlaubte oder beschädigte Eingaben scheitern, bevor sie als verlässliches Ergebnis gelten.",
+    "changed": true,
+    "why": "Die neue Satzstruktur macht klarer, dass die optionale Prüfung die Byteintegrität bestätigt."
+  },
+  "body18": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Der Server liefert 411.** Geben Sie die echte dezimale Bytelänge an. Stückweise Übertragung beim Einzelupload ersetzt diese Pflicht nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Datei über 50 MiB.** Nutzen Sie `/api/upload/init`, Teile von 10 MiB und die Abschlussroute.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Angegebene und gespeicherte Größe weichen ab.** Die Antwort ist maßgeblich. Vergleichen Sie den Hash und prüfen Sie vor dem Fortfahren die erzeugende Quelle.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Über die API hochladen](/developers/api-upload-file)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Copier un fichier dans un autre dossier",
+    "summary": "Copiez un fichier dosya dans un autre dossier, prévoyez le stockage nécessaire à toute la copie et résolvez les erreurs de nom, de droits, de verrou, de quota ou de Live Photo.",
+    "verification": "Vérification locale de apps/web/src/pages/files.tsx, apps/mobile/app/pick-destination.tsx, apps/mobile/src/files/mutations.ts, apps/desktop/src/renderer/pages/FileBrowserPage.tsx, apps/api/src/pages/api/files/[id]/copy.ts et de ses tests de conflits, de quotas, de destination et de métadonnées. Le fonctionnement en production n’a pas été testé lors de cette mise à jour de la documentation.",
+    "keyword0": "copier un fichier",
+    "keyword1": "détails et copie de fichier",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "keyword4": "gestion des fichiers",
+    "alt8": "Processus de copie dosya : fichier source, choix de destination, réservation de stockage et deux lignes de fichiers indépendantes.",
+    "alt9": "Aperçu de fichier dosya pour comparer la source à la nouvelle copie à destination.",
+    "body0": "Copier crée un nouvel identifiant de fichier et un second objet stocké dans le même espace de travail. La source reste inchangée ; le stockage utilisé augmente de sa taille entière en octets.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/copy-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/copy-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" alt=\"Processus de copie dosya : fichier source, choix de destination, réservation de stockage et deux lignes de fichiers indépendantes.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Une copie réussie réserve l’équivalent du stockage d’un fichier supplémentaire avant d’ajouter la ligne de destination indépendante. <a class=\"workflow-map-full\" href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/copy-file-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Avant de commencer",
+    "body6": "- Copier exige `upload_files`, l’adhésion à l’espace de travail source et l’accès à la source comme à la destination dans les limites de tout confinement à un dossier.\n- Un fichier ayant son propre verrou ne peut être copié. Le verrouillage complet d’un ancêtre peut bloquer la source. Copier depuis une sauvegarde WordPress verrouillée est permis, mais pas vers une sauvegarde protégée.\n- Vérifiez le quota et la taille maximale de fichier propre à l’identifiant utilisé. La copie est traitée comme la création d’un fichier et peut être refusée avant tout transfert d’octets.\n- Choisissez une destination sans fichier portant le nom prévu pour la copie. dosya n’écrase jamais un fichier existant.",
+    "body8": "## Étapes",
+    "body10": "1. Suivez les étapes de votre plateforme :\n   - Sur mobile, ouvrez les actions du fichier, choisissez **Créer une copie**, parcourez **Copier vers…** et touchez **Copier ici**.\n   - Sur ordinateur, choisissez **Copier vers…**, sélectionnez un dossier dans **Copier « filename »**, puis cliquez sur **Copier ici**.\n   - Sur le web, **Copier** ajoute immédiatement une copie au dossier ouvert. Pour la placer ailleurs, copiez puis utilisez **Déplacer vers…** sur la nouvelle ligne.\n2. Pour une autre destination, vérifiez que le dossier choisi est actif et appartient au même espace de travail.\n3. Lancez la copie une seule fois et attendez **Copié**, **Copie effectuée** ou **Une copie a été ajoutée à ce dossier.**\n4. Ouvrez la destination et comparez le nom, la taille et le contenu à ceux de la source.\n5. Vérifiez que la source existe encore. Les deux fichiers peuvent désormais être renommés, déplacés, partagés, versionnés ou supprimés indépendamment.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/preview-supported-image-2026-10-12.webp\"><img src=\"/screenshots/preview-supported-image-2026-10-12.webp\" alt=\"Aperçu de fichier dosya pour comparer la source à la nouvelle copie à destination.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Comparez le contenu et la taille en octets, puis distinguez source et copie grâce à leurs identifiants et emplacements séparés. <a href=\"/screenshots/preview-supported-image-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body14": "## Résultat attendu",
+    "body16": "Une autre ligne et un autre objet fichier existent à destination. Une copie dans un autre dossier garde le nom source. Sur place, sans nom explicite, elle devient **Copy of filename**. Le hachage du contenu et les horodatages sources sont conservés, mais ni les partages ni les changements ultérieurs ne lient les deux fichiers.",
+    "body18": "## Dépannage",
+    "body20": "- **« You don’t have permission to copy files. »** Le rôle n’a pas `upload_files`.\n- **« A file with this name already exists in the target folder. »** Renommez ou déplacez le fichier existant, ou choisissez une autre destination. Répéter une copie sur place peut entrer en conflit avec le fichier **Copy of …** existant.\n- **« Target folder not found. »** Actualisez le sélecteur. Le dossier peut être dans la corbeille, masqué, périmé ou hors de cet espace de travail.\n- **Refus de stockage ou de taille maximale.** Libérez du stockage, relevez le plafond de l’espace de travail si autorisé, ou utilisez un identifiant dont la limite par fichier accepte la taille source.\n- **Un avertissement Live Photo indique que seule la photo a été copiée.** Le web et l’ordinateur lancent une seconde requête pour la vidéo associée. L’image est déjà copiée si cette requête échoue. Supprimez la copie incomplète ou copiez la vidéo séparément avant de réessayer.\n- **« Source file not found in storage. »** Les métadonnées existent, mais l’objet stocké n’a pas pu être lu. Réessayer ne répare pas les octets sources manquants. Restaurez une version saine ou contactez l’assistance.",
+    "body22": "## Guides associés",
+    "body24": "- [Prévisualiser les fichiers](/files/preview-files)\n- [Organiser les fichiers](/files/organize-files)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Duplicate storage est le stockage supplémentaire d’une copie, pas une détection de doublons."
+    },
+    "body0": {
+      "term": "Octets désigne la taille des données stockées, sans unité abrégée octet (o)."
+    },
+    "body6": {
+      "term": "Full lock est le mode verrouillage complet. Credential se rend par identifiant. Octets désigne les données, pas un libellé d’unité."
+    },
+    "body10": {
+      "free": "Titre desktop issu de files.tooltip.copyCopyTargetName, où filename représente le nom injecté, et succès web issu de files.feedback.aCopyHasBeenAddedToThisFolder. Les noms techniques d’exemple restent identiques."
+    },
+    "body12": {
+      "term": "Match demande de comparer le contenu et la taille, pas une occurrence de recherche. Octets est la taille des données sans unité abrégée."
+    },
+    "body16": {
+      "free": "Copy of filename est le nom effectivement généré par la route API de copie, pas un libellé UI à traduire."
+    },
+    "body20": {
+      "term": "Issue signifie ici émettre une seconde requête, pas un problème. Credential se rend par identifiant. Les refus API sans catalogue et les préfixes des noms générés restent cités en anglais. Octets désigne les données, sans unité abrégée."
+    }
+  }
+}

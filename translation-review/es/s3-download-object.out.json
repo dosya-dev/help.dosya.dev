@@ -1,0 +1,80 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Descarga un objeto con un cliente S3",
+    "summary": "Descarga un objeto de dosya con AWS CLI a través de la pasarela S3. Usa el punto de conexión, región, contenedor del espacio de trabajo y permisos de lectura documentados.",
+    "verification": "Revisión local del código el 14/10/2026: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} y pruebas de rutas y carpetas de referencia S3. No se descargaron objetos de producción. Corrección puntual comprobada el 22/10/2026 en las referencias de configuración de AWS CLI (https://docs.aws.amazon.com/cli/latest/reference/configure/), configuración S3 (https://docs.aws.amazon.com/cli/latest/topic/s3-config.html) y la guía de perfil dedicado {keep00006}: se sustituyeron argumentos con secretos y escrituras en el perfil predeterminado por configuración interactiva de un perfil con nombre, direccionamiento por ruta de ese perfil y selección explícita del perfil en cada comando remoto. La fecha de revisión integral y las capturas conservan su alcance original. No se introdujeron credenciales ni se ejecutaron peticiones remotas.",
+    "keyword0": "descargar objeto S3",
+    "keyword1": "descarga de almacenamiento en la nube con AWS CLI",
+    "keyword2": "punto de conexión S3 de dosya",
+    "keyword3": "credenciales S3 de solo lectura",
+    "alt7": "Flujo de descarga de un objeto con AWS CLI: punto de conexión S3 de dosya, región us-east-1, contenedor con ID de espacio de trabajo, clave de objeto y ruta local.",
+    "alt8": "Integración S3 de dosya: creación de credenciales, punto de conexión de la pasarela, región us-east-1 e ID de contenedor del espacio de trabajo activo.",
+    "body0": "dosya ofrece cada espacio de trabajo como contenedor compatible con S3. El punto de conexión es {keep00012}; la región de firma, {keep00013}; el nombre del contenedor es el ID del espacio de trabajo en **Integraciones → S3**.",
+    "body2": "{keep00037}{keep00038}{keep00039}{keep00040}{keep00041}Identifica el contenedor del espacio de trabajo y la clave de objeto relativa, revisa su longitud y copia los bytes a la ruta local elegida. {keep00042}Abrir captura a tamaño completo{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Prepara credenciales y permisos",
+    "body6": "Tu rol del espacio de trabajo debe permitir {keep00057}, acceder a archivos y descargarlos. Si se deniega S3, la página de configuración indica {keep00058}. Un propietario o administrador debe cambiar ese rol.",
+    "body8": "En {keep00059}, crea una clave **Solo lectura** y limita sus protocolos a {keep00060} si solo vas a descargar. Añade credenciales S3 a esa clave de API. dosya muestra la clave secreta de acceso una sola vez; cópiala en un almacén seguro de credenciales al crearla.",
+    "body10": "Fijar la credencial a un espacio de trabajo la limita al contenedor deseado. También admite una carpeta de referencia: será {keep00014} en la vista S3. Las claves de objeto serán relativas a ella; no se accede a rutas superiores ni externas.",
+    "body12": "Elige un nuevo perfil de AWS CLI dedicado a esta descarga. Consulta antes {keep00015}. Si ya existe {keep00016}, usa otro nombre libre de forma coherente en todos los comandos siguientes.",
+    "body14": "Introduce el ID de acceso S3 y el secreto mostrados de forma interactiva:\n{keep00007}",
+    "body16": "Cuando se pida, introduce el ID de acceso S3, el secreto, {keep00017} y {keep00018}. No pongas el secreto como argumento ni grabes la sesión del terminal. El diálogo evita el historial de comandos, pero no garantiza que oculte lo que escribas. AWS CLI guarda por defecto las credenciales en {keep00019} y los ajustes en {keep00020}. Son archivos locales, no un almacén cifrado de contraseñas; mantenlos privados y fuera de transcripciones compartidas o repositorios.",
+    "body18": "Configura el direccionamiento por ruta solo para este perfil:\n{keep00008}",
+    "body20": "Conserva {keep00021} en cada comando remoto para que esta guía no use ni cambie el perfil predeterminado.",
+    "body22": "## Pasos",
+    "body24": "1. Copia el ID del espacio de trabajo de **Integraciones → S3** e identifica la clave de objeto exacta listando un prefijo concreto:\n{keep00009}",
+    "body26": "2. Consulta el {keep00022} del objeto S3 sin descargar el contenido:\n{keep00010}",
+    "body28": "3. Elige un nombre local nuevo o haz una copia de seguridad de la ruta actual. {keep00023} puede sobrescribir el destino local indicado en el comando.\n4. Descarga el objeto:\n{keep00011}",
+    "body30": "5. Compara los bytes locales con {keep00024} de {keep00025}. Si el origen tiene una suma de comprobación de confianza independiente, calcula la suma local con el mismo algoritmo y compáralas. No supongas que todos los ETag de S3 son hashes de contenido portables.",
+    "body32": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}La integración S3 proporciona las tres constantes de conexión de AWS CLI: punto de conexión, región de firma y contenedor con ID de espacio de trabajo. {keep00051}Abrir captura a tamaño completo{keep00052}.{keep00053}{keep00054}",
+    "body34": "## Resuelve problemas",
+    "body36": "- {keep00026} indica que la clave solo permite subir. Emite una de solo lectura o acceso completo.\n- {keep00027} indica que al rol le falta acceso general a archivos. {keep00028} identifica el permiso independiente de descarga.\n- {keep00029} suele indicar un ID de espacio de trabajo incorrecto, una clave fijada a otro o que el usuario ya no pertenece a ese espacio de trabajo.\n- {keep00030} indica que la ruta relativa no resuelve a un archivo activo visible. El contenido oculto también figura como ausente. Una clave limitada a una carpeta debe omitir los segmentos por encima de su carpeta de referencia.\n- {keep00031} indica un bloqueo completo del archivo o de una carpeta superior. Tu desbloqueo personal en la web no permite la descarga mediante una petición S3.\n- {keep00032} exige revisar el par de claves de acceso, el punto de conexión y la región de firma {keep00033}. No puedes regenerar solo el secreto: se muestra una vez. Si lo pierdes, añade un par nuevo de credenciales S3.\n- Un intervalo de bytes imposible devuelve HTTP {keep00034} con {keep00035}. Revisa el tamaño actual y reintenta sin el intervalo obsoleto.",
+    "body38": "La descarga es de solo lectura para dosya: no elimina, mueve ni cambia el objeto en la nube. Sobrescribir una ruta de salida local existente es un efecto local; dosya no puede recuperarla si no existe otra copia local.",
+    "body40": "## Resultado esperado",
+    "body42": "AWS CLI termina correctamente, el tamaño del archivo local coincide con el {keep00036} de S3 y, si tienes una suma de comprobación independiente, también coincide. El objeto de origen sigue en la misma ruta del espacio de trabajo de dosya, sin cambios en la nube.",
+    "body44": "## Guías relacionadas",
+    "body46": "- [Conecta un cliente S3]({keep00055})\n- [Restringe los permisos S3]({keep00056})\n"
+  },
+  "terms": [
+    {
+      "en": "object key",
+      "es": "clave de objeto",
+      "pos": "noun f",
+      "where": "S3 relative object path within workspace bucket or folder anchor; distinct from authentication API/access key",
+      "rejected": []
+    },
+    {
+      "en": "S3 gateway",
+      "es": "pasarela S3",
+      "pos": "noun f",
+      "where": "S3-compatible dosya protocol service; actual UI label Pasarela S3",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "scope means historical review/capture alcance, not API-key ámbito; source-reviewed means local code provenance."
+    },
+    "body10": {
+      "term": "pin means restriction to one workspace, not personal group pointer/acceso."
+    },
+    "body28": {
+      "term": "replace means overwrite a local output file, not find-bar Reemplazar."
+    },
+    "body36": {
+      "term": "pin means restriction to a workspace, not group pointer; scope and errors are protected protocol literals. issue is the verb issue a credential/emitir, not a support chat problema."
+    },
+    "body38": {
+      "term": "Replacing means overwriting a local output path, not find-bar Reemplazar."
+    },
+    "body42": {
+      "term": "matches means checksum equality, not a search hit/coincidencia."
+    },
+    "body16": {
+      "term": "password vault is a generic encrypted credential store (almacén cifrado de contraseñas), not dosya Vault product."
+    },
+    "body20": {
+      "term": "Remote es el adjetivo de comando remoto; no la entrada de configuración remote (rclone)."
+    }
+  }
+}

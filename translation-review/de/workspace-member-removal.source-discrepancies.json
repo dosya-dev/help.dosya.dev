@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The departure guide describes the deletion guard as retaining one workspace, without distinguishing ownership from shared membership.",
+  "entries": [
+    {
+      "keys": ["body28", "body42", "body52"],
+      "sourceClaim": "An account cannot delete its only workspace and must always retain at least one workspace.",
+      "currentImplementation": "The preview and code-request guards count workspaces whose owner_id equals the account ID and whose content_state is not deleting. Membership in another person's workspace does not satisfy this guard. An account with several shared memberships but only one owned workspace still cannot delete that owned workspace.",
+      "evidence": [
+        {"file": "apps/api/src/pages/api/workspaces/[id]/delete-request.ts", "symbol": "ownedCount WHERE owner_id = user.id AND content_state <> deleting"},
+        {"file": "apps/api/src/pages/api/workspaces/[id]/delete-preview.ts", "symbol": "owned workspace count used for blockers"}
+      ]
+    }
+  ],
+  "resolution": "Qualify the English deletion requirement and affected locales as retaining at least one owned, non-deleting workspace. German preserves the supplied source meaning in an unpublished draft until coordinated correction. No English source or release approvals were changed."
+}

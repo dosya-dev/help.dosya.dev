@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cli-transfer",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Upload and download files with the Dosya CLI",
   "summary": "Transfer a test file with explicit workspace and paths, understand resume, concurrency and overwrite behavior, then verify the downloaded bytes safely.",
   "category": "developers",
   "articleSlug": "cli-transfer",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14. Verified command flags, path resolution, upload screening, retry and multipart thresholds, sidecar resume, download segmentation, URL refresh, overwrite prompts, ETag verification, JSON output and exit behavior in apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/commands/download.ts; apps/cli/src/resolver.ts; apps/cli/tests/integration/upload.test.ts; apps/cli/tests/integration/download.test.ts; apps/cli/tests/unit/multipart.test.ts; and apps/cli/README.md. Local repository evidence only; no production request was made.",
+  "verification": "Source-reviewed on 2026-10-14. Verified command flags, path resolution, upload screening, retry and multipart thresholds, sidecar resume, download segmentation, URL refresh, overwrite prompts, ETag verification, JSON output and exit behavior in apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/commands/download.ts; apps/cli/src/resolver.ts; apps/cli/tests/integration/upload.test.ts; apps/cli/tests/integration/download.test.ts; apps/cli/tests/unit/multipart.test.ts; and apps/cli/README.md. Local repository evidence only; no production request was made. Unit correction source-reviewed locally on 2026-10-22 against apps/api/src/pages/api/upload/init.ts and apps/api/src/lib/upload/body-pipeline.ts: multipart threshold is 50 × 1024 × 1024 bytes, so the prose now uses MiB. No production request was made.",
   "related": [
     "hc-cli-workspace",
     "hc-cli-download-folder",
@@ -44,7 +44,7 @@ Omit `--folder` to upload to the workspace root. If neither `--workspace` nor a 
 
 The CLI reads current workspace upload rules before transferring when that endpoint is available. Blocked extensions and files over the configured maximum are rejected locally with the server's rule. A total larger than remaining storage produces a warning, while the server remains the final quota authority. The role and key must both permit uploads.
 
-Files above **50 MB** use multipart upload. Individual parts are retried, and a `<filename>.dosya-upload` sidecar records the resumable session. Re-run the same command after interruption; the sidecar is used only when the file size and modification time still match, and it is removed after success. Smaller files use one streamed request with retry delays of 1, 3, and 8 seconds for retryable failures.
+Files above **50 MiB** use multipart upload. Individual parts are retried, and a `<filename>.dosya-upload` sidecar records the resumable session. Re-run the same command after interruption; the sidecar is used only when the file size and modification time still match, and it is removed after success. Smaller files use one streamed request with retry delays of 1, 3, and 8 seconds for retryable failures.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" alt="Dosya CLI file round trip with an explicit workspace, upload result, separate download path, and size or integrity comparison." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Keep the original file, upload once, download to a new name, and compare the result before scaling the command. <a class="workflow-map-full" href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 

@@ -1,0 +1,50 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Créer un processus n8n sûr pour les fichiers",
+    "summary": "Configurez une opération dosya avec ses libellés réels, testez les données de fichiers renvoyées et tenez compte des versions importées, délais de reprise et liens de partage en double.",
+    "verification": "Sources examinées localement le 14/10/2026 : {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008} et {keep00009}. Comportement du nœud et tests HTTP simulés vérifiés localement. Aucun processus activé, aucun fichier ni lien de partage créé en production.",
+    "keyword0": "processus n8n",
+    "keyword1": "automatisation des fichiers",
+    "keyword2": "importation n8n",
+    "keyword3": "importation de fichier",
+    "alt7": "Automatisation sûre des fichiers par n8n : sortie du déclencheur, cible dosya, essai manuel, examen de la sortie et activation.",
+    "alt8": "Écran de configuration Zapier de dosya, distinct des contrôles Resource et Operation utilisés dans un nœud dosya n8n.",
+    "body0": "Construisez un processus dosya autour d’une opération explicite et examinez une exécution manuelle avant l’activation. Le nœud communautaire propose des actions, mais pas de déclencheur dosya. Le processus commence donc par un déclencheur n8n ou une application en amont.",
+    "body2": "{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}Avec une entrée jetable, vérifiez la correspondance du champ binaire, la destination et l’effet produit avant de laisser le déclencheur agir sans surveillance. {keep00056}Ouvrir la capture en taille réelle{keep00057}.{keep00058}{keep00059}",
+    "body4": "## Choisissez l’opération avec soin",
+    "body6": "| Ressource et opération | Entrée et effet |\n| --- | --- |\n| {keep00072} | Lit un champ binaire entrant, {keep00010} par défaut, et le stocke dans les {keep00073} et {keep00074} choisis. Un fichier de même nom dans ce dossier reçoit une nouvelle version. |\n| {keep00075} | Utilise un ID de fichier choisi ou fourni par un champ et écrit les octets dans **Output Data Field Name** pour les nœuds suivants. |\n| **File → Get Many** | Liste un dossier ou {keep00076}. **Return All** parcourt les pages. Sinon, **Limit** vaut {keep00011} par défaut. |\n| {keep00077} | Crée le dossier nommé sous **Parent Folder** ou renvoie celui qui existe. Le remplacement facultatif des barres obliques garde un nom tel que {keep00012} dans un seul dossier. |\n| {keep00078} | Crée un lien public de fichier ou de dossier, avec, en option, une expiration, un code d’accès d’au moins **8 caractères** et {keep00079}. Chaque appel réussi crée un autre lien. |",
+    "body8": "Utilisez **From List** pour une destination fixe. Utilisez **By ID** ou une expression si un nœud précédent fournit l’ID : il est plus stable qu’un nom d’affichage.",
+    "body10": "## Étapes",
+    "body12": "1. Créez un processus n8n avec un déclencheur manuel ou propre à une application. Récupérez un élément jetable pour voir ses champs JSON et binaires.\n2. Ajoutez **dosya.dev**, choisissez {keep00080} et **Operation**, puis l’identifiant dédié **dosya.dev API**.\n3. Choisissez {keep00081} et le {keep00082} de destination. Sans dossier choisi, ou avec {keep00083}, la cible est la racine. Pour télécharger ou partager, un ID cible fourni par un champ suffit. {keep00084} sert seulement à parcourir leurs sélecteurs.\n4. Pour {keep00085}, examinez l’onglet **Binary** du nœud précédent et saisissez le nom du champ dans **Input Data Field Name**. Les valeurs courantes sont {keep00013} et des noms de pièces jointes Gmail comme {keep00014}. Laissez {keep00086} vide pour garder le nom entrant, ou définissez un remplacement voulu.\n5. Exécutez uniquement le nœud dosya. Examinez sa sortie avant de relier les étapes suivantes. L’importation renvoie {keep00015}, {keep00016}, {keep00017}, {keep00018}, {keep00019}, {keep00020}, {keep00021}, {keep00022}, {keep00023}, {keep00024}, {keep00025} et {keep00026}.\n6. Ajoutez un branchement ou un processus d’erreur pour les refus. Excluez identifiants et contenu des fichiers des messages d’erreur. Gardez le statut HTTP, le message dosya et l’ID d’exécution n8n.\n7. Ne testez la même entrée une seconde fois qu’après avoir examiné les règles d’effets ci-dessous. Confirmez le résultat dans le dossier dosya prévu, puis activez le processus.",
+    "body14": "{keep00060}{keep00061}{keep00062}{keep00063}{keep00064}Cette capture concerne Zapier. Créez le processus n8n dans son éditeur avec un nœud **dosya.dev** et vérifiez sa sortie dans le compte rendu d’exécution. {keep00065}Ouvrir la capture en taille réelle{keep00066}.{keep00067}{keep00068}",
+    "body16": "## Résultat attendu",
+    "body18": "L’exécution manuelle modifie uniquement la destination choisie et renvoie des identifiants utilisables dans les étapes suivantes. Pour une importation, {keep00027} confirme que dosya a vérifié le SHA-256 fourni. {keep00028} signale une version de même nom, et {keep00029} la répétition d’une requête idempotente dans cette exécution.",
+    "body20": "La création de dossier renvoie {keep00030} si un dossier de même nom a été réutilisé. La création de partage renvoie {keep00031}, {keep00032}, {keep00033}, {keep00034}, {keep00035}, {keep00036}, {keep00037} et {keep00038}. N’envoyez le lien qu’après avoir vérifié sa cible et ses restrictions.",
+    "body22": "## Délais, tentatives et effets des répétitions",
+    "body24": "- Les fichiers jusqu’à **50 Mio** (**52 428 800 octets**) utilisent une requête d’importation avec somme de contrôle et un délai de **10 minutes**. Au-delà, les parties font **10 Mio** (**10 485 760 octets**). L’importation est finalisée quand toutes les parties ont réussi.\n- Les requêtes ordinaires ont un délai de **60 secondes**. Pour {keep00039}, le nœud respecte {keep00040} jusqu’à **30 secondes** et s’arrête après **3 tentatives au total**.\n- Les lectures authentifiées, dont la demande d’URL de téléchargement signée temporaire, la création de dossiers et l’importation de parties peuvent être retentées après une coupure de connexion ou une réponse {keep00041}, {keep00042} ou {keep00043}. La récupération distincte des octets à cette URL a un délai de **10 minutes**, sans reprise interne. Relancez le nœud après examen de l’échec. Répéter la création d’un dossier est sans risque : le serveur réutilise le nom existant.\n- Une importation en une requête porte une clé d’idempotence dérivée de l’exécution, du nœud, de la destination, du nom et du contenu du fichier. **Retry On Fail** dans la même exécution n8n peut récupérer l’importation terminée sans l’écrire deux fois.\n- **Create Share Link** n’est pas relancé après un échec réseau ambigu. Vérifiez dosya avant de réessayer : une autre tentative peut créer un second lien actif.\n- Relancer tout le processus crée une nouvelle exécution. Réimporter le même nom crée une autre version, et répéter le partage crée une autre URL.",
+    "body26": "L’activation fait produire des effets externes aux futurs événements du déclencheur. Importer ou créer un dossier peut modifier l’état partagé de l’espace de travail. Les destinataires peuvent ouvrir une URL de partage jusqu’à son expiration ou sa révocation. Désactiver le processus arrête les nouvelles exécutions n8n sans supprimer fichiers, versions, dossiers ni liens déjà créés.",
+    "body28": "## Échecs courants",
+    "body30": "- **No workspace selected**, **No file selected** ou {keep00087} indique que le sélecteur requis a produit une valeur vide. Vérifiez l’expression avec l’élément en échec.\n- **The folder name is empty** indique que le nom ou son expression ne contenait aucun segment utilisable.\n- Le contrôle de longueur du code d’accès a lieu avant la requête de partage et affiche **The access code is shorter than 8 characters** en cas d’échec. Allongez le code du destinataire.\n- Un {keep00044} devient **dosya.dev did not accept the API key**. Remplacez l’identifiant expiré, révoqué ou mal saisi.\n- Un {keep00045} peut indiquer la portée de clé, les droits du membre, la restriction à un espace de travail ou un ancrage de dossier non pris en charge. Suivez le message précis du serveur au lieu d’élargir toutes les restrictions.\n- Un {keep00046} peut signaler un ID incorrect, un élément supprimé ou dans la corbeille, ou une clé qui ne peut pas le voir.\n- Un {keep00047} indique que le fichier dépasse le plafond par fichier du forfait, de l’espace de travail ou de la clé API. Les erreurs de capacité de stockage orientent le propriétaire vers la facturation ou l’admin de l’espace de travail vers sa limite configurée.",
+    "body32": "## Guides associés",
+    "body34": "- [Connecter n8n]({keep00069})\n- [Choisir les événements webhook]({keep00070})\n- [Importer des fichiers]({keep00071})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "free": "Resource et Operation sont les contrôles anglais exacts de n8n."
+    },
+    "body6": {
+      "term": "Bytes est rendu par octets en prose, sans symbole. Les opérations et champs n8n restent leurs libellés anglais exacts."
+    },
+    "body18": {
+      "term": "Matched signifie vérification du SHA-256, pas occurrence de recherche."
+    },
+    "body24": {
+      "term": "Byte désigne des octets de contenu en prose, sans symbole. Les noms de contrôles n8n restent exacts."
+    },
+    "body30": {
+      "term": "Unsupported décrit un ancrage non pris en charge, pas l’équipe d’assistance. Les erreurs n8n restent en anglais, sans catalogue français."
+    }
+  }
+}

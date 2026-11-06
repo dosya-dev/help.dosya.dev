@@ -1,0 +1,36 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Takılan Vault aktarımını teşhis edin",
+    "summary": "Takılmış görünen Vault yükleme/indirmesini teşhis edin. Bellek işlemesini ve sıralı dosyaları dikkate alın; tamamlanan işlemi tekrarlamadan yeniden deneyin.",
+    "verification": "2026-10-14 tarihinde apps/web/src/stores/e2ee.ts, apps/web/src/components/e2ee/unlock-gate.tsx, apps/web/src/components/e2ee/encrypted-browser.tsx ve packages/e2ee-client/src/file.ts ile incelendi. Üretim sorgulanmadı; bu revizyon yayımlanmayı bekliyor. 2026-10-23 tarihli dar kaynak kontrolü: apps/web/src/stores/e2ee.ts fileDeps, her eşzamansız yükleme/indirmede oturum/alan referanslarını alır. Kilit, iptal sinyali olmadan etkin motor/durum referanslarını temizler. Kilitleme, garantili aktarım iptalinden ayrıldı. İlk tam inceleme tarihi korundu; üretimde Vault işlemi yapılmadı.",
+    "keyword0": "Vault aktarımı takıldı",
+    "keyword1": "Vault kurtarma ve tanılama",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama",
+    "alt7": "Vault meşgul durumunu bekleme, bağlantı/depolama kontrolü, tam hatayı okuma ve tek dosyayı yeniden denemenin temaya uyumlu dört adımı.",
+    "body0": "Mevcut Vault, dosya bazında ilerleme yerine ortak tek meşgul durumu gösterir. Seçilen her yüklemeyi tarayıcı belleğine okur; sırayla şifreleyip yükler, klasörü yeniler, tek başarı veya hata bildirir.",
+    "body4": "## Adımlar",
+    "body6": "1. Yüklenme görünümü ekrandayken Vault sekmesi açık kalsın. Yenilemek/site verisini temizlemek kesebilir; sürdürme kuyruğu yoktur. Kilitlemek etkin arayüz oturumunu temizler ama aktarımı kesin olarak iptal etmez. Şifreleme durumunu tutan iş veya gönderilmiş istek tamamlanabilir. Yeniden denemeden Vault’u açıp hedefi yenileyin.\n2. Çoklu yüklemede son dosya takıldı demeden öncekiler bitsin. `uploadFiles`, listeyi tek tek işler; yalnızca klasör yenilendikten sonra başarı bildirir.\n3. Tarayıcı bağlantısını, etkin çalışma alanı depolamasını, yükleme ilkesini ve alanın mevcut çalışma alanına bağlı olduğunu kontrol edin. Kapsam gerektiren rette web durum yönetimi, alanı etkin çalışma alanına bağlayıp bir kez yeniden dener.\n4. Kırmızı hatayı ve bildirimi okuyun. Yükleme hatası **Dosya yüklenemedi.** ve **Bildir**, indirme hatası **Dosya indirilemedi.** kullanır. Varsayılan mesajlar `Could not upload file.` ve `Could not download file.` olur.\n5. Tekrar denemeden klasörü yenileyin. Son yenileme/bildirim hata verse de önceki işlem kaydedilmiş olabilir. Adın zaten bulunduğunu kontrol edin.\n6. Bir seferde küçük tek dosya yüklemeyi veya indirmeyi deneyin. Vault açık metni en fazla 4 MiB’lik parçalara böler. Web durum yönetimi yine seçili dosyayı veya yeniden oluşturulan indirmeyi bellekte tutar.",
+    "body8": "**Eşzamanlılıkta kurtarma.** Çalışma alanı anahtarı yenilenirse şifrelenmiş istemci anahtar korumasını yenileyip dosya kaydını en fazla beş kez deneyebilir. Sürekli değişen yoğun çalışma alanı sonsuz beklemek yerine sonunda hata döndürebilir.",
+    "body10": "**Arka planda sürme garantisi yoktur.** Tarayıcı Vault akışı, sekme kapandıktan veya cihaz uyuduktan sonra aktarımın süreceğini vaat etmez. Büyük dosyada tarayıcı etkin kalsın. Çok sayıda sekmenin oluşturduğu bellek yükünden kaçının.",
+    "body12": "## Beklenen sonuç",
+    "body14": "Yeniden denenen öğe yenilenmiş şifreli klasörde bir kez görünür veya bildirilebilecek belirli hata üretir. Mevcut Vault’un sunmadığı ilerleme yüzdesi veya sürdürülebilir kuyruğa dayanmazsınız.",
+    "body16": "## İlgili kılavuzlar",
+    "body18": "- [Vault kimliğini kurtarıp yeniden açın](/files/vault-recovery)\n- [Vault parolası ve kurtarma anahtarıyla kilit açma sorunlarını çözün](/troubleshooting/vault-unlock)\n",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" alt=\"Vault meşgul durumunu bekleme, bağlantı/depolama kontrolü, tam hatayı okuma ve tek dosyayı yeniden denemenin temaya uyumlu dört adımı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Harita, var olmayan kuyruk yerine mevcut tek meşgul durumlu aktarımı yansıtır. <a class=\"workflow-map-full\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>"
+  },
+  "terms": [],
+  "notes": {
+    "keyword1": {
+      "term": "Diagnostics is concise tanılama search keyword."
+    },
+    "alt7": {
+      "term": "Storage is depolama; map described as four steps."
+    },
+    "body6": {
+      "term": "Live workspace is mevcut çalışma alanı. Scope-required refusal is kapsam gerektiren ret, not a user-facing OAuth scope control."
+    }
+  },
+  "generator": "native-agent"
+}

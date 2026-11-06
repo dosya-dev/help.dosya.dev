@@ -1,0 +1,40 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The documented immediate first attempt has a batch-enqueue exception.",
+  "entries": [
+    {
+      "articles": [
+        "webhook-create",
+        "webhook-deliveries",
+        "webhook-troubleshoot",
+        "webhook-recover-after-downtime",
+        "webhook-retry-idempotency"
+      ],
+      "keys": [
+        "webhook-create:body44",
+        "webhook-deliveries:body18",
+        "webhook-troubleshoot:body20",
+        "webhook-recover-after-downtime:body8",
+        "webhook-retry-idempotency:body6"
+      ],
+      "sourceClaim": "The first delivery attempt runs immediately before the five retry waits.",
+      "currentImplementation": "The single-event emitWebhook path inserts a delivery and invokes deliverOne immediately. In contrast, enqueueWebhooksAsync/enqueueWebhooks insert pending rows with attempts0 and next_attempt_at=now but deliberately never call deliverOne. Those events receive their first outbound attempt from the ten-minute cron sweeper, subject to its batch limit, rather than immediately at emission. Manual test/redelivery paths also invoke deliverOne immediately.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/webhooks/emit.ts",
+          "symbol": "deliver immediate call versus enqueueWebhooks pending-only batch path"
+        },
+        {
+          "file": "apps/api/src/pages/api/internal/webhooks/retry.ts",
+          "symbol": "due pending selection includes attempts0, LIMIT100"
+        },
+        {
+          "file": "apps/cron/src/index.ts",
+          "symbol": "*/10 webhook retry schedule"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English/locales to distinguish immediately due work from an immediate outbound call and identify the bulk-enqueue path, or change that behavior. German retains source meaning in unpublished drafts. No source or API edits."
+}

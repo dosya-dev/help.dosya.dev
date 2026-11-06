@@ -1,0 +1,54 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Pausierte mobile Hintergrundsicherung beheben",
+    "summary": "Stellen Sie die Fotosicherung nach Unterbrechungen durch Berechtigungen, Netzwerk, Strom, Workspace, Speicher, manuelles Stoppen oder die Zeitplanung des Betriebssystems wieder her.",
+    "verification": "Quellenprüfung am 2026-10-14 anhand von apps/mobile/src/backup/background.ts; apps/mobile/src/backup/policy.ts; apps/mobile/src/backup/settings.ts; apps/mobile/src/backup/runState.ts; apps/mobile/src/backup/ui/engineStatus.ts; apps/mobile/src/backup/ui/CoverageRing.tsx; apps/mobile/src/backup/orchestrator.ts; apps/mobile/src/backup/ledger.ts; apps/mobile/src/onboarding/permissions.ts; apps/mobile/src/upload/uploadBlock.ts. Kein Hintergrundlauf auf einem physischen Gerät durchgeführt. Nur lokale Repository-Nachweise; keine Anfrage an die Produktionsumgebung.",
+    "keyword0": "Mobile Sicherung pausiert",
+    "keyword1": "Fotosicherung im Hintergrund",
+    "keyword2": "Warten auf WLAN",
+    "keyword3": "dosya-Sicherung läuft nicht",
+    "alt7": "Abhilfe bei mobiler Sicherung: Backup-Status prüfen, Fotozugriff und Wartezustände klären, einen Upload im Vordergrund abschließen und spätere Hintergrundstarts testen.",
+    "alt8": "Mobile dosya-Verfügbarkeitsseite zum Ermitteln der installierten iPhone- oder Android-App vor Prüfung der plattformspezifischen Hintergrundeinstellungen.",
+    "body0": "Prüfen Sie zuerst, ob ein Foto bei geöffneter dosya-App hochgeladen wird. Gelingt das nicht, prüfen Sie Berechtigung, Konto, Workspace, Speicher und Dateiregeln. Gelingt es, gibt es aber bei geschlossener App keinen Fortschritt, prüfen Sie die Zeitplanung und Hintergrundbeschränkungen des Betriebssystems.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14.webp\" alt=\"Abhilfe bei mobiler Sicherung: Backup-Status prüfen, Fotozugriff und Wartezustände klären, einen Upload im Vordergrund abschließen und spätere Hintergrundstarts testen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Öffnen Sie zuerst eine neue Cloud-Kopie. So unterscheiden Sie eine verweigerte Übertragung von einer Verzögerung durch die Zeitplanung des Betriebssystems, bevor Sie die geschlossene App testen. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-background-backup-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Schritte",
+    "body6": "Öffnen Sie **Sicherung** und prüfen Sie den Workspace oben. Die Beschriftung in der Mitte zeigt, was Sie als Nächstes prüfen sollten:",
+    "body8": "- **Pausiert, bis WLAN verfügbar ist**: Verbinden Sie das Gerät mit WLAN oder schalten Sie die WLAN-Beschränkung aus.\n- **Pausiert bis zum Aufladen**: Schließen Sie ein Ladegerät an oder deaktivieren Sie die Ladepflicht.\n- **Pausiert (offline)**: Stellen Sie vor dem Wiederholen die Netzwerkverbindung wieder her.\n- **Abkühlphase…**: Entlasten Sie das Gerät und lassen Sie es abkühlen. Der Lauf kann automatisch weitergehen.\n- **Pausiert** mit **Zum Wiederholen tippen**: Ein blockierender Uploadzustand wurde gespeichert. Beheben Sie die angezeigte Ursache und tippen Sie einmal zum Entsperren und Wiederholen.\n- **Bereit**: Die Automatik ist aus. Aktivieren Sie sie oder starten Sie manuell.\n- **Geschützt**: Die Sicherung ist aktiviert und ruht. Prüfen Sie Sicherungsabdeckung und letzte Aktivität. Eine ständige Uploadanzeige ist nicht zu erwarten.",
+    "body10": "Haben Sie zuvor **Sicherung anhalten** gewählt, bleiben automatische Auslöser gestoppt, bis Sie wieder starten. Ein Neustart der App allein hebt diese Wahl nicht auf.",
+    "body12": "## Fotozugriff und Auswahl korrigieren",
+    "body14": "dosya muss Fotos oder Videos lesen dürfen, um sie hochzuladen. Gewähren Sie in den App-Einstellungen des Betriebssystems Zugriff auf Photos/Media. Auf dem iPhone sichert **Limited Access** nur die für dosya ausgewählten Elemente. Ergänzen Sie das fehlende Element oder erweitern Sie den Zugriff, wenn Sie das möchten.",
+    "body16": "Prüfen Sie unter **Sicherung → Was gesichert wird** die Album-, Medientyp-, Datums- und Größenfilter. Ausgeschlossene Elemente zählen nicht zur gesamten Sicherungsabdeckung und werden nicht als ausstehend erfasst. Nicht verfügbare Mediathekselemente, etwa iCloud-Originale oder neuerdings eingeschränkte Fotos, werden später erneut versucht und als Hinweis angezeigt.",
+    "body18": "## Strom- und Netzwerkregeln prüfen",
+    "body20": "Standardmäßig wird nur WLAN genutzt. Ein Ladegerät ist nicht erforderlich; ohne Stromanschluss startet die Sicherung erst ab 20 % Akku. Dieser Mindeststand gilt nur für den Start. Laufende Uploads warten, wenn sich Verbindung, WLAN oder die Erfüllung der Ladepflicht ändern. Ein Unterschreiten der Akkugrenze allein pausiert keine aktive Übertragung.",
+    "body22": "Das Betriebssystem bestimmt den tatsächlichen Hintergrundstart. dosya fordert regelmäßige Arbeit mit mindestens 15 Minuten Abstand an. Android und iOS können sie wegen Akku, Temperatur, Netzwerk oder Zeitplanung verzögern. Die 15 Minuten sind ein angeforderter Mindestabstand und garantieren keinen Start zu diesem Zeitpunkt.",
+    "body24": "Erlauben Sie in den Geräteeinstellungen Hintergrundaktivität und Datennutzung für dosya. Ist Ihnen eine durchgehende Sicherung wichtig, deaktivieren Sie Akkusparregeln, die geplante Arbeit der App verhindern. Auf dem iPhone können unterstützte Uploads nach dem Sperren des Geräts nativ im Hintergrund weiterlaufen. Android nutzt während der Übertragung den Sicherungsdienst im Vordergrund. Erzwungenes Beenden oder Betriebssystembeschränkungen können spätere Hintergrundstarts verhindern.",
+    "body26": "## Upload im Vordergrund nachweisen",
+    "body28": "1. Lassen Sie dosya unter **Sicherung** geöffnet, mit einer erlaubten Netzwerkverbindung und ausreichend Strom.\n2. Wählen Sie ein neues, nicht vertrauliches Foto innerhalb der aktuellen Filter.\n3. Starten oder wiederholen Sie die Sicherung einmal. Beobachten Sie **Scan läuft…**, die Warteschlange und den Uploadzustand je Datei.\n4. Wird der Upload wegen Speicher, Mitgliedschaft, Uploadberechtigung, gesperrter Erweiterung oder Dateigröße abgelehnt, beheben Sie die Ursache im genannten Workspace. Die Hintergrundplanung umgeht keine Serverregel.\n5. Warten Sie, bis das Element weder aussteht noch in der Warteschlange ist. Öffnen Sie **Dateien** im selben Workspace und dort die Cloud-Kopie.",
+    "body30": "Für jedes wiederholt unlesbare oder fehlerhafte Element gibt es automatisch höchstens fünf Versuche. Danach bleibt es in der Fehlerzahl, bis Sie es in der Fehleransicht ausdrücklich erneut versuchen. **zu groß** wird erst nach einer Änderung des Größenfilters oder der Quelle erneut versucht. Bei unverändertem Limit wird dieselbe Dateigröße auch durch Wiederholen nicht zulässig.",
+    "body32": "<figure class=\"help-screenshot\"><a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\"><img src=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\" alt=\"Mobile dosya-Verfügbarkeitsseite zum Ermitteln der installierten iPhone- oder Android-App vor Prüfung der plattformspezifischen Hintergrundeinstellungen.\" width=\"900\" height=\"766\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Nutzen Sie die Betriebssystemanleitung für die installierte mobile Plattform. Berechtigungseinstellungen im Browser steuern keine native Fotosicherung. <a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body34": "## Erwartetes Ergebnis",
+    "body36": "Lassen Sie nach erfolgreichem Vordergrundtest die automatische Sicherung aktiviert und erstellen Sie ein neues, unbedenkliches Foto innerhalb der Filter. Sperren oder verlassen Sie die App normal, ohne das Beenden zu erzwingen. Öffnen Sie dosya später erneut. Im Vordergrund werden abgeschlossene Hintergrundaufgaben verbucht und ausstehende Aufgaben geprüft. Prüfen Sie **Aktivität** und öffnen Sie die neue Cloud-Kopie unter **Dateien**.",
+    "body38": "Ein Hintergrundlauf entfällt bei abgemeldetem Konto, ausgeschalteter Automatik, fehlendem Ziel-Workspace, manuell gestoppter Sicherung, blockierenden Regeln oder einer Uploadsperre, die manuelles Wiederholen erfordert. Gelingt die Kopie im Vordergrund, aber wiederholt keine Hintergrundarbeit, nennen Sie in einem privaten Support-Ticket: Telefonmodell, Betriebssystem- und dosya-Version, angezeigten Sicherungszustand, Workspace, Strom- und Netzwerkregeln, ungefähre Testzeit und ob die App erzwungen beendet wurde. Fügen Sie private Fotoinhalte nur bei, wenn der Support eine genehmigte Übertragungsmethode nennt.",
+    "body40": "## Verwandte Anleitungen",
+    "body42": "- [Mobile Berechtigungen verwalten](/account/mobile-permissions)\n- [Sicherungsfortschritt überwachen](/files/mobile-backup-progress)\n- [Speichernutzung verstehen](/uploading/storage-usage)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "recovery path means remedy steps (Abhilfe), not a filesystem Pfad."
+    },
+    "body0": {
+      "term": "hochgeladen wird is the passive form of hochladen."
+    },
+    "body14": {
+      "term": "hochzuladen is the infinitive with zu of hochladen."
+    },
+    "body26": {
+      "term": "upload path means proving the transfer works; no filesystem Pfad is meant."
+    },
+    "body30": {
+      "term": "Fehleransicht is a UI view, not an Ansehen action or Aufruf."
+    }
+  }
+}

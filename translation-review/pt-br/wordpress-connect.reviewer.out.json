@@ -1,0 +1,52 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Conecte um site WordPress",
+    "summary": "Conecte o dosya Backup pelo wp-admin, escolha um espaço de trabalho permitido, aprove o site e confira a chave de backup restrita, a pasta e o status.",
+    "verification": "Código-fonte revisado em 2026-10-14. Nenhum site de produção conectado. Afirmações conferidas em apps/wordpress/README.md, apps/wordpress/src/Wp/Plugin.php, apps/wordpress/src/Wp/Connector.php, apps/wordpress/src/Wp/Admin/Connect.php, apps/wordpress/src/Wp/Admin/ViewModel/ConnectCard.php, apps/web/src/pages/connect/wordpress.tsx, apps/api/src/lib/wp/connect.ts, apps/api/src/lib/plans.ts, apps/api/src/pages/api/wp/connect/authorize.ts e apps/web/src/pages/connect/wordpress.test.tsx. Diagramas de fluxo de trabalho descrevem controles e resultados verificados, não capturas de produção.",
+    "keyword0": "backup WordPress",
+    "keyword1": "conectar WordPress",
+    "keyword2": "integração WordPress",
+    "keyword3": "envio de arquivo",
+    "alt7": "Mapa de conexão WordPress da aba dosya à aprovação do espaço de trabalho e ao estado Connected to dosya.",
+    "alt8": "Página de integração Zapier do dosya só para comparação: WordPress cria a chave por Allow, sem colar chave de API.",
+    "body0": "Conecte a extensão dosya Backup pelo WordPress, escolha onde guardar as cópias fora do servidor e aprove uma credencial feita para esse site. A conexão nunca pede sua senha de administrador do WordPress.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/wordpress-connect-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-connect-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-connect-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/wordpress-connect-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/wordpress-connect-workflow-map-2026-10-14.webp\" alt=\"Mapa de conexão WordPress da aba dosya à aprovação do espaço de trabalho e ao estado Connected to dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Comece na tela dosya Backup do site, aprove host e espaço de trabalho exibidos no navegador e volte ao cartão de conexão. <a class=\"workflow-map-full\" href=\"/screenshots/wordpress-connect-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-connect-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-connect-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Antes de conectar",
+    "body6": "- A extensão exige WordPress 6.0 ou mais recente, PHP 7.4 ou mais recente, PHP de 64 bits e MySQL ou MariaDB por `mysqli`. Não exige a extensão ZIP do PHP.\n- Em uma instalação de site único, entre com uma função que tenha a capacidade `manage_options` do WordPress. Em multisite, use um administrador de rede com `manage_network_options`.\n- A conta no dosya que aprova deve ser membro sem restrição de pasta no espaço de trabalho escolhido, com `create_folders` e `upload_files`. Um membro restrito a uma pasta não pode colocar a pasta do site na raiz.\n- Planos limitam sites conectados, retenção e proteção: Free 1 site / 7 dias / 24 horas, Starter 3 / 30 / 72, Plus 10 / 90 / 168, Pro 25 / 180 / 336, Business ilimitados / 365 / 720. São limites do plano, não configurações atribuídas automaticamente. Novas conexões começam com retenção de 7 dias e proteção de 24 horas, limitadas pelo plano efetivo. Leia **Retention** e **Protection** do site conectado para os valores reais.",
+    "body8": "## Etapas",
+    "body10": "1. No wp-admin, abra **dosya Backup**, selecione a aba **dosya** e pressione **Connect to dosya**.\n2. Se o dosya pedir login, entre nesse navegador. Não reutilize uma URL de conexão dos favoritos: o WordPress guarda o pedido pendente por 15 minutos e o código único de aprovação vale 5 minutos.\n3. Em **Connect _host_ to dosya**, compare o nome e o host do site com a instalação WordPress de onde iniciou.\n4. Em **Salvar backups no espaço de trabalho**, escolha o espaço de trabalho desejado. A página mostra contagem de sites, dias de retenção e horas de imutabilidade do plano.\n5. Pressione **Permitir**. O dosya cria `WordPress Backups/<site name> (<host>)`. Se já existir, usa `(2)`, `(3)` ou outro sufixo disponível.\n6. Ao voltar ao wp-admin, procure **Connected to dosya**. Confirme a conta, o espaço de trabalho, **Folder**, **Retention** e **Protection** antes do backup.",
+    "body12": "A chave emitida grava na pasta de backup desse site e registra seus backups. Não pode navegar pelo resto do espaço de trabalho, substituir um backup nem excluir uma cópia protegida.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Página de integração Zapier do dosya só para comparação: WordPress cria a chave por Allow, sem colar chave de API.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Outras integrações podem mostrar configuração de chave de API. WordPress usa a aprovação **Connect to dosya** exclusiva e não deve receber chave de acesso total criada manualmente. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body16": "## Resultado esperado",
+    "body18": "O cartão do wp-admin diz **Connected to dosya**, identifica o espaço de trabalho e a pasta selecionados e oferece **Open in dosya ↗** e **Disconnect**. O primeiro backup pode ficar no servidor e enviar uma segunda cópia à pasta exibida.",
+    "body20": "## Se a conexão falhar",
+    "body22": "- **Your plan's connected site limit is reached.** Desconecte um site sem uso ou escolha um plano com limite maior de sites.\n- **You don't have permission to back up a site into this workspace.** Peça ao administrador permissões para criar pastas e enviar ou escolha um espaço de trabalho onde já as tenha.\n- **This connect link expired or was already used. Start again.** Volte à aba **dosya** da extensão e inicie um novo pedido.\n- **This connect link does not match the request this site started. Start again.** Use a mesma sessão wp-admin e sua aba mais recente. O estado pertence a um pedido.\n- **The site's folder in dosya no longer exists. Connect the site again.** Aprovar de novo cria outra pasta e chave restrita. Não restaura a pasta excluída.\n- **Connecting was cancelled. Nothing was changed.** Reinicie só quando puder aprovar o site e o espaço listados.",
+    "body24": "## Guias relacionados",
+    "body26": "- [Conecte uma conta na nuvem](/integrations/connect-cloud-account)\n- [Fale com o suporte](/troubleshooting/contact-support)\n"
+  },
+  "terms": [
+    {
+      "en": "dosya Backup",
+      "pt-BR": "dosya Backup",
+      "pos": "plugin proper name",
+      "where": "Official WordPress plugin/menu name in actual PHP source, not similarly spelled translated dosya web heading",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body6": {
+      "decimal": "6.0 and 7.4 are software versions, not decimal quantities.",
+      "term": "Pedido de aprovação is authorization consent, not generic HTTP requisição. Novas conexões is adjective inflection, not Novo create-menu label."
+    },
+    "body10": {
+      "term": "Pedido pendente is an approval-flow request, not HTTP requisição."
+    },
+    "body14": {
+      "term": "Acesso total conveys full-scope key in this credential context."
+    },
+    "body22": {
+      "term": "Exact English request/match errors remain documentary literals. Match refers to correlation with started request, not search resultado."
+    }
+  }
+}

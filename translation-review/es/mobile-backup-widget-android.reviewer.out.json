@@ -1,0 +1,40 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Añade el widget de copia de seguridad de dosya en Android",
+    "summary": "Añade el widget de copia de seguridad al inicio de Android. Interpreta sus tamaños pequeño y mediano, actualización, datos antiguos, aviso de almacenamiento y acción al tocarlo.",
+    "verification": "Fuentes revisadas localmente el 14/10/2026: apps/mobile/modules/dosya-backup-status/android/src/main/AndroidManifest.xml, apps/mobile/modules/dosya-backup-status/android/src/main/res/xml/backup_widget_info.xml, apps/mobile/modules/dosya-backup-status/android/src/main/java/dev/dosya/backupstatus/BackupWidgetProvider.kt, apps/mobile/modules/dosya-backup-status/android/src/main/java/dev/dosya/backupstatus/WidgetRenderer.kt, apps/mobile/src/backup/statusBridge.ts. No se probó el comportamiento en producción. Esta revisión está pendiente de publicación.",
+    "keyword0": "widget de copia de seguridad móvil Android",
+    "keyword1": "Estado y widgets de la copia de seguridad móvil",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Widget de Android: entrada de copia de seguridad de dosya, tamaño pequeño o mediano, ejecución que fija el nombre del espacio de trabajo y comprobación en la aplicación cuando nombre y almacenamiento pueden diferir.",
+    "body0": "El widget de inicio de Android está registrado como **dosya backup** y se puede redimensionar horizontal o verticalmente. Muestra el tamaño mediano si el ancho mínimo comunicado es de 180 dp o más. Con menos ancho, muestra el pequeño.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14.webp\" alt=\"Widget de Android: entrada de copia de seguridad de dosya, tamaño pequeño o mediano, ejecución que fija el nombre del espacio de trabajo y comprobación en la aplicación cuando nombre y almacenamiento pueden diferir.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Widget de Android: coloca **dosya backup**, inicia una copia para fijar el nombre del espacio de trabajo, compara los datos de ambos tamaños y verifica el espacio de trabajo actual en la aplicación. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-backup-widget-android-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "Es un widget nativo de Android. Requiere una compilación de producción o con cliente de desarrollo que incluya `dosya-backup-status`. Expo Go no puede cargar ese módulo nativo.",
+    "body6": "## Pasos",
+    "body8": "1. Mantén pulsada una zona vacía del inicio de Android y abre **Widgets** en el lanzador.\n2. Busca **dosya backup** bajo dosya y arrástralo al inicio.\n3. Ajusta el widget a un tamaño pequeño o a un ancho de al menos 180 dp para ver los datos del tamaño mediano.\n4. Abre dosya e inicia sesión. Puede publicar datos de inmediato, pero el nombre del espacio de trabajo queda vacío hasta iniciar un análisis de copia de seguridad.\n5. Inicia una copia pequeña. Compara **Backing up**, el progreso y la velocidad actual con la pantalla de copia de seguridad.\n6. Toca el widget para abrir dosya y verificar allí el espacio de trabajo activo y la transferencia. No confirmes el destino solo con el nombre del widget.",
+    "body10": "### Qué muestra cada tamaño",
+    "body12": "La tarjeta pequeña muestra **dosya.dev**, un círculo de almacenamiento, **Backing up** o **Protected** y la hora de la última ejecución, si existe. La mediana añade el nombre del espacio de trabajo, **Free**, **Used** y, en curso, **Progress** con **Speed now**, o en reposo, **Last backup** con **Last speed**.",
+    "body14": "El círculo usa el color de aviso al llegar al 90 % de almacenamiento usado. Si faltan datos, muestra un guion, sin inventar un porcentaje. Sin datos compartidos, indica **Open dosya to see your backup**.",
+    "body16": "### Actualización y datos desactualizados",
+    "body18": "Los cambios de fase, espacio de trabajo activo y tema y las ejecuciones completadas se envían de inmediato. El progreso normal se limita a un envío cada 15 segundos. Cambiar de espacio de trabajo cambia la consulta de almacenamiento, pero no fija `workspaceName`. El nombre se escribe solo al iniciar un análisis y se conserva al volver al reposo. Antes de la primera ejecución puede estar vacío. Tras cambiar de espacio de trabajo en reposo, puede quedar desactualizado o no coincidir con el almacenamiento activo. Android considera antiguo un estado activo de más de 3.600 segundos y muestra **Protected**, sin afirmar que una transferencia de hace una hora siga en curso.",
+    "body20": "El widget sigue el modo claro u oscuro del teléfono con ambas paletas del tema activo de dosya. Tocar cualquier parte de la tarjeta abre la aplicación. No tiene botón de pausa ni reintento.",
+    "body22": "## Resultado esperado",
+    "body24": "El widget muestra los últimos datos publicados de copia de seguridad, el almacenamiento del espacio de trabajo activo y los datos actuales o de la última ejecución. Confirma el destino en dosya si el nombre está vacío o difiere del espacio de trabajo activo. Se actualiza tras eventos relevantes, sigue el tema del sistema y abre dosya al tocarlo.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Supervisa la copia de seguridad](/files/mobile-backup-progress)\n- [Resuelve pausas en segundo plano](/troubleshooting/mobile-background-backup)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source review refers to inspected code, not remote-import source/origen."
+    },
+    "body2": {
+      "term": "Place means put the widget on the home screen, not a family-plan plaza."
+    },
+    "body18": {
+      "decimal": "3.600 seconds is a thousands-grouped integer, preserving exactly3600seconds, not a decimal quantity."
+    }
+  }
+}

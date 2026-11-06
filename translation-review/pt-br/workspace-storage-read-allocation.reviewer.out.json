@@ -1,0 +1,104 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Entender a alocação de armazenamento do espaço de trabalho",
+    "summary": "Interprete o armazenamento usado, total e livre do espaço de trabalho, diferencie o limite máximo da margem disponível da conta e entenda que a alocação não reserva espaço.",
+    "verification": "Revisado localmente em 2026-10-14 com base em apps/api/src/lib/quota.ts, pages/api/workspaces/index.ts, workspaces/[id]/index.ts, workspaces/[id]/upload-limits.ts, apps/web/src/components/layout/dashboard-sidebar.tsx e testes da visualização de armazenamento. Nenhuma requisição em produção foi feita.",
+    "keyword0": "consultar alocação de armazenamento do espaço de trabalho",
+    "keyword1": "controles de armazenamento do espaço de trabalho",
+    "keyword2": "cota de armazenamento do espaço de trabalho",
+    "keyword3": "armazenamento na nuvem para equipes",
+    "alt7": "Sequência de armazenamento que separa bytes usados, total exibido, espaço livre efetivo no espaço de trabalho e margem disponível da conta do proprietário.",
+    "alt8": "Distribuição do armazenamento da dosya que diferencia o uso do espaço de trabalho da capacidade restante na conta do proprietário.",
+    "body0": "O seletor de espaços de trabalho resume a capacidade de armazenamento de cada um. Leia **used**, **total** e **free** juntos. O máximo do espaço de trabalho e o armazenamento compartilhado da conta do proprietário são aplicados ao mesmo tempo.",
+    "body2": "Um máximo não reserva bytes. O valor **Free** é a menor margem disponível entre o máximo do espaço de trabalho e a capacidade restante da conta do proprietário. Outros espaços dessa conta podem reduzi-lo mesmo sem mudanças neste espaço.",
+    "body4": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-storage-read-allocation-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/workspace-storage-read-allocation-help-workflow-2026-10-14.webp\" alt=\"Sequência de armazenamento que separa bytes usados, total exibido, espaço livre efetivo no espaço de trabalho e margem disponível da conta do proprietário.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Use a linha **… livres de …** do seletor para saber quanto pode enviar. Consulte depois Limites máximos para conferir se o total vem de um máximo do espaço de trabalho. <a href=\"/screenshots/workspace-storage-read-allocation-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body6": "## Como os valores são calculados",
+    "body8": "| Campo | Cálculo |\n| --- | --- |\n| **used** | Bytes não negativos contabilizados neste espaço de trabalho. Conteúdo na lixeira conta até a exclusão definitiva. |\n| **total** | O máximo explícito do espaço de trabalho em bytes, se definido. Caso contrário, a capacidade efetiva da conta do proprietário. |\n| **free** | `max(0, min(total − workspace used, account limit − usage across all owned workspaces))`. |\n| **cap** | **Limite total de armazenamento do espaço de trabalho** × 1.073.741.824 bytes, ou ausente se o espaço de trabalho não tiver máximo. |\n| **account used** | Soma dos contadores de armazenamento usado de todos os espaços de trabalho do mesmo proprietário. |",
+    "body10": "A interface usa unidades binárias: 1 MB equivale a 1.048.576 bytes, 1 GB a 1.073.741.824 bytes e 1 TB a 1.099.511.627.776 bytes. Valores de pelo menos 1 GB são arredondados na exibição. Use o tamanho exato em bytes para testar um limite apertado.",
+    "body12": "## Etapas",
+    "body14": "1. Abra o seletor e encontre o espaço de trabalho desejado pelo nome e ícone.\n2. Anote a linha **… livres de …**. O primeiro valor é o espaço livre efetivo. O segundo é o total do espaço de trabalho descrito acima.\n3. Mude para esse espaço e abra **Configurações → Limites máximos** se sua função tiver **Acessar configurações**.\n4. Leia **Limite total de armazenamento do espaço de trabalho**. Um campo vazio indica que o total segue a capacidade da conta do proprietário. Não significa zero bytes.\n5. Compare a **margem disponível do máximo do espaço de trabalho** com a capacidade restante na conta do proprietário. O menor valor explica o espaço livre efetivo no seletor.\n6. Confira **Armazenamento por membro** se um membro não conseguir enviar mesmo com espaço livre. Essa regra separada mede os bytes existentes do membro mais o arquivo de entrada.\n7. Para automação ou um cliente próprio, consulte a resposta de limites de envio do espaço de trabalho. Trate `storage_remaining_bytes` como uma indicação: o cache de cota pode estar até 60 segundos desatualizado. O servidor toma a decisão final com os bytes medidos.",
+    "body16": "<figure class=\"help-screenshot\"><a href=\"/screenshots/storage-breakdown-2026-10-12.webp\"><img src=\"/screenshots/storage-breakdown-2026-10-12.webp\" alt=\"Distribuição do armazenamento da dosya que diferencia o uso do espaço de trabalho da capacidade restante na conta do proprietário.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A margem disponível da conta é compartilhada por todos os seus espaços de trabalho. O máximo de um espaço só se aplica às gravações nele. <a href=\"/screenshots/storage-breakdown-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body18": "## Exemplos",
+    "body20": "Uma conta tem 100 GB no total e usa 80 GB nos seus espaços de trabalho. O espaço A tem máximo de 50 GB e usa 20 GB. A margem disponível do espaço é de 30 GB, mas só restam 20 GB na conta. Por isso, o espaço A mostra 20 GB livres.",
+    "body22": "Uma conta tem 500 GB no total e usa 100 GB. O espaço de trabalho B tem máximo de 25 GB e usa 24 GB. A margem disponível da conta é 400 GB, mas só resta 1 GB no espaço. Por isso, ele mostra 1 GB livre.",
+    "body24": "Mandar um arquivo de 5 GB para a lixeira não muda o contador de uso de imediato. Excluir definitivamente esse conteúdo libera armazenamento. Movê-lo para outro espaço de trabalho da mesma conta pode mudar os contadores dos dois espaços, mas não reduz o uso total da conta.",
+    "body26": "## Resolva leituras inesperadas",
+    "body28": "**O espaço de trabalho parece vazio, mas tem pouco espaço livre.** Outro espaço da mesma conta está consumindo a capacidade compartilhada. Abra o painel de espaços de trabalho da conta para ver o uso dos espaços que ela possui.",
+    "body30": "**O total é um número redondo menor que o do plano.** Há um **Limite total de armazenamento do espaço de trabalho** explícito ativo. Só pode alterá-lo quem tem **Acessar configurações** e **Alterar limite total de armazenamento**.",
+    "body32": "**Um membro atingiu um limite mesmo com espaço livre.** Confira **Armazenamento por membro**, **Tamanho máximo de arquivo enviado**, as regras de extensão e os limites da credencial. O valor de armazenamento só abrange a capacidade total da conta e do espaço de trabalho.",
+    "body34": "**O valor ainda não reflete uma transferência recente.** Recarregue após a operação terminar. A indicação de bytes restantes na verificação prévia pode estar desatualizada por até 60 segundos devido ao cache. A verificação de conclusão mede os bytes reais antes de confirmá-los.",
+    "body36": "## Resultado esperado",
+    "body38": "O espaço livre registrado corresponde à menor margem disponível aplicável e nunca fica negativo. Antes de mudar configurações, você consegue explicar se o envio é limitado pelo máximo do espaço de trabalho, pela capacidade compartilhada do proprietário ou por uma regra separada por membro ou arquivo.",
+    "body40": "## Guias relacionados",
+    "body42": "- [Revise a alocação de armazenamento](/workspaces/storage-allocation)\n- [Entenda o uso do armazenamento](/uploading/storage-usage)\n"
+  },
+  "terms": [
+    {
+      "en": "allocation (storage)",
+      "pt-BR": "alocação",
+      "pos": "noun f",
+      "where": "configured workspace storage capacity or administrative distribution, not a reservation of physical bytes",
+      "rejected": []
+    },
+    {
+      "en": "headroom (storage capacity)",
+      "pt-BR": "margem disponível",
+      "pos": "noun f",
+      "where": "remaining bytes under account or workspace capacity; effective free space takes the smaller applicable margin",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "alt7": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "alt8": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "body2": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context.",
+      "catalog": "Source-capitalized Free refers to storage.free, not the Free plan; retain source field identifier with precise override."
+    },
+    "body8": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context.",
+      "catalog": "used/total/free and cap/account used are canonical source mathematical/API field aliases, retained English. Protected inline formula is byte-exact.",
+      "decimal": "1.073.741.824 is Brazilian thousands grouping, not a decimal fraction."
+    },
+    "body14": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context.",
+      "catalog": "Actual Settings→Hard limits path uses common.heading.settings and settings.tooltip.hardLimits; switcher line copies full template with documentary numeric ellipses."
+    },
+    "body16": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "body20": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "body22": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "body28": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "body38": {
+      "term": "entitlement in this storage-only calculation means available byte capacity, not broader account rights. headroom uses scoped margem disponível. Owner references are preserved as proprietário or same-account ownership in context."
+    },
+    "body0": {
+      "catalog": "used/total/free are literal raw storage object keys from workspaces API and DashboardSidebar, not standalone translated UI labels."
+    },
+    "body4": {
+      "catalog": "Full common.action.formattedvalueFreeOfStoragetotal template copied with both numeric arguments rendered as documentary ellipses: … livres de …. Actual hard-limit section is Limites máximos."
+    },
+    "body10": {
+      "decimal": "All grouped byte counts preserve binary MB/GB/TB quantities; GB display remains source convention."
+    },
+    "verification": {
+      "source": "All literal source paths unchanged.",
+      "term": "upload only occurs within immutable English upload-limits.ts source path."
+    }
+  }
+}

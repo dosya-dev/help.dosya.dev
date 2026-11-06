@@ -1,0 +1,56 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen API-Upload abschließen und prüfen",
+    "summary": "Laden Sie alle Multipart-Teile hoch und schließen Sie die Sitzung einmal ab. Klären Sie verlorene Antworten über den Status und prüfen Sie den gelieferten Dateidatensatz sicher.",
+    "verification": "Am 2026-10-15 lokal anhand von ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧ geprüft. Die überarbeiteten Abschlussschritte wurden noch nicht erneut live geprüft.",
+    "keyword0": "API-Uploadsitzung abschließen",
+    "keyword1": "REST-API-Uploadsitzungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Felder: Teilenummern prüfen, Multipart abschließen, verlorene Abschlussantwort über den Status klären und gelieferte Datei-ID samt Bytezahl prüfen.",
+    "alt8": "Referenz zum API-Uploadabschluss: dosya-REST-API-Übersicht mit Links zu API-Schlüssel und SDKs.",
+    "body0": "Beim Multipart-Abschluss werden die hochgeladenen Teile zu einer Datei zusammengeführt. Er ist nur möglich, wenn die Sitzungserstellung ein ⟦KEEPTOKENF⟧-Objekt statt null lieferte. Ein kleiner Einzel-PUT-Upload wird dagegen an seiner Upload-URL abgeschlossen.",
+    "body2": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧Vier Felder: Teilenummern prüfen, Multipart abschließen, verlorene Abschlussantwort über den Status klären und gelieferte Datei-ID samt Bytezahl prüfen. ⟦KEEPTOKENAV⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAW⟧.⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧",
+    "body4": "## Vor dem Abschluss",
+    "body6": "Laden Sie Teile an ⟦KEEPTOKENG⟧ hoch. Teilenummern beginnen bei 1 und dürfen ⟦KEEPTOKENH⟧ nicht überschreiten. Jeder Teil außer dem letzten muss genau die gelieferte ⟦KEEPTOKENI⟧ haben. Der letzte darf kürzer, aber nicht leer sein. Aktuell gelten 10 MiB als Teilgröße und Obergrenze jedes Inhalts. Für eine bereits angenommene Teilenummer liefert der Server ⟦KEEPTOKENJ⟧ mit dem gespeicherten ETag, statt die Bytes erneut anzunehmen.",
+    "body8": "⟦KEEPTOKENK⟧ liefert ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧, das Zahlenarray ⟦KEEPTOKENQ⟧ und ⟦KEEPTOKENR⟧. Seine ⟦KEEPTOKENS⟧ bleibt bis zum erfolgreichen Abschluss null.",
+    "body10": "## Schritte",
+    "body12": "1. Rufen Sie den Sitzungsstatus ab und vergleichen Sie ⟦KEEPTOKENT⟧ mit jeder Zahl von 1 bis ⟦KEEPTOKENU⟧.\n2. Senden Sie nur fehlende Teile. Halten Sie außer beim letzten die genaue ⟦KEEPTOKENV⟧ ein. Akzeptieren Sie ⟦KEEPTOKENW⟧ als Erfolg einer früheren Wiederholung.\n3. Rufen Sie ⟦KEEPTOKENX⟧ ohne JSON-Inhalt auf, sobald alle benötigten Teile vorliegen.\n4. Speichern Sie aus der HTTP-201-Antwort ⟦KEEPTOKENY⟧, tatsächliche ⟦KEEPTOKENZ⟧, ⟦KEEPTOKENAA⟧, ⟦KEEPTOKENAB⟧, Name, Erweiterung, MIME-Typ, Region und Erstellungszeit.\n5. Geht die Abschlussantwort verloren, fragen Sie vor einer Wiederholung den Statusendpunkt ab. ⟦KEEPTOKENAC⟧ und seine nicht leere ⟦KEEPTOKENAD⟧ klären das Ergebnis.\n6. Rufen Sie ⟦KEEPTOKENAE⟧ mit lesefähigen Zugangsdaten auf oder bestätigen Sie das Ergebnis in dosya. Vergleichen Sie Ziel, Dateiname und tatsächliche Bytezahl.",
+    "body14": "## Abschlussantworten",
+    "body16": "Ein erfolgreicher Multipart-Abschluss liefert ⟦KEEPTOKENAF⟧ und ⟦KEEPTOKENAG⟧. Der boolesche Wert bedeutet: Die zusammengesetzten Teile wurden nicht gegen einen Client-Hash geprüft. Er meldet keine abweichende Prüfsumme.",
+    "body18": "dosya lehnt eine unbekannte Sitzung mit ⟦KEEPTOKENAH⟧ ab. Ohne Multipart im Speicher kommt ⟦KEEPTOKENAI⟧. Bei fehlenden Teilen kommt ⟦KEEPTOKENAJ⟧. Ein erneuter Abschluss liefert 409 ⟦KEEPTOKENAK⟧. Ein veralteter Anspruch auf Abschluss kann ⟦KEEPTOKENAL⟧ melden.",
+    "body20": "Eine ausstehende, laufende oder gescheiterte Multipart-Sitzung kann nach 24 Stunden ohne Aktivität bereinigt werden. Der Zeitpunkt ist nicht garantiert. Spätere Upload-Initialisierung kann die Bereinigung einplanen. Der stündliche Abrechnungsjob bearbeitet begrenzt D1-Speicher. Sitzungen in Durable Objects hängen von späterer Mitgliedsaktivität ab. Als letzte Absicherung bricht der Speicherlebenszyklus unvollständige Multipart-Daten sieben Tage nach Beginn ab.",
+    "body22": "Bei Workspaces mit D1-Speicherung löscht der Abrechnungsjob abgeschlossene und gescheiterte Sitzungszeilen nach sieben Tagen. Nur innerhalb dieser Aufbewahrungsfrist lassen sich verlorene Abschlussantworten über den Status klären. Für Sitzungen in Durable Objects ist damit keine gleiche Frist belegt. Klären Sie verlorene Antworten zügig, solange der Status auflösbar ist. Ausstehende Zeilen haben eine eigene Inaktivitätsgrenze von 600 Sekunden. Ein nicht erneuerter Übertragungsplatz der Zugangsdaten wird nach 15 Minuten wieder frei. Der Abschluss gibt ihn frei. Das endgültige Schreiben in Speicher und Datenbank lässt sich über die Uploadsitzung nicht rückgängig machen. Späteres Entfernen erfolgt regulär über Dateipapierkorb und endgültiges Löschen.",
+    "body24": "Eine nicht gelöschte Datei gleichen Namens kann eine neue Version erhalten. Verwenden Sie einen eindeutigen Zielnamen, wenn Sie eine separate Datei benötigen.",
+    "body26": "## Erwartetes Ergebnis",
+    "body28": "Eine HTTP-201-Antwort nennt die fertige Datei und die aus hochgeladenen Teilen gezählten Bytes. Eine spätere Statusanfrage liefert ⟦KEEPTOKENAM⟧ mit derselben Datei-ID.",
+    "body30": "⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧Referenz zum API-Uploadabschluss: dosya-REST-API-Übersicht mit Links zu API-Schlüssel und SDKs. ⟦KEEPTOKENBE⟧Screenshot in voller Größe öffnen⟦KEEPTOKENBF⟧.⟦KEEPTOKENBG⟧⟦KEEPTOKENBH⟧",
+    "body32": "## Weitere Anleitungen",
+    "body34": "- [Über die API hochladen](⟦KEEPTOKENBI⟧)\n- [REST-API-Schnellstart](⟦KEEPTOKENBJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "The German imperative laden … hoch preserves the exact upload action; this is not a renamed Upload UI label."
+    },
+    "alt7": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "alt8": {
+      "term": "This is an overview/SDK documentation entry point in a reference figure, not a renamed Ansehen permission or an Aufruf metric."
+    },
+    "body2": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body6": {
+      "term": "The German imperative laden … hoch preserves the exact upload action; this is not a renamed Upload UI label."
+    },
+    "body22": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body30": {
+      "term": "This is an overview/SDK documentation entry point in a reference figure, not a renamed Ansehen permission or an Aufruf metric."
+    }
+  }
+}

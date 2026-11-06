@@ -1,0 +1,78 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Escolha a configuração de um cliente MCP do dosya",
+    "summary": "Escolha um cliente MCP remoto com OAuth, adicione a URL do conector do dosya, autorize um espaço de trabalho e verifique ferramentas só de leitura sem chave de API.",
+    "verification": "Revisado localmente em 2026-10-15 com base em src/lib/mcp-integration.ts, src/lib/mcp-integration.unit.test.ts, apps/web/src/pages/profile/ai-apps.tsx, apps/mcp/src/index.ts, apps/mcp/src/server.ts, apps/mcp/src/tools/index.ts, apps/api/src/mcp-gateway.ts, apps/api/src/middleware.ts e apps/api/src/lib/oauth/token-shape.ts. OAuth de produção não foi autorizado.",
+    "keyword0": "escolher configuração de cliente MCP",
+    "keyword1": "detalhes de operação do cliente MCP",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: escolher cliente remoto com OAuth, inserir a única URL MCP, autorizar um espaço de trabalho e testar uma busca só de leitura.",
+    "alt8": "Visão geral para desenvolvedores do dosya com referências de API e SDK para configurar um cliente MCP.",
+    "body0": "O MCP do dosya é um conector remoto hospedado, com OAuth, em `https://mcp.dosya.dev/mcp`. Não é um servidor stdio local e não aceita chave de API REST do dosya, segredo de cliente nem comando de shell na configuração do cliente.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: escolher cliente remoto com OAuth, inserir a única URL MCP, autorizar um espaço de trabalho e testar uma busca só de leitura.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>O diagrama mostra a escolha de cliente remoto com OAuth, a única URL MCP, a autorização de um espaço de trabalho e uma busca só de leitura. <a class=\"workflow-map-full\" href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Antes de começar",
+    "body6": "- Escolha um cliente compatível com servidores MCP HTTP remotos e OAuth. No Claude, o caminho é **Settings → Connectors → Add custom connector**. O ChatGPT usa conectores ou apps personalizados após ativar o modo de desenvolvedor, conforme a disponibilidade no plano.\n- A autorização vincula a conexão a um único espaço de trabalho do dosya.\n- O conector oferece nove ferramentas só de leitura. Operações básicas de arquivo usam `files.read`. Dados da conta exigem autorização adicional de `account.read`, em separado.",
+    "body8": "## Etapas",
+    "body10": "1. Abra as configurações de conectores do cliente. Se só aceitar comando local, executável stdio ou token Bearer estático, escolha um cliente remoto com OAuth.\n2. Adicione um conector personalizado usando exatamente a URL de servidor `https://mcp.dosya.dev/mcp`. Deixe vazios os campos de chave de API, segredo de cliente, comando e ambiente.\n3. Inicie o fluxo OAuth, entre no dosya, confira os escopos pedidos e selecione o espaço de trabalho desejado. Não autorize um espaço apenas por conveniência sem conferir o nome.\n4. Volte ao cliente e confirme que o conector aparece como conectado. Se o cliente mostrar as ferramentas disponíveis, confira o conjunto esperado só de leitura antes de compartilhar contexto com um modelo.\n5. Execute uma listagem ou busca de arquivos de baixo impacto. Confirme que os resultados são do espaço de trabalho vinculado e que não há ferramenta para criar, renomear, mover, enviar, compartilhar nem excluir.\n6. Peça dados da conta só se precisar e aprove a autorização adicional de `account.read` de forma deliberada. Remova e reconecte o conector para mudar o espaço de trabalho vinculado.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Visão geral para desenvolvedores do dosya com referências de API e SDK para configurar um cliente MCP.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A visão geral para desenvolvedores fornece as referências de API e SDK de “Escolha a configuração de um cliente MCP do dosya”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body14": "## Resultado esperado",
+    "body16": "O cliente conclui o fluxo OAuth remoto, lista as ferramentas só de leitura do dosya e retorna dados apenas do espaço de trabalho autorizado na conexão. Nenhuma chave de API REST aparece na configuração do cliente.",
+    "body18": "## Resolva problemas",
+    "body20": "**O cliente pede comando ou pacote stdio.** Ele não aceita o formato do conector remoto do dosya. Use um cliente com MCP HTTP remoto e OAuth.",
+    "body22": "**A autenticação da API REST falha na URL MCP.** Remova a chave de API. Tokens MCP são restritos ao destinatário `mcp.dosya.dev`, e o middleware da API REST os rejeita no sentido inverso.",
+    "body24": "**Aparece o espaço de trabalho errado.** Desconecte e autorize de novo, escolhendo o espaço correto no OAuth. Um argumento de ferramenta não pode ultrapassar a autorização vinculada.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Conecte um cliente MCP](/developers/mcp-connect)\n- [Resolva problemas do MCP](/troubleshooting/mcp)\n"
+  },
+  "terms": [
+    {
+      "en": "connector (MCP)",
+      "pt-BR": "conector",
+      "pos": "noun m",
+      "where": "remote OAuth MCP connection offered by an AI client, distinct a shell command or local stdio server",
+      "rejected": []
+    },
+    {
+      "en": "grant (OAuth)",
+      "pt-BR": "autorização",
+      "pos": "noun f",
+      "where": "revocable OAuth permission pinned to one workspace, distinct sealed cryptographic access grant concessão de acesso",
+      "rejected": []
+    },
+    {
+      "en": "step-up authorization",
+      "pt-BR": "autorização adicional",
+      "pos": "noun f",
+      "where": "deliberate additional OAuth account.read approval beyond required files.read; not account-plan upgrade",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Ferramentas só de leitura preserves file-tool restriction in the full MCP context, not a broader permission."
+    },
+    "alt7": {
+      "term": "Workflow panels are described as quatro painéis; remote qualifies OAuth client, not rclone named connection."
+    },
+    "alt8": {
+      "term": "API and SDK entry points are referências, not archive entries."
+    },
+    "body2": {
+      "term": "Remote qualifies OAuth client, not rclone connection."
+    },
+    "body6": {
+      "term": "Settings is an external Claude control with no supplied BR catalog. Exact documented English path retained per help mode."
+    },
+    "body10": {
+      "term": "Request account information means pedir dados da conta, not an API requisição."
+    },
+    "body12": {
+      "term": "API and SDK entry points are referências, not archive entries."
+    },
+    "body20": {
+      "term": "Supports means aceita o formato here, not customer suporte."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Desactiva descargas de un enlace para compartir",
+    "summary": "Sustituye una URL activa por otra de solo lectura, confirma el bloqueo de descarga de archivo o carpeta y envía la nueva dirección.",
+    "verification": "Código local revisado el 2026-10-14 con apps/web/src/components/share-modal.tsx, apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/api/src/lib/share/access.ts, apps/api/src/lib/share/lock-gate.ts, apps/api/src/lib/share/view-only-image.ts, apps/api/src/lib/share/view-only-image.unit.test.ts, apps/api/src/lib/share/download-session.ts, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts, apps/api/src/pages/api/share/[token]/download-all.ts y pruebas de descarga concretas. Confirmados control web solo al crear, revocación inmediata definitiva, solo lectura efectivo del destino, familias de vista previa, derivados/paso directo/rechazo según formato de imagen, rechazo ZIP de carpeta, recuento de sesiones de bytes de vista previa, acceso persistente concedido al destinatario, final distinto por enlace/correo y bloqueos configurados frente a desbloqueo personal. La captura real de Opciones avanzadas sigue vigente. Corrección concreta el 2026-10-23 con apps/web/src/components/share-modal.tsx, apps/api/src/pages/api/files/share-bundle.ts, apps/api/src/lib/share/create.ts, apps/api/src/pages/api/share/[token]/download-all.ts y src/components/share/ShareShell.astro: campos de conjuntos y ZIP actuales. Se matizó la política para no prometer controles ignorados de conjuntos ni derivados universales. Fecha de revisión completa y capturas conservan ámbito original. Sin acciones de compartir en producción.",
+    "keyword0": "desactivar descargas de archivos compartidos",
+    "keyword1": "enlace de archivo en nube de solo lectura",
+    "keyword2": "compartir archivo sin botón de descarga",
+    "keyword3": "sustituir enlace con descargas",
+    "keyword4": "compartir carpeta de solo lectura",
+    "keyword5": "enlace seguro de vista previa",
+    "alt9": "Opciones avanzadas de Compartir para un enlace nuevo, con Solo lectura bajo contraseña.",
+    "body0": "La web fija **Solo lectura** al crear. Para quitar descargas de una URL existente, revócala y crea otra del mismo destino con **Solo lectura**. Cambia la dirección: todos necesitan la nueva. Usa este flujo con archivo o carpeta; el punto de conexión de conjuntos ignora solo lectura del diálogo. En un conjunto, fija y verifica solo lectura con el editor móvil antes de entregar.",
+    "body2": "## Antes de empezar",
+    "body4": "- Identifica la fila exacta activa en **Compartido → Míos**. Anota destino, destinatarios, contraseña, caducidad y límite de descargas: estos ajustes no se copian solos.\n- Avisa de que la URL original termina al instante. Revocar no se deshace.\n- Confirma que el formato del archivo sea compatible con la vista previa web de dosya. Solo lectura rechaza bytes adjuntos: sin vista previa apta, puede resultar inutilizable.\n- Quitar la descarga dificulta guardar el archivo de la forma habitual, pero lo visible aún puede fotografiarse, transcribirse o capturarse.",
+    "body6": "## Pasos",
+    "body8": "1. Abre **Compartido**, sigue en **Míos** y localiza el enlace cuyas descargas quieras cerrar.\n2. Abre los detalles y confirma **Descargas**: **Permitido**. Copia nombre del destino, no URL, como referencia.\n3. Vuelve a la lista, pulsa **Revocar** y confirma. El token antiguo devuelve al instante **This share link has been revoked** y nunca se restaura.\n4. En **Archivos**, busca el mismo archivo o carpeta y pulsa **Compartir**.\n5. Elige **Mediante enlace** para URL pública o **Por correo** con **Solo estas personas pueden abrirlo.** marcado para verificar correos concretos.\n6. Revisa **Caduca en**, despliega **Opciones avanzadas** y marca **Solo lectura.** Bloquea descargas adjuntas normales. El diálogo resume imágenes como vistas reducidas, pero los bytes dependen del formato, como se explica abajo.\n7. Vuelve a poner contraseña, caducidad, destinatarios y metadatos necesarios del detalle **Compartido** antiguo: nada migra solo.\n8. Sustituye con **Generar enlace** o **Enviar** según destinatarios:\n   - En **Mediante enlace**, pulsa **Generar enlace**, copia la URL de **Enlace para compartir creado**, pulsa **Listo** y abre en privado.\n   - En **Por correo**, pulsa **Enviar**, anota cantidad enviada y correos fallidos y deja que se reinicie y cierre. En **Compartido → Míos**, busca la fila nueva y copia la URL para probar con buzón invitado; por correo no muestra resultado de enlace generado.\n9. Confirma que el archivo compatible abre sin descarga. La vista previa apta de solo lectura consume una plaza configurada al servir primeros bytes. Range del mismo archivo reutiliza esa plaza solo dentro de la misma sesión firmada de una hora. No pruebes bytes de un enlace de una plaza destinado a otro. En carpeta, navega por el árbol visible y confirma que no hay **Download all**.\n10. Distribuye manualmente el nuevo **Mediante enlace**. En **Por correo**, **Enviar** ya envió invitaciones: corrige fallos. En ambos, actualiza mensajes, marcadores o documentos que apuntaban al token **Revocado**.",
+    "body10": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/share-password-2026-10-10.webp\">\n    <img src=\"/screenshots/share-password-2026-10-10.webp\" alt=\"Opciones avanzadas de Compartir para un enlace nuevo, con Solo lectura bajo contraseña.\" width=\"454\" height=\"748\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>Marca <strong>Solo lectura.</strong> antes de generar la URL nueva: el ajuste es del nuevo enlace y no modifica otro existente. <a href=\"/screenshots/share-password-2026-10-10.webp\">Abrir captura a tamaño completo</a>.</figcaption>\n</figure>",
+    "body12": "## Resultado esperado",
+    "body14": "La dirección original está revocada definitivamente. La nueva abre vistas compatibles sin descargar archivos ni archivos comprimidos de carpetas, indica **Descargas: Solo lectura** en los detalles del propietario y es la única URL para acceso futuro.",
+    "body16": "## Qué verá el destinatario",
+    "body18": "- La descarga normal se rechaza con **This file is view-only. Downloads are not allowed.**\n- El archivo comprimido de carpeta, con **This folder is view-only. Downloads are not allowed.**\n- Documentos, medios e imágenes compatibles aún abren en línea. JPEG, PNG y HEIC se recodifican a WebP de hasta 1.600 px en lado mayor.\n- WebP, AVIF, GIF, SVG, BMP e ICO no tienen decodificador de servidor en esta vía: el navegador recibe bytes originales en línea. Solo lectura no garantiza ocultarlos para todo formato de imagen compatible.\n- Se puede navegar por la carpeta sin ZIP. Abrir una vista previa apta de un descendiente consume una plaza si hay máximo: solo lectura no evita ese recuento.\n- Formatos sin vista previa no se hacen descargables por poseer la URL.\n- Las copias descargadas antes de revocar siguen en dispositivos; solo lectura no las recupera.",
+    "body20": "El bloqueo configurado del destino también influye. Un archivo en **Solo lectura** del espacio de trabajo sigue así aunque el enlace para compartir no lo eligiera. Un destino o antecesor cambiado a **Contraseña** con bloqueo completo inutiliza el enlace público; no pide al destinatario la contraseña interna.",
+    "body22": "## Bloqueos y acceso concedido al desbloquear",
+    "body24": "El desbloqueo personal de carpeta o archivo solo sirve para ese miembro con sesión: no reduce las restricciones del acceso público. No permite compartir destino con bloqueo completo, descargar en solo lectura ni reactivar enlace público mientras siga el bloqueo configurado.",
+    "body26": "Cambiar el bloqueo configurado afecta al espacio de trabajo más ampliamente. Pide al propietario autorizado que decida si cambia el destino o mantenlo protegido y comparte una copia adecuada.",
+    "body28": "## Solución de problemas",
+    "body30": "**No aparece Solo lectura.** Despliega **Opciones avanzadas** en **Compartir** actual. Si no puedes crear enlaces, confirma permiso **Crear enlaces para compartir** de tu rol y política del espacio de trabajo.",
+    "body32": "**La URL antigua aún muestra contenido en pestaña abierta.** Una página ya cargada no prueba revocación. Recarga o abre la URL exacta en privado: la API debe rechazar el nuevo acceso.",
+    "body34": "**Aún hay botón de descarga.** Compara dirección completa con la nueva de **Compartido → Míos** y confirma **Descargas: Solo lectura** en detalle. Varios enlaces pueden ir al mismo destino; cambiar uno no cambia otros.",
+    "body36": "**No se previsualiza.** El modo de solo lectura puede estar bien aplicado, pero el formato no ser apto para mostrarse en línea. JPEG, PNG y HEIC mayores de 32 MiB o no decodificables se rechazan sin recurrir al original. Convierte o entrega una copia compatible si deben seguir desactivadas las descargas.",
+    "body38": "**Falta ZIP de carpeta, pero abren vistas individuales.** Es normal en solo lectura. La primera sesión lógica de bytes de cada vista aún consume plaza configurada. Si no es solo lectura, revisa recuento de descargas, cuota de transferencia Free y límites del archivo comprimido ZIP de 10.000 entradas y 5 GiB.",
+    "body40": "## Preguntas frecuentes",
+    "body42": "### ¿Puedo reactivar descargas en la misma URL?",
+    "body44": "La web actual no edita el campo en el mismo enlace. Revoca y crea otro con **Solo lectura** desmarcado. La API autenticada permite más cambios, pero no amplía los controles actuales de la web.",
+    "body46": "### ¿Solo lectura impide capturas?",
+    "body48": "No. Cambia bytes y controles servidos por dosya; no evita capturar contenido mostrado en el dispositivo.",
+    "body50": "### ¿Una contraseña desactiva descargas?",
+    "body52": "No. La contraseña controla la entrada. Marca **Solo lectura** aparte para permitir vista previa sin descargar tras desbloquear.",
+    "body54": "## Guías relacionadas",
+    "body56": "- [Crea y prueba un enlace](/sharing/create-link)\n- [Comparte una carpeta con una URL](/sharing/folder-link)\n- [Revoca un enlace definitivamente](/sharing/revoke-link)\n- [Prueba la vista de destinatario en privado](/sharing/share-preflight-private-window)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed describe código, no origen de importación."
+    },
+    "body8": {
+      "free": "Solo estas personas pueden abrirlo copia casilla localizada de share-modal.tsx. El error revocado es mensaje API, no título público.",
+      "term": "Replace describe sustituir entrega, no el botón Reemplazar del editor."
+    },
+    "body10": {
+      "free": "Solo lectura copia etiqueta del diálogo de creación web."
+    },
+    "body14": {
+      "free": "Descargas: Solo lectura copia las dos etiquetas del panel real de share-analytics.tsx."
+    },
+    "body18": {
+      "decimal": "1.600 son mil seiscientos píxeles, separador español."
+    },
+    "body38": {
+      "decimal": "10.000 mantiene las diez mil entradas con separador español."
+    },
+    "summary": {
+      "term": "Replace es sustituir una URL, no botón Reemplazar del editor."
+    },
+    "keyword3": {
+      "term": "Replace significa sustituir un enlace, no el botón del editor."
+    },
+    "body4": {
+      "term": "End se refiere al cierre inmediato de URL, no a finalizar conversación."
+    },
+    "body44": {
+      "term": "In place indica el mismo enlace; replace es sustituirlo. No son plaza familiar ni botón Reemplazar del editor."
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Diagnosticar una transferencia de Vault atascada"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 189,
+    "text": "Diagnostica subidas y descargas de Vault que parecen atascadas, teniendo en cuenta el trabajo en memoria y por archivos sucesivos. Reintenta sin duplicar lo ya completado."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 787,
+    "text": "Revisado con apps/web/src/stores/e2ee.ts, apps/web/src/components/e2ee/unlock-gate.tsx, apps/web/src/components/e2ee/encrypted-browser.tsx y packages/e2ee-client/src/file.ts el 2026-10-14. No se consultó el funcionamiento en producción. Esta revisión está pendiente de publicación. Comprobación puntual del código el 2026-10-23: se verificó que fileDeps de apps/web/src/stores/e2ee.ts captura referencias a la sesión y al espacio por cada subida o descarga asíncrona. Bloquear borra las referencias activas del motor y del estado sin señal de cancelación. Se distinguió el bloqueo de una cancelación garantizada. Se conserva la fecha original de revisión completa. No se realizó ninguna acción de Vault en producción."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "transferencia de Vault atascada"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "recuperación y diagnóstico de Vault"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ayuda de Dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "almacenamiento en la nube"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 182,
+    "text": "Mapa de cuatro pasos adaptado al tema: esperar al estado ocupado de Vault, comprobar conexión y almacenamiento, leer el error exacto y reintentar un archivo."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 295,
+    "text": "La interfaz actual de Vault usa un estado ocupado común, sin progreso por archivo. Para cada subida, lee el archivo elegido en la memoria del navegador, los cifra y sube uno tras otro, actualiza la carpeta y muestra un aviso de éxito o error."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1520,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" alt=\"Mapa de cuatro pasos adaptado al tema: esperar al estado ocupado de Vault, comprobar conexión y almacenamiento, leer el error exacto y reintentar un archivo.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>El mapa refleja las transferencias actuales con un único estado ocupado, no una cola inexistente. <a class=\"workflow-map-full\" href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Pasos"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1745,
+    "text": "1. Mantén la pestaña de Vault abierta mientras se vea el indicador de carga. Recargar o borrar los datos del sitio puede interrumpir la operación y no hay cola para reanudarla. Bloquear borra la sesión activa de la interfaz, pero no garantiza cancelar la transferencia: el trabajo que ya conserva su estado de cifrado o una solicitud en curso pueden completarse. Desbloquea y actualiza el destino antes de reintentar.\n2. En una subida de varios archivos, espera a que acaben los anteriores antes de dar el último por atascado. `uploadFiles` los procesa uno a uno y solo informa del éxito tras actualizar la carpeta.\n3. Comprueba la conexión del navegador, el almacenamiento del espacio de trabajo activo, la política de subida y que el espacio esté vinculado a un espacio de trabajo existente. Ante un rechazo por falta de vínculo, el estado web vincula el espacio al espacio de trabajo activo y reintenta una vez.\n4. Lee el error rojo de Vault y el aviso. Los errores de subida usan **No se pudo subir** con la acción **Denunciar**; los de descarga, **No se pudo descargar**. Los mensajes predeterminados son `No se pudo subir el archivo.` y `No se pudo descargar el archivo.`\n5. Actualiza la carpeta antes de reintentar. Puede que la operación se haya confirmado aunque la actualización o el aviso final fallen. Mira si ya existe el nombre.\n6. Reintenta un archivo pequeño o una descarga cada vez. Vault divide el texto sin cifrar en bloques de un máximo de 4 MiB, pero el estado web mantiene en memoria el archivo elegido o la descarga reconstruida."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 288,
+    "text": "**Recuperación ante cambios simultáneos.** El cliente cifrado puede volver a sellar y reintentar la confirmación de un archivo hasta cinco veces si cambia la clave del espacio de trabajo. Si sigue cambiando, puede devolver un error en vez de esperar indefinidamente."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 283,
+    "text": "**Sin garantía en segundo plano.** El flujo web de Vault no promete seguir transfiriendo al cerrar la pestaña o entrar el dispositivo en reposo. Con archivos grandes, mantén el navegador activo y evita llenar la memoria con muchas pestañas simultáneas."
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 285,
+    "text": "El elemento reintentado aparece una sola vez en la carpeta cifrada actualizada o muestra un error concreto que puedes comunicar. No dependes de un porcentaje de progreso ni de una cola reanudable que la interfaz actual de Vault no ofrece."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guías relacionadas"
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tú for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 183,
+    "text": "- [Recuperar y reabrir una identidad de Vault](/files/vault-recovery)\n- [Resolver problemas con la contraseña de Vault y la clave de recuperación](/troubleshooting/vault-unlock)\n"
+  }
+]

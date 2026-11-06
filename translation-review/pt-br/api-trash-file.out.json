@@ -1,0 +1,52 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Mova um arquivo para os itens excluídos pela API",
+    "summary": "Envie um arquivo à lixeira de forma idempotente com trash_only, confira a listagem de excluídos e evite outro DELETE simples, que apaga permanentemente todas as versões.",
+    "verification": "Revisado localmente em 2026-10-15 com base em {keep00000}, {keep00001}, {keep00002} e {keep00003}. Nenhum dado de produção foi excluído.",
+    "keyword0": "enviar arquivo à lixeira pela API",
+    "keyword1": "proteções para alterações pela API REST",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: ler o alvo ativo, enviar exclusão recuperável, aceitar a confirmação segura e achar o mesmo ID em Deleted items.",
+    "alt8": "Visão geral para desenvolvedores do dosya com acessos à API e aos SDKs para enviar um arquivo aos itens excluídos pela API.",
+    "body0": "Use {keep00004} quando a automação quiser uma exclusão recuperável. Essa proteção evita que repetições apaguem o arquivo permanentemente. Um DELETE simples depende do estado: envia um arquivo ativo à lixeira, mas apaga permanentemente um arquivo já excluído.",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}O diagrama mostra como ler o alvo ativo, enviar uma exclusão recuperável, aceitar a confirmação segura e achar o mesmo ID em Deleted items. {keep00022}Abrir captura de tela em tamanho original{keep00023}.{keep00024}{keep00025}",
+    "body4": "## Antes de começar",
+    "body6": "- Use uma chave de API com acesso total. A função no espaço de trabalho precisa de {keep00005} para arquivos de quem faz a chamada ou {keep00006} para arquivos de outros proprietários.\n- Registre o ID, o nome, a quantidade de versões e a pasta pai atual antes de excluir.\n- Itens excluídos continuam ocupando armazenamento até a exclusão permanente, que é irreversível.",
+    "body8": "## Etapas",
+    "body10": "1. Leia os metadados do alvo e confirme que o ID é do espaço de trabalho pretendido. Pare se já estiver excluído, a menos que a tarefa trate esse estado explicitamente.\n2. Envie {keep00007} com a chave Bearer. Não inclua {keep00008}. As duas opções não podem ser combinadas.\n3. Aceite {keep00009} na primeira ação de envio à lixeira. Repetir a requisição segura pode retornar {keep00010}.\n4. Consulte {keep00011} e encontre o mesmo ID. Só a ausência na listagem normal não comprova o resultado, pois filtros e paginação também podem ocultar um item.\n5. Guarde a confirmação de envio à lixeira no registro da tarefa. Não use outro DELETE sem opções como repetição genérica, pois o servidor interpretaria o estado excluído como permissão para apagar permanentemente.\n6. Se houver aprovação explícita para remover permanentemente, envie {keep00012} e verifique a ausência na listagem de excluídos. Trate a ação como irreversível e todas as versões como irrecuperáveis.",
+    "body12": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}A visão geral para desenvolvedores fornece os acessos à API e aos SDKs citados em “Mova um arquivo para os itens excluídos pela API”. {keep00031}Abrir captura de tela em tamanho original{keep00032}.{keep00033}{keep00034}",
+    "body14": "## Resultado esperado",
+    "body16": "A requisição segura envia um arquivo ativo aos itens excluídos. Repeti-la informa {keep00013}, sem apagá-lo permanentemente. O uso de armazenamento só diminui após uma exclusão permanente solicitada separadamente.",
+    "body18": "## Solução de problemas",
+    "body20": "**O arquivo não aparece na listagem de excluídos.** Confira a paginação, o espaço de trabalho e o status da resposta antes de repetir.",
+    "body22": "**A requisição retorna 403.** Confirme o escopo total da chave, a permissão por propriedade e as regras de bloqueio.",
+    "body24": "**A resposta de um DELETE simples se perdeu.** Confira as listagens normal e de excluídos antes de chamar de novo. Nunca repita sem opções para um item que talvez já esteja na lixeira.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Use operações de pastas]({keep00035})\n- [Início rápido da API REST]({keep00036})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "catalog": "Deleted items is the English screenshot text; retained in alt and caption. Narrative itens excluídos is descriptive of deleted listing, not an invented UI label.",
+      "term": "Quatro painéis describes the four panels of this same operation flow, not a separate workflow feature. Confirmação is the API mutation result; glossary recibo is restricted to billing checkout transaction summaries."
+    },
+    "body2": {
+      "catalog": "English diagram label retained verbatim; canonical source naming differs from actual web sidebar Deleted→Excluídos.",
+      "term": "Confirmação is the API mutation result; glossary recibo is restricted to billing checkout transaction summaries."
+    },
+    "title": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination."
+    },
+    "alt8": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination. Acessos are API/SDK entry points; glossary entrada is restricted to entries inside archives."
+    },
+    "body10": {
+      "term": "Confirmação is the API mutation result; glossary recibo is restricted to billing checkout transaction summaries."
+    },
+    "body12": {
+      "term": "Mova/movimentação or enviar à lixeira expresses the concrete operation with correct Portuguese inflection and destination. Acessos are API/SDK entry points; glossary entrada is restricted to entries inside archives."
+    }
+  }
+}

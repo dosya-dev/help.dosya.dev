@@ -1,0 +1,95 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "REST API ile dosya indirin",
+    "summary": "İmzalı REST indirme URL adresi alın. Süresini veya dosya sürümünü seçin. Baytları alıp doğrulayın. Kilit, izin ve kullanım sorunlarını çözün.",
+    "verification": "2026-10-14 tarihinde kaynak incelemesi yapıldı. Kanıtlar: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}. Depodaki kurallar ve testler yerel olarak doğrulandı. Üretim ortamına istek gönderilmedi, canlı erişim bilgileri kullanılmadı.",
+    "keyword0": "REST API erişimi",
+    "keyword1": "dosya indirme",
+    "keyword2": "bulut depolama",
+    "keyword3": "imzalı indirme URL adresi",
+    "keyword4": "API kimlik doğrulama",
+    "alt8": "“REST API ile dosya indirin” akışı: izinli indirme URL adresini isteyip hemen kullanın. İnen baytların kaynak dosyayla eşleştiğini doğrulayın.",
+    "body0": "Saklanan dosyayı REST API ile iki istekte indirin. Önce {keep00015} üzerinden izinli geçici URL alın. Sonra o URL ile depolamadan indirin. İzin yanıtı JSON biçimindedir. Dosya baytları veya yönlendirme değildir. Adresi gizli tutun. Elinde bulunduran herkes süresi dolana kadar izinli nesneyi alabilir.",
+    "body2": "## İndirme izniniz olan dosyayı seçin",
+    "body4": "{keep00064} etkin **Salt okunur** veya {keep00063} API anahtarı kullanın. Gerekiyorsa {keep00065} altında oluşturun. Bir kez gösterilen pencereyi kapatmadan tam belirteci kaydedin. Çalışma alanı bağı anahtarı sınırlayabilir. Normal klasöre bağlı anahtar bu protokolde reddedilir.",
+    "body6": "Dosya kimliğini bulmak için {keep00016} kullanın. Belirli klasöre bakıyorsanız {keep00017} ekleyin. Dosya üyesi olduğunuz çalışma alanında, üye klasör sınırları içinde, size görünür ve indirilebilir olmalıdır. Rolünüz dosya sayfasına erişim iznini ve **download_files** iznini içermelidir. Önizleyebilmek yeterli değildir.",
+    "body8": "{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}“REST API ile dosya indirin” akışı: izinli indirme URL adresini isteyip hemen kullanın. İnen baytların kaynak dosyayla eşleştiğini doğrulayın. {keep00057}Ekran görüntüsünü tam boyutta açın{keep00058}.{keep00059}{keep00060}",
+    "body10": "## Adımlar: indirme iznini isteyip kullanma",
+    "body12": "{keep00018} değerini özel olarak ayarlayın. Aşağıdaki dosya yer tutucusunu değiştirin. Bash örneği curl ve Python 3 kullanır. İzin yanıtını özel dosya izinleriyle saklar. İmzalı URL adresini yazdırmaz:\n{keep00014}",
+    "body14": "İzin isteği başarısızsa eski JSON dosyasını okumak yerine durun. Örnek Python **3.8 veya sonrası** gerektirir. {keep00019} dosyasına yazar. Önceki indirmeyi koruyacaksanız yeniden çalıştırmadan başka yerel çıktı adı seçin.",
+    "body16": "Başarılı **200** izin yanıtı yalnız gereken alanları içerir: {keep00020}, bayt cinsinden {keep00021}, {keep00022} ve {keep00023}. Bu yolda {keep00024} yoktur. {keep00025} adresini tüm imza parametreleriyle döndüğü gibi kullanın. Depolama isteğine dosya.dev API anahtarını eklemeyin. İzin adımı erişiminizi denetler. Depolama isteği URL imzasını kullanır.",
+    "body18": "İnen boyutu {keep00026} ile karşılaştırın. Daha güçlü bütünlük kontrolü için yerel SHA-256 ile güvenilir kaynak özetini karşılaştırın. Yalnız aynı ad veya uzunluk içerik eşitliğini kanıtlamaz. Seçilen dosya/sürüm kimliğini doğrulama sonucuyla saklayın.",
+    "body20": "## URL süresi, sürümler ve kullanım sayımı",
+    "body22": "| Sorgu parametresi | Desteklenen davranış |\n| --- | --- |\n| {keep00027} | Tam sayı saniye. Varsayılan **300 saniye (5 dakika)**. Pozitif değer en fazla **3.600 saniye (1 saat)** olur. Eksik, geçersiz veya pozitif olmayan değerde 300 kullanılır. |\n| {keep00028} | Pozitif sürüm numarası o kayıtlı sürümü seçer. Mevcut dosya için göndermeyin. Var olmayan geçerli sürüm **404** {keep00029} döndürür. |\n| {keep00030} | İsteğe bağlı beklenen bölge. Eşleşmezse **404** {keep00031} döner. Dosyayı yeni konuma yönlendirmez. |\n| {keep00032} | Gerekiyorsa bu kişinin tam kilitli dosyası için geçerli kilit açma belirteci. Rol veya görünürlük denetimini atlatmaz. |",
+    "body24": "Örneğin {keep00033}, ilk sürümü bir saatlik URL ile ister. Daha önce hiç düzenlenmemiş dosyanın ilk sürümü, eski sürüm kaydı olmasa da desteklenir. Açık pozitif tam sayı kullanın. Bozuk {keep00034} girdisi güvenilir sürüm seçme yolu değildir.",
+    "body26": "Geçerlilik süresi ilk GET kadar sonraki Range istekleri için de önemlidir. Uzun süren indirme veya medya oynatmada bir saatlik üst sınıra kadar yeterli TTL isteyin. Depolama süresi dolmuş URL adresini reddederse hâlâ izinli erişim bilgisiyle yeni izin alın. Eski URL süre parametrelerini düzenlemek imzayı geçersiz kılar.",
+    "body28": "Geçerli anahtar/plan indirme baytı hakkından seçilen sürümün tam boyutu **izin verildiği anda** düşülür. Hiç almasanız veya yalnız aralık okusanız da sayılır. Tekrarlı izinler hakkı birkaç kez tüketebilir. Her parça için yeni URL istemek yerine süresi dolmamış özel izni iş içinde önbelleğe alın. İndirme denetim olayı iznin verildiğini kaydeder. Alıcının tüm baytları aldığını kanıtlamaz.",
+    "body30": "## Erişilemeyen indirmeyi araştırın",
+    "body32": "| Durum ve hata | Anlamı ve çözüm |\n| --- | --- |\n| **401**, {keep00035} | Yeni izin istemeden eksik, geçersiz kılınmış veya süresi dolmuş belirteci değiştirin. |\n| **403**, {keep00036} | Dosyanın çalışma alanına üye değilsiniz. |\n| **403**, {keep00037} | Üyeliğin klasör sınırı bu dosyayı dışlar. |\n| **403**, {keep00038} | Yöneticiden indirme izni isteyin. Önizleme izni yerine geçemez. |\n| **403**, {keep00039} | Yalnız görüntüleme kilidine uyun. Uç nokta indirilebilir bayt vermez. |\n| **403**, {keep00040} | Yetkili kilit açma akışından geçerli belirteç alıp {keep00041} gönderin. |\n| **403**, {keep00042} | Yetkili kilit açmayı tekrarlayın. Eski belirteç artık geçersizdir. |\n| **404**, {keep00043} | Kimlik ve varsa bölgeyi kontrol edin. Gizli içerik ve kilitli üst klasörler bilerek eksik içerikle aynı yanıtı verir. |\n| {keep00044} içeren **429** | Belirtilen saniye kadar bekleyin. Anahtarın istek veya indirme baytı sınırı URL oluşmadan izni reddedebilir. |\n| **500**, {keep00045} | URL imzalanamadı. Hassas bilgileri çıkarılmış hatayı saklayıp sonra deneyin. Depolama ayrıntıları veya erişim bilgilerini günlüklerde yayımlamayın. |",
+    "body34": "Tam kilitli dosyayı {keep00046} ve JSON {keep00047} ile açabilirsiniz. Dönen {keep00048} **bir saat** geçerlidir, çağırana aittir ve kilidi kaldırmaz. Bu POST tam kapsam gerektirir. Salt okunur REST anahtarı çağıramaz. Parola adımında ayrıca izinli tam erişimli anahtar veya oturum açılmış uygulama kullanın. Belirteci gizli tutun. Tekrarlı parola tahmini yapmayın. Kilit açma istek sıklığı sınırlıdır.",
+    "body36": "URL imzalanmadan çalışma alanı üyeliği, dosya sayfası erişimi, klasör sınırı, indirme izni, gizli/üst klasör kilitleri, dosya kilidi, sürüm ve bayt hakkı denetlenir. İznin süresinin dolması dosyayı silmez. İndirme paylaşım bağlantısı oluşturmaz veya seçili alıcıya bildirim göndermez.",
+    "body38": "## İnen kopyayı ve URL adresini koruyun",
+    "body40": "API anahtarını geçersiz kılmak yeni kimlik doğrulamalı izinleri engeller. Önceden verilmiş depolama URL adresini iptal etmez. Kısa TTL süresinin dolmasını bekleyin. İmzalı adresleri ekran görüntüsü, sorun raporu, sorgu günlüğü veya analizlere koymayın. Gizli bilgiler varken kabuk komutlarını izleme açıkken çalıştırmayın.",
+    "body42": "Yerel dosya artık kontrolünüzde ayrı kopyadır. Buluttaki dosyayı silmek veya değiştirmek bu kopyayı kaldırmaz. Kullanımdan sonra geçici izin dosyasını kaldırın. İndirilen veriyi içeriğin gerektirdiği izinlerle saklayın.",
+    "body44": "## Beklenen sonuç",
+    "body46": "Yerel çıktıda seçilen dosya sürümü ve izin yanıtının bildirdiği boyut vardır. Saklanan dosya çalışma alanında kalır. Geçici URL yalnız süresi boyunca erişim verir. İndirilen kopya o süreden bağımsız kullanılabilir kalır.",
+    "body48": "## İlgili rehberler",
+    "body50": "- [REST API kimlik doğrulama ve çalışma alanı listeleme]({keep00061})\n- [İndirme izninde kullanılan erişim bilgisini yönetme]({keep00062})\n"
+  },
+  "terms": [
+    {
+      "en": "signed URL",
+      "tr": "imzalı URL",
+      "pos": "noun",
+      "where": "temporary storage address signed to authorize object access",
+      "rejected": []
+    },
+    {
+      "en": "jitter (retry)",
+      "tr": "rastgele ek bekleme",
+      "pos": "noun",
+      "where": "small randomized delay added to retry backoff to separate concurrent callers",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body4": {
+      "free": "Salt okunur güncel gerçek profile.label.readOnly etiketidir; kaynak Read only aynı anahtarda englishChangedFrom ile belgelenir.",
+      "term": "Pin çalışma alanı bağıdır, harita işaretçisi değildir."
+    },
+    "body6": {
+      "free": "download_files değişmez rol izni tanımlayıcısıdır, UI etiketi değildir."
+    },
+    "body14": {
+      "decimal": "3.8 Python sürüm numarasıdır, ondalık sayı değildir."
+    },
+    "body0": {
+      "term": "Depolamadan indirme hizmette saklanan nesneyi almaktır, kota alanı değil."
+    },
+    "body18": {
+      "term": "Contents dosya içeriğidir, kitap içindekiler bölümü değildir. Identity dosya/sürüm kimliğidir."
+    },
+    "body24": {
+      "term": "Eski sürüm kaydı entry anlamını korur. Never hiç düzenlenmemiş anlamındadır, süresiz süre değildir."
+    },
+    "body26": {
+      "term": "Depolama nesne hizmetidir, kota değildir. Süresi dolmuş çekimli biçimi korunur."
+    },
+    "body32": {
+      "term": "Süresi dolmuş çekimli biçimi korunur."
+    },
+    "body36": {
+      "term": "İzni çekimli biçimi ve iznin süresinin dolması expired anlamını korur."
+    },
+    "body40": {
+      "term": "Depolama nesne hizmetidir, kota değildir."
+    },
+    "body42": {
+      "term": "Contents dosya içeriğidir, kitap içindekiler bölümü değildir."
+    },
+    "body22": {
+      "decimal": "3.600 tam sayı saniye sınırıdır. Nokta Türkçe binlik ayırıcıdır, ondalık değildir."
+    }
+  }
+}

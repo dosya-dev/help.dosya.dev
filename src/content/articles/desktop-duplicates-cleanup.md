@@ -2,14 +2,14 @@
 {
   "articleId": "hc-desktop-duplicates-cleanup",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Clean up duplicates from the desktop app",
   "summary": "Select reviewed duplicate copies, understand permission and lock failures, move them to cloud trash in 500-file batches, and verify the keeper.",
   "category": "desktop",
   "articleSlug": "desktop-duplicates-cleanup",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified cleanup controls against `apps/desktop/src/renderer/pages/DuplicatesPage.tsx`, `renderer/lib/duplicates.ts`, and API `files/batch-delete.ts` on 2026-10-14. Production deletion was not performed.",
+  "verification": "Verified cleanup controls against `apps/desktop/src/renderer/pages/DuplicatesPage.tsx`, `renderer/lib/duplicates.ts`, and API `files/batch-delete.ts` on 2026-10-14. Production deletion was not performed. Narrow source check on 2026-10-23: Verified apps/api/src/pages/api/files/batch-delete.ts rejects any visible live file with a saved own lock before writes, irrespective of a personal read token; its separate ancestor check honours viewer-specific folder grants. Distinguished removing file protection from temporary preview unlocking. Original full-article review date retained; no production deletion.",
   "related": [
     "hc-file-map",
     "hc-review-duplicates"
@@ -34,7 +34,7 @@ Use the desktop **Duplicates** page only after reviewing paths and choosing a ke
 - Finish the review while **Still scanning N files** is absent, or accept that more groups can appear later.
 - Open each keeper from its folder path and confirm it is accessible where collaborators expect it.
 - The **Delete** button appears only when the member has `delete_any_file` or `delete_own_files`. The server restricts own-file permission to copies uploaded by that member.
-- Locked files, files inside locked folders and locked WordPress backup content can refuse an entire batch. Unlock or remove those selections before retrying.
+- Locked files, files inside locked folders and locked WordPress backup content can refuse an entire batch. A permitted manager must deliberately remove a file’s own lock; a temporary preview unlock does not authorize deletion. An eligible ancestor-folder password can instead be unlocked for your account. Resolve the applicable protection or remove those selections before retrying.
 
 ## Steps
 
@@ -63,7 +63,7 @@ Cleanup is not all-or-nothing across more than 500 selected files. Each chunk is
 
 **Delete failed says No delete permission.** Your current role has neither delete capability. Ask a workspace administrator to perform the cleanup or change the role.
 
-**The error says This file is locked and cannot be deleted.** Unlock that file and submit again. For **This file is inside a locked folder. Unlock the folder to delete it.**, resolve the ancestor lock first.
+**The error says This file is locked and cannot be deleted.** Ask a permitted manager to remove that file’s own lock only if deletion is intended, or leave it out of the selection. Merely unlocking its preview does not change its saved lock mode or permit deletion. For **This file is inside a locked folder. Unlock the folder to delete it.**, enter the eligible ancestor-folder password first; that personal folder grant can satisfy the ancestor gate.
 
 **The toast count does not match what moved.** With only `delete_own_files`, the server filters the request to your uploads, while the desktop success description uses the selected count. Treat the refreshed Duplicates and Files views as authoritative.
 

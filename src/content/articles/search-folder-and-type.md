@@ -2,14 +2,14 @@
 {
   "articleId": "hc-search-folder-and-type",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Combine a folder scope with a file-type filter",
   "summary": "Combine a live folder breadcrumb with the Files sidebar type view and local search, while understanding when Images, Videos, and Documents go global.",
   "category": "files",
   "articleSlug": "search-folder-and-type",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/files.tsx, apps/web/src/components/files-sidebar.tsx, apps/web/src/lib/files-params.ts, apps/web/src/lib/files-request.ts. Production behavior was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/files.tsx, apps/web/src/components/files-sidebar.tsx, apps/web/src/lib/files-params.ts, apps/web/src/lib/files-request.ts. Production behavior was not exercised; this revision is awaiting publication. Narrow search-field label correction checked 2026-10-22 against apps/web/src/pages/files.tsx and apps/web/src/components/library/library-view.tsx: library views use a kind-specific search placeholder, while the ordinary folder view uses Search files. Step4 now names the current view search field without claiming one placeholder fits all views. Existing full-article review date and captures retain their original scope. No production search was run.",
   "related": [
     "hc-search-files",
     "hc-search-file-type"
@@ -33,7 +33,7 @@ A normal server-side filter stays attached while navigating folders. **Images**,
 1. Open **Files** and navigate by breadcrumb to the folder you want to search.
 2. Choose the sidebar type row and read the main header before assuming the folder still limits it.
 3. For **Images**, **Videos**, or **Documents**, accept the explicit **all folders** scope or return to **All** for a true folder listing.
-4. Enter the filename stem in **Search files…** and wait for the 300 ms URL update.
+4. Enter the filename stem in the current view’s search field and wait for the 300 ms URL update.
 5. Review the breadcrumb or the library’s **all folders** label together with the active sidebar row.
 6. Open the result only when that visible scope and its file type match the intended task.
 

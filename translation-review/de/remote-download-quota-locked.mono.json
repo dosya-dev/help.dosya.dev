@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Speicher- oder Zielsperrfehler beim Download per URL beheben",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Beheben Sie Speichergrenzen und gesperrte Sicherungsziele. Beachten Sie die erneute Kontingentprüfung beim Abschluss und starten Sie sicher in einen beschreibbaren Ordner neu.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/durable-object.ts, apps/api/src/lib/ingest/register.ts, apps/web/src/router.tsx mit der veröffentlichten Implementierung abgeglichen. Route und API bleiben unverändert. Keine Produktionsanfrage gesendet.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Download per URL Kontingent Zielsperre",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Download per URL Fehlerdetails",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vergleichen Sie freien Zielspeicher mit der Dateigröße und lassen Sie Platz für parallele Uploads. Wählen Sie ein Ziel außerhalb aktiver Sicherungssperren. Starten Sie nach der Korrektur neu, da gescheiterte Downloads nicht fortsetzen. Warten Sie den Abschluss ab und prüfen Sie die vollständig gespeicherte Bytezahl.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu Speicher- und Zielsperrfehlern beim Download per URL: Übersichtsseite der dosya-Downloads per URL.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein Download per URL prüft den verfügbaren Speicher vor dem Start und erneut bei **Finalizing**. Beim Anlegen der Datei wird der Speicher atomar reserviert. Verbrauchen andere Vorgänge während der Übertragung Kapazität, kann am Ende **Nicht genug Speicher** erscheinen.",
+    "changed": true,
+    "why": "„Prüft den Speicher“ war ungenau; die Überarbeitung benennt den verfügbaren Speicher und glättet die Reservierung."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" alt=\"Vergleichen Sie freien Zielspeicher mit der Dateigröße und lassen Sie Platz für parallele Uploads. Wählen Sie ein Ziel außerhalb aktiver Sicherungssperren. Starten Sie nach der Korrektur neu, da gescheiterte Downloads nicht fortsetzen. Warten Sie den Abschluss ab und prüfen Sie die vollständig gespeicherte Bytezahl.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vergleichen Sie freien Zielspeicher mit der Dateigröße und lassen Sie Platz für parallele Uploads. Wählen Sie ein Ziel außerhalb aktiver Sicherungssperren. Starten Sie nach der Korrektur neu, da gescheiterte Downloads nicht fortsetzen. Warten Sie den Abschluss ab und prüfen Sie die vollständig gespeicherte Bytezahl. <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-quota-locked-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "Eine weitere endgültige Prüfung schützt WordPress-Sicherungsbäume. Liegt der Zielordner unter einer aktiven Sicherungssperre, meldet die Zeile **Ziel ist eine gesperrte Sicherung**. Dort wird keine Datei angelegt.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Notieren Sie Ziel-Workspace, Ordner, Quellgröße und genaue Fehlermeldung. Inhabertarif, Workspace-Grenze, Dateigröße, Endungen oder Upload-Rolle können die Anfrage blockieren. Die Tabelle fasst Speichergrenzen unter **Nicht genug Speicher** zusammen.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Öffnen Sie die Speicheransicht des Ziel-Workspaces. Vergleichen Sie freie Kapazität mit den Gesamtbytes des gescheiterten Downloads. Lassen Sie Platz für andere aktive Uploads.\n2. Löschen Sie unnötige Daten oder erhöhen Sie die geltende Kapazität. Laden Sie die Anzeige neu, bis der neue freie Speicher sichtbar ist.\n3. Wählen Sie bei **Ziel ist eine gesperrte Sicherung** einen Ordner außerhalb dieses Sicherungsbaums oder warten Sie auf das Ende der Sperre. Neue Downloads in denselben gesperrten Ordner scheitern erneut.\n4. Kehren Sie zu **Integrationen → Direktdownload** zurück. Wählen Sie den aktiven Workspace und den geprüft beschreibbaren Ordner erneut.\n5. Senden Sie die direkte URL als neuen Download. Gescheiterte Downloads lassen sich weder fortsetzen noch umleiten. Ihr X blendet nur die Zeile aus.\n6. Warten Sie über **Finalizing** hinaus auf **Fertig**. Prüfen Sie die vollständige Bytezahl im Zielordner, bevor Sie den Fehler ausblenden.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referenz zu Speicher- und Zielsperrfehlern beim Download per URL: Übersichtsseite der dosya-Downloads per URL.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu Speicher- und Zielsperrfehlern beim Download per URL: Übersichtsseite der dosya-Downloads per URL. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Der Ersatzdownload besteht die Anfangs- und Abschlussprüfung; anschließend wird der Speicher atomar reserviert. Die Datei wird einmal im ungesperrten Ziel angelegt. Der gescheiterte Download bleibt nur als ausblendbarer Verlauf.",
+    "changed": true,
+    "why": "Die ursprüngliche Reihung war grammatisch verkürzt; die Überarbeitung formuliert Prüfungen und Reservierung in einem klaren Satz."
+  },
+  "body20": {
+    "text": "Scheint ausreichend Speicher frei zu sein, prüfen Sie die Größen- und Endungsrichtlinien des Workspaces sowie die Upload-Berechtigung Ihrer Mitgliedschaft. Die erste API-Startmeldung enthält den ausführlichen Kontingenttext. Eine Endzeile verwendet den kürzeren Speicherhinweis.",
+    "changed": true,
+    "why": "Die Überarbeitung glättet den einleitenden Bedingungssatz und macht den Meldungsvergleich natürlicher."
+  },
+  "body22": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [Fehler bei Downloads per URL beheben](/integrations/remote-download-errors)\n- [Einen Download per URL starten](/integrations/remote-download-start)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Gestiona límites de solicitudes de la API de dosya",
+    "summary": "Lee cabeceras de límites de solicitudes de dosya, respeta Retry-After, añade una variación aleatoria acotada y reintenta sin crear un bucle continuo ante un 429 temporal.",
+    "verification": "Revisión local del 15/10/2026 frente a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧ y ⟦KEEPTOKEND⟧. No se hicieron pruebas de carga en producción.",
+    "keyword0": "gestionar límites de solicitudes de API",
+    "keyword1": "operaciones para desarrolladores",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: revisa cabeceras de límites, lee Retry-After, reintenta solo operaciones seguras y limita cada una de las tres esperas a 60 segundos.",
+    "alt8": "Página para desarrolladores de dosya con accesos a API y SDK para gestionar límites de solicitudes.",
+    "body0": "dosya aplica varios límites. El tráfico general autenticado y las subidas tienen 300 solicitudes por minuto y usuario. Los listados, 600 por minuto. El tráfico autenticado por IP, 600 por minuto, salvo la excepción de sincronización de escritorio. Una clave de API puede tener además su propio máximo de solicitudes por minuto.",
+    "body2": "⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧El diagrama muestra cómo revisar cabeceras de límites, leer Retry-After, reintentar solo operaciones seguras y limitar cada una de las tres esperas a 60 segundos. ⟦KEEPTOKENU⟧Abrir captura a tamaño completo⟦KEEPTOKENV⟧.⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧",
+    "body4": "## Antes de empezar",
+    "body6": "- Haz que el cliente conserve el estado y las cabeceras de respuesta. Analizar solo el JSON pierde la señal de reintento.\n- Decide si es seguro repetir la solicitud. Las lecturas suelen serlo. Los cambios necesitan un comprobante o contrato de idempotencia específico de la ruta.\n- Mantén las solicitudes simultáneas por debajo del límite documentado. No uses reintentos para controlar el flujo.",
+    "body8": "## Pasos",
+    "body10": "1. Busca ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧ y ⟦KEEPTOKENG⟧ en cada respuesta. El limitador general también los incluye en solicitudes correctas.\n2. Ante un 429, lee ⟦KEEPTOKENH⟧ antes de analizar el cuerpo. Un rechazo por clave puede decir ⟦KEEPTOKENI⟧. Solo se garantiza que incluya ⟦KEEPTOKENJ⟧.\n3. Espera el plazo del servidor y añade una pequeña variación aleatoria para que los procesos paralelos no se reanuden a la vez. Acota los valores de espera mal formados o excesivos según el plazo de tu tarea.\n4. Reintenta una lectura o subida idempotente tras esperar. Si un movimiento, cambio de nombre, envío a la papelera u otro cambio tiene resultado incierto, verifica el estado remoto en vez de repetirlo automáticamente.\n5. Limita los reintentos. La CLI de dosya usa como máximo tres, esperas de respaldo de 1, 3 y 8 segundos y un máximo de 60 segundos para un ⟦KEEPTOKENK⟧ válido.\n6. Registra ruta, estado, número de intento y espera sin credenciales. Reduce las solicitudes simultáneas si siguen los 429 tras una ventana completa de restablecimiento.",
+    "body12": "⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧La página general para desarrolladores ofrece los accesos a API y SDK citados en «Gestiona límites de solicitudes de la API de dosya». ⟦KEEPTOKENAD⟧Abrir captura a tamaño completo⟦KEEPTOKENAE⟧.⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧",
+    "body14": "## Resultado esperado",
+    "body16": "El cliente espera, vuelve a funcionar al recuperarse la capacidad y se detiene al agotar sus reintentos. La automatización distingue el límite de la clave del general por usuario o IP, sin asumir que tengan cabeceras idénticas.",
+    "body18": "## Problemas",
+    "body20": "**Falta ⟦KEEPTOKENL⟧.** Usa una espera exponencial prudente con variación aleatoria. Las esperas de respaldo de la CLI son 1, 3 y después 8 segundos.",
+    "body22": "**Se agotó la espera de un cambio antes de recibir su estado.** Consulta el recurso o su punto de conexión de comprobante. Repítelo solo si esa operación documenta idempotencia.",
+    "body24": "**Siguen los 429 tras el restablecimiento.** Reduce las solicitudes simultáneas y revisa el máximo de solicitudes por minuto de la clave de API. Una clave nueva no elimina la protección por usuario ni IP.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Empieza con la API REST](⟦KEEPTOKENAH⟧)\n- [Inspecciona entregas de webhooks](⟦KEEPTOKENAI⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "jitter",
+      "es": "variación aleatoria",
+      "pos": "noun f",
+      "where": "Retry backoff: bounded random delay added to avoid synchronized retries; not audiovisual playback jitter",
+      "rejected": []
+    },
+    {
+      "en": "idempotency",
+      "es": "idempotencia",
+      "pos": "noun f",
+      "where": "API replay contract: repeating the same operation without additional effects; exact code identifiers stay unchanged",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "free": "Preserves the historical local review date and production validation limitations; no live requests were made for this translation."
+    },
+    "body10": {
+      "term": "remote state is the server-side resource state, not a named rclone backend configuration entry covered by conexión remota. «estado remoto» preserves the adjective."
+    }
+  }
+}

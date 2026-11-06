@@ -2,14 +2,14 @@
 {
   "articleId": "hc-file-map",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Explore files on the map",
   "summary": "Use Dosya Map to find files and folders by EXIF or upload-origin location, apply date and folder filters, and understand privacy and access rules.",
   "category": "files",
   "articleSlug": "file-map",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally on 2026-10-14 against apps/api/src/pages/api/map/pins.ts, apps/api/src/lib/location/origin.ts, apps/web/src/pages/map.tsx, and apps/web/src/components/map-filter-panel.tsx; the production Map was not independently queried.",
+  "verification": "Verified locally on 2026-10-14 against apps/api/src/pages/api/map/pins.ts, apps/api/src/lib/location/origin.ts, apps/web/src/pages/map.tsx, and apps/web/src/components/map-filter-panel.tsx; the production Map was not independently queried. Narrow source check on 2026-10-23 against apps/api/src/lib/location/origin.ts and apps/api/src/lib/location/exif.ts: coordinate validation excludes the Null Island pair (0,0), not every valid latitude or longitude of zero. Original full-article review date retained; no production Map queried.",
   "related": [
     "hc-search-files",
     "hc-preview-files"
@@ -31,7 +31,7 @@ Map plots location-bearing file and folder pins returned for the current workspa
 
 Dosya obtains an upload origin from the network location supplied with an upload request. It is approximate and may identify a VPN exit, office gateway, or mobile network rather than where the file was created. If later scanning finds EXIF GPS, that exact coordinate replaces the upload origin for the file. A folder has no EXIF and keeps its approximate origin.
 
-Turning off workspace upload-origin recording removes IP-derived file and folder pins from Map; EXIF pins can still appear. A missing, invalid, or zero coordinate from the request is not saved. Location data can reveal sensitive travel or work patterns, so verify the source label before sharing what the map shows.
+Turning off workspace upload-origin recording removes IP-derived file and folder pins from Map; EXIF pins can still appear. Missing or out-of-range coordinates and the pair `(0, 0)` are not saved. A valid point on the equator or prime meridian is not rejected merely because one coordinate is zero. Location data can reveal sensitive travel or work patterns, so verify the source label before sharing what the map shows.
 
 ## Steps
 

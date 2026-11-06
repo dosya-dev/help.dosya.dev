@@ -2,19 +2,34 @@
 {
   "articleId": "hc-request-upload",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Upload files through a file request",
   "summary": "Send files without a Dosya account, satisfy the request's extension, size and slot rules, recover interrupted transfers, and keep the delivery receipt.",
   "category": "sharing",
   "articleSlug": "request-upload",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/unlock.ts, apps/api/src/pages/api/upload-request/[token]/multipart/init.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/part/[partNumber].ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts, apps/api/src/lib/upload-request/guard.ts, apps/api/src/lib/upload-request/visitor.ts and focused upload-request unit tests. Verified source choices, exact closed and error states, three-file and three-part concurrency, 50 MiB multipart threshold, 10 MiB parts, same-page-only session reuse with every part request restarted at one, server acknowledgement of recorded part numbers without another object-store upload, ambiguous response-loss recovery through returning submissions and the receipt, best-effort multipart abort and slot release, completed-session and expired-grant cancellation outcomes, 30-minute password grants, 30-day visitor identity, server-side slot, extension, size, quota and folder-lock checks, receipt contents and withdrawal deletion. Existing staging and receipt captures were inspected and remain accurate.",
-  "related": ["hc-file-request", "hc-request-limits", "hc-request-password", "hc-request-recipients", "hc-request-troubleshoot", "hc-request-uploader-save-receipt"],
-  "keywords": ["upload files without account", "client file request upload", "guest cloud upload", "file request limits", "resume requested file upload", "file upload receipt", "send folder to Dosya"]
+  "verification": "Local source-reviewed on 2026-10-14 against src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/unlock.ts, apps/api/src/pages/api/upload-request/[token]/multipart/init.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/part/[partNumber].ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts, apps/api/src/lib/upload-request/guard.ts, apps/api/src/lib/upload-request/visitor.ts and focused upload-request unit tests. Verified source choices, exact closed and error states, three-file and three-part concurrency, 50 MiB multipart threshold, 10 MiB parts, same-page-only session reuse with every part request restarted at one, server acknowledgement of recorded part numbers without another object-store upload, ambiguous response-loss recovery through returning submissions and the receipt, best-effort multipart abort and slot release, completed-session and expired-grant cancellation outcomes, 30-minute password grants, 30-day visitor identity, server-side slot, extension, size, quota and folder-lock checks, receipt contents and withdrawal deletion. The earlier staging capture is obsolete and is removed in the automatic-upload correction below; the receipt capture still illustrates the matching stamp. Narrow automatic-upload correction source-checked on 2026-10-22 against src/pages/upload-request/[token].astro (addFiles, start, render, cancellation and receipt paths), apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts and focused public-request tests. Accepted additions start automatically, active rows show percentage/bytes, cancellation removes active rows and Cancel all drops waiting rows. Historical staging/ready captures and workflow maps were visually inspected; obsolete references were removed, and retained images describe only the matching inspected state. The full-article lastReviewed date is unchanged. No production request or upload was made.",
+  "related": [
+    "hc-file-request",
+    "hc-request-limits",
+    "hc-request-password",
+    "hc-request-recipients",
+    "hc-request-troubleshoot",
+    "hc-request-uploader-save-receipt"
+  ],
+  "keywords": [
+    "upload files without account",
+    "client file request upload",
+    "guest cloud upload",
+    "file request limits",
+    "resume requested file upload",
+    "file upload receipt",
+    "send folder to Dosya"
+  ]
 }
 ---
-A Dosya file request lets you upload into the sender's chosen cloud folder without creating an account. Choosing files only stages them. The sender receives a file after its row completes and the page shows a stamped receipt.
+A Dosya file request lets you upload into the sender's chosen cloud folder without creating an account. Accepted files begin uploading as soon as you add them; there is no separate Upload button. Check the request and your selected source files before adding them. The sender receives a file after its row completes and the page shows a stamped receipt.
 
 ## Steps
 
@@ -36,33 +51,28 @@ An expired page says **This request has expired**. A revoked request says **This
 
 A successful password grant lasts 30 minutes. If it expires during a transfer, the page shows **Your access timed out** and **Unlock and continue**. Re-entering the current password continues remaining files; rows already received are not sent again.
 
-### Stage files or a folder
+### Add files or a folder
 
-1. On desktop, use **Drop files here**, **Browse files**, or **Choose a folder**. Supported touch devices offer **Photo library**, **Take a photo**, and **Browse files**.
-2. Review **This transfer**. Accepted rows are numbered; rejected rows remain marked with their reason.
-3. For a mistaken staged row, choose the control announced as **Remove _filename_**; an active row announces **Cancel _filename_** instead.
-4. Enter **Your name (optional)**. On a public link, you may also enter **Your email (optional)**; these typed labels are not verified identity.
-5. When the sender enabled uploader folders, review **Your folder** and **Your code**. Dosya uses them to keep submissions separated without revealing the workspace tree.
-
-<figure class="help-screenshot">
-  <a href="/screenshots/request-upload-ready-2026-10-12.webp"><img src="/screenshots/request-upload-ready-2026-10-12.webp" alt="Public Dosya file request showing accepted PDF SVG and PNG rules, remaining slots, one SVG ready to send and one EXE rejected by file type." width="1440" height="1000" loading="lazy" decoding="async" /></a>
-  <figcaption>The SVG is numbered and ready; the EXE stays excluded with a type explanation. Correct rejected rows before choosing the counted upload action. <a href="/screenshots/request-upload-ready-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
-</figure>
+1. Before adding files, enter **Your name (optional)** if useful. On a public link, you may also enter **Your email (optional)**; these typed labels are not verified identity.
+2. When the sender enabled uploader folders, review **Your folder** and **Your code**. Dosya uses them to keep submissions separated without revealing the workspace tree.
+3. Check the intended filenames, contents, sizes and folder tree in your device’s picker before confirming. On desktop, use **Drop files here**, **Browse files**, or **Choose a folder**. Supported touch devices offer **Photo library**, **Take a photo**, and **Browse files**. Dropping or pasting files also adds them immediately.
+4. Accepted files start automatically. Watch **This transfer**: active rows show percentage and transferred bytes; rejected rows remain marked with their reason.
+5. Remove an unintended waiting or rejected row with the control announced as **Remove _filename_**. An active row instead offers **Cancel _filename_**. Sending may already have started, so cancellation is not a promise that no bytes reached the server. Check any receipt or prior submission before deciding whether withdrawal is needed.
 
 A selected folder keeps safe relative subfolders beneath the sender's destination. A path that attempts to escape that destination is refused with **That folder path is not accepted - upload the files directly instead.**
 
 ### Upload and wait for the receipt
 
-1. Choose **Upload 1 file**, **Upload 2 files**, or the count shown by the primary button.
+1. Adding accepted files starts the queue automatically. Keep the page open; there is no counted Upload button to press.
 2. Watch each row's transferred bytes and percentage. The page sends up to three files at a time.
-3. Use a row's **Cancel** action to stop one transfer, or **Cancel all** to stop active work. A canceled file returns to a staged state and can be started again.
+3. Use a row's **Cancel** action to stop that transfer and remove its row. **Cancel all** cancels active transfers and removes waiting rows. To send a canceled file again, add it again only after checking that no received copy already exists.
 4. For a failed row, read its exact message and choose **Retry** only after correcting the cause.
 5. Wait for the green stamp stating that the requester **has this file** or **has these _N_ files**. It includes total received size, local date and time, and a reference made from the first 12 characters of the request token.
 6. Choose **Add more files** only if slots remain and another submission is intended.
 
 <figure class="help-screenshot">
   <a href="/screenshots/request-upload-receipt-2026-10-12.webp"><img src="/screenshots/request-upload-receipt-2026-10-12.webp" alt="Completed Dosya file request with a green receipt naming the requester, received time, total size and request reference." width="1440" height="1000" loading="lazy" decoding="async" /></a>
-  <figcaption>The stamped receipt is the delivery signal. A staged name or progress percentage alone does not prove that the sender received the cloud file. <a href="/screenshots/request-upload-receipt-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
+  <figcaption>The stamped receipt is the delivery signal. A queued filename or progress percentage alone does not prove that the sender received the cloud file. <a href="/screenshots/request-upload-receipt-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
 </figure>
 
 ## Large-file and retry behavior

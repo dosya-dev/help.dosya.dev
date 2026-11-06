@@ -1,0 +1,97 @@
+{
+  "title": {
+    "text": "Einen gescheiterten Zapier-Durchlauf prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie eine gescheiterte Zapier-Aufgabe. Unterscheiden Sie dosya-Anmeldung, Zugriffsumfang, Anfragelimit und Eingabefehler. Sichern Sie Belege für eine sichere Wiederholung.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/zapier/src/middleware.js, apps/zapier/src/authentication.js, apps/zapier/src/lib/files.js, apps/zapier/test/middleware.test.js quellengeprüft. Zapier-Produktionsverhalten nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "gescheiterten Zapier-Durchlauf prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Zapier-Automation zuverlässig ausführen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: ersten gescheiterten dosya-Schritt öffnen, bereinigte Belege sichern, bei 401 neu verbinden und vor Wiederholung dosya auf vorhandene Ergebnisse prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zur Prüfung eines gescheiterten Zapier-Durchlaufs: Übersichtsseite der dosya-Zapier-Integration.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein dosya-Schritt gibt bei den meisten Fehlern API-Fehlertext und HTTP-Status zurück. Authentifizierungs-, Ordneranker- und Anfragelimitantworten werden in eigene Zapier-Fehler umgewandelt. Die Antwortklasse bestimmt daher die nächste Maßnahme.",
+    "changed": true,
+    "why": "„Gibt … zurück“ ist die natürliche Formulierung für Fehlermeldungen und Statuscodes."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: ersten gescheiterten dosya-Schritt öffnen, bereinigte Belege sichern, bei 401 neu verbinden und vor Wiederholung dosya auf vorhandene Ergebnisse prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: ersten gescheiterten dosya-Schritt öffnen, bereinigte Belege sichern, bei 401 neu verbinden und vor Wiederholung dosya auf vorhandene Ergebnisse prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-inspect-failed-run-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Öffnen Sie den gescheiterten Durchlauf im Zapier-Verlauf. Wählen Sie den ersten gescheiterten dosya-Schritt, nicht einen deshalb übersprungenen Folgeschritt.\n2. Notieren Sie Zap-Name, Durchlauf-ID, Schrittbezeichnung, Zeit, HTTP-Status und bereinigte dosya-Antwort. Kopieren Sie niemals `dos_…`-API-Schlüssel, Authorization-Header, Zugangscode oder Empfängergeheimnis.\n3. Ordnen Sie `401` als Verbindungsfehler ein. Die Integration fordert dazu auf, die Verbindung über Zapier erneut herzustellen. Ersetzen Sie die Zugangsdaten durch einen gültigen API-Schlüssel mit Vollzugriff ohne Ordneranker.\n4. Lesen Sie bei `403` die genaue Meldung. Ein Ordneranker führt zu **Create a key with no folder anchor and full scope, then reconnect.**. Reiner Lesezugriff oder reiner Uploadzugriff reicht auch für Webhook-Auslöser nicht aus.\n5. Sichern Sie bei `429` den Wert `Retry-After`. dosya meldet eine Wartezeit in dieser Länge, ersatzweise 60 Sekunden, wenn kein brauchbarer Header vorliegt.\n6. Beheben Sie bei anderen Statuswerten den genannten dosya-Fehler oder die Feldzuordnung, bevor Sie es erneut versuchen. Prüfen Sie nach einer Zeitüberschreitung, ob bereits Ergebnisse erstellt wurden: Manche Aktionen waren erfolgreich, bevor Zapier die Antwort verlor.",
+    "changed": true,
+    "why": "Die Schritte formulieren Statusbehandlung und Wiederholung flüssiger, ohne Fehlermeldungen, Codes oder Wartebedingungen zu ändern."
+  },
+  "body8": {
+    "text": "Die Zugangsdatenverarbeitung fügt den API-Schlüssel nur für die genaue dosya-API-Ursprungsadresse hinzu und folgt bei authentifizierten Anfragen keinen Weiterleitungen. Ein Fehler einer externen Datei-Quelle bleibt daher deren Fehler statt fälschlich erneutes Verbinden mit dosya zu verlangen.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/zapier-integration-overview-2026-10-13.webp\" alt=\"Referenz zur Prüfung eines gescheiterten Zapier-Durchlaufs: Übersichtsseite der dosya-Zapier-Integration.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zur Prüfung eines gescheiterten Zapier-Durchlaufs: Übersichtsseite der dosya-Zapier-Integration. <a href=\"/screenshots/zapier-integration-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Der gescheiterte Durchlauf ist einem Schritt, einer Anfrageklasse und nicht geheimen Belegen zugeordnet. Authentifizierungsfehler führen zum Neuverbinden, Anfragelimits zur angegebenen Wartezeit. Eingabe-/Berechtigungsfehler werden behoben, ungewisse Schreibaktionen vor Wiederholung geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "- [dosya mit Zapier verbinden](/integrations/zapier)\n- [Zapier-Fehler beheben](/troubleshooting/zapier)\n",
+    "changed": false,
+    "why": ""
+  }
+}

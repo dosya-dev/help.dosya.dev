@@ -1,0 +1,46 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Crie uma chave de API do dosya só para leitura",
+    "summary": "Crie uma chave Somente leitura para listar e baixar, aplique controles de alcance compatíveis e comprove que o escopo recusa a criação de uma pasta.",
+    "verification": "Revisado localmente em 2026-10-15 com base em apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/middleware.ts, apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/kv-cache.ts e apps/api/src/lib/kv-defer.ts. Status em produção: as verificações do escopo Somente leitura ainda não foram repetidas ao vivo para este texto.",
+    "keyword0": "chave de API só para leitura",
+    "keyword1": "operações com chaves de API",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: escolher Somente leitura, restringir a chave REST a um espaço de trabalho, listar arquivos com GET e receber 403 de escopo ao criar pasta com POST.",
+    "alt8": "Referência para criar chave de API só de leitura: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "Uma credencial **Somente leitura** permite listar e baixar, mas não iniciar transações de envio ou alterar dados armazenados. Use para relatórios, leitura de backups ou tarefas de inventário.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: escolher Somente leitura, restringir a chave REST a um espaço de trabalho, listar arquivos com GET e receber 403 de escopo ao criar pasta com POST.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: escolher Somente leitura, restringir a chave REST a um espaço de trabalho, listar arquivos com GET e receber 403 de escopo ao criar pasta com POST. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Configure um alcance compatível",
+    "body6": "O cartão de permissão diz **Permite listar e baixar arquivos, mas não enviar, mover nem excluir.** Para um cliente REST, selecione **API REST** e, se quiser, fixe um espaço de trabalho. Não escolha uma pasta de acesso restrito para REST: credenciais restritas a uma pasta só funcionam por WebDAV ou S3.",
+    "body8": "A função atual ainda precisa de `access_files`. Recursos ocultos ou bloqueados continuam sujeitos às verificações normais.",
+    "body10": "## Etapas",
+    "body12": "1. Abra **Perfil → Chaves de API**, selecione **Criar chave de API** e dê à chave um nome distinto para identificar o cliente de relatórios ou download.\n2. Escolha **Somente leitura** em **O que ela pode fazer?** e abra **Restrições e validade**.\n3. Permita **API REST**, fixe o espaço de trabalho desejado quando possível e defina controles de origem, uso ou validade adequados à tarefa.\n4. Pressione **Gerar chave**, copie o segredo uma vez e guarde-o no mecanismo de credenciais do cliente.\n5. Teste a operação permitida com `GET /api/files?workspace_id=wks_…` e confirme a listagem esperada na resposta.\n6. Comprove a recusa com `POST /api/folders` para uma pasta de teste descartável. Confirme que recebe um 403 de escopo e confirme que nenhuma pasta foi criada.",
+    "body14": "## Limite do escopo",
+    "body16": "REST trata GET, HEAD e OPTIONS como leitura. Rotas POST documentadas de download em lote são leitura porque retornam bytes existentes. Endpoints de envio e `POST /api/folders` exigem gravação. Renomear, mover, compartilhar e excluir geralmente exigem Acesso total.",
+    "body18": "A recusa da requisição de pasta informa `This credential's scope is 'read' and cannot perform POST /api/folders`. Outro 403 pode vir de interface, espaço de trabalho fixado, função ou bloqueio. Investigue separadamente.",
+    "body20": "Revogar exclui a linha da chave de forma irreversível e agenda a invalidação dos caches REST/S3. A autenticação em cache pode continuar válida por até cinco minutos. Pare o cliente e comprove que o segredo antigo é recusado antes de considerar o acesso encerrado. Só mantenha uma credencial de leitura em produção depois de comprovar tanto a listagem/download desejada quanto a recusa de alterações.",
+    "body22": "## Resultado esperado",
+    "body24": "A credencial retorna metadados ou downloads permitidos. O teste inofensivo de criação é recusado antes de mudar dados e o limite do espaço de trabalho permanece intacto.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para criar chave de API só de leitura: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para criar chave de API só de leitura: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body28": "## Guias relacionados",
+    "body30": "- [Crie uma chave de API](/developers/api-key)\n- [Escolha escopos da chave](/developers/api-key-scopes)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "catalog": "Canonical Read only spacing corresponds to actual web Read-only. Exact profile.label.readOnly target Somente leitura copied from verified SCOPE_OPTIONS; no invented shortened label. Get API Key/View SDKs in screenshot descriptions remain as pictured."
+    },
+    "body12": {
+      "catalog": "Canonical Read only spacing corresponds to actual web Read-only. Exact profile.label.readOnly target Somente leitura copied from verified SCOPE_OPTIONS; no invented shortened label. Get API Key/View SDKs in screenshot descriptions remain as pictured.",
+      "term": "copy is imperative copie o segredo, not a file-name suffix or noun cópia. One-time copy and secure client storage remain explicit."
+    },
+    "alt8": {
+      "catalog": "Canonical Read only spacing corresponds to actual web Read-only. Exact profile.label.readOnly target Somente leitura copied from verified SCOPE_OPTIONS; no invented shortened label. Get API Key/View SDKs in screenshot descriptions remain as pictured."
+    },
+    "body26": {
+      "catalog": "Canonical Read only spacing corresponds to actual web Read-only. Exact profile.label.readOnly target Somente leitura copied from verified SCOPE_OPTIONS; no invented shortened label. Get API Key/View SDKs in screenshot descriptions remain as pictured."
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Resuelve una descarga remota de tamaño desconocido",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Elige un origen con un Content-Length positivo o un total Content-Range positivo, o descarga en tu dispositivo si dosya no puede reservar una cantidad de bytes desconocida.",
+    "changed": true,
+    "why": "Completa los artículos de las dos condiciones de tamaño."
+  },
+  "verification": {
+    "text": "Revisión local de «Resuelve una descarga remota de tamaño desconocido» frente a la implementación publicada el 14/10/2026: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/lib/remote-download/chunks.ts`, `apps/api/src/lib/remote-download/types.ts`. La pantalla de producción sigue enrutada por `apps/web/src/router.tsx` y los controladores API correspondientes. No se describen funciones sin publicar.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "descarga remota de tamaño desconocido",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "detalles de errores de descarga remota",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "ayuda de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "integración de almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Cuatro pasos para resolver una descarga remota de tamaño desconocido: revisa estado y cabeceras tras las redirecciones. Un 206 requiere un total Content-Range positivo; un asterisco indica tamaño desconocido. Un 200 requiere Content-Length positivo; cero o ausencia se rechazan. Envía una vez y comprueba un total real de bytes en la fila Queued.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referencia de «Resuelve una descarga remota de tamaño desconocido»: página general de descargas remotas de dosya.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya necesita el total de bytes antes de elegir una estrategia de transferencia y comprobar la cuota. La comprobación solicita `bytes=0-0`. Una respuesta `206` debe incluir un total numérico en `Content-Range`; sin rangos necesita un `Content-Length` numérico.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" alt=\"Cuatro pasos para resolver una descarga remota de tamaño desconocido: revisa estado y cabeceras tras las redirecciones. Un 206 requiere un total Content-Range positivo; un asterisco indica tamaño desconocido. Un 200 requiere Content-Length positivo; cero o ausencia se rechazan. Envía una vez y comprueba un total real de bytes en la fila Queued.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>El mapa de esta descarga remota va de «Revisa estado y cabeceras tras las redirecciones» a «Un 206 requiere un total Content-Range positivo; un asterisco indica tamaño desconocido» y «Un 200 requiere Content-Length positivo; cero o ausencia se rechazan». Termina en «Envía una vez y comprueba un total real de bytes en la fila Queued». <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Antes de empezar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "El aviso inicial dice **The server didn’t report a file size, so this link can’t be fetched**. La comprobación falla antes de insertar el trabajo: no hay fila fallida y el intento no cuenta para el límite diario de trabajos.",
+    "changed": true,
+    "why": "Aclara el sujeto del cómputo diario y evita una coordinación ambigua."
+  },
+  "body8": {
+    "text": "Se rechazan totales cero, negativos, ausentes, mal formados o no seguros en JavaScript. `Transfer-Encoding: chunked` por sí solo no aporta el tamaño que dosya necesita reservar.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Prueba el enlace HTTPS directo fuera de la sesión del navegador e identifica la respuesta final tras las redirecciones.\n2. Revisa la respuesta a la comprobación por rangos: acepta `206` solo si `Content-Range` termina en un total positivo como `/1048576`.\n3. Si el servidor responde `200`, exige un `Content-Length` decimal positivo. Un tamaño estimado en la página no cuenta.\n4. Genera otra exportación o punto de conexión de descarga del proveedor que indique una de esas cabeceras exactas y devuelva bytes de archivo, no HTML.\n5. Pega la nueva URL en **Descarga remota**, elige la carpeta de destino y pulsa **Obtener archivo** una vez.\n6. Confirma **Descarga iniciada** y comprueba que la fila Queued muestra un total real en vez de `-` antes de contar con la transferencia.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referencia de «Resuelve una descarga remota de tamaño desconocido»: página general de descargas remotas de dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referencia de «Resuelve una descarga remota de tamaño desconocido»: página general de descargas remotas de dosya. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "La comprobación devuelve un tamaño positivo conocido, dosya comprueba la política y la cuota y crea un trabajo en cola. Con rangos y un ETag fuerte admite hasta 1 TB. La alternativa por flujo está limitada a 10 GiB.",
+    "changed": true,
+    "why": "Añade los artículos necesarios."
+  },
+  "body20": {
+    "text": "Si el origen no puede indicar una longitud estable, descarga el archivo en tu dispositivo y súbelo a dosya de forma normal. La API de descarga remota publicada no admite flujos de longitud desconocida.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [Resuelve problemas de descargas remotas](/integrations/remote-download-errors)\n- [Inicia una descarga remota](/integrations/remote-download-start)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Envie um arquivo ao dosya pelo Zapier",
+    "summary": "Use Upload File do dosya com uma referência de arquivo baixável, nome explícito e destino. Confira o limite de 50 MiB, saídas, novas tentativas e publicação segura do Zap.",
+    "verification": "Código-fonte revisado em 2026-10-14, sem usar conta de produção nem instalar cliente nativo. Afirmações do produto conferidas com apps/zapier/package.json, apps/zapier/src/authentication.js, apps/zapier/src/creates/upload-file.js, apps/zapier/src/creates/upload-file-from-url.js, apps/zapier/src/lib/files.js, apps/zapier/src/http.js, apps/zapier/src/lib/samples.js, apps/zapier/test/creates.upload-file.test.js, apps/api/src/lib/upload/open.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/access/rest-scope.ts, apps/zapier/test/authentication.test.js, apps/zapier/test/connect-help.test.js, apps/web/src/lib/integrations.ts, src/lib/zapier-integration.ts, apps/help/src/content/articles/zapier-connect.md. Procedimento do cliente externo conferido com https://help.zapier.com/hc/en-us/articles/8496288813453-Send-files-in-Zap-workflows e https://docs.zapier.com/integrations/build/troubleshoot-action-timeouts. Diagramas claros e escuros representam controles e resultados documentados, sem serem capturas da interface.",
+    "keyword0": "Zapier enviar arquivo ao armazenamento na nuvem",
+    "keyword1": "ação Upload File",
+    "keyword2": "limite de envio do Zapier de 50 MB",
+    "keyword3": "campo File name no Zapier",
+    "keyword4": "tempo limite no Zapier",
+    "alt8": "Fluxo de Upload File no Zapier: escolher File baixável, Workspace e Folder, fornecer File name e conferir File ID retornado.",
+    "body0": "Use **Upload File** do app **dosya** para copiar um arquivo de um gatilho ou ação anterior do Zap ao armazenamento do dosya na nuvem. A entrada **File** é uma referência de arquivo do Zapier ou uma URL baixável. Ela não é um dado binário do n8n nem texto base64 colado.",
+    "body2": "## Aceite o convite do app privado e conecte a conta",
+    "body4": "O dosya é um app privado no Zapier e não aparece na busca pública de apps. Entre na conta do Zapier que terá o fluxo de trabalho. No app web do dosya, abra **Integrações → Zapier**, selecione **Abrir o convite do Zapier** e aceite com a mesma conta do Zapier. Se sua organização restringir apps privados, peça aprovação ao administrador antes de criar o Zap. Se o dosya não aparecer no seletor de etapas, volte à página de configuração e confirme que a conta aberta no Zapier aceitou o convite.",
+    "body6": "Volte ao editor, adicione **dosya → Upload File** e conecte usando **dosya API key**. Crie a chave em [Perfil → Chaves de API](https://app.dosya.dev/profile/api): escolha **Acesso total**, ative **API REST** e deixe a restrição a pasta vazia. Restrinja a chave a um espaço de trabalho se o Zap só deva acessá-lo. Não use sua senha do dosya. A conexão recebe o email do proprietário da chave como rótulo.",
+    "body8": "O teste de autenticação exige acesso total, pois a integração também se inscreve em eventos de arquivo. O erro de escopo diz **This key has “…” scope. dosya needs a key with full scope to subscribe to file events. Create a full-scope key and reconnect.** Mesmo com uma chave Acesso total, o membro precisa de permissão de envio no destino. Restrição ao espaço de trabalho, validade e limites explícitos da chave são aplicados. Chaves WebDAV/S3 restritas a pasta não servem para esta integração REST.",
+    "body10": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/zapier-upload-file-action-process-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-upload-file-action-process-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-upload-file-action-process-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/zapier-upload-file-action-process-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/zapier-upload-file-action-process-2026-10-14.webp\" alt=\"Fluxo de Upload File no Zapier: escolher File baixável, Workspace e Folder, fornecer File name e conferir File ID retornado.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>O Zapier busca a origem primeiro. File name explícito evita o padrão upload. O destino é conferido antes de publicar. <a class=\"workflow-map-full\" href=\"/screenshots/zapier-upload-file-action-process-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-upload-file-action-process-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-upload-file-action-process-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body12": "## Etapas: configure e teste Upload File",
+    "body14": "1. Teste um gatilho ou uma ação que forneça arquivos com um arquivo novo sem dados confidenciais. Confira uma referência real de arquivo ou URL de download direto na amostra. Páginas de prévia, login ou compartilhamento comum podem retornar HTML em vez do arquivo desejado.\n2. Adicione **dosya → Upload File** e selecione a conta conectada. Configure os campos abaixo.",
+    "body16": "| Campo da ação | O que selecionar |\n| --- | --- |\n| **Workspace** (obrigatório) | O espaço de trabalho desejado na lista disponível da conta. |\n| **Folder** (opcional) | Uma pasta nesse espaço de trabalho. Deixe vazio para usar a raiz. |\n| **File** (obrigatório) | A referência de arquivo da etapa anterior ou uma URL que o Zapier consiga baixar sem login interativo. |\n| **File name** (opcional) | Um nome explícito com extensão, como `zap-proof-20261014.pdf`. |",
+    "body18": "3. Use um File name único na primeira conferência. A dica diz que o nome de entrada é mantido, mas a ação atual usa **upload** por padrão se File name ficar vazio. Mapeie o nome da origem ou digite um para preservar a extensão e o tipo.\n4. Execute o teste da ação uma vez. Leia **File ID**, **File name**, **Size in bytes** e **Folder ID**. Confira o arquivo no dosya antes de repetir.\n5. Confira os filtros do gatilho e ações seguintes do Zap inteiro. Publique ou ative só após confirmar o destino real e o comportamento em execuções repetidas. Um teste de configuração bem-sucedido já grava um arquivo real. Publicar não desfaz isso.",
+    "body20": "O Zapier converte objetos de arquivo em URLs para a ação. A integração do dosya baixa a origem sem enviar sua chave de API do dosya ao host externo e depois envia os dados recebidos. A URL pública deve retornar conteúdo diretamente e continuar válida quando o Zap for executado. Atualize os dados antigos de teste que usam referências com validade limitada. Evite links que exigem cookies do navegador. Use a saída de arquivo ou download do app de origem. Uma página de login ou prévia com HTTP 200 ainda pode ser salva como arquivo. Confira o conteúdo, além do status de sucesso.",
+    "body22": "## Confira o resultado e o mapeamento seguinte",
+    "body24": "O resultado inclui `id`, `file_id`, `name`, `size` e `folder_id`. `file_id` repete `id`. Os campos selecionáveis mostram File ID, File name, Size in bytes e Folder ID. Um envio à raiz tem Folder ID nulo. A ação não retorna `version` nem uma referência `file` carregada sob demanda para outro app baixar. Não mapeie esses campos da amostra. Use File ID em outra ação do dosya para operar no arquivo salvo.",
+    "body26": "Abra **Arquivos** no espaço de trabalho escolhido, encontre a pasta e confira o nome e o tamanho exatos. Baixe o arquivo de amostra para confirmar o conteúdo. Upload File não cria link de compartilhamento público. Destinatários não recebem nada sem outra etapa que envie ou compartilhe o arquivo de propósito.",
+    "body28": "## Limites e novas tentativas de envio",
+    "body30": "A ação aceita até **52.428.800 bytes (50 MiB)**. A mensagem diz **50 MB**. O tamanho declarado da origem é conferido antes de guardar os dados na memória, e o tamanho real baixado também é verificado. Sem Content-Length ou com resposta descomprimida, a medida vem dos bytes reais. Para arquivos maiores, escolha **Upload File From URL**, que importa no dosya sem passar o arquivo por esta ação. Armazenamento do plano e políticas de envio continuam valendo para a importação.",
+    "body32": "Ações do Zapier têm prazo de **30 segundos**. Mesmo abaixo do limite, um arquivo pode exceder esse prazo se o download e o envio demorarem. Após **The app did not respond in-time. It may or may not have completed successfully.**, confira o dosya e o histórico antes de repetir. Uma chave de idempotência por execução permite reutilizar o resultado salvo ao tentar o mesmo envio de novo. Uma nova execução é distinta. Não presuma que uma repetição intencional reutilize a identidade original. Se já existir o mesmo nome visível na pasta, o dosya grava nova versão em vez de outro arquivo de mesmo nome. Use nomes estáveis para versionar ou específicos do evento para arquivos separados.",
+    "body34": "Uma chave revogada não autoriza execuções futuras. Remover uma conta conectada não exclui arquivos já salvos. Atualizações com o mesmo nome mudam o conteúdo atual. Teste em uma pasta dedicada antes de mapear nomes de produção.",
+    "body36": "## Recupere um teste com falha",
+    "body38": "| Falha | Recuperação |\n| --- | --- |\n| **Could not fetch the file: the source at … answered with status …** | Corrija a URL ou acesso à origem, ou atualize a referência. Respostas 404/500 são recusadas antes do envio ao dosya. |\n| Arquivo contém uma página web | Troque a URL de prévia ou login por uma saída direta de arquivo e confira com um novo nome de teste. HTTP 200 sozinho não comprova conteúdo correto. |\n| **This file is larger than 50 MB, which is the limit for the Upload File action.** | Use Upload File From URL. Confirme o acesso à origem pelo serviço de importação e capacidade do plano. |\n| Falha de autenticação ou mensagem de acesso total | Reconecte com uma chave de API Acesso total completa e válida, sem restrição a pasta. |\n| Workspace/Folder ausente ou 403 | Confira o email, restrição ao espaço de trabalho e permissões do membro. Recarregue as opções. Não escolha pasta de nome parecido em outro espaço de trabalho. |\n| Recusa de armazenamento ou política de arquivos | Resolva o limite real da conta, espaço de trabalho ou chave indicado na resposta antes de repetir. |\n| Tempo limite | Confira se já houve gravação do arquivo ou da versão. Use uma origem menor ou mais rápida, ou ação assíncrona de URL. |",
+    "body40": "## Resultado esperado",
+    "body42": "O teste retorna um File ID real de um arquivo cujos dados correspondem à origem e que está na pasta do dosya escolhida. Após publicar, acompanhe a primeira execução real e os nomes e versões antes de confiar em envios sem supervisão.",
+    "body44": "## Guias relacionados",
+    "body46": "- [Conecte o Zapier](/integrations/zapier)\n- [Gerencie chaves de API](/developers/api-key)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Upload File is exact English Zapier action label."
+    },
+    "keyword1": {
+      "term": "Upload File is actual English action, kept for discovery."
+    },
+    "keyword3": {
+      "term": "File name is actual English Zapier field, kept for discovery."
+    },
+    "alt8": {
+      "term": "File,Workspace,Folder,File name,File ID and Upload File are actual hardcoded English Zapier labels in process diagram."
+    },
+    "body0": {
+      "term": "Upload File is exact action label. Copiar is approved copy verb, not noun cópia."
+    },
+    "body6": {
+      "term": "Upload File is exact action label; pin is workspace restriction, not toolbar fixar or map marker."
+    },
+    "body10": {
+      "term": "File name and upload are exact field and filename fallback literal, not translated web action Enviar."
+    },
+    "body12": {
+      "term": "Upload File is actual English action label."
+    },
+    "body14": {
+      "term": "Upload File is actual English action label."
+    },
+    "body18": {
+      "term": "Folder ID is actual English Zapier output label, not translated web Pasta."
+    },
+    "body24": {
+      "term": "Folder ID is actual English output label, distinct translated ordinary folder."
+    },
+    "body30": {
+      "term": "Buffering is explained as guardar os dados na memória in natural help prose; no requirement to use unwieldy noun phrase in verb instruction.",
+      "nbsp": "Displayed exact English 50 MB diagnostic retains ordinary space; explanatory50 MiB uses NBSP.",
+      "decimal": "52.428.800 is Brazilian integer grouping of exactly52,428,800bytes."
+    },
+    "body38": {
+      "term": "Pin means workspace restriction, not map marker or toolbar fixar."
+    },
+    "body42": {
+      "term": "Match means correspondence correspondem, not a search resultado."
+    }
+  }
+}

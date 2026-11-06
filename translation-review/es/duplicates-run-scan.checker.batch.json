@@ -1,0 +1,139 @@
+{
+  "target": "es",
+  "mode": "help",
+  "screen": "Complete help article flow: Run an exact duplicate scan. Understand when Dosya's exact-file scan can run, its D1-only storage limitation, 256 MiB ceiling, progress, visibility, and empty-result meaning.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Run an exact duplicate scan",
+      "context": "HELP MODE: Plain-text title metadata of the files guide; no Markdown formatting. Article flow: Run an exact duplicate scan. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Understand when Dosya's exact-file scan can run, its D1-only storage limitation, 256 MiB ceiling, progress, visibility, and empty-result meaning.",
+      "context": "HELP MODE: Plain-text summary metadata of the files guide; no Markdown formatting. Article flow: Run an exact duplicate scan. Preserve every limit, condition, permission and consequence.",
+      "max": 182
+    },
+    {
+      "key": "verification",
+      "source": "Source-reviewed on 2026-10-14 against ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧ and ⟦KEEPTOKENI⟧. Verified opt-in state, D1-only scanner limitation for data_home=do, automatic two-minute schedule, 15-second page polling, 100-candidate and 384 MiB run bounds, 256 MiB per-file ceiling, three attempts, access and visibility scope, group cap and exact empty/error labels. Local source and tests only; production scheduling and object reads were not exercised.",
+      "context": "HELP MODE: Plain-text verification metadata of the files guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 711
+    },
+    {
+      "key": "keyword0",
+      "source": "duplicates run scan",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "Duplicate file cleanup",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "Dosya help",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "cloud storage",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+      "max": 80
+    },
+    {
+      "key": "alt7",
+      "source": "Four-stage duplicate scan map showing workspace opt-in, scheduled hashing, a scanning counter, and exact-content groups in Dosya.",
+      "context": "HELP MODE: Screenshot alternative text for Run an exact duplicate scan. Describe the shown English screen in Spanish (Spain); do not claim its controls are localized.",
+      "max": 162
+    },
+    {
+      "key": "alt8",
+      "source": "Dosya Duplicates page with exact-copy groups, newest markers, folder locations, per-group sizes, and reclaimable-byte totals.",
+      "context": "HELP MODE: Screenshot alternative text for Run an exact duplicate scan. Describe the shown English screen in Spanish (Spain); do not claim its controls are localized.",
+      "max": 157
+    },
+    {
+      "key": "body0",
+      "source": "Dosya finds exact duplicates in a background job. Opening ⟦KEEPTOKENAJ⟧ does not start an on-demand scan, and the current web page has no **Run scan** button. The workspace setting must be enabled through the workspace-settings API by a session whose role has ⟦KEEPTOKENAK⟧ and ⟦KEEPTOKENAL⟧, or by an operator. Current shipped clients do not expose that switch.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 452
+    },
+    {
+      "key": "body2",
+      "source": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧Dosya queues eligible files after duplicate scanning is enabled, hashes exact-content candidates in scheduled batches, and refreshes the Duplicates page while work remains. ⟦KEEPTOKENU⟧Open full-size screenshot⟦KEEPTOKENV⟧.⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 465
+    },
+    {
+      "key": "body4",
+      "source": "## Steps",
+      "context": "HELP MODE: Section heading in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body6",
+      "source": "1. Confirm with the workspace administrator that duplicate scanning is enabled, then open ⟦KEEPTOKENAM⟧ in the intended workspace. Your role needs ⟦KEEPTOKENAN⟧; otherwise the API returns ⟦KEEPTOKENJ⟧. The current page does not surface its ⟦KEEPTOKENK⟧ response and can show ⟦KEEPTOKENAO⟧ when scanning is off, so an empty screen alone cannot verify opt-in.\n2. Ask an operator or support to confirm the workspace's content placement. The scheduled scanner still reads file rows directly from D1. When ⟦KEEPTOKENL⟧ is ⟦KEEPTOKENM⟧, enabling the setting re-arms the object-side queue but the D1-only scanner does not consume it, so automatic hashing is currently unavailable for those files.\n3. Look for the progress chip, such as **24 files still being scanned**. While the reported pending count is above zero, the web page requests fresh results every 15 seconds. You may leave the page: the scanner runs independently on its schedule when the workspace uses D1 storage.\n4. Allow a working scheduled queue to drain. The production cron is configured every two minutes and asks for at most 100 candidates per run. A run reads at most 384 MiB of eligible content, so a large backlog can need several cycles.\n5. Review groups as they appear. Dosya first compares file sizes and reads the complete bytes only for files with a same-size peer. Matching content hashes form an exact group; filenames, extensions and folders can differ.\n6. Use each row's folder control to inspect its containing location. Files in a group are ordered by creation time, newest first, and the first copy carries the ⟦KEEPTOKENAP⟧ label.\n7. Read the page total before cleanup. The response can contain at most the 100 groups with the largest reclaimable total. If more exist, the page says **Showing the 100 largest groups of _N_. Clean these up and the rest move up.** The headline totals still cover all groups.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 2348
+    },
+    {
+      "key": "body8",
+      "source": "⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧Each result groups byte-for-byte matches and keeps folder location and creation order visible so you can choose a keeper deliberately. ⟦KEEPTOKENAD⟧Open full-size screenshot⟦KEEPTOKENAE⟧.⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 427
+    },
+    {
+      "key": "body10",
+      "source": "Files larger than 268,435,456 bytes (256 MiB) are marked too large and are not hashed by this scanner version. A hash failure is tried no more than three times. Therefore ⟦KEEPTOKENAQ⟧ means no exact groups are currently known among eligible, visible files; it is not proof that oversized or repeatedly failed files differ.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 398
+    },
+    {
+      "key": "body12",
+      "source": "For a ⟦KEEPTOKENN⟧ workspace, a pending counter that does not fall is consistent with the known scanner limitation. Existing hashes can still produce groups, but waiting through more cron cycles will not hash the object's queued rows; contact support while the product lacks a repository-aware scanner.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 379
+    },
+    {
+      "key": "body14",
+      "source": "The result also follows the viewer's boundaries. A folder-confined member sees only that subtree. Files hidden from the viewer are removed before grouping, so a hidden copy neither appears nor leaves a misleading one-file group. Members with **Hide files** can see hidden content according to the product's privileged visibility rule.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 418
+    },
+    {
+      "key": "body16",
+      "source": "If loading fails, the page shows ⟦KEEPTOKENAR⟧ with ⟦KEEPTOKENAS⟧. ⟦KEEPTOKENAT⟧ means eligible work remains. Once the pending value reaches zero, the settled empty state reads ⟦KEEPTOKENAU⟧ and ⟦KEEPTOKENAV⟧",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 221
+    },
+    {
+      "key": "body18",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body20",
+      "source": "In a D1-backed workspace with scanning enabled, eligible files are processed automatically, the pending counter falls over successive scheduled runs, and exact-content groups become available without changing file content. A ⟦KEEPTOKENO⟧ workspace will not reach that result through the current scanner. Hashing is read-only; deletion happens only if you separately choose copies and confirm moving them to trash.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 518
+    },
+    {
+      "key": "body22",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body24",
+      "source": "- [Review exact duplicates](⟦KEEPTOKENAH⟧)\n- [Restore deleted files](⟦KEEPTOKENAI⟧)\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tú. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 110
+    }
+  ]
+}

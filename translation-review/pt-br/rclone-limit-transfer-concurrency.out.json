@@ -1,0 +1,58 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Limitar transferências simultâneas no rclone",
+    "summary": "Reduza arquivos e fluxos de download paralelos no rclone, faça uma cópia WebDAV controlada e use os dados de Retry-After para definir uma simultaneidade estável.",
+    "verification": "Código revisado localmente em 2026-10-14: {keep00000}, {keep00001}, {keep00002} e {keep00003}. Nenhum teste de carga chegou à produção.",
+    "keyword0": "rclone limitar transferências simultâneas",
+    "keyword1": "detalhes de automação rclone",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração de armazenamento na nuvem",
+    "alt7": "Fluxo de trabalho em quatro etapas: confira a direção com simulação, limite transferências e verificadores, desative fluxos paralelos por arquivo e preserve Retry-After.",
+    "alt8": "Referência de “Limitar transferências simultâneas no rclone”: visão geral do rclone dosya.",
+    "body0": "O rclone normalmente transfere quatro arquivos em paralelo. Arquivos acima de 256 MiB baixados da nuvem para o computador podem abrir mais quatro fluxos de intervalos. Assim, só {keep00004} não garante um único download ativo no dosya.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Fluxo de trabalho em quatro etapas: confira a direção com simulação, limite transferências e verificadores, desative fluxos paralelos por arquivo e preserve Retry-After. {keep00020}Abrir captura de tela em tamanho real{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Etapas",
+    "body6": "1. Comece com uma pasta sem dados confidenciais. Registre o comando atual, a versão do rclone, a direção e qualquer limite de transferências da chave de API ou função.\n2. Simule os mesmos caminhos com {keep00005}. Mudar a simultaneidade não corrige origem e destino invertidos.\n3. Para envios ou cópias comuns, comece com {keep00006}. Aumente um valor por vez só após uma execução medida sem erros.\n4. Para downloads do dosya para o computador, acrescente {keep00007} quando um arquivo precisar usar só um fluxo de intervalo: {keep00008}.\n5. Observe HTTP {keep00009} e guarde seu valor {keep00010}. Reduzir simultaneidade não contorna limites diários de saída de dados, armazenamento, frequência de requisições ou tamanho por arquivo.\n6. Registre o tempo decorrido, os erros finais e o status de saída. Mantenha as menores configurações que cumpram o prazo da tarefa sem recusas repetidas por limite.",
+    "body8": "Cada fluxo GET WebDAV, inclusive por intervalo, usa uma vaga de transferência simultânea. O tráfego de protocolo não sofre tetos de chamadas/simultaneidade impostos pelo plano, mas limites explícitos de chave e função valem. Envios ainda seguem restrições de armazenamento e políticas de arquivo.",
+    "body10": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Referência de “Limitar transferências simultâneas no rclone”: visão geral do rclone dosya. {keep00029}Abrir captura de tela em tamanho real{keep00030}.{keep00031}{keep00032}",
+    "body12": "## Resultado esperado",
+    "body14": "A transferência controlada termina sem {keep00011}, tempo limite ou recusa de vaga sem explicação. As opções registradas limitam arquivos paralelos e, nos downloads, fluxos dentro de um arquivo grande.",
+    "body16": "Se o servidor fornecer um intervalo de espera, aguarde em vez de sobrepor execuções. Uma amostra sem erros com pouca simultaneidade, seguida de falhas num valor maior, indica que você deve voltar à última configuração estável, sem acrescentar tentativas ilimitadas.",
+    "body18": "## Guias relacionados",
+    "body20": "- [Usar rclone com dosya]({keep00033})\n- [Simular sync no rclone]({keep00034})\n"
+  },
+  "terms": [
+    {
+      "en": "checkers (rclone)",
+      "pt-BR": "verificadores",
+      "pos": "noun m pl",
+      "where": "rclone concurrent metadata/file-checking workers controlled by --checkers, separate from file transfers and per-file streams",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed means source-code review, naturally Código revisado, not an import origem or attribution fonte."
+    },
+    "body0": {
+      "term": "remote-to-local is a direction adjective remoto-local, not a named rclone connection."
+    },
+    "body6": {
+      "term": "Preview is Simule, the imperative of approved rclone simulação, not the media-preview UI noun."
+    },
+    "body20": {
+      "term": "sync names the exact external rclone sync command in this guide link, distinct from generic desktop sincronização."
+    },
+    "body8": {
+      "term": "Inclusive por intervalo is the contextual shortened form of a byte-range GET request; the separate per-GET concurrency slot remains explicit."
+    },
+    "summary": {
+      "term": "Rclone files and download streams use simultaneidade, explicitly parallel files/streams. The glossary transferências simultâneas is scoped to a desktop control, not this rclone option."
+    },
+    "body16": {
+      "term": "Low-concurrency sample is pouca simultaneidade of rclone work, not a quoted desktop setting. The last stable value and retry prohibition remain explicit."
+    }
+  }
+}

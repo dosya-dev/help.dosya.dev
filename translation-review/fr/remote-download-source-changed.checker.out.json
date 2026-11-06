@@ -1,0 +1,45 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Réessayez après une modification du fichier source distant",
+    "summary": "Remplacez l’URL source variable si dosya détecte un changement de taille ou de validateur. Lancez une nouvelle tâche et vérifiez le nouveau fichier en repartant de zéro.",
+    "verification": "Revue locale le 2026-10-14 du guide « Réessayez après une modification du fichier source distant » face à l’implémentation publiée : `⟦A⟧`, `⟦B⟧`, `⟦C⟧`. L’interface de production reste routée par `⟦D⟧` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit.",
+    "keyword0": "téléchargement à distance source modifiée",
+    "keyword1": "détails des erreurs de téléchargement à distance",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration stockage cloud",
+    "alt7": "Processus en quatre étapes : notez la taille attendue et la progression, gardez la ligne en erreur comme preuve. Obtenez l’URL d’une version immuable, pas un lien variable vers le dernier fichier. Relancez depuis l’octet zéro : les données partielles d’une source modifiée ne sont pas réutilisables. Comparez la taille stockée à celle de la source finale. Ne nettoyez qu’après concordance des octets.",
+    "alt8": "Vue d’ensemble de Remote Downloads dans dosya, pour réessayer après une modification du fichier source distant.",
+    "body0": "dosya teste la source avant le transfert et attend le même objet jusqu’à la fin. Une tâche par plages d’octets envoie l’ETag fort via ⟦E⟧. Une réponse ⟦F⟧ au lieu de ⟦G⟧ prouve que le validateur ne correspond plus. Le mode en flux continu compare aussi le nombre d’octets reçus à la taille mesurée.",
+    "body2": "⟦I⟧⟦J⟧⟦K⟧⟦L⟧⟦M⟧⟦N⟧⟦O⟧⟦P⟧Ce processus reprend un téléchargement dont la source a changé. Notez la taille attendue et la progression, puis gardez la ligne en erreur comme preuve. Obtenez l’URL d’une version immuable, sans lien variable vers le dernier fichier. Lancez un nouveau transfert depuis l’octet zéro : les données partielles d’une source modifiée ne permettent pas de reprendre. Comparez la taille stockée à celle de la source finale et ne nettoyez qu’après concordance des octets. ⟦Q⟧Agrandir la capture d’écran⟦R⟧.⟦S⟧⟦T⟧",
+    "body4": "## Avant de commencer",
+    "body6": "Considérez ⟦AF⟧ comme un arrêt définitif de cette tâche. dosya supprime l’objet partiel et ne mélange pas les octets de deux versions pour continuer.",
+    "body8": "Même une URL signée peut devenir variable si le fournisseur régénère le contenu à la même adresse. Préférez l’URL d’une version immuable ou un nouvel export dont le contenu restera inchangé pendant tout le transfert.",
+    "body10": "## Étapes",
+    "body12": "1. Notez le nom du fichier, le total attendu et la progression de la ligne en erreur. Gardez-la visible pendant la vérification de la source.\n2. Demandez au propriétaire si l’objet a été remplacé, régénéré ou tronqué, ou s’il était encore en cours d’importation après le début de la tâche dosya.\n3. Terminez la production du fichier source et obtenez une nouvelle URL HTTPS publique liée à sa version finale, au lieu de réutiliser une adresse au contenu variable.\n4. Testez cette URL en privé et vérifiez que le total annoncé reste identique sur deux requêtes. Une source gérant les plages d’octets doit renvoyer ⟦H⟧ avec un total et un ETag fort.\n5. Lancez une nouvelle tâche de téléchargement à distance vers le dossier voulu. La ligne en erreur n’offre aucune commande de reprise des données partielles.\n6. Exigez ⟦AG⟧, comparez la taille stockée en octets à celle de la source finale, puis utilisez seulement ensuite le X de la tâche terminée pour retirer l’ancienne ligne.",
+    "body14": "⟦U⟧⟦V⟧⟦W⟧⟦X⟧⟦Y⟧Vue d’ensemble de Remote Downloads dans dosya, pour réessayer après une modification du fichier source distant. ⟦Z⟧Agrandir la capture d’écran⟦AA⟧.⟦AB⟧⟦AC⟧",
+    "body16": "## Résultat attendu",
+    "body18": "Le nouveau transfert repart de l’octet zéro et utilise une seule version jusqu’à la fin. Aucun octet partiel de la tâche dont la source a changé ne devient un fichier dosya.",
+    "body20": "Si le fournisseur réécrit sans cesse le contenu à la même URL, téléchargez l’objet final localement, puis importez-le dans dosya. Une nouvelle tâche distante vers cette adresse instable peut rencontrer le même arrêt définitif.",
+    "body22": "## Guides associés",
+    "body24": "- [Résolvez les problèmes de téléchargement à distance](⟦AD⟧)\n- [Lancez un téléchargement à distance](⟦AE⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Byte zero et byte match désignent l’offset zéro et la concordance des octets, sans notation d’unité ni occurrence de recherche."
+    },
+    "body0": {
+      "term": "Matches concerne la correspondance du validateur HTTP, pas une occurrence. Byte count est un nombre d’octets, sans notation d’unité."
+    },
+    "body2": {
+      "term": "Byte zero et byte match désignent l’offset zéro et la concordance des octets, sans notation d’unité ni occurrence de recherche."
+    },
+    "body12": {
+      "term": "Byte size est la taille en octets, sans notation d’unité (o)."
+    },
+    "body18": {
+      "term": "Byte zero est l’offset initial, traduit octet zéro, sans notation d’unité (o)."
+    }
+  }
+}

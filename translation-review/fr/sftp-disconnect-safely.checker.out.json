@@ -1,0 +1,48 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Déconnecter un client SFTP en toute sécurité",
+    "summary": "Terminez tous les transferts SFTP en file, attendez la réponse finale de fermeture, déconnectez la session, puis retirez ou révoquez la clé API enregistrée en toute sécurité.",
+    "verification": "Sources examinées localement le 2026-10-14 dans ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧ et ⟦E⟧. Aucune session SFTP de production déconnectée ni aucun identifiant révoqué. Correction ciblée vérifiée le 2026-10-23 dans ⟦F⟧, ⟦G⟧, ⟦H⟧, ⟦I⟧ et ⟦J⟧. Distinction des durées de vie des caches SFTP et de la propagation séparée des caches d’autorisation API ; latence de liste configurable et remplacement de version précisés si applicable. La date de revue complète et les captures gardent leur portée initiale. Aucune action en production.",
+    "keyword0": "déconnecter SFTP en toute sécurité",
+    "keyword1": "fiabilité de la connexion SFTP",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration du stockage cloud",
+    "alt7": "Processus en quatre étapes : attendre la fermeture des transferts en file, fermer les descripteurs SFTP ouverts, retirer l’identifiant enregistré sur l’appareil et révoquer la clé dédiée.",
+    "alt8": "Présentation SFTP dosya avec les étapes visibles Get API Key, Connect sur le port 2222 et Transfer utilisées avant de terminer la session client.",
+    "body0": "Atteindre 100 % ne suffit pas à terminer un transfert en toute sécurité. dosya garde l’importation SFTP en mémoire tampon jusqu’à la fermeture du descripteur de fichier par le client. Seule une réponse CLOSE réussie confirme sa validation dans le cloud. Fermer la connexion plus tôt peut ne laisser aucun fichier distant ; interrompre un téléchargement peut laisser une copie locale incomplète.",
+    "body2": "⟦P⟧⟦Q⟧⟦R⟧⟦S⟧⟦T⟧⟦U⟧⟦V⟧⟦W⟧Processus en quatre étapes : attendre la fermeture des transferts en file, fermer les descripteurs SFTP ouverts, retirer l’identifiant enregistré sur l’appareil et révoquer la clé dédiée. ⟦X⟧Voir la capture en taille réelle⟦Y⟧.⟦Z⟧⟦AA⟧",
+    "body4": "Avant de déconnecter, repérez les importations et téléchargements en cours, ou vérifiez que la file ne contient que des entrées terminées. Une importation peut encore échouer à CLOSE : accès à l’espace modifié, fichier refusé par le stockage ou la politique, erreur API du service. Un téléchargement n’est terminé que lorsque le client local a écrit le nombre d’octets attendu.",
+    "body6": "## Étapes",
+    "body8": "1. N’ajoutez plus de travail à la file SFTP. Attendez que chaque transfert requis quitte l’état actif ou de nouvelle tentative. Gardez tout message d’échec citant ⟦K⟧, ⟦L⟧, ⟦M⟧ ou les statuts 2, 3 ou 4.\n2. Pour une importation, actualisez ou relistez la destination et comparez le nom et la taille distants à la source locale. Pour un téléchargement, comparez la taille locale ou calculez une somme de contrôle locale à comparer à une copie fiable.\n3. Fermez les éditeurs distants et les descripteurs de fichier ouverts avant de terminer la session. Dans OpenSSH, utilisez ⟦N⟧ ; dans un client graphique, utilisez la commande normale de déconnexion au lieu de tuer le processus.\n4. Vérifiez l’absence de transfert en file et de session dosya active. Si le client se reconnecte automatiquement, désactivez la synchronisation en arrière-plan du site enregistré ou retirez-le de la liste de démarrage.\n5. Retirez le mot de passe ⟦O⟧ du coffre privé d’identifiants du client si cet ordinateur ne doit plus se connecter. Cela n’invalide pas les copies de la même clé API ailleurs.\n6. Pour mettre fin à l’accès, ouvrez ⟦AM⟧, sélectionnez la clé dédiée et choisissez ⟦AN⟧. Le reçu affiche ⟦AO⟧. SFTP garde les connexions réussies en cache jusqu’à 60 secondes ; l’autorisation API a ses propres caches. Une fois l’invalidation propagée, reconnectez-vous et tentez une opération sans risque pour vérifier le refus. Les 60 secondes ne sont pas une borne totale de révocation.",
+    "body10": "⟦AB⟧⟦AC⟧⟦AD⟧⟦AE⟧⟦AF⟧Présentation SFTP dosya avec les étapes visibles Get API Key, Connect sur le port 2222 et Transfer utilisées avant de terminer la session client. ⟦AG⟧Voir la capture en taille réelle⟦AH⟧.⟦AI⟧⟦AJ⟧",
+    "body12": "Révoquer la clé empêche les opérations ultérieures sans supprimer les fichiers déjà transférés. Terminer une session n’annule pas une modification cloud ayant déjà renvoyé un CLOSE réussi. Vérifiez la destination avant de décider s’il faut nettoyer.",
+    "body14": "Si la file est bloquée, gardez le nom de l’opération et le message serveur de longueur limitée. dosya convertit le code 403 de l’API en ⟦AP⟧, le code 404 de l’API en **No such file**, les autres échecs en statut 4. Le texte ressemblant à une clé est masqué ; les messages sont limités à 180 caractères.",
+    "body16": "## Résultat attendu",
+    "body18": "Le client n’a plus de descripteur actif ni de transfert en file. Les octets finaux des fichiers requis sont vérifiés et la session est fermée. Un identifiant retiré localement est absent de l’appareil. Une clé révoquée est refusée à une nouvelle connexion ou opération authentifiée après propagation de l’invalidation des caches.",
+    "body20": "## Guides associés",
+    "body22": "- [Connecter un client SFTP](⟦AK⟧)\n- [Résoudre un problème SFTP](⟦AL⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "API key apparaît seulement dans le libellé exact Get API Key de la capture anglaise."
+    },
+    "body10": {
+      "term": "API key apparaît seulement dans le libellé exact Get API Key de la capture anglaise."
+    },
+    "body4": {
+      "term": "Byte count est un nombre d’octets, sans unité chiffrée nécessitant la notation octet (o)."
+    },
+    "body8": {
+      "term": "End désigne ici la fin d’un accès, pas le bouton de fin de conversation terminer."
+    },
+    "body14": {
+      "free": "Permission denied et No such file sont les noms exacts des statuts protocole SFTP décrits dans sftp.ts, pas les libellés web dosya.",
+      "term": "File appartient uniquement au nom exact du statut SFTP No such file, conservé pour le diagnostic."
+    },
+    "body18": {
+      "term": "Bytes désigne le contenu final vérifié en octets, sans notation d’unité chiffrée octet (o)."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Mobilen Kontaktzugriff wieder erlauben",
+    "summary": "Erlauben Sie dosya wieder Kontaktzugriff. Verstehen Sie den Anfragezeitpunkt und aktivieren Sie Sicherung oder Wiederherstellung, ohne das Adressbuch unerwartet freizugeben.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/mobile/app/contacts.tsx, apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/contacts/contactsSource.ts, restoreContacts.ts und zugehörigen Tests geprüft. Produktionsgeräte-Berechtigungsdialoge nicht ausgeführt.",
+    "keyword0": "Kontaktberechtigung Fehler beheben",
+    "keyword1": "Mobile Kontaktsicherung",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "keyword4": "Dateiverwaltung",
+    "alt8": "Kontaktzugriff wiederherstellen: dosya-Erklärung lesen, Geräteeinstellungen öffnen und aktivierte Sicherungsaktionen prüfen.",
+    "alt9": "Mobile dosya-Verfügbarkeitskarten zeigen, dass Kontaktberechtigungen zur installierten Telefon-App gehören.",
+    "body0": "dosya kann auf der mobilen Seite **Kontakte** oder beim Wiederherstellen einer offenen vCard Adressbuchzugriff anfragen. Telefonberechtigung und Workspace-Cloud-Regeln werden getrennt geprüft.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14.webp\" alt=\"Kontaktzugriff wiederherstellen: dosya-Erklärung lesen, Geräteeinstellungen öffnen und aktivierte Sicherungsaktionen prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Verfolgen Sie den Berechtigungszustand von dosya bis zur Entscheidung des Betriebssystems. Prüfen Sie danach, ob beide Kontaktaktionen aktiv sind. <a class=\"workflow-map-full\" href=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/contacts-permission-troubleshoot-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Verhalten der Berechtigung",
+    "body6": "Vor der Freigabe erklärt die Seite **Kontakte** den Export des Adressbuchs als eine .vcf-Datei in den Workspace und zeigt **Der Zugriff erfolgt erst, wenn Sie auf „Erlauben“ tippen.** Beim Öffnen wird nur der Berechtigungszustand geprüft; ein Dialog erscheint nicht. **Kontakte jetzt sichern** und **Letzte Sicherung wiederherstellen** bleiben deaktiviert, solange Kontaktzugriff nicht erlaubt ist oder ein aktiver Workspace fehlt.",
+    "body8": "Auf der Seite **Kontakte** kann nur **Kontaktzugriff erlauben** den Dialog öffnen, bevor beide Aktionen aktiviert sind. Die Beschriftung lautet dann **Anfrage läuft…**. Ein gleichzeitiger zweiter Tipp wird ignoriert. Nach Ablehnung verschwindet die Schaltfläche. dosya zeigt **Der Zugriff auf Kontakte wurde abgelehnt. Sie können ihn in den Geräteeinstellungen aktivieren und anschließend hierher zurückkehren.**",
+    "body10": "Ein zweiter Weg liegt außerhalb dieser Seite: Öffnen Sie unter **Dateien** eine `.vcf`-Datei und wählen Sie in den Aktionen **Auf dem Smartphone wiederherstellen**. Dabei wird vor dem Hinzufügen von Kontakten der Kontaktzugriff angefragt. Bei Ablehnung erscheint **Der Zugriff auf Kontakte wurde verweigert.** und kein Kontakt wird hinzugefügt.",
+    "body12": "## Schritte",
+    "body14": "1. Öffnen Sie mobil **Einstellungen** → **Kontakte**.\n2. Wählen Sie einmal **Kontaktzugriff erlauben** und bestätigen Sie die Anfrage des Betriebssystems.\n3. Wurde der Zugriff zuvor abgelehnt, erlauben Sie dosya den Kontaktzugriff in den Geräteeinstellungen.\n4. Kehren Sie zurück. Die Seite prüft die Berechtigung, wenn sie wieder aktiv wird.\n5. Aktivieren Sie einen Workspace und starten Sie Sicherung oder Wiederherstellung. Beide Aktionen auf **Kontakte** benötigen ihn und erlaubten Kontaktzugriff. Eine Ablehnung auf tieferer Ebene lautet **Der Zugriff auf Kontakte wurde verweigert.**",
+    "body16": "<figure class=\"help-screenshot\"><a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\"><img src=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\" alt=\"Mobile dosya-Verfügbarkeitskarten zeigen, dass Kontaktberechtigungen zur installierten Telefon-App gehören.\" width=\"900\" height=\"766\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Den Kontaktzugriff regeln der installierte Client und die Datenschutzeinstellungen des Telefons, nicht die Hilfe im Browser. <a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Meldet das Betriebssystem erlaubten Zugriff, verschwindet die Erklärung. Mit aktivem Workspace sind beide Aktionen auf der Seite **Kontakte** aktiv. Rolle, Sperre, Ordner, Kontingent und Netzwerk können Cloud-Aktionen weiter verhindern.",
+    "body22": "Ein späterer Entzug der Berechtigung verhindert neue Scans und Wiederherstellungen. Er löscht keine vorhandenen Cloud-vCards, bereits hinzugefügten Telefonkontakte oder aus Dateien geteilten Kopien.",
+    "body24": "## Fehlerbehebung",
+    "body26": "- **Der Dialog kehrt nicht zurück.** Erlauben Sie den Zugriff in den Geräteeinstellungen und öffnen Sie Kontakte erneut.\n- **Schaltflächen bleiben deaktiviert.** Wählen Sie einen aktiven Workspace. Verlassen Sie die Seite und öffnen Sie sie erneut, damit die Berechtigung geprüft wird.\n- **Sicherung scheitert weiter.** Prüfen Sie Ordnererstellung, Uploadberechtigung und Speicher.\n- **Letzte Wiederherstellung scheitert.** Prüfen Sie Erreichbarkeit und Downloadberechtigung.",
+    "body28": "## Weitere Anleitungen",
+    "body30": "- [Mobile Berechtigungen](/account/mobile-permissions)\n- [Mobile Sicherungseinstellungen](/files/mobile-backup-settings)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": " Contacts access is naturally Zugriff or Kontaktzugriff in the device-permission context; fixed Berechtigung is retained where it names role permissions."
+    },
+    "verification": {
+      "term": " The file appears in an exact protected code path in verification, or is contextually the vCard. No competing Datei label is introduced."
+    },
+    "alt8": {
+      "term": " Contacts access is naturally Zugriff or Kontaktzugriff in the device-permission context; fixed Berechtigung is retained where it names role permissions."
+    },
+    "body8": {
+      "term": " Contacts access is naturally Zugriff or Kontaktzugriff in the device-permission context; fixed Berechtigung is retained where it names role permissions."
+    },
+    "body10": {
+      "term": " Contacts access is naturally Zugriff or Kontaktzugriff in the device-permission context; fixed Berechtigung is retained where it names role permissions. Path means permission/request or restore recovery Weg, not a filesystem Pfad."
+    },
+    "body22": {
+      "term": " Shared copies describes externally distributed files, not the navigation section Freigaben."
+    }
+  }
+}

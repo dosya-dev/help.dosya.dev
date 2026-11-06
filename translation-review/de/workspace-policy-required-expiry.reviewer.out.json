@@ -1,0 +1,52 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Gültigkeit von Workspace-Freigabelinks begrenzen",
+    "summary": "Setzen Sie die maximale Gültigkeit von Workspace-Freigabelinks. Prüfen Sie längere Werte und Nie. Unterscheiden Sie Obergrenze und Standardgültigkeit.",
+    "verification": "Wortlaut und Verhalten anhand von apps/web/src/pages/settings.tsx, components/share-modal.tsx, apps/api/src/pages/api/workspaces/[id]/settings.ts, lib/share/expiry.ts, create.ts, update.ts und zugehörigen Tests geprüft. Nur Repository-Prüfung. Keine Produktionsrichtlinie geändert.",
+    "keyword0": "Workspace-Richtlinie für begrenzte Linkgültigkeit",
+    "keyword1": "Workspace-Richtlinien durchsetzen",
+    "keyword2": "Gültigkeitsrichtlinie für Freigabelinks",
+    "keyword3": "Cloud-Speicher im Team",
+    "alt7": "Linkgültigkeit begrenzen: Workspace-Maximum setzen und prüfen, ob ein neuer Link mit Nie auf diese Grenze gekürzt wird.",
+    "alt8": "Workspace-Sicherheitseinstellungen mit Max. Gültigkeit von Freigabelinks und Standardgültigkeit von Freigabelinks in getrennten Zeilen.",
+    "body0": "dosya erzwingt begrenzte Gültigkeit über **Max. Gültigkeit von Freigabelinks**. Bei einer positiven Dauer kann ein neuer Link nicht unbegrenzt gelten. Ein späteres Datum oder **Nie** wird still auf das Workspace-Maximum gekürzt.",
+    "body2": "Dies unterscheidet sich von **Standardgültigkeit von Freigabelinks**. Der Standard wählt nur einen änderbaren Wert vor. Das Maximum ist die endgültige serverseitige Obergrenze.",
+    "body4": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-required-expiry-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/workspace-policy-required-expiry-help-workflow-2026-10-14.webp\" alt=\"Linkgültigkeit begrenzen: Workspace-Maximum setzen und prüfen, ob ein neuer Link mit Nie auf diese Grenze gekürzt wird.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Wählen Sie eine positive Dauer unter **Max. Gültigkeit von Freigabelinks** und speichern Sie. Prüfen Sie dann das tatsächlich zurückgegebene Gültigkeitsdatum eines Testlinks. <a href=\"/screenshots/workspace-policy-required-expiry-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body6": "## Verfügbare Bedienelemente",
+    "body8": "Die Einstellungen bieten **Keine Obergrenze**, **1 Tag**, **7 Tage**, **30 Tage**, **90 Tage** und **1 Jahr**. **Keine Obergrenze** entfernt die Workspace-Obergrenze. Es erzwingt keine unbegrenzte Gültigkeit, da der Freigabedialog weiter mit seinem Standard startet.",
+    "body10": "**Standardgültigkeit von Freigabelinks** bietet **7 Tage (Standard)**, **1 Tag**, **7 Tage**, **30 Tage**, **90 Tage** und **1 Jahr**. Ohne Workspace-Standard startet der Web-Freigabedialog mit 7 Tagen. Ein gespeicherter Standard muss ganzzahlig zwischen 1 und 3.650 Tagen liegen und darf das Workspace-Maximum nicht übersteigen.",
+    "body12": "Inhaber und Admin können beide Felder ändern. Eine eigene Rolle braucht **Einstellungen aufrufen** und **Einstellungen verwalten**. Der gemeinsame Freigabedienst wendet die Obergrenze auf Datei-, Ordner-, Bündel- und per E-Mail erstellte Freigabelinks an.",
+    "body14": "## Schritte",
+    "body16": "1. Aktivieren Sie den richtigen Workspace und öffnen Sie **Einstellungen → Sicherheit**.\n2. Suchen Sie **Max. Gültigkeit von Freigabelinks** mit der Beschreibung **Gültigkeitsdauer von Freigabelinks begrenzen.**\n3. Wählen Sie die längste laut Unternehmensrichtlinie erlaubte Dauer. Speichern Sie daneben.\n4. Setzen Sie **Standardgültigkeit von Freigabelinks** höchstens auf die Obergrenze. Der Standard lenkt übliche Freigaben, setzt aber keine Grenze durch.\n5. Erstellen Sie für eine unkritische Datei einen Testlink. Wählen Sie unter **Gültig für** bewusst **Nie** oder ein Datum jenseits des Maximums.\n6. Prüfen Sie nach Erstellung die tatsächliche Gültigkeit auf Freigabe oder in der Linkanalyse. Der Server darf keinen späteren Zeitstempel als `creation time + maximum days` liefern.\n7. Ändern Sie die Gültigkeit dieses Links erneut über das Maximum. Dieselbe Regel kürzt die Änderung, das Linktoken bleibt gleich.\n8. Dokumentieren Sie das Ergebnis und wählen Sie **Widerrufen**. Ein widerrufener Link lässt sich nicht mehr bearbeiten.",
+    "body18": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\"><img src=\"/screenshots/workspace-policy-security-2026-10-12.webp\" alt=\"Workspace-Sicherheitseinstellungen mit Max. Gültigkeit von Freigabelinks und Standardgültigkeit von Freigabelinks in getrennten Zeilen.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Das Maximum setzt eine Obergrenze durch. Der benachbarte Standard bestimmt nur die Vorauswahl im Freigabedialog. <a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body20": "## Zeitpunkt und bestehende Links",
+    "body22": "Das Maximum zählt ab Linkerstellung oder Änderung seiner Gültigkeit. Bei 7 Tagen sind es aktuelle Unix-Zeit plus 7 × 86.400 Sekunden. Ein Gültigkeitsdatum muss zudem mindestens 60 Sekunden und höchstens 3.650 Tage in der Zukunft liegen.",
+    "body24": "Ein neues Workspace-Maximum ändert unberührte Links nicht rückwirkend. Ein unbegrenzt oder lange gültiger Link behält seinen Zeitstempel bis zur Gültigkeitsänderung, zum Widerruf oder zum Fristende. Prüfen Sie bei Verschärfung aktuelle Links gesondert.",
+    "body26": "Für Ersteller im Free-Tarif gilt bereits eine Fair-Use-Grenze von sieben Tagen, auch bei **Keine Obergrenze**. Treffen Free-Regel und Workspace-Maximum zu, gilt das frühere Ende.",
+    "body28": "Empfänger nutzen den Link nur bis zum endgültig gespeicherten Gültigkeitsende, nicht bis zum versuchten späteren Wert. Prüfen Sie die erfolgreiche Erstellungsantwort. Erfolg allein belegt bei stiller Kürzung nicht das gewünschte Datum.",
+    "body30": "## Fehlerbehebung",
+    "body32": "**You don't have permission: manage settings.** Lassen Sie sich Einstellungszugriff und **Einstellungen verwalten** erteilen oder bitten Sie Inhaber/Admin, die Obergrenze zu setzen.",
+    "body34": "**default share expiry cannot be longer than this workspace's share link cap of … days.** Senken Sie den Standard höchstens auf die Obergrenze oder erhöhen Sie erst das Maximum.",
+    "body36": "**default share expiry days must be a whole number between 1 and 3650, or empty for no default.** Nutzen Sie eine UI-Vorauswahl oder leeren Sie den Standard. Das Workspace-Maximum bleibt unabhängig.",
+    "body38": "**Expiry must be at least a minute in the future.** Wählen Sie ein späteres Datum. Abweichende Client- und Serveruhren können einen fast sofortigen Zeitpunkt ungültig machen.",
+    "body40": "**Expiry cannot be more than 3650 days from now.** Wählen Sie ein früheres Datum. Diese absolute 10-Jahres-Grenze gilt auch bei **Max. Gültigkeit von Freigabelinks** mit **Keine Obergrenze**.",
+    "body42": "**Ein älterer Link zeigt weiter Nie.** Das Maximum wirkt nicht rückwirkend. Ändern Sie seine Gültigkeit richtlinienkonform oder widerrufen und erstellen Sie ihn neu.",
+    "body44": "## Erwartetes Ergebnis",
+    "body46": "Jeder neue Freigabelink im Workspace endet spätestens am konfigurierten Maximum, auch bei **Nie**. Der Standard bleibt als Vorauswahl sichtbar. Ältere Links werden gesondert behandelt, statt ihre Änderung vorauszusetzen.",
+    "body48": "## Weitere Anleitungen",
+    "body50": "- [Workspace-Richtlinien festlegen](/workspaces/policies)\n- [Rollen wählen](/workspaces/roles)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "decimal": "3.650 and 86.400 use German thousands grouping and preserve the original integer day/second values."
+    },
+    "body22": {
+      "decimal": "3.650 and 86.400 use German thousands grouping and preserve the original integer day/second values."
+    },
+    "verification": {
+      "term": "Expiry occurs only within the preserved source-code filename lib/share/expiry.ts here, not a user-facing Gültigkeit control."
+    }
+  }
+}

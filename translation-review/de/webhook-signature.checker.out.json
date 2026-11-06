@@ -1,0 +1,47 @@
+{
+  "target": "de",
+  "results": {
+    "title": "dosya-Webhook-Signaturen prüfen",
+    "summary": "Prüfen Sie Zeitstempel und HMAC aus X-Dosya-Signature anhand der unveränderten Anfragebytes. Lehnen Sie Wiederholungsangriffe ab und erneuern Sie offengelegte Signaturschlüssel.",
+    "verification": "Am 2026-10-14 quellengeprüft. Headerformat, HMAC-Eingabe, SHA-256-Ausgabe, einmalige Schlüsselanzeige, Originalbytes und Schlüsselerneuerung geprüft: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧. Nur lokale Repository-Belege, keine Produktionsanfrage.",
+    "keyword0": "X-Dosya-Signature prüfen",
+    "keyword1": "Webhook-Signatur prüfen",
+    "keyword2": "Webhook-HMAC SHA-256",
+    "keyword3": "Webhook-Signaturschlüssel",
+    "keyword4": "Webhook-Wiederholungsangriff verhindern",
+    "alt8": "dosya-Webhook prüfen: Originalbytes behalten, Zeitstempel prüfen, HMAC-SHA256 berechnen und erst danach das Ereignis parsen.",
+    "alt9": "dosya-Zapier-Seite, getrennt vom Signaturschlüssel eines eigenen Webhook-Endpunkts.",
+    "body0": "Prüfen Sie jeden Webhook vor JSON-Parsen oder Verarbeitung. dosya signiert die genauen Anfragebytes mit dem ⟦KEEPTOKENJ⟧-Signaturschlüssel des Endpunkts und sendet das Ergebnis in ⟦KEEPTOKENK⟧. Eine gültige Signatur belegt Kenntnis dieses Geheimnisses. Nötige Berechtigungsprüfungen des Folgejobs ersetzt sie nicht.",
+    "body2": "## Signaturformat",
+    "body4": "Der Header hat genau diese Form:\n⟦KEEPTOKENH⟧",
+    "body6": "Berechnen Sie ⟦KEEPTOKENL⟧. Vergleichen Sie den 32-Byte-Hash in konstanter Zeit mit ⟦KEEPTOKENM⟧. ⟦KEEPTOKENN⟧ meint unveränderte HTTP-Inhaltsbytes. JSON-Parsen und erneutes Serialisieren, andere Leerzeichen, Unicode-Normalisierung oder geänderte Zeilenenden ergeben einen anderen Hash.",
+    "body8": "Nutzen Sie ⟦KEEPTOKENO⟧ gegen Wiederholungsangriffe. dosyas API-Referenz empfiehlt Ablehnung bei mehr als **300 Sekunden** Abweichung von der Empfängerzeit. Synchronisieren Sie die Uhren und prüfen Sie vor dem Einreihen den Zeitstempel. Diese Fünf-Minuten-Prüfung führt Ihr Empfänger aus. dosya weiß nicht, ob Ihre App sie erzwingt.",
+    "body10": "⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧Erfassen Sie zuerst Bytes, lehnen Sie alte Zeitstempel ab und vergleichen Sie Hashes fester Länge. Parsen Sie JSON erst nach erfolgreicher Authentifizierung. ⟦KEEPTOKENAI⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAJ⟧.⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧",
+    "body12": "## Schritte",
+    "body14": "Richten Sie die Route so ein, dass ein ⟦KEEPTOKENP⟧ mit Originalbytes verfügbar ist. JSON-Middleware des Frameworks verbraucht oder verändert diese oft. Nutzen Sie daher hier Originalbyte-Verarbeitung vor einem globalen JSON-Parser.\n⟦KEEPTOKENI⟧",
+    "body16": "Übergeben Sie als ⟦KEEPTOKENR⟧ einen ⟦KEEPTOKENQ⟧, kein geparstes Objekt. Nach ⟦KEEPTOKENS⟧ parsen Sie JSON, verlangen außen ⟦KEEPTOKENT⟧, ⟦KEEPTOKENU⟧, ⟦KEEPTOKENV⟧, ⟦KEEPTOKENW⟧ und ⟦KEEPTOKENX⟧ und speichern die Ereignis-ID eindeutig zur Deduplizierung. Senden Sie erst nach zuverlässiger Speicherung 2xx. dosya wiederholt Nicht-2xx und Zeitüberschreitungen. Auch korrekt authentifizierende Empfänger können dasselbe Ereignis erneut erhalten.",
+    "body18": "## Gültige und ungültige Anfragen testen",
+    "body20": "1. Öffnen Sie [Integrationen → Webhooks](⟦KEEPTOKENAV⟧) für einen kontrollierten Endpunkt und wählen Sie ⟦KEEPTOKENAZ⟧.\n2. Prüfen Sie die Annahme und Erfassung von ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧, Ereignistyp und Zeitstempel. Protokollieren Sie weder Signatur noch Signaturschlüssel.\n3. Ändern Sie lokal ein Byte der erfassten Anfrage bei gleichem Header. Die Prüfung muss vor JSON-Verarbeitung ablehnen.\n4. Testen Sie anderen Signaturschlüssel, fehlenden Header, ungültiges Hex und einen Zeitstempel 301 Sekunden außerhalb des erlaubten Fensters. Nichts davon darf Arbeit einreihen.\n5. Stellen Sie das gültige Ereignis erneut zu. Prüfen Sie, dass die eindeutige Ereignis-ID keine doppelte Folgeaktion erlaubt.",
+    "body22": "⟦KEEPTOKENBA⟧ in dosya bedeutet: Ihr Endpunkt hat 2xx geliefert. Es belegt keine Signaturprüfung beim Empfänger. Entscheidend sind dortige Tests für gültige und ungültige Anfragen.",
+    "body24": "## Signaturabweichungen prüfen",
+    "body26": "| Symptom | Korrektur |\n| --- | --- |\n| Jede Zustellung scheitert nach Bereitstellung | Route muss Bytes vor JSON-/Formular-Middleware erhalten und den Signaturschlüssel genau dieses Endpunkts nutzen. |\n| Nur Nicht-ASCII oder formatierte Nutzdaten scheitern | Textdekodierung und erneutes Serialisieren aus der HMAC-Eingabe entfernen. Empfangene Bytes hashen. |\n| Gültiger Verkehr gilt als veraltet | Empfängeruhr synchronisieren. Unix-Sekunden statt Millisekunden vergleichen. |\n| Alte erfasste Anfragen gelten weiter | 300-Sekunden-Fenster ergänzen und Ereignis-IDs speichern. |\n| Fehler direkt nach ⟦KEEPTOKENBB⟧ | Neu angezeigten Signaturschlüssel übernehmen. Der alte prüft neue Zustellungen sofort nicht mehr. |",
+    "body28": "Der Wert erscheint unter ⟦KEEPTOKENBC⟧ nur beim Erstellen oder Erneuern. Bei Verlust nutzen Sie ⟦KEEPTOKENBD⟧. Der alte Wert endet ohne Übergangszeit. Der Endpunkt erlaubt 10 Aufrufe pro Konto und Stunde und liefert den neuen Wert einmal. Gelangt er in Quellcodeverwaltung, Protokolle, Screenshots oder Chat, erneuern Sie ihn. Nur die sichtbare Kopie zu löschen genügt nicht.",
+    "body30": "⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧Der eigene Endpunkt zeigt seinen Signaturschlüssel unter ⟦KEEPTOKENBE⟧. Ein Zapier-API-Schlüssel ist eine andere Zugangsdatenart und darf nicht zur HMAC-Prüfung dienen. ⟦KEEPTOKENAR⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAS⟧.⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧",
+    "body32": "## Erwartetes Ergebnis",
+    "body34": "Aktuelle unveränderte Anfragen mit gespeichertem Endpunkt-Signaturschlüssel werden angenommen. Fehlende, ungültige, alte, geänderte oder falsch signierte Anfragen werden vor Zustandsänderungen abgelehnt. Ein wiederholtes gültiges Ereignis wird ohne erneute fachliche Auswirkung bestätigt.",
+    "body36": "## Weitere Anleitungen",
+    "body38": "- [Endpunkt erstellen und testen](⟦KEEPTOKENAW⟧)\n- [Zustellungsstatus und Wiederholungen prüfen](⟦KEEPTOKENAX⟧)\n- [Signaturschlüssel erneuern](⟦KEEPTOKENAY⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body8": {
+      "term": "Away measures timestamp distance from the receiver clock, not support status Abwesend."
+    },
+    "body14": {
+      "term": "Richten Sie … ein is the inflected separable form of einrichten."
+    },
+    "body20": {
+      "term": "Duplicate means repeated downstream action, not the duplicate-file Duplikat feature."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Lee el número de visitantes de un enlace para compartir",
+    "summary": "Al medir el público de un archivo, distingue alcance histórico por hash, destinatarios verificados y primeras aperturas en el gráfico de 7, 30 o 90 días.",
+    "verification": "Verificado con implementaciones locales de exposición, cronología, alcance y destinatarios y contratos de estadísticas: {keep00000}; {keep00001}; {keep00002}; {keep00003}. No se revisaron visitantes de producción.",
+    "keyword0": "leer visitantes de enlace",
+    "keyword1": "visitantes únicos de enlace",
+    "keyword2": "destinatarios verificados",
+    "keyword3": "compartir archivos",
+    "alt7": "Interpretación de visitantes: alcance público por hash, verificación de destinatarios restringidos y primeras aperturas por intervalo.",
+    "alt8": "Estadísticas con exposición, controles de intervalo, verificación de destinatarios y alcance, cada uno con su regla de recuento.",
+    "body0": "dosya muestra tres medidas distintas: visitantes públicos únicos acumulados, direcciones invitadas verificadas y primeras aperturas en un intervalo. Responden a preguntas distintas y no deben sumarse.",
+    "body2": "{keep00004}{keep00005}{keep00006}{keep00007}{keep00008}Identifica el modo de acceso antes de elegir alcance histórico, destinatarios verificados o primeras aperturas por intervalo. {keep00009}Abrir captura a tamaño completo{keep00010}.{keep00011}{keep00012}",
+    "body4": "## Pasos",
+    "body6": "1. Abre {keep00025} en el navegador y elige el enlace. Confirma el nombre y la URL para no confundirlo con otro enlace del mismo archivo.\n2. Lee la barra de la URL. {keep00026} es público; **Limitado a las direcciones invitadas (N)** es restringido. Un enlace inactivo dice {keep00027}, aunque conserve pruebas anteriores.\n3. En un enlace público, usa la cabecera de exposición para consultar el alcance histórico de visitantes distintos. dosya deduplica siempre por hash de IP no reversible: volver con el mismo no añade otra persona. Una red compartida puede agrupar personas; cambiar de red puede separar a una. Es alcance, no identidad.\n4. En un enlace restringido, usa la información de verificación y {keep00028}. {keep00029} indica que se aceptó un código antes de entregar bytes; {keep00030}, que no hay hora de verificación guardada. Es un estado histórico, sin identificar quién generó un evento posterior.\n5. En {keep00031}, elige **7 d**, **30 d** o **90 d**; el valor inicial es 30 días. {keep00032} cuenta la primera apertura de cada hash si ocurrió dentro del intervalo. Cambiarlo no recalcula exposición, destinatarios verificados, registro ni alcance.\n6. Lee {keep00033} aparte. Cada descarga se suma al gráfico del intervalo sin deduplicar primeras aperturas. Para el total histórico, vuelve a su fila de {keep00034}: el detalle no lo muestra.\n7. {keep00035} desglosa dispositivos y navegadores de visitantes distintos. El servidor lee hasta 5.000 filas. Si se trunca, la página indica {keep00036}\n8. Los países describen los eventos de acceso cargados, no todos los visitantes. Se usan hasta los 25 más recientes y los países ausentes se agrupan como desconocidos.\n9. Anota medida y alcance: «12 visitantes históricos por hash», «4 de 7 correos invitados verificados» u «8 primeras aperturas en 30 días». Incluye identificador de enlace y hora de observación.",
+    "body8": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Una descripción precisa de los visitantes incluye el modo de enlace, el periodo y la regla de deduplicación del panel correspondiente. {keep00018}Abrir captura a tamaño completo{keep00019}.{keep00020}{keep00021}",
+    "body10": "## Estados vacíos y no disponibles",
+    "body12": "Sin tráfico, el gráfico muestra {keep00037} y dice que la primera apertura aparecerá en un minuto. Si todas son anteriores al intervalo, indica **No ha habido aperturas en los últimos N días. Amplía el intervalo.** Elige uno mayor antes de concluir que nadie visitó el enlace.",
+    "body14": "El acceso sigue el ámbito del espacio de trabajo, sin plan de estadísticas aparte. Necesitas **view_own_shares** para enlaces propios o **view_all_shares** para ajenos. Destinos ocultos, quitados o fuera del ámbito pueden mostrar {keep00038}.",
+    "body16": "## Resultado esperado",
+    "body18": "La medición de visitantes indica si es histórica o del intervalo, sin deducir la identidad a partir del hash, el dispositivo o el evento. Consultarla no contacta con destinatarios ni modifica el enlace.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Lee estadísticas del enlace]({keep00022})\n- [Revisa un evento de acceso]({keep00023})\n- [Revisa eventos de descarga de archivos]({keep00024})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "decimal": "5.000 es cinco mil filas con separador español de miles.",
+      "free": "Fragmentos dinámicos e intervalos copian share-analytics.label.restrictedToRecipientslengthInvitedAddresses y shared.label.daysD; N es cantidad ilustrativa. Los ejemplos usan comillas españolas.",
+      "term": "Scope describe el alcance de una medida de audiencia, expresado como alcance; no un ámbito de clave API."
+    },
+    "body12": {
+      "free": "Mensaje exacto share-analytics.description.noOpensInTheLastRangeDaysTryAWiderRange con N ilustrativo."
+    },
+    "body14": {
+      "free": "Identificadores de permisos inmutables, no etiquetas."
+    },
+    "body8": {
+      "term": "Time scope es el periodo temporal de la medición, no un ámbito de clave API."
+    }
+  }
+}

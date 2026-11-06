@@ -1,0 +1,29 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Diagnostica una transferencia de Vault atascada",
+    "summary": "Diagnostica subidas y descargas de Vault que parecen atascadas, teniendo en cuenta el trabajo en memoria y el procesamiento de archivos uno a uno. Reintenta sin duplicar lo ya completado.",
+    "verification": "Revisado con {keep00000}, {keep00001}, {keep00002} y {keep00003} el 2026-10-14. No se consultó el funcionamiento en producción. Esta revisión está pendiente de publicación. Comprobación puntual del código el 23/10/2026: se verificó que fileDeps de {keep00004} captura referencias a la sesión y al espacio por cada subida o descarga asíncrona. Bloquear borra las referencias activas del motor y del estado sin señal de cancelación. Se distinguió el bloqueo de una cancelación garantizada. Se conserva la fecha original de revisión completa. No se realizó ninguna acción de Vault en producción.",
+    "keyword0": "transferencia de Vault atascada",
+    "keyword1": "recuperación y diagnóstico de Vault",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Mapa de cuatro pasos adaptado al tema: esperar al estado ocupado de Vault, comprobar conexión y almacenamiento, leer el error exacto y reintentar un archivo.",
+    "body0": "La interfaz actual de Vault usa un estado ocupado común, sin progreso por archivo. En cada subida, lee en la memoria del navegador los archivos elegidos, los cifra y los sube uno tras otro, actualiza la carpeta y muestra un aviso de éxito o error.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}El mapa refleja las transferencias actuales con un único estado ocupado, no una cola inexistente. {keep00016}Abrir captura a tamaño completo{keep00017}.{keep00018}{keep00019}",
+    "body4": "## Pasos",
+    "body6": "1. Mantén la pestaña de Vault abierta mientras se vea el indicador de carga. Recargar o borrar los datos del sitio puede interrumpir la operación y no hay cola para reanudarla. Bloquear borra la sesión activa de la interfaz, pero no garantiza cancelar la transferencia: el trabajo que ya conserva su estado de cifrado o una solicitud en curso pueden completarse. Desbloquea y actualiza el destino antes de reintentar.\n2. En una subida de varios archivos, espera a que acaben los anteriores antes de dar el último por atascado. {keep00005} los procesa uno a uno y solo informa del éxito tras actualizar la carpeta.\n3. Comprueba la conexión del navegador, el almacenamiento del espacio de trabajo activo, la política de subida y que el espacio esté vinculado a un espacio de trabajo existente. Ante un rechazo por falta de vínculo, el estado web vincula el espacio al espacio de trabajo activo y reintenta una vez.\n4. Lee el error rojo de Vault y el aviso. Los errores de subida usan {keep00022} con la acción {keep00023}; los de descarga, {keep00024}. Los mensajes predeterminados son {keep00006} y {keep00007}\n5. Actualiza la carpeta antes de reintentar. Puede que la operación se haya confirmado aunque la actualización o el aviso final fallen. Mira si ya existe el nombre.\n6. Reintenta un archivo pequeño o una descarga cada vez. Vault divide el texto sin cifrar en fragmentos de un máximo de 4 MiB, pero el estado web mantiene en memoria el archivo elegido o la descarga reconstruida.",
+    "body8": "**Recuperación ante cambios simultáneos.** El cliente cifrado puede volver a sellar y reintentar la confirmación de un archivo hasta cinco veces si cambia la clave del espacio de trabajo. Si sigue cambiando, puede devolver un error en vez de esperar indefinidamente.",
+    "body10": "**Sin garantía en segundo plano.** El flujo web de Vault no promete seguir transfiriendo si cierras la pestaña o el dispositivo entra en reposo. Con archivos grandes, mantén el navegador activo y evita llenar la memoria con muchas pestañas simultáneas.",
+    "body12": "## Resultado esperado",
+    "body14": "El elemento reintentado aparece una sola vez en la carpeta cifrada actualizada o muestra un error concreto que puedes comunicar. No dependes de un porcentaje de progreso ni de una cola reanudable que la interfaz actual de Vault no ofrece.",
+    "body16": "## Guías relacionadas",
+    "body18": "- [Recupera y reabre una identidad de Vault]({keep00020})\n- [Resuelve problemas con la contraseña de Vault y la clave de recuperación]({keep00021})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "Scope-required designa el vínculo requerido entre un espacio cifrado y un espacio de trabajo de almacenamiento, no un ámbito de clave de API."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Dividir o download de uma pasta grande da nuvem",
+    "summary": "Compare uma pasta grande do dosya com os limites de 10.000 arquivos e 5 GiB por arquivo compactado. Divida com segurança e resolva problemas quando só alguns downloads ZIP começarem.",
+    "verification": "Conferidos o fluxo, os limites por arquivo compactado, os tempos das partes e as mensagens exatas de recuperação em apps/web/src/lib/archive-download.ts, apps/api/src/pages/api/files/download-archive.ts e apps/api/src/lib/archive-stream.ts. Só evidências do repositório local. Nenhuma requisição em produção.",
+    "keyword0": "download de pasta grande",
+    "keyword1": "dividir download ZIP",
+    "keyword2": "limite de arquivo compactado de 5 GiB",
+    "keyword3": "exportação do armazenamento na nuvem",
+    "alt7": "Pasta grande da dosya dividida em seleções de subárvores menores, cada uma abaixo de 10.000 arquivos e 5 GiB.",
+    "alt8": "Seleção em Files da dosya pronta para baixar pastas filhas grandes em arquivos compactados ZIP separados.",
+    "body0": "O dosya transmite ZIPs de pastas direto ao navegador, sem acumular os bytes do arquivo compactado em Arquivos antes de começar a salvar. Árvores grandes ainda têm dois limites máximos por arquivo compactado: **10.000 arquivos incluídos** e **5 GiB** de dados de origem.",
+    "body2": "O limite de cinco gibibytes é verificado antes de transmitir o fluxo. O navegador pode precisar de mais espaço em disco para guardar o ZIP e qualquer cópia extraída. Confira o armazenamento local disponível antes de tentar uma exportação grande.",
+    "body4": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/large-folder-download-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/large-folder-download-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/large-folder-download-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/large-folder-download-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/large-folder-download-workflow-map-2026-10-14.webp\" alt=\"Pasta grande da dosya dividida em seleções de subárvores menores, cada uma abaixo de 10.000 arquivos e 5 GiB.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Use pastas filhas como lotes estáveis quando a pasta superior inteira não couber em um arquivo compactado. <a class=\"workflow-map-full\" href=\"/screenshots/large-folder-download-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/large-folder-download-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/large-folder-download-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body6": "## Passos",
+    "body8": "1. Abra **Arquivos**, encontre a pasta superior e confira **Informações** se precisar do tamanho ou da quantidade de itens exibidos.\n2. No menu dessa pasta, escolha **Baixar**.\n3. Acompanhe a lista de downloads do navegador. A resposta chega em fluxo como `dosya-download.zip`. O progresso ali é o indicador confiável de conclusão.\n4. Se o download do ZIP for concluído, abra-o e confira a árvore antes de criar outra cópia.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/download-multi-select-2026-10-12.webp\"><img src=\"/screenshots/download-multi-select-2026-10-12.webp\" alt=\"Seleção em Files da dosya pronta para baixar pastas filhas grandes em arquivos compactados ZIP separados.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Selecionar pastas filhas separadamente dá a cada ZIP resultante seus próprios limites de tamanho e entradas. <a href=\"/screenshots/download-multi-select-2026-10-12.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body12": "## Dividir uma pasta que ultrapassa um limite",
+    "body14": "Se a aba temporária de resposta mostrar **“Archive too large (max 5 GiB)”**, volte à pasta superior e baixe as pastas filhas separadamente. Para **“Too many files to archive at once (max 10000)”**, divida por subpasta até cada árvore solicitada ter no máximo 10.000 arquivos para baixar.",
+    "body16": "Se um diretório tiver muitos arquivos soltos, selecione grupos menores e escolha **Baixar ZIP**. O cliente no navegador inclui até **300 IDs selecionados** por requisição. Ele pode iniciar até **20 ZIPs** por ação em lote. Uma requisição que exija mais partes é recusada antes de qualquer download.",
+    "body18": "Use uma lista escrita dos nomes das pastas filhas ou intervalos de seleção. Todos os arquivos compactados recebem o nome `dosya-download.zip` do servidor. Só identifique as cópias locais concluídas pelo lote de origem após o navegador informar que cada download terminou.",
+    "body20": "## Entender o progresso de várias partes",
+    "body22": "Para uma seleção em lote que exige vários ZIPs, o dosya inicia as partes em sequência e informa imediatamente o número previsto: **“Itens demais para um único arquivo. Serão preparados N arquivos ZIP.”** O aviso de sucesso indica requisições iniciadas, não conteúdo ZIP já salvo por inteiro.",
+    "body24": "Se uma parte retornar uma página de erro em vez de um anexo, **Problema ao baixar** informa depois quantos downloads previstos começaram e quantos não puderam ser preparados. Não identifica os IDs que falharam. Siga a lista de origem anotada em grupos menores e compare os caminhos nos ZIPs concluídos para identificar cópias locais duplicadas.",
+    "body26": "## Resolver outros bloqueios",
+    "body28": "- **No items found**: atualize a pasta. Conteúdo removido, inacessível, oculto ou bloqueado pode receber essa mesma resposta neutra.\n- **Mensagem de pasta vazia**: não há bytes de arquivos na árvore solicitada. Baixe outra pasta filha em vez de repetir a mesma.",
+    "body30": "## Resultado esperado",
+    "body32": "Cada lote da lista tem um ZIP concluído abaixo dos dois limites de arquivo compactado. Crie um diretório local superior e extraia cada lote dentro dele. Compare os caminhos das pastas filhas baixadas com os do dosya e confira nomes numerados por conflito ou avisos `MISSING - <original filename>.txt`. Mantenha a origem na nuvem até todos os lotes abrirem e uma amostra de cada ramo extraído puder ser lida.",
+    "body34": "## Guias relacionados",
+    "body36": "- [Baixar uma pasta como ZIP](/uploading/download-folder-archive)\n- [Resolver lentidão em uma transferência](/troubleshooting/slow-transfer)\n"
+  },
+  "terms": [
+    {
+      "en": "subtree (folder)",
+      "pt-BR": "subárvore",
+      "pos": "noun f",
+      "where": "selected directory and all its descendant folders/files in archive download trees",
+      "rejected": []
+    },
+    {
+      "en": "gibibyte",
+      "pt-BR": "gibibyte",
+      "pos": "noun m",
+      "where": "binary storage unit abbreviated GiB; keep distinct from GB, plural gibibytes",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "title": {
+      "term": "Split is dividing a large folder download (Dividir), not an editor view command."
+    },
+    "summary": {
+      "decimal": "10.000 is Brazilian grouping for the integer ten-thousand-file limit."
+    },
+    "alt7": {
+      "decimal": "10.000 is Brazilian thousands grouping for the file count."
+    },
+    "body0": {
+      "decimal": "10.000 is Brazilian integer thousands grouping."
+    },
+    "body14": {
+      "decimal": "10.000 is Brazilian grouping for ten thousand downloadable files.",
+      "term": "Split means divide the folder download by subfolder (divida), not the editor Split control Dividir."
+    },
+    "body8": {
+      "term": "Item is the normal Brazilian plural itens in quantidade de itens exibidos."
+    }
+  }
+}

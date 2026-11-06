@@ -1,0 +1,43 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Per-item file deletion permission wording; German preserves source pending coordinated correction.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "A role needs delete_any_file, or delete_own_files when it uploaded the item.",
+      "currentImplementation": "fileDeletePermitted selects deleteOwn when uploaded_by equals viewer.userId, otherwise deleteAny. The delete_any_file permission does not itself authorize deletion of an own upload when delete_own_files is absent. Clarify this conditional branch rather than implying delete_any_file is a superset for all files.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/repo/file-delete.ts",
+          "lines": [
+            19,
+            24
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/files/[id]/index.ts",
+          "lines": [
+            209,
+            229
+          ]
+        }
+      ],
+      "resolution": "Clarify English and affected translated instructions together: own uploaded files use delete_own_files and other uploads use delete_any_file. Preserve separate workspace-holder and per-item ownership concepts."
+    }
+  ],
+  "revalidatedFindings": [
+    {
+      "status": "ruled out",
+      "priorHypothesis": "After deletion, wait for Deleted — [name] was deleted. Missing runtime message key.",
+      "currentEvidence": "Current worktree and HEAD files.tsx line929 both call common.feedback.deletetargetnameWasDeleted, present in runtime English and German catalogs. No code change was needed. The documented filename toast is supported.",
+      "files": [
+        "apps/web/src/pages/files.tsx",
+        "apps/web/src/i18n/messages/en.json",
+        "apps/web/src/i18n/messages/de.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Masaüstü derin bağlantı sorununu giderin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "macOS, Windows ve Linux’ta dosya.dev kimlik doğrulama ve senkronizasyon klasörü bağlantılarını inceleyin. Desteklenmeyen, süresi dolmuş veya güvensiz hedefleri reddedin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "apps/desktop/src/main/deep-link.ts, apps/desktop/src/main/deep-link-path.ts, apps/desktop/src/main/index.ts, apps/desktop/build/installer.nsh ve apps/desktop/tests/e2e/deep-link-protocol.spec.ts üzerinden yerel olarak incelendi. Üretimde OAuth dönüşleri veya işletim sistemi protokol kaydı denenmedi.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "masaüstü derin bağlantı sorunu giderme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "masaüstü gezinme ve bildirimler",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardımı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "masaüstü bulut depolama",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panel: derin bağlantıyı sınıflandırma, sistemde açmayı yeniden deneme, süresi dolan dönüşü yeniden başlatma, güvenli mutlak senkronizasyon yolunu doğrulama.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Geçerli kimlik doğrulama dönüşü sonrası veya desteklenen senkronizasyon klasörü bağlantısı açılmadan önce dosya.dev masaüstü genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Kimlik doğrulamada belgelenmiş `dosya://auth/callback`, yerel senkronizasyon klasöründe `dosya://sync?path=…` bağlantısını kullanın. Desteklenmeyen hedefler tarayıcıya yönlendirilmez. Önce hangi bağlantının başarısız olduğunu belirleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" alt=\"Dört panel: derin bağlantıyı sınıflandırma, sistemde açmayı yeniden deneme, süresi dolan dönüşü yeniden başlatma, güvenli mutlak senkronizasyon yolunu doğrulama.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Protokolün bağlantıyı uygulamaya iletmesini, tek kullanımlık kimlik doğrulama durumundan ve sıkı senkronizasyon yolu doğrulamasından ayrı değerlendirin. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "**Başlamadan önce**",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Kimlik doğrulama dönüşü belirteç içerebildiğinden tam bağlantıyı özel tutun.\n- dosya.dev uygulamasının kurulu olduğunu doğrulayın. Senkronizasyon için oturum gerekir. Kimlik doğrulama dönüşü ise oturum açmanın parçasıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Bağlantıyı belgelenmiş `dosya://auth/callback?token=…&state=…` ve `dosya://sync?path=…` biçimleriyle karşılaştırın. İstemci kimlik doğrulama ve senkronizasyon hedeflerini işler. Bağlantı oluştururken veya yeniden denerken bu belgelenmiş biçimleri kullanın.\n2. Hiçbir şey açılmazsa dosya.dev uygulamasını bir kez başlatıp yeniden deneyin. Paketlenmiş derlemeler şemayı kaydeder. Windows protokol istemcisi kaydını başlangıçta ayrıca onarır. macOS `open-url` kullanır, Windows/Linux URL’yi argüman olarak alır.\n3. Kimlik doğrulama dönüşünde eski URL’yi yinelemek yerine oturum açmayı yeniden başlatın. Dönüş için bekleyen tek kullanımlık `state` gerekir. Eksik veya uyuşmayan durum reddedilir.\n4. Geçerli dönüşten sonra istemcinin oturum açılmış genel bakışa ulaştığını doğrulayın. Oturum çerezi 30 gün için ayarlanır. Dönüş belirtecini bildirime yapıştırmayın.\n5. Senkronizasyon bağlantısında `path` değerinin var olan mutlak dizini belirttiğini doğrulayın. Çözümlenen değer en fazla 1.000 karakter olmalı, kontrol karakteri, NUL veya `..` yol bölümü içermemelidir.\n6. Doğrulanan bağlantıyı yeniden deneyip dosya.dev uygulamasının `/sync?localPath=…` yolunu açtığını doğrulayın. Uygulama kapalıyken gelen bağlantılar arayüzün hazır olmasını bekler. Hedef desteklenmiyorsa veya bozuksa tarayıcıya yönlendirme yapılmaz.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"Geçerli kimlik doğrulama dönüşü sonrası veya desteklenen senkronizasyon klasörü bağlantısı açılmadan önce dosya.dev masaüstü genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Desteklenen özel bağlantıyı tarayıcı sekmesiyle değil, ulaşılan oturum açılmış uygulama durumuyla doğrulayın. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Geçerli kimlik doğrulama dönüşü bekleyen oturum açmayı tamamlar. Geçerli senkronizasyon bağlantısı, denetlenen yerel dizinle Senkronizasyon sayfasını açar. Katmanlı yol kodlaması reddedilmeden önce en fazla beş kez çözümlenir.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "dosya.dev bir kez açıldığı hâlde sistem başka programı açıyorsa veya hiçbir şey yapmıyorsa o sisteme uygun paketlenmiş istemciyi onarın veya yeniden kurun. Uygulama içinde “tarayıcıda aç” kurtarma yolu yoktur.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Masaüstü sistem tepsisini kullanın](/desktop/desktop-system-tray)\n- [Masaüstü güncellemelerini denetleyin](/desktop/desktop-check-updates)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Corrigir endpoint ou região divergentes no S3",
+    "summary": "Corrija o caminho base S3 do dosya, o endereçamento por caminho, o bucket do espaço de trabalho e os dados de assinatura. Use us-east-1 como padrão publicado e testado do cliente.",
+    "verification": "Revisão local de “Corrigir endpoint ou região divergentes no S3” conforme a implementação lançada em 2026-10-14: `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. A interface de produção continua nas rotas de `{keep00004}` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+    "keyword0": "S3 corrigir endpoint região",
+    "keyword1": "detalhes de confiabilidade da conexão compatível com S3",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas para corrigir endpoint ou região S3: defina https://api.dosya.dev/s3, mantenha o caminho base /s3. Use o valor publicado us-east-1, outra região com assinatura consistente é aceita. Ative endereçamento de bucket por caminho, envie /s3/{workspace-id}/{key}. Liste um prefixo permitido após corrigir, confira as chaves de objeto retornadas.",
+    "alt8": "Referência para corrigir endpoint ou região divergentes no S3: visão geral do acesso compatível com S3 do dosya.",
+    "body0": "O gateway S3 do dosya fica sob o host da API. A configuração lançada usa endpoint {keep00005}, região publicada {keep00006}, endereçamento por caminho e nome de bucket igual ao ID do espaço de trabalho, como {keep00007}. A região preenche um campo obrigatório do cliente. O gateway não exige uma única região fixa para assinatura.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Este mapa mostra como corrigir endpoint ou região S3: de “Defina o endpoint como {keep00038} mantenha o caminho base /s3.”, passa por “Use o valor publicado us-east-1, outra região com assinatura consistente é aceita.” e “Ative endereçamento de bucket por caminho, envie /s3/{workspace-id}/{key}.” e termina em “Liste um prefixo permitido após corrigir, confira as chaves de objeto retornadas.”. {keep00023}Abrir captura de tela em tamanho original{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Antes de começar",
+    "body6": "Use uma credencial S3 cuja chave de API permita o {keep00039}. O usuário ainda deve ser membro do espaço de trabalho do bucket, e sua função precisa de acesso S3. Listar objetos também exige acesso a arquivos.",
+    "body8": "A região de assinatura é uma configuração do protocolo, não o local físico de armazenamento dos bytes enviados. O dosya salva novos objetos na região configurada do espaço de trabalho. As instruções do cliente e a resposta de compatibilidade publicam {keep00008}. A verificação da assinatura deriva a chave de assinatura da região e do serviço escritos no escopo da credencial de cada requisição.",
+    "body10": "## Etapas",
+    "body12": "1. Abra o perfil do cliente sem expor o segredo e compare o endpoint caractere por caractere com {keep00009}.\n2. Use {keep00010} na configuração publicada e testada em produção. Outra região não é divergência por si só se o cliente usar o mesmo valor de forma consistente no escopo da credencial e na chave de assinatura.\n3. Ative o endereçamento por caminho para que a requisição tenha o formato {keep00011}, em vez de um subdomínio do espaço de trabalho.\n4. Defina o bucket como o ID exato do espaço retornado pelo dosya, não o nome exibido, slug ou nome de pasta.\n5. Teste de novo com uma listagem restrita da raiz ou requisição {keep00012}. Para **SignatureDoesNotMatch**, confira em conjunto o segredo, o caminho canônico, os parâmetros de consulta, os cabeçalhos assinados, o hash do corpo, a data, a região e o serviço. Mudar só a região não corrige outra falha de assinatura.\n6. Se funcionar, liste um prefixo de teste permitido e confira os nomes das chaves retornadas antes de retomar a carga normal do cliente.",
+    "body14": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Referência para corrigir endpoint ou região divergentes no S3: visão geral do acesso compatível com S3 do dosya. {keep00032}Abrir captura de tela em tamanho original{keep00033}.{keep00034}{keep00035}",
+    "body16": "## Resultado esperado",
+    "body18": "O cliente assina o caminho real {keep00013} da requisição e acessa o bucket do espaço de trabalho pretendido. Uma listagem válida só retorna espaços e objetos permitidos pela chave de API, função do membro e pasta opcional de acesso restrito.",
+    "body20": "**InvalidAccessKeyId** indica ID de acesso S3 desconhecido ou revogado. **SignatureDoesNotMatch** indica que cliente e gateway calcularam requisições canônicas ou chaves de assinatura diferentes. Não prova que uma região diferente de {keep00014} causou a falha. **NoSuchBucket** indica ID de espaço de trabalho incorreto ou indisponível para o usuário.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Conectar com ferramentas compatíveis com S3]({keep00036})\n- [Resolver problemas de acesso S3]({keep00037})\n"
+  },
+  "terms": [
+    {
+      "en": "canonical request (SigV4)",
+      "pt-BR": "requisição canônica",
+      "pos": "noun f",
+      "where": "Exact normalized method/path/query/headers/payload-hash representation used for S3 request signature validation",
+      "rejected": []
+    },
+    {
+      "en": "signing key (SigV4)",
+      "pt-BR": "chave de assinatura",
+      "pos": "noun f",
+      "where": "Derived SigV4 key incorporating date, region and service, distinct stored S3 secret",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "The illustrated workflow map is mapa de quatro etapas, not an n8n automation fluxo de trabalho. All endpoint/base-path, alternate signed-region, addressing shape and permitted-prefix/key-verification stages are explicit."
+    }
+  }
+}

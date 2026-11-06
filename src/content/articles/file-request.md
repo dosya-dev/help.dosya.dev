@@ -2,14 +2,14 @@
 {
   "articleId": "hc-file-request",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Create a client file upload request",
   "summary": "Create a client upload request, choose its destination and limits, test the public page, and verify each received file in your workspace.",
   "category": "sharing",
   "articleSlug": "file-request",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/file-requests.tsx, apps/web/src/pages/file-request-detail.tsx, apps/api/src/pages/api/file-requests/create.ts, apps/api/src/lib/upload-request/title-folder.ts, apps/api/src/lib/upload-request/uploader-folder.ts, apps/api/src/lib/upload-request/guard.ts, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/files.purge.unit.test.ts, multipart request routes, src/pages/upload-request/[token].astro and focused request tests. Verified current owner and guest labels, roles, link/email modes, 100-address invitation handling, default per-uploader folders, title-folder outcomes, destination gates, passwords, expiry, request/workspace limits, public error strings, completion receipts, irreversible public withdrawal purge and irreversible request revocation. Existing end-to-end captures were inspected and remain accurate.",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/file-requests.tsx, apps/web/src/pages/file-request-detail.tsx, apps/api/src/pages/api/file-requests/create.ts, apps/api/src/lib/upload-request/title-folder.ts, apps/api/src/lib/upload-request/uploader-folder.ts, apps/api/src/lib/upload-request/guard.ts, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/files.purge.unit.test.ts, multipart request routes, src/pages/upload-request/[token].astro and focused request tests. Verified current owner and guest labels, roles, link/email modes, 100-address invitation handling, default per-uploader folders, title-folder outcomes, destination gates, passwords, expiry, request/workspace limits, public error strings, completion receipts, irreversible public withdrawal purge and irreversible request revocation. Existing end-to-end captures were inspected and remain accurate. Narrow guest-handoff correction source-reviewed on 2026-10-26 against src/pages/upload-request/[token].astro (identity fields, addFiles, preflight, showClosed and receipt render), apps/api/src/pages/api/upload-request/[token]/files.ts and the current request-upload guide. Accepted files start automatically on addition; optional identity labels come first, delivery uses the stamped receipt, and returning submissions use browser or recipient-token recognition. Removed obsolete staged/Received-row screenshots; inspected and reused the receipt illustration from 2026-10-12 only for its matching receipt state. Corrected browser/server refusal wording and test-slot advice. The full-article lastReviewed date is unchanged. No live request or upload was performed.",
   "related": [
     "hc-request-upload",
     "hc-request-limits",
@@ -37,7 +37,7 @@ A sharing link sends files outward. Use [Create a sharing link](/sharing/create-
 - Choose a live, visible destination inside your allowed folder subtree. A configured **Full lock** on that folder or an ancestor blocks public uploads even when you personally unlocked it for an hour.
 - Check the owning account’s remaining plan storage and any workspace total-storage cap. File requests have no separate storage pool: accepted bytes consume that workspace’s ordinary allocation.
 - Decide whether the request should use a public bearer URL or emailed invitations. **By link** needs no account. **By email** records and sends invitations to up to 100 valid addresses in one request.
-- Prepare a harmless sample. A successful test occupies one **Max files** slot and uses workspace storage until removed.
+- Prepare a harmless sample. A successful test uses storage and one **Max files** slot. Leave room for both the test and the client’s delivery; an ordinary owner-side file deletion does not return the request slot.
 
 ## Steps
 
@@ -56,7 +56,7 @@ A sharing link sends files outward. Use [Create a sharing link](/sharing/create-
    - Each browser then receives its own child folder, named from the entered name, the invited address associated with that recipient URL, typed email, dropped folder name or a six-character guest reference in that order.
    - Turning the option off places submitted paths directly in the selected destination. This setting is fixed at creation in the current web editor; create a new request if the organization model must change.
 8. Expand **Advanced options** when the delivery needs narrower rules:
-   - **Allowed extensions** accepts a comma-separated list such as `.pdf, .docx, .jpg`. A filename with a known extension outside the list is rejected.
+   - **Allowed extensions** accepts a comma-separated list such as `.pdf, .docx, .jpg`. The browser rejects missing or disallowed filename extensions. This checks the name, not the file’s contents.
    - **Max file size (MB)** caps each file, not the whole submission.
    - **Max files** counts accepted files across every uploader. Concurrent attempts reserve slots atomically so the cap cannot be exceeded by two clients racing for the final place.
 9. For **By link**, select **Generate link**, save the URL under **Request link**, then select **Done**. For **By email**, choose **Send request** and wait for **Request sent**.
@@ -77,34 +77,27 @@ A sharing link sends files outward. Use [Create a sharing link](/sharing/create-
 
 ### Test the public upload page
 
-1. Paste the generated client-upload address into a private browser window, then match its workspace identity, title, message, deadline and **Max files** terms to the owner form.
-2. If it says **This request is locked**, enter the request password and select **Unlock**. This creates a request-specific access grant for 30 minutes; it is unrelated to a Dosya account password.
-3. Choose a small sample with **Browse files**, **Choose a folder** or **Drop files here**. Touch devices can instead show **Photo library**, **Take a photo** and **Browse files**.
-4. Inspect **This transfer** before sending. The page reports extension, size and remaining-count problems before eligible bytes move.
-5. Optionally enter **Your name (optional)** and **Your email (optional)**. These labels help the owner recognize a delivery; typed values do not verify the sender’s identity.
-6. Select the count-specific action, such as **Upload 1 file**. The browser transfers up to three files at once. Files above 50 MiB use 10 MiB multipart pieces with up to three part requests at a time.
-7. Keep the page open until the row reads **Received**. If a password grant expires during a long transfer, enter it again under **Your access timed out** and choose **Unlock and continue**.
+1. Paste the generated client-upload address into a private browser window, then match its workspace identity, title, message, deadline and remaining file slots to the owner form.
+2. If the page asks for a password, enter the request password and select **Unlock**. This creates a request-specific access grant for 30 minutes; it is unrelated to a Dosya account password.
+3. Before adding files, optionally enter **Your name (optional)** and, when shown, **Your email (optional)**. These labels help organize deliveries; typed values do not verify the sender’s identity.
+4. Check the intended sample’s name, contents and size on your device. Use **Browse files**, **Choose a folder** or **Drop files here**. Touch devices can instead show **Photo library**, **Take a photo** and **Browse files**. Adding, dropping or pasting accepted files starts uploading automatically; there is no separate Upload button.
+5. Watch **This transfer**. Active rows show transferred bytes and percentage; rejected rows show the reason. A waiting or rejected row has **Remove**, while an active transfer has **Cancel**. Sending may already have started, so cancellation does not prove that no file reached the server.
+6. Keep the page open until the green receipt says the requester **has this file** or **has these _N_ files**. It records the received size, local date and time, and request reference. A filename in the queue or a progress percentage alone is not delivery confirmation.
+7. If a password grant expires during a long transfer, enter it again under **Your access timed out** and choose **Unlock and continue**. For other failures, read the row’s message and follow the [uploader guide](/sharing/request-upload) before retrying. If the result is uncertain, check previous submissions and the owner’s destination before adding the same file again.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/request-staged-2026-10-10.webp">
-    <img src="/screenshots/request-staged-2026-10-10.webp" alt="Client file-request page with a new text file staged under This transfer and the Upload 1 file action ready." width="840" height="920" loading="lazy" decoding="async" />
+  <a href="/screenshots/request-upload-receipt-2026-10-12.webp">
+    <img src="/screenshots/request-upload-receipt-2026-10-12.webp" alt="Example file-request receipt naming the requester, received size, time and reference, with a separate rejected file above it." width="1440" height="1000" loading="lazy" decoding="async" />
   </a>
-  <figcaption>The client reviews every staged row under <strong>This transfer</strong>, then explicitly starts the count shown on the upload button. Selection alone does not send a file. <a href="/screenshots/request-staged-2026-10-10.webp">Open full-size screenshot</a>.</figcaption>
+  <figcaption>The green receipt confirms the accepted delivery. A rejected row can remain above it, so check which files succeeded before telling the client the whole batch is complete. <a href="/screenshots/request-upload-receipt-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
 </figure>
 
 ### Confirm what you received
 
 1. Return to **File requests** and open the request detail. Reload an already-open tab.
-2. Match the received row’s name, size, uploader label and timestamp to the client’s receipt.
+2. Match the client’s intended filenames and sizes to the received rows. Use the receipt’s total size, time and request reference to identify the delivery; the stamp does not list each filename.
 3. Open **Files** and inspect the configured destination. When uploader folders are enabled, follow the title folder and uploader folder rather than expecting the file directly at the selected level.
-4. Tell the client the delivery is accepted only after both sides agree on the received item. The public ledger is tied to that visitor’s request cookie and is not a universal proof of identity.
-
-<figure class="help-screenshot">
-  <a href="/screenshots/request-received-2026-10-10.webp">
-    <img src="/screenshots/request-received-2026-10-10.webp" alt="Client request receipt showing client-example-2.txt retained with Received status and its 35-byte size." width="840" height="920" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>A <strong>Received</strong> row is the client-side completion record; compare its filename and size with the owner’s request detail. <a href="/screenshots/request-received-2026-10-10.webp">Open full-size screenshot</a>.</figcaption>
-</figure>
+4. Tell the client the delivery is accepted only after both sides agree on the received item. Returning submissions are associated with the visitor’s browser cookie or recipient-specific invitation link; neither makes a typed name proof of identity.
 
 <figure class="help-screenshot">
   <a href="/screenshots/request-owner-receipt-2026-10-10.webp">
@@ -115,21 +108,28 @@ A sharing link sends files outward. Use [Create a sharing link](/sharing/create-
 
 ## Expected result
 
-The client’s completed row reads **Received**, the owner sees the same filename and byte size on the request detail, and the file exists under the chosen destination structure. The upload consumes ordinary workspace storage without making the client a workspace member.
+The client sees the stamped receipt, the owner sees the same filename and byte size on the request detail, and the file exists under the chosen destination structure. The upload consumes ordinary workspace storage without making the client a workspace member.
 
 ## Limits and exact refusals
 
 Request-specific acceptance rules and the owner plan/workspace storage gates both apply; the stricter result wins.
 
-| Condition | Recipient response |
+<div class="help-table" role="region" aria-label="File request limits and responses; scroll horizontally on narrow screens" tabindex="0">
+
+| Condition | Browser or upload response |
 | --- | --- |
-| Request was closed | **This request has been revoked** |
+| Request was closed | **This request was closed** |
 | Deadline passed | **This request has expired** |
 | Count is exhausted | **This request has reached its file limit.** |
 | Request size rule fails | **File is too large. Maximum size is N.N MB** |
-| Extension is refused | **File type .ext is not allowed. Accepted: …** |
+| Extension is refused | The browser says **.ext is not accepted here - send …**; an upload-time refusal can say **File type .ext is not allowed. Accepted: …** |
+| Extension is missing while a filter is set | **This file has no extension, so its type cannot be checked** |
 | Destination later receives Full lock | **This upload request can no longer accept files.** |
 | Workspace storage is exhausted | A storage-quota refusal; the owner must free capacity or change the plan |
+
+</div>
+
+The browser checks files before starting, and the server rechecks live rules during upload. Another client can use a remaining slot or storage capacity after this page loaded.
 
 Blank request fields mean no request-specific extension, per-file-size or file-count ceiling. The owning account’s storage entitlement and the workspace total-storage cap can still refuse incoming bytes. **Never** removes only the request deadline; it does not create extra storage.
 
@@ -145,7 +145,7 @@ Revocation is irreversible and stops future single-part and multipart calls. It 
 
 **An invitation did not arrive.** The request can exist even when delivery fails after creation. Copy its URL from **File requests**, verify the address, and use the recipient controls to resend without creating a duplicate inbox.
 
-**The sender only staged files.** Ask them to select the upload button and wait for **Received**. A filename under **This transfer** without that status is not an accepted delivery.
+**The sender sees a filename but no receipt.** Accepted files start automatically. Ask them to keep the page open and read the row’s progress or rejection message. A filename under **This transfer** alone is not confirmation. If the connection ended ambiguously, check the request detail and destination before they retry to avoid sending a duplicate.
 
 **The client sees a storage refusal.** Only a workspace member can free capacity, raise the workspace cap or change the owning plan. The outside uploader cannot solve it by signing in or choosing a different browser.
 

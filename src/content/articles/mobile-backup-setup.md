@@ -2,16 +2,28 @@
 {
   "articleId": "hc-mobile-backup-setup",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Set up automatic mobile photo backup",
   "summary": "Grant photo access, choose an initial library range, start automatic backup, and confirm full-resolution copies reach the correct workspace safely.",
   "category": "files",
   "articleSlug": "mobile-photo-backup",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/mobile/src/onboarding/OnboardingFlow.tsx and steps/PhotoAccessStep.tsx, ChooseStep.tsx, FirstBackupStep.tsx, plus backup/orchestrator.ts and folders.ts. Live production was not used as evidence; deployment remains pending.",
-  "related": ["hc-mobile-permissions", "hc-mobile-backup-settings", "hc-storage-usage", "hc-mobile-backup-albums", "hc-mobile-backup-attention"],
-  "keywords": ["automatic photo backup", "phone backup", "camera roll backup", "cloud storage", "file backup"]
+  "verification": "Verified locally against apps/mobile/src/onboarding/OnboardingFlow.tsx and steps/PhotoAccessStep.tsx, ChooseStep.tsx, FirstBackupStep.tsx, plus backup/orchestrator.ts and folders.ts. Live production was not used as evidence; deployment remains pending. Narrow label check on 2026-10-23: apps/mobile/src/backup/ui/CoverageRing.tsx uses common.action.startBackup (Start backup) for the manual start action; behavior unchanged.",
+  "related": [
+    "hc-mobile-permissions",
+    "hc-mobile-backup-settings",
+    "hc-storage-usage",
+    "hc-mobile-backup-albums",
+    "hc-mobile-backup-attention"
+  ],
+  "keywords": [
+    "automatic photo backup",
+    "phone backup",
+    "camera roll backup",
+    "cloud storage",
+    "file backup"
+  ]
 }
 ---
 First-run setup enables automatic backup and immediately attempts a full-resolution transfer. You need photo-library access, workspace storage, and a role that can upload files and create folders.
@@ -40,7 +52,7 @@ Automatic work is subject to the operating system scheduler. Dosya requests a 15
 
 **Auto-backup is on** appears after settings are saved, and eligible originals begin copying to the selected workspace. Existing device files remain untouched unless **Delete originals after backup** is enabled later and the operating-system deletion prompt is accepted.
 
-If the first run says **Backup could not start**, finish onboarding with **Done**, correct access, storage, membership, or role permissions, and use **Back up now** on the Backup tab. The engine remembers per-workspace fingerprints, so a later run can link an already uploaded item instead of sending its bytes again.
+If the first run says **Backup could not start**, finish onboarding with **Done**, correct access, storage, membership, or role permissions, and use **Start backup** on the Backup tab. The engine remembers per-workspace fingerprints, so a later run can link an already uploaded item instead of sending its bytes again.
 
 ## Related guides
 

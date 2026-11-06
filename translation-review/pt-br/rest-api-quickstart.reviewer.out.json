@@ -1,0 +1,48 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Início rápido da API REST de armazenamento na nuvem",
+    "summary": "Crie uma chave REST só de leitura, liste espaços de trabalho e arquivos com curl e investigue falhas de autenticação e acesso ou pedidos de nova tentativa, sem alterar dados armazenados.",
+    "verification": "Código-fonte revisado em 2026-10-14. Evidências: src/pages/developer/api.astro, apps/api/src/middleware.ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/api-key-auth.unit.test.ts, apps/api/src/lib/api-key-limits.ts, apps/api/src/pages/api/me/api-keys/index.ts, apps/api/src/lib/auth-guards.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/conditions.ts, apps/api/src/pages/api/workspaces/index.ts, apps/api/src/pages/api/files/index.ts, apps/api/src/lib/paging.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/pages/api/files/[id]/download-url.ts, apps/api/src/lib/listing/folder-listing-core.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts. Contratos e testes do repositório verificados localmente. Nenhuma requisição ou credencial de produção foi usada.",
+    "keyword0": "API REST",
+    "keyword1": "início rápido da API",
+    "keyword2": "token Bearer",
+    "keyword3": "integração com API",
+    "keyword4": "requisição HTTP",
+    "keyword5": "armazenamento na nuvem",
+    "alt9": "Fluxo de trabalho para conectar uma pequena integração à API REST: guardar o segredo em variável de ambiente ou gerenciador de segredos, testar uma operação sabidamente recusada e revogar a chave descartável.",
+    "body0": "Use a API REST de armazenamento na nuvem em `https://api.dosya.dev/api` para listar seus espaços de trabalho, escolher um destino e ler seus arquivos. Este guia faz requisições autenticadas de leitura sem alterar arquivos armazenados. A API usa `/api`. Não adicione `/v1` nem `/v2`.",
+    "body2": "## Crie a credencial de teste",
+    "body4": "1. Entre em [Perfil → Chaves de API](https://app.dosya.dev/profile/api) e selecione **Criar chave de API**.\n2. Informe um nome reconhecível em **Para que serve?** e escolha **Somente leitura** em **O que ela pode fazer?**\n3. Expanda **Restrições e validade**. Em **Protocolos**, escolha **Somente os que eu escolher** e marque **API REST**. Selecione o **Espaço de trabalho** desejado se a integração só deve alcançar um espaço de trabalho. Não defina **Pasta**: chaves comuns restritas a uma pasta são recusadas por REST.\n4. Escolha **Expira em 30 dias**, confira o resumo e selecione **Gerar chave**. Copie o token `dos_` completo do diálogo **is ready** antes de selecionar **Fechar**. A lista de chaves não pode mostrá-lo depois.",
+    "body6": "Uma conta gratuita pode ter três chaves de API. Nos outros planos, o limite de toda a conta é 20. Chaves vencidas contam para esses totais. As permissões da chave restringem o acesso da conta. Não concedem participação em espaços de trabalho nem permissões de função que você não tem.",
+    "body8": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" alt=\"Fluxo de trabalho para conectar uma pequena integração à API REST: guardar o segredo em variável de ambiente ou gerenciador de segredos, testar uma operação sabidamente recusada e revogar a chave descartável.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Fluxo de trabalho para conectar uma pequena integração à API REST: guardar o segredo em variável de ambiente ou gerenciador de segredos, testar uma operação sabidamente recusada e revogar a chave descartável. <a class=\"workflow-map-full\" href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body10": "## Etapas: envie a primeira requisição",
+    "body12": "Os exemplos exigem um shell, curl e Python 3. Defina `DOSYA_API_KEY` pelo gerenciador de segredos ou por uma entrada interativa. Nunca substitua a variável por um token real em um comando salvo. Esta é uma opção interativa para Bash:",
+    "body16": "Uma requisição bem-sucedida retorna HTTP **200**, com `ok: true` e um array `workspaces`. Use um ID de espaço de trabalho retornado, não o nome exibido. Uma chave fixada em um espaço de trabalho só vê esse espaço. Um array vazio não prova que a conta toda está sem espaços: confira o alcance da chave e sua participação atual.",
+    "body18": "Leia arquivos da pasta raiz de um espaço de trabalho:",
+    "body22": "A listagem retorna 100 itens por página por padrão e aceita `per_page` de 10 a 500. Informe `folder_id` para listar uma subpasta conhecida. Os IDs retornados são usados nas rotas de metadados e download. Sua função no espaço de trabalho precisa permitir a página de arquivos. Conteúdo oculto e restrição a uma pasta podem limitar a listagem.",
+    "body24": "## Confira falhas antes de adicionar gravações",
+    "body26": "| Resposta | O que mudar |\n| --- | --- |\n| **401**, `Invalid or expired API key` | Use o token completo, confira a validade e a revogação e mantenha o cabeçalho `Authorization: Bearer …` exato. |\n| **403**, `This API key is not permitted to use the api surface` | Inclua API REST na seleção de protocolos da credencial. |\n| **403**, `This API key is anchored at a folder and can only be used over WebDAV or the S3 gateway` | Gere uma chave REST fixada em um espaço de trabalho, sem pasta de acesso restrito. |\n| **403**, `This API key is restricted to specific source addresses` | Envie de um endereço permitido. Não falsifique cabeçalhos de encaminhamento. |\n| **403**, `This API key is being used outside its allowed hours` | Confira o fuso horário, os dias da semana e o intervalo semanal selecionados. |\n| **429** com `Retry-After` | Aguarde os segundos indicados. Reduza as requisições simultâneas em vez de tentar de novo continuamente. |\n| **503**, `Service temporarily unavailable` | Mantenha a credencial e tente de novo após os cinco segundos indicados na resposta. Essa falha na consulta de autenticação não é motivo para substituir uma chave. |",
+    "body28": "Após autenticar, o servidor verifica protocolo, endereço/horário, pasta de acesso restrito, escopo e espaço de trabalho fixado antes de contabilizar a requisição no contador da chave. Uma chave **Somente leitura** permite listar e baixar, mas uma tentativa de gravação é recusada com mensagem que cita escopo, método e caminho. Não teste esse limite em dados valiosos com uma chave de acesso total.",
+    "body30": "O status HTTP e `error` no JSON identificam uma falha. Muitas respostas JSON incluem `ok`, mas o endpoint de URL de download retorna `url`, `size`, `name` e `region`, sem o campo `ok`. Valide a resposta real do endpoint, sem presumir um formato universal. Guarde o status, o erro e qualquer identificador de requisição fornecido, ocultando o cabeçalho de autorização.",
+    "body32": "## Resultado esperado e limpeza segura do teste",
+    "body34": "Compare os IDs dos espaços de trabalho e os nomes dos arquivos retornados com o app conectado à conta. Listar não envia, exclui nem cria link de compartilhamento, e nenhum destinatário recebe um arquivo por essas requisições. Salve apenas metadados que você tem permissão para guardar.",
+    "body36": "Ao terminar o teste, volte a **Perfil → Chaves de API**, expanda a chave de teste, escolha **Revogar** e confirme **Revogar** de novo. A revogação é irreversível. Integrações que usam essa credencial deixam de autenticar. Criar, listar e excluir chaves por ID exige uma sessão autenticada, então uma chave Bearer não pode criar nem administrar outras chaves. Em produção, use credenciais separadas para leitura, envio e administração. Esclareça resultados incertos de gravação antes de repetir uma requisição.",
+    "body38": "## Guias relacionados",
+    "body40": "- [Crie e gerencie chaves de API](/developers/api-key)\n- [Envie bytes de arquivos e retome transferências em várias partes](/developers/api-upload-file)\n- [Baixe por uma URL assinada temporária](/developers/api-download-file)\n- [Registre e verifique um receptor de webhook](/developers/webhook-create)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied. Documentary is ready fragment retained pending full parameterized-title source-owner review.",
+      "term": "Copy is the verb copie for copying credentials, not the file-name suffix cópia."
+    },
+    "body28": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied. Documentary is ready fragment retained pending full parameterized-title source-owner review.",
+      "term": "Anchor denotes API folder confinement, using scoped pasta de acesso restrito, not comment-position marcador."
+    },
+    "body6": {
+      "term": "Grant is a capability verb concedem, not the cryptographic access-grant noun."
+    }
+  }
+}

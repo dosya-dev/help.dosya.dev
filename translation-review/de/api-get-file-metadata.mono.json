@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "Dateimetadaten über die Datei-ID abrufen",
+    "changed": true,
+    "why": "„Datei-ID“ ist die festgelegte natürliche Bezeichnung statt des unidiomatischen „API-Kennung“."
+  },
+  "summary": {
+    "text": "Rufen Sie eine Datei anhand ihrer ID ab. Prüfen Sie Metadatenfelder und null-Werte und unterscheiden Sie fehlende, verborgene, gesperrte und verweigerte Dateien.",
+    "changed": true,
+    "why": "„Anhand ihrer ID“ ist die natürliche Formulierung für den Dateiabruf."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/repo/types.ts, apps/api/src/pages/api/files/[id]/index.content-hash.unit.test.ts, apps/api/src/pages/api/files/[id]/index.folder-lock.unit.test.ts geprüft. Die überarbeitete Ausgabe wurde noch nicht gegen Produktionsantworten geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API Dateimetadaten abrufen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST API Lesezugriff",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: vertrauenswürdige Datei-ID beziehen, Metadaten abrufen, Identität und Bytegröße abgleichen und null, Sperre, Verborgenheit oder Ablehnung prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu Dateimetadaten per API-Kennung: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Der Einzeldatei-Endpunkt liefert Identität, Speicher, Speicherort, Version, Sichtbarkeit und Zählwerte zur Zusammenarbeit in einem Datensatz. Felder mit null sind gültige Daten und bedeuten nicht zwingend einen Suchfehler.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: vertrauenswürdige Datei-ID beziehen, Metadaten abrufen, Identität und Bytegröße abgleichen und null, Sperre, Verborgenheit oder Ablehnung prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: vertrauenswürdige Datei-ID beziehen, Metadaten abrufen, Identität und Bytegröße abgleichen und null, Sperre, Verborgenheit oder Ablehnung prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Zugriffsvoraussetzungen",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Rufen Sie `GET https://api.dosya.dev/api/files/:id` über die **REST API** mit **Nur lesbar** oder **Vollzugriff** auf. Eine Workspace-Bindung ist möglich. Ein Ordneranker schließt REST aus. Die aktuelle Mitgliedsrolle benötigt `access_files`.",
+    "changed": true,
+    "why": "Die Umstellung auf „über die REST API“ und „Ein Ordneranker schließt REST aus“ macht die Zugriffsvoraussetzungen klarer."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Beziehen Sie eine bekannte `file_…`-ID aus einer vertrauenswürdigen Liste, Uploadantwort oder einem Webhook. Bewahren Sie den erwarteten Workspace dazu auf.\n2. Senden Sie `GET /api/files/:id` mit Bearer-Header und verlangen Sie JSON, statt einem für die Oberfläche formatierten Wert zu folgen.\n3. Gleichen Sie `file.id`, `workspace_id`, `folder_id` und `name` mit dem von der Integration gewählten Datensatz ab.\n4. Vergleichen Sie `size_bytes`, `mime_type`, `extension`, `region`, `current_version`, `etag` und `content_hash` mit der zu prüfenden Aktion.\n5. Lesen Sie `created_at` und `updated_at` als Unix-Sekunden. Lassen Sie null-Werte zu, etwa bei `uploader_name` oder `content_hash`.\n6. Speichern Sie nur benötigte Metadaten. Halten Sie Identitäts- und Sichtbarkeitsangaben aus öffentlichen Protokollen heraus. Behandeln Sie 403/404 anhand ihres genauen Antwortinhalts.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Gelieferte Dateifelder",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Eine erfolgreiche Antwort lautet `{ok:true,file:{…}}`. Das Dateiobjekt enthält `id`, `name`, `size_bytes`, `mime_type`, `extension`, `region`, `uploaded_by`, `uploader_name`, `created_at`, `updated_at`, `deleted_at`, `lock_mode`, `is_hidden`, `hidden_mode`, `current_version`, `workspace_id`, `folder_id`, `content_hash`, `etag`, `share_count` und `comment_count`.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "`content_hash:null` ist zu erwarten, solange weder ein geprüfter noch ein bei Bedarf berechneter Hash vorliegt. Fehlt die hochladende Person als Datensatz, kann `uploader_name` null sein, während `uploaded_by` vorhanden bleibt.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "HTTP 200 liefert die erwartete Datei-ID und den Workspace. Bytegröße und Versionsdaten erlauben eine Entscheidung zur Integrität oder Synchronisierung.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "`Missing file ID` ist ein Routeneingabefehler mit 400. `File not found` kann Abwesenheit oder eine Entscheidung wegen verborgener Inhalte oder Ordnerbeschränkung bedeuten. 403 kann Mitgliedschaft, Dateiseitenberechtigung, Mitgliedsordnergrenze, vollständige Ordnersperre, API-Schlüsselberechtigung, Protokoll oder Workspace-Bindung nennen. Machen Sie daraus keine allgemeine Wiederholungsschleife.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu Dateimetadaten per API-Kennung: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu Dateimetadaten per API-Kennung: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [Dateien über die API auflisten](/developers/api-list-files)\n- [API-Fehler behandeln](/developers/api-errors-pagination)\n",
+    "changed": false,
+    "why": ""
+  }
+}

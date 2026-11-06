@@ -1,0 +1,121 @@
+{
+  "target": "fr",
+  "mode": "help",
+  "screen": "Complete help article flow: Understand full and incremental WordPress backups. Tell full and incremental WordPress backups apart, understand their dependency chain, and learn why a later valid run may become full again.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Understand full and incremental WordPress backups",
+      "context": "HELP MODE: Plain-text title metadata of the integrations guide; no Markdown formatting. Article flow: Understand full and incremental WordPress backups. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Tell full and incremental WordPress backups apart, understand their dependency chain, and learn why a later valid run may become full again.",
+      "context": "HELP MODE: Plain-text summary metadata of the integrations guide; no Markdown formatting. Article flow: Understand full and incremental WordPress backups. Preserve every limit, condition, permission and consequence.",
+      "max": 182
+    },
+    {
+      "key": "verification",
+      "source": "Source-reviewed locally on 2026-10-14 against apps/wordpress/src/Jobs/BackupJob.php, apps/wordpress/src/Remote/RemoteStore.php, apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php, apps/wordpress/src/Wp/Admin/ListPayload.php, apps/api/src/pages/api/wp/backups/[id]/complete.ts. Production behavior for “Understand full and incremental WordPress backups” was not exercised; this revision is awaiting publication.",
+      "context": "HELP MODE: Plain-text verification metadata of the integrations guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 535
+    },
+    {
+      "key": "keyword0",
+      "source": "wordpress full vs incremental",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Understand full and incremental WordPress backups.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "WordPress backup details",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Understand full and incremental WordPress backups.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "Dosya help",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Understand full and incremental WordPress backups.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "cloud storage integration",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Understand full and incremental WordPress backups.",
+      "max": 80
+    },
+    {
+      "key": "alt7",
+      "source": "Four panels show comparing completed rows, separating new bytes from restore size, preserving the referenced chain, and reading the dependent-backup deletion refusal.",
+      "context": "HELP MODE: Screenshot alternative text for Understand full and incremental WordPress backups. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 216
+    },
+    {
+      "key": "alt8",
+      "source": "Reference for “Understand full and incremental WordPress backups”: Dosya WordPress plug-in overview page.",
+      "context": "HELP MODE: Screenshot alternative text for Understand full and incremental WordPress backups. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 137
+    },
+    {
+      "key": "body0",
+      "source": "A full backup writes all selected database and file content. An incremental can reuse unchanged rows from earlier stored volumes and writes only changed data, so it depends on the backups it references.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 263
+    },
+    {
+      "key": "body2",
+      "source": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" alt=\"Four panels show comparing completed rows, separating new bytes from restore size, preserving the referenced chain, and reading the dependent-backup deletion refusal.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four panels show comparing completed rows, separating new bytes from restore size, preserving the referenced chain, and reading the dependent-backup deletion refusal. <a class=\"workflow-map-full\" href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1781
+    },
+    {
+      "key": "body4",
+      "source": "## Steps",
+      "context": "HELP MODE: Section heading in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body6",
+      "source": "1. Open **dosya Backup → Backups** and compare the **Type**, **Contents**, **Size**, and **Stored** columns for two completed runs.\n2. Read an incremental row’s contents hint, such as **incremental, 38 MB new**. The main size is the restore set; the hint is the newly written portion.\n3. Expect the first connected backup to be full. Database-only runs, local-only runs, and runs without a usable previous remote manifest also stay full.\n4. For an incremental, the plug-in must still see the prior backup and every referenced backup as uploaded or verified, find their local volumes, and keep the base full younger than 30 days.\n5. If Dosya cannot list earlier backups, the new row records **dosya could not be reached to check the earlier backups, so this backup is a full one.** A chain that exceeds the reference ceiling also restarts full.\n6. Before deleting any base, check the action refusal. The list disables deletion and states how many newer backups depend on that row; delete dependents first only when you intend to remove the chain.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1359
+    },
+    {
+      "key": "body8",
+      "source": "Backup scope and backup kind are different. **Database**, **Files**, and **Database + files** describe contents; full or incremental describes whether stored volumes reuse earlier data.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 241
+    },
+    {
+      "key": "body10",
+      "source": "<figure class=\"help-screenshot\"><a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\" alt=\"Reference for “Understand full and incremental WordPress backups”: Dosya WordPress plug-in overview page.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Reference for “Understand full and incremental WordPress backups”: Dosya WordPress plug-in overview page. <a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 766
+    },
+    {
+      "key": "body12",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body14",
+      "source": "Each row identifies its effective backup kind and newly stored bytes. A full fallback remains a valid independent backup; an incremental remains restorable only while its referenced local and remote chain is retained.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 283
+    },
+    {
+      "key": "body16",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body18",
+      "source": "- [Manage WordPress backups](/integrations/wordpress-backups)\n- [Review backup status](/integrations/wordpress-review-backup-status)\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Understand full and incremental WordPress backups. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 173
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen rclone-Synchronisierungsprobelauf ausführen",
+    "summary": "Prüfen Sie mit rclone sync --dry-run eine einseitige Spiegelung samt vorgesehenen Übertragungen und Löschungen. Führen Sie den echten Befehl erst nach Prüfung aus.",
+    "verification": "Am 2026-10-15 lokal quellengeprüft anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; und {keep00005}. Native und S3-Ersatzkonfiguration sowie Probelaufbeispiele lokal geprüft. Keine Produktionssynchronisierung ausgeführt.",
+    "keyword0": "rclone-Synchronisierungsprobelauf",
+    "keyword1": "Vorschau einer Cloud-Speicher-Spiegelung",
+    "keyword2": "Vorgesehene rclone-Löschungen",
+    "keyword3": "dosya-rclone-Remote",
+    "alt7": "Vier rclone-Schritte: integriertes dosya-Backend oder S3-Ersatz wählen, beide Dateibäume festhalten, Synchronisierungsprobelauf prüfen und echten Befehl separat freigeben.",
+    "alt8": "dosya-rclone-Integrationsseite mit integriertem dosya-Backend, Remote-Konfigurationsfeldern, S3-Ersatz und Beispielbefehlen.",
+    "body0": "{keep00014} gleicht den zweiten Pfad dem ersten an. Dateien nur im Ziel können gelöscht werden. Prüfen Sie daher jedes Mal Richtung und Vorschau des genauen Pfadpaars. Mit {keep00015} meldet rclone vorgesehene Aktionen, ohne zu kopieren, zu ersetzen oder zu löschen.",
+    "body2": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}Richten Sie das in Ihrem rclone-Build verfügbare Backend ein. Sichern Sie beide Listen und prüfen Sie jede vorgesehene Löschung, bevor Sie {keep00040}--dry-run{keep00041} entfernen. {keep00042}Screenshot in voller Größe öffnen{keep00043}.{keep00044}{keep00045}",
+    "body4": "## rclone ohne Fork einrichten",
+    "body6": "Das dosya-Backend ist in aktuellen rclone-Versionen enthalten. Installieren Sie keinen dosya-spezifischen Fork. Starten Sie die normale Einrichtung:\n{keep00006}",
+    "body8": "Erstellen Sie einen API-Schlüssel mit den für die Richtung nötigen Berechtigungen. Ein Cloud-Ziel für Uploads und Löschungen erfordert {keep00060} und die entsprechenden Workspace-Rollenberechtigungen. Eine Cloud-Quelle, die nur lokal heruntergeladen wird, kann {keep00061} nutzen. Halten Sie den API-Schlüssel aus Terminalverlauf und weitergegebenen Protokollen heraus.",
+    "body10": "Wählen Sie einen neuen Remote. Nennen Sie ihn {keep00016} und wählen Sie **dosya** aus der Backend-Liste. Geben Sie auf Nachfrage die gewünschte Workspace-ID und den API-Schlüssel ein. Prüfen Sie den nativen Remote vor der Spiegelung:\n{keep00007}",
+    "body12": "Fehlt **dosya** in der Backend-Liste, aktualisieren Sie rclone oder richten Sie das normale S3-Backend als Ersatz gemäß der [rclone-Dokumentation von dosya]({keep00057}) ein:\n{keep00008}",
+    "body14": "Die folgenden Befehle nutzen den nativen Pfad {keep00017}. Beim S3-Ersatz nutzen Sie {keep00018}, weil die Workspace-ID der Bucket ist.",
+    "body16": "## Schritte",
+    "body18": "1. Führen Sie {keep00019} aus. Wählen Sie das integrierte Backend **dosya** und prüfen Sie {keep00020}. Fehlt es, richten Sie den S3-Ersatz ein und listen Sie stattdessen {keep00021}.\n2. Erstellen Sie eine kleine bekannte lokale Quelle wie {keep00022} und ein isoliertes Cloud-Ziel wie {keep00023}. Sichern Sie alles, was dort bereits liegt.\n3. Listen Sie lokale Quelle und Ziel {keep00024} rekursiv auf. Sichern Sie die Ausgabe:\n{keep00009}",
+    "body20": "4. Starten Sie die Vorschau mit ausführlichen Aktionszeilen:\n{keep00010}",
+    "body22": "5. Prüfen Sie jeden zum Kopieren, Ersetzen oder Löschen markierten Pfad. {keep00062} bestätigt die Simulation. Soll eine Datei, die nur im Ziel liegt, erhalten bleiben, stoppen Sie. Nutzen Sie {keep00025} oder verschieben Sie sie aus der Spiegelung.\n6. Wiederholen Sie die Vorschau nach Änderungen an Filtern, Quellinhalt, aktuellem Ordner oder Ziel. Führen Sie erst nach dieser zweiten Prüfung den echten Befehl aus, indem Sie {keep00026} selbst entfernen:\n{keep00011}",
+    "body24": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}Aktuelle rclone-Versionen enthalten das native Backend {keep00051}dosya:{keep00052}. Das S3-Gateway bleibt für ältere Builds verfügbar, die es nicht auflisten. {keep00053}Screenshot in voller Größe öffnen{keep00054}.{keep00055}{keep00056}",
+    "body26": "## Regeln für Löschen und Wiederherstellen",
+    "body28": "Bei leerer oder falscher Quelle kommt jeder Zieleintrag zur Löschung infrage. Filter bestimmen die Spiegelungsmenge neu. {keep00027} erlaubt auch das Löschen ausgeschlossener Zielinhalte. rclone vermeidet nach Übertragungsfehlern normalerweise Ziellöschungen. {keep00028} lockert diesen Schutz. Ergänzen Sie keines der Flags, um ungeklärte Vorschauaktionen zu umgehen.",
+    "body30": "Vertauschte Pfade ändern das Risiko. Dieser Befehl synchronisiert den Remote dosya mit einem lokalen Ordner und kann Dateien löschen, die nur lokal bestehen:\n{keep00012}",
+    "body32": "dosya kann Daten nicht wiederherstellen, die nur auf Ihrem Rechner gelöscht wurden. Halten Sie vor Freigabe dieser Richtung eine unabhängige lokale Sicherung bereit. Eine echte Synchronisierung zum nativen Ziel {keep00029} entfernt jedes zur Löschung bestimmte Element in zwei Schritten: zuerst in dosyas Papierkorb, danach endgültig, um Speicher freizugeben. Der Papierkorb kann vom Backend entfernte, nur im Ziel bestehende Elemente nicht zurückholen. Sichern Sie daher vor dem echten Befehl eine unabhängige Kopie.",
+    "body34": "Der Probelauf selbst lässt sich rückgängig machen, da er nichts schreibt. Der echte Befehl ist nicht transaktional. Übertragungen können vor einem späteren Fehler gelingen. Wiederholung nimmt frühere Änderungen nicht zurück.",
+    "body36": "## Echten Durchlauf prüfen",
+    "body38": "Erfassen Sie den Rückgabecode. Listen Sie das Ziel erneut auf und vergleichen Sie Bytes, ohne eine Seite zu ändern:\n{keep00013}",
+    "body40": "Rückgabecode {keep00030} bedeutet, dass keine verbleibenden Fehler gemeldet wurden. Er belegt keine Dateiübertragung. Bei anderen Rückgabecodes können bereits teilweise Änderungen erfolgt sein. Prüfen Sie die dosya-Ordner und die gesicherte Vorher-Liste vor einer Wiederholung. Löschungen des nativen Backends sind bereits endgültig aus dem Papierkorb entfernt.",
+    "body42": "## Erwartetes Ergebnis",
+    "body44": "Der Probelauf meldet die genaue einseitige Spiegelung und lässt beide Dateibäume unverändert. Nach einer später freigegebenen echten Synchronisierung entspricht das Ziel der Quelle, einschließlich beabsichtigter Löschung zusätzlicher Zieleinträge. {keep00031} findet keine Inhaltsunterschiede.",
+    "body46": "## Weitere Anleitungen",
+    "body48": "- [Mit rclone kopieren]({keep00058})\n- [Mit rclone herunterladen]({keep00059})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body34": {
+      "term": "Reversibility describes the source claim that this preview writes nothing; it is not rollback of a live command."
+    },
+    "body6": {
+      "term": "Backend means rclone storage implementation. The literal dosya product/backend identifier is unchanged; no new release validation is claimed."
+    },
+    "summary": {
+      "term": " The literal sync command and same synchronization context are preserved; this provenance or command-only passage does not invent another app feature."
+    },
+    "keyword2": {
+      "term": " Plan is the reader’s intended future action, not a billing Tarif."
+    },
+    "alt7": {
+      "term": " Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "alt8": {
+      "term": " Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body0": {
+      "term": " Match means comparing account identity, paths or content, not a search Treffer."
+    },
+    "body2": {
+      "term": " The separable German imperative richten Sie … ein or noun Einrichtung preserves the same external rclone configuration step, not a web Einrichten control. Save means securely retaining the full API key or recording command listings, not a Speichern form control."
+    },
+    "body8": {
+      "term": " Shared means diagnostic logs given to others, not provider shared drives or dosya Freigaben navigation."
+    },
+    "body10": {
+      "term": " Storage means the external rclone backend selection, not a dosya storage-quota counter. The same backend is selected. Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body12": {
+      "term": " The separable German imperative richten Sie … ein or noun Einrichtung preserves the same external rclone configuration step, not a web Einrichten control. Update describes refreshing source credentials or a row, not a software Update. Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body18": {
+      "term": " The separable German imperative richten Sie … ein or noun Einrichtung preserves the same external rclone configuration step, not a web Einrichten control. Save means securely retaining the full API key or recording command listings, not a Speichern form control. Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body24": {
+      "term": " Provider means the external rclone storage backend, not the license Bezugsquelle or a cloud-import chooser."
+    },
+    "body28": {
+      "term": " Plan is the reader’s intended future action, not a billing Tarif."
+    },
+    "body30": {
+      "term": " The stated operation is deletion by sync or removing a CLI flag. German löschen or entfernen retains that operation, not detaching a workspace object. Match means comparing account identity, paths or content, not a search Treffer."
+    },
+    "body40": {
+      "term": " Leave means retaining the stated files, logs or successful work, not leaving a Workspace."
+    },
+    "body44": {
+      "term": " Plan is the reader’s intended future action, not a billing Tarif."
+    }
+  }
+}

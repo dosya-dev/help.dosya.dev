@@ -2,14 +2,14 @@
 {
   "articleId": "hc-folder-choose-lock-or-restriction",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Choose between a lock and a role restriction",
   "summary": "Choose a folder password, view-only lock, workspace role, or assigned root by matching the control to who needs access and what they may do.",
   "category": "files",
   "articleSlug": "folder-choose-lock-or-restriction",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/lock-modal.tsx, apps/web/src/pages/teams.tsx, apps/web/src/pages/role-create.tsx, and apps/api/src/lib/folder-lock-gate.unit.test.ts. Production behavior was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/lock-modal.tsx, apps/web/src/pages/teams.tsx, apps/web/src/pages/role-create.tsx, and apps/api/src/lib/folder-lock-gate.unit.test.ts. Production behavior was not exercised; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified apps/api/src/lib/workspace-do/repo/gates.ts filesBlockedByFolderLock and blockedDownloadFileIds plus apps/api/src/lib/download-guard.ts: ancestor walks evaluate all applicable locked ancestors, not only the nearest one. Original full-article review date retained; no production access change.",
   "related": [
     "hc-lock-folder",
     "hc-folder-restriction-inheritance"
@@ -47,7 +47,7 @@ These controls can be combined. For example, a contributor can be confined to Cl
 
 **Important interactions**
 
-A child marked **Unlocked** does not override a locked ancestor. The effective restriction comes from the nearest protected ancestor in the path. Removing a lock also does not remove hidden-item rules, role permissions, or an assigned-root boundary. Share access does not reuse the one-hour viewer unlock token, and full-lock or view-only subtrees are excluded from sync.
+A child marked **Unlocked** does not override a locked ancestor. Every applicable protected ancestor in the path continues to control the action; unlocking or removing a nearer lock does not bypass a remaining parent restriction. Removing a lock also does not remove hidden-item rules, role permissions, or an assigned-root boundary. Share access does not reuse the one-hour viewer unlock token, and full-lock or view-only subtrees are excluded from sync.
 
 Changing access can expose or block an entire subtree immediately. Record the original setting and test with non-sensitive files before applying the decision to a production folder.
 

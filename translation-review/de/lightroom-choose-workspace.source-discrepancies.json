@@ -1,0 +1,57 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Lightroom API-key-cap recovery uses the stale Settings > API keys hint instead of the current Profile API-key page.",
+  "entries": [
+    {
+      "keys": [
+        "body8"
+      ],
+      "affectedArticles": [
+        "lightroom-choose-workspace",
+        "lightroom-connect-catalog",
+        "lightroom-connection-code-expired"
+      ],
+      "sourceClaim": "When the API-key cap prevents browser approval, revoke an unused key in Settings > API keys.",
+      "currentImplementation": "KEY_CAP_HINT literally names Settings > API keys and is included by the Lightroom decide/poll handlers. The actual web API-key section is a Profile navigation entry and the profile/api page, not a Settings section. Other source help, including Lightroom installation, already directs the reader to Profile > API keys. The German drafts retain the literal stale cap hint in English rather than invent a localized control on the wrong surface.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/lightroom/connect.ts",
+          "symbols": [
+            "KEY_CAP_HINT"
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/lightroom/connect/decide.ts",
+          "symbols": [
+            "hint: KEY_CAP_HINT"
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/lightroom/connect/poll.ts",
+          "symbols": [
+            "KEY_CAP_HINT"
+          ]
+        },
+        {
+          "file": "apps/web/src/pages/profile/shared.tsx",
+          "symbols": [
+            "entry('api', 'profile.label.apiKeys', Key, 'Profile')"
+          ]
+        },
+        {
+          "file": "apps/web/src/pages/profile/api.tsx",
+          "symbols": [
+            "ApiKeysSection"
+          ]
+        },
+        {
+          "file": "apps/help/src/content/articles/lightroom-plugin-install.md",
+          "section": "API-key limit denial directs to Profile → API keys."
+        }
+      ],
+      "verificationScope": "Local source and existing German catalog inspection only. No production approval, key creation/revocation, native client installation or API/DB write performed.",
+      "resolution": "Coordinate the API cap hint and affected English/translated recovery instructions to the current Profile > API keys navigation before publication. Recheck browser and plug-in cap-refusal messages. Translation fidelity alone does not establish that the source recovery path works."
+    }
+  ]
+}

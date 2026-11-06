@@ -1,0 +1,95 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Archiva los originales de Lightroom en dosya",
+    "summary": "Archiva los originales de Lightroom y sus archivos XMP asociados sin cambiar ningún byte, en carpetas con la misma estructura. Valida duplicados y reanuda subidas grandes.",
+    "verification": "Revisión del código el 14/10/2026; no se subieron originales de producción. Comprobado en {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007} y {keep00008}. Las figuras explican el flujo verificado sin mostrar archivos de clientes.",
+    "keyword0": "archivar originales de Lightroom",
+    "keyword1": "Exportación y archivo de originales de Lightroom",
+    "keyword2": "archivo de originales",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Flujo para archivar originales: ajustes de Export de Lightroom, carpetas con la misma estructura en dosya, duplicados y recuentos finales.",
+    "alt8": "Vista de la integración de Lightroom que distingue el servicio de archivo de originales de la publicación de galerías.",
+    "body0": "El servicio de exportación **dosya Archive (originals)** lee cada archivo de origen del disco y guarda los mismos bytes en dosya. El renderizado, los cambios de catálogo, las plantillas de nombres, el enfoque, las marcas de agua y los ajustes de exportación de metadatos de Lightroom no reescriben esa copia.",
+    "body2": "{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Elige el servicio de originales, confirma el destino y las reglas de omisión. Usa los recuentos finales para verificar cada archivo de origen seleccionado. {keep00023}Abrir captura a tamaño completo{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Antes de empezar",
+    "body6": "- Se necesita Lightroom Classic 10 o posterior. El complemento es gratuito y usa el almacenamiento del plan de dosya conectado.\n- Conecta desde **File → Plug-in Manager → dosya.dev**. Debe autorizarlo un miembro sin límite de carpeta, con {keep00009}, {keep00010} y {keep00011}. Lightroom recibe una clave de acceso completo fijada a ese espacio de trabajo.\n- Conserva una copia de seguridad independiente hasta revisar los archivos archivados. Esta operación nunca mueve ni borra originales locales, pero es una subida, no una prueba de restauración.",
+    "body8": "Las pruebas automatizadas de Lua y las pruebas de extremo a extremo con la API real verifican el motor de archivo. El proyecto indica que el complemento aún no se ha probado dentro de Lightroom. Empieza con una selección pequeña y desechable y revisa los bytes guardados.",
+    "body10": "## Pasos",
+    "body12": "1. Selecciona las fotos que vas a archivar y abre **Export** en Lightroom.\n2. En **Export To**, elige **dosya Archive (originals)**. Este servicio admite el formato original y vídeo; oculta las secciones de renderizado y transformación de archivos.\n3. En **dosya archive**, configura **Folder in dosya**. En blanco, usa {keep00012}.\n4. Deja activo **Include XMP sidecar files** si los cambios del catálogo se escriben en archivos asociados. El original conserva cada byte; no incluye cambios que solo estén en el catálogo.\n5. Deja activo **Skip files already in dosya (same name and size)** para exportaciones repetidas. Los originales se omiten si coinciden el nombre y el tamaño en bytes; los archivos XMP asociados, solo si coinciden el tamaño y el hash SHA-256 del contenido.\n6. Inicia **Export** y deja Lightroom abierto. El destino reproduce la estructura del origen bajo la raíz elegida, empezando por la carpeta superior del catálogo; por ejemplo, {keep00013}.\n7. Lee el diálogo final **dosya archive**: {keep00014} Desglosa las copias virtuales omitidas, fotos que no se han intentado subir y errores agrupados. También indica **Your local files were not changed.**\n8. Abre el destino en dosya y compara nombres y tamaños en bytes con los originales locales. Las copias virtuales se omiten porque comparten el archivo de origen de su copia maestra.",
+    "body14": "El límite normal por petición única es de 50 MiB. Por encima de 1 MiB, la petición transmite desde disco en bloques de 1 MiB; hasta 1 MiB inclusive, usa un cuerpo en memoria. Si el servidor rechaza el cuerpo transmitido con HTTP {keep00015}, Lightroom pasa esa sesión a peticiones únicas en memoria hasta 8 MiB; los archivos mayores usan subida multiparte reanudable. Por encima del límite activo, las sesiones multiparte duran hasta 23 horas de inactividad. Al reintentar, consulta las partes recibidas, envía solo las que faltan y comprueba el total de bytes completado.",
+    "body16": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Usa el exportador específico de originales para guardar sus bytes. El servicio de publicación {keep00016} genera copias para galerías con ajustes de salida propios. {keep00032}Abrir captura a tamaño completo{keep00033}.{keep00034}{keep00035}",
+    "body18": "## Resultado esperado",
+    "body20": "Cada archivo de origen completado aparece en la ruta de dosya que reproduce su estructura, con el nombre original y el tamaño exacto en bytes. Los archivos asociados opcionales quedan a su lado. Las exportaciones repetidas omiten duplicados confirmados; Lightroom deja los archivos locales donde estaban.",
+    "body22": "## Recupera subidas interrumpidas o con errores",
+    "body24": "- **Connect your dosya account in File > Plug-in Manager.** Vuelve a conectar, elige el mismo espacio de trabajo y repite la exportación.\n- **Could not read the local file (_name_). Check that it exists and that its drive is connected.** Vuelve a montar la unidad de origen o recupera el acceso al archivo. El complemento no envía un sustituto vacío ni parcial.\n- Si el espacio de trabajo está lleno, se detiene el lote. Libera espacio o aumenta la asignación de almacenamiento y exporta de nuevo la selección. Los archivos completados pueden omitirse por nombre y tamaño.\n- Tras cinco reintentos por subida con fallo de red, tres fotos afectadas consecutivas producen **dosya could not be reached for 3 photos in a row, so the rest were not attempted. Check your connection, then export again.** La siguiente exportación puede reanudar una sesión válida de archivo grande.\n- Una colisión de nombre con un archivo oculto muestra {keep00017} Pide a un administrador del espacio de trabajo que resuelva ese archivo; el servicio para archivar originales no añade un sufijo.\n- Cerrar Lightroom detiene las subidas en curso. Reabre el catálogo y repite **Export**. Los originales locales no cambian; los duplicados completados pueden omitirse y las partes multiparte pendientes pueden reanudarse.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Configura la publicación de Lightroom]({keep00036})\n- [Reanuda una subida interrumpida]({keep00037})\n"
+  },
+  "terms": [
+    {
+      "en": "archive (originals)",
+      "es": "archivar",
+      "pos": "verb",
+      "where": "Lightroom original-file archival upload, not compressed-file archive noun",
+      "rejected": []
+    },
+    {
+      "en": "sidecar",
+      "es": "archivo asociado",
+      "pos": "noun m",
+      "where": "Lightroom XMP metadata file stored beside an original; not embedded metadata",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "title": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "summary": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "verification": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "keyword0": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "keyword1": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "keyword2": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "alt7": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "alt8": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body0": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body6": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body8": {
+      "term": "end-to-end test coverage is pruebas de extremo a extremo, not finalizing a support chat."
+    },
+    "body12": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body14": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body16": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body20": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    },
+    "body24": {
+      "term": "archive here is archiving original bytes, not a compressed-file archive/archivo comprimido; source means original local file or code-review provenance as context requires."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Sichere Protokolle für rclone-Aufträge schreiben",
+    "summary": "Erfassen Sie rclone-Zeiten, Anzahlen, Rückgabecode und Fehler. Halten Sie API-Schlüssel, Konfigurationsgeheimnisse und vertrauliche Dateipfade aus geteilten Protokollen heraus.",
+    "verification": "Am 2026-10-14 lokal anhand der veröffentlichten Implementierung geprüft: `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. Die rclone-Produktionsansicht wird weiterhin über `{keep00004}` und die zugehörigen API-Handler bereitgestellt. Beschreibt kein unveröffentlichtes Verhalten.",
+    "keyword0": "Sichere rclone-Auftragsprotokolle schreiben",
+    "keyword1": "rclone-Automation im Detail",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: Grenzen des eigenen API-Schlüssels für Workspace, Ordner und Protokoll prüfen. Harmloses lsf mit endlichen Zeitgrenzen ausführen und rclone-Version sowie Rückgabecode notieren. API-Schlüssel, signierte URLs und vertrauliche Pfade schwärzen, Zeitangaben und Fehler erhalten. Das fertige Protokoll nach Anmeldegeheimnissen durchsuchen und nützliche Anzahlen sowie Status behalten.",
+    "alt8": "Referenz: Sichere Protokolle für rclone-Aufträge. dosya-rclone-Übersicht.",
+    "body0": "Die veröffentlichte dosya-rclone-Seite richtet einen nativen {keep00005}-Remote mit API-Schlüssel, Workspace-ID und {keep00006} ein. Ein nützliches Auftragsprotokoll hält Ereignisse fest, ohne Zugangsdaten oder die ganze Konfiguration in Tickets, Chats oder CI-Ausgaben zu kopieren.",
+    "body2": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}Diese rclone-Übersicht führt von der Prüfung der API-Schlüsselgrenzen für Workspace, Ordner und Protokoll über harmloses lsf mit endlichen Zeitgrenzen und erfasster Version samt Rückgabecode zum Schwärzen von API-Schlüsseln, signierten URLs und vertraulichen Pfaden. Zeitangaben und Fehlertext bleiben erhalten. Zum Schluss wird das Protokoll nach Anmeldegeheimnissen durchsucht. Nützliche Anzahlen und Status bleiben bestehen. {keep00028}Screenshot in voller Größe öffnen{keep00029}.{keep00030}{keep00031}",
+    "body4": "## Vor dem Start",
+    "body6": "Nutzen Sie einen eigenen API-Schlüssel, dessen Berechtigung, Workspace, Ordner, Protokoll, IP-Bereich, aktive Zeiten und Gültigkeit zu dieser Automation passen. Das Webformular zeigt das Geheimnis einmal. Die veröffentlichte rclone-Konfiguration speichert es als {keep00007}. Behandeln Sie API-Schlüssel und Konfigurationsdatei als Geheimnisse.",
+    "body8": "Der kurze Produktionsprüflauf des Repositorys gibt einen geprüften Fehlerrahmen vor: Verbindungszeitgrenze {keep00008}, Aktionszeitgrenze {keep00009}, eine Wiederholung auf hoher Ebene, zwei auf niedriger Ebene und eine harte Prozessgrenze von {keep00010}. Das begrenzt Fehlerläufe ohne Aufsicht und liefert einen erfassbaren Rückgabecode.",
+    "body10": "## Schritte",
+    "body12": "1. Öffnen Sie {keep00043}. Erstellen oder bestimmen Sie den beschränkten API-Schlüssel für diesen Auftrag. Prüfen Sie Workspace- und Ordnerzugriff vor dem Start.\n2. Behalten Sie Zugangsdaten in der geschützten rclone-Konfiguration aus {keep00011}. Kopieren Sie weder {keep00012} noch S3-Geheimnis oder Konfigurationsinhalt in Befehlszeile oder Protokollkopf.\n3. Führen Sie mit der Auftragskonfiguration und den kurzen Fehlerzeitgrenzen ein harmloses {keep00013} aus. Notieren Sie UTC-Startzeit, rclone-Version, Befehlsverb und Rückgabecode.\n4. Setzen Sie {keep00014} vor Dateiargumente, damit ein gültiger Name wie {keep00015} nicht als Flag gilt. Protokollieren Sie geschwärzte Quell-/Zielbezeichnungen statt vertraulicher Vollpfade.\n5. Erfassen Sie für die Diagnose nötige stdout-/stderr-Ausgaben. Ersetzen Sie API-Schlüssel, Bearer-Zeichenfolgen, signierte URLs, Passwörter, Tokens und vertrauliche Namen, bevor das Protokoll seinen beschränkten Speicherort verlässt.\n6. Prüfen Sie Dauer, übertragene oder geprüfte Anzahlen, abschließenden Rückgabecode und ersten behebbaren Fehler. Eine Suche nach {keep00016}, {keep00017} und {keep00018} muss leer bleiben.",
+    "body14": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Referenz zu „Sichere Protokolle für rclone-Aufträge schreiben“: dosya-Übersichtsseite zu rclone. {keep00037}Screenshot in voller Größe öffnen{keep00038}.{keep00039}{keep00040}",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Das Protokoll nennt Zeit, sicheren Befehlsmodus, versuchte Aktion und Erfolgs- oder Fehlergrund des rclone-Auftrags. Zeit- und Zahlenangaben reichen aus, um den Fehler nachzustellen. Anmeldematerial und geschützte Namen fehlen im Dokument.",
+    "body20": "Endet rclone nie, setzen Sie vor einem weiteren erfassten Durchlauf begrenzte Wiederholungen und Zeitgrenzen. Fehlt laut Protokoll die Konfiguration, nutzen Sie {keep00019} und prüfen Sie Berechtigungen. Die streng abgeschottete Snap-Version kann unter Umständen keine versteckten oder temporären Pfade lesen.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [rclone mit dosya nutzen]({keep00041})\n- [Einen rclone-Synchronisierungsprobelauf ausführen]({keep00042})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body8": {
+      "term": "This describes the existing repository smoke-runner failure envelope. It does not claim a new production run or prescribe unbounded high/low-level retries."
+    },
+    "body12": {
+      "term": "Token here is authenticated secret material in logs, not specifically the rclone authorize Token. Redaction is required before sharing, not a claim that the raw diagnostic source is already clean."
+    },
+    "summary": {
+      "term": "Shared logs means logs passed to others, not the dosya Freigaben tab or shared-drive UI."
+    },
+    "alt7": {
+      "term": " Map is an instructional diagram, not a geographic Karte; the instructions are written directly in German."
+    },
+    "body2": {
+      "term": " Map is an instructional diagram, not a geographic Karte; the instructions are written directly in German."
+    },
+    "body6": {
+      "term": " Match means comparing account identity, paths or content, not a search Treffer."
+    },
+    "body18": {
+      "term": " This is a technical cause or failure, not a support-chat Anliegen."
+    }
+  }
+}

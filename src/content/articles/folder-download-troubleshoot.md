@@ -2,14 +2,14 @@
 {
   "articleId": "hc-folder-download-troubleshoot",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Troubleshoot a folder archive download",
   "summary": "Use the archive tab and exact refusal text to separate empty, locked, oversized, permission, selection-size, and other browser transfer failures.",
   "category": "uploading",
   "articleSlug": "folder-download-troubleshoot",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-15; production behavior was not exercised for this revision. Verified against: apps/web/src/pages/files.tsx; apps/web/src/lib/archive-download.ts; apps/api/src/pages/api/files/download-archive.ts; apps/api/src/lib/archive-entries.ts.",
+  "verification": "Source-reviewed locally on 2026-10-15; production behavior was not exercised for this revision. Verified against: apps/web/src/pages/files.tsx; apps/web/src/lib/archive-download.ts; apps/api/src/pages/api/files/download-archive.ts; apps/api/src/lib/archive-entries.ts. Narrow source check on 2026-10-23: Verified apps/api/src/pages/api/files/download-archive.ts, apps/api/src/lib/archive-entries.ts and apps/api/src/lib/workspace-do/repo/gates.ts: ZIP honours personal ancestor-folder grants but always excludes a file with its own view_only/full_lock mode; a file preview unlock does not alter that saved mode. Original full-article review date retained; no production download.",
   "related": [
     "hc-download-files",
     "hc-slow-transfer"
@@ -22,7 +22,6 @@
   ]
 }
 ---
-
 A folder download uses **Download** on the folder row or **Download ZIP** on a selection and streams `dosya-download.zip` directly to the browser. The server does not create a background archive job, so the new tab, browser download list, and exact API refusal are the evidence to diagnose.
 
 One folder remains one archive request regardless of how many descendants it contains. The server then applies the 10,000-entry and 5 GiB caps to the files it can include. Hidden files and content blocked by file or ancestor-folder locks are omitted; when everything is blocked, the neutral response can be **No items found**.
@@ -33,7 +32,7 @@ One folder remains one archive request regardless of how many descendants it con
 
 1. Reopen **Files**, locate the folder, and verify that your role exposes its **Download** action; an absent action points to the download permission rather than archive size.
 2. Start the folder download once and keep the new tab visible. Record the full response instead of repeatedly clicking while a stream may already be starting.
-3. For **This folder is empty - there's nothing to download**, add a file or select a populated folder; for **No items found**, verify current visibility and unlock eligible content first.
+3. For **This folder is empty - there's nothing to download**, add a file or select a populated folder. For **No items found**, verify visibility and unlock any eligible password-protected ancestor folders. A file’s own **Password** or **View only** mode still excludes it from ZIP after a preview unlock; only a deliberate lock removal by a permitted manager changes that.
 4. For **Too many files to archive at once (max 10000)**, split the tree below the problem folder and download smaller child folders.
 5. For **Archive too large (max 5 GiB)**, divide by total source bytes; deleting local browser copies does not reduce the server-side archive size.
 6. Confirm the replacement `dosya-download.zip` finishes, then inspect its paths and names because partially blocked trees can legitimately omit files you cannot download.

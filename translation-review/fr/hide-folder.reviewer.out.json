@@ -1,0 +1,48 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Masquer un dossier pour des rôles choisis",
+    "summary": "Masquez un dossier pour tous, certains utilisateurs ou rôles ; comprenez la visibilité héritée, les droits, les limites de cibles et la récupération.",
+    "verification": "Vérification du code local le 2026-10-14 avec apps/web/src/components/hide-modal.tsx, apps/api/src/pages/api/folders/[id]/hide.ts, apps/api/src/lib/hidden/decide.ts et apps/api/src/lib/hidden/rest-gate.ts. Le comportement en production n’a pas été testé ; cette révision attend sa publication.",
+    "keyword0": "masquer un dossier",
+    "keyword1": "protection des fichiers et dossiers",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Schéma clair en quatre étapes : masquer le dossier, choisir un rôle, vérifier avec un membre et actualiser.",
+    "alt8": "Dialogue de verrou dosya : Déverrouillé, Lecture seule et Mot de passe, distincts du masquage.",
+    "body0": "Le masquage change qui peut découvrir le dossier et ses descendants. Il est distinct du verrouillage : aucun mot de passe n’est créé et le dossier reste utilisable par les lecteurs auxquels il n’est pas masqué.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/hide-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/hide-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/hide-folder-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/hide-folder-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/hide-folder-workflow-map-2026-10-14.webp\" alt=\"Schéma clair en quatre étapes : masquer le dossier, choisir un rôle, vérifier avec un membre et actualiser.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Le schéma du processus montre l’action de masquage du dossier, le choix de rôle, le test d’un membre autorisé et la réouverture après modification. <a class=\"workflow-map-full\" href=\"/screenshots/hide-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/hide-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/hide-folder-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "**Modes disponibles**",
+    "body6": "Le dialogue **Hide folder** propose **Visible**, **Masqué pour tout le monde**, **Masqué pour des utilisateurs spécifiques** et **Masqué pour des rôles spécifiques**. Les modes ciblés acceptent au plus 200 utilisateurs ou rôles. Le choix de votre propre utilisateur ou rôle est désactivé pour ne pas masquer volontairement le dossier à votre identité actuelle. Le droit **Masquer des fichiers et dossiers** est requis ; sinon, l’API renvoie **You don't have permission to hide folders**.",
+    "body8": "## Étapes",
+    "body10": "1. Dans **Fichiers**, vérifiez le chemin exact et listez les personnes ou rôles qui doivent perdre la visibilité. Les descendants héritent de la règle.\n2. Ouvrez le menu du dossier et choisissez le masquage. Sélectionnez le mode le plus restreint répondant au besoin.\n3. Pour un mode ciblé, choisissez au moins un utilisateur ou rôle. Si la sélection est vide, le formulaire affiche **Sélectionnez au moins un utilisateur.** ou **Sélectionnez au moins un rôle.** ; l’API peut renvoyer **You must select at least one user** ou **You must select at least one role**.\n4. Choisissez **Valider**. La notification actuelle utilise **Fichier masqué** et **Ce fichier est désormais masqué.**, même pour un dossier.\n5. Connectez-vous comme membre concerné, puis comme membre non concerné. Actualisez **Fichiers**, la recherche, la carte et la navigation directe pour vérifier les deux résultats.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/file-lock-modes-2026-10-12.webp\"><img src=\"/screenshots/file-lock-modes-2026-10-12.webp\" alt=\"Dialogue de verrou dosya : Déverrouillé, Lecture seule et Mot de passe, distincts du masquage.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Le dialogue de verrou illustré est un contrôle distinct : le masquage change la découverte ; ces choix de verrou régissent l’utilisation du contenu accessible. <a href=\"/screenshots/file-lock-modes-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body14": "**Visibilité et récupération**",
+    "body16": "Les membres concernés peuvent recevoir **Folder not found** sans explication, pour ne pas révéler le nom du dossier masqué. Les personnes ayant le droit privilégié sur les éléments masqués voient toujours le contenu protégé. Les modes de verrouillage, les racines attribuées et les rôles d’espace restent applicables indépendamment pour ceux qui le voient.",
+    "body18": "Le masquage est réversible. Un gestionnaire autorisé peut rouvrir le dialogue, choisir **Visible**, appliquer et demander au membre d’actualiser. L’action ne met rien à la corbeille et n’efface aucun octet, mais une règle trop large peut retirer immédiatement toute une arborescence des listes et de la navigation des membres visés.",
+    "body20": "## Résultat attendu",
+    "body22": "Le dossier et ses descendants disparaissent uniquement pour le public choisi, restent visibles pour les lecteurs autorisés et réapparaissent après choix de Visible et actualisation des clients.",
+    "body24": "## Guides associés",
+    "body26": "- [Verrouiller et masquer les fichiers](/files/lock-and-hide)\n- [Règles de l’espace de travail](/workspaces/policies)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "date": "Date de provenance exacte.",
+      "term": "Source-reviewed désigne le code vérifié, pas une source d’importation distante."
+    },
+    "body6": {
+      "catalog": "Hide folder est absent du catalogue web et reste anglais conformément au skill. Hide files est le droit hide_files, libellé actuel common.label.hideFilesFolders."
+    },
+    "body10": {
+      "term": "Matches signifie mode correspondant au besoin, pas une occurrence de l’éditeur.",
+      "literal": "Deux refus API non catalogués restent anglais."
+    },
+    "body16": {
+      "literal": "Folder not found est un refus API non catalogué conservé anglais."
+    },
+    "body18": {
+      "term": "Bytes désigne le contenu en octets, sans unité abrégée."
+    }
+  }
+}

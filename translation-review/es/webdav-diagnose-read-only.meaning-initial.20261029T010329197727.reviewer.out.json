@@ -1,0 +1,38 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Diagnostica un montaje WebDAV de solo lectura",
+    "summary": "Descubre por qué tu montaje WebDAV de dosya es de solo lectura. Revisa el ámbito de la clave de API, tu rol, las vistas inteligentes, la carpeta de referencia y los bloqueos.",
+    "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/webdav.tsx, apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/views.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/mkcol.ts, apps/api/src/lib/webdav/methods/move.ts y apps/api/src/lib/webdav/methods/get.ts. No se intentaron escrituras en producción.",
+    "keyword0": "webdav diagnosticar solo lectura",
+    "keyword1": "fiabilidad de conexión WebDAV",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro fases: registra la acción WebDAV rechazada, compara el ámbito y la operación, prueba bajo All o la rama de referencia y revisa los bloqueos del producto.",
+    "alt8": "Página de WebDAV de dosya: tras conectar el montaje, la fase de exploración indica abrir, editar y guardar archivos.",
+    "body0": "Un montaje puede listar archivos y rechazar cambios por motivos independientes. La clave de API puede ser **Solo lectura**; el rol del espacio de trabajo carecer de permisos de subida, creación, cambio de nombre, movimiento o borrado; el destino ser una vista de solo lectura; o un archivo, carpeta superior, Vault o copia de seguridad de WordPress estar bloqueados.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14.webp\" alt=\"Cuatro fases: registra la acción WebDAV rechazada, compara el ámbito y la operación, prueba bajo All o la rama de referencia y revisa los bloqueos del producto.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Cuatro fases: registra la acción WebDAV rechazada, compara el ámbito y la operación, prueba bajo All o la rama de referencia y revisa los bloqueos del producto. <a class=\"workflow-map-full\" href=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-diagnose-read-only-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "En un montaje sin carpeta de referencia, **All** es el árbol real editable. **Documents**, **Videos**, **Images**, **Shared** y **Deleted** son vistas planas de solo lectura, aunque puedas cambiar el mismo archivo por **All**. Un montaje limitado a una carpeta no reserva vistas inteligentes: una carpeta real llamada Documents es normal.",
+    "body6": "## Pasos",
+    "body8": "1. Reproduce una operación inocua con una carpeta vacía de nombre único o un archivo pequeño y registra el estado HTTP o el texto del cliente. Anota si falló listar, descargar, subir, crear carpeta, renombrar, mover o borrar.\n2. En **Perfil → Claves API**, revisa **Permiso** de la credencial. **Solo lectura** no permite PUT, MKCOL, MOVE, DELETE ni LOCK; **Solo subidas** permite subir, pero no descargar; MOVE/renombrar y DELETE exigen **Acceso completo**.\n3. Confirma WebDAV, el acceso al espacio de trabajo o carpeta de referencia y las condiciones de IP, horario, uso, tamaño y concurrencia de la clave. Confirma después que el rol permite WebDAV y la acción exacta.\n4. Si la ruta empieza por una vista inteligente, repite en **All**, en la carpeta real del archivo. Leer desde **Documents** o **Shared** no prueba que la vista admita escrituras.\n5. Revisa bloqueos del destino y su carpeta superior. dosya devuelve 423 para archivos bloqueados, antecesores sellados, copias de seguridad protegidas o destinos que no admiten contenido nuevo. Desbloquea con el proceso del producto correspondiente, no con un token LOCK WebDAV.\n6. Corrige la causa y reintenta una vez. Actualiza el cliente y Archivos de dosya. Borra la prueba solo tras confirmar que la creación o subida se guardó.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-webdav-overview-2026-10-13.webp\" alt=\"Página de WebDAV de dosya: tras conectar el montaje, la fase de exploración indica abrir, editar y guardar archivos.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Página de WebDAV de dosya: tras conectar el montaje, la fase de exploración indica abrir, editar y guardar archivos. <a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body12": "Los mensajes exactos habituales son **API key scope 'read' cannot upload files**, **Upload not allowed**, **Folder creation not allowed**, **API key scope must be 'full' to move/rename**, **Delete not allowed**, **This is a read-only smart view** y **This role is not permitted to use WebDAV**. Un 412 es una precondición por cambio de estado, no acceso de solo lectura. Un 429 es un límite de uso o solicitudes: respeta `Retry-After`.",
+    "body14": "Ampliar el ámbito de la clave no evita un rol restrictivo ni un bloqueo de contenido del espacio de trabajo. Usa una clave dedicada solo con las operaciones necesarias para el cliente.",
+    "body16": "## Resultado esperado",
+    "body18": "Identificas la clave, el rol, la ruta, la condición o el bloqueo exactos del rechazo. Tras corregirlo con autorización, una escritura de prueba funciona en **All** o la rama de referencia y aparece en Archivos de dosya. De lo contrario, el montaje sigue siendo de solo lectura a propósito.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Conecta por WebDAV](/integrations/webdav)\n- [Resuelve bloqueos y errores de permisos WebDAV](/integrations/webdav-lock-permission-errors)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "source means local code provenance, not remote-import source."
+    },
+    "alt7": {
+      "term": "matching means align key scope with operation, not search-hit coincidencia."
+    },
+    "body2": {
+      "term": "matching means align key scope with operation, not search-hit coincidencia."
+    }
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-version-restore-test",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Restore an earlier version with a safety check",
-  "summary": "Restore older bytes as a new append-only version, check permissions and locks, verify the new Latest row, and keep the complete history recoverable.",
+  "summary": "Restore older bytes as a new append-only version, check permissions and locks, verify Latest, and preserve needed work within retention limits.",
   "category": "files",
   "articleSlug": "version-restore-test",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Reviewed against apps/web/src/components/file-viewer.tsx, apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/versions.ts, and apps/api/src/pages/api/files/[id]/versions/restore.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication.",
+  "verification": "Reviewed against apps/web/src/components/file-viewer.tsx, apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/versions.ts, and apps/api/src/pages/api/files/[id]/versions/restore.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified append-only restoration in apps/api/src/pages/api/files/[id]/versions/restore.ts and ongoing age/count pruning in apps/api/src/pages/api/internal/files/trim-versions.ts; qualified recovery promises by actual retention. Original full-article review date retained; no production action.",
   "related": [
     "hc-version-history",
     "hc-file-details"
@@ -29,10 +29,10 @@ Restore does not rewind or erase history. Dosya verifies the old object still ex
 ## Steps
 
 1. Open **Versions** and preview the candidate revision. Record its number, size, time, and content before making it current.
-2. Preserve any work that exists only in the present Latest version. It remains in history, but active viewers will switch after restore.
+2. Preserve needed work from the present Latest version before restoring. A successful restore changes current content; earlier bytes remain recoverable only while retained under the plan’s age window and workspace version-count cap.
 3. Check eligibility: you need `upload_files`; the file cannot have any own lock mode, be hidden from you, sit outside your folder scope, or belong to a locked WordPress backup.
 4. Choose **Restore** on the older row. The button is disabled while that request runs, and the UI reports **Restored — Restored to vN.** when successful.
-5. Wait for the Versions list to reload. The restored bytes appear in a newly numbered top row marked **Latest**; the source row and former latest row remain below it.
+5. Wait for the Versions list to reload. The restored bytes appear in a newly numbered top row marked **Latest**. Check that any older rows you still need remain available; retention and version-count limits continue to apply.
 6. Reopen or refresh the preview and test the file. Compare its size and content with the source revision, then keep or restore forward again if the validation fails.
 
 <figure class="help-screenshot"><a href="/screenshots/file-versions-2026-10-10.webp"><img src="/screenshots/file-versions-2026-10-10.webp" alt="Versions inspector with Restore controls on v2 and v1 beneath a v3 Latest row." width="400" height="560" loading="lazy" decoding="async" /></a><figcaption>An older row’s Restore control creates another top version; it does not relabel that old row as Latest in place. <a href="/screenshots/file-versions-2026-10-10.webp">Open full-size screenshot</a>.</figcaption></figure>
@@ -41,7 +41,7 @@ Restore does not rewind or erase history. Dosya verifies the old object still ex
 
 ## Expected result
 
-A new highest version number becomes Latest and serves the chosen older bytes. Every prior row remains available, making the restore reversible through another append-only restore.
+A new highest version number becomes Latest and serves the chosen older bytes. Restore creates a new row rather than rewinding history; returning to a prior version is possible only while that version is still retained.
 
 ## Related guides
 

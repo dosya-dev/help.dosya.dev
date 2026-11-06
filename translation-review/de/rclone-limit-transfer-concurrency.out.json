@@ -1,0 +1,42 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Die Parallelität von rclone-Übertragungen begrenzen",
+    "summary": "Begrenzen Sie parallele rclone-Dateiübertragungen und Download-Streams. Testen Sie eine kontrollierte WebDAV-Kopie und bestimmen Sie anhand von Retry-After eine stabile Parallelität.",
+    "verification": "Am 2026-10-14 lokal anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003} im Quellcode geprüft. Kein Lasttest erreichte die Produktion.",
+    "keyword0": "rclone Übertragungsparallelität begrenzen",
+    "keyword1": "rclone-Automation im Detail",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: Richtung im Probelauf prüfen, Dateiübertragungen und Prüfprozesse begrenzen, mehrere Streams je Datei abschalten und Retry-After festhalten.",
+    "alt8": "Referenz zu „Die Parallelität von rclone-Übertragungen begrenzen“: dosya-Übersichtsseite zu rclone.",
+    "body0": "rclone überträgt normalerweise vier Dateien parallel. Große Remote-Downloads über 256 MiB können zusätzlich vier Datenströme für Teilbereiche einer Datei öffnen. {keep00004} allein garantiert daher keinen einzelnen aktiven dosya-Download.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Vier Schritte: Richtung im Probelauf prüfen, Dateiübertragungen und Prüfprozesse begrenzen, mehrere Streams je Datei abschalten und Retry-After festhalten. {keep00020}Screenshot in voller Größe öffnen{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Schritte",
+    "body6": "1. Beginnen Sie mit einem nicht vertraulichen Ordner. Notieren Sie Befehl, rclone-Version, Richtung sowie die Übertragungsgrenzen des API-Schlüssels oder der Rolle.\n2. Prüfen Sie dieselben Pfade vorab mit einem Probelauf per {keep00005}. Eine andere Parallelität korrigiert weder eine vertauschte Quelle noch ein vertauschtes Ziel.\n3. Beginnen Sie für Uploads oder normale Kopien mit {keep00006}. Erhöhen Sie nach einem erfolgreich gemessenen Durchlauf jeweils nur einen Wert.\n4. Ergänzen Sie bei dosya-Downloads ins lokale Ziel {keep00007}, wenn pro Datei nur ein Datenstrom laufen soll: {keep00008}.\n5. Achten Sie auf HTTP {keep00009} und sichern Sie dessen {keep00010}. Weniger Parallelität umgeht weder tägliche Egress-, Speicher-, Anfrageraten- noch Größenobergrenzen je Datei.\n6. Sichern Sie Dauer, abschließende Fehler und Rückgabecode. Verwenden Sie die niedrigsten Werte, mit denen der Auftrag fristgerecht und ohne wiederholte Drosselung endet.",
+    "body8": "Jede WebDAV-GET-Anfrage mit Datenübertragung, auch eine Bereichsanfrage, belegt einen eigenen Platz im Parallelitätslimit. Protokollverkehr unterliegt keinen tarifbedingten Anfrage-/Parallelitätsobergrenzen. Ausdrückliche Schlüssel- und Rollenlimits gelten weiter. Uploads unterliegen weiterhin Speicher- und Dateirichtlinien.",
+    "body10": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Referenz zu „Die Parallelität von rclone-Übertragungen begrenzen“: dosya-Übersichtsseite zu rclone. {keep00029}Screenshot in voller Größe öffnen{keep00030}.{keep00031}{keep00032}",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Die kontrollierte Übertragung endet ohne ungeklärte {keep00011}, Zeitüberschreitungen oder Ablehnung wegen belegter Übertragungsplätze. Die notierten Flags begrenzen parallele Dateien und bei Downloads Streams innerhalb großer Dateien.",
+    "body16": "Warten Sie eine vom Server genannte Wiederholungsfrist ab, statt überlappende Durchläufe zu starten. Gelingt eine Probe mit wenig Parallelität und scheitert sie bei höherem Wert, kehren Sie zum letzten stabilen Wert zurück. Fügen Sie keine unbegrenzten Wiederholungen hinzu.",
+    "body18": "## Weitere Anleitungen",
+    "body20": "- [rclone mit dosya nutzen]({keep00033})\n- [Einen rclone-Synchronisierungsprobelauf ausführen]({keep00034})\n"
+  },
+  "terms": [
+    {
+      "en": "dry run (rclone)",
+      "de": "Probelauf",
+      "pos": "noun m",
+      "where": "Help: rclone preview with --dry-run and no permanent transfer or deletion; not a completed live run or a native app workflow.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body8": {
+      "term": "A streaming GET including each range occupies its own concurrency slot. Protocol exemption from plan ceilings does not remove explicit key/role policy limits."
+    },
+    "body6": {
+      "term": "Settings are numeric CLI concurrency values for this run, not the app Einstellungen page."
+    }
+  }
+}

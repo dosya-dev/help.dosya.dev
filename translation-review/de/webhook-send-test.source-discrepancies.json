@@ -1,0 +1,63 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Retry advice does not qualify the disabled-endpoint case.",
+  "entries": [
+    {
+      "articles": [
+        "webhook-send-test",
+        "webhook-redeliver-event"
+      ],
+      "keys": [
+        "webhook-send-test:body6",
+        "webhook-send-test:body8",
+        "webhook-redeliver-event:body18"
+      ],
+      "sourceClaim": "Tests can run while the endpoint is disabled, and a Pending row should follow Next retry/the normal retry schedule rather than repeated tests.",
+      "currentImplementation": "The test and manual-redelivery routes immediately invoke deliverOne without an active check. The retry sweeper selects pending due deliveries only when e.active = 1. A disabled endpoint can therefore receive its immediate controlled attempt, then remain pending past next_attempt_at without an automatic retry. The reenable guide correctly uses one disabled-endpoint test and does not itself promise automatic retry while disabled. Auto-disabled endpoints can also have pending rows made terminal by the later health pass, depending on disabled_at and health_notified; they are not guaranteed to remain pending or later retry.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/webhooks/[id]/test.ts",
+          "symbol": "enqueue then deliverOne with no active condition"
+        },
+        {
+          "file": "apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts",
+          "symbol": "manual delivery creation and immediate deliverOne"
+        },
+        {
+          "file": "apps/api/src/pages/api/internal/webhooks/retry.ts",
+          "symbol": "due-delivery query requires e.active = 1"
+        },
+        {
+          "file": "apps/api/src/lib/webhooks/health.ts",
+          "symbol": "UNHEALTHY_ENDPOINTS_SQL, DROP_QUEUE_SQL and health-notification gating"
+        }
+      ]
+    },
+    {
+      "articles": [
+        "webhook-reenable-endpoint"
+      ],
+      "keys": [
+        "body14"
+      ],
+      "sourceClaim": "Only explicitly redelivered historical events run again after activation.",
+      "currentImplementation": "PATCH activation does not replay terminal failed rows, but the retry sweeper can resume older pending rows once e.active = 1. Pending rows may still exist before the separate health pass makes an auto-disabled queue terminal. The expected-result sentence must distinguish pending rows from terminal failed history.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/webhooks/[id]/index.ts",
+          "symbol": "PATCH active flag and consecutive-failure reset, no delivery-row mutation"
+        },
+        {
+          "file": "apps/api/src/pages/api/internal/webhooks/retry.ts",
+          "symbol": "pending/next_attempt_at/e.active selection"
+        },
+        {
+          "file": "apps/api/src/lib/webhooks/health.ts",
+          "symbol": "later DROP_QUEUE_SQL for auto-disabled endpoints"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and locales to qualify retry guidance by active endpoint state, or change the intended test/redelivery retry behavior. Retain the same English meaning in unpublished German drafts. No source/API behavior changed."
+}

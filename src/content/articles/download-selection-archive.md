@@ -2,14 +2,14 @@
 {
   "articleId": "hc-download-selection-archive",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Download selected files as ZIP archives",
   "summary": "Use Download ZIP for a mixed file selection, understand when Dosya creates multiple archives, and recover from size, count or permission errors.",
   "category": "uploading",
   "articleSlug": "download-selection-archive",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified selection controls, chunking, messages and streamed archive behavior in apps/web/src/pages/files.tsx, apps/web/src/lib/archive-download.ts and apps/api/src/pages/api/files/download-archive.ts. Local repository evidence only; no production request was made.",
+  "verification": "Verified selection controls, chunking, messages and streamed archive behavior in apps/web/src/pages/files.tsx, apps/web/src/lib/archive-download.ts and apps/api/src/pages/api/files/download-archive.ts. Local repository evidence only; no production request was made. Narrow source check on 2026-10-23: Verified apps/api/src/pages/api/files/download-archive.ts, apps/api/src/lib/archive-entries.ts and apps/api/src/lib/workspace-do/repo/gates.ts: ZIP honours personal ancestor-folder grants but always excludes a file with its own view_only/full_lock mode; a file preview unlock does not alter that saved mode. Original full-article review date retained; no production download.",
   "related": [
     "hc-download-files",
     "hc-verify-downloaded-archive"
@@ -24,7 +24,7 @@
 ---
 Use **Download ZIP** when you want one local download for several selected files or folders. Dosya streams each archive to the browser instead of building the entire ZIP in the page's memory.
 
-The control appears only when your workspace role has **download_files** permission. Locked and hidden content is protected during archive creation: a file or subtree you cannot download is omitted without revealing its name. Unlock permitted content before selecting it if it must be included.
+The control appears only when your workspace role has **download_files** permission. Locked and hidden content is protected during archive creation: a file or subtree you cannot download is omitted without revealing its name. Unlock permitted password-protected ancestor folders before selecting their eligible contents. A file’s own **Password** or **View only** mode remains excluded even after a personal preview unlock; a permitted manager must deliberately remove that file lock if ZIP inclusion is intended.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/download-selection-archive-workflow-map-2026-10-14.webp" data-light-href="/screenshots/download-selection-archive-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/download-selection-archive-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/download-selection-archive-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/download-selection-archive-workflow-map-2026-10-14.webp" alt="Selected Dosya files leading to Download ZIP, browser archive preparation and a check of every expected entry." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Select the intended rows, start Download ZIP, and inspect the resulting archive before sharing or deleting the cloud copies. <a class="workflow-map-full" href="/screenshots/download-selection-archive-workflow-map-2026-10-14.webp" data-light-href="/screenshots/download-selection-archive-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/download-selection-archive-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 

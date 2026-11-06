@@ -1,0 +1,52 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "File-request reminder guides predate current bulk feedback and reminder refusals.",
+  "affectedArticles": [
+    {
+      "article": "request-recipients",
+      "keys": [
+        "body28"
+      ]
+    },
+    {
+      "article": "request-resend-invitation",
+      "keys": [
+        "body6"
+      ]
+    },
+    {
+      "article": "request-resend-invite",
+      "keys": [
+        "body12"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "sourceClaim": "The web bulk toast reports the number attempted and may display Invites resent.",
+      "currentImplementation": "resendAll increments sent only after an awaited API call succeeds; the toast uses Reminders sent and reports sent of pending total. No reminders sent appears when all fail. API success still does not establish provider acceptance or inbox delivery.",
+      "evidence": [
+        {
+          "file": "apps/web/src/pages/file-requests.tsx",
+          "symbol": "resendAll, sent++ after API success and file-requests.feedback.remindersSent"
+        },
+        {
+          "file": "apps/web/src/i18n/messages/en.json",
+          "symbol": "file-requests.feedback.remindersSent and sentToSentOfPendingcountPluralOneRecipientOther"
+        }
+      ]
+    },
+    {
+      "sourceClaim": "The guides do not cover current per-recipient reminder refusals.",
+      "currentImplementation": "The resend handler refuses already-uploaded recipients, recent reminders with Retry-After and daily sender/recipient limits before mail or sent_at changes. Include these recovery branches when updating the source.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/file-requests/[id]/resend.ts",
+          "symbol": "uploaded_at guard, reminderCooldownRemaining and mayMailFileRequestRecipient before email"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locales with current feedback and refusal branches. Preserve distinction between successful API response, provider acceptance and inbox delivery. German drafts remain faithful and unpublished."
+}

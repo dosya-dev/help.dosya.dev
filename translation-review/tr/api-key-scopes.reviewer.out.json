@@ -1,0 +1,66 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "API anahtarı için okuma, yükleme veya tam erişim izni seçin",
+    "summary": "İstemcinin işlemine göre Salt okunur, Yalnızca yükleme veya Tam erişim seçin. İzinli isteğin çalıştığını ve kapsam dışı isteğin reddedildiğini doğrulayın.",
+    "verification": "2026-10-15 tarihinde apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts ve apps/api/src/middleware.ts üzerinden yerel inceleme yapıldı. Üretim durumu: yenilenen izin örnekleri canlı hizmette henüz doğrulanmadı.",
+    "keyword0": "API anahtarı izin kapsamı",
+    "keyword1": "okuma anahtarı",
+    "keyword2": "yükleme anahtarı",
+    "keyword3": "tam erişim",
+    "keyword4": "en az izin",
+    "keyword5": "bulut depolama",
+    "alt9": "Dört panelde Salt okunur, Yalnızca yükleme ve Tam erişim karşılaştırılır. İstemci yöntemleri bir sınıfa eşlenir. İzinli istek sınanır, kapsam dışı işlemin reddedildiği doğrulanır.",
+    "alt10": "En az izinli erişim için okuma, yükleme ve tam erişim seçeneklerini gösteren dosya.dev API anahtarı adımı.",
+    "body0": "dosya.dev izinleri kademeli değildir. Ayrı işlem sınıflarıdır. **Yalnızca yükleme** okuma izni içermez. Protokolü etkinleştirmek eksik işlem iznini vermez.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" alt=\"Dört panelde Salt okunur, Yalnızca yükleme ve Tam erişim karşılaştırılır. İstemci yöntemleri bir sınıfa eşlenir. İzinli istek sınanır, kapsam dışı işlemin reddedildiği doğrulanır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde Salt okunur, Yalnızca yükleme ve Tam erişim karşılaştırılır. İstemci yöntemleri bir sınıfa eşlenir. İzinli istek sınanır, kapsam dışı işlemin reddedildiği doğrulanır. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## İzin modeli",
+    "body6": "**Salt okunur** listeler ve indirir. **Yalnızca yükleme** yükleme işlemlerini yürütür, hedef klasör oluşturabilir. Mevcut veriyi listeleyemez veya silemez. **Tam erişim** okuma, yükleme, taşıma, silme ve diğer yönetim değişikliklerini kapsar. Üye rolü ve kısıtlamalar yine geçerlidir.",
+    "body8": "REST için GET, HEAD ve OPTIONS normalde okuma ister. Tüm `/api/upload/*` yolları ve `POST /api/folders` yazma ister. Sınıflandırılmamış değişiklikler Tam erişim gerektiren işlem sayılır. Bu izin yoksa reddedilir.",
+    "body10": "## Adımlar",
+    "body12": "1. Doğrulama ve temizlik istekleri dahil istemcinin çağıracağı uç noktaları ve yöntemleri tam olarak yazın.\n2. Tüm iş listeleme veya indirmeyse **Salt okunur** seçin. İş yalnızca veri alıyorsa ve doğrulama başka yerde yapılabiliyorsa **Yalnızca yükleme** seçin.\n3. Yalnızca akış yeniden adlandırma, taşıma, paylaşma, silme ya da okuma ile kısıtlı yazma işlemlerini birlikte gerektiriyorsa **Tam erişim** seçin.\n4. Protokol, çalışma alanı, kaynak, kullanım ve geçerlilik süresi kısıtlamalarını ekleyin. Bunlar işlem izninin yerine geçmez.\n5. Anahtarı oluşturup hedeflenen bir isteği çalıştırın. Durum ve çıktı, seçilen işlemin çalıştığını kanıtlasın.\n6. Sınıf dışındaki zararsız bir isteği çalıştırın ve `This credential's scope is '<scope>' and cannot perform METHOD /path` yanıtını doğrulayın.",
+    "body14": "## Yüklemede önemli ayrıntı",
+    "body16": "Yalnızca yükleme kartında **Yeni dosya ekler. Mevcut dosyaları okuyamaz veya silemez.** yazar. Yükleme uç noktası, aynı adlı mevcut hedefi yeni sürüm olarak kullanabilir. Entegrasyonun mevcut dosyanın sürüm geçmişini hiç değiştirmemesi gerekiyorsa benzersiz dosya adı kullanın.",
+    "body18": "Gerçek erişim; izin, seçilen protokol, çalışma alanı veya klasör sınırı, mevcut rol, IP ve zaman koşulları, kullanım sınırları, plan kuralları ve içerik kilitlerinin ortak sınırıdır. Tam erişim bunların hiçbirini atlatmaz.",
+    "body20": "Anahtarlar oluşturulduktan sonra düzenlenemez. Üretimdeki erişimi daraltmak veya genişletmek için mevcut ayarları çoğaltıp yeni gizli anahtar oluşturun. İstemciyi yeni anahtara geçirin. Doğruladıktan sonra eski anahtarı geçersiz kılın.",
+    "body22": "## Beklenen sonuç",
+    "body24": "Seçilen anahtar gereken işlem sınıfını çalıştırır. Bilerek kapsam dışında gönderilen istek, kapsamı belirten ret yanıtını alır. Hiçbir kısıtlama ek erişim izni sanılmaz.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"En az izinli erişim için okuma, yükleme ve tam erişim seçeneklerini gösteren dosya.dev API anahtarı adımı.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>En dar izni seçip sınırın iki tarafını da doğrulayın. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body28": "## İlgili rehberler",
+    "body30": "- [API anahtarı oluşturma ve yönetme](/developers/api-key)\n- [Anahtarı bir klasörle sınırlama](/developers/api-key-folder-access)\n- [Protokolleri sınırlama](/developers/api-key-protocols)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "free": "Kaynak Read only etiketi aynı API-key kaynak anahtarında profile.label.readOnly için englishChangedFrom olarak kayıtlıdır. Güncel gerçek etiket Salt okunur kopyalandı."
+    },
+    "body12": {
+      "free": "Salt okunur gerçek API anahtarı katalog etiketidir; kaynak eski Read only yazımını kullanır.",
+      "term": "İzni çekimli biçimi korunur. Replace kısıtlamanın işlem izninin yerine geçmemesidir; metin düzenleyici düğmesi değildir."
+    },
+    "title": {
+      "term": "İzni çekimli biçimi izin kökünü korur."
+    },
+    "alt9": {
+      "term": "Map eylemi yöntemleri işlem sınıfına eşlemek anlamındadır; coğrafi harita değildir."
+    },
+    "body0": {
+      "term": "Never burada asla eklemez olumsuzluğudur, süresiz seçeneği değildir."
+    },
+    "body2": {
+      "term": "Map yöntemleri işlem sınıfına eşlemektir."
+    },
+    "body16": {
+      "term": "Live burada silinmemiş mevcut hedef demektir. Never sürüm geçmişinin hiç değişmemesi şeklinde korunur."
+    },
+    "body20": {
+      "term": "Duplicate ayarları çoğaltmak demektir, yinelenen dosya değildir."
+    },
+    "body24": {
+      "term": "Kapsam reddi OAuth değil API anahtarı izin sınırıdır."
+    },
+    "body26": {
+      "term": "İzni çekimli biçimi korunur."
+    }
+  }
+}

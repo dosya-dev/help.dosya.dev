@@ -1,0 +1,89 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "REST API ile klasör ve dosyaları listeleyin",
+    "summary": "Okuma izinli anahtarla GET /api/files çağırın. Tek çalışma alanı veya klasörde sayfaları izleyin. Erişim, kilit, gizli içerik ve izin kapsamı retlerini yorumlayın.",
+    "verification": "2026-10-14 tarihinde kaynak incelemesi yapıldı. apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; ve apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts üzerinden sorgu parametreleri, sayfalama sınırları, yanıt alanları, sıralama, çalışma alanı ve klasör denetimleri, gizli/kilitli klasör davranışı, rol izni ve REST kapsamı doğrulandı. Yalnız yerel kaynak kanıtları kullanıldı. Üretim ortamına istek gönderilmedi. 2026-10-22 tarihinde örnek düzeltildi: Python sayfalama örneği için DOSYA_WORKSPACE_ID dışa aktarıldı. API isteği göndermeden yalıtılmış yerel kabukta ortam değişkeninin aktarımı doğrulandı.",
+    "keyword0": "GET /api/files isteği",
+    "keyword1": "bulut depolama dosyaları listeleme API",
+    "keyword2": "REST API dosya listeleme",
+    "keyword3": "dosya sayfalama API",
+    "keyword4": "folder_id parametresi",
+    "alt8": "Çalışma alanı kimliği ve okuma anahtarından sayfalı üstveriye ve erişim sınırı kontrollerine uzanan REST listeleme akışı.",
+    "alt9": "REST ile klasör ve dosya üstverisi listelemeye uygun Salt okunur seçeneği bulunan dosya.dev API anahtarı izin seçicisi.",
+    "body0": "Tek çalışma alanı konumunda görünen klasör ve dosyaları listelemek için `GET https://api.dosya.dev/api/files` kullanın. İstek üstveri, gezinti yolu, izinler ve dosya sayfalaması döndürür. Dosya baytlarını döndürmez, paylaşım bağlantısı oluşturmaz.",
+    "body2": "## Erişim bilgisi ve izin gereksinimleri",
+    "body4": "**Protokoller** altında **REST API** izni olan **Salt okunur** veya **Tam erişim** API anahtarı oluşturun. Entegrasyon başka çalışma alanlarını listelememeliyse hedef çalışma alanıyla sınırlayın. Normal klasöre bağlı API anahtarları REST üzerinde reddedilir. Bu uç noktada kök klasör seçmeden çalışma alanıyla sınırlayın.",
+    "body6": "Anahtar kendisini oluşturan hesabın erişimini daraltır. Hesap yine çalışma alanına üye olmalı, rolünde `access_files` bulunmalıdır. Liste dönmeden önce klasör sınırı, gizli klasör kuralları, tam kilitler ve çalışma alanı üyeliği denetlenir.",
+    "body8": "**Yalnızca yükleme** anahtar bu GET uç noktasını çağıramaz. Ret mesajı işlemi tam adıyla belirtir: `This credential's scope is 'upload' and cannot perform GET /api/files`.",
+    "body10": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" alt=\"Çalışma alanı kimliği ve okuma anahtarından sayfalı üstveriye ve erişim sınırı kontrollerine uzanan REST listeleme akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Bilinen bir çalışma alanı kökünü listeleyip sayfaları izleyin. Kısıtlı veya gizli içeriğin yanıtta görünmediğini doğrulayın. <a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body12": "## Adımlar",
+    "body14": "Gizli anahtarı özel olarak ayarlayın. `GET /api/workspaces` yanıtından gelen çalışma alanı kimliğini kullanın:\n\n```bash\nread -r -s -p 'API key: ' DOSYA_API_KEY\nprintf '\\n'\nexport DOSYA_API_KEY\nexport DOSYA_WORKSPACE_ID='ws_REPLACE_ME'\n\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'per_page=100' \\\n  --data-urlencode 'sort=name' \\\n  --data-urlencode 'dir=asc' \\\n  -o files-page-1.json\n\npython3 -m json.tool files-page-1.json\n```",
+    "body16": "`workspace_id` zorunludur. Eksikse `workspace_id is required` döner. `folder_id` yoksa çalışma alanı kökü listelenir. Hesap bir klasörle sınırlıysa bunun yerine üyenin sınırlandırıldığı kök listelenir.",
+    "body18": "Başarılı JSON şunları içerir:",
+    "body20": "- `folders`: mevcut konumdaki alt klasörlerin üstverisi.\n- `files`: dosya üstverisinin mevcut sayfası. Sonraki dosya yollarında kullanılan kimlikler dahildir.\n- `breadcrumbs`: alt klasör listelenirken kökten mevcut klasöre gezinti yolu etiketleri.\n- `workspace_id` ve çözümlenen `folder_id`.\n- `can_lock`, `can_hide` ve `folder_view_only`: çağıranın mevcut rolü ve klasör durumuna göre.\n- `pagination.page`, `per_page`, `total_files` ve `total_pages`.",
+    "body22": "Klasörler ve dosyalar ayrı dizilerdir. `total_files` ve `total_pages` alt klasör sayısını değil dosya sayfasını tanımlar.",
+    "body24": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"REST ile klasör ve dosya üstverisi listelemeye uygun Salt okunur seçeneği bulunan dosya.dev API anahtarı izin seçicisi.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>**Salt okunur** anahtar listeleme için yeterlidir. Aynı erişim bilgisiyle yükleme, taşıma, paylaşma ve silmeyi engeller. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body26": "## Alt klasörü listeleme veya ada göre süzme",
+    "body28": "Bir klasörün doğrudan alt öğelerini listelemek için bilinen klasör kimliğini gönderin:\n\n```bash\nDOSYA_FOLDER_ID='fld_REPLACE_ME'\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode \"folder_id=$DOSYA_FOLDER_ID\" \\\n  --data-urlencode 'q=invoice' \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'per_page=100'\n```",
+    "body30": "`q` baştaki ve sondaki boşluklardan arındırılır. Adlarla büyük/küçük harfe duyarsız biçimde eşleştirilir. Özel joker karakterler ham SQL deseni değil arama metni sayılır. Klasörle sınırlı üye izinli alt ağaç dışında klasör belirtirse HTTP 403 ile `This folder is outside the folder you're confined to` alır.",
+    "body32": "Desteklenen sıralama anahtarları: `name`, `size`, `created`, `modified`, `taken`, `type`, `extension`, `version`, `uploader`, `region`, `origin`, `shares` ve `comments`. Yalın anahtarla `dir=asc` veya `dir=desc` kullanın. `newest`, `oldest`, `largest` ve `smallest` gibi eski değerler de kabul edilir. Tanınmayan değerde güvenli varsayılan kullanılır: en yeni öğe önce gelir.",
+    "body34": "## Tüm dosya sayfalarını alın",
+    "body36": "Varsayılan sayfa boyutu 100 olur. `per_page`, **10–500** aralığına çekilir. `page` 1 ile başlar. Dönen sayfa `pagination.total_pages` değerine ulaşana kadar devam edin:\n\n```python\nimport json, os, urllib.parse, urllib.request\n\nbase = 'https://api.dosya.dev/api/files'\nworkspace = os.environ['DOSYA_WORKSPACE_ID']\nkey = os.environ['DOSYA_API_KEY']\npage = 1\n\nwhile True:\n    query = urllib.parse.urlencode({\n        'workspace_id': workspace,\n        'page': page,\n        'per_page': 500,\n        'sort': 'name',\n        'dir': 'asc',\n    })\n    req = urllib.request.Request(base + '?' + query,\n        headers={'Authorization': 'Bearer ' + key})\n    with urllib.request.urlopen(req) as response:\n        body = json.load(response)\n    for item in body['files']:\n        print(item['id'], item['name'], item['size_bytes'])\n    if page >= body['pagination']['total_pages']:\n        break\n    page += 1\n```",
+    "body38": "Konum tabanlı sayfalar arasında dosyalar değişebilir. Tutarlı dışa aktarma için eşzamanlı ad değiştirme, yükleme ve silmeden kaçının. Yinelenen satırları dosya kimliğine göre kaldırın.",
+    "body40": "## Erişim ve kilit yanıtlarını yorumlayın",
+    "body42": "| Yanıt | Anlamı ve sonraki adım |\n| --- | --- |\n| **401**, `Not authenticated` veya geçersiz anahtar metni | Tam taşıyıcı belirteci yeniden sağlayın. Geçerlilik süresini veya geçersiz kılınmayı kontrol edin. |\n| **403**, `This API key is not permitted to use the api surface` | REST API içeren protokol seçimiyle anahtar oluşturun. |\n| **403**, `Not a member of this workspace` | Çalışma alanı kimliğini doğrulayıp üyeliği yeniden sağlayın. Anahtar üyelik veremez. |\n| **403**, `You don't have access to the files page` | Mevcut rolde `access_files` yoktur. Çalışma alanı yöneticisinden ayarlamasını isteyin. |\n| `error: \"folder_locked\"` ve `lock_mode: \"full_lock\"` içeren **403** | Yetkili akışla klasör kilidini açın. Entegrasyon kilitli klasör destekliyorsa mevcut `ut` belirtecini sağlayın. |\n| **404**, `Folder not found` | Bu istek sahibi açısından klasör yoktur. Gizli klasör veya gizli üst klasördeki klasör de olabilir. Yanıttan gizli içerik sonucu çıkarmayın. |",
+    "body44": "Çağıranın gizli içerik yönetme izni yoksa gizli dosya ve klasörler normal sonuçlardan çıkarılır. `view_only` klasör listelenebilir. Yanıtta `folder_view_only: true` ayarlanır. Böylece istemci indirme işlemlerini gizleyebilir.",
+    "body46": "## Beklenen sonuç",
+    "body48": "Her istek HTTP 200 ile erişim bilgisi sahibinin istenen konumda görebildiği klasör ve dosyaları döndürür. `pagination.total_pages` izlenerek bayt indirmeden veya çalışma alanını değiştirmeden erişilebilir dosyalar alınır.",
+    "body50": "## İlgili rehberler",
+    "body52": "- [REST API ile başlama](/developers/rest-api-quickstart)\n- [Okuma izinli API anahtarı seçme](/developers/api-key-scopes)\n- [API hataları ve sayfalamayı yönetme](/developers/api-errors-pagination)\n"
+  },
+  "terms": [
+    {
+      "en": "pagination",
+      "tr": "sayfalama",
+      "pos": "noun",
+      "where": "API response pages and UI paged listings",
+      "rejected": []
+    },
+    {
+      "en": "breadcrumbs",
+      "tr": "gezinti yolu",
+      "pos": "noun",
+      "where": "root-to-current hierarchy navigation labels",
+      "rejected": []
+    },
+    {
+      "en": "snapshot (data)",
+      "tr": "anlık görüntü",
+      "pos": "noun",
+      "where": "point-in-time copy of file-list state, distinct from screenshot",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body4": {
+      "free": "Salt okunur güncel gerçek profile.label.readOnly etiketidir; kaynak Read only aynı anahtarda englishChangedFrom ile belgelenir.",
+      "term": "Pin çalışma alanıyla sınırlamadır, harita işaretçisi değildir."
+    },
+    "body24": {
+      "free": "Salt okunur güncel gerçek profile.label.readOnly etiketidir; kaynak Read only aynı anahtarda englishChangedFrom ile belgelenir."
+    },
+    "verification": {
+      "term": "İzni çekimli biçimi korunur. REST kapsamı işlem izni sınırıdır."
+    },
+    "keyword4": {
+      "term": "folder_id değişmeden korunması gereken parametre adıdır."
+    },
+    "alt8": {
+      "term": "Dosya listeleme akışı başlıktan ve REST listeleme ifadesinden anlaşılır."
+    },
+    "body42": {
+      "term": "Restore taşıyıcı belirteci ve üyeliği yeniden sağlamaktır, dosya geri yüklemek değildir."
+    },
+    "body44": {
+      "term": "İzni çekimli biçimi korunur."
+    }
+  }
+}

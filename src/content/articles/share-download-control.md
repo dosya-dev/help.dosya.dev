@@ -1,11 +1,34 @@
 ---
-{"articleId":"hc-share-download-control","locale":"en","revision":2,"title":"Choose download access for a sharing link","summary":"Choose between normal download access, View only and a download-count limit when creating a Dosya sharing link, then test the recipient result.","category":"sharing","articleSlug":"share-download-control","status":"published","lastReviewed":"2026-10-14","verification":"Reviewed the current web Share dialog, View only and download-limit controls, Shared list, analytics detail rail, recipient download enforcement and share-link creation API against local product source and relevant tests on 2026-10-14. Existing web links cannot be edited in place; changing their policy requires revocation and replacement. The screenshot uses an isolated sample file.","related":["hc-create-link","hc-share-disable-downloads","hc-share-preflight-private-window"],"keywords":["file sharing download control","view only sharing link","limit file downloads","share files without download","secure cloud file sharing"]}
+{
+  "articleId": "hc-share-download-control",
+  "locale": "en",
+  "revision": 3,
+  "title": "Choose download access for a sharing link",
+  "summary": "Choose between normal download access, View only and a download-count limit when creating a Dosya sharing link, then test the recipient result.",
+  "category": "sharing",
+  "articleSlug": "share-download-control",
+  "status": "published",
+  "lastReviewed": "2026-10-14",
+  "verification": "Reviewed the current web Share dialog, View only and download-limit controls, Shared list, analytics detail rail, recipient download enforcement and share-link creation API against local product source and relevant tests on 2026-10-14. Existing web links cannot be edited in place; changing their policy requires revocation and replacement. The screenshot uses an isolated sample file. Narrow source correction checked 2026-10-23 against apps/web/src/components/share-modal.tsx, apps/api/src/pages/api/files/share-bundle.ts, apps/api/src/lib/share/create.ts, apps/api/src/pages/api/share/[token]/download-all.ts and src/components/share/ShareShell.astro. Corrected current bundle creation fields and ZIP behavior; qualified generic download-policy instructions to avoid promising ignored bundle controls or universal image derivatives. Existing full-article review date and captures retain their original scope. No production sharing action was performed.",
+  "related": [
+    "hc-create-link",
+    "hc-share-disable-downloads",
+    "hc-share-preflight-private-window"
+  ],
+  "keywords": [
+    "file sharing download control",
+    "view only sharing link",
+    "limit file downloads",
+    "share files without download",
+    "secure cloud file sharing"
+  ]
+}
 ---
 Dosya lets you choose how a recipient can receive a shared file or folder. Set the download policy before generating the link, then test the finished recipient page. The current web app does not edit an active link's download policy in place, so changing an existing link requires a new URL.
 
 ## Before you start
 
-- Confirm the active workspace and the exact file, folder or bundle you intend to share.
+- Confirm the active workspace and exact file or folder you intend to share. This creation workflow’s download controls do not apply to bundles: the current bundle endpoint ignores view-only and download-count fields. Use a file/folder link, or edit the created bundle in mobile and verify its saved controls before delivery.
 - Decide whether the recipient needs the original file, preview access, or a limited number of downloads.
 - Use non-confidential test content when you are validating a new delivery policy.
 - Keep link passwords and unpublished sharing URLs out of screenshots and support messages.
@@ -15,14 +38,14 @@ Dosya lets you choose how a recipient can receive a shared file or folder. Set t
 | Setting | Recipient behavior | Use it when |
 | --- | --- | --- |
 | Normal link | The recipient can use the available download controls. | The recipient needs an original local copy. |
-| **View only** | The recipient can open supported content without a download button. Images use a reduced-size preview instead of the original. | Review is enough and you do not want Dosya to offer the original as a download. |
-| **Download limit** | Downloads work until the link reaches the whole-number limit you set. | A small, known number of successful downloads should end delivery. |
+| **View only** | The recipient can open supported content without a download button. Image behavior is format-specific: supported decoders make reduced-size previews, while some formats are served as original inline bytes. | Review is enough and you do not want Dosya to offer the original as a download. |
+| **Download limit** | Downloads work until the link reaches the whole-number limit you set. | A configured number of logical byte-delivery sessions should end delivery; eligible previews can also consume a slot. |
 
 You can combine a download limit with other creation settings. Do not combine **View only** with an expectation that the recipient will download the original.
 
 ## Steps: set download access on a new link
 
-1. In **Files**, confirm the active workspace and select the exact file, folder or bundle.
+1. In **Files**, confirm the active workspace and select the exact file or folder.
 2. Choose **Share** and select **By link** or **By email**.
 3. Set the expiry and any named recipients required for this delivery.
 4. Open **Advanced options**.
@@ -61,7 +84,7 @@ The web app records the download policy when it creates the link. To change an a
 ## Limits and important details
 
 - **View only** removes supported Dosya download paths. It cannot prevent screenshots, photography, screen recording or manual copying of visible information.
-- A download limit controls successful delivery attempts through the link. Your own recipient-side test can consume part of the limit.
+- A download limit counts logical byte-delivery sessions, including eligible preview sessions; it is not proof that the recipient saved a complete local file. Your own recipient-side test can consume part of the limit.
 - Browser previews and file-type support vary. If Dosya cannot preview a format, a view-only link may provide less utility than expected.
 - Revoking and replacing a link gives it a new URL. Bookmarks and messages containing the old URL do not update automatically.
 - Workspace policy, file locks, expiry, recipient restrictions and plan limits can impose additional controls.

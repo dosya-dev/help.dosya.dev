@@ -1,0 +1,53 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Importez un fichier par SFTP",
+    "summary": "Importez un fichier par SFTP dosya, attendez la validation CLOSE, vérifiez les octets distants et évitez la reprise et les fichiers vides non pris en charge.",
+    "verification": "Revue locale des sources le 14/10/2026 : {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} et {keep00005}. Aucun fichier importé en production.",
+    "keyword0": "importation de fichier SFTP",
+    "keyword1": "opérations du client SFTP",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration au stockage cloud",
+    "alt7": "Processus en quatre étapes : choisir un dossier dosya inscriptible, vérifier la limite de fichier active, importer sous un nom unique depuis l’octet zéro et attendre le résultat CLOSE final.",
+    "alt8": "Vue SFTP dosya : l’étape Transfer montre la commande put qui envoie un fichier local.",
+    "body0": "SFTP reçoit les blocs d’écriture pendant le transfert, mais ne lance l’importation cloud dosya qu’à la fermeture du descripteur de fichier. La preuve décisive est un CLOSE réussi, puis le nom et la taille distants attendus. Une barre à 100 % avant cette réponse ne confirme pas la fin.",
+    "body2": "{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}Processus en quatre étapes : choisir un dossier dosya inscriptible, vérifier la limite de fichier active, importer sous un nom unique depuis l’octet zéro et attendre le résultat CLOSE final. {keep00017}Ouvrir la capture en taille réelle{keep00018}.{keep00019}{keep00020}",
+    "body4": "Utilisez {keep00032} pour un client qui doit parcourir et importer. {keep00033} peut envoyer des octets mais pas télécharger, et souvent pas lister comme l’attend un client graphique. Le rôle de l’espace de travail doit aussi autoriser SFTP et l’importation de fichiers.",
+    "body6": "## Étapes",
+    "body8": "1. Connectez-vous à {keep00006}, ouvrez l’espace de travail voulu et entrez dans un dossier existant inscriptible. Confirmez la destination avant de choisir le fichier local.\n2. Choisissez une source non vide sous le plafond SFTP actif par fichier. Le service déployé fixe 352 Mio. Les règles de taille de l’espace de travail, les limites de clé ou de rôle, le quota et les extensions peuvent abaisser la limite effective.\n3. Importez sous un nom unique avec {keep00007} ou {keep00034} dans le client. N’utilisez ni ajout ni reprise : le descripteur ne contient pas le début du fichier précédent, et les modes lecture-écriture/ajout incompatibles sont refusés.\n4. Gardez la session ouverte après la fin du compteur d’octets. Attendez CLOSE, qui peut encore signaler {keep00035}, {keep00008}, un détail de règles/quota ou {keep00037}.\n5. Relistez le dossier et comparez la taille distante à celle de la source locale. Ouvrez {keep00036} dans le même espace de travail dosya et vérifiez le nom et l’emplacement. Le cache de dossiers est invalidé après validation réussie.\n6. Téléchargez l’objet dans un autre chemin local et comparez les empreintes SHA-256 si l’intégrité importe. Supprimez le test seulement par une voie approuvée après comparaison.",
+    "body10": "{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}Vue SFTP dosya : l’étape Transfer montre la commande put qui envoie un fichier local. {keep00026}Ouvrir la capture en taille réelle{keep00027}.{keep00028}{keep00029}",
+    "body12": "Importer sous un nom existant transmet son identifiant au circuit de gestion des versions, modifie les octets courants et ajoute une version, sans copie indépendante. Gardez l’original ou utilisez un nouveau nom avant le remplacement. Un CLOSE à zéro octet ne crée actuellement aucun fichier.",
+    "body14": "La passerelle réessaie en cas de limite de fréquence des requêtes si la reprise est sûre, ainsi que pour certaines parties multipart, mais ne permet pas de reprise durable d’importation après déconnexion. Si le résultat de fermeture est ambigu, inspectez la destination et les versions avant de réécrire.",
+    "body16": "## Résultat attendu",
+    "body18": "CLOSE réussit. La liste distante et Fichiers dosya montrent le nom, le dossier et la taille en octets voulus. La copie de vérification téléchargée est identique à la source locale. Un écrasement est identifié comme une nouvelle version courante.",
+    "body20": "## Guides associés",
+    "body22": "- [Connectez un client SFTP]({keep00030})\n- [Connectez SFTP avec une clé restreinte]({keep00031})"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "byte désigne les octets en prose."
+    },
+    "alt7": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body2": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body4": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body8": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body12": {
+      "term": "byte désigne les octets en prose."
+    },
+    "body18": {
+      "term": "byte désigne les octets en prose. matches décrit l’égalité de contenu, pas une occurrence."
+    },
+    "body0": {
+      "term": "receipt désigne la preuve de validation, pas un reçu de facturation."
+    }
+  }
+}

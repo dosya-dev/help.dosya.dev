@@ -1,0 +1,162 @@
+{
+  "title": {
+    "text": "Comprendre le chiffrement au repos et en transit",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Découvrez le chiffrement AES-256 au repos des fichiers ordinaires de dosya, la protection des données en transit et les cas où le chiffrement côté client de Vault répond à vos besoins.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Vérifié le 2026-10-15 à partir de la politique de confidentialité publiée, de src/pages/help.astro, de src/pages/vault.astro, du code source actuel de l’API Vault et de la documentation des protocoles. Cette explication décrit l’architecture. Aucune clé de chiffrement de production ni donnée client n’a été consultée.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "chiffrement du stockage cloud",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "chiffrement AES-256 au repos",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "stockage de fichiers chiffrés",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "importation de fichiers via TLS",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "sécurité de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword5": {
+    "text": "chiffrement côté client",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Schéma des périmètres de chiffrement comparant le transport HTTPS ou SSH, le stockage ordinaire chiffré et la protection côté client de Vault.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Les fichiers du stockage ordinaire de dosya sont chiffrés sur le service de stockage avec **Chiffrement AES-256 au repos**. Les connexions réseau protègent les données en transit : les services HTTPS exigent **TLS 1.2 ou supérieur** et les clients actuels pris en charge négocient **TLS 1.3**. Les sessions SFTP utilisent **SSH**, et non TLS.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "Le chiffrement au repos et le chiffrement côté client répondent à des besoins différents. Les fichiers ordinaires arrivent chez dosya par une connexion chiffrée, puis sont protégés par le chiffrement du stockage côté serveur. **Vault** ajoute le chiffrement côté client : l’appareil chiffre le contenu du Vault avant l’importation, et le service stocke les données chiffrées.",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-light-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-dark-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" alt=\"Schéma des périmètres de chiffrement comparant le transport HTTPS ou SSH, le stockage ordinaire chiffré et la protection côté client de Vault.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Choisissez le mode de stockage selon vos besoins : la protection du transport et du stockage côté serveur suffit-elle, ou faut-il d’abord chiffrer le fichier sur votre appareil ? <a class=\"workflow-map-full\" href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-light-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-dark-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Étapes : choisissez la protection adaptée",
+    "changed": true,
+    "why": "Emploi de l’impératif avec vous, conformément à la consigne pour les instructions."
+  },
+  "body8": {
+    "text": "1. Classez le fichier selon sa sensibilité, les besoins de collaboration et de récupération, et les règles de votre organisation.\n2. Utilisez le stockage ordinaire si vous avez besoin de l’interface Files habituelle, des aperçus, des intégrations, du partage et de la récupération du compte.\n3. Vérifiez que les points d’accès web et API utilisent `https://`. Pour un client SFTP, utilisez `sftp.dosya.dev` via SSH.\n4. Utilisez **Vault** si le contenu doit être chiffré sur l’appareil avant de parvenir à dosya et si vous pouvez gérer un mot de passe du Vault et une clé de récupération distincts.\n5. Conservez la clé de récupération du Vault en dehors du navigateur utilisé pour vous connecter avant de placer du contenu irremplaçable dans un espace chiffré.\n6. Testez le mode choisi avec un fichier non sensible, téléchargez-le avec le client prévu et vérifiez le fichier obtenu avant d’adopter ce processus.",
+    "changed": true,
+    "why": "Remplacement de « navigateur connecté », tournure peu naturelle, par une formulation explicitant l’usage du navigateur."
+  },
+  "body10": {
+    "text": "## Ce que protège chaque couche",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "Le **chiffrement en transit** protège la connexion entre un client et dosya. HTTPS utilise TLS, et SFTP utilise SSH. Cette couche réduit l’exposition sur le réseau, mais s’arrête au service qui reçoit la requête.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Le **chiffrement au repos** protège les fichiers ordinaires stockés en les chiffrant avec AES-256. Cette protection du stockage côté serveur n’est pas un chiffrement de bout en bout. Elle ne bloque pas les accès accordés via votre compte, votre rôle dans l’espace de travail, une intégration, une clé API ou un lien de partage.",
+    "changed": true,
+    "why": "Suppression de l’assemblage peu naturel « objets fichiers » et clarification du lien entre le stockage et le chiffrement AES-256."
+  },
+  "body16": {
+    "text": "Le **chiffrement côté client de Vault** protège le fichier avant son transfert. Le mot de passe du Vault ou la clé de récupération déverrouille l’identité de chiffrement locale. Perdre les deux peut rendre le contenu définitivement illisible. dosya ne peut pas réinitialiser ce mot de passe comme celui du compte.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Limites pratiques de la protection",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- Un lien de partage protégé par mot de passe contrôle l’accès des destinataires à un fichier ordinaire stocké. Il ne le convertit pas en données chiffrées par Vault.\n- Une clé API, une connexion WebDAV, une passerelle S3 ou une session SFTP n’accède qu’au contenu ordinaire autorisé par les restrictions du compte, du rôle, de l’espace de travail et de la clé. Ces accès excluent les fichiers Vault.\n- Le chiffrement ne protège pas une session déverrouillée si quelqu’un contrôle l’appareil. Verrouillez Vault, déconnectez-vous des appareils partagés, activez l’authentification à deux facteurs et révoquez les sessions inconnues.\n- Télécharger un fichier Vault crée une copie locale déchiffrée à l’emplacement choisi. Protégez ou supprimez cette copie en clair selon votre politique de sécurité des appareils.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Résultat attendu",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Vous pouvez nommer la protection à chaque étape, expliquer qui peut déverrouiller le stockage choisi et choisir entre stockage ordinaire et Vault sans confondre chiffrement côté serveur et chiffrement côté client.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Questions fréquentes",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "### Tous les fichiers importés sont-ils chiffrés ?",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "Les fichiers ordinaires sont chiffrés en transit et au repos. Vault ajoute un chiffrement côté client avant l’importation.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "### AES-256 au repos équivaut-il au chiffrement de bout en bout ?",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "Non. AES-256 désigne le chiffrement au repos des fichiers ordinaires stockés. La protection de bout en bout dépend de l’endroit où les données sont chiffrées et de qui détient les clés. Vault est la solution de dosya conçue pour ce niveau de protection renforcé.",
+    "changed": true,
+    "why": "Clarification du « lieu du chiffrement » et remplacement des tournures peu naturelles présentant Vault comme un processus et le périmètre comme renforcé."
+  },
+  "body36": {
+    "text": "### Quel protocole protège le trafic SFTP ?",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "SFTP utilise SSH. La session n’utilise ni HTTPS ni TLS.",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "## Guides associés",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "- [Comprendre dosya Vault](/files/vault-overview)\n- [Créer et déverrouiller votre identité Vault](/files/vault-setup)\n- [Connecter un client SFTP](/integrations/sftp-connect)\n- [Consulter les notifications de sécurité](/account/security-notifications)",
+    "changed": false,
+    "why": ""
+  }
+}

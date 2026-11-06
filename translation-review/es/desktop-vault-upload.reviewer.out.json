@@ -1,0 +1,61 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Sube un archivo cifrado de Vault desde el escritorio",
+    "summary": "Sube archivos a un espacio de Vault desbloqueado, conoce el cifrado local y los límites de almacenamiento y resuelve errores de carpeta o cuota en escritorio.",
+    "verification": "Verificación local con apps/desktop/src/renderer/components/vault/VaultBrowser.tsx, apps/desktop/src/renderer/lib/vault/store.ts, packages/e2ee-core/src/chunker.ts y apps/api/src/pages/api/e2ee/chunk-upload-url.ts. No se probó el comportamiento en producción ni se realizó ninguna acción en producción.",
+    "keyword0": "subir a Vault desde escritorio",
+    "keyword1": "Vault en la aplicación de escritorio",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube desde escritorio",
+    "alt7": "Flujo de subida de Vault en escritorio: elige un espacio desbloqueado y espera la confirmación Subido.",
+    "alt8": "Cifrado de Vault: el texto sin cifrar permanece en el dispositivo y los fragmentos cifrados llegan al almacenamiento en la nube.",
+    "body0": "Vault cifra cada archivo elegido en el ordenador antes de subir el texto cifrado. El cliente actual de escritorio lee un archivo entero en memoria y lo divide según su contenido: tamaño mínimo objetivo de 256 KiB, media aproximada de 1 MiB y máximo de 4 MiB sin cifrar por fragmento. El último puede ser menor de 256 KiB.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-vault-upload-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-vault-upload-help-workflow-2026-10-14.webp\" alt=\"Flujo de subida de Vault en escritorio: elige un espacio desbloqueado y espera la confirmación Subido.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Elige archivos dentro del espacio previsto y espera la confirmación de subida con su nombre. <a href=\"/screenshots/desktop-vault-upload-help-workflow-2026-10-14.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "## Antes de empezar",
+    "body6": "- Desbloquea **Vault**, abre un espacio y navega a la carpeta de destino que muestra la ruta de navegación.\n- Comprueba el almacenamiento libre del espacio de trabajo vinculado a ese espacio. Los bytes de Vault cuentan para el plan activo del propietario y cualquier límite del espacio de trabajo en GB enteros; el rechazo por cuota pide vaciar la papelera o ampliar la capacidad.\n- Elige archivos que quepan en la memoria del dispositivo. El proceso de interfaz almacena cada archivo antes de cifrarlo: los muy grandes pueden fallar localmente aunque quede cuota en la nube.\n- Debes seguir siendo miembro del espacio cifrado. La subida no exige un plan aparte de Vault, pero el espacio de trabajo de destino debe existir y tener cuota disponible.",
+    "body8": "## Pasos",
+    "body10": "1. En **Vault**, elige el espacio correcto y abre la carpeta de destino.\n2. Pulsa **Subir**, elige uno o más archivos y confirma el selector del sistema. La cuadrícula indica actividad mientras se procesan en secuencia.\n3. También puedes arrastrar archivos sueltos al área discontinua de Vault. Si sueltas un directorio, muestra **Aún no se admiten carpetas en Vault.**. Solo se suben archivos sueltos del nivel superior; no se importa el contenido de subcarpetas.\n4. Mantén abierta la aplicación hasta que el aviso diga **Subido** e indique el nombre o número de archivos.\n5. Confirma que cada tarjeta nueva de archivo cifrado aparece en la misma carpeta. Su etiqueta de extensión deriva del nombre; no es una vista previa descifrada.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-overview-2026-10-13.webp\"><img src=\"/screenshots/vault-overview-2026-10-13.webp\" alt=\"Cifrado de Vault: el texto sin cifrar permanece en el dispositivo y los fragmentos cifrados llegan al almacenamiento en la nube.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La subida envía fragmentos y metadatos cifrados en lugar del contenido original del archivo. <a href=\"/screenshots/vault-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body14": "## Almacenamiento, cifrado y recuperación",
+    "body16": "Cada fragmento admite hasta 4.194.304 bytes sin cifrar; el cifrado autenticado añade 16 bytes al enviarlo. Un manifiesto de archivo cifrado registra la secuencia y la raíz de integridad; otro manifiesto raíz firmado vincula la raíz Merkle del índice de carpetas. El límite por fragmento no limita el archivo a 4 MiB.",
+    "body18": "Si un espacio antiguo no está vinculado a un espacio de trabajo de almacenamiento vigente, la primera subida puede recibir HTTP 412. La aplicación lo vincula al espacio de trabajo activo y reintenta una vez. Esto decide qué espacio de trabajo paga los bytes: confirma el activo antes de subir.",
+    "body20": "## Resolución de problemas",
+    "body22": "- **No se pudo subir** seguido de un mensaje de cuota: vacía la papelera del espacio de trabajo, aumenta su límite administrativo o usa un plan con almacenamiento suficiente para toda la cuenta.\n- **This Space is not attached to a storage workspace yet - attach it to one of your workspaces before adding files** indica que no hay un espacio de trabajo válido al que cargar el uso. Elige uno activo válido y reintenta.\n- **No se pudo subir el archivo.** Reintenta un archivo pequeño para distinguir un problema de memoria o conexión de uno propio de ese archivo. Los anteriores que se subieron bien se conservan; no es un lote que se complete o revierta entero.\n- No des por hecho que soltar una carpeta conservó su árbol. Crea antes la estructura en un cliente compatible o sube sus archivos a la carpeta actual de Vault.",
+    "body24": "## Resultado esperado",
+    "body26": "dosya muestra **Subido**, actualiza la carpeta elegida y muestra los elementos confirmados correctamente. El contenido se cifró localmente; el almacenamiento recibe fragmentos de texto cifrado, un manifiesto de archivo cifrado y el índice de carpetas cifrado. Otro manifiesto raíz firmado vincula la raíz Merkle del índice. El fallo de un archivo posterior no revierte los ya completados.",
+    "body28": "## Guías relacionadas",
+    "body30": "- [Conoce Vault](/files/vault-overview)\n- [Recupera Vault](/files/vault-recovery)\n"
+  },
+  "terms": [
+    {
+      "en": "chunk",
+      "es": "fragmento",
+      "pos": "noun m",
+      "where": "Vault and desktop content-defined binary pieces of a file; exact protocol identifiers stay unchanged.",
+      "rejected": []
+    },
+    {
+      "en": "manifest",
+      "es": "manifiesto",
+      "pos": "noun m",
+      "where": "Vault encrypted file manifest and signed root manifest cryptographic records; exact protocol fields remain unchanged.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body16": {
+      "decimal": "4.194.304 is Spanish thousands grouping of exact plaintext byte maximum, not decimal notation.",
+      "term": "Bytes sin cifrar uses adjective form of plaintext for byte count, preserving maximum and authenticated-encryption overhead; texto sin cifrar is noun phrase."
+    },
+    "body22": {
+      "term": "Import is importing directory contents, not a remote-import job noun importación."
+    },
+    "title": {
+      "term": "Sube is tú imperative of subir, appropriate Help instruction."
+    },
+    "summary": {
+      "term": "Sube is tú imperative of subir, appropriate Help instruction."
+    }
+  }
+}

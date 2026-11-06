@@ -2,7 +2,7 @@
 {
   "articleId": "hc-desktop-unsupported-media",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Handle unsupported media in the desktop app",
   "summary": "When desktop preview cannot render a media file, use Download, open the saved copy in a compatible app, and confirm the cloud object stays unchanged.",
   "category": "desktop",
@@ -30,7 +30,7 @@ An inline preview can fail even when the stored file is intact. Download the obj
 
 Confirm the selected file’s name, extension, size, and workspace. Your role must include `download_files`; without that permission, the recovery action is unavailable even though you can see file metadata.
 
-The viewer can show **This file type cannot be previewed. Download it instead.** Office conversion, video decoding, and audio decoding also have their own fallback messages. Text files larger than 2 MiB are not previewed inline, and syntax highlighting is limited to 300 KiB.
+The viewer can show **This file type cannot be previewed. Download it instead.** Office conversion, video decoding, and audio decoding also have their own fallback messages. Text files larger than 2 MiB are not previewed inline, and syntax highlighting is limited to 300 × 1024 UTF-16 code units.
 
 ## Steps
 

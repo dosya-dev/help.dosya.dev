@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sessions-recognize-device",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Recognize devices in your Dosya session list",
   "summary": "Decode Dosya session device and browser labels, compare app rows with web rows, and decide which credentials belong to you before revocation.",
   "category": "account",
   "articleSlug": "sessions-recognize-device",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-verified locally against apps/api/src/pages/api/me/sessions/index.ts and apps/api/src/lib/share/user-agent.ts. Production session behavior was not exercised.",
+  "verification": "Source-verified locally against apps/api/src/pages/api/me/sessions/index.ts and apps/api/src/lib/share/user-agent.ts. Production session behavior was not exercised. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/me/sessions/index.ts, apps/api/src/pages/api/me/sessions/[id].ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts and apps/api/src/lib/kv-cache.ts. Qualified native device labels to match classifyDevice and the unknown-classification Mobile app fallback. Existing full-article review date and captures retain their original scope. No production account action was performed.",
   "related": [
     "hc-sessions",
     "hc-suspicious-activity"
@@ -31,7 +31,7 @@ Dosya derives browser device labels from the stored user-agent string. These lab
 1. Open **Profile → Sessions** and first mark the row carrying **Current**.
 2. Browser parsing recognizes Firefox, Edge, Chrome, and Safari. If none matches, the browser field becomes **Unknown**.
 3. Device classification recognizes iPhone, iPad, Android phone/tablet, Mac, Windows PC, and Linux. Everything else is listed as **Unknown device**.
-4. A native-token row is normalized to **Mobile app** with **dosya.dev app**, even when its user agent cannot name the phone model.
+4. A native-token row keeps a recognized platform label, such as iPhone or Android Phone. If its user-agent classification is unknown, the label falls back to **Mobile app**. Its metadata identifies **dosya.dev app** in either case.
 5. Compare the label with location/IP context and time. Two browsers on one computer can be separate credentials, and signing in again can create another row.
 6. Do not use order alone as identity. The list is sorted by creation time, while mobile metadata can use later token activity.
 7. If a row is unknown, secure the account rather than waiting for its 30-day web expiry or 60-day mobile refresh window.

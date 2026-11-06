@@ -1,0 +1,39 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen geplanten CLI-Job prüfen",
+    "summary": "Führen Sie einen CLI-Job mit ausdrücklichen Pfaden, Geheimnis und Workspace aus. Sichern Sie JSON und Exit-Code und prüfen Sie das entfernte Ergebnis vor der Erfolgsmeldung.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/cli/src/index.ts; apps/cli/src/runtime.ts; apps/cli/src/config.ts; apps/cli/src/output.ts; packages/prod-smoke geprüft. Keine geplanten Jobs in Produktion ausgeführt.",
+    "keyword0": "Geplanten CLI-Job prüfen",
+    "keyword1": "dosya-CLI-Automatisierung",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Zeitsteuerungskontext erfassen, Konto und Workspace prüfen, ursprünglichen Exit-Code einordnen und entfernten Zustand prüfen.",
+    "alt8": "dosya-CLI-Übersicht mit Installations- und Befehlsreferenzen zur Prüfung geplanter CLI-Jobs.",
+    "body0": "Geplante Jobs laufen in einer eingeschränkten Umgebung und können in einem unerwarteten Ordner starten. Ein verlässlicher dosya-Job nutzt absolute Pfade, ausdrücklich getrennte Zugangsdaten, strukturierte Ausgabe und eine eigene Leseprüfung.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Zeitsteuerungskontext erfassen, Konto und Workspace prüfen, ursprünglichen Exit-Code einordnen und entfernten Zustand prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Zeitsteuerungskontext erfassen, Konto und Workspace prüfen, ursprünglichen Exit-Code einordnen und entfernten Zustand prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-verify-scheduled-job-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Nutzen Sie absolute Pfade zur CLI-Datei und lokalen Eingabe. Die normale Anfragefrist ist 30 Sekunden. Setzen Sie positives `--timeout` nur bei nötiger anderer Grenze.\n- Übergeben Sie `DOSYA_API_KEY` aus der Zeitsteuerung oder nutzen Sie privates `XDG_CONFIG_HOME`. Es gibt kein `--profile`-Flag.\n- Legen Sie den Ziel-Workspace vor Änderungen ausdrücklich fest und prüfen Sie ihn.",
+    "body8": "## Schritte",
+    "body10": "1. Erfassen Sie zum Jobstart UTC-Zeit, CLI-Version, absoluten Programmpfad, nicht geheimen Jobnamen und erwarteten Workspace. Protokollieren Sie weder Geheimnis noch gesamte Umgebung.\n2. Rufen Sie `whoami --json` mit den geplanten Zugangsdaten auf. Lehnen Sie unerwartete Konten ab. Lesen Sie den Ziel-Workspace ausdrücklich aus, um ihn zu bestätigen.\n3. Rufen Sie den Fachbefehl mit absoluten Pfaden, `--json` und freigegebener Anfragefrist auf. Leiten Sie stdout und stderr in getrennte vertrauliche Dateien.\n4. Sichern Sie den ursprünglichen Prozessstatus: 3 Anmeldung, 4 Netzwerk, 5 verboten, 75 Wartung, 130 oder 143 Abbruch. Wiederholen Sie nur sicher wiederholbare Aktionen.\n5. Lesen Sie das befehlsspezifische Ergebnis und entnehmen Sie die Ressourcen-ID. Prüfen Sie Teilfehler statt pauschal Erfolg anzunehmen.\n6. Prüfen Sie den entfernten Zustand nur lesend auf erwartete ID, Elternordner, Name, Größe oder Löschzustand. Markieren Sie den geplanten Job erst bei erfüllter Nachbedingung als erfolgreich.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"dosya-CLI-Übersicht mit Installations- und Befehlsreferenzen zur Prüfung geplanter CLI-Jobs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>dosya-CLI-Übersicht mit Installations- und Befehlsreferenzen zur Prüfung geplanter CLI-Jobs. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Die Zeitsteuerung erfasst Identität, Befehlsergebnis, Exit-Code und nur lesend geprüfte entfernte Nachbedingung. Ein lokaler Exit-Code von null ohne erwarteten entfernten Zustand gilt nicht als Erfolg.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Interaktiv funktioniert es, zeitgesteuert nicht.** Vergleichen Sie Programmpfad, Arbeitsordner, XDG-Pfad, Geheimnisübergabe und Netzwerkzugriff.",
+    "body22": "**Der Job überschreitet die Zeitgrenze.** Erhöhen Sie positives `--timeout` erst, wenn Aktion und Jobfrist dies zulassen.",
+    "body24": "**Eine Änderung endet mit Netzwerk-Exit 4.** Lesen Sie vor Wiederholung den entfernten Zustand. Ein Transportfehler beweist keine Ablehnung des Schreibens durch den Server.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Die dosya-CLI anmelden](/developers/cli-authenticate)\n- [CLI-JSON-Ausgabe nutzen](/developers/cli-json-output)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "sourceAccuracy": "Source claim retained faithfully in unpublished German draft. Publication prerequisite: cli-json-output.source-discrepancies.json. Coordinate source/locales and CLI behavior before release.",
+      "term": "Sichern/behalten preserves saving the original CLI exit status before invoking the parser. This is not a named Speichern button or a credential-writing operation. This is a command-specific CLI success/partial-failure JSON result, not a file-request Empfangsbeleg or billing Zahlungsbeleg. Ergebnis retains all documented counts, fields and failure details."
+    },
+    "body16": {
+      "term": "This is a command-specific CLI success/partial-failure JSON result, not a file-request Empfangsbeleg or billing Zahlungsbeleg. Ergebnis retains all documented counts, fields and failure details."
+    }
+  }
+}

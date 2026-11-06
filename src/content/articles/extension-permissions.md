@@ -2,14 +2,14 @@
 {
   "articleId": "hc-extension-permissions",
   "locale": "en",
-  "revision": 6,
+  "revision": 8,
   "title": "Understand Save to dosya browser permissions",
   "summary": "Review the extension's account access, built-in browser permissions, and per-site image prompt before deciding what access to allow.",
   "category": "extension",
   "articleSlug": "extension-permissions",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified against apps/extension/wxt.config.ts, src/lib/manifest-hooks.ts, permissions.ts, popup/components/PermissionBanner.tsx and apps/web/src/pages/connect/extension.tsx: install permissions, optional per-origin access and consent boundaries. Local repository evidence only; no production request was made.",
+  "verification": "Verified against apps/extension/wxt.config.ts, src/lib/manifest-hooks.ts, permissions.ts, popup/components/PermissionBanner.tsx and apps/web/src/pages/connect/extension.tsx: install permissions, optional per-origin access and consent boundaries. Local repository evidence only; no production request was made. Narrow source check on 2026-10-23: apps/extension/src/entrypoints/popup/components/PermissionBanner.tsx passes the entire displayed patterns array to apps/extension/src/lib/permissions.ts requestOrigins; Allow requests all displayed origins together, and Not now removes that complete stored list. No production permission request was made. Narrow visual check on 2026-10-23: inspected the existing extension-permissions-workflow-map-2026-10-14.webp; only its alt text and caption were aligned with the four actual manager, site-access, feature-match and saved-result panels. The image was not changed.",
   "related": [
     "hc-extension-connect",
     "hc-extension-page-permission-denied",
@@ -26,7 +26,7 @@
 ---
 Save to dosya uses three distinct kinds of access: browser capabilities needed by the extension, account consent granted on Dosya, and optional access to an image host when that site blocks a save. Review them separately because one approval does not silently grant the other two.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-permissions-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/extension-permissions-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" alt="Permission review separating browser features, Dosya account consent, and an optional image-host request for one blocked site." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Check the browser's installed-extension details, read the Dosya connection card, and approve a site origin only when a blocked image requires it. <a class="workflow-map-full" href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-permissions-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-permissions-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/extension-permissions-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" alt="Four panels show opening the browser extension manager, inspecting site access and requested permissions before enabling, matching permissions to intended capture features, and reopening the view to confirm saved settings." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Open the browser extension manager, review site access and requested permissions before enabling, match permissions to the capture features you intend to use, then reopen the view to confirm the saved result. <a class="workflow-map-full" href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-permissions-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-permissions-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## Browser capabilities in the released extension
 
@@ -60,11 +60,11 @@ That scoped connection cannot delete, rename or move files. It also cannot chang
 
 Saving selected text and taking a visible screenshot rely on the active-tab grant created by your click or shortcut. They do not need standing access to every website.
 
-An image can be hosted on a different origin from the page displaying it. If both the background request and the current-page fallback are blocked, the failed row is retained and the popup shows:
+An image can be hosted on a different origin from the page displaying it. If both the background request and the current-page fallback are blocked, the failed row is retained. The popup lists every stored blocked image host, separated by commas, in this message:
 
-> A site blocked saving an image. Allow dosya to read images from [host]?
+> A site blocked saving an image. Allow dosya to read images from [hosts]?
 
-Choose **Allow** to request that host pattern and automatically retry matching blocked rows. Choose **Not now** to dismiss the stored request; the failed capture remains available for a deliberate retry. Granting one host does not authorize unrelated domains.
+Review every displayed host before choosing **Allow**. That action requests all currently displayed HTTP(S) origin patterns together in one browser-permission request, then automatically retries blocked rows whose image origins match the approved list. **Not now** dismisses the entire stored list and leaves its rows failed for a deliberate retry. Access to the displayed origins does not authorize unrelated domains.
 
 <figure class="help-screenshot"><a href="/screenshots/extension-save-controls-2026-10-10-r2.webp"><img src="/screenshots/extension-save-controls-2026-10-10-r2.webp" alt="Connected extension popup whose screenshot and selection buttons use active-tab access while image saving starts from the right-click hint." width="360" height="560" loading="lazy" decoding="async" /></a><figcaption>The two popup actions work on the tab you deliberately activate; the image command is separate and can trigger a narrowly scoped host request. <a href="/screenshots/extension-save-controls-2026-10-10-r2.webp">Open full-size screenshot</a>.</figcaption></figure>
 

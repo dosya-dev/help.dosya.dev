@@ -1,0 +1,65 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Trate limites de requisições da API do dosya",
+    "summary": "Leia cabeçalhos de limite de requisições, respeite Retry-After, adicione variação aleatória limitada e repita com segurança, sem transformar um 429 temporário em tentativas contínuas.",
+    "verification": "Revisado localmente em 2026-10-15 com base em {keep00000}, {keep00001}, {keep00002} e {keep00003}. Não houve teste de carga em produção.",
+    "keyword0": "tratar limite de requisições da API",
+    "keyword1": "operações para desenvolvedores",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis do fluxo de trabalho mostram conferir cabeçalhos de limite de requisições, ler Retry-After, repetir só uma operação segura e limitar três esperas a 60 segundos.",
+    "alt8": "Visão geral para desenvolvedores do dosya com acessos à API e aos SDKs para tratar limites de requisições.",
+    "body0": "O dosya aplica mais de um limite. Tráfego autenticado geral e de envio tem limite de 300 requisições por minuto por usuário. Listagem tem 600 por minuto, e tráfego autenticado por IP tem 600 por minuto fora da exceção de sincronização do app para computador. Uma chave de API também pode ter sua própria cota por minuto.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}O diagrama mostra conferir cabeçalhos de limite de requisições, ler Retry-After, repetir só uma operação segura e limitar três esperas a 60 segundos. {keep00020}Abrir captura de tela em tamanho original{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Antes de começar",
+    "body6": "- Configure o cliente para preservar o status e os cabeçalhos. Analisar apenas o JSON faz você perder a indicação de nova tentativa.\n- Decida se repetir a requisição é seguro. Leituras geralmente são seguras. Alterações precisam de um comprovante específico da rota ou de um contrato de idempotência.\n- Mantenha a simultaneidade abaixo do limite documentado, em vez de depender de novas tentativas para controlar o fluxo.",
+    "body8": "## Etapas",
+    "body10": "1. Confira {keep00004}, {keep00005} e {keep00006} em toda resposta. O limitador geral também inclui esses cabeçalhos em requisições bem-sucedidas.\n2. Se o status for 429, leia {keep00007} antes de analisar o corpo. Uma recusa por chave pode dizer {keep00008}. Nessa resposta, só a inclusão de {keep00009} é garantida.\n3. Aguarde o prazo do servidor e acrescente uma pequena variação aleatória para os workers paralelos não retomarem juntos. Limite uma espera malformada ou excessiva conforme o prazo da tarefa.\n4. Após esperar, repita uma leitura ou um envio idempotente. Para movimentação, renomeação, envio à lixeira ou outra alteração com resultado incerto, confira o estado remoto em vez de repetir automaticamente.\n5. Limite o número de tentativas. A CLI do dosya faz no máximo três novas tentativas, usa esperas alternativas de 1, 3 e 8 segundos e limita um valor válido de {keep00010} a 60 segundos.\n6. Registre a rota, o status, o número da tentativa e a espera sem registrar credenciais. Reduza a simultaneidade se os 429 voltarem após um intervalo completo de reinício do limite.",
+    "body12": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}A visão geral para desenvolvedores fornece os acessos à API e aos SDKs citados em “Trate limites de requisições da API do dosya”. {keep00029}Abrir captura de tela em tamanho original{keep00030}.{keep00031}{keep00032}",
+    "body14": "## Resultado esperado",
+    "body16": "O cliente espera em vez de tentar continuamente, funciona quando a capacidade volta e para ao atingir seu limite de tentativas. A automação diferencia a cota por chave dos limites gerais por usuário ou IP, sem presumir cabeçalhos idênticos.",
+    "body18": "## Solução de problemas",
+    "body20": "**{keep00011} ausente.** Use uma espera exponencial conservadora com variação aleatória. A alternativa da CLI é 1, 3 e depois 8 segundos.",
+    "body22": "**Uma alteração atingiu o tempo limite antes de receber o status.** Consulte o recurso ou o endpoint de comprovante. Só repita se a operação tiver idempotência documentada.",
+    "body24": "**O 429 continua após o reinício do limite.** Reduza a simultaneidade e confira a cota de requisições por minuto configurada na chave de API. Uma chave nova não remove proteções por usuário ou IP.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Início rápido da API REST]({keep00033})\n- [Confira as entregas de webhook]({keep00034})\n"
+  },
+  "terms": [
+    {
+      "en": "jitter (retry delay)",
+      "pt-BR": "variação aleatória",
+      "pos": "noun f",
+      "where": "small randomized addition to retry wait preventing synchronized workers; not media timing instability",
+      "rejected": []
+    },
+    {
+      "en": "idempotency",
+      "pt-BR": "idempotência",
+      "pos": "noun f",
+      "where": "documented operation contract allowing safe repeated execution without additional effect; distinct proof that an uncertain mutation completed",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body10": {
+      "term": "Remote state means server-side resource state, not an rclone conexão remota. Move is the noun movimentação, not button infinitive mover."
+    },
+    "body22": {
+      "term": "Receipt here is an operation confirmation, not a billing transaction receipt recibo."
+    },
+    "body24": {
+      "term": "New here is adjective nova for a replacement credential, not the creation-menu label Novo."
+    },
+    "alt8": {
+      "term": "Entry points are links/access points to API and SDKs, not archive entries entrada. Accessos preserves the scoped meaning."
+    },
+    "body12": {
+      "term": "Entry points are links/access points to API and SDKs, not archive entries entrada. Accessos preserves the scoped meaning."
+    },
+    "body6": {
+      "term": "API request overlap is simultaneidade, not the desktop transfer setting. The target retains the documented upper bound and avoids using retries as flow control."
+    }
+  }
+}

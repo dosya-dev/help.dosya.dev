@@ -1,0 +1,44 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Examiner et relancer les envois de webhook",
+    "summary": "Consultez l’état d’un envoi de webhook, sa réponse, ses délais de reprise et ses ID. Corrigez le service récepteur, puis renvoyez l’événement sans risque.",
+    "verification": "Sources examinées le 2026-10-14. Champs d’envoi, libellés d’interface, pagination, intervalles de reprise, délai maximal, capture des réponses, renvoi, limites de fréquence et désactivation automatique vérifiés dans ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧, ⟦E⟧, ⟦F⟧, ⟦G⟧, ⟦H⟧. Preuves du dépôt local uniquement. Aucune requête de production.",
+    "keyword0": "journal d’envoi de webhook",
+    "keyword1": "nouvelle tentative de webhook",
+    "keyword2": "renvoi de webhook",
+    "keyword3": "état d’échec de webhook",
+    "keyword4": "délai de webhook dépassé",
+    "alt8": "Schéma de dépannage d’un envoi de webhook dosya : ligne du journal, correction du récepteur, renvoi et vérification sans doublons.",
+    "alt9": "Écran de configuration dosya pour Zapier, sans historique d’envoi des points de terminaison webhook personnalisés.",
+    "body0": "Le journal d’envoi montre les tentatives de dosya, la prochaine reprise prévue et la réponse du récepteur. Distinguez ainsi un problème de génération d’événement d’un échec de réseau, de signature ou d’application. Corrigez le récepteur avant tout renvoi manuel.",
+    "body2": "## Étapes",
+    "body4": "Ouvrez [Intégrations → Webhooks](⟦AT⟧), activez l’espace de travail voulu, trouvez le point de terminaison et sélectionnez ⟦AX⟧. ⟦AY⟧ affiche dix lignes par page avec ces colonnes :",
+    "body6": "- ⟦AZ⟧ indique le champ ⟦J⟧ suivi, par exemple ⟦K⟧.\n- ⟦BA⟧ indique l’ajout de l’enregistrement d’envoi.\n- ⟦BB⟧ vaut ⟦BC⟧, ⟦BD⟧ ou ⟦BE⟧.\n- ⟦BF⟧ affiche le code HTTP, ⟦L⟧ pour un échec de transport enregistré, ou ⟦M⟧ si aucun résultat n’est encore stocké.\n- ⟦BG⟧ compte les requêtes terminées, première comprise.\n- Le champ ⟦BH⟧ n’est renseigné que si un envoi en échec reste en attente.",
+    "body8": "Survolez ⟦BI⟧ pour lire l’erreur ou l’extrait de réponse. dosya conserve au plus les 500 premiers caractères. Renvoyez donc un bref corps neutre, comme ⟦N⟧. N’y recopiez ni jetons, ni données personnelles, ni traces de pile, ni données de la requête.",
+    "body10": "Chaque requête sortante porte ⟦O⟧ et ⟦P⟧. Les tentatives automatiques d’un envoi conservé gardent les mêmes ID. L’action manuelle ⟦BJ⟧ crée un nouvel ID d’envoi, en gardant l’ID d’événement et les données JSON d’origine. Dédupliquez le traitement métier par ID d’événement pour sécuriser les deux cas.",
+    "body12": "⟦Y⟧⟦Z⟧⟦AA⟧⟦AB⟧⟦AC⟧⟦AD⟧⟦AE⟧⟦AF⟧Partez des ID d’événement et d’envoi, corrigez l’échec enregistré, puis prouvez que le même événement ne peut pas produire une seconde action métier. ⟦AG⟧Voir la capture en taille réelle⟦AH⟧.⟦AI⟧⟦AJ⟧",
+    "body14": "## Comprenez les reprises automatiques",
+    "body16": "Tout code HTTP de 200 à 299 est une réussite. Une réponse hors 2xx, une erreur réseau, une URL refusée ou l’absence de réponse complète du récepteur en **10 secondes** comptent comme un échec. dosya peut suivre une redirection HTTPS autorisée ; une autre reste un échec hors 2xx.",
+    "body18": "Il y a **six tentatives au total**. Après l’échec de la première, immédiate, les suivantes sont prévues après **30 secondes, 2 minutes, 10 minutes, 1 heure et 6 heures**. L’attente dans la file et le réseau peuvent allonger le délai observé. Après le sixième échec, l’envoi passe à ⟦BK⟧ sans prochaine tentative.",
+    "body20": "Un point de terminaison devient ⟦BL⟧ après 15 tentatives d’envoi consécutives en échec, tous événements confondus. Une réussite remet cette série à zéro. Quand la carte indique ⟦BM⟧, corrigez d’abord le récepteur, puis choisissez ⟦BN⟧. Le compteur est effacé, mais les événements du produit manqués ne sont pas envoyés rétroactivement.",
+    "body22": "## Diagnostiquez une tentative en échec",
+    "body24": "1. Copiez l’ID d’événement, l’ID d’envoi, le type d’événement, la réponse HTTP et l’heure enregistrée dans le dossier d’incident. Excluez signature et secret de signature.\n2. Rapprochez l’ID d’envoi du journal d’accès du récepteur. Sans requête, suspectez DNS, TLS, validation d’adresse publique, pare-feu ou délai dépassé.\n3. Pour une réponse 4xx, examinez l’analyse de signature, la route ou le middleware d’authentification du récepteur. Pour une réponse 5xx, corrigez l’échec de l’application avant de réessayer.\n4. Vérifiez que le gestionnaire lit le corps intact et valide ⟦Q⟧ avant d’analyser le JSON.\n5. Ne rejouez les données capturées que dans un environnement de test contrôlé, avec une signature volontairement invalide pour le test négatif. Ne contournez jamais la vérification en production pour faire passer la ligne au vert.\n6. Faites conserver durablement au récepteur la trace de déduplication et la tâche en file avant de renvoyer 2xx.",
+    "body26": "Si ⟦BO⟧ ne s’ouvre pas, la gestion des webhooks exige d’être membre de cet espace de travail avec le droit ⟦R⟧. L’API REST requiert aussi un identifiant à accès total, sinon elle renvoie ⟦S⟧.",
+    "body28": "## Renvoyez après correction",
+    "body30": "Sélectionnez ⟦BP⟧ sur la ligne concernée. La notification ⟦BQ⟧ indique la création d’un nouvel enregistrement d’envoi, pas encore son acceptation par le récepteur. Revenez à la page 1, actualisez ⟦BR⟧ et cherchez la nouvelle ligne. Une réussite doit afficher une réponse 2xx et une tentative.",
+    "body32": "La séquence REST est la suivante :\n⟦I⟧",
+    "body34": "La route de liste accepte ⟦T⟧ et ramène ⟦U⟧ dans la plage **10–100**, avec 25 par défaut. Sans point de terminaison, elle renvoie ⟦V⟧ ; si l’envoi n’y appartient pas, ⟦W⟧. Le renvoi manuel permet **20 appels par utilisateur en 300 secondes**. Au-delà, il peut renvoyer 429 avec ⟦X⟧.",
+    "body36": "⟦AK⟧⟦AL⟧⟦AM⟧⟦AN⟧⟦AO⟧L’état d’un envoi de webhook personnalisé se trouve dans ⟦BS⟧, et non sur la page distincte de configuration Zapier. ⟦AP⟧Voir la capture en taille réelle⟦AQ⟧.⟦AR⟧⟦AS⟧",
+    "body38": "## Résultat attendu",
+    "body40": "L’envoi de remplacement passe au statut ⟦BT⟧, le journal du récepteur concorde avec ses ID d’envoi et d’événement, et l’état en aval change une seule fois. Gardez la ligne d’échec d’origine comme preuve d’incident : supprimer le webhook efface définitivement le point de terminaison et tout son historique d’envoi.",
+    "body42": "## Guides associés",
+    "body44": "- [Choisir les types d’événements suivis](⟦AU⟧)\n- [Vérifier les signatures avant traitement](⟦AV⟧)\n- [Résoudre les échecs d’envoi de webhook](⟦AW⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body24": {
+      "term": "Match signifie rapprocher l’ID d’envoi du journal d’accès du récepteur, pas une occurrence de recherche."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Exporter les contacts sauvegardés en vCard sur mobile",
+    "summary": "Créez le VCF de sauvegarde mobile, identifiez son nom exact et son contenu, puis vérifiez la copie cloud mise en file avant tout transfert ou restauration.",
+    "verification": "Sources examinées localement le 2026-10-14 : apps/mobile/app/contacts.tsx, apps/mobile/src/contacts/backupContacts.ts, apps/mobile/src/contacts/contactsSource.ts, apps/mobile/src/contacts/vcard.ts, apps/mobile/src/backup/folders.ts. Le comportement en production n’a pas été testé. Cette révision attend sa publication.",
+    "keyword0": "contacts mobile export vCard",
+    "keyword1": "Processus avancés de contacts mobiles",
+    "keyword2": "Aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Processus vCard mobile : autorisation Contacts, Back up contacts now, création de contacts-YYYY-MM-DD.vcf, importation en file et vérification cloud dans l’espace de travail actif.",
+    "body0": "L’écran Contacts exporte le carnet d’adresses dans un fichier vCard 3.0, puis le met en file d’importation. Il n’a ni bouton **Export vCard** distinct ni sélecteur de destination locale.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14.webp\" alt=\"Processus vCard mobile : autorisation Contacts, Back up contacts now, création de contacts-YYYY-MM-DD.vcf, importation en file et vérification cloud dans l’espace de travail actif.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Processus vCard mobile : autorisez l’accès aux contacts, vérifiez l’espace de travail actif, créez le VCF daté avec **Sauvegarder maintenant**, attendez l’importation et vérifiez le fichier cloud. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-contacts-export-vcard-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "Le nom généré est `contacts-YYYY-MM-DD.vcf`, selon la date locale du téléphone. Répéter l’action le même jour crée une autre importation du même nom. Le service d’importation gère les versions cloud ou les conflits de nom.",
+    "body6": "## Étapes",
+    "body8": "1. Ouvrez **Paramètres** et choisissez **Contacts** dans l’espace de travail actif.\n2. Touchez **Autoriser l’accès aux contacts** si l’explication apparaît. Après un refus, accordez l’accès dans les paramètres système et revenez.\n3. Vérifiez le nom de l’espace de travail avant l’export : la destination de sauvegarde est l’espace actif.\n4. Touchez **Sauvegarder maintenant** et notez le message **Sauvegarde de _N_ contacts**.\n5. Surveillez le panneau d’importation jusqu’à la fin de l’importation du VCF. Le message de mise en file ne confirme pas la fin du transfert.\n6. Dans les **Fichiers** du cloud, ouvrez le dossier de sauvegarde Contacts. Vérifiez la présence du VCF daté et des fiches attendues.",
+    "body10": "### Données et chronologie",
+    "body12": "dosya lit le carnet d’adresses par pages de 100 contacts. Il sérialise les noms, numéros de téléphone, adresses e-mail et libellés avec des fins de ligne CRLF et l’échappement vCard 3.0. Le VCF temporaire est écrit dans le cache de l’application, puis mis en file avec le type MIME `text/vcard`.",
+    "body14": "L’horodatage **Dernière sauvegarde** est enregistré à la mise en file, avant la fin éventuelle du transfert distant. Vérifiez surtout le panneau d’importation et le fichier cloud. Si l’autorisation échoue, l’écran indique **Autorisation d’accès aux contacts refusée.** Les autres échecs affichent l’erreur source ou **Sauvegarde impossible.**",
+    "body16": "Cette sauvegarde produit un fichier dans l’espace de travail. Pour en placer une copie dans Files, Drive, Mail ou une autre application, ouvrez le VCF terminé dans dosya et utilisez les commandes d’enregistrement ou de partage, selon son mode de verrou.",
+    "body18": "## Résultat attendu",
+    "body20": "Un VCF daté contenant les contacts fournis par le téléphone est mis en file dans le dossier Contacts de l’espace de travail actif. Il n’est prêt à transférer ou restaurer qu’après la fin de l’importation et l’ouverture réussie de la copie cloud.",
+    "body22": "## Guides associés",
+    "body24": "- [Sauvegarder les contacts](/files/contacts-backup)\n- [Restaurer les contacts](/files/contacts-restore)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "decimal": "3.0 is the exact vCard format version."
+    },
+    "body12": {
+      "decimal": "3.0 is the exact vCard format version."
+    }
+  }
+}

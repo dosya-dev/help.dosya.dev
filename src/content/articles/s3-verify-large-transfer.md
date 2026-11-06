@@ -2,14 +2,14 @@
 {
   "articleId": "hc-s3-verify-large-transfer",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Verify a large S3 transfer safely",
   "summary": "Use multipart upload for a large object, respect part and credential limits, complete or abort the upload, then verify stored size and ETag.",
   "category": "integrations",
   "articleSlug": "s3-verify-large-transfer",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed for “Verify a large S3 transfer safely” against the released implementation on 2026-10-14: `apps/api/src/lib/s3/operations/create-multipart.ts`, `apps/api/src/lib/s3/operations/upload-part.ts`, `apps/api/src/lib/s3/operations/complete-multipart.ts`, `packages/prod-smoke/src/rclone-config.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described.",
+  "verification": "Locally reviewed for “Verify a large S3 transfer safely” against the released implementation on 2026-10-14: `apps/api/src/lib/s3/operations/create-multipart.ts`, `apps/api/src/lib/s3/operations/upload-part.ts`, `apps/api/src/lib/s3/operations/complete-multipart.ts`, `packages/prod-smoke/src/rclone-config.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described. Narrow threshold-unit correction checked 2026-10-22 against apps/api/src/lib/s3/operations/upload-part.ts: MAX_BUFFERED_PART_BYTES is 50 * 1024 * 1024 bytes, so the buffering threshold is 50 MiB. Existing full-article review date and captures retain their original scope. No remote transfer was run.",
   "related": [
     "hc-s3-connect",
     "hc-s3-troubleshoot"
@@ -30,7 +30,7 @@ Large S3 objects should use multipart upload. Dosya’s tested rclone configurat
 
 Record source byte size, destination bucket and key, and the client’s multipart settings. Keep enough storage available until completion. Credential and role file-size limits are evaluated when the gateway can see the complete multipart total.
 
-Parts up to 50 MB are buffered and retried at the storage write; larger parts stream directly and cannot replay their consumed body inside the same request. The client must retry a failed part number. An unfinished multipart upload should be explicitly aborted so stored parts and its concurrency slot are released.
+Parts up to 50 MiB are buffered and retried at the storage write; larger parts stream directly and cannot replay their consumed body inside the same request. The client must retry a failed part number. An unfinished multipart upload should be explicitly aborted so stored parts and its concurrency slot are released.
 
 ## Steps
 

@@ -1,0 +1,227 @@
+{
+  "title": {
+    "text": "Dateien mit rclone herunterladen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Laden Sie Cloud-Dateien über einen nur lesenden rclone-WebDAV-Remote herunter. Prüfen Sie Pfade, bestehende lokale Dateien und die heruntergeladenen Inhalte.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 quellengeprüft: apps/api/src/lib/webdav/auth.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/views.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/get.conditional.unit.test.ts; apps/api/src/lib/webdav/methods/get.ancestor-lock.unit.test.ts; apps/api/src/lib/webdav/xml.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/plans.ts; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/rclone.astro. Offizielle Referenzen geprüft: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_check/; https://rclone.org/local/; https://rclone.org/docs/; https://rclone.org/commands/rclone_obscure/. Fremdes Cyberduck-Bild entfernt. Echte Aufnahme rclone-download-complete vom 2026-10-11 und geprüfte Quellbytes aus dem Verlauf von hc-rclone-copy wiederverwendet. Ablaufgrafik beibehalten. Neuer Prüf- und Flag-Text dient nur der Dokumentation; sicher an lokalen Testdaten statt in Produktion erprobt. Lokales Repository geprüft, Befehle ohne Produktionszugangsdaten geprüft. Prüfanpassung: Belegung eines Nutzungsslots je GET in apps/api/src/lib/webdav/methods/get.ts geprüft. Parallele Dateien und Bereichsstreams je Datei anhand von https://rclone.org/docs/#multi-thread-streams-int und #multi-thread-cutoff-sizesuffix geprüft. Flags des seriellen Downloadbefehls und Inhalte an temporären lokalen Testdaten geprüft, nicht an einem Produktions-Remote.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Dateien mit rclone aus Cloud-Speicher herunterladen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "rclone-WebDAV-Download",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Vom Remote lokal kopieren",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Dateien mit rclone check prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "Nur lesender API-Schlüssel",
+    "changed": false,
+    "why": ""
+  },
+  "keyword5": {
+    "text": "Dateidownload",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Schritte für „Dateien mit rclone herunterladen“: vom Remote in einen leeren lokalen Ordner kopieren und prüfen, ob die lokalen Dateien der Remote-Auswahl entsprechen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt10": {
+    "text": "Terminalaufnahme des rclone-checks-Downloads: zwei fertige Übertragungen nach sample-download und erfolgreicher Befehlsabschluss.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Laden Sie Dateien aus dem dosya-Cloud-Speicher mit rclone herunter. Geben Sie zuerst den Remote-Pfad und danach den lokalen Ordner an. Dieses Beispiel lädt den Inhalt von `All/rclone-checks` nach `./sample-download`. Die Cloud-Originale bleiben bestehen:\n\n```sh\nrclone copy dosya-webdav:All/rclone-checks ./sample-download --progress\n```",
+    "changed": true,
+    "why": "Die Anweisung nennt den Remote- und lokalen Pfad in einer natürlicheren Satzfolge."
+  },
+  "body2": {
+    "text": "Beginnen Sie mit einem neuen lokalen Ziel. Prüfen Sie Einrichtung und Vorschau unten, bevor Sie eigene Dateien verwenden.",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-download-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-download-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-download-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-download-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-download-workflow-map-2026-10-14.webp\" alt=\"Schritte für „Dateien mit rclone herunterladen“: vom Remote in einen leeren lokalen Ordner kopieren und prüfen, ob die lokalen Dateien der Remote-Auswahl entsprechen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Schritte für „Dateien mit rclone herunterladen“: vom Remote in einen leeren lokalen Ordner kopieren und prüfen, ob die lokalen Dateien der Remote-Auswahl entsprechen. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-download-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-download-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-download-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Nur lesenden WebDAV-Remote vorbereiten",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Installieren Sie rclone über die [offiziellen Downloads](https://rclone.org/downloads/) und führen Sie `rclone version` aus. Melden Sie sich in dosya mit dem Konto des API-Schlüsselinhabers an. Wählen Sie den Workspace mit den Dateien. Das Konto braucht Datei- und Download-Zugriff. Seine Rolle muss WebDAV erlauben.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Wählen Sie unter [Profil → API-Schlüssel](https://app.dosya.dev/profile/api) **API-Schlüssel erstellen**. Wählen Sie für diese Downloads **Nur lesbar** und erlauben Sie **WebDAV** unter **Einschränkungen und Gültigkeit → Protokolle**. Prüfen Sie erreichbare Workspaces und Ordner. Sichern Sie nach **Schlüssel erstellen** den vollständigen API-Schlüssel. Zugangsdaten mit **Nur Upload** werden für Lesezugriffe abgelehnt. Kopieren Sie im gewählten Workspace unter **Integrationen → WebDAV** die vollständige HTTPS-Adresse aus **Endpunkt und Zugangsdaten**, einschließlich Mount-Pfad und abschließendem Schrägstrich.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "Starten Sie `rclone config`. Erstellen Sie den Remote `dosya-webdav` mit diesen Angaben:",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "| Einstellung | Wert |\n| --- | --- |\n| **Storage** | `webdav` |\n| **URL** | Kopierte WebDAV-Mount-Adresse des Workspaces |\n| **Vendor** | `other` |\n| **User** | E-Mail-Adresse des API-Schlüsselinhabers |\n| **Password** | Vollständigen API-Schlüssel über die verdeckte Passwortabfrage eingeben |\n| **Bearer token** | Leer lassen |\n| **Advanced configuration** | Für diese Einrichtung No wählen |\n| **Keep remote** | Yes |",
+    "changed": true,
+    "why": "Die Passwortangabe steht idiomatisch im Singular, während die geschützten Feldnamen erhalten bleiben."
+  },
+  "body16": {
+    "text": "Die [offizielle WebDAV-Backend-Referenz](https://rclone.org/webdav/) beschreibt diese Angaben. Sichern Sie die Konfigurationsdatei ab und legen Sie Zugangsdaten nicht in Prozessargumenten offen. Die Passwortverschleierung ist umkehrbar. Siehe [rclone obscure](https://rclone.org/commands/rclone_obscure/).",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Schritte: richtige Quelle finden und Vorschau prüfen\n\n```sh\nrclone listremotes\nrclone lsf dosya-webdav:\nrclone lsf dosya-webdav:All/rclone-checks --recursive\nrclone copy dosya-webdav:All/rclone-checks ./sample-download --dry-run --progress\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Setzen Sie einen bestehenden lesbaren Cloud-Ordner ein. Eine normale Verbindung listet **All**, **Documents**, **Videos**, **Images**, **Shared** und **Deleted**. `All/` führt zum aktiven Workspace-Dateibaum. Bei einem ordnergebundenen API-Schlüssel sehen Sie direkt die Einträge im erlaubten Ordner. Dann kann `dosya-webdav:rclone-checks` richtig sein. Ist der Schlüssel direkt an `rclone-checks` gebunden, nutzen Sie `dosya-webdav:`. Prüfen Sie die Stammliste, statt jeder Adresse `All/` hinzuzufügen.",
+    "changed": true,
+    "why": "Der Ordnerinhalt wird nun direkt als sichtbare Einträge beschrieben statt dem Schlüssel als Handlung zugeschrieben."
+  },
+  "body22": {
+    "text": "Der Probelauf führt keine Übertragungen aus. Prüfen Sie Dateinamen und die Richtung vom Remote zum lokalen Ziel. Wiederholen Sie dann die Kopie ohne `--dry-run`. Lokale Pfade mit Leerzeichen brauchen Anführungszeichen. Relative Pfade beziehen sich auf den aktuellen Terminalordner. Fehlt der Zielordner, wird er erstellt. Er erhält den Inhalt des Quellordners, keine zusätzliche Ebene `rclone-checks`. Diese Pfadregeln beschreibt [rclone copy](https://rclone.org/commands/rclone_copy/).",
+    "changed": true,
+    "why": "Die Beschreibung des Probelaufs und die Richtung der Kopie sind klarer und idiomatischer formuliert."
+  },
+  "body24": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/rclone-download-complete-2026-10-11.webp\"><img src=\"/screenshots/rclone-download-complete-2026-10-11.webp\" alt=\"Terminalaufnahme des rclone-checks-Downloads: zwei fertige Übertragungen nach sample-download und erfolgreicher Befehlsabschluss.\" width=\"2360\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Prüfung im nativen Terminal: rclone lädt beide Dateien aus <strong>All/rclone-checks</strong> in den separaten Ordner <strong>sample-download</strong> und endet mit Rückgabecode null. <a href=\"/screenshots/rclone-download-complete-2026-10-11.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "Diese echte Aufnahme zeigt rclone **1.75.2 auf macOS** mit isolierten dosya-Workspace-Testdaten. Beide Downloads wurden mit den Quellbytes verglichen. Ihre Workspace-Adresse und Dateinamen werden abweichen. Die Aufnahme belegt weder eine Produktionsübertragung noch eine Prüfung aller Betriebssysteme.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Bestehende lokale Dateien und unterbrochene Downloads",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "`copy` behält Dateien, die nur im lokalen Ziel bestehen. Eine abweichende Datei am gleichen relativen Pfad kann ersetzt werden. Wählen Sie einen leeren Ordner, um das zu vermeiden. Für bewusst ergänzende Downloads in bestehende Ordner überspringt `--ignore-existing` belegte Pfade. Das überspringt auch veraltete oder unvollständige Dateien gleichen Namens und prüft daher keine Integrität. rclone beschreibt das Flag unter [Kopieroptionen](https://rclone.org/docs/#ignore-existing).",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "rclone lädt standardmäßig in eine temporäre Datei und benennt sie nach Abschluss um. `--inplace` ändert dieses Verhalten und kann eine teilweise geschriebene Zieldatei hinterlassen. Behalten Sie nach Unterbrechung erfolgreiche lokale Dateien und wiederholen Sie die geprüfte Kopie. rclone kann als unverändert bewertete Elemente überspringen. Verlassen Sie sich aber nicht darauf, dass ein neuer Lauf einen Teildownload am selben Byte fortsetzt. Prüfen Sie das Ergebnis nach Wiederholung, besonders bei begrenzten Vergleichsmetadaten. Siehe [lokales rclone-Backend](https://rclone.org/local/) und [direktes Schreiben ins Ziel](https://rclone.org/docs/#inplace).",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "dosya-WebDAV meldet Unterstützung für Bytebereiche und liefert **einen Bytebereich je Anfrage**. Ein gültiger Bereich ergibt **206** mit `Content-Range`, ein nicht erfüllbarer Bereich **416**. Jeder streamende GET belegt einen eigenen Nutzungsslot, auch jede Bereichsanfrage. Bereichsunterstützung verspricht keine Fortsetzung einer Teildatei durch den Client.",
+    "changed": true,
+    "why": "Die technische Formulierung zur Unterstützung von Bytebereichen ist im Deutschen flüssiger."
+  },
+  "body36": {
+    "text": "rclone überträgt normalerweise **4 Dateien gleichzeitig**. Zusätzlich kann ein Download vom Remote bei mehr als den voreingestellten **256 MiB** **4 parallele Streams für Bytebereiche** nutzen. `--transfers 1` allein begrenzt parallele Dateien. Eine große Datei kann weiter mehr als einen erlaubten Slot belegen. Wiederholen Sie den geprüften Download mit beiden Begrenzungen:\n\n```sh\nrclone copy dosya-webdav:All/rclone-checks ./sample-download --progress --transfers 1 --multi-thread-streams 0\n```",
+    "changed": true,
+    "why": "„Streams für Bytebereiche“ ist eine natürlichere deutsche Beschreibung der parallelen Streams."
+  },
+  "body38": {
+    "text": "`--multi-thread-streams 0` schaltet mehrere Streams innerhalb einer Datei aus. Die [Dateiparallelität](https://rclone.org/docs/#transfers-int) und [Multithread-Steuerung](https://rclone.org/docs/#multi-thread-streams-int) begrenzen unterschiedliche Parallelität. Keine hebt tägliche Egress- oder Anfragelimits auf. Beachten Sie vor einem weiteren Versuch jeden Wartehinweis von HTTP **429**.",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "## Heruntergeladene Bytes prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "Prüfen Sie Abschlussübersicht und Rückgabecode direkt nach dem Kopieren: `echo $?` auf macOS/Linux, `$LASTEXITCODE` in PowerShell. rclone gibt **0** zurück, wenn keine Fehler verbleiben, auch wenn keine Datei übertragen werden musste. Bei anderen Werten prüfen Sie die vorherigen Fehler. Die [Rückgabecode-Referenz](https://rclone.org/docs/#exit-code) nennt die Kategorien.",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "Listen Sie den Downloadordner auf. Vergleichen Sie Namen und Größen mit der Remote-Auswahl und öffnen Sie typische Dateien. Diese gründlichere Prüfung braucht keinen kompatiblen, vom Backend bereitgestellten Hash:\n\n```sh\nrclone check dosya-webdav:All/rclone-checks ./sample-download --download --one-way\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "Das liest die Remote-Daten erneut und vergleicht sie mit lokalen Daten, ohne eine Seite zu ändern. `--one-way` ignoriert zusätzliche lokale Dateien. Deuten Sie Abweichungen und fehlende Dateien anhand der [rclone-Prüfreferenz](https://rclone.org/commands/rclone_check/). Prüfen Sie bei einem vollständigen Ordnerdownload die erwarteten Dateien, nicht nur eine Erfolgsanzahl.",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "Mit Vendor `other` bietet einfaches WebDAV nicht den vollen Hash- und Änderungszeitvergleich von rclone. dosya liefert Dateidaten, ETags und gespeicherte SHA-256-Eigenschaften, soweit vorhanden. Das verspricht nicht, dass der generische Client sie für einen Bytevergleich nutzt. Unix-Inhaberschaft, Berechtigungen, erweiterte Attribute und vollständige Originalmetadaten sind hier nicht garantiert.",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "## Egress, Berechtigungsfehler und verbleibende Cloud-Daten",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "Ein Download erhält dosyas Quelldatei, ihre Freigabekonfiguration und den Versionsverlauf. Er erstellt eine unabhängige lokale Kopie. Diese bleibt auf Ihrem Rechner, auch wenn der Cloud-Zugriff später widerrufen wird. Ein Kontowiderruf löscht keine heruntergeladene Datei.",
+    "changed": false,
+    "why": ""
+  },
+  "body54": {
+    "text": "Jeder WebDAV-GET belastet vor Streambeginn das geltende Egress-Kontingent mit der angefragten Inhaltsgröße. Ein Bereich zählt mit seiner angefragten Länge. HEAD und unveränderte bedingte Antworten belasten es nicht mit Inhalt. Erneute Downloads und `check --download` brauchen weiteres Kontingent. Rechnen Sie nach Unterbrechung nicht mit einer Rückbuchung. Als eingebauter Free-Tarif-Ersatzwert gelten **100 GiB täglich**. Der aktive Tarifkatalog und strengere API-Schlüssel-/Rollenregeln bestimmen die wirksame Grenze. Protokollverkehr umgeht tarifbedingte Anfrage-/Parallelitätsgrenzen. Explizite API-Schlüssel-/Rollengrenzen gelten weiter.",
+    "changed": false,
+    "why": ""
+  },
+  "body56": {
+    "text": "| Serverantwort | Vor Wiederholung beheben |\n| --- | --- |\n| `Unauthorized` (401) | E-Mail des API-Schlüsselinhabers, vollständigen API-Schlüssel, Gültigkeit und Widerruf prüfen. |\n| `API key scope 'upload' cannot download files` (403) | Nur hochladende Zugangsdaten durch leseberechtigte ersetzen. |\n| `Download not allowed` (403) | Workspace-Admin um Prüfung der Download-Berechtigung bitten. |\n| `Resource not found` (404) | Remote-Stamm, Pfad, Ordnerzugriff und Sichtbarkeit für diese Mitgliedschaft prüfen. |\n| `Locked` (423) | Datei- oder Elternordnersperre über den berechtigten dosya-Dateiablauf lösen. |\n| Nutzungsablehnung (429) | Vorhandenes `Retry-After` beachten und Egress-, Anfrage- oder Übertragungsgrenzen prüfen. |",
+    "changed": false,
+    "why": ""
+  },
+  "body58": {
+    "text": "Behalten Sie Downloadordner und ursprüngliche Cloud-Liste bis zum Prüfabschluss. Ersetzen Sie den Befehl bei Lesefehlern nicht einfach durch `move` oder `sync`. Deren Löschwirkungen unterscheiden sich.",
+    "changed": false,
+    "why": ""
+  },
+  "body60": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body62": {
+    "text": "Die gewählten Remote-Dateien sind in sample-download lesbar und haben den erwarteten Inhalt. Der ursprüngliche Workspace-Ordner besteht weiter. Die Kopie hat weder Cloud-Dateien noch zusätzliche lokale Dateien gelöscht.",
+    "changed": false,
+    "why": ""
+  },
+  "body64": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body66": {
+    "text": "- [rclone-WebDAV einrichten](/integrations/rclone)\n- [Zwischen Kopieren und Synchronisieren wählen](/integrations/rclone-copy-vs-sync)\n",
+    "changed": false,
+    "why": ""
+  }
+}

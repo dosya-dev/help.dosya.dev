@@ -1,0 +1,106 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Baixe uma pasta com a CLI do dosya",
+    "summary": "Localize uma pasta remota, baixe a árvore para um diretório local vazio, revise falhas parciais e compare nomes e tamanhos do resultado com segurança.",
+    "verification": "Fontes revisadas em 2026-10-14. Sintaxe de comando recursivo, resolução de pasta, cópias instantâneas da árvore, confinamento de caminhos relativos, lotes de manifesto com 500 arquivos, arquivos temporários, saída e comportamento de falha verificados em apps/cli/src/commands/download.ts, apps/cli/src/resolver.ts, apps/cli/src/sync/remote.ts, apps/cli/src/sync/safe-path.ts, apps/api/src/pages/api/sync/download-manifest.ts, apps/cli/tests/unit/sync-safe-path.test.ts, apps/cli/tests/unit/sync-safe-path-symlink.test.ts e apps/cli/README.md. Só evidências locais do repositório. Nenhuma requisição em produção.",
+    "keyword0": "baixar pasta pela CLI do dosya",
+    "keyword1": "download recursivo de pasta",
+    "keyword2": "baixar pasta da nuvem",
+    "keyword3": "comando dosya download recursive",
+    "keyword4": "backup de pasta pela CLI",
+    "alt8": "Download recursivo de pasta na CLI do dosya: use um caminho remoto verificado e destino vazio. Depois, compare árvore e tamanhos.",
+    "alt9": "Visão geral da CLI do dosya com o comando de download recursivo de pastas documentado para quem usa o terminal.",
+    "body0": "Use `dosya download --recursive` para copiar cada arquivo visível de uma pasta do dosya para um diretório local, mantendo a árvore relativa. Comece com um destino vazio. O modo recursivo grava cada caminho retornado sem pedir confirmação de substituição por arquivo.",
+    "body2": "## Prepare a origem e o destino",
+    "body4": "A credencial precisa de acesso de leitura ao espaço de trabalho. A função deve permitir acesso a arquivos e downloads. Restrições a pastas, conteúdo oculto e bloqueios podem reduzir o que a cópia instantânea da árvore retorna.",
+    "body6": "Liste primeiro a pasta pai e copie o ID da pasta ou confirme o caminho exato:",
+    "body10": "Crie outro destino local e confirme que está vazio:",
+    "body14": "Se o último comando mostrar algo, escolha outro diretório. O download recursivo não aplica a confirmação interativa de substituição do comando de arquivo único, a verificação de `--force`, o arquivo auxiliar de retomada segmentada nem o verificador de integridade por ETag.",
+    "body16": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\" alt=\"Download recursivo de pasta na CLI do dosya: use um caminho remoto verificado e destino vazio. Depois, compare árvore e tamanhos.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Localize a pasta remota primeiro, mantenha o destino local vazio e compare a árvore concluída com a origem após o comando terminar. <a href=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body18": "## Etapas",
+    "body20": "Use um caminho relativo ao espaço de trabalho:",
+    "body24": "Você também pode usar o ID da pasta ou incluir o espaço de trabalho na referência:",
+    "body28": "`ws_ID:path` tem prioridade sobre `--workspace`. `--workspace` tem prioridade sobre o padrão salvo. Se um caminho não for encontrado, o comando informa `No such folder: …` ou `No such file or folder: …`. Passar um arquivo ao modo recursivo falha porque o resolvedor exige uma pasta explicitamente.",
+    "body30": "O comando obtém uma cópia instantânea da árvore remota, monta os caminhos abaixo da pasta escolhida e pede URLs temporárias em grupos de até **500 IDs de arquivo**. Cada objeto é gravado primeiro num caminho `.dosya-partial` e só renomeado após a resposta terminar. Caminhos do servidor que saiam do destino, inclusive por navegação a diretórios superiores ou links simbólicos inseguros, são recusados.",
+    "body32": "Uma pasta remota vazia mostra `No files to download.` e termina com sucesso. As pastas são representadas pelos caminhos dos arquivos baixados. Uma subpasta interna vazia pode não criar um diretório local.",
+    "body34": "## Leia o resultado da execução",
+    "body36": "A saída interativa termina com `Downloaded N file(s) to DEST/`. Se um arquivo falhar, o comando mostra uma linha como `Failed: relative/path: HTTP STATUS`, continua baixando os demais, resume os downloads concluídos e sai com código diferente de zero.",
+    "body38": "Para automação, peça saída estruturada:",
+    "body42": "O JSON tem `ok`, `downloaded` e `failures`. Trate `ok: false` ou qualquer item com falha como cópia local incompleta. Os arquivos concluídos continuam no destino. Decida se vai tentar em outro diretório vazio ou reconciliar a árvore parcial de propósito. Não presuma que repetir seja uma substituição atômica.",
+    "body44": "## Compare conteúdo remoto e local",
+    "body46": "Registre a árvore local e os tamanhos sem alterá-la:",
+    "body50": "Compare contagem, nomes relativos e tamanhos em bytes com a pasta do dosya. Para verificar um backup com mais segurança, baixe arquivos críticos individualmente com `dosya download FILE -o NEW_PATH`, que executa a verificação de ETag compatível da CLI, ou calcule uma soma de verificação no nível da aplicação e compare com uma referência em que já confia. O modo recursivo confirma a conclusão HTTP e informa as falhas. Não calcula o hash de cada arquivo salvo.",
+    "body52": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Visão geral da CLI do dosya com o comando de download recursivo de pastas documentado para quem usa o terminal.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Use a compilação atual da CLI e `dosya download --help` se a versão instalada não tiver as opções recursivas mostradas aqui. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body54": "## Recupere-se de falhas comuns",
+    "body56": "**`Folder required.`** Ponha a pasta remota após `--recursive`, como `dosya download -r reports -o ./backup`.",
+    "body58": "**`No workspace for \"…\".`** Adicione `ws_ID:` ao caminho, passe `--workspace` ou defina o espaço de trabalho padrão.",
+    "body60": "**Faltam caminhos, mas não aparece erro HTTP.** Confira se a chave ou o membro tem acesso restrito a uma pasta, se o conteúdo está oculto e se a função atual permite download.",
+    "body62": "**Um arquivo local já existia.** O modo recursivo exige um destino preparado e não pede confirmação para cada caminho. Se a cópia local anterior foi substituída, restaure seu backup. Repita num diretório vazio.",
+    "body64": "**Uma execução parou no meio.** Revise o array de falhas ou stderr, guarde essas informações para diagnóstico e use outro destino para verificar do zero. A retomada por `.dosya-download` de arquivo único não se aplica a pastas recursivas.",
+    "body66": "## Resultado esperado",
+    "body68": "O comando termina com sucesso e zero falhas. O destino tem os mesmos caminhos de arquivo visíveis e tamanhos em bytes da subárvore remota selecionada. O diretório local estava vazio antes de começar este download controlado.",
+    "body70": "## Guias relacionados",
+    "body72": "- [Envie e baixe arquivos individuais](/developers/cli-transfer)\n- [Verifique o espaço de trabalho da CLI](/developers/cli-workspace)\n- [Baixe uma pasta pelo app web](/uploading/download-folder-archive)\n"
+  },
+  "terms": [
+    {
+      "en": "sidecar (transfer resume state)",
+      "pt-BR": "arquivo auxiliar de retomada",
+      "pos": "noun m",
+      "where": "local .dosya-upload or .dosya-download file holding resumable transfer session/range state; distinct cloud file, retain literal filename suffix",
+      "rejected": []
+    },
+    {
+      "en": "snapshot (remote file tree)",
+      "pt-BR": "cópia instantânea da árvore",
+      "pos": "noun f",
+      "where": "CLI remote metadata snapshot containing visible file/folder records, used to construct recursive download paths; not a copy of file bytes or an atomic content backup guarantee",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "alt8": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body16": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body30": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body32": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body44": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body56": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body68": {
+      "term": "Remote describes cloud folders/paths/árvore remota, not an rclone named conexão remota. Body68 paths are file paths, not folder placeholders."
+    },
+    "body0": {
+      "term": "Copy is the verb copiar/copie, not editor filename suffix cópia."
+    },
+    "body6": {
+      "term": "Copy is the verb copiar/copie, not editor filename suffix cópia."
+    },
+    "body10": {
+      "term": "New means another empty destination directory, not the Files Novo create menu."
+    },
+    "body42": {
+      "term": "New means another empty destination directory, not the Files Novo create menu."
+    },
+    "body64": {
+      "term": "New means another empty destination directory, not the Files Novo create menu."
+    },
+    "body38": {
+      "term": "Request structured output means peça saída estruturada, not a protocol requisição."
+    }
+  }
+}

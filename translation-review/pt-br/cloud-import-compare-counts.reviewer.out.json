@@ -1,0 +1,67 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Comparar as contagens de itens da importação da nuvem",
+    "summary": "Confira a importação da nuvem pelas contagens de arquivos descobertos, concluídos, com falha e ignorados. Depois, verifique os arquivos entregues na raiz do espaço de trabalho.",
+    "verification": "Revisado localmente em 2026-10-14 com base em apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/web/src/components/cloud-import/import-progress-card.tsx, apps/web/src/stores/cloud-imports.ts, apps/web/src/lib/cloud-import-toasts.ts, apps/api/src/pages/api/cloud/imports/index.ts e apps/api/src/lib/cloud-import/discover.ts. Não foram feitas importações em produção.",
+    "keyword0": "comparar contagens da importação da nuvem",
+    "keyword1": "totais da migração de armazenamento na nuvem",
+    "keyword2": "arquivos com falha na importação",
+    "keyword3": "itens da nuvem ignorados",
+    "alt7": "Fluxo de conferência da importação da nuvem, separando raízes selecionadas, arquivos descobertos, concluídos, com falha e itens sem suporte ignorados.",
+    "alt8": "Tela Files do dosya após importar do Google Drive, para comparar os itens entregues com os totais registrados da importação da nuvem.",
+    "body0": "O número ao lado de **selected** conta as raízes marcadas no seletor do provedor, não os arquivos que chegarão. Uma pasta marcada pode ter muitos descendentes. O dosya descobre primeiro essa subárvore e depois define o total de arquivos usado na transferência.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp\" alt=\"Fluxo de conferência da importação da nuvem, separando raízes selecionadas, arquivos descobertos, concluídos, com falha e itens sem suporte ignorados.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Confira os totais da transferência após a descoberta. Separe os itens sem suporte ignorados do total de arquivos compatíveis. <a href=\"/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body4": "## Entenda o que cada número significa",
+    "body6": "- **N selected** conta os arquivos e as pastas marcados e enviados pelo Google Drive, OneDrive ou Dropbox. Uma pasta selecionada é uma raiz, mesmo com milhares de arquivos. A requisição aceita até **500** raízes selecionadas.\n- **Preparando importação. Arquivos encontrados até agora: N** é uma contagem crescente da descoberta. A barra permanece intencionalmente indeterminada, pois o denominador final ainda é desconhecido.\n- **Importando C de T arquivos** indica que a descoberta terminou. `T` inclui os arquivos compatíveis selecionados diretamente e os descobertos nas pastas selecionadas.\n- **Completed** registra os arquivos entregues. **Failed** registra os compatíveis não entregues. Falhas comuns de transferência encerram as tentativas na terceira falha. Uma recusa por política ou um destino de backup bloqueado pode causar falha imediata.\n- **Skipped** informa separadamente os itens sem suporte encontrados ao percorrer o provedor. Eles não entram em `T`.",
+    "body8": "Assim, a equação dos arquivos compatíveis é **completed + failed = total**. Não some os itens ignorados a `total`, nem espere que a contagem de raízes selecionadas no provedor seja igual a qualquer desses valores.",
+    "body10": "## Etapas",
+    "body12": "1. Antes de escolher **Importar**, anote o valor **Selecionados: N · importando para raiz do espaço** no rodapé e quais itens marcados são pastas.\n2. Após **Importação iniciada**, observe o cartão ativo. Durante **Preparing import**, aguarde a descoberta em vez de comparar o valor variável com a contagem de pastas do provedor.\n3. Quando aparecer **Importando C de T arquivos**, anote `T`. A página atualiza os dados das tarefas ativas a cada **5 segundos**.\n4. Mantenha o app aberto até receber o aviso final. **Importação concluída** informa a contagem concluída e acrescenta as contagens de ignorados e com falha quando não são zero.\n5. Confira o cálculo usando o `T` anotado: `completed + failed` deve ser igual a `T`. Registre `skipped` em uma linha separada.\n6. Abra **Arquivos** na raiz do espaço de trabalho ativo. Conte uma amostra representativa dos arquivos entregues em cada pasta raiz importada e compare os nomes e caminhos com os da conta do provedor.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/import-google-import-result-2026-10-11.webp\"><img src=\"/screenshots/import-google-import-result-2026-10-11.webp\" alt=\"Tela Files do dosya após importar do Google Drive, para comparar os itens entregues com os totais registrados da importação da nuvem.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Use a árvore de destino para confirmar que o aviso de conclusão corresponde a arquivos entregues, principalmente se houver falhas ou itens ignorados. <a href=\"/screenshots/import-google-import-result-2026-10-11.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body16": "## Se os números parecerem inconsistentes",
+    "body18": "Tarefas em estado final somem do cartão de progresso ativo. A interface atual do navegador não tem um painel persistente para rever contagens anteriores. Registre o total em andamento e o aviso de conclusão durante a operação. Se perdeu o aviso, confira o destino em vez de deduzir um total apenas com base em **N selected**.",
+    "body20": "Documentos nativos do provedor podem mostrar **Será importado como .pdf**, `.xlsx`, `.docx` ou `.pptx`. Conte o arquivo exportado no dosya, não o documento de origem e o resultado convertido juntos. Um conflito de nomes no destino não causa substituição silenciosa: o item acaba entrando em **failed**. Itens sem suporte com **Não é possível importar** não podem ser marcados diretamente. Já os descendentes sem suporte descobertos sob uma pasta selecionada entram em **skipped**.",
+    "body22": "Cancelar interrompe o trabalho restante, mas não desfaz arquivos já concluídos. Uma tarefa com falha também pode deixar no destino itens anteriores bem-sucedidos. Confira a árvore na nuvem antes de tentar de novo, pois uma nova importação é uma nova tarefa, não uma repetição atômica do resultado anterior.",
+    "body24": "## Resultado esperado",
+    "body26": "O total anotado de arquivos compatíveis é igual à soma dos arquivos concluídos e dos que falharam. Os itens ignorados são registrados à parte, e a árvore entregue contém os arquivos contados como concluídos. Cada diferença corresponde a um item identificado como falho, ignorado, exportado ou já entregue, não ao número original de raízes selecionadas.",
+    "body28": "## Guias relacionados",
+    "body30": "- [Acompanhar o progresso da importação](/integrations/import-progress)\n- [Verificar a estrutura das pastas](/integrations/cloud-import-verify-folders)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is local source inspection, revisado localmente com base em; immutable paths/date retained."
+    },
+    "alt8": {
+      "english": "Files is the label visible in the English screenshot, not a claim about a localized screenshot."
+    },
+    "body0": {
+      "english": "selected is an abbreviated fragment of the actual footer template, not the unrelated global Selected label. Exact absent short label stays English."
+    },
+    "body6": {
+      "english": "N selected is an absent short footer fragment. Completed/Failed/Skipped are canonical count identifiers, not standalone labels in this UI. Kept English consistently with the formula and actual count templates. Full discovery/running templates use exact BR catalog wording with N/C/T documentary arguments.",
+      "term": "Failures are transfer errors, falhas, not a job status label; traversal refers to provider tree discovery, not local folder browsing."
+    },
+    "body8": {
+      "english": "completed + failed = total is the canonical mathematical field-name equation and stays exact, including the protected total identifier.",
+      "term": "Selected-root count is naturally plural raízes selecionadas; the glossary singular raiz is inflected, with the same root scope."
+    },
+    "body12": {
+      "english": "Preparing import is an absent shortened catalog label and stays English. The complete footer and running-count messages copy actual BR catalog templates with documentary values.",
+      "term": "Job means import tarefa, not billing serviço; terminal toast is aviso final."
+    },
+    "body18": {
+      "english": "N selected is a shortened uncataloged footer fragment, preserved under the missing-label rule."
+    },
+    "body20": {
+      "english": "failed and skipped are canonical count identifiers retained consistently with the equation, not borrowed unrelated global status labels. Full will import as .pdf template copies actual BR catalog with the same suffix."
+    },
+    "body26": {
+      "term": "Original selected-root number is naturally plural número original de raízes selecionadas; raiz is inflected with unchanged scope."
+    },
+    "title": {
+      "term": "The glossary noun item is inflected to its correct Brazilian Portuguese plural itens in contagens de itens."
+    }
+  }
+}

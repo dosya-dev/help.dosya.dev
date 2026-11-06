@@ -1,0 +1,25 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Abort of unfinished cloud-import multipart work is best-effort, not an unconditional cleanup guarantee.",
+  "entries": [
+    {
+      "keys": [
+        "body8"
+      ],
+      "sourceClaim": "The server aborts unfinished multipart uploads.",
+      "currentImplementation": "The cancellation route catches and logs abort errors and proceeds with marking pending/processing items skipped and the job cancelled. The operation attempts aborts, but a terminal success does not establish that every multipart upload was aborted. Completed rows and storage usage remain intact as the source states.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/cloud/imports/[id]/cancel.ts",
+          "symbols": [
+            "POST",
+            "inflight abort loop",
+            "DB.batch"
+          ]
+        }
+      ],
+      "resolution": "Qualify the abort sweep as best-effort in English and affected locales together before publication. Preserve the separate retained-completed-files and stopped-future-work commitments. German currently preserves the English source meaning."
+    }
+  ]
+}

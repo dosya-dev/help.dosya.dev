@@ -1,0 +1,43 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Corrige una preferencia de notificaciones que no se guarda",
+    "summary": "Resuelve «No se pudo guardar.» reintentando un solo ajuste. Verifica la sesión y confirma el valor con una nueva lectura del servidor.",
+    "verification": "Código revisado localmente el 14/10/2026 con apps/mobile/app/notification-settings.tsx, apps/mobile/src/notifications/api.ts, apps/api/src/pages/api/me/notifications.ts, apps/api/src/lib/notifications/groups.ts y pruebas de fallos de preferencias. No se escribieron ajustes de cuentas de producción.",
+    "keyword0": "error al guardar preferencias de notificaciones",
+    "keyword1": "ajustes de envío de notificaciones",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento seguro en la nube",
+    "alt7": "Error al guardar notificaciones: carga inicial, actualización parcial autenticada, reversión, lectura nueva y registro push.",
+    "alt8": "Ajustes de notificaciones del perfil de dosya para confirmar una preferencia con el servidor tras reintentar.",
+    "body0": "Una preferencia solo se guarda cuando funciona el PUT autenticado. El error genérico móvil es **No se guardó. Inténtalo de nuevo.**. El aviso web se titula **No se pudo guardar.**",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp\" alt=\"Error al guardar notificaciones: carga inicial, actualización parcial autenticada, reversión, lectura nueva y registro push.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>El valor confirmado por el servidor es el que queda al reabrir la página. <a href=\"/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "## Pasos",
+    "body6": "1. Confirma la cuenta con sesión y reabre los ajustes de notificaciones. Si aparece **Error al cargar los ajustes de notificaciones.**, pulsa **Reintentar** antes de editar.\n2. Cambia un interruptor. No uses una clave de API: `/api/me/notifications` exige sesión porque modifica la cuenta, no el acceso a archivos.\n3. Si se revierte, recupera la conexión y comprueba que la sesión siga vigente. Reintenta ese mismo interruptor una vez.\n4. Sal y reabre la pantalla. GET devuelve el estado efectivo de los 14 grupos, opciones secundarias y tres canales.\n5. Si falla push, verifica aparte el permiso del sistema y la compatibilidad del dispositivo físico. El registro nativo puede fallar después de guardarse el canal de la cuenta.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-profile-identity-2026-10-12.webp\"><img src=\"/screenshots/account-profile-identity-2026-10-12.webp\" alt=\"Ajustes de notificaciones del perfil de dosya para confirmar una preferencia con el servidor tras reintentar.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Tras resolver el fallo de guardado, reabre el ajuste de la cuenta con sesión. <a href=\"/screenshots/account-profile-identity-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body10": "El punto de conexión ignora claves desconocidas. Agrupa filas válidas de preferencias y canales y registra un evento de actualización de perfil. Sin filas guardadas usa valores predeterminados: el valor recargado puede ser uno de ellos, pero es el que rige el envío.",
+    "body12": "## Resultado esperado",
+    "body14": "El interruptor conserva su valor tras recargar los ajustes y controla notificaciones posteriores permitidas. Guardarlo no modifica archivos, elementos compartidos, roles ni filas existentes de la bandeja.",
+    "body16": "## Solución de problemas",
+    "body18": "**La pantalla no sale del error de carga.** Autentícate otra vez o comprueba la conexión con la API y pulsa **Reintentar**. No puedes editar hasta que llegue la lista del servidor.",
+    "body20": "**Aparece un error concreto del servidor.** Resuelve primero esa condición. El móvil muestra un `Error.message` en lugar del error genérico.",
+    "body22": "**Solo falla push.** Guardar el ajuste no basta sin un token de la plataforma. Corrige el permiso del sistema y reactiva push en un dispositivo físico con una compilación configurada.",
+    "body24": "## Guías relacionadas",
+    "body26": "- [Configura las preferencias de notificaciones desde cero](/account/notification-preferences)\n- [Revisa las notificaciones de seguridad](/account/security-notifications)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "source review is local code provenance."
+    },
+    "body6": {
+      "term": "support means physical-device capability, not dosya support team."
+    },
+    "body14": {
+      "term": "share means shared resource generically, not share-link label."
+    },
+    "body20": {
+      "term": "replacing generic error means using specific error, not text-editor Reemplazar."
+    }
+  }
+}

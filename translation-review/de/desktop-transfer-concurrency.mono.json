@@ -1,0 +1,132 @@
+{
+  "title": {
+    "text": "Parallelität der Desktop-Übertragungen anpassen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Legen Sie Parallelität und Bandbreitenlimits der Desktop-Synchronisierung fest. Prüfen Sie tatsächliche Worker-Zahlen und Durchsatz, ohne den Computer zu überlasten.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Anhand von `apps/desktop/src/renderer/pages/SyncPage.tsx`, `apps/desktop/src/main/sync/types.ts`, `transfer-concurrency.ts` und laufenden Semaphor-Änderungen in `index.ts` am 2026-10-14 geprüft. Produktivverhalten wurde für diese Überarbeitung nicht erprobt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Parallelität der Desktop-Übertragungen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Erweiterte Desktop-Synchronisierung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": true,
+    "why": "Markenschreibweise vereinheitlicht."
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Desktop-Schritte: Max concurrent transfers ändern, Einstellung speichern und laufenden Übertragungsfortschritt prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Sync Activity der dosya-Desktop-App mit zeitgestempelten Aktionen zur Bewertung geänderter Parallelität.",
+    "changed": true,
+    "why": "Markenschreibweise vereinheitlicht."
+  },
+  "body0": {
+    "text": "Stimmen Sie unter **Synchronisierung → Einstellungen** das Übertragungstempo auf die CPU-, Arbeitsspeicher-, Datenträger- und Netzlast ab. **Max. gleichzeitige Übertragungen** nennt 1–10 als Bereich, die Vorgabe ist 3. Das ist der empfohlene Betriebsbereich: Aktuell lässt sich jede positive Zahl speichern, auch über 10 und mit Nachkommastellen. Die Einstellung wirkt sofort nach dem Speichern auf das Modul. Laufende Arbeit braucht keinen Neustart.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\">\n  <a class=\"workflow-map-link\" href=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14-dark.webp\">\n    <picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14.webp\" alt=\"Desktop-Schritte: Max concurrent transfers ändern, Einstellung speichern und laufenden Übertragungsfortschritt prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture>\n  </a>\n  <figcaption>Legen Sie die Grundparallelität in den Synchronisierungseinstellungen fest und speichern Sie. Beurteilen Sie tatsächliche Uploads oder Downloads, statt nur die Zahl zu betrachten. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-transfer-concurrency-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>\n</figure>",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body4": {
+    "text": "## Bevor Sie beginnen",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Lassen Sie wichtige Ordner beim Test unverändert. Nutzen Sie ein Paar mit mehreren entbehrlichen Dateien, damit mehr als eine Übertragung zugleich möglich ist.\n- Notieren Sie vor Änderungen **Max. gleichzeitige Übertragungen**, **Upload-Limit (KB/s)** und **Downloadgrenze (KB/s)**.\n- Das Paar darf weder **Pausiert**, **Offline**, **Wartet**, **Aktion erforderlich** noch **Berechtigung nötig** sein. Parallelität umgeht diese Zustände nicht.\n- Die Einstellung gilt geräteweit für die Synchronisierung und hängt nicht von Workspace-Rolle oder Tarif ab. Das angemeldete Mitglied braucht weiterhin Lese- und Schreibberechtigung für die Cloud-Dateien.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Öffnen Sie **Synchronisierung** → **Einstellungen** und suchen Sie **Max. gleichzeitige Übertragungen**.\n2. Geben Sie eine ganze Zahl von **1** bis **10** ein, wie im Zahlenfeld angegeben. Beginnen Sie mit der Vorgabe **3**. Nutzen Sie bei begrenzter Rechnerleistung oder Netzkapazität 1–2. Erhöhen Sie schrittweise, solange Gerät und Netz gut reagieren. Beim Speichern und im Modul werden zwar positive Bruchzahlen und Werte über 10 akzeptiert, aber nicht als unterstützte Einstellungen validiert. Dadurch können unerwartete Worker-Zahlen entstehen.\n3. Wird die Übertragung durch die Bandbreite begrenzt, setzen Sie **Upload-Limit (KB/s)** oder **Downloadgrenze (KB/s)**. **0** bedeutet unbegrenzt. Jedes Limit gilt gemeinsam für alle Übertragungen, nicht je Datei.\n4. Wählen Sie **Einstellungen speichern**. Es erscheint **Synchronisierungseinstellungen gespeichert**. Die App speichert die Raten als Bytes pro Sekunde und passt die laufende Übertragungsbegrenzung an.\n5. Kehren Sie zur **Übersicht** zurück. Wählen Sie beim Testpaar **Jetzt synchronisieren** und beobachten Sie den Fortschritt. Die Live-Zeile kann Prozent, Datei- oder Byte-Zahlen, Tempo und Restzeit zeigen. Unterscheiden Sie unter **Aktivität** zwischen Scannen, Abgleich und der Übertragung von Dateidaten.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\" alt=\"Sync Activity der dosya-Desktop-App mit zeitgestempelten Aktionen zur Bewertung geänderter Parallelität.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Activity zeigt, ob das Paar abgleicht, scannt, hoch- oder herunterlädt, während Sie das neue Übertragungsbudget prüfen. <a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>\n</figure>",
+    "changed": true,
+    "why": "Markenschreibweise vereinheitlicht."
+  },
+  "body14": {
+    "text": "Die Zahl legt die Grundkapazität fest und garantiert nicht ständig genau so viele Netzanforderungen. Die allgemeine Synchronisierung nutzt den gespeicherten positiven Wert für ihr paarübergreifendes Übertragungssemaphor. Direkte vorsignierte Gruppen runden zuerst ab und leiten daraus größere Worker-Pools ab: Standard- oder gemischte Dateien nutzen `min(12, max(2, floor(setting) × 2))`. Dateien bis **256 KiB** können bis zur doppelten Standardzahl nutzen, höchstens 16. Bei der Vorgabe 3 sind die Gruppengrenzen 6 Standard- und 12 Kleinstdatei-Worker. Einzeldateien, Scannen, API-Drosselung und Bandbreitenlimits können Kapazität ungenutzt lassen.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Nach **Einstellungen speichern** läuft ein ausgelasteter Testzyklus mit der neuen Geräteeinstellung weiter. Dateien erreichen das vom Modus bestimmte Ziel und die App bleibt bedienbar. Für abgeleitete Direktupload-Worker gibt es keinen eigenen Zähler. Prüfen Sie fertige Dateien, Tempo und Fehler, statt die Parallelität aus einem Fortschrittsbalken abzuleiten.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body20": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Der Wert verhält sich unerwartet.** Kehren Sie zu einer ganzen Zahl von 1 bis 10 zurück. Das Feld nennt diesen Bereich, erzwingt aber weder den Höchstwert noch eine ganze Zahl. Verwenden Sie hier nicht null für unbegrenzt. Nur in den beiden Bandbreitenfeldern bedeutet null unbegrenzt.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body24": {
+    "text": "**Ein höherer Wert ist langsamer.** Stellen Sie den alten Wert wieder her. Viele kleine Dateien, konkurrierende Datenträgerzugriffe, Server-Anfragelimits oder ein gemeinsames Bandbreitenlimit können mehr Worker wirkungslos machen. Eine Zeile mit **Wartet** wird nach der Server-Wiederholungszeit fortgesetzt.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body26": {
+    "text": "**Übertragungen wirken weiter nacheinander.** Mehrere geeignete Dateien müssen zugleich bereit sein. Eine große Datei, eine Scanphase, ein Konflikt oder eine Warteschlange mit einer Datei zeigen keine parallele Arbeit.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "**Einstellungen gespeichert, Dateien aber gescheitert.** Öffnen Sie in der **Übersicht** die Anzeige **N Dateien nicht synchron** und lesen Sie die Dateifehler. Parallelität behebt weder Berechtigungen, Speicherlimits, Sperren noch unzugängliche lokale Pfade.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "- [Synchronisierung prüfen](/desktop/sync-issues)\n- [Modus wählen](/desktop/sync-modes)\n\n",
+    "changed": false,
+    "why": ""
+  }
+}

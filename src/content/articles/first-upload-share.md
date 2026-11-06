@@ -1,5 +1,5 @@
 ---
-{"articleId":"hc-first-upload-share","locale":"en","revision":1,"title":"Complete your first upload and sharing task","summary":"Upload a harmless sample file, confirm its completed cloud copy, create a suitable sharing link, and test the recipient experience before sending it.","category":"uploading","articleSlug":"first-upload-and-share","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed this start-to-finish journey against the current locally verified upload and sharing flows on 2026-10-12. Screenshots come from isolated completed-upload and generated-link checks.","related":["hc-upload-files","hc-create-link","hc-password-link","hc-unavailable-link"],"keywords":["first upload","share first file","upload and share","test share link","recipient view","getting started"]}
+{"articleId":"hc-first-upload-share","locale":"en","revision":2,"title":"Complete your first upload and sharing task","summary":"Upload a harmless sample file, confirm its completed cloud copy, create a suitable sharing link, and test the recipient experience before sending it.","category":"uploading","articleSlug":"first-upload-and-share","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed this start-to-finish journey against the current locally verified upload and sharing flows on 2026-10-12. Screenshots come from isolated completed-upload and generated-link checks. Narrow source check on 2026-10-23: apps/web/src/pages/uploads.tsx renders upload.action.selectFiles and upload.action.selectFolder in the drop area. Updated only the quoted picker controls to Select files and Select folder; no production upload was performed.","related":["hc-upload-files","hc-create-link","hc-password-link","hc-unavailable-link"],"keywords":["first upload","share first file","upload and share","test share link","recipient view","getting started"]}
 ---
 This quick journey takes one harmless sample file from your device to a tested recipient link. It helps confirm your workspace, upload permission and sharing setup before you send important material.
 
@@ -15,7 +15,7 @@ This quick journey takes one harmless sample file from your device to a tested r
 
 1. Open **Uploads**.
 2. Under **Upload options**, confirm the destination folder. **Root (top level)** means the workspace's top level.
-3. Select **browse for files**, choose the sample and keep the browser tab open.
+3. Select **Select files**, choose the sample and keep the browser tab open.
 4. Wait until the upload row says **Done**.
 5. Select **View file** or **Go to location**.
 6. In **Files**, confirm the name, size and destination. Open the sample if its format supports a preview.

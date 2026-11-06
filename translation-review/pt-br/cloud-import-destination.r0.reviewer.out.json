@@ -1,0 +1,49 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Escolher o destino da importação da nuvem",
+    "summary": "Confirme onde chegam as importações dos provedores na versão atual, escolha primeiro o espaço de trabalho ativo e confira o destino na raiz antes da transferência.",
+    "verification": "Revisado localmente em 2026-10-14 com base em apps/web/src/pages/integrations/google.tsx, apps/web/src/pages/integrations/onedrive.tsx, apps/web/src/pages/integrations/dropbox.tsx, apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/api/src/pages/api/cloud/imports/index.ts. O comportamento de “Escolher o destino da importação da nuvem” em produção não foi testado. Esta revisão aguarda publicação.",
+    "keyword0": "destino da importação",
+    "keyword1": "pasta da importação da nuvem",
+    "keyword2": "selecionar arquivos para importar",
+    "keyword3": "destino do Google Drive",
+    "keyword4": "destino do OneDrive",
+    "keyword5": "destino do Dropbox",
+    "keyword6": "integração de armazenamento na nuvem",
+    "keyword7": "ajuda do dosya",
+    "alt11": "Mapa em quatro etapas para escolher o destino da importação da nuvem: trocar para o espaço de trabalho de destino no dosya antes de importar, confirmar participação e permissão para enviar, exigir importing into workspace root no rodapé e, após a conclusão, localizar o item raiz importado no espaço ativo.",
+    "body0": "As páginas atuais de configuração do Google Drive, OneDrive e Dropbox enviam `destFolderId=null`. Por isso, o seletor importa para a raiz do espaço de trabalho ativo. O rodapé exibe o rótulo que define o destino: **importing into workspace root**.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/import-destination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/import-destination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/import-destination-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/import-destination-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/import-destination-help-workflow-2026-10-14.webp\" alt=\"Mapa em quatro etapas para escolher o destino da importação da nuvem: trocar para o espaço de trabalho de destino no dosya antes de importar, confirmar participação e permissão para enviar, exigir importing into workspace root no rodapé e, após a conclusão, localizar o item raiz importado no espaço ativo.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>O mapa começa com “Troque para o espaço de trabalho de destino no dosya antes de abrir a importação da nuvem” e termina com “Após a conclusão, localize o item raiz importado no espaço de trabalho ativo”. <a class=\"workflow-map-full\" href=\"/screenshots/import-destination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/import-destination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/import-destination-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body4": "## Etapas",
+    "body6": "1. Troque para o espaço de trabalho que deve receber os arquivos no dosya antes de abrir a página de integração do provedor.\n2. Confirme que sua função permite enviar arquivos ali. A API recusa quem não é membro com **Not a member of this workspace** e uma função restrita com **No upload permission**.\n3. Escolha **Importar** na conta, selecione um arquivo ou uma pasta que você já conferiu e leia o rodapé antes de enviar.\n4. Exija que o rodapé mostre a contagem desejada seguida de **importing into workspace root**. Pare se esperava um seletor de pastas aninhadas.\n5. Escolha **Importar** e aguarde **Importação iniciada**, que fixa na tarefa o espaço de trabalho e o destino raiz nulo.\n6. Após a conclusão, abra a raiz do espaço de trabalho ativo e localize o arquivo importado no nível superior ou a pasta selecionada.",
+    "body8": "O componente do diálogo aceita um ID de pasta, e a API verifica se esse destino existe e não está excluído. Mas nenhuma página de provedor disponível envia um ID. Não prometa um destino aninhado com base apenas no suporte do componente em testes. Selecionar uma pasta remota cria ou reutiliza essa pasta na raiz do espaço de trabalho e mapeia seus descendentes abaixo dela.",
+    "body10": "## Resultado esperado",
+    "body12": "A importação aparece na raiz do espaço de trabalho ativo. Um arquivo remoto selecionado chega diretamente ali. Uma pasta remota selecionada aparece no nível superior, com a descoberta da subárvore em segundo plano.",
+    "body14": "## Guias relacionados",
+    "body16": "- [Conectar uma conta da nuvem](/integrations/connect-cloud-account)\n- [Acompanhar o progresso da importação da nuvem](/integrations/import-progress)\n- [Importar do Google Drive](/integrations/google-drive)\n- [Organizar arquivos após importar](/files/organize-files)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed means revisado localmente com base em; paths/date remain immutable."
+    },
+    "alt11": {
+      "english": "importing into workspace root is the exact label fragment in the English screenshot.",
+      "term": "Workflow is this pictured destination-check sequence, not an n8n workflow."
+    },
+    "body0": {
+      "english": "importing into workspace root is a canonical shortened fragment of the full footer template with selectionCount and destination. No exact shortened catalog label exists, so retained English."
+    },
+    "body6": {
+      "english": "Not a member of this workspace and No upload permission are actual raw API responses. importing into workspace root is an absent exact short footer label, so retained English."
+    },
+    "body8": {
+      "term": "Remote folder is pasta remota, not a named rclone conexão remota."
+    },
+    "body12": {
+      "term": "Remote files/folders are arquivo/pasta remota from the provider, not a named rclone conexão remota."
+    }
+  }
+}

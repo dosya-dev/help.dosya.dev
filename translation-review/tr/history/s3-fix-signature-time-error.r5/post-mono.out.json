@@ -1,0 +1,86 @@
+{
+  "target": "tr",
+  "translationReviewedAt": "2026-10-22",
+  "results": {
+    "title": "S3 imza zamanı hatasını düzeltme",
+    "summary": "S3 imza uyuşmazlığıyla önceden imzalanmış URL süresini ayırt edin. İmzalayan makinenin saatini kontrol edip yeni imzalı salt okunur istek deneyin.",
+    "verification": "2026-10-14 tarihinde yerel kod tabanı uygulaması ve testlerle incelendi. Yerel kanıtlar: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}. Kod incelemesi, RequestTimeTooSkewed kodu veya normal üstbilgi/gelecek tarihli ön imza saat sapması toleransı uygulanmadığını doğrular. Resmî kaynaklar: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://support.apple.com/guide/mac-help/set-the-date-and-time-mchlp2996/mac; https://learn.microsoft.com/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings; https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html. Dış komutlar kaynaktan türetildi. Belirtilen yerlerde geçici yerel test verileriyle kontrol edildi. Üretim erişim bilgisi veya uzaktan yazma kullanılmadı. Mevcut görseller asıl doğrulama kapsamını korur. Ek resmî kaynak kontrolleri: https://github.com/systemd/systemd/blob/main/man/timedatectl.xml; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. İnceleme düzeltmesi: Önceki çizim, güncel kılavuzu izleyen kaynaktan türetilmiş akış şemasıyla değiştirildi. İki 1200x675 tema, metin kırpılması ve dar sayfa/tam boyut davranışı açısından incelendi. Şemalar komut aşamalarını gösterir, uydurma uygulama arayüzü değildir.",
+    "keyword0": "S3 RequestTimeTooSkewed hatasını düzeltme",
+    "keyword1": "SignatureDoesNotMatch hatası",
+    "keyword2": "önceden imzalanmış URL süresi doldu",
+    "keyword3": "S3 saat ve imzalama",
+    "alt7": "Akış şeması: imza uyuşmazlığını URL süresinden ayırma, gerçek imzalayanı kontrol etme, yeni istek oluşturma ve salt okunur kova listesi deneme.",
+    "body0": "Saat veya erişim bilgilerini değiştirmeden S3 yanıtının tam {keep00062} ve {keep00063} alanlarını okuyun. {keep00012}, {keep00013} ve süresi dolmuş önceden imzalanmış URL farklı hatalardır. Güncel dosya.dev ağ geçidi aşağıdaki son iki durumu üretir. {keep00014} yanıtını veya belgelenmiş normal istek saat sapması toleransını **uygulamaz**.",
+    "body2": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}Akış şeması: imza uyuşmazlığını önceden imzalanmış URL süresinden ayırın. Gerçek imzalayanı kontrol edip yeni istek oluşturun. Salt okunur kova listelemesini deneyin. {keep00054}Ekran görüntüsünü tam boyutta açın{keep00055}.{keep00056}{keep00057}",
+    "body4": "## Başlamadan önce: gerçek hatayı belirleyin",
+    "body6": "Hatalı tek işlemin durumunu, gizli bilgileri çıkarılmış XML Code/Message değerlerini, istemci sürümünü ve gerçek uç nokta sunucusu/yolunu kaydedin. dosya.dev kimlik doğrulama XML’i **RequestId** içerir (şu anda {keep00015}). Tanılama sunucu saati veya en fazla sapma alanı garanti edilmez. Paylaşacağınız her şeyden Authorization, S3 sırları ve önceden imzalanmış URL’nin tüm sorgusunu kaldırın.",
+    "body8": "| Yanıt | Güncel dosya.dev uygulamasındaki anlamı |\n| --- | --- |\n| 403 {keep00016} / {keep00017} | Yeniden hesaplanan SigV4 imzası farklı. Sır eşleşmesini veya imzalı verinin değişmesini inceleyin. Bu mesaj tek başına yanlış saati kanıtlamaz. |\n| 403 {keep00018} / {keep00019} | Önceden imzalanmış istekte imzalı zaman damgası ve belirtilen geçerlilik süresi aşılmış. |\n| 400 {keep00020} / {keep00021} | Sorguyla doğrulanan istekte zorunlu geçerlilik süresi eksik. |\n| 400 {keep00022} / {keep00023} | Belirtilen süre geçersiz. Düzenlemek yerine yeniden oluşturun. |\n| 400 {keep00024} / {keep00025} | Önceden imzalanmış tarih, ayrıştırıcının {keep00026} biçiminde değil. |\n| 403 {keep00027} / {keep00028} | İmzalı üstbilgi isteğinde zaman damgası yok. |\n| 403 {keep00029} | Erişim kimliği geçersiz, geçersiz kılınmış, süresi dolmuş veya kullanılamıyor. Saati düzeltmek anahtarı geri getirmez. |",
+    "body10": "Doğrulanan ön imza süresi **1–604.800 saniye (yedi gün)** aralığındadır. Sunucu geçerlilik süresinin tam dolduğu anı kabul eder, sonrasındaki her anı reddeder. Güncel üstbilgi doğrulamasında genel “±5/15 dakika” denetimi yoktur. Ön imza kodu da gelecek tarihli saat sapması aralığı sunmaz. Eski üstbilgi imzasının kullanılabilir kalacağına güvenmeyin. AWS toleransını burada varsaymayın. Her yeniden denemede yeni istek oluşturun.",
+    "body12": "İstemci **RequestTimeTooSkewed** bildiriyorsa isteğin AWS’ye, başka hizmete veya vekile değil gerçekten {keep00030} adresine gittiğini kontrol edin. İstemcinin açıklaması farklı alt yanıtı özetliyor olabilir. [AWS sorun giderme kılavuzu]({keep00058}) AWS imzalama saat hatalarını açıklar. dosya.dev’in zaman ilkesini tanımlamaz.",
+    "body14": "## Adımlar: imzalayan makinenin saatine bakın",
+    "body16": "1. Aynı imzalı veriyi tekrar göndermesin diye hatalı otomatik işi duraklatın. İmzanın bilgisayarınızda, konteynerde, derleme çalıştırıcısında veya uygulama sunucusunda mı oluşturulduğunu belirleyin. Tarayıcı saatini düzeltmek başka yerde oluşturulan imzayı düzeltemez.\n2. O sistemin UTC saatini inceleyin. Şu komutlar yalnızca saati/durumu gösterir, makineyi değiştirmez:\n{keep00009}\n{keep00010}",
+    "body18": "3. Kuruluşunuzun kullandığı güvenilir saat kaynağıyla karşılaştırın. UTC her saat diliminde aynı anı temsil eder. Yalnızca gösterim bölgesini değiştirmek saati senkronize etmez. Sunucunun HTTP Date üstbilgisi büyük farkları gösterebilir ama yetkili saat senkronizasyon hizmeti değildir. Vekil/önbellek nedeniyle yanıltabilir.\n4. Saat yanlışsa işletim sisteminin desteklenen otomatik saat ayarını veya yöneticinizin saat hizmetini kullanın. macOS Tarih ve Saat otomatik tarih/saat ayarını, Windows Tarih ve saat senkronizasyon kontrollerini sunar. systemd Linux’ta NTP durumunu kontrol edin. Yönetilen cihaz, sanal makine ve konteynerler için ana makine yöneticisi gerekebilir. Değişiklikten sonra UTC çıktısını tekrar doğrulayın.",
+    "body20": "Komutlar platformunuzda hizmet veya izin gerektirebilir. Hatalı {keep00031} veya {keep00032} komutu, dosya.dev erişim bilgilerinin geçersizliğini kanıtlamaz. HTTPS doğrulamasını kapatmadan veya anahtar izinlerini genişletmeden imzalayanın saatini senkronize tutun.",
+    "body22": "## Adımlar: yeni imzalı salt okunur test yapın",
+    "body24": "Doğru ayarlanmış AWS CLI v2 profili kullanın. Burada adı {keep00033}. **S3** erişim kimliği/sır çiftini içermeli. {keep00034} ve {keep00035} değeri {keep00036} olmalı. {keep00064} açıp S3 etkin anahtarı genişletin. {keep00065} seçin. Sır yalnızca oluşturma kutusunda bulunur. Tanılama için çalışma alanına bağlı, S3 ağ geçidine izin veren **Salt okunur** anahtar kullanın. Çalışma alanı rolünüz de S3 ve listelemeye izin vermeli.",
+    "body26": "Sırrı komut argümanı yapmayın. Profili {keep00037} ile etkileşimli ayarlayın. İlgisiz mevcut profilin üzerine asla yazmayın. Yol tabanlı adreslemeyi {keep00038} ile ayarlayın. Aşağıdaki {keep00039} yerine **Entegrasyonlar → S3** bölümündeki **Bucket** değerini koyun:\n{keep00011}",
+    "body28": "Bu komutu çalıştırmak yeni bir isteğin imzalanmasını sağlar. Kayıtlı önceden imzalanmış URL’ye yeniden dene demek bunu yapmaz. Tek sayfa liste ve sıfır CLI çıkışı bekleyin. Boş konumda Contents olmayabilir. Salt okunur liste dosya yazmaz veya silmez. Sonuç protokol, rol, IP, etkin saat veya kullanım reddine dönerse saat/imza belirtisi çözülmüştür ama erişim ayarı ayrıca düzeltilmeli. Anahtar rolünüzü aşamaz. Yalnızca imza düzeltmek için plan yükseltmek gerekmez. Anahtar sayısı sınırları ve normal plan kullanım kuralları geçerlidir.",
+    "body30": "## Önceden imzalanmış bağlantılar, vekiller ve imza uyuşmazlığı",
+    "body32": "**URL’nin süresi doldu.** URL’yi oluşturan güvenilir uygulamadan, imzalayanın saati düzeldikten sonra yenisini isteyin. {keep00040} uzatmayın, {keep00041} yeniden yazmayın veya parametreleri elle çıkarmayın. Bu değerler imzaya dahildir. Önceden imzalanmış URL, erişim bilgisi taşıyan bağlantıdır. Yalnızca amaçlanan alıcıyla paylaşın, herkese açık tanılamaya asla yapıştırmayın. Yenileme kalıcı dosya.dev paylaşımı değil, yeni URL verir. Bağlı erişim bilgisini geçersiz kılmak erişimi de kaldırır.",
+    "body34": "**Saat doğru ama SignatureDoesNotMatch sürüyor.** {keep00042} kimliğini o anahtar için oluşturulan sırla eşleştirin. Uç noktada {keep00043} olmalı, yol tabanlı adresleme açık olmalı. İmzalı yöntem, nesne yolu, kodlanmış sorgu, Host ve gövde özeti üstbilgileri değişmeden ulaşmalı. İmzalı parçayı değiştiren vekil imzayı bozabilir. Hatalı gerçek işin seçtiği profili kontrol edin. Açık {keep00044} seçeneği olmayan komutlar ortam erişim bilgilerini seçebilir. Amaçlanan kaynakları {keep00045} ile özel olarak inceleyin.",
+    "body36": "**Önbellekten veya yeniden gönderilen istek.** İşin kayıtlı Authorization üstbilgilerini veya önceden imzalanmış URL’leri yeniden kullanmasını kapatın. SDK her isteği gönderirken imzalasın. Aynı baytları göndermek eski geçerlilik süresini korur. Doğrudan erişimle vekili atlarsanız farklı sunucular arasında tek imza taşımayın. Her yolda yeni imzayla davranışı karşılaştırın.",
+    "body38": "**Sır kayıp veya sızmış.** S3 {keep00066} sırrı geri getiremez. Yeni erişim bilgisi oluşturup ilgili imzalayanı güncelleyin. Yenisini doğruladıktan sonra sızan anahtarı geçersiz kılın. Geri alınamaz, o anahtar/çifti kullanan tüm istemcileri etkiler. Bulut dosyaları kalır. Tek istek hatalı diye diğer istemcilerin anahtarlarını yenilemeyin.",
+    "body40": "## Beklenen sonuç",
+    "body42": "Yeni oluşturulan salt okunur istek doğru dosya.dev kovasında çalışır veya ayrıca incelenebilen tam erişim reddi döndürür. İmzalamanın çalıştığını anlamak için veri değişikliği gerekmez. Düzeltilen imzalayanı, uç noktayı ve zaman damgasını özel bir kayıtta saklayın. Sonraki zamanlanmış iş aynı ayarı kullansın.",
+    "body44": "## İlgili kılavuzlar",
+    "body46": "- [AWS CLI profili ve aktarım testi]({keep00059})\n- [S3 bağlantı alanları ve izin sınırı]({keep00060})\n- [Diğer S3 erişim sorunlarını giderme]({keep00061})"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "catalog": "Code/Message ham XML eleman adlarıdır. Kod/Mesaj genel arayüz etiketleri uygulanmaz.",
+      "term": "Expired, süresi dolmuş sıfatıyla çekimlenir."
+    },
+    "body6": {
+      "catalog": "RequestId, Authorization ve Code/Message ham protokol alan adlarıdır.",
+      "term": "Message ham XML alanıdır."
+    },
+    "body24": {
+      "catalog": "Read only gerçek profile.label.readOnly=Salt okunur kapsamıdır."
+    },
+    "body26": {
+      "catalog": "Bucket yerelleştirilmemiş bağlantı alanıdır; Entegrasyonlar → S3 gerçek gezinme kataloğudur.",
+      "term": "Never yasaktır, süresiz seçeneği değil. Replace örnek kimliği yerleştirmedir, metin Değiştir düğmesi değil."
+    },
+    "summary": {
+      "term": "Expiry önceden imzalanmış URL süresidir; Türkçe kısa tamlama kaynak anlamını korur."
+    },
+    "verification": {
+      "term": "URL’lerdeki configure/settings/latest/troubleshooting/cli teknik yol bölümleri çevrilmez. Remote uzaktan yazmadır, senkronizasyon bulut tarafı değil. Erişim bilgisi tekil çekimlidir. Scope görsellerin doğrulama kapsamıdır, OAuth izin kapsamı değil."
+    },
+    "alt7": {
+      "term": "Expiry kısa URL süresi olarak ifade edildi."
+    },
+    "body2": {
+      "term": "Expiry bu paragrafta önceden imzalanmış URL süresidir."
+    },
+    "body8": {
+      "term": "Restore anahtarı geri getirme eylemidir, silinen dosyayı geri yükleme değil. Expired süresi dolmuş sıfatıdır."
+    },
+    "body28": {
+      "term": "Contents AWS yanıt alanıdır, kitabın içindekiler bölümü değil."
+    },
+    "body32": {
+      "term": "Diagnostics bu bağlamda tanılama kayıtlarıdır, uygulama Tanılama bilgileri kartı değil."
+    },
+    "body38": {
+      "term": "Yeni erişim bilgisi tekil tamlama biçimindedir, yeni bir erişim kümesini belirtir."
+    },
+    "keyword3": {
+      "nbsp": "S3 protokol adı, sayı ölçüsü değil. Ardındaki saat arama kelimesidir."
+    },
+    "body10": {
+      "decimal": "604.800 altı yüz dört bin sekiz yüz saniye anlamında Türkçe binlik ayıracıdır."
+    }
+  }
+}

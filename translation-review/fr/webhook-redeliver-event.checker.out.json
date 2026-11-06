@@ -1,0 +1,41 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Renvoyer un événement de webhook en échec",
+    "summary": "Planifiez un nouvel envoi pour un événement de webhook conservé, distinguez le nouvel ID d’envoi de l’ID d’événement inchangé, puis vérifiez le résultat côté récepteur.",
+    "verification": "Sources examinées localement le 2026-10-14 dans ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧. Le renvoi d’un événement de webhook en échec n’a pas été exécuté en production. Cette révision attend sa publication.",
+    "keyword0": "renvoyer un événement de webhook",
+    "keyword1": "gestion des points de terminaison webhook",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre panneaux : choix d’un envoi en échec, mise en file avec Renvoyer, distinction entre l’ID d’événement conservé et le nouvel ID d’envoi, puis vérification de la nouvelle ligne.",
+    "alt8": "Référence pour renvoyer un événement de webhook en échec : présentation de l’API REST dosya avec les liens Get API Key et View SDKs.",
+    "body0": "Le renvoi manuel crée une nouvelle trace de tentative pour l’événement stocké. Il copie ses données et son ID à l’identique, attribue un nouvel ID d’envoi et démarre un nouveau cycle normal de reprises.",
+    "body2": "⟦G⟧⟦H⟧⟦I⟧⟦J⟧⟦K⟧⟦L⟧⟦M⟧⟦N⟧Quatre panneaux : choix d’un envoi en échec, mise en file avec Renvoyer, distinction entre l’ID d’événement conservé et le nouvel ID d’envoi, puis vérification de la nouvelle ligne. ⟦O⟧Voir la capture en taille réelle⟦P⟧.⟦Q⟧⟦R⟧",
+    "body4": "## Étapes",
+    "body6": "1. Réparez le récepteur et vérifiez l’idempotence par ID d’événement avant tout rejeu. Un renvoi manuel peut répéter un effet en aval si la déduplication repose seulement sur l’ID d’envoi.\n2. Ouvrez ⟦AD⟧, choisissez le point de terminaison et dépliez ⟦AE⟧. Repérez la ligne ⟦AF⟧ voulue par le type d’événement, l’heure de création, la réponse ou l’erreur et le nombre de tentatives.\n3. Vérifiez si l’événement a déjà modifié l’état en aval malgré l’échec de son accusé de réception. Si oui, gardez cet état et laissez la trace d’idempotence absorber le rejeu.\n4. Sélectionnez ⟦AG⟧ sur cette ligne. L’interface le propose pour tout état : ne rejouez pas une ligne ⟦AH⟧ sauf si un second envoi volontaire est sûr.\n5. Interprétez **Renvoi en attente — Une nouvelle tentative d’envoi a été programmée.** comme une confirmation de planification. La route crée un nouvel envoi ⟦E⟧ à zéro tentative, en gardant l’ID ⟦F⟧ et le corps d’origine.\n6. Actualisez la page 1 de ⟦AI⟧ et examinez la nouvelle ligne jusqu’au statut ⟦AJ⟧ ou à une reprise planifiée. Rapprochez son nouvel ID d’envoi des traces du récepteur et vérifiez que l’ID d’événement n’a produit aucun effet en double.",
+    "body8": "Chaque renvoi manuel peut faire l’objet de six tentatives selon l’espacement standard. dosya limite l’action à 20 requêtes par utilisateur en cinq minutes pour que ce point de terminaison ne soit pas la source d’un flot de requêtes sortantes.",
+    "body10": "⟦S⟧⟦T⟧⟦U⟧⟦V⟧⟦W⟧Référence pour renvoyer un événement de webhook en échec : présentation de l’API REST dosya avec les liens Get API Key et View SDKs. ⟦X⟧Voir la capture en taille réelle⟦Y⟧.⟦Z⟧⟦AA⟧",
+    "body12": "## Résultat attendu",
+    "body14": "Un nouvel enregistrement d’envoi porte l’événement d’origine jusqu’au récepteur réparé. L’ID d’envoi change pour le suivi, l’ID d’événement reste stable pour l’idempotence et le résultat en aval n’existe qu’une fois.",
+    "body16": "⟦AK⟧ signifie qu’aucune confirmation fiable de rejeu n’a été renvoyée. Rechargez la liste avant de recliquer pour qu’une requête retardée ne mette pas en file un doublon inutile.",
+    "body18": "**La nouvelle ligne reste En attente.** Lisez ⟦AL⟧ : après une réponse hors 2xx ou un délai de dix secondes dépassé, l’envoi suit le calendrier habituel, sans réussite immédiate.",
+    "body20": "## Guides associés",
+    "body22": "- [Créer un webhook](⟦AB⟧)\n- [Examiner les envois](⟦AC⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue, pas une mention de la clé API dans la prose."
+    },
+    "body10": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    },
+    "body6": {
+      "term": "Receipt désigne la confirmation de planification, pas un reçu de facturation. Duplicate effect est un effet en double, pas un fichier doublon."
+    },
+    "body16": {
+      "term": "Replay receipt signifie confirmation fiable du rejeu, pas reçu de facturation."
+    }
+  }
+}

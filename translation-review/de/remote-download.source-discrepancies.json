@@ -1,0 +1,44 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Home resolves to a confined member’s anchor rather than always the literal workspace root.",
+  "relatedArticles": [
+    "remote-download-start"
+  ],
+  "entries": [
+    {
+      "keys": [
+        "body8"
+      ],
+      "relatedSourceKeys": {
+        "remote-download-start": [
+          "body14"
+        ]
+      },
+      "sourceClaim": "Home is the workspace root; leave Home selected for workspace root.",
+      "currentImplementation": "POST /api/remote-downloads normalizes a null folderId to scope.anchor when membership is confined, then checks that subtree. Home still renders common.label.home, but its effective destination is the assigned folder anchor for that member. The newer destination guide states the exception explicitly.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/remote-downloads/index.ts",
+          "symbols": [
+            "POST",
+            "scope.anchor",
+            "folderId = folderId ?? scope.anchor"
+          ]
+        },
+        {
+          "file": "apps/web/src/pages/integrations/remote-download.tsx",
+          "symbols": [
+            "folder.id",
+            "common.label.home"
+          ]
+        },
+        {
+          "file": "apps/help/src/content/articles/remote-download-destination.md",
+          "section": "Before you start"
+        }
+      ],
+      "resolution": "Qualify Home’s effective destination for confined membership in English generic guide and start guide, then affected locales together before publication. German preserves current English source pending this coordinated correction."
+    }
+  ]
+}

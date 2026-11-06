@@ -1,0 +1,47 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Distingue archivos no disponibles y accesos denegados en la API",
+    "summary": "Interpreta respuestas 404 y 403 de archivos sin probar IDs ajenos, revelar un recurso oculto ni confundir un fallo de permisos con una eliminación.",
+    "verification": "Revisión local del 15/10/2026 frente a {keep00000}, {keep00001}, {keep00002} y {keep00003}. Estado en producción: aún no se han muestreado respuestas reales 403 y 404 tras esta reescritura.",
+    "keyword0": "archivo no encontrado y acceso denegado por API",
+    "keyword1": "flujos de lectura de API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: parte de un ID de archivo fiable, revisa clave y espacio de trabajo, conserva el cuerpo exacto 403 o 404 y resuelve sin probar otros IDs.",
+    "alt8": "Referencia sobre archivos no disponibles y accesos denegados: página general de API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "Una solicitud de archivo puede devolver 404 para evitar revelar un recurso. El estado por sí solo no prueba que se haya eliminado. Diagnostica solo IDs que tu integración ya haya recibido legítimamente.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Cuatro paneles: parte de un ID de archivo fiable, revisa clave y espacio de trabajo, conserva el cuerpo exacto 403 o 404 y resuelve sin probar otros IDs. {keep00023}Abrir captura a tamaño completo{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Qué puede significar cada respuesta",
+    "body6": "En {keep00004}, 404 {keep00005} cubre un ID desconocido o irresoluble, un archivo oculto a quien solicita y una clave de sitio WordPress dirigida fuera de su carpeta. Esa respuesta común evita revelar que existe.",
+    "body8": "Un archivo localizado puede devolver 403 {keep00006} si falta pertenencia a su espacio de trabajo. Otros cuerpos 403 precisan la causa: {keep00007}, {keep00008}, un resultado estructurado {keep00009}, un espacio de trabajo fijado distinto o rechazo por ámbito o protocolo de la clave de API.",
+    "body10": "## Pasos",
+    "body12": "1. Parte de un ID de archivo ya devuelto a la misma integración y anota el espacio de trabajo, carpeta e identidad de clave esperados.\n2. Confirma que la credencial está completa, sin caducar, permitida en API REST y sin carpeta de referencia.\n3. Compara su espacio de trabajo fijado con el del archivo conocido y comprueba que el miembro actual siga perteneciendo a él.\n4. Solicita {keep00010}. Conserva estado exacto y cuerpo de error sin datos sensibles, en vez de reducir ambos a «no encontrado».\n5. Ante 403, resuelve la regla indicada de ámbito, protocolo, espacio fijado, rol, restricción o bloqueo. Ante 404, consulta el estado fiable de la aplicación y la interfaz de dosya en vez de probar IDs contiguos.\n6. Reintenta el ID conocido solo tras corregir la condición. Si persiste un 404 que protege la privacidad, trata el recurso como no disponible para quien solicita.",
+    "body14": "## Comportamiento seguro del cliente",
+    "body16": "No enumeres valores {keep00011} adivinados para distinguir casos. Un archivo oculto se comporta deliberadamente como ausente. Una clave de API normal anclada a una carpeta se rechaza antes de este gestor en todas las solicitudes REST de archivos, aunque la carpeta contenga el archivo. Usa WebDAV o S3 para ese diseño de credencial.",
+    "body18": "La respuesta estructurada de bloqueo es HTTP 403 con {keep00012}, su {keep00013} y {keep00014}. Da a quien tiene acceso legítimo información para seguir el flujo de desbloqueo. Un archivo oculto sigue devolviendo 404.",
+    "body20": "## Resultado esperado",
+    "body22": "El cliente protege la privacidad al tratar 404 como no disponible, muestra causas precisas de 403 a un operador autorizado y nunca usa IDs ajenos para deducir si existen datos privados.",
+    "body24": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Referencia sobre archivos no disponibles y accesos denegados: página general de API REST de dosya con enlaces Get API Key y View SDKs. {keep00032}Abrir captura a tamaño completo{keep00033}.{keep00034}{keep00035}",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Lista archivos con la API]({keep00036})\n- [Gestiona errores de API]({keep00037})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key and View SDKs are historical English screenshot link labels, not translatable API-key nouns or current Spanish app controls."
+    },
+    "body24": {
+      "term": "Get API Key and View SDKs are historical English screenshot link labels, not translatable API-key nouns or current Spanish app controls."
+    },
+    "body8": {
+      "term": "pin means the API credential fixed to a workspace, not a personal group-item pointer covered by acceso. «espacio de trabajo fijado» preserves the authentication boundary."
+    },
+    "body12": {
+      "term": "pin means the API credential fixed to a workspace, not a personal group-item pointer covered by acceso. «espacio de trabajo fijado» preserves the authentication boundary."
+    },
+    "body16": {
+      "term": "anchor: Anchor is the API credential’s folder boundary, not a comment page/time referencia. Anclada a una carpeta and la carpeta preserve that folder-restriction sense."
+    }
+  }
+}

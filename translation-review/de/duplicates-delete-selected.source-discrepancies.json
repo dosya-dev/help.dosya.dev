@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Duplicate cleanup confirmation amount describes selected files, not per-group wasted bytes.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "The confirmation shows the selected groups' reclaimable byte total.",
+      "currentImplementation": "DuplicatesPage computes bytesSelected with selectedBytes(groups,selected). That helper sums g.size_bytes once per selected file. It does not sum g.wasted_bytes or a group reclaimable total. A three-copy group with 10 MB per copy has wasted_bytes 20 MB, but selecting one copy shows10 MB and selecting all three shows30 MB. The general review guide correctly calls it the selected-byte estimate.",
+      "evidence": [
+        {
+          "file": "apps/web/src/pages/duplicates.tsx",
+          "symbols": [
+            "bytesSelected",
+            "duplicates.description.thisFreesBytesselectedFilesGoToTheTrashAndCanBe"
+          ]
+        },
+        {
+          "file": "apps/web/src/lib/duplicates.ts",
+          "symbol": "selectedBytes"
+        }
+      ],
+      "resolution": "Correct English body6 and affected locales to describe selected-file bytes, and keep immediate soft-delete storage retention separate from possible later permanent release. German preserves source pending coordinated correction and remains unpublished."
+    }
+  ]
+}

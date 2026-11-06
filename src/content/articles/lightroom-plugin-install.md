@@ -2,14 +2,14 @@
 {
   "articleId": "hc-lightroom-plugin-install",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Install the Dosya Lightroom Classic plug-in",
-  "summary": "Install dosya.lrplugin in Lightroom Classic, approve the browser connection and verify your workspace. Includes requirements, updates and disconnect recovery.",
+  "summary": "Install the dosya plug-in from Adobe Exchange or the ZIP in Lightroom Classic, approve the browser connection and verify your workspace. Includes requirements, updates and disconnect recovery.",
   "category": "integrations",
   "articleSlug": "lightroom-plugin-install",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14; no production account or native client installation performed. Product claims checked against src/lib/lightroom-integration.ts; src/pages/integration/lightroom.astro; apps/lightroom/scripts/build.sh; apps/lightroom/dosya.lrdevplugin/Info.lua; apps/lightroom/dosya.lrdevplugin/DosyaUI.lua; apps/lightroom/dosya.lrdevplugin/DosyaAccount.lua; apps/lightroom/dosya.lrdevplugin/DosyaErrors.lua; apps/lightroom/tests/account_test.lua; apps/lightroom/tests/errors_test.lua; apps/api/src/lib/lightroom/connect.ts; apps/api/src/pages/api/lightroom/connect/poll.ts; apps/api/src/pages/api/lightroom/connect/decide.ts; apps/api/src/lib/lightroom/repo.ts; apps/api/src/lib/share/create.ts; apps/lightroom/tests/static_test.lua; apps/lightroom/tests/final_fix_test.lua; apps/api/src/pages/api/lightroom/connect/start.ts; apps/api/src/pages/api/lightroom/connection.ts. External client procedure checked against https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-presets-settings-plug-ins.html. Light/dark process diagrams depict documented controls and outcomes, not captured UI.",
+  "lastReviewed": "2026-10-22",
+  "verification": "Adobe Exchange listing (https://exchange.adobe.com/apps/cc/206096) added 2026-10-22 after Adobe approved it. Source-reviewed 2026-10-14; no production account or native client installation performed. Product claims checked against src/lib/lightroom-integration.ts; src/pages/integration/lightroom.astro; apps/lightroom/scripts/build.sh; apps/lightroom/dosya.lrdevplugin/Info.lua; apps/lightroom/dosya.lrdevplugin/DosyaUI.lua; apps/lightroom/dosya.lrdevplugin/DosyaAccount.lua; apps/lightroom/dosya.lrdevplugin/DosyaErrors.lua; apps/lightroom/tests/account_test.lua; apps/lightroom/tests/errors_test.lua; apps/api/src/lib/lightroom/connect.ts; apps/api/src/pages/api/lightroom/connect/poll.ts; apps/api/src/pages/api/lightroom/connect/decide.ts; apps/api/src/lib/lightroom/repo.ts; apps/api/src/lib/share/create.ts; apps/lightroom/tests/static_test.lua; apps/lightroom/tests/final_fix_test.lua; apps/api/src/pages/api/lightroom/connect/start.ts; apps/api/src/pages/api/lightroom/connection.ts. External client procedure checked against https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-presets-settings-plug-ins.html. Light/dark process diagrams depict documented controls and outcomes, not captured UI.",
   "related": [
     "hc-lightroom-configure-publish-service",
     "hc-choose-app"
@@ -19,13 +19,18 @@
     "dosya.lrplugin",
     "Plug-in Manager",
     "Lightroom connection expired",
-    "Lightroom Classic 10"
+    "Lightroom Classic 10",
+    "Adobe Exchange"
   ]
 }
 ---
-Install the free **dosya.dev** plug-in in **Lightroom Classic 10 or newer** on macOS or Windows. The downloaded ZIP contains **dosya.lrplugin**; add that folder to Lightroom, then authorize the connection in your browser. Lightroom (the cloud app) is not supported.
+Install the free **dosya.dev** plug-in in **Lightroom Classic 10 or newer** on macOS or Windows. It is listed on Adobe Exchange, and the same plug-in is also offered as a ZIP. Install it either way, then authorize the connection in your browser. Lightroom (the cloud app) is not supported.
 
-## Before installing
+## Install from Adobe Exchange
+
+Open the official [dosya for Lightroom Classic listing on Adobe Exchange](https://exchange.adobe.com/apps/cc/206096) and install it (it is free). The Creative Cloud desktop app installs the plug-in for Lightroom Classic, so there is no folder to unzip or add by hand. Restart Lightroom Classic if it was open, then continue with step 2 below.
+
+## Or install from the ZIP
 
 Download [dosya-lightroom.zip](https://dosya.dev/downloads/lightroom/dosya-lightroom.zip) from Dosya. The packaged release is **0.1.0**. Unzip it and move `dosya.lrplugin` to a permanent, readable local directory, such as a Lightroom plug-ins folder in your user directory. Lightroom runs the plug-in from that location: moving or deleting it later breaks the installed entry. Select the extracted folder, not the ZIP or a Lua file. The repository's development folder is named `.lrdevplugin`; the release installer uses `.lrplugin`.
 
@@ -35,7 +40,7 @@ You need a Dosya account and a workspace where your membership permits **upload 
 
 ## Steps: add the plug-in and connect
 
-1. In Lightroom Classic choose **File → Plug-in Manager**, click **Add**, browse to `dosya.lrplugin` and select it.
+1. If you installed from the ZIP: in Lightroom Classic choose **File → Plug-in Manager**, click **Add**, browse to `dosya.lrplugin` and select it. If you installed from Adobe Exchange, just open **File → Plug-in Manager**.
 2. Select **dosya.dev** in the manager's installed plug-in list. Check its Status area and enable it if Lightroom has disabled it. The Dosya panel should show **dosya account**, initially **Not connected**, with **Connect...**, **Check connection** and **Disconnect** controls.
 3. Click **Connect...**. Lightroom displays **Connect to dosya** and **Waiting for approval in your browser, code …**. A browser opens the Dosya approval page. Sign in there, check that the request is the one you just started, compare the code and choose the workspace for galleries. Approve only that request. Your Dosya password is entered in the browser, never into the plug-in.
 4. Leave Lightroom open while it waits. The request expires after **10 minutes**; normal polling occurs every **3 seconds**. Cancellation or denial stops that attempt. On success the dialog reads **Connected to dosya**, with **Connected as …, workspace …**.
@@ -53,7 +58,7 @@ To verify publishing separately, configure a **dosya.dev** service in **Publish 
 
 | What you see | What to do |
 | --- | --- |
-| Dosya is absent from Plug-in Manager | Confirm you are using Classic, unpack the ZIP and add the actual `dosya.lrplugin` directory. If it moved, add its new permanent location. |
+| Dosya is absent from Plug-in Manager | Confirm you are using Classic. After an Adobe Exchange install, check that the Creative Cloud desktop app finished installing it and restart Classic. After a ZIP install, unpack the ZIP and add the actual `dosya.lrplugin` directory; if it moved, add its new permanent location. |
 | **The connection request expired. Start again.** | Click Connect... for a fresh code and complete approval within ten minutes. Do not reuse the expired browser tab. |
 | **The connection was declined in the browser.** | Start again only if you intended to grant this workspace connection. |
 | **This connection request was already used. Start again.** | Return to Lightroom and initiate a new request. The authorization is single-use. |
@@ -66,7 +71,7 @@ Under **dosya troubleshooting**, **Write a debug log (keys and passwords are nev
 
 ## Update, disable or remove
 
-There is no in-plug-in updater. Download a fresh official ZIP, finish any active publish/archive job, quit Classic and replace the installed folder at the same location with the new extracted package. Reopen Lightroom and verify the listed version and Check connection. The toolkit identifier remains the same, so reinstalling code is not a request to revoke a connection or remove online files. Keep a copy of the prior package until the new version works.
+There is no in-plug-in updater. If you installed from Adobe Exchange, update or remove the plug-in from the Creative Cloud desktop app. For a ZIP install, download a fresh official ZIP, finish any active publish/archive job, quit Classic and replace the installed folder at the same location with the new extracted package. Reopen Lightroom and verify the listed version and Check connection. The toolkit identifier remains the same, so reinstalling code is not a request to revoke a connection or remove online files. Keep a copy of the prior package until the new version works.
 
 Disabling or removing the entry stops Lightroom running the plug-in; it does not revoke the server key. For a complete disconnect, click **Disconnect** first. The confirmation says **The key Lightroom uses is deleted in dosya. Galleries and files stay online.** If offline, the plug-in forgets its local key even when server deletion fails; revoke the dedicated key in Dosya once connectivity returns. Existing galleries and their links must be managed separately if you want them taken offline. Removing the local plug-in folder cannot delete those files.
 

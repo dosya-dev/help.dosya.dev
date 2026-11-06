@@ -50,6 +50,7 @@ describe('English help content',()=>{
     const datesByArticle=new Map<string,string[]>();
     for(const file of readdirSync('content-history').filter(file=>file.endsWith('.md'))){
       const {data}=parseArticle(readFileSync(`content-history/${file}`,'utf8'));
+      if(data.locale!=='en')continue;
       const dates=datesByArticle.get(data.articleId)??[];
       dates.push(data.lastReviewed);datesByArticle.set(data.articleId,dates);
     }
@@ -60,7 +61,7 @@ describe('English help content',()=>{
   });
   it('rejects nonexistent locales, malformed routes and unsafe metadata',()=>{
     const base=files()[0];
-    expect(()=>parseArticle(`---\n${JSON.stringify({...base.data,locale:'tr'})}\n---\nText`)).toThrow();
+    expect(()=>parseArticle(`---\n${JSON.stringify({...base.data,locale:'it'})}\n---\nText`)).toThrow();
     expect(()=>parseArticle(`---\n${JSON.stringify({...base.data,articleSlug:'../admin'})}\n---\nText`)).toThrow();
   });
 });

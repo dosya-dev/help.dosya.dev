@@ -1,0 +1,55 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Primeros pasos con la API REST de almacenamiento en la nube",
+    "summary": "Crea una clave REST de solo lectura, lista espacios de trabajo y archivos con curl y diagnostica respuestas de autenticación, acceso y reintento sin cambiar datos guardados.",
+    "verification": "Código revisado el 14/10/2026. Evidencias: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}. Contratos y pruebas del repositorio verificados en local. No se usaron solicitudes ni credenciales de producción.",
+    "keyword0": "API REST",
+    "keyword1": "inicio rápido de la API",
+    "keyword2": "token Bearer",
+    "keyword3": "integración de API",
+    "keyword4": "solicitud HTTP",
+    "keyword5": "almacenamiento en la nube",
+    "alt9": "Flujo para conectar una pequeña integración a la API REST: guarda el secreto en una variable de entorno o gestor de secretos, prueba una operación que deba rechazarse y revoca la clave desechable.",
+    "body0": "Usa la API REST de almacenamiento en la nube en {keep00019} para listar tus espacios de trabajo, elegir destino y leer sus archivos. Esta guía hace solicitudes de lectura autenticadas sin cambiar archivos guardados. La API usa {keep00020}: no añadas {keep00021} ni {keep00022}.",
+    "body2": "## Crea la credencial de prueba",
+    "body4": "1. Inicia sesión en [Perfil → Claves API]({keep00056}) y elige {keep00061}.\n2. Escribe una etiqueta reconocible en {keep00062} y elige {keep00076} en {keep00063}\n3. Expande {keep00064}. En {keep00065}, elige {keep00066} y marca {keep00067}. Selecciona el {keep00068} previsto si solo debe acceder a un espacio de trabajo. Deja {keep00069} sin configurar: REST rechaza las claves normales ancladas a carpetas.\n4. Elige {keep00070}, revisa el resumen y pulsa {keep00071}. Copia el token {keep00023} completo del diálogo {keep00077} antes de pulsar {keep00072}. No podrás recuperarlo de la lista.",
+    "body6": "Una cuenta gratuita admite tres claves de API. Los demás planes tienen un máximo de 20 en toda la cuenta. Las caducadas cuentan para esos totales. Los permisos de la clave restringen el acceso de tu cuenta: no te hacen miembro de un espacio de trabajo ni conceden permisos del rol que no tengas.",
+    "body8": "{keep00044}{keep00045}{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}{keep00051}Flujo para conectar una pequeña integración a la API REST: guarda el secreto en una variable de entorno o gestor de secretos, prueba una operación que deba rechazarse y revoca la clave desechable. {keep00052}Abrir captura a tamaño completo{keep00053}.{keep00054}{keep00055}",
+    "body10": "## Pasos: envía la primera solicitud",
+    "body12": "Los ejemplos requieren un intérprete de comandos, curl y Python 3. Define {keep00024} con tu gestor de secretos o una entrada interactiva. Nunca sustituyas la variable por un token real en un comando guardado. Esta es una opción interactiva para Bash:\n{keep00017}",
+    "body14": "Una solicitud correcta devuelve HTTP **200**, {keep00025} y un array {keep00026}. Usa un ID de espacio de trabajo devuelto, no su nombre visible. Una clave fijada a un espacio solo ve ese espacio. Un array vacío no prueba que la cuenta no tenga ninguno. Revisa alcance de la clave y pertenencia actual.",
+    "body16": "Lee archivos de la carpeta raíz de un espacio de trabajo:\n{keep00018}",
+    "body18": "El listado devuelve 100 elementos por página por defecto y admite {keep00027} de 10 a 500. Añade {keep00028} para listar una subcarpeta conocida. Los IDs devueltos se usan en rutas de metadatos y descarga. El rol del espacio de trabajo debe permitir la página de archivos. Contenido oculto y restricciones de carpeta pueden limitar el listado.",
+    "body20": "## Revisa fallos antes de añadir escrituras",
+    "body22": "| Respuesta | Qué cambiar |\n| --- | --- |\n| **401**, {keep00029} | Usa el token completo, revisa caducidad y revocación y conserva la cabecera exacta {keep00030}. |\n| **403**, {keep00031} | Incluye API REST en los protocolos de la credencial. |\n| **403**, {keep00032} | Genera una clave REST fijada a un espacio de trabajo, sin carpeta de referencia. |\n| **403**, {keep00033} | Usa una dirección permitida. No falsifiques cabeceras de reenvío. |\n| **403**, {keep00034} | Revisa zona horaria, días de la semana y franja semanal. |\n| **429** con {keep00035} | Espera los segundos indicados. Reduce las solicitudes simultáneas en vez de reintentar sin pausa. |\n| **503**, {keep00036} | Conserva la credencial y reintenta tras los cinco segundos de la respuesta. Este fallo de consulta de autenticación no exige sustituir la clave. |",
+    "body24": "Tras autenticar, se comprueban protocolo, dirección/horario, carpeta de referencia, ámbito y espacio de trabajo fijado antes de contabilizar la solicitud. Una clave {keep00076} lista y descarga, pero una escritura se rechaza indicando ámbito, método y ruta. No pruebes ese límite con datos valiosos y una clave de acceso completo.",
+    "body26": "El estado HTTP y el campo JSON {keep00037} identifican el fallo. Muchas respuestas incluyen {keep00038}, pero el punto de conexión de URL de descarga devuelve {keep00039}, {keep00040}, {keep00041} y {keep00042} sin {keep00043}. Valida la respuesta real de cada punto de conexión. Conserva estado, error y cualquier ID de solicitud proporcionado, sin la cabecera de autorización.",
+    "body28": "## Resultado esperado y limpieza segura de la prueba",
+    "body30": "Compara IDs de espacios de trabajo y nombres de archivo con la aplicación de la sesión iniciada. Listar no sube, elimina ni crea enlaces para compartir. Estas solicitudes no envían archivos a destinatarios. Guarda solo metadatos que tengas permiso para conservar.",
+    "body32": "Vuelve a {keep00073}, expande la clave de prueba, elige {keep00074} y confirma {keep00075} al acabar. No se puede deshacer. Las integraciones con esa credencial dejan de autenticarse. Crear, listar y eliminar claves por ID exige una sesión iniciada: un token Bearer no crea ni administra otras claves. En producción, separa credenciales de lectura, subida y administración. Comprueba escrituras de resultado incierto antes de repetir solicitudes.",
+    "body34": "## Guías relacionadas",
+    "body36": "- [Crea y gestiona claves de API]({keep00057})\n- [Sube bytes de archivos y reanuda transferencias multiparte]({keep00058})\n- [Descarga mediante una URL firmada temporal]({keep00059})\n- [Registra y verifica un receptor de webhooks]({keep00060})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed significa revisión de código, no origen de importación. Fechas/evidencia histórica y ausencia de solicitudes de producción se conservan."
+    },
+    "body6": {
+      "term": "Membership se expresa con ser miembro. Grant significa conceder permisos API, no una concesión de acceso a Vault."
+    },
+    "body12": {
+      "term": "Replace se traduce como sustituir el secreto; Reemplazar solo nombra el botón del editor de texto."
+    },
+    "body22": {
+      "term": "Replace se traduce como sustituir el secreto; Reemplazar solo nombra el botón del editor de texto."
+    },
+    "body30": {
+      "term": "Sube es la conjugación de subir, tercera persona para listar o imperativo tú en el enlace. Se mantiene la acción del glosario."
+    },
+    "body36": {
+      "term": "Sube es la conjugación de subir, tercera persona para listar o imperativo tú en el enlace. Se mantiene la acción del glosario."
+    }
+  }
+}

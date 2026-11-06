@@ -1,0 +1,152 @@
+{
+  "title": {
+    "text": "Web kancası olay aboneliklerini seçin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Dosya yükleme, silme veya paylaşıma erişme olaylarını seçin. Her yükü anlayın ve alıcınızın işlemesi gereken değişiklikleri tek tek deneyin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 kaynak incelemesi. Kabul edilen adlar, seçim etiketleri, yük alanları, güncelleme davranışı ve teslimat üstbilgileri apps/api/src/lib/webhooks/events.ts; apps/api/src/lib/webhooks/emit.ts; apps/api/src/lib/webhooks/is-new-version-contract.unit.test.ts; apps/api/src/lib/webhooks/share-accessed-timestamp-contract.unit.test.ts; apps/api/src/pages/api/share/[token].ts; apps/api/src/pages/api/share/[token]/download.ts; apps/api/src/pages/api/share/[token]/download-all.ts; apps/api/src/pages/api/webhooks/[id]/index.ts; apps/web/src/pages/integrations/webhooks.tsx; src/pages/developer/api.astro ile doğrulandı. Yalnızca yerel kaynak kanıtı kullanıldı; üretim isteği yapılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "web kancası olayları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "dosya yüklendi web kancası",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya silindi web kancası",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "paylaşıma erişildi web kancası",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "web kancası yükü",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya.dev web kancası olaylarını seçip abone olunan her olayın örnek yükünü doğrulamak için karar haritası.",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve kontrol adlarının anlatıma bağlanışı düzeltildi."
+  },
+  "alt9": {
+    "text": "Entegrasyonlar ve Web kancaları altındaki özel olay seçicisinden ayrı dosya.dev Zapier kurulum sayfası.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya.dev bir uç noktaya üç olay türünü bildirebilir: `file.uploaded`, `file.deleted`, `share.accessed`. Yalnızca alıcının özgünlüğünü doğrulayıp işleyebildiği değişikliklere abone olun. Seçim o uç noktanın sonraki bildirimlerini süzer. Abonelik kaydedilmeden önceki etkinliği tekrar oynatmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## Olayların anlamı",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "| Olay | Tetiklenme | `data` alanları |\n| --- | --- | --- |\n| `file.uploaded` | Web, CLI, WebDAV, SFTP veya S3 ağ geçidi dâhil yeni dosyanın ya da mevcut dosyayı değiştiren yeni sürümün yüklemesi biter. | `file_id`, `name`, bayt olarak `size`, boş olabilen `folder_id`, sayısal `version`, `is_new_version` |\n| `file.deleted` | Dosya çöp kutusuna taşınır veya kalıcı silinir. Klasör silmek her alt dosya için olay üretir. | `file_id`, `name`, mantıksal `permanent` |\n| `share.accessed` | Herkese açık paylaşım görüntülenir, paylaşılan dosya veya klasör arşivi indirilir. | `share_id`, `token`, `access_type`, `accessed_at`, ilgili `file_id` veya `folder_id` |",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "`file.uploaded` hem “yeni dosya” hem “yeni sürüm” demektir. `data.is_new_version` değerine göre ayırın; olay adından çıkarmayın. Silmede `permanent: false` çöp kutusuna taşınmayı, `permanent: true` geri yüklenemeyen kalıcı silmeyi belirtir. Paylaşım erişiminde `access_type`, `view`, `download`, `download_all` gibi değerler alır. Görüntüleme dosya, klasör veya dosya grubunu tanımlayabilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Her yükte üst düzey olay `id`, `type`, Unix saniyesiyle `created` zamanı, `workspace_id`, `data` vardır. Üstbilgiler olay kimliğini `X-Dosya-Event-Id`, seçili adı `X-Dosya-Event-Type` olarak tekrarlar. Kalıcı tekrar engelleme anahtarı olarak üst düzey `id` kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" alt=\"dosya.dev web kancası olaylarını seçip abone olunan her olayın örnek yükünü doğrulamak için karar haritası.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Sonraki her işi belgelenmiş tek olayla eşleştirin. Üretim etkilerini açmadan temsili yükü deneyin. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve kontrol adlarının anlatıma bağlanışı düzeltildi."
+  },
+  "body12": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. Uç noktanın alanı etkinken [Entegrasyonlar → Web kancaları](https://app.dosya.dev/integrations/webhooks) açın.\n2. URL’yi bulup **Düzenle** seçeneğini seçin.\n3. **Olaylar** altında **Dosya yüklendi**, **Dosya silindi** veya **Paylaşıma erişildi** seçeneklerini işaretleyin. En az biri seçili kalmalıdır; yoksa `Select at least one event type.` gösterilir.\n4. Pencere açıkken **Uç nokta URL'si**, **Açıklama** ve **Etkin** ayarlarını kontrol edin. Ardından **Değişiklikleri kaydet** seçeneğini seçin.\n5. Kartta istediğiniz olay adlarının rozet olarak göründüğünü doğrulayın.",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve kontrol adlarının anlatıma bağlanışı düzeltildi."
+  },
+  "body16": {
+    "text": "Web kancası yönetimi alan üyeliği ve `manage_settings` izni gerektirir. Kısıtlı REST erişim bilgisi yönetim için **Tam erişim** taşımalıdır. API desteklenmeyen dizeye `unknown event type: VALUE`, boş listeye `events must be a non-empty array` döndürür.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "REST karşılığı `PATCH /api/webhooks/{endpoint_id}`. Tam yeni listeyi gönderin. `events`, eski listeye eklenecek öğeyi değil kayıtlı aboneliği tanımlar:\n\n```bash\ncurl --fail-with-body --silent --show-error --request PATCH \\\n  \"https://api.dosya.dev/api/webhooks/$DOSYA_WEBHOOK_ID\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\"events\":[\"file.uploaded\",\"file.deleted\"]}'\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "`share.created`, `folder.created` veya `member.joined` kullanmayın. Mevcut API bunları web kancası olay türü olarak kabul etmez.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Aboneliği gerçek işlemlerle doğrulayın",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Deneme olayı gönder**, uç nokta yalnızca başka olaya abone olsa da her zaman yapay `file.uploaded` yükünü `data.test: true` ile gönderir. URL erişimini ve imza işlemeyi bununla doğrulayın. Sonra seçilen her tür için hassas olmayan gerçek işlem yapın:",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "- Küçük deneme dosyası yükleyip `is_new_version: false` değerini kontrol edin.\n- Yeni sürümünü yükleyip artmış sürüm numarasıyla `is_new_version: true` değerini kontrol edin.\n- Dosyayı çöp kutusuna taşıyıp `permanent: false` değerini doğrulayın. Yalnızca veri gözden çıkarılabilir ise kalıcı silin.\n- Deneme paylaşımını açıp indirin. Alıcının `view` ile `download` ayrımını doğrulayın.",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve kontrol adlarının anlatıma bağlanışı düzeltildi."
+  },
+  "body28": {
+    "text": "Kartta **Teslimatlar** bölümünü açın. `event_type`, oluşturma saati, durum ve olay kimliğini alıcı günlüğüyle eşleştirin. Başarılı alıcı ham gövdeyi doğrular, olay kimliğini saklar ve yalnızca kalıcı kabulden sonra 2xx döndürür. Olayı iki kez almak dış etkiyi tekrarlamamalıdır.",
+    "changed": true,
+    "why": "Türkçe cümle yapısı ve kontrol adlarının anlatıma bağlanışı düzeltildi."
+  },
+  "body30": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Entegrasyonlar ve Web kancaları altındaki özel olay seçicisinden ayrı dosya.dev Zapier kurulum sayfası.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Zapier kurulumu Zapier erişim bilgilerini ve davetlerini yönetir. Özel giden abonelikleri **Entegrasyonlar → Web kancaları** üzerinden seçin. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "Kart yalnızca gerekli olay adlarını listeler. Her kontrollü ürün işlemi eşleşen imzalı teslimat üretir. Alıcı belgelenen yük alanlarıyla olayı bir kez kaydeder. Seçilmeyen türler o uç noktaya teslimat oluşturmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "- [Web kancası uç noktası oluşturun](/developers/webhook-create)\n- [Teslimat denemelerini inceleyin](/developers/webhook-deliveries)\n- [Web kancası imzasını doğrulayın](/developers/webhook-signatures)\n",
+    "changed": false,
+    "why": ""
+  }
+}

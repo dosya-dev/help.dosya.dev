@@ -1,0 +1,41 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Reprendre une importation API interrompue",
+    "summary": "Reprenez l’importation API multipart à partir des numéros enregistrés, renvoyez les parties manquantes sans risque et ne finalisez qu’après réception de toutes les parties de 10 Mio attendues.",
+    "verification": "Vérification locale le 15/10/2026 à partir de {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} et {keep00007}. Aucun essai en production.",
+    "keyword0": "reprise de session d’importation API",
+    "keyword1": "sessions d’importation API REST",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre volets du processus : lire l’état de session, importer les parties manquantes, accepter sans risque une partie répétée et finaliser après réception de toutes les parties attendues.",
+    "alt8": "Vue développeur dosya : accès à l’API et aux SDK pour reprendre une importation API interrompue.",
+    "body0": "dosya choisit l’importation multipart au-delà de 50 Mio. Le client peut la demander pour un fichier plus petit non vide avec {keep00008}. Les sessions multipart utilisent des parties de 10 Mio et reprennent par numéro de partie importée, sans décalage brut en octets.",
+    "body2": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Le schéma présente la lecture de l’état de session, l’importation des parties manquantes, l’acceptation sans risque d’une partie répétée et la finalisation après réception de toutes les parties attendues. {keep00037}Ouvrir la capture en taille réelle{keep00038}.{keep00039}{keep00040}",
+    "body4": "## Avant de commencer",
+    "body6": "- Gardez {keep00009}, le fichier source, la valeur déclarée de {keep00010} et tout hachage du contenu jusqu’à la finalisation réussie.\n- Reprenez avec le même utilisateur dosya, dans le même espace de travail, avec la session d’origine et le fichier inchangé. L’identifiant peut être une clé API de remplacement autorisée : la clé d’initialisation n’est pas obligatoire.\n- Une session en attente non démarrée peut être nettoyée après 10 minutes, et un transfert multipart retiré après 24 heures sans partie reçue. Le cycle multipart de sept jours du compartiment n’est qu’un filet de sécurité. Les lignes de session terminées ou en échec peuvent être supprimées après sept jours. Fiez-vous à l’état, sans garantie d’heure d’expiration.",
+    "body8": "## Étapes",
+    "body10": "1. Appelez {keep00011}. Lisez {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}, {keep00017}, {keep00018} et {keep00019} si la finalisation en a déjà produit un.\n2. Si l’état indique déjà la fin et que {keep00020} est présent, vérifiez ce fichier sans importer davantage. Pour une session active, calculez les entiers manquants de 1 à {keep00021}.\n3. Commencez la lecture du fichier source local à {keep00022} et envoyez uniquement chaque partie manquante à {keep00023}. La dernière peut faire moins de 10 Mio.\n4. Traitez une réponse réussie avec {keep00024} à une partie répétée comme une confirmation, pas un doublon. Relisez l’état après une panne de transport : le serveur peut avoir stocké la partie avant la coupure de connexion.\n5. Envoyez {keep00025} seulement quand l’état liste toutes les parties attendues. S’il indique {keep00026}, recalculez les parties manquantes.\n6. Exigez l’ID du fichier dans le reçu de finalisation, puis récupérez ses métadonnées et comparez la taille finale mesurée ou le hachage configuré. Ne supprimez la fiche locale de reprise qu’après cette vérification.",
+    "body12": "{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}La vue développeur donne accès à l’API et aux SDK cités dans « Reprendre une importation API interrompue ». {keep00046}Ouvrir la capture en taille réelle{keep00047}.{keep00048}{keep00049}",
+    "body14": "## Résultat attendu",
+    "body16": "Tous les numéros attendus figurent dans l’état. La finalisation renvoie le reçu du fichier stocké et la lecture des métadonnées montre l’objet terminé. Renvoyer une partie enregistrée n’ajoute pas de seconde partie.",
+    "body18": "## Dépannage",
+    "body20": "**État absent ou expiré.** Ne démarrez une nouvelle session qu’après avoir confirmé que l’ancienne ne peut plus être reprise.",
+    "body22": "**Le fichier source local a changé.** Abandonnez la reprise. Les numéros enregistrés ne permettent pas de reprendre sans risque un fichier différent.",
+    "body24": "**Des parties manquent à la finalisation.** Fiez-vous à {keep00027}, importez seulement les parties manquantes, puis finalisez à nouveau. Ne convertissez pas {keep00028} en reprise par décalage d’octets.",
+    "body26": "## Guides associés",
+    "body28": "- [Importer avec l’API]({keep00050})\n- [Démarrage rapide de l’API REST]({keep00051})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "term": "Byte désigne une quantité de données ou un décalage. « Octets » est la forme française en prose, sans symbole parenthétique d’unité."
+    },
+    "body22": {
+      "term": "Byte désigne une quantité de données ou un décalage. « Octets » est la forme française en prose, sans symbole parenthétique d’unité."
+    },
+    "body24": {
+      "term": "Byte désigne une quantité de données ou un décalage. « Octets » est la forme française en prose, sans symbole parenthétique d’unité."
+    }
+  }
+}

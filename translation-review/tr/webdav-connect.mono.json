@@ -1,0 +1,387 @@
+{
+  "title": {
+    "text": "WebDAV ile dosya.dev’ye bağlanın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Doğrulanmış ekranlarla Cyberduck’ta WebDAV için API anahtarı ve çalışma alanı yolunu ayarlayın. Baytları test edip erişim, aktarım ve kurtarma sınırlarını öğrenin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde yerel uygulama kodu ve testleriyle incelendi. 2026-10-11 tarihinde macOS’ta Cyberduck 9.5.4 ve güncel web anahtar oluşturma arayüzü, yerel HTTPS üzerinden yalıtılmış güncel API/D1/R2 ile doğrulandı. Tek çalışma alanında yalnız WebDAV’a izinli Tam erişim anahtarı altı koleksiyonu listeledi, örnek klasör oluşturdu, All içine 58 baytlık örnek yükleyip yerel istemciyle indirdi. API/bulut ve istemci indirmeleri asıl baytlarla eşleşti. Protokol kontrollerinde salt okunur kök/akıllı görünüm retleri, geçersiz anahtar ve REST dışlaması doğrulandı. Mevcut dört entegrasyon paketi yöntem, rol, kök klasör ve etiketli bağlantılar için 37 testi yeniden denemesiz geçti. Bilinen yerel test sertifikası kalıcı güven yüklenmeden her bağlantıda kabul edildi; üretim sertifikası doğrulanmadı. Finder, Windows Explorer, Linux, diğer istemci sürümleri, yerel klasörle sınırlı/salt okunur bağlantılar ve üretim doğrulanmadı. Görüntüler örnek hesap ve gerçek kontroller kullanır. Görseller ve yinelenen metin mevcut görev adımlarıyla karşılaştırıldı; geçiş: apps/help/scripts/rewrite-task-copy.mjs. Ürün davranışı veya görsel değiştirilmedi. Güncel kaynak ek incelemesi: src/pages/developer/webdav.astro; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/lib/webdav/auth.ts; apps/api/src/lib/webdav/path-resolver.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/delete.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/internal/files/trim-versions.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/lib/files/purge.ts; apps/cron/src/index.ts. Resmî başvuru: https://docs.cyberduck.io/protocols/webdav/. Dış komutlar kaynaktan çıkarıldı; belirtildiği yerde geçici yerel test verisiyle kontrol edildi. Üretim erişim bilgisi veya uzaktan yazma kullanılmadı. Mevcut görüntülerin ilk doğrulama kapsamı korundu. Geri yükleme/paylaşım iptali kanıtı: apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/repo/repo-d1/files.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/lib/webdav/views.ts.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "WebDAV",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Cyberduck",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "depolamaya bağlanma",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "API anahtarı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "All klasörü",
+    "changed": false,
+    "why": ""
+  },
+  "keyword5": {
+    "text": "ağ sürücüsü",
+    "changed": false,
+    "why": ""
+  },
+  "keyword6": {
+    "text": "çalışma alanı adresi",
+    "changed": false,
+    "why": ""
+  },
+  "alt10": {
+    "text": "Yeni API anahtarı formunda örnek WebDAV istemci etiketi ve Salt okunur, Yalnızca yükleme, Tam erişim izin seçenekleri.",
+    "changed": false,
+    "why": ""
+  },
+  "alt11": {
+    "text": "API anahtarı kısıtlarında Yalnızca seçtiklerim, WebDAV ve örnek çalışma alanı seçili.",
+    "changed": false,
+    "why": ""
+  },
+  "alt12": {
+    "text": "WebDAV sayfasında örnek çalışma alanı uç noktası ve e-posta/API anahtarıyla doğrulama yönergeleri.",
+    "changed": false,
+    "why": ""
+  },
+  "alt13": {
+    "text": "Cyberduck WebDAV HTTPS penceresinde ayrı Server, Port, Username, maskeli Password ve Path alanları.",
+    "changed": false,
+    "why": ""
+  },
+  "alt14": {
+    "text": "Bağlı Cyberduck istemcisinde örnek çalışma alanı kökünde All, Deleted, Documents, Images, Shared ve Videos listeleniyor.",
+    "changed": false,
+    "why": ""
+  },
+  "alt15": {
+    "text": "Cyberduck’ta All içinde webdav-upload-check.txt, 58 bayt boyutu ve ayrı WebDAV checks klasörü.",
+    "changed": false,
+    "why": ""
+  },
+  "alt16": {
+    "text": "Dosyalar’da yerel WebDAV istemcisinin yüklediği aynı webdav-upload-check.txt örneği.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Doğru çalışma alanında **Entegrasyonlar → WebDAV** bölümünü açıp adresi kopyalayın. **WebDAV over HTTPS** ile bağlanın: kullanıcı adı hesap e-postanız, parola tam `dos_…` API anahtarıdır. Normal bağlantıda yüklemeden önce **All** klasörünü açın. Kökteki diğer koleksiyonlar salt okunur görünümlerdir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body2": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "- Oturum açıp doğru çalışma alanını seçin. Rolünüz WebDAV ve kullanacağınız dosya işlemlerine izin vermelidir.\n- HTTPS ve kullanıcı adı/parola destekleyen istemci kullanın. Aşağıdaki macOS Cyberduck akışında alan adları başka istemciden farklı olabilir.\n- Yalnız listeleme/indirme mi, yükleme ve yönetim de mi gerektiğini belirleyin. Bağımsız değiştirmek/geçersiz kılmak için istemciye ayrı anahtar tutun.\n- İlk aktarımda zararsız, benzersiz adlı örnek kullanın. Hedefi kontrol ederken asıl yerel kopyayı tutun.\n- Bağlantı normal çalışma alanı dosyaları içindir. Vault, ayrı akışını kullanır; WebDAV’a sunulmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Adımlar: istemci anahtarını oluşturun",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. **Profil → API anahtarları** bölümünü açın. **Yeni API anahtarı** seçeneğini seçip **Ne için kullanılacak?** alanına istemci ve bilgisayar adı gibi tanınır etiket girin.\n2. **Hangi işlemleri yapabilir?** altında listeleme/indirme için **Salt okunur** seçeneğini seçin. Yükleme örneği **Tam erişim** gerektirir; bu, hesabınızın erişiminde taşıma ve silmeye de izin verir. **Yalnızca yükleme** klasör listeleyemez; bu gezinme akışına uygun değildir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-key-permission-2026-10-11.webp\"><img src=\"/screenshots/webdav-key-permission-2026-10-11.webp\" alt=\"Yeni API anahtarı formunda örnek WebDAV istemci etiketi ve Salt okunur, Yalnızca yükleme, Tam erişim izin seçenekleri.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>İzni göreve göre seçin. Yükleme testinde <strong>Tam erişim</strong> kullanılır. Listeleme/indirmeye <strong>Salt okunur</strong> yeter. <a href=\"/screenshots/webdav-key-permission-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "3. **Protokolü ve çalışma alanını sınırlayın.** **Kısıtlamalar ve geçerlilik süresi** bölümünü açın. **Nelere erişebilsin? → Protokoller** altında **Yalnızca seçtiklerim** seçip **WebDAV** seçeneğini işaretleyin; doğru **Çalışma alanı** seçin. Geçerlilik, adres, saat ve kullanım sınırlarını inceleyin; istemcide de geçerlidir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\"><img src=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\" alt=\"API anahtarı kısıtlarında Yalnızca seçtiklerim, WebDAV ve örnek çalışma alanı seçili.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Örnek anahtar tek çalışma alanında <strong>WebDAV</strong> kullanır. Protokol ve çalışma alanı kısıtları ayrı seçimlerdir. <a href=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "4. **Oluşturup özel olarak saklayın.** Özeti kontrol edip **Anahtar oluştur** düğmesine basın. **Tamam** demeden tam anahtarı kopyalayın; yalnız bir kez gösterilir. Listedeki etiket ve ön ekle bağlantı kurulamaz. Tam akış için [API anahtarı yönetimi](/developers/api-key) bölümüne bakın.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body18": {
+    "text": "## Adımlar: çalışma alanına bağlanın",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "1. **Çalışma alanı adresini kopyalayın.** **Entegrasyonlar → WebDAV** bölümünde **Uç nokta ve kimlik bilgileri** altındaki URL’yi yol ve son eğik çizgiyle tam kopyalayın. Kimlik alanı seçer; ad bölümü bağlantı etiketidir. `%20` gibi kodlanmış boşlukları koruyun.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-endpoint-2026-10-11.webp\"><img src=\"/screenshots/webdav-endpoint-2026-10-11.webp\" alt=\"WebDAV sayfasında örnek çalışma alanı uç noktası ve e-posta/API anahtarıyla doğrulama yönergeleri.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption><strong>Şu an seçili çalışma alanının</strong> adresini kopyalayın. Kullanıcı adı e-postanız, parola API anahtarınızdır. <a href=\"/screenshots/webdav-endpoint-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "2. **İstemcide bağlantı penceresini açın.** Cyberduck’ta **Open Connection** ve **WebDAV (HTTPS)** seçin. Sürümünüzde **WebDAV (HTTP/SSL)** yazıyorsa güvenli seçenek odur. [Cyberduck WebDAV belgesi](https://docs.cyberduck.io/protocols/webdav/) HTTPS doğrulamasını açıklar.\n3. **Adres ve erişim bilgilerini girin.** Tam URL kabul ediyorsa yapıştırın. Ayrı alanlar varsa aşağıdakileri kullanın. Cyberduck’ta yol **Server** değil ayrı **Path** alanına girilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "| Alan | Girilecek değer |\n| --- | --- |\n| Protocol | WebDAV over HTTPS |\n| Server | `api.dosya.dev` |\n| Port | `443` |\n| Path | Kopyalanan URL’de sunucudan sonraki her şey, `/webdav/mount/…/` dâhil |\n| Username | API anahtarı sahibi hesabın e-postası |\n| Password | Tam `dos_…` API anahtarı |",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body28": {
+    "text": "**Anonymous Login** kapalı kalsın. Hesap veya paylaşım parolası yerine API anahtarı kullanın. Bu bilgisayar için uygunsa istemcinin özel erişim bilgisi alanına kaydedin.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\" alt=\"Cyberduck WebDAV HTTPS penceresinde ayrı Server, Port, Username, maskeli Password ve Path alanları.\" width=\"1040\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Yerel pencere <strong>Server</strong> ve <strong>Path</strong> alanlarını ayırır. Görüntü yerel örnek sunucu kullanır. Kendi adresinizde <strong>api.dosya.dev</strong>, <strong>443</strong> bağlantı noktası ve kopyalanan yolu kullanın. <a href=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "4. **Bağlanıp sonucu inceleyin.** **Connect** düğmesine basın; giriş penceresi gelirse aynı e-posta/API anahtarını girin. Normal çalışma alanı kökünde **All**, **Documents**, **Videos**, **Images**, **Shared** ve **Deleted** görünür. Gerçek klasör ağacını ve yükleme hedefini **All** içinden seçin.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body34": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\" alt=\"Bağlı Cyberduck istemcisinde örnek çalışma alanı kökünde All, Deleted, Documents, Images, Shared ve Videos listeleniyor.\" width=\"2200\" height=\"1600\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Normal kökte altı koleksiyon listelenir. Yazılabilir klasör ağacı için <strong>All</strong> açın; diğer beşi salt okunur görünümdür. <a href=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## Adımlar: örnek aktarımı doğrulayın",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "1. **All içinde hedef seçin.** Normal çalışma alanı kökü için **All** veya altındaki doğru klasörü kullanın. Anahtar ve rol izin veriyorsa örnek klasör oluşturabilirsiniz. Bağlantı kökü ve beş akıllı görünüm yükleme hedefi değildir.\n2. **Örneği yükleyin.** Cyberduck **File → Upload…** ile benzersiz adlı örnek dosyayı seçip bitmesini bekleyin. İlk testte mevcut adın üzerine yazmayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\" alt=\"Cyberduck’ta All içinde webdav-upload-check.txt, 58 bayt boyutu ve ayrı WebDAV checks klasörü.\" width=\"2200\" height=\"1600\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Yüklenen örnek, <strong>All</strong> kökünde <strong>webdav-upload-check.txt</strong> adı ve 58 bayt boyutuyla görünür. <a href=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "3. **dosya.dev’de doğrulayın.** Aynı alan/klasörde **Dosyalar** bölümünü açın. Gerekirse yenileyip ad ve boyutu doğrulayın. WebDAV **All**, normal çalışma alanı ağacıdır; web’de bulunması gereken ek klasör değildir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body44": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-destination-2026-10-11.webp\"><img src=\"/screenshots/webdav-destination-2026-10-11.webp\" alt=\"Dosyalar’da yerel WebDAV istemcisinin yüklediği aynı webdav-upload-check.txt örneği.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Dosyalar’da <strong>aynı çalışma alanı ve hedefi</strong> kontrol edin. Örnek, WebDAV All üzerinden normal köke yüklendi. <a href=\"/screenshots/webdav-destination-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>\n</figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "4. **İndirilen kopyayı kontrol edin.** İstemciyle ayrı yerel konuma indirin; kendi kopyanızı açın. Başka iş için bağlantıya güvenmeden beklediğiniz dosyayı doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "İstemci doğru çalışma alanı klasörlerini gösterir. Gerekli izinlerle örnek hem **All** ağacında hem **Dosyalar** listesinde görünür; indirilen kopya kaynakla eşleşir.",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "Bağlantıyı kesmek dosyaları kaldırmaz veya anahtarı geçersiz kılmaz. Gerektiğinde kayıtlı adres/erişim bilgisiyle yeniden bağlanın. WebDAV tek başına masaüstü senkronizasyon çifti veya çevrimdışı kopya sağlamaz. Amaç buysa [masaüstü klasör senkronizasyonuna](/desktop/sync-folder) bakın.",
+    "changed": false,
+    "why": ""
+  },
+  "body54": {
+    "text": "## Klasörle sınırlı anahtarlar ve diğer sınırlar",
+    "changed": false,
+    "why": ""
+  },
+  "body56": {
+    "text": "Tek çalışma alanıyla sınırlı anahtarda **Klasör seç…** seçerseniz klasör bağlantı kökü olur. Alt öğeler doğrudan görünür; normal **All** ve akıllı koleksiyonlar yoktur. Çalışma alanının kopyalanan adresini kullanın; klasör adını yeni kökün üstündeymiş gibi eklemeyin. Bu anahtarlar WebDAV/S3 ağ geçidinde çalışır, REST API/SFTP’de reddedilir. Kök klasörü çöp kutusuna taşımak geri yüklenene kadar bağlantıyı durdurur.",
+    "changed": false,
+    "why": ""
+  },
+  "body58": {
+    "text": "Anahtar izinleri rolün izinlerini genişletmez. Giriş başarısı yükleme, klasör oluşturma, taşıma veya silme iznini kanıtlamaz. Geçerlilik, protokol, adres, etkin saat, kullanım ve çalışma alanı depolama alanı sınırları da geçerlidir.",
+    "changed": false,
+    "why": ""
+  },
+  "body60": {
+    "text": "Yukarıdaki akış Cyberduck içindir. Finder/Explorer farklı kontroller ve davranış kullanır; [WebDAV bağlama kılavuzu](https://dosya.dev/tutorials/mount-your-storage-with-webdav/) ve [protokol belgesine](https://dosya.dev/developer/webdav/) bakın.",
+    "changed": false,
+    "why": ""
+  },
+  "body62": {
+    "text": "## Aktarım davranışı ve kurtarma sınırları",
+    "changed": false,
+    "why": ""
+  },
+  "body64": {
+    "text": "Yeni WebDAV PUT **201**; aynı yoldaki dosyayı değiştirme **204** döndürüp yeni dosya.dev sürümü oluşturur. İkisinde de ETag bulunur. Ad çakışması zararsız yinelenen dosya kontrolü değildir; üzerine yazma onayından önce hedefi doğrulayın. Çalışma alanı ayarı değiştirmediyse geçmiş 10 sürümdür; ücretsiz sahiplerin eski sürümleri yedi günlük saklama taramasına tabidir. Yalnız geçmişteki yedek kalıcı bağımsız kopya değildir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body66": {
+    "text": "WebDAV yüklemede **Content-Length** gerekir. Yoksa **411** ve **Content-Length header is required**; gövde uzunluğu farklıysa 400 döner. Üst klasör yoksa PUT **409 Parent folder does not exist** bildirir. Çalışma alanı uzantı ilkesi, dosya boyutu ve kota, açık anahtar/rol bayt sınırlarıyla birlikte uygulanır. Boyut reddi 413, yetersiz alan 507 olabilir. Değerler mevcut ilkenizden gelir; evrensel boyut sözü değildir.",
+    "changed": false,
+    "why": ""
+  },
+  "body68": {
+    "text": "GET tek bayt aralığını **206** ve **Content-Range** ile destekler; geçersiz aralık **416** verir. Bayttan önce erişim/indirme izni ve kilit denetlenir. Her indirme akışı eşzamanlı aktarım sınırında yer tutabilir ve günlük veri çıkışı hakkından tüketebilir; HEAD veya gövdesiz 304 dosya indirme değildir. İstemci bir dosyaya paralel aralık akışları açıyorsa eşzamanlı dosyaları azaltmak akış eşzamanlılığını azaltmayabilir. Açık sınır reddediyorsa paralel aktarım/aralık isteklerini azaltın.",
+    "changed": false,
+    "why": ""
+  },
+  "body70": {
+    "text": "Ücretsiz/ücretli planlar kullanabilir. Planın istek sayısı/eşzamanlılık sınırı WebDAV girişinde uygulanmaz; açık anahtar/rol sınırları ve günlük plan çıkışı geçerlidir. Bağımsız istek sınırları **hesap başına dakikada 600 istek** ve **IP başına 1.200** olur. 429, **Retry-After** içerebilir; hızlı yeniden bağlanmak yerine bekleyin. Giriş başarısı saat veya adres koşulunu aşmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body72": {
+    "text": "WebDAV tam erişim istemcisiyle silmek bulut işlemidir. Uygun dosya ve klasör ağaçları çöp kutusuna taşınır; paylaşım bağlantıları iptal olur. Rol yalnız kendi dosyanızı silmenize izin verebilir; karışık yükleyenlerin klasörü reddedilebilir. Çöp baytları kalıcı silmeye kadar yer kullanır. Sahibin geçerli planı otomatik saklamayı ücretsiz planda yedi, diğerlerinde 30 gün yapar; cron eşikten sonra işler. Kalıcı silme geri alınamaz; geri yüklemek eski paylaşım URL’sini oluşturmaz. **Deleted** salt okunurdur. Kurtarma/kalıcı silme için dosya.dev çöp kutusu kontrollerini kullanın.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body74": {
+    "text": "## Tam bağlantı retleri",
+    "changed": false,
+    "why": ""
+  },
+  "body76": {
+    "text": "| Durum ve yanıt | Kontrol edilecekler |\n| --- | --- |\n| 401 **Unauthorized**, `WWW-Authenticate: Basic realm=\"dosya.dev\"` ile | Eksik/bozuk Basic, yanlış sahip e-postası, geçersiz/süresi dolmuş/iptal anahtar veya WordPress site anahtarı. E-posta harf büyüklüğünden bağımsızdır; tam parola `dos_` ile başlamalı. |\n| Doğrulamada 500 **Internal Server Error** | Erişim bilgisi hizmeti arızası yanlış paroladan farklıdır; geçerli anahtarı değiştirmeden bekleyin. |\n| 403 **This API key is not permitted to use WebDAV** | Protokol listesinde WebDAV yoktur. |\n| 403 **This API key is pinned to a different workspace** | Bağlantının çalışma alanı anahtarın çalışma alanı sınırıyla eşleşmez. |\n| 403 **Not a member of this workspace** | Anahtarın yanı sıra üyelik gerekir. |\n| 403 **This API key is anchored outside your permitted folder** | Anahtar kökü ile üyenin dar klasör sınırı uyumlu değildir. |\n| 403 **This API key's anchor folder is no longer available** | Seçili klasör kaldırılmış/çöptedir. İzinli kökü geri yükleyin veya doğru kapsamlı yeni anahtar oluşturun. |\n| 403 **This role is not permitted to use WebDAV** | Sahip/yöneticiden WebDAV erişimi isteyin. |\n| 403 **API key scope 'read' cannot upload files** | Salt okunur tutun veya uygun kapsamlı ayrı yükleme anahtarı oluşturun. |\n| 423 **Locked** | Dosya, üst klasör veya hedef kilitli. Üzerine yazmayı denemek yerine kilidi dosya.dev’de çözün. |",
+    "changed": false,
+    "why": ""
+  },
+  "body78": {
+    "text": "Giriş önce yol/ayar ve IP sıklığını, ardından doğrulama, protokol, anahtar koşulları/kullanımı, hesap sıklığı, çalışma alanı/üyelik/kök klasör ve rolü; sonra yöntemin dosya izinlerini denetler. Bir hatayı düzeltmek ayrı geçerli kısıtı açığa çıkarabilir. Görülemeyen gizli kaynak ve alt öğeler yok sayılır; yol tahmini erişimi genişletmez.",
+    "changed": false,
+    "why": ""
+  },
+  "body80": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body82": {
+    "text": "**Parola tekrar isteniyor veya Unauthorized geliyor.** Sahip e-postası ve tam anahtarı kullanın. Süre/iptal durumunu kontrol edin; etiket veya ön ek yetmez. Kayıp anahtarı **Profil → API anahtarları** bölümünden değiştirin, istemciyi güncelleyin ve eskisini uygun biçimde geçersiz kılın.",
+    "changed": false,
+    "why": ""
+  },
+  "body84": {
+    "text": "**Forbidden geliyor.** **İzin**, **Protokoller**, **Erişim** ve rolün WebDAV iznini kontrol edin. Çalışma alanıyla sınırlı anahtar başka çalışma alanına bağlanamaz. Adres/saat koşulu geçerli anahtarı da reddeder. Rol değişecekse sahip veya yöneticiye başvurun.",
+    "changed": false,
+    "why": ""
+  },
+  "body86": {
+    "text": "**Listeleme çalışıyor, yükleme çalışmıyor.** Normal bağlantıda **All** veya alt klasörü kullanın. **Documents**, **Videos**, **Images**, **Shared** ve **Deleted** salt okunur. Anahtarın Salt okunur olup olmadığını, yükleme iznini, hedef kilidini/sınırını kontrol edin. Eksik üst klasör önce oluşturulmalıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body88": {
+    "text": "**All yok, tek klasörün altı var.** Anahtar veya çalışma alanı üyeliğinin klasörle sınırlı olup olmadığını kontrol edin. Klasör köktür; kendi listesinde olmaması beklenir.",
+    "changed": false,
+    "why": ""
+  },
+  "body90": {
+    "text": "**Sunucu veya çalışma alanı bulunamıyor.** Doğru çalışma alanının entegrasyon sayfasından mevcut adresi kopyalayın. Yalın sunucu veya ad tahmini yerine kimlik ve tam yolu koruyun. Bakım veya istek sıklığı sınırında belirtilen süreyi bekleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body92": {
+    "text": "**Sertifika uyarısı var.** Durun; kopyalanan HTTPS adresini ve sunucuyu kontrol edin. Üretime bağlanmak için açıklanamayan uyarıyı aşmayın. İletiyi özel destek için kaydedin.",
+    "changed": false,
+    "why": ""
+  },
+  "body94": {
+    "text": "**Başarılı görünüyor ama hedef yok.** İki arayüzde çalışma alanı/klasörü kontrol edin, listeleri yenileyip aktarım sonucunu inceleyin. Yalnız bağlantı veya tamamlanma iletisine değil gerçek hedefe ve indirdiğiniz kopyaya bakın.",
+    "changed": false,
+    "why": ""
+  },
+  "body96": {
+    "text": "Sürerse [özel desteğe](https://app.dosya.dev/support) istemci/sürüm, protokol, işlem ve hatayı iletin. Tam API anahtarı, parola alanı, doğrulama başlığı ve özel dosya adlarını paylaşılan görüntülerden çıkarın.",
+    "changed": false,
+    "why": ""
+  },
+  "body98": {
+    "text": "## Sık sorulan sorular",
+    "changed": false,
+    "why": ""
+  },
+  "body100": {
+    "text": "### Hesap parolamı mı kullanırım?",
+    "changed": false,
+    "why": ""
+  },
+  "body102": {
+    "text": "Hayır. Kullanıcı adına e-postanızı, parolaya tam API anahtarını girin. Anahtar WebDAV’a izin vermelidir.",
+    "changed": false,
+    "why": ""
+  },
+  "body104": {
+    "text": "### Documents veya Images içine yükleyebilir miyim?",
+    "changed": false,
+    "why": ""
+  },
+  "body106": {
+    "text": "Normal çalışma alanı bağlantısında kök koleksiyonlar salt okunur. **All** veya altındaki doğru klasöre yükleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body108": {
+    "text": "### İstemciyi tek klasörle sınırlayabilir miyim?",
+    "changed": false,
+    "why": ""
+  },
+  "body110": {
+    "text": "Evet. Anahtarı oluştururken çalışma alanı ve klasör seçin. O klasör kök olur; çalışma alanının genel koleksiyonları gösterilmez.",
+    "changed": false,
+    "why": ""
+  },
+  "body112": {
+    "text": "### Vault da bağlanır mı?",
+    "changed": false,
+    "why": ""
+  },
+  "body114": {
+    "text": "Hayır. WebDAV normal çalışma alanı dosyalarını sunar. Vault için kendi akışını kullanın.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body116": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body118": {
+    "text": "- [API anahtarı yönetimi](/developers/api-key)\n- [Dosya ve klasör yükleme](/uploading/files-and-folders)\n- [Eski sürümü geri yükleme](/files/version-history)\n- [WebDAV protokol başvurusu](https://dosya.dev/developer/webdav/)\n- [WebDAV nedir, ne zaman kullanılır?](https://dosya.dev/blog/what-is-webdav/)\n",
+    "changed": false,
+    "why": ""
+  }
+}

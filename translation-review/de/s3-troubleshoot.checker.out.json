@@ -1,0 +1,63 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Fehler bei dosya-S3-Anmeldung und Zugriff beheben",
+    "summary": "Beheben Sie anhand des S3-Fehlercodes Zugangsdaten-, SigV4-, Workspace-, Berechtigungs-, Dateilimit-, Kontingent- oder Anfragelimitfehler.",
+    "verification": "Am 2026-10-14 lokal anhand von ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧ quellengeprüft. Keine S3-Anfrage in Produktion ausgeführt.",
+    "keyword0": "dosya S3 Fehler SignatureDoesNotMatch",
+    "keyword1": "S3 Fehler InvalidAccessKeyId",
+    "keyword2": "S3 Fehler AccessDenied",
+    "keyword3": "S3 Fehler SlowDown",
+    "alt7": "S3-Diagnose: DOSYA-Zugangspaar und SigV4-Pfadadressierung prüfen, gebundenen Workspace auflisten und eine erlaubte Objektaktion testen.",
+    "alt8": "dosya-Formular für neue API-Schlüssel mit S3-Protokoll, Workspace-Bindung, Ordnerzugriff, Gültigkeit und Nutzungsregeln.",
+    "body0": "Notieren Sie vor Änderungen am Profil den vollständigen S3-Code, die Meldung, den HTTP-Status und den Zeitpunkt der Anfrage. Authentifizierung kommt vor Protokollberechtigung, Workspace-Bindung, Mitgliedschaft, Ordneranker, Rolle und Upload-Richtlinie. Das Beheben einer Stufe kann daher eine weitere Ablehnung sichtbar machen.",
+    "body2": "⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧Beginnen Sie mit einer reinen Leseabfrage nach Buckets oder Präfixen. Testen Sie Upload oder Löschung erst, wenn Identität, Workspace-Zuordnung und Sichtbarkeit stimmen. ⟦KEEPTOKENAQ⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAR⟧.⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧",
+    "body4": "## Schritte",
+    "body6": "Kopieren Sie aktuelle Werte aus **Integrationen → S3** und der zugehörigen API-Schlüsselzeile:",
+    "body8": "| Client-Feld | Nötiger Wert |\n| --- | --- |\n| Endpunkt | ⟦KEEPTOKENK⟧ |\n| Region | ⟦KEEPTOKENL⟧ |\n| Signierung | AWS-Signatur Version 4 |\n| Adressierung | Pfadstil; ⟦KEEPTOKENM⟧ im JavaScript-AWS-SDK |\n| Zugangskennung | Generierte ID mit Anfang ⟦KEEPTOKENN⟧, nicht der ⟦KEEPTOKENO⟧-API-Schlüssel |\n| S3-Geheimnis | Passendes 40-stelliges S3-Geheimnis dieser Zugangs-ID |\n| Bucket | Genaue Workspace-ID, etwa ⟦KEEPTOKENP⟧, nicht dessen Name |",
+    "body10": "Nehmen Sie den Bucket nicht in den Hostnamen auf. Bei Ordnerbeschränkung bleibt die Workspace-ID der Bucket, Objektschlüssel gelten relativ zum Anker. Mit Anker ⟦KEEPTOKENQ⟧ führt ⟦KEEPTOKENR⟧ zu ⟦KEEPTOKENS⟧. Ein zusätzliches ⟦KEEPTOKENT⟧ wählt den falschen verschachtelten Pfad.",
+    "body12": "Das S3-Geheimnis lässt sich nicht erneut abrufen. Wenn die Zeile ⟦KEEPTOKENBF⟧ erscheint und das gespeicherte Client-Geheimnis fehlt, erstellen Sie neue API-Zugangsdaten samt neuem Paar. Aktualisieren und prüfen Sie betroffene Clients, bevor Sie die alten Zugangsdaten widerrufen. Der Widerruf ist endgültig, löscht aber keine Dateien.",
+    "body14": "## Genaue Antwort zuordnen",
+    "body16": "| S3-Ergebnis | Zu prüfende Ursache | Behebung |\n| --- | --- | --- |\n| ⟦KEEPTOKENU⟧ / ⟦KEEPTOKENBI⟧ | Falsche ID, widerrufene/abgelaufene Zugangsdaten oder ⟦KEEPTOKENV⟧ eingefügt | ⟦KEEPTOKENW⟧-ID der richtigen Zeile kopieren. Bei inaktiver Zeile Ersatzpaar erstellen. |\n| ⟦KEEPTOKENX⟧ / ⟦KEEPTOKENBJ⟧ | Geheimnis passt nicht zur ID oder signierter Endpunkt/Pfad/Abfrage weicht ab | Paar, Endpunkt, Region und Pfadstil korrigieren. SDK eine neue Anfrage signieren lassen. |\n| ⟦KEEPTOKENY⟧ / ⟦KEEPTOKENBK⟧ | Protokollbeschränkung schließt S3 aus | Zugangsdaten mit ⟦KEEPTOKENBG⟧ unter Protokolle erstellen oder ersetzen. |\n| ⟦KEEPTOKENBL⟧ | Bucket passt nicht zur Workspace-Bindung | Gebundene Bucket-ID oder andere eng gebundene Zugangsdaten nutzen. |\n| ⟦KEEPTOKENBM⟧ | Rolle hat keine S3-Berechtigung | Inhaber/Admin um S3-Rollenberechtigung bitten. Breitere Zugangsdaten überstimmen die Rolle nicht. |\n| ⟦KEEPTOKENZ⟧, Objekt fehlt oder Liste unerwartet leer | Workspace-ID, relativer Pfad, Ordnerbeschränkung, ausgeblendet/gesperrt oder Papierkorb | Erlaubten Bucket/Stamm auflisten. Pfad aus Ergebnissen bilden. Mit Dateien im Konto des Schlüsselinhabers vergleichen. |\n| ⟦KEEPTOKENBN⟧, ⟦KEEPTOKENBO⟧ oder ⟦KEEPTOKENBP⟧ | Umfang/Rolle verweigert Aktion oder Ziel gesperrt | Erlaubte Aktion/Ziel wählen. Erst Rolle prüfen, bevor Zugangsdaten erweitert werden. |\n| ⟦KEEPTOKENAA⟧ | Datei überschreitet aktive Datei-, Schlüssel- oder Rollengrenze | Meldung lesen. Zulässige Datei nutzen oder befugten Admin die wirkliche Grenze ändern lassen. |\n| ⟦KEEPTOKENAB⟧ | Zu wenig Workspace-Speicher | Speicher freigeben oder Kontingent erhöhen vor neuem Multipart-Upload. |\n| 429 XML ⟦KEEPTOKENAC⟧ | Ausdrückliche Anfrage-/Transfer-/Byteregel | ⟦KEEPTOKENAD⟧ beachten. Bei Parallelitätslimit weniger Transfers. Bytekontingente brauchen Rücksetzung oder befugte Änderung. |\n| 429 JSON ⟦KEEPTOKENBQ⟧ | Eingangslimit: 600 Anfragen/Minute je Person oder 1.200/Minute je IP | ⟦KEEPTOKENAE⟧ abwarten, seltener abfragen/auflisten, Clients gleicher Identität/Adresse zeitlich versetzen. |",
+    "body18": "Bei vorsignierten Anfragen muss ⟦KEEPTOKENAF⟧ eine Ganzzahl von 1 bis 604.800 Sekunden sein. ⟦KEEPTOKENBR⟧ bedeutet Ende der signierten Gültigkeit. Erzeugen Sie eine neue URL. Änderungen an signierten Parametern machen die Signatur ungültig.",
+    "body20": "## Erwartetes Ergebnis",
+    "body22": "1. Listen Sie den genauen Workspace-Bucket oder erlaubtes Präfix. Erfolg belegt Sichtbarkeit, nicht Upload-/Löschberechtigung.\n2. Laden Sie ein bekanntes harmloses Objekt unter neuem lokalen Pfad herunter. Vergleichen Sie Größe oder SHA-256 mit dem Original.\n3. Wenn API-Schlüssel und Rolle Upload erlauben, senden Sie eindeutig benannte Testbytes an ein befugtes entbehrliches Präfix. Warten Sie auf HTTP 200. Laden Sie ⟦KEEPTOKENBH⟧ neu und das Objekt zum Vergleich herunter.\n4. Brechen Sie gescheiterte Multipart-Uploads im Client ab. Lokaler Abbruch kann unfertige Teile zurücklassen.",
+    "body24": "Listen haben höchstens 1.000 Einträge je Seite. Clients müssen Folgemarken nutzen. Multipart-Teilnummern: 1 bis 10.000. Ein Protokollteil darf höchstens 5 GiB haben. Tatsächliche Objekt-, Speicher-, Zugangsdaten- und Rollenlimits können viel kleiner sein.",
+    "body26": "## Erfolgreiche, aber unerwartete Änderungen verstehen",
+    "body28": "Ein Upload an einem vorhandenen dosya-Pfad erzeugt eine neue Dateiversion, keine AWS-Versions-ID. Versionshistorie und Aufbewahrung gelten weiterhin. Ein zulässiger Löschvorgang verschiebt das Objekt in den Papierkorb, widerruft Freigabelinks und kann auch bei einem fehlenden Objekt den Status 204 liefern. Inhalte im Papierkorb belegen bis zum Leeren Speicher. Endgültiges Leeren lässt sich nicht rückgängig machen.",
+    "body30": "Das Gateway bietet keine AWS-IAM-/ACL-Verwaltung, Lebenszyklusregeln, Replikation, S3-Versionierung oder Object Lock/Legal Hold. Konfigurationsschreibzugriffe darauf liefern ⟦KEEPTOKENAG⟧. Verlangt ein Werkzeug diese Garantien, machen andere Zugangsdaten es nicht kompatibel.",
+    "body32": "⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧Prüfen Sie Protokoll- und Workspace-Grenzen der API-Zugangsdaten des S3-Paars. Alle gelten auch nach Signaturprüfung. ⟦KEEPTOKENAZ⟧Screenshot in voller Größe öffnen⟦KEEPTOKENBA⟧.⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧",
+    "body34": "## Ohne Geheimnisse Support anfragen",
+    "body36": "Wenn das Auflisten weiterhin mit einem Fehler endet, nennen Sie Client und Version, Endpunkt, Region, Adressierungsart, Bucket-ID, Methode, Objektpräfix, HTTP-Status, S3-Code und Meldung, Zeit und Zeitzone sowie Workspace- und Ordnerbeschränkungen. Schwärzen Sie die Zugangs-ID, wenn Ihre Richtlinie dies vorschreibt. Senden Sie niemals das S3-Geheimnis, den ⟦KEEPTOKENAH⟧-Header, eine signierte Abfrage oder den vollständigen privaten Objektpfad.",
+    "body38": "## Weitere Anleitungen",
+    "body40": "- [S3 verbinden](⟦KEEPTOKENBD⟧)\n- [S3-Berechtigungen begrenzen](⟦KEEPTOKENBE⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": " Settings means the client SigV4 configuration, not an Einstellungen navigation control."
+    },
+    "body12": {
+      "term": " Update means changing dependent client credentials, not a software Update."
+    },
+    "body14": {
+      "term": " Match is comparing exact S3 responses/signatures and credential pairs, not a text-search Treffer."
+    },
+    "body16": {
+      "term": " The workspace role belongs to the authenticated member; no membership authority is changed. Match is comparing exact S3 responses/signatures and credential pairs, not a text-search Treffer. Issue is the verb create new narrowly pinned credentials here, not a support-chat rating Anliegen.",
+      "decimal": "1.200, 604.800, 1.000 and 10.000 are integer limits with German thousands separators, not decimal-point values."
+    },
+    "body22": {
+      "term": " Both API-Schlüssel and Rolle must permit this test upload. Download uses the separated imperative Laden Sie … herunter. Leave means unfinished multipart parts remain, not leaving a workspace. Source is the original file used for local size/SHA-256 comparison, not a remote-import Quelle."
+    },
+    "body30": {
+      "term": " Object Lock is the literal name of an unsupported AWS S3 feature, not a dosya sperren action."
+    },
+    "body18": {
+      "decimal": "1.200, 604.800, 1.000 and 10.000 are integer limits with German thousands separators, not decimal-point values."
+    },
+    "body24": {
+      "decimal": "1.200, 604.800, 1.000 and 10.000 are integer limits with German thousands separators, not decimal-point values."
+    }
+  }
+}

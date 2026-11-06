@@ -1,0 +1,58 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Fija una política de tamaño de subida del espacio de trabajo",
+    "summary": "Fija el tamaño máximo de cada archivo subido, conoce cómo se aplica en GiB en los distintos métodos y prueba el límite sin arriesgar datos de producción.",
+    "verification": "Verificado en local el 14/10/2026 con {keep00000}, {keep00001} y upload-limits.ts, lib/upload/extension-policy.ts, init-gates.ts, measured-quota.ts y sus pruebas de límites. No se intentó ningún ajuste ni subida en producción.",
+    "keyword0": "política de tamaño de subida del espacio de trabajo",
+    "keyword1": "aplicación de políticas del espacio de trabajo",
+    "keyword2": "límite de tamaño de archivo al subir",
+    "keyword3": "almacenamiento en la nube para equipos",
+    "alt7": "Política de tamaño de subida: fija un máximo en GB enteros en el espacio de trabajo y prueba archivos por debajo y por encima.",
+    "alt8": "Referencia de Ajustes → Límites máximos con la fila Tamaño máximo de archivo al subir y su control Guardar propio.",
+    "body0": "{keep00025} limita cada archivo en todo el espacio de trabajo. Es distinto del almacenamiento de la cuenta, límite total del espacio, almacenamiento por miembro, subidas simultáneas y límites de la credencial de API.",
+    "body2": "El valor aparece en GB, pero se aplica en bytes binarios: cada GB introducido equivale a 1.073.741.824 bytes. Esta regla acepta un archivo que iguale el límite y rechaza uno que lo supere en un byte.",
+    "body4": "{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}Guarda {keep00026} y comprueba el límite con archivos de prueba cuyos tamaños exactos en bytes conozcas. {keep00010}Abrir captura a tamaño completo{keep00011}.{keep00012}{keep00013}",
+    "body6": "## Permisos y valores permitidos",
+    "body8": "Los roles integrados Propietario y Administrador pueden cambiar este campo. Un rol personalizado necesita {keep00027} y {keep00028}. Los miembros que no puedan editarlo sí pueden consultar el límite de subida aplicable antes de enviar archivos.",
+    "body10": "Usa un valor entero de al menos 1 GB para una política práctica. La API redondea los ajustes de almacenamiento a GB enteros, permite vaciar el campo para quitar el límite y rechaza valores superiores al almacenamiento asignado efectivo del propietario. Rechaza valores negativos o no numéricos. Introducir {keep00002} crea un límite de cero bytes y bloquea todo archivo no vacío. Si no quieres fijar un tamaño máximo por archivo en el espacio de trabajo, vacía el campo.",
+    "body12": "El servidor comprueba el tamaño declarado antes de abrir una subida reanudable y los bytes reales al completarla. Declarar menos bytes de los que tiene el archivo no evita la política. El mismo control cubre sesiones de subida normales y entradas de datos con bytes medidos, como lotes, sincronización e importación. Un cliente o protocolo puede imponer un límite menor adicional.",
+    "body14": "## Pasos",
+    "body16": "1. Cambia al espacio de trabajo que deba recibir la regla y abre {keep00029}.\n2. Busca {keep00030}. Comprueba el sufijo **GB** y que no edites {keep00031} ni {keep00032}.\n3. Introduce el valor aprobado en GB enteros, sin superar la capacidad del plan mostrada para el propietario.\n4. Pulsa el icono Guardar junto a la fila. El aviso de éxito dice {keep00033} y {keep00034}\n5. Actualiza {keep00035} y comprueba que se muestre el mismo número.\n6. Sube un archivo de prueba bastante menor que el límite. Confirma que se complete y que sus bytes exactos sean correctos.\n7. Prueba otro archivo mayor que {keep00003}. El servidor debe rechazarlo con el mensaje de límite de tamaño del espacio de trabajo y no publicar un archivo completado.\n8. Elimina el archivo aceptado y vacía la papelera si necesitas liberar sus bytes del cómputo de almacenamiento.",
+    "body18": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}El máximo por archivo tiene su permiso y acción Guardar propios. Cambiarlo no aumenta la capacidad de la cuenta ni la total del espacio de trabajo. {keep00019}Abrir captura a tamaño completo{keep00020}.{keep00021}{keep00022}",
+    "body20": "## Qué reciben los usuarios y clientes",
+    "body22": "- Las respuestas previas a la subida muestran {keep00004} a los miembros autenticados del espacio de trabajo para que los clientes avisen antes de enviar.\n- Superar la regla del espacio devuelve **File exceeds the … GB size limit for this workspace**.\n- Una credencial con un límite de bytes menor puede responder antes con su propio HTTP 413. Deben cumplirse ambos límites.\n- El cuerpo multiparte debe coincidir con el tamaño declarado al iniciar. Si es mayor, puede devolver **Upload body is larger than the file_size declared at init**.\n- El punto de conexión de lotes pequeños tiene un límite de transporte propio de 5 MiB por archivo y puede devolver **File too large for batch**, aunque el ajuste del espacio sea mayor.",
+    "body24": "Bajar el valor no cambia el tamaño ni elimina archivos o versiones completadas. El límite nuevo se aplica a operaciones posteriores que añadan bytes, incluida una versión nueva subida con un nombre de archivo existente.",
+    "body26": "## Resolución de problemas",
+    "body28": "{keep00036} Pide al propietario el permiso específico y acceso a Ajustes o que un administrador autorizado guarde la regla.",
+    "body30": "**max_file_size_gb must be a positive number or empty.** Quita el texto y los valores negativos. Usa GB enteros o deja el campo vacío para no guardar un máximo por archivo del espacio de trabajo.",
+    "body32": "**max file size gb cannot exceed your plan's … GB storage limit. Upgrade your plan for more.** Reduce el campo al máximo del plan indicado. No se puede permitir que un archivo supere todo el almacenamiento asignado efectivo.",
+    "body34": "**Se rechaza un archivo que parece menor que el límite.** Comprueba sus bytes reales, no el tamaño redondeado del sistema operativo. Revisa los límites de credencial, plan, espacio de trabajo total, miembro, extensión y ruta de lotes.",
+    "body36": "**No aparece el aviso al guardar.** La interfaz muestra **No se pudo guardar.** y mantiene el valor anterior del servidor. Recarga Ajustes antes de fiarte del número editado.",
+    "body38": "## Resultado esperado",
+    "body40": "El máximo guardado en GB enteros se conserva al actualizar. Un archivo controlado menor o igual al límite de bytes puede pasar esta política. Uno mayor se rechaza antes de ser un elemento completado del espacio de trabajo. Cambiar los ajustes no elimina archivos existentes.",
+    "body42": "## Guías relacionadas",
+    "body44": "- [Fija políticas del espacio de trabajo]({keep00023})\n- [Elige roles]({keep00024})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body2": {
+      "decimal": "1.073.741.824 is the unchanged binary-byte count with Spanish thousands separators."
+    },
+    "body16": {
+      "term": "Sube is the Spanish tú imperative of subir."
+    },
+    "body22": {
+      "term": "match means equal the size declared at initialization, rendered coincidir, not a text-editor search hit."
+    },
+    "body28": {
+      "term": "grant: Grant granular permission is ordinary role permission assignment, directly expressed as Pide al propietario el permiso específico; not Vault."
+    },
+    "body10": {
+      "term": "Final glossary correction (storage entitlement): This is the account/billing storage entitlement, so the approved almacenamiento asignado must replace the generic derecho/capacidad/almacenamiento wording."
+    },
+    "body32": {
+      "term": "Final glossary correction (storage entitlement): This is the account/billing storage entitlement, so the approved almacenamiento asignado must replace the generic derecho/capacidad/almacenamiento wording."
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "title": {
+    "text": "Fija una política de tamaño de subida del espacio de trabajo",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Fija el tamaño máximo de cada archivo subido, conoce cómo se aplica en GiB en los distintos métodos y prueba el límite sin arriesgar datos de producción.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Verificado en local el 14/10/2026 con apps/web/src/pages/settings.tsx, apps/api/src/pages/api/workspaces/[id]/settings.ts y upload-limits.ts, lib/upload/extension-policy.ts, init-gates.ts, measured-quota.ts y sus pruebas de límites. No se intentó ningún ajuste ni subida en producción.",
+    "changed": true,
+    "why": "Adapta las fechas al formato español."
+  },
+  "keyword0": {
+    "text": "política de tamaño de subida del espacio de trabajo",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "aplicación de políticas del espacio de trabajo",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "límite de tamaño de archivo al subir",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "almacenamiento en la nube para equipos",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Política de tamaño de subida: fija un máximo en GB enteros en el espacio de trabajo y prueba archivos por debajo y por encima.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referencia de Ajustes → Límites máximos con la fila Tamaño máximo de archivo al subir y su control Guardar propio.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "**Tamaño máximo de archivo al subir** limita cada archivo en todo el espacio de trabajo. Es distinto del almacenamiento de la cuenta, límite total del espacio, almacenamiento por miembro, subidas simultáneas y límites de la credencial de API.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "El valor aparece en GB, pero se aplica en bytes binarios: cada GB introducido equivale a 1.073.741.824 bytes. Esta regla acepta un archivo que iguale el límite y rechaza uno que lo supere en un byte.",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-upload-size-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/workspace-policy-upload-size-help-workflow-2026-10-14.webp\" alt=\"Política de tamaño de subida: fija un máximo en GB enteros en el espacio de trabajo y prueba archivos por debajo y por encima.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Guarda **Tamaño máximo de archivo al subir** y comprueba el límite con archivos de prueba cuyos tamaños exactos en bytes conozcas. <a href=\"/screenshots/workspace-policy-upload-size-help-workflow-2026-10-14.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Permisos y valores permitidos",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Los roles integrados Propietario y Administrador pueden cambiar este campo. Un rol personalizado necesita **Acceder a Ajustes** y **Cambiar tamaño máximo de archivo**. Los miembros que no puedan editarlo sí pueden consultar el límite de subida aplicable antes de enviar archivos.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Usa un entero de al menos 1 GB para una política práctica. La API redondea los ajustes de almacenamiento a GB enteros, permite vaciar el campo para quitar el límite y rechaza valores superiores a la capacidad efectiva del propietario. Rechaza valores negativos o no numéricos. Introducir `0` crea un límite de cero bytes y bloquea todo archivo no vacío. Si no quieres un máximo por archivo del espacio de trabajo, vacía el campo.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "El servidor comprueba el tamaño declarado antes de abrir una subida reanudable y los bytes reales al completarla. Declarar menos bytes de los que tiene el archivo no evita la política. El mismo control cubre sesiones de subida normales y entradas de datos con bytes medidos, como lotes, sincronización e importación. Un cliente o protocolo puede imponer un límite menor adicional.",
+    "changed": true,
+    "why": "Aclara el referente y mejora la sintaxis sin cambiar las condiciones."
+  },
+  "body14": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "1. Cambia al espacio de trabajo que deba recibir la regla y abre **Ajustes → Límites máximos**.\n2. Busca **Tamaño máximo de archivo al subir**. Comprueba el sufijo **GB** y que no edites **Almacenamiento por miembro** ni **Límite total de almacenamiento del espacio de trabajo**.\n3. Introduce el valor aprobado en GB enteros, sin superar la capacidad del plan mostrada para el propietario.\n4. Pulsa el icono Guardar junto a la fila. El aviso de éxito dice **Límite actualizado.** y **Se ha guardado tu límite máximo.**\n5. Actualiza **Ajustes → Límites máximos** y comprueba que se muestre el mismo número.\n6. Sube un archivo de prueba bastante menor que el límite. Confirma que se complete y que sus bytes exactos sean correctos.\n7. Prueba otro archivo mayor que `configured GB × 1,073,741,824`. El servidor debe rechazarlo con el mensaje de límite de tamaño del espacio de trabajo y no publicar un archivo completado.\n8. Elimina el archivo aceptado y vacía la papelera si necesitas liberar sus bytes del cómputo de almacenamiento.",
+    "changed": true,
+    "why": "Aclara el referente y mejora la sintaxis sin cambiar las condiciones."
+  },
+  "body18": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\"><img src=\"/screenshots/workspace-policy-security-2026-10-12.webp\" alt=\"Referencia de Ajustes → Límites máximos con la fila Tamaño máximo de archivo al subir y su control Guardar propio.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>El máximo por archivo tiene su permiso y acción Guardar propios. Cambiarlo no aumenta la capacidad de la cuenta ni la total del espacio de trabajo. <a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Qué reciben los usuarios y clientes",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- Las respuestas previas a la subida muestran `max_file_size_gb` a los miembros autenticados del espacio de trabajo para que los clientes avisen antes de enviar.\n- Superar la regla del espacio devuelve **File exceeds the … GB size limit for this workspace**.\n- Una credencial con un límite de bytes menor puede responder antes con su propio HTTP 413. Deben cumplirse ambos límites.\n- El cuerpo multiparte debe coincidir con el tamaño declarado al iniciar. Si es mayor, puede devolver **Upload body is larger than the file_size declared at init**.\n- El punto de conexión de lotes pequeños tiene un límite de transporte propio de 5 MiB por archivo y puede devolver **File too large for batch**, aunque el ajuste del espacio sea mayor.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Bajar el valor no cambia el tamaño ni elimina archivos o versiones completadas. El límite nuevo se aplica a operaciones posteriores que añadan bytes, incluida una versión nueva subida con un nombre de archivo existente.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Resolución de problemas",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "**You don't have permission: change max file size.** Pide al propietario el permiso específico y acceso a Ajustes o que un administrador autorizado guarde la regla.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "**max_file_size_gb must be a positive number or empty.** Quita el texto y los valores negativos. Usa GB enteros o deja el campo vacío para no guardar un máximo por archivo del espacio de trabajo.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "**max file size gb cannot exceed your plan's … GB storage limit. Upgrade your plan for more.** Reduce el campo al máximo del plan indicado. No se puede permitir que un archivo supere toda la capacidad efectiva de almacenamiento.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "**Se rechaza un archivo que parece menor que el límite.** Comprueba sus bytes reales, no el tamaño redondeado del sistema operativo. Revisa los límites de credencial, plan, espacio de trabajo total, miembro, extensión y ruta de lotes.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "**No aparece el aviso al guardar.** La interfaz muestra **No se pudo guardar.** y mantiene el valor anterior del servidor. Recarga Ajustes antes de fiarte del número editado.",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "El máximo guardado en GB enteros se conserva al actualizar. Un archivo controlado menor o igual al límite de bytes puede pasar esta política. Uno mayor se rechaza antes de ser un elemento completado del espacio de trabajo. Cambiar los ajustes no elimina archivos existentes.",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "- [Fija políticas del espacio de trabajo](/workspaces/policies)\n- [Elige roles](/workspaces/roles)\n",
+    "changed": false,
+    "why": ""
+  }
+}

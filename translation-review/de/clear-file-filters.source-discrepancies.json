@@ -1,0 +1,33 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Source factual accuracy; German must preserve English pending coordinated correction.",
+  "entries": [
+    {
+      "keys": [
+        "body16"
+      ],
+      "sourceClaim": "Folders remain while a search is active because only direct file rows are name-filtered and folder rows are loaded independently.",
+      "currentImplementation": "folderListingCore filters folderRows with folderNameMatches whenever query is nonempty. It is a case-insensitive literal substring match scoped to the current directory; current search-current-folder source already documents this corrected behavior.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/listing/folder-listing-core.ts",
+          "lines": [
+            86,
+            95,
+            477,
+            484
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/files/index.search-sort.unit.test.ts",
+          "lines": [
+            69,
+            98
+          ]
+        }
+      ],
+      "resolution": "Correct this stale troubleshooting bullet in English and affected locales together before publication; retain current source meaning in the German draft until coordinated correction."
+    }
+  ]
+}

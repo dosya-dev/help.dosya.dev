@@ -1,0 +1,46 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Aplique deduplicação às entregas de webhook",
+    "summary": "Use o ID do evento do dosya como chave de idempotência transacional com segurança, para impedir que tentativas automáticas e reenvios manuais repitam efeitos posteriores.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧ e ⟦KEEPTOKEND⟧. O comportamento em produção de “Aplique deduplicação às entregas de webhook” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "deduplicação de entregas de webhook",
+    "keyword1": "confiabilidade do receptor de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: ler IDs de evento e entrega, reservar o ID do evento em transação, ignorar evento repetido e rastrear cada tentativa de entrega à parte.",
+    "alt8": "Referência para deduplicação de entregas de webhook: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "Use o ID do evento para a idempotência de negócio. Tentativas automáticas reutilizam os dois IDs. Reenviar manualmente cria outro ID de entrega de propósito, mantendo o mesmo ID do evento e os dados exatos.",
+    "body2": "⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧Quatro painéis: ler IDs de evento e entrega, reservar o ID do evento em transação, ignorar evento repetido e rastrear cada tentativa de entrega à parte. ⟦KEEPTOKENS⟧Abrir captura de tela em tamanho original⟦KEEPTOKENT⟧.⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧",
+    "body4": "## Etapas",
+    "body6": "1. Verifique ⟦KEEPTOKENE⟧ sobre o corpo bruto. Leia ⟦KEEPTOKENF⟧ e confirme que corresponde ao ⟦KEEPTOKENG⟧ do nível superior do corpo. Valor ausente ou divergente é entrada malformada.\n2. Inicie uma transação no banco e insira o ID do evento numa tabela com restrição de unicidade. Guarde o tipo do evento, primeiro ID de entrega, horário de recebimento e estado de processamento, sem expor dados em registros comuns.\n3. Se houver conflito ao inserir, responda 2xx após confirmar que o registro existente foi efetivado. Não reaplique a mudança posterior só porque ⟦KEEPTOKENH⟧ difere.\n4. Se a inserção funcionar, aplique a mudança e efetive o registro de idempotência na mesma transação ou fluxo de trabalho atômico. Isso fecha a janela de duplicação entre o efeito e seu marcador em caso de falha.\n5. Guarde cada ID de entrega no registro de tentativas para diagnóstico. A tentativa automática mantém o ID original. ⟦KEEPTOKENAH⟧ cria outro valor ⟦KEEPTOKENI⟧, mas copia o ID do evento ⟦KEEPTOKENJ⟧ original.\n6. Force uma falha no receptor, permita outra tentativa e use ⟦KEEPTOKENAI⟧ nessa linha. Comprove que todas as requisições são rastreáveis e a tabela de negócio muda exatamente uma vez para o ID compartilhado.",
+    "body8": "O dosya gera o ID uma vez por evento emitido. Um evento pode chegar a vários endpoints com esse tipo selecionado. Deduplicar pelo evento também protege um receptor cadastrado mais de uma vez sem querer.",
+    "body10": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧Referência para deduplicação de entregas de webhook: visão geral da API REST do dosya com links Get API Key e View SDKs. ⟦KEEPTOKENAB⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAC⟧.⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧",
+    "body12": "## Resultado esperado",
+    "body14": "O primeiro evento verificado efetiva um efeito posterior. Tentativas automáticas e reenvios manuais na fila recebem confirmação 2xx sem duplicar esse efeito. Os IDs de entrega continuam disponíveis para rastrear a operação.",
+    "body16": "**Ainda surgem duplicatas.** Confira se a reserva única do ID do evento e a alteração de negócio usam a mesma transação. Gravar “processado depois” à parte pode falhar após a alteração.",
+    "body18": "**Um reenvio manual foi ignorado sem você esperar.** Esse é o comportamento correto para um evento já concluído. Crie outro comando de negócio se a pessoa responsável realmente quiser um segundo efeito.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Verifique assinaturas de webhook](⟦KEEPTOKENAF⟧)\n- [Confira entregas](⟦KEEPTOKENAG⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "catalog": "Get API Key and View SDKs remain exact English screenshot controls.",
+      "term": "The screenshot shows the exact English Get API Key link. Preserve that displayed English label rather than claiming this screenshot is localized."
+    },
+    "body10": {
+      "catalog": "English reference screenshot labels retained.",
+      "term": "The screenshot shows the exact English Get API Key link. Preserve that displayed English label rather than claiming this screenshot is localized."
+    },
+    "body0": {
+      "term": "New means another delivery ID or business command, not the Files New create menu."
+    },
+    "body18": {
+      "term": "New means another delivery ID or business command, not the Files New create menu."
+    },
+    "body6": {
+      "term": "Receipt time is horário de recebimento of a webhook, not a checkout recibo. Workflow retains fluxo de trabalho."
+    }
+  }
+}

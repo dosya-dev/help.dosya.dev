@@ -1,0 +1,142 @@
+{
+  "title": {
+    "text": "Kısıtlı anahtarla SFTP bağlantısı kurun",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Yalnızca SFTP’ye açık dosya.dev API anahtarı oluşturun. Hesap e-postanızla 2222 bağlantı noktasından bağlanıp hangi kısıtların doğrulamayı engellediğini öğrenin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/lib/access/anchor.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts ve apps/ftp-server/src/sftp.ts kaynakları yerelde incelendi. Canlı SFTP girişi denenmedi. Dar kapsamlı kaynak düzeltmesi, 2026-10-23 tarihinde apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts ve apps/api/src/lib/kv-cache.ts üzerinden kontrol edildi. SFTP önbellek süreleri ayrı API yetkilendirme önbelleğinin yayılmasından ayrıldı; uygulanabildiği yerde ayarlanabilir liste gecikmesi ve sürüm değiştirme açıklandı. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Canlı işlem yapılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "kısıtlı SFTP anahtarı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "yalnızca SFTP API anahtarı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "sftp.dosya.dev 2222 bağlantı noktası",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "güvenli bulut depolama aktarımı",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Protokol kısıtı, isteğe bağlı çalışma alanı sabitlemesi, e-postayla giriş, 2222 bağlantı noktası ve izinli listelemeyle yalnızca SFTP anahtarı akışı.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "sftp.dosya.dev sunucusu, 2222 bağlantı noktası, e-posta kullanıcı adı ve API anahtarı parola alanlarıyla dosya.dev SFTP genel görünümü.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya.dev SFTP, API anahtarıyla parola doğrulaması kullanır. SSH özel anahtarı kullanmaz. Kullanıcı adı hesap e-postanızdır; parola istemine tam `dos_…` API anahtarı girilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" alt=\"Protokol kısıtı, isteğe bağlı çalışma alanı sabitlemesi, e-postayla giriş, 2222 bağlantı noktası ve izinli listelemeyle yalnızca SFTP anahtarı akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Erişim bilgisini SFTP’ye kısıtlayın. Uyumsuz klasör ve IP kısıtlarını kapalı tutun; amaçlanan çalışma alanının listelenebildiğini doğrulayın. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Uyumlu kısıt kümesi oluşturun",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**Profil → API anahtarları** içinde özel anahtar oluşturup **Kısıtlamalar ve geçerlilik süresi** bölümünü açın:",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body8": {
+    "text": "1. **Nelere erişebilsin? → Protokoller** altında **Yalnızca seçtiklerim** seçeneğini belirleyip yalnızca **SFTP** seçeneğini işaretleyin. Form, seçilmeyen her protokolün anahtarı reddedeceğini açıklar.\n2. Gerekiyorsa **Çalışma alanı** ile anahtarı tek alana sabitleyin. Bu SFTP’de desteklenir; diğer çalışma alanlarına erişimi engeller.\n3. **Klasör** kökü seçmeyin. Klasöre bağlı erişim bilgileri yalnızca WebDAV ve S3 ağ geçidinde çalışır; SFTP bilerek reddeder.\n4. **İzin verilen IP aralıkları** boş kalsın. SFTP sunucusu sizin adınıza API’ye bağlanıp adresinizi sunamadığından form **Bu anahtarla SFTP kullanılamaz.** diye uyarır.\n5. **Etkin saatler:** isteğe bağlı haftalık aralık erişim bilgisine uygulanır. Aralık dışındaki doğrulama veya işlemlerin reddedilmesini bekleyin.\n6. Listeleme ve indirme için **Salt okunur** seçin. **Tam erişim** yalnızca yükleme, klasör oluşturma, adlandırma, taşıma veya silme gereken istemcide kullanılır. Çalışma alanı rolü bu işlemleri yine reddedebilir.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body10": {
+    "text": "Görünen her çalışma alanında rolünüz `access_sftp` izni vermelidir. Etkin alan reddediyorsa entegrasyon sayfası **Rolünüz SFTP kullanmanıza izin vermiyor.** mesajını gösterir. Rolü sahip veya yönetici değiştirmelidir; başka anahtar o izni aşamaz.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body12": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. Terminalden belgelenen `sftp` bağlantısını başlatın:\n\n   ```sh\n   sftp -P 2222 your-email@example.com@sftp.dosya.dev\n   ```",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "2. Parola isteminde `dos_…` API anahtarını girin. Kabuk geçmişi ve süreç çıktısında açığa çıkabileceği için komut satırına koymayın.\n3. `sftp>` isteminde, anahtarın ve üyeliklerinizin izin verdiği kökleri görmek için `ls` çalıştırın.\n4. Sabitlenen veya amaçlanan çalışma alanına girip bilinen yolu listeleyin. `get` ile zararsız test dosyası indirin.\n5. Anahtar tam erişimliyse ve yazma gerekiyorsa `put` ile geçici küçük dosya yükleyin. dosya.dev Dosyalar’da doğrulayıp onaylı yoldan test dosyasını kaldırın.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Kayıtlı OpenSSH kısayolu için şunu kullanın:\n\n```text\nHost dosya\n    HostName sftp.dosya.dev\n    Port 2222\n    User your-email@example.com\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Sonra `sftp dosya` çalıştırıp API anahtarını etkileşimli girin.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"sftp.dosya.dev sunucusu, 2222 bağlantı noktası, e-posta kullanıcı adı ve API anahtarı parola alanlarıyla dosya.dev SFTP genel görünümü.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>SFTP entegrasyon değerlerini aynen kullanın: sunucu `sftp.dosya.dev`, bağlantı noktası `2222`, kullanıcı adı olarak anahtar sahibinin e-postası ve parola olarak tam API anahtarı. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "- Hemen parola reddi; geçersiz/sonlandırılmış anahtarı, sahip e-postasıyla eşleşmeyen giriş adını, kapalı SFTP protokolünü, klasör kökünü, IP kısıtını veya etkin olmayan aralığı belirtebilir.\n- Tek adresten **1 dakika** içinde beş ret, **15 dakikalık** geçici IP yasağı başlatır. Tahminleri tekrarlamak yerine erişim bilgisini düzeltin.\n- Giriş başarılı ama çalışma alanı yolu reddediliyorsa alan, anahtar sabitlemesinin veya üyelik sınırınızın dışındadır ya da rolün SFTP izni yoktur.\n- Salt okunur anahtar bağlanıp indirebilir; yazamaz. **Tam erişim** vermek çalışma alanının yükleme/silme izinlerini veya içerik kilitlerini yine aşmaz.\n- dosya.dev yalnızca SFTP alt sistemini sunar. Kabuk ve uzaktan exec kanalları reddedilir; `ssh host command` gibi komutlar desteklenen bağlantı testi değildir.\n- SFTP başarılı girişleri en fazla **60 saniye** önbelleğe alır. API yetkilendirmesinin ayrı önbellekleri vardır. Bu toplam geçersiz kılma sınırı değildir. Geçersiz kılma tamamlanınca yeni bağlantı ve zararsız işlemle reddi doğrulayın. Mevcut işlemler de hassas noktalarda alan erişimini yeniden kontrol eder.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "API anahtarının geçersiz kılınması veya süresinin dolması gelecekteki erişimi durdurur; aktarılmış dosyaları silmez. İzinli tam erişimli oturumdan silmek gerçek bulut veri değişikliğidir. Mümkünse ilgili dosya.dev saklama yoluyla kurtarılmalıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "İstemci `sftp.dosya.dev:2222` adresinde kimlik doğrular. Yalnızca anahtar sabitlemesinin ve üyenin mevcut erişiminin izin verdiği çalışma alanlarını listeler. Yalnızca API anahtarı izin kapsamı ve çalışma alanı rolünün birlikte izin verdiği işlemleri yapar.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "- [WebDAV ile bağlanın](/integrations/webdav)\n- [Protokol erişimini kısıtlayın](/developers/api-key-protocols)\n",
+    "changed": false,
+    "why": ""
+  }
+}

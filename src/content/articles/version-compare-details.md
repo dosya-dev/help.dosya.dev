@@ -2,14 +2,14 @@
 {
   "articleId": "hc-version-compare-details",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Compare entries in file version history",
   "summary": "Compare version number, Latest state, exact timestamp, size, uploader, and previewed bytes before restoring; understand fields history does not show.",
   "category": "files",
   "articleSlug": "version-compare-details",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Reviewed against apps/web/src/components/file-viewer.tsx, apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/versions.ts, and apps/api/src/pages/api/files/[id]/versions/restore.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication.",
+  "verification": "Reviewed against apps/web/src/components/file-viewer.tsx, apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/versions.ts, and apps/api/src/pages/api/files/[id]/versions/restore.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified the ancestor-folder lock gate and absence of a separate own-file-lock metadata gate in apps/api/src/pages/api/files/[id]/versions.ts and versions.folder-lock.unit.test.ts; distinguished history metadata from byte access. Original full-article review date retained; no production action.",
   "related": [
     "hc-version-history",
     "hc-file-details"
@@ -37,7 +37,7 @@ The viewer’s **Versions** tab lists rows newest first. Each row shows a versio
 
 <figure class="help-screenshot"><a href="/screenshots/file-versions-2026-10-10.webp"><img src="/screenshots/file-versions-2026-10-10.webp" alt="Versions inspector for meeting-notes.txt showing v3 Latest plus v2 and v1 rows with sizes, timestamps, uploader, and Restore buttons." width="400" height="560" loading="lazy" decoding="async" /></a><figcaption>The inspector screenshot shows every field available for choosing among three revisions. <a href="/screenshots/file-versions-2026-10-10.webp">Open full-size screenshot</a>.</figcaption></figure>
 
-**Access rules.** Listing history requires workspace membership, Files-page access, folder scope, and visibility. A full-locked file refuses its version metadata until the file is appropriately accessible.
+**Access rules.** Listing history requires workspace membership, Files-page access, folder scope, and visibility. A full-locked ancestor folder blocks history until that folder is unlocked for the requester. The version-list route does not separately gate metadata on the file’s own full lock; previewing or downloading its bytes still follows the byte-access rules.
 
 ## Expected result
 

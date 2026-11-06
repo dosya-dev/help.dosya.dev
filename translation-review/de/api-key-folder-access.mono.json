@@ -1,0 +1,132 @@
+{
+  "title": {
+    "text": "Einen API-Schlüssel auf einen Workspace-Ordner beschränken",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Binden Sie WebDAV- oder S3-Zugangsdaten an einen Ordner. Prüfen Sie den eingebundenen Teilbaum und was passiert, wenn Sie den Anker in den Papierkorb verschieben oder endgültig löschen.",
+    "changed": true,
+    "why": "Die zweite Aussage ist als natürlicher Fragesatz formuliert."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/webdav/[...path].ts, apps/api/src/pages/webdav/[...path].anchor-homes.unit.test.ts, apps/api/src/pages/s3/[...path].ts, apps/api/src/pages/s3/[...path].unit.test.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/access/gate.ts, apps/api/src/middleware.ts, apps/api/src/lib/access/folder-scoped-keys.ts, apps/ftp-server/src/sftp.ts, apps/web/src/components/api-keys/api-keys-section.tsx quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Schlüssel mit Ordnerbindung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Workspace-API-Schlüssel",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Ordneranker",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "eingeschränkte Zugangsdaten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Vier Schritte: Ordneranker wählen, WebDAV oder einmalige S3-Zugangsdaten vorbereiten, Protokollberechtigung der Rolle prüfen und einen Nachbarpfad ablehnen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "dosya-API-Schlüsseleinstellungen für Workspace-, Ordner- und Protokollgrenzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein Ordneranker macht den gewählten Teilbaum zum sichtbaren Stamm der Zugangsdaten. Diese Begrenzung gilt für WebDAV- und S3-Zugänge, nicht für REST oder SFTP.",
+    "changed": true,
+    "why": "„Diese Begrenzung gilt“ benennt den Bezug des Satzes klarer."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" alt=\"Vier Schritte: Ordneranker wählen, WebDAV oder einmalige S3-Zugangsdaten vorbereiten, Protokollberechtigung der Rolle prüfen und einen Nachbarpfad ablehnen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Ordneranker wählen, WebDAV oder einmalige S3-Zugangsdaten vorbereiten, Protokollberechtigung der Rolle prüfen und einen Nachbarpfad ablehnen. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-folder-access-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Unterstützte Kombination",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Öffnen Sie **Profil → API-Schlüssel**, **API-Schlüssel erstellen** und **Einschränkungen und Gültigkeit**. Wählen Sie unter **Worauf darf er zugreifen?** einen Workspace und **Ordner auswählen…**. Die Auswahl heißt **Schlüssel auf einen Ordner beschränken**; bestätigt wird mit **Ordner auswählen**.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Wählen Sie unter Protokolle **WebDAV** oder **S3-Gateway**. Die Workspace-Rolle braucht `access_webdav` für WebDAV oder `access_s3` für S3. Normales REST antwortet mit JSON `This API key is anchored at a folder and can only be used over WebDAV or the S3 gateway`. Ein SFTP-Client meldet einen Anmelde- oder Anfragefehler des Zugangs.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Erstellen Sie einen entbehrlichen Workspace-Baum mit einer Datei im geplanten Anker und einer in einem Nachbarordner.\n2. Wählen Sie im Dialog die nötige Aktionsberechtigung. Binden Sie den Workspace, wählen Sie über **Ordner auswählen…** den Anker und erlauben Sie WebDAV oder S3.\n3. Erstellen Sie für WebDAV das Geheimnis `dos_…`. Für S3 wählen Sie in der gespeicherten Zeile unter **S3-Zugangsdaten** den Wert **Aktivieren**. Kopieren Sie einmalig **Zugriffsschlüssel-ID**, **Geheimer Zugriffsschlüssel**, **Endpunkt** und **Region**.\n4. Prüfen Sie die passende Protokollberechtigung der Mitgliedsrolle. Binden Sie WebDAV ein oder adressieren Sie den S3-Workspace. Sein Stamm muss im gewählten Ordner beginnen.\n5. Lesen oder schreiben Sie entsprechend der Berechtigung das erlaubte Testelement im Teilbaum.\n6. Fordern Sie den Nachbarpfad an und erwarten Sie Ablehnung. Notieren Sie die geprüfte Grenze und widerrufen Sie die Testzugangsdaten.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Lebenszyklus des Ankers",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Berechtigung, Protokoll, aktuelle Rolle, Sperren und andere Regeln gelten weiter. WebDAV meldet etwa `This API key is not permitted to use WebDAV` oder `This role is not permitted to use WebDAV`. S3 liefert XML `AccessDenied` mit entsprechender Meldung. Die persönliche Ordnerbeschränkung kann weiter einengen. Unvereinbare Bindungen melden `This API key is anchored outside your permitted folder`.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Liegt der Anker im Papierkorb, antworten WebDAV und S3 mit `This API key's anchor folder is no longer available`. Wiederherstellen kann seine ID wieder nutzbar machen. Endgültiges Leeren des Ankers oder eines übergeordneten Teilbaums löscht jeden dort gebundenen API-Schlüssel und dessen REST-/S3-Cache. Diese Schlüsselentfernung ist endgültig.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Wird ein aktiver Anker verschoben oder umbenannt, bleibt seine gespeicherte Ordner-ID erhalten. Clients sehen denselben Teilbaum danach an neuer Stelle oder unter neuem Namen; der Zugriffsumfang bleibt unverändert.",
+    "changed": true,
+    "why": "Die Satzfolge beschreibt die unveränderte Begrenzung flüssiger."
+  },
+  "body22": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Der Protokollstamm zeigt den gewählten Ordner samt Nachfahren. Nachbardaten bleiben unerreichbar. Papierkorb oder endgültiges Leeren des Ankers verweigert Zugriff, statt ihn auszuweiten.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"dosya-API-Schlüsseleinstellungen für Workspace-, Ordner- und Protokollgrenzen.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Verbinden Sie den Ordneranker mit einer passenden Aktionsberechtigung. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [Einen API-Schlüssel erstellen und verwalten](/developers/api-key)\n- [API-Schlüsselberechtigung wählen](/developers/api-key-scopes)\n- [Mitglied auf einen Ordner beschränken](/workspaces/folder-access)\n",
+    "changed": false,
+    "why": ""
+  }
+}

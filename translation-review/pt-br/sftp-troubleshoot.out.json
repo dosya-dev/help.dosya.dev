@@ -1,0 +1,81 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Resolva problemas de conexão ou transferência SFTP no dosya",
+    "summary": "Resolva erros de chave do host SFTP, senha, restrições de chave, função, caminho, fechamento de envio, tamanho, cota, limitação de uso e transferência interrompida.",
+    "verification": "Código-fonte revisado em 2026-10-14 com base em {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}. Nenhuma impressão digital do host SSH em produção ou sessão SFTP ao vivo foi verificada. Correção pontual conferida em 2026-10-23 com base em {keep00011}, {keep00012}, {keep00013}, {keep00014} e {keep00015}. Diferenciados tempos de validade dos caches SFTP e propagação separada do cache de autorização da API. Qualificadas latência configurável de listagem e substituição de versão quando cabível. Data da revisão integral e capturas mantêm o escopo original. Nenhuma ação foi feita em produção.",
+    "keyword0": "erro de autenticação SFTP no dosya",
+    "keyword1": "permissão negada no SFTP",
+    "keyword2": "erro de fechamento SFTP",
+    "keyword3": "chave do host SFTP mudou",
+    "alt7": "Recuperação SFTP: verificar host SSH, autenticar por senha, listar espaço de trabalho, fazer transferência de amostra, conferir resposta CLOSE e verificar arquivo na nuvem.",
+    "alt8": "Restrições de chave de API do dosya: conferir permissão do protocolo SFTP, espaço de trabalho fixado, escopo, validade e restrições incompatíveis de pasta ou IP.",
+    "body0": "Identifique se o erro ocorre antes da autenticação, ao listar um espaço de trabalho, na transferência de bytes ou ao fechar o arquivo no servidor. O dosya confirma o envio SFTP em {keep00057}. O fato de a barra do cliente chegar a 100% não comprova que o arquivo foi aceito na nuvem.",
+    "body2": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}{keep00041}Listar o diretório comprova login e acesso ao caminho. O envio da amostra só termina após CLOSE funcionar e os bytes baixados da nuvem corresponderem. {keep00042}Abrir captura de tela em tamanho original{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Etapas",
+    "body6": "| Configuração | Valor do dosya |\n| --- | --- |\n| Protocolo | SFTP / SSH File Transfer Protocol |\n| Host | {keep00016} |\n| Porta | {keep00017} |\n| Usuário | E-mail da conta dona da chave de API, respeitando maiúsculas e minúsculas |\n| Autenticação | Senha |\n| Senha | Chave de API {keep00018} completa |\n| Diretório inicial | {keep00019} |",
+    "body8": "O gateway não aceita senha da conta do dosya, tokens OAuth/MCP, chaves públicas SSH, FTP ou FTPS. Não oferece shell interativo. No OpenSSH, {keep00020} maiúsculo escolhe a porta. {keep00021} minúsculo tem outro significado.",
+    "body10": "Crie uma chave dedicada em {keep00058}. Ela deve permitir **SFTP** e, se for restrita, ficar vinculada a um espaço de trabalho acessível. Use **Somente leitura** para listar/baixar ou {keep00059} para gravar. Uma chave {keep00060} não permite as listagens exigidas pela maioria dos clientes SFTP. O gateway recusa chaves restritas a uma pasta e chaves com restrições de IPs permitidos. Fixe o espaço de trabalho em vez disso. Validade, horários ativos e restrições explícitas de uso continuam valendo.",
+    "body12": "## Diferencie a identidade do host da senha",
+    "body14": "Na primeira conexão, compare host, porta, tipo da chave e impressão digital com um valor confiável do suporte do dosya ou administrador, recebido por outro canal. Este guia não publica uma impressão digital certificada de produção.",
+    "body16": "Se o cliente informar **REMOTE HOST IDENTIFICATION HAS CHANGED!**, pare. Confirme uma troca legítima antes de alterar {keep00022}. Substituir a chave de API não corrige divergência da chave do host. Desativar essa verificação remove a proteção do aviso.",
+    "body18": "## Corrija erros de autenticação",
+    "body20": "Confira e-mail exato, chave completa, protocolo SFTP, espaço de trabalho fixado e validade. Cinco falhas de senha de um endereço de origem na janela de monitoramento podem bani-lo por 15 minutos. Pare de adivinhar, corrija a credencial e aguarde o fim do banimento antes de tentar uma vez.",
+    "body22": "Por padrão, o servidor encerra uma conexão sem autenticação após 30 segundos. Erro transitório de verificação da API não conta como senha incorreta. Registre o horário do cliente e tente uma vez, sem renovar imediatamente uma chave sabidamente válida.",
+    "body24": "Caches SFTP de login bem-sucedido e permissão de função duram até 60 segundos cada. A autorização da API tem caches separados. Esse intervalo não garante revogação completa. Após revogar chave ou mudar função, comprove a recusa com nova conexão e operação inofensiva quando a invalidação se propagar. Um canal já aberto não comprova que outra operação ainda possa ser concluída.",
+    "body26": "## Interprete mensagens de caminho e permissão",
+    "body28": "- {keep00061} indica que a função ativa no espaço de trabalho não tem {keep00023}. Peça ao proprietário/administrador para alterar a função.\n- **access to that workspace is not permitted for this credential** (status 3) indica que participação, espaço fixado ou acesso da função não cobre o caminho.\n- **no such file or directory** (status 2) pode indicar nome digitado errado ou recurso oculto da credencial. Volte a {keep00024} e use nome ou slug de espaço de trabalho retornado ali.\n- **the parent directory does not exist or is not writable by this credential** exige destino existente e permissão de criar/enviar.\n- **this server supports open for reading or writing, not append or read-write** indica modo de acrescentar/retomar incompatível escolhido pelo cliente.",
+    "body30": "A raiz lista os espaços de trabalho permitidos, sem a coleção WebDAV {keep00062}. Não se pode criar espaços de trabalho por SFTP. Requisições {keep00025} e {keep00026} são aceitas sem mudar permissões do dosya. Links simbólicos não são aceitos.",
+    "body32": "## Identifique erros na conclusão do envio",
+    "body34": "O teto implantado atual é **352 MiB (369.098.752 bytes)** por envio SFTP. A implantação pode informar um valor ativo menor. Política de arquivo do espaço de trabalho, armazenamento disponível, limites da chave e da função podem recusar arquivos menores.",
+    "body36": "| Resultado da transferência | O que fazer |\n| --- | --- |\n| **write past the 352 MB per-file limit** (ou outro valor mostrado) | Use um método de envio do dosya adequado ao arquivo inteiro. Gravar em outra posição não contorna o teto. |\n| **close failed: API 403 …** | Leia o motivo de permissão/política. WRITE funcionar não confirma gravação na nuvem. |\n| **close failed: API 429 (rate limited - back off and retry) …** | Pare transferências paralelas, aguarde e repita o arquivo inteiro após liberar a cota ou vaga aplicável. |\n| **access to this workspace was revoked while the upload was in flight** | Restabeleça participação/função autorizada ou escolha destino permitido. Não retome o identificador parcial. |\n| {keep00027} genérico | Registre operação e mensagem limitada do servidor. API 403 vira permissão negada; 404, arquivo ausente; demais falhas, status 4. |",
+    "body38": "Envios ficam em memória na sessão SFTP e são confirmados ao fechar. Um envio vazio não cria arquivo atualmente. Gravações interrompidas não têm retomada durável no servidor. Evite {keep00063}, **Append**, {keep00028} ou {keep00029}. Recomece da posição zero, de preferência com novo nome de teste. Reabrir o arquivo não carrega o prefixo anterior.",
+    "body40": "Substituir um caminho existente pode criar versão de arquivo no dosya e mudar seus bytes atuais. {keep00030} e exclusão de pasta movem conteúdo elegível à lixeira e revogam links de compartilhamento relacionados. A retenção é de sete dias para proprietários no plano gratuito e 30 dias nos demais planos. A remoção permanente é irreversível.",
+    "body42": "## Resultado esperado",
+    "body44": "1. Conecte e execute {keep00031} e {keep00032} em {keep00033}.\n2. Acesse o espaço de trabalho pelo nome retornado e liste uma pasta existente.\n3. Baixe um arquivo conhecido inofensivo e compare seus bytes localmente.\n4. Se permitido, envie uma amostra não vazia com nome único e aguarde o resultado final do fechamento.\n5. Atualize {keep00064} no dosya, compare o nome e o tamanho e baixe a cópia da nuvem para verificar SHA-256.",
+    "body46": "Mudanças no diretório feitas por outro protocolo podem demorar a aparecer até o cache configurado expirar. O padrão é 10 segundos. Aguarde o intervalo aplicável e liste de novo antes de relatar uma visualização desatualizada.",
+    "body48": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}Confira a chave exata usada como senha SFTP. Um segredo válido ainda pode ser recusado pelas restrições de escopo ou alcance. {keep00051}Abrir captura de tela em tamanho original{keep00052}.{keep00053}{keep00054}",
+    "body50": "Ao pedir suporte, informe cliente/versão, host/porta, operação, espaço de trabalho/caminho sem nomes privados, status/mensagem, tamanho, horário e fuso, e se falhou no login, WRITE ou CLOSE. Nunca anexe chave de API, conteúdo do campo de senha ou bytes privados do arquivo.",
+    "body52": "## Guias relacionados",
+    "body54": "- [Conecte o SFTP]({keep00055})\n- [Revogue uma chave]({keep00056})\n"
+  },
+  "terms": [
+    {
+      "en": "host key (SSH)",
+      "pt-BR": "chave do host",
+      "pos": "noun f",
+      "where": "SSH server identity key, distinct SFTP login API key or account password",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body16": {
+      "catalog": "Exact external SFTP/SSH client or protocol diagnostic retained English, not translated dosya UI. Full explanatory prose translated."
+    },
+    "body28": {
+      "catalog": "Exact external SFTP/SSH client or protocol diagnostic retained English, not translated dosya UI. Full explanatory prose translated.",
+      "term": "file occurs in exact raw SFTP English diagnostics retained for matching, not an app file label."
+    },
+    "body36": {
+      "catalog": "Exact external SFTP/SSH client or protocol diagnostic retained English, not translated dosya UI. Full explanatory prose translated.",
+      "term": "workspace occurs in exact raw English server refusal; actual surrounding PT destination/member repair retained."
+    },
+    "body38": {
+      "catalog": "Exact external SFTP/SSH client or protocol diagnostic retained English, not translated dosya UI. Full explanatory prose translated.",
+      "term": "Posição zero is the exact starting byte position. It retains the no-resume/reopen restriction without requiring the noun deslocamento."
+    },
+    "body10": {
+      "catalog": "Canonical Read only spacing corresponds to actual Read-only card. Exact actual profile.label.readOnly target Somente leitura copied from apps/web/src/lib/api-keys.ts:44 and actual web catalog; no new label invented. SFTP remains protocol name.",
+      "term": "Fixe o espaço de trabalho means bind the credential to one workspace, not a geographic pin or browser extension toolbar action."
+    },
+    "body2": {
+      "term": "match is compare downloaded cloud bytes, not search resultado; corresponderem retains byte equality."
+    },
+    "body6": {
+      "term": "owner is possessive conta dona da chave de API, not owner workspace role. SSH File Transfer Protocol is actual untranslated protocol name."
+    },
+    "body34": {
+      "decimal": "369.098.752 is thousands-grouped Brazilian integer, retaining exactly369098752bytes, not decimal fraction."
+    }
+  }
+}

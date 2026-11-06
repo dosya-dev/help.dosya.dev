@@ -2,14 +2,14 @@
 {
   "articleId": "hc-request-resend-invite",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Resend a file-request invitation",
   "summary": "Resend one or all pending file-request invitations, verify delivery timestamps, and understand what the reminder changes for each recipient.",
   "category": "sharing",
   "articleSlug": "request-resend-invite",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified against apps/web/src/pages/file-requests.tsx; apps/desktop/src/renderer/pages/FileRequestsPage.tsx; apps/mobile/app/file-requests/[id].tsx; apps/api/src/pages/api/file-requests/[id]/resend.ts; and apps/api/src/pages/api/file-requests/[id]/recipients.ts. Production behavior was not exercised.",
+  "verification": "Verified against apps/web/src/pages/file-requests.tsx; apps/desktop/src/renderer/pages/FileRequestsPage.tsx; apps/mobile/app/file-requests/[id].tsx; apps/api/src/pages/api/file-requests/[id]/resend.ts; and apps/api/src/pages/api/file-requests/[id]/recipients.ts. Production behavior was not exercised. Reminder timestamp and exception semantics were source-checked on 2026-10-22 against apps/api/src/lib/email/send.ts, apps/api/src/pages/api/file-requests/[id]/resend.ts, apps/api/src/pages/api/file-requests/[id]/resend.repo.unit.test.ts, apps/api/src/lib/email/send.unit.test.ts, and apps/api/src/lib/email/send.retry.unit.test.ts. Suppressed or handled failed sends can resolve before sent_at is recorded; provider acceptance and inbox delivery are not established by that record.",
   "related": [
     "hc-file-request",
     "hc-request-manage"
@@ -45,7 +45,7 @@ A manager needs **View all shares**, or **View own shares** for a request they c
 
 ## What the recipient receives
 
-The reminder contains the request title, requester identity, expiry information, workspace branding, and that recipient's existing personalized upload URL. It omits the optional request message, although the public upload page shows the current message when the recipient opens the link. Resending does not make a fresh token. A successful send updates **sent_at** only after the mail service accepts the message.
+The reminder contains the request title, requester identity, expiry information, workspace branding, and that recipient's existing personalized upload URL. It omits the optional request message, although the public upload page shows the current message when the recipient opens the link. Resending does not make a fresh token. A successful handler response updates **sent_at** after the email helper resolves, including suppressed addresses and handled provider or network failures. Neither the timestamp nor the response proves provider acceptance or inbox delivery.
 
 The current password, destination, allowed extensions, per-file size limit, available file slots, and expiry still govern the link. If those settings were changed after the original invitation, the public page enforces their present values. A reminder cannot reopen an expired or revoked request.
 
@@ -61,7 +61,7 @@ Each successful reminder uses the original recipient-specific address, records a
 
 **The API reports “Recipient not found.”** Refresh the list. Another manager may have removed the row; adding the email again creates a new recipient and a new personalized token.
 
-**Resend returns “Failed to send email.”** The mail provider did not accept that attempt. Verify the address, try later, or give the recipient the request link through an approved channel. Do not interpret an unchanged sent time as delivery.
+**Resend returns “Failed to send email.”** The handler encountered an ordinary exception; this message is not proof of provider rejection. Check the address and sent time before retrying later or sharing the request link through an approved channel. An unchanged sent time is not a delivery receipt.
 
 **The recipient never sees the message.** Have them inspect junk, quarantine, and organization filters. You can copy the request link, but remember that the base public URL can permit anonymous submission when the active request policy allows it.
 

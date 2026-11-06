@@ -1,0 +1,48 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Résoudre un échec d’authentification SFTP",
+    "summary": "Corrigez les échecs d’authentification SFTP dosya : adresse e-mail exacte, restrictions de clé API, blocages IP temporaires et méthode d’authentification exclusivement par mot de passe.",
+    "verification": "Sources examinées localement le 2026-10-14 dans apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts et apps/ftp-server/src/config.ts. Aucune authentification tentée en production.",
+    "keyword0": "résoudre un échec d’authentification SFTP",
+    "keyword1": "fiabilité de la connexion SFTP",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration du stockage cloud",
+    "alt7": "Processus en quatre étapes : vérifier l’authentification SFTP par mot de passe et l’adresse e-mail exacte du propriétaire de la clé, retirer les restrictions incompatibles et attendre la fin du blocage de 15 minutes.",
+    "alt8": "Page SFTP dosya montrant Get API Key puis la commande de connexion avec l’adresse e-mail et l’hôte sur le port 2222.",
+    "body0": "SFTP dosya accepte seulement l’authentification par mot de passe. Le nom d’utilisateur doit être l’adresse e-mail exacte du propriétaire de la clé API ; le mot de passe, la valeur complète commençant par `dos_`. Le mot de passe du compte, une clé privée SSH, la méthode par clé publique, un nom d’espace de travail ou l’adresse e-mail d’un autre membre sont refusés.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" alt=\"Processus en quatre étapes : vérifier l’authentification SFTP par mot de passe et l’adresse e-mail exacte du propriétaire de la clé, retirer les restrictions incompatibles et attendre la fin du blocage de 15 minutes.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Processus en quatre étapes : vérifier l’authentification SFTP par mot de passe et l’adresse e-mail exacte du propriétaire de la clé, retirer les restrictions incompatibles et attendre la fin du blocage de 15 minutes. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-resolve-authentication-failure-help-workflow-2026-10-14-dark.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "Distinguez l’échec de connexion du refus ultérieur d’un chemin. L’authentification peut réussir, mais un espace de travail rester masqué ou renvoyer **Permission denied** si le rôle n’autorise pas SFTP. Changer de client ne contourne pas cette restriction d’espace.",
+    "body6": "## Étapes",
+    "body8": "1. Vérifiez que le profil utilise SFTP sur `sftp.dosya.dev`, port `2222`, avec authentification par mot de passe, sans réglage imposant une clé publique SSH. Le port 22 ou le protocole FTP sortent de ce service.\n2. Dans **Profil → Clés API**, repérez la clé par son nom ou son préfixe visible. Vérifiez qu’elle n’est ni expirée ni révoquée. Saisissez l’adresse e-mail du propriétaire en respectant exactement la casse renvoyée par dosya pour cette clé.\n3. Développez les restrictions. **Protocoles** doit inclure SFTP. Un ancrage **Dossier** ou des **Plages IP autorisées** non vides rendent l’identifiant incompatible. Une restriction à un espace de travail doit désigner celui à utiliser.\n4. Vérifiez les horaires actifs et les conditions d’utilisation. Le secret doit être la valeur complète `dos_…` affichée une seule fois, pas le préfixe masqué visible ensuite. Ne l’affichez jamais dans un argument de terminal ou un journal de dépannage.\n5. Arrêtez les essais répétés après plusieurs échecs. Cinq refus d’identifiants depuis une adresse en une minute déclenchent un blocage de 15 minutes. Corrigez le profil, puis attendez la fin du délai complet.\n6. Reconnectez-vous une fois. Si la connexion réussit, lancez `ls` et entrez dans l’espace de travail. Sinon, notez l’horodatage et si le client signale un délai dépassé ou un mot de passe refusé. Révoquez et recréez ensuite la clé dédiée plutôt que de continuer les essais.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"Page SFTP dosya montrant Get API Key puis la commande de connexion avec l’adresse e-mail et l’hôte sur le port 2222.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Page SFTP dosya montrant Get API Key puis la commande de connexion avec l’adresse e-mail et l’hôte sur le port 2222. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body12": "Le serveur termine les tentatives d’authentification inachevées après 30 secondes. Un dépassement de délai côté serveur ou une erreur 5xx peut entraîner le refus de la session, mais ces erreurs de disponibilité ne comptent pas comme mauvais identifiants : réessayer plus tard peut réussir. Les réponses API 401 et 403 pour clé incompatible comptent dans le blocage de l’adresse.",
+    "body14": "Après connexion, **access to that workspace is not permitted for this credential** indique un problème d’appartenance ou de `access_sftp`. Demandez à un propriétaire ou administrateur de corriger le rôle au lieu d’élargir une clé API sans rapport.",
+    "body16": "## Résultat attendu",
+    "body18": "Une connexion corrigée s’authentifie avec l’adresse e-mail exacte et la clé API, puis liste les espaces de travail autorisés par la clé et le rôle. Si elle reste impossible, les preuves distinguent le refus d’identifiants, le blocage temporaire et le délai de service dépassé, sans exposer le secret.",
+    "body20": "## Guides associés",
+    "body22": "- [Connecter un client SFTP](/integrations/sftp-connect)\n- [Résoudre un problème SFTP](/troubleshooting/sftp)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Matching vérifie l’e-mail du propriétaire de la clé, pas une occurrence de recherche."
+    },
+    "body2": {
+      "term": "Matching vérifie l’e-mail du propriétaire de la clé, pas une occurrence de recherche."
+    },
+    "alt8": {
+      "term": "API key appartient au libellé exact Get API Key de la capture anglaise."
+    },
+    "body10": {
+      "term": "API key appartient au libellé exact Get API Key de la capture anglaise."
+    },
+    "body8": {
+      "term": "Match désigne le repérage de la clé par nom ou préfixe, pas une occurrence de recherche."
+    },
+    "body14": {
+      "term": "Workspace et credential appartiennent uniquement au message SFTP exact non localisé access to that workspace is not permitted for this credential, vérifié dans sftp.ts311/354/435.",
+      "free": "Le message SFTP exact est conservé pour le diagnostic."
+    }
+  }
+}

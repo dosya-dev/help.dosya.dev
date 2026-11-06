@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "API kimliğiyle dosya üstverisini alın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Kimlikle tek dosya kaydını alın. Dönen her üstveri alanını ve null değerini yorumlayın. Eksik, gizli, kilitli ve reddedilen yanıtları ayırt edin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/repo/types.ts, apps/api/src/pages/api/files/[id]/index.content-hash.unit.test.ts ve apps/api/src/pages/api/files/[id]/index.folder-lock.unit.test.ts üzerinden yerel inceleme yapıldı. Üretim durumu: güncellenen alan listesi canlı yanıta karşı henüz yeniden doğrulanmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API dosya üstverisi alma",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST API okuma akışları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panelde güvenilir dosya kimliği alınır. Üstveri uç noktası çağrılır. Kimlik ve bayt alanları eşleştirilir. Null, kilitli, gizli veya reddedilen sonuçlar ele alınır.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "API kimliğiyle dosya üstverisi alma başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Tek dosya uç noktası kimlik, depolama, konum, sürüm, görünürlük ve ortak çalışma sayılarını tek kayıtta döndürür. Null alanlar geçerli veridir. Mutlaka arama hatası demek değildir.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" alt=\"Dört panelde güvenilir dosya kimliği alınır. Üstveri uç noktası çağrılır. Kimlik ve bayt alanları eşleştirilir. Null, kilitli, gizli veya reddedilen sonuçlar ele alınır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panelde güvenilir dosya kimliği alınır. Üstveri uç noktası çağrılır. Kimlik ve bayt alanları eşleştirilir. Null, kilitli, gizli veya reddedilen sonuçlar ele alınır. <a class=\"workflow-map-full\" href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Erişim gereksinimleri",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**REST API** izni olan **Salt okunur** veya **Tam erişim** anahtarla `GET https://api.dosya.dev/api/files/:id` çağırın. Anahtar çalışma alanıyla sınırlanabilir. Kök klasör seçmek REST erişimini engeller. Mevcut üye rolünde `access_files` bulunmalıdır.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Güvenilir liste, yükleme yanıtı veya web kancasından bilinen `file_…` kimliğini alın. Beklenen çalışma alanını yanında tutun.\n2. Taşıyıcı üstbilgisiyle `GET /api/files/:id` gönderin. Arayüze göre biçimlenmiş değeri izlemek yerine JSON yanıtı doğrulayın.\n3. `file.id`, `workspace_id`, `folder_id` ve `name` alanlarını entegrasyonun seçtiği kayıtla eşleştirin.\n4. `size_bytes`, `mime_type`, `extension`, `region`, `current_version`, `etag` ve `content_hash` değerlerini doğrulanan işlemle karşılaştırın.\n5. `created_at` ve `updated_at` değerlerini Unix saniyesi olarak yorumlayın. `uploader_name` veya `content_hash` gibi alanlarda null değerine izin verin.\n6. Uygulamaya gereken üstveriyi kaydedin. Görünürlük veya kimlik ayrıntılarını herkese açık günlüklere koymayın. 403/404 yanıtlarını tam gövdesine göre ele alın.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Dönen dosya alanları",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Başarılı gövde `{ok:true,file:{…}}` biçimindedir. Dosya nesnesi `id`, `name`, `size_bytes`, `mime_type`, `extension`, `region`, `uploaded_by`, `uploader_name`, `created_at`, `updated_at`, `deleted_at`, `lock_mode`, `is_hidden`, `hidden_mode`, `current_version`, `workspace_id`, `folder_id`, `content_hash`, `etag`, `share_count` ve `comment_count` içerir.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Doğrulanmış veya gerektiğinde hesaplanan özeti henüz bulunmayan dosyada `content_hash:null` beklenir. Yükleyen kişi kaydı yoksa `uploader_name` null olabilir. `uploaded_by` yine mevcut kalır.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body18": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "HTTP 200, beklenen aynı dosya kimliğini ve çalışma alanını döndürür. Bayt boyutu ve sürüm üstverisi bütünlük veya senkronizasyon kararı vermeye uygundur.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "`Missing file ID`, 400 yol girdisi hatasıdır. `File not found` yokluğu veya gizliliği koruyan gizleme/sınırlama kararını belirtebilir. 403 üyelik, dosya sayfası izni, üye klasör sınırı, tam klasör kilidi, anahtar kapsamı, protokol veya çalışma alanı bağını belirtebilir. Ayrı koşulları genel yeniden deneme döngüsüne çevirmeyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"API kimliğiyle dosya üstverisi alma başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“API kimliğiyle dosya üstverisini alın” için başvuru: Get API Key ve View SDKs bağlantılarını gösteren dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [API ile dosya listeleme](/developers/api-list-files)\n- [API hatalarını yönetme](/developers/api-errors-pagination)\n",
+    "changed": false,
+    "why": ""
+  }
+}

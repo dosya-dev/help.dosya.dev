@@ -1,0 +1,66 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Cancela una subida de forma segura",
+    "summary": "Detén la subida que quieras cancelar, en cola o activa, revisa las demás transferencias y confirma si ya hay un archivo completo en Archivos.",
+    "verification": "Código revisado el 2026-10-14 con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005} y pruebas específicas de cancelación, persistencia y sesiones multiparte abandonadas. Las capturas usan transferencias ficticias. No se midieron los tiempos de limpieza en producción. Corrección puntual del periodo de inactividad comprobada el 2026-10-23 con {keep00006} y {keep00007}: la limpieza multiparte usa la actividad updated_at de la sesión, incluidas partes escritas, rechazos y solicitudes de finalización, tras 24 horas de inactividad. Se mantienen el umbral de 10 minutos para sesiones no iniciadas y el ciclo de vida del contenedor de objetos de 7 días como último recurso. La fecha de revisión completa y las capturas mantienen su alcance original. No se ejecutó ninguna limpieza ni subida en producción.",
+    "keyword0": "cancelar subida",
+    "keyword1": "detener subida",
+    "keyword2": "Cancelado",
+    "keyword3": "cola de subida",
+    "keyword4": "subida parcial",
+    "keyword5": "archivo completado",
+    "keyword6": "borrar historial de subidas",
+    "alt10": "Lista de subidas de dosya con un archivo comprimido activo seleccionado y su menú contextual con la acción de cancelar la subida.",
+    "alt11": "Lista de subidas de dosya tras cancelar: el archivo comprimido está cancelado y otra imagen sigue completada.",
+    "body0": "Cancela una fila {keep00036} o {keep00037} desde la lista de subidas de la esquina inferior derecha. La X muestra {keep00038} al pasar el cursor. Al hacer clic derecho en la fila aparece {keep00039}. Ambas acciones son inmediatas y no piden confirmación. Comprueba primero el nombre del archivo.",
+    "body2": "Cancelar un intento no elimina un archivo que ya haya llegado a {keep00040} ni cancela las otras filas. Revisa {keep00041} después para saber qué se ha guardado realmente.",
+    "body4": "## Antes de empezar",
+    "body6": "- Confirma el espacio de trabajo activo y el destino previsto.\n- Lee el nombre, el tamaño y el estado exactos. Los nombres parecidos pueden corresponder a una copia anterior completada y a otro intento.\n- Conserva el archivo de origen si puedes necesitar subirlo después. Cancelar descarta la referencia del navegador a ese original y la fila ya no podrá usar {keep00042}.\n- Deja que continúen los archivos que aún necesitas. Cancelar afecta a la fila seleccionada: elige con cuidado.",
+    "body8": "## Pasos: cancelar una subida",
+    "body10": "1. Despliega la lista de subidas de la esquina inferior derecha de la aplicación web.\n2. Busca la fila exacta. Un elemento activo muestra el progreso y un control X. También puedes cancelar un elemento en cola antes de que empiece.\n3. Selecciona la X de la fila, etiquetada {keep00043}, o haz clic derecho en ella y elige {keep00044}.\n4. La acción se aplica de inmediato. La interfaz web actual no pide confirmación.\n5. Confirma que la fila elegida pasa a {keep00045}. Comprueba que las demás filas activas, en cola y Hecho conservan sus estados.",
+    "body12": "{keep00008}\n  {keep00009}{keep00010}{keep00011}\n  {keep00012}Comprueba el nombre antes de elegir {keep00013}Cancelar subida{keep00014}. La aplicación web actual no pide confirmación. El archivo comprimido y la imagen completada son datos locales ficticios. {keep00015}Abrir captura a tamaño completo{keep00016}.{keep00017}\n{keep00018}",
+    "body14": "## Pasos: comprobar el resultado",
+    "body16": "1. Confirma {keep00046} en la fila prevista. Si sigue Subiendo, asegúrate de haber usado su propio control.\n2. Revisa las demás transferencias. Una fila completada debe seguir en {keep00047}, y otro archivo activo o en cola debe continuar en su estado.\n3. Abre {keep00048} y revisa el destino previsto. Cancelar detiene las solicitudes del navegador, pero un archivo que acabó justo antes puede figurar ya como completado.\n4. Si ya existe un archivo con el mismo nombre, compara su tamaño, fecha de modificación, versión o contenido. Puede ser una copia anterior completada y no el intento que acabas de cancelar.\n5. Si aún necesitas el archivo cancelado y no hay ninguna copia completada y verificada, inicia otra subida desde el original sin cambios.",
+    "body18": "{keep00019}\n  {keep00020}{keep00021}{keep00022}\n  {keep00023}El archivo comprimido seleccionado está {keep00024}Cancelado{keep00025}; la otra imagen sigue en {keep00026}Hecho{keep00027}. La cancelación afecta a una transferencia. Revisa Archivos para saber qué archivos se han completado. {keep00028}Abrir captura a tamaño completo{keep00029}.{keep00030}\n{keep00031}",
+    "body20": "## Pasos: limpia la cola solo tras revisar Archivos",
+    "body22": "1. Anota los errores o estados que aún necesites.\n2. Verifica los archivos completados con {keep00049}, {keep00050} o Archivos.\n3. Usa {keep00051} en la página de subida o {keep00052} en el panel solo para quitar filas con estado final. Estos controles quitan las completadas, fallidas y canceladas, y dejan visibles las que están en cola, subiendo o interrumpidas.\n4. Elimina un archivo completado que no quieras desde {keep00053} con la acción habitual del archivo. Borrar su fila de subida no elimina el objeto guardado.",
+    "body24": "## Resultado esperado",
+    "body26": "El intento activo o en cola elegido pasa a {keep00054} y las demás transferencias conservan sus estados. Archivos contiene solo las copias que se completaron por separado. Si aún necesitas el archivo cancelado, inicia otro intento desde el original tras comprobar si ya hay una copia completada.",
+    "body28": "## Límites y limpieza",
+    "body30": "- {keep00055} aborta todas las solicitudes activas de transferencia de bytes del archivo seleccionado, incluidas las partes multiparte simultáneas. Las demás filas tienen sus propias solicitudes y continúan.\n- Un archivo que ya indica {keep00056} está completado y no se puede deshacer con Cancelar. Elimínalo desde Archivos si quieres quitarlo.\n- No uses la presencia o ausencia de filas como inventario del almacenamiento. Revisa Archivos, las versiones y la papelera según corresponda.\n- Las partes multiparte incompletas no son un archivo completo en la nube y se limpian por separado. Una sesión cuya primera parte nunca llegó se considera abandonada tras {keep00057}. Una vez iniciada una sesión multiparte, puede entrar en la limpieza de la aplicación tras {keep00058} de inactividad desde su última actividad. Las partes, los rechazos y las solicitudes de finalización pueden actualizar ese momento. El ciclo de vida de **7 días** del contenedor de objetos sigue siendo el último recurso de limpieza. Estos plazos no garantizan una reducción inmediata en el panel.\n- Borrar el historial solo cambia la vista local. No cancela una transferencia activa, no elimina un archivo completado ni demuestra que se hayan liberado los datos parciales.\n- Cancelar es irreversible para ese intento. Si aún necesitas el contenido, crea otra subida tras confirmar que no exista una copia completa ni una versión nueva no deseada.",
+    "body32": "## Solución de problemas",
+    "body34": "**Has cancelado el archivo equivocado.** Conserva el original y revisa Archivos de inmediato. Si el intento seleccionado no se completó, vuelve a añadir ese original. No reinicies otras filas Hecho.",
+    "body36": "**El archivo sigue en Archivos.** Puede haberse completado antes de cancelarlo o ser una copia anterior con el mismo nombre. Compara tamaño, fecha, versión y contenido. Si quieres eliminar un archivo completado y verificado, usa su acción en Archivos.",
+    "body38": "**El almacenamiento disponible no ha cambiado de inmediato.** Las partes completadas y los contadores de uso pueden actualizarse mediante procesos de limpieza distintos. Revisa primero Archivos y Eliminados, recarga cuando paren las transferencias y contacta con soporte indicando la hora de cancelación y el tamaño aproximado si, pasado el periodo de inactividad indicado, la cuota sigue sin cuadrar.",
+    "body40": "**Cancelado ha desaparecido tras elegir Borrar.** Borrar quita el historial de transferencias de la vista. Revisa Archivos para saber el resultado real. Si no hay una copia completada y necesitas el archivo, inicia otra subida.",
+    "body42": "**No hay una acción Cancelar.** Un elemento {keep00059} está completado. Una fila con {keep00060}, {keep00061} o {keep00062} no está transfiriendo. Usa el control disponible: {keep00063}, {keep00064} o {keep00065}.",
+    "body44": "**Otra subida también se ha detenido.** Revisa su propio estado y mensaje. Una pérdida de conexión o el cierre de la página puede interrumpir varias filas, aunque Cancelar solo afecte a una transferencia.",
+    "body46": "## Preguntas frecuentes",
+    "body48": "### ¿Puedes cancelar una subida sin detener las demás?",
+    "body50": "Sí. Cancelar actúa sobre la fila seleccionada. Confirma que las demás continúan o siguen en Hecho tras la acción.",
+    "body52": "### ¿Se guarda un archivo incompleto al cancelar?",
+    "body54": "No debes deducir de {keep00066} que exista un archivo utilizable en la nube. Revisa Archivos: la subida puede completarse justo antes del clic. Las partes multiparte sin completar se limpian por separado y no aparecen como un elemento completado.",
+    "body56": "### ¿Puedes cancelar un archivo después de que indique Hecho?",
+    "body58": "No. Hecho significa que la subida se completó. Usa Archivos para revisar o eliminar el archivo guardado.",
+    "body60": "### ¿Puedes reanudar una subida cancelada?",
+    "body62": "No. Reanudar corresponde a un intento Interrumpido. Inicia otra subida desde el original si aún necesitas el archivo cancelado.",
+    "body64": "## Guías relacionadas",
+    "body66": "- [Comprende el progreso y los estados de las subidas]({keep00032})\n- [Subir archivos y carpetas]({keep00033})\n- [Subir archivos grandes con almacenamiento disponible]({keep00034})\n- [Soluciona una subida con error]({keep00035})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body12": {
+      "free": "HTML strong Cancel upload copies common.action.cancelUpload web/es.json, upload-dock.tsx context action."
+    },
+    "body18": {
+      "free": "HTML strong states copy common.label.canceled and common.label.done web/es.json."
+    },
+    "verification": {
+      "term": "scope: Scope qualifies the original review and screenshot coverage, correctly alcance original; not credential authorization scope. | Final glossary correction (bucket): The multipart lifecycle backstop belongs to an object-storage bucket; depósito varies from the glossary contenedor/object-bucket contenedor de objetos. Use the approved storage-container noun, without changing timings."
+    },
+    "body30": {
+      "term": "Final glossary correction (bucket): The multipart lifecycle backstop belongs to an object-storage bucket; depósito varies from the glossary contenedor/object-bucket contenedor de objetos. Use the approved storage-container noun, without changing timings."
+    }
+  }
+}

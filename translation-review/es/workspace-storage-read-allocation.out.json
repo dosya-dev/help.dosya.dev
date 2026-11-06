@@ -1,0 +1,69 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Interpreta la asignación de almacenamiento del espacio de trabajo",
+    "summary": "Interpreta el almacenamiento usado, total y libre del espacio de trabajo. Distingue su límite máximo del margen disponible de la cuenta: la asignación no reserva espacio.",
+    "verification": "Verificado en local el 14/10/2026 con {keep00000}, pages/api/workspaces/index.ts, workspaces/[id]/index.ts, workspaces/[id]/upload-limits.ts, {keep00001} y las pruebas de vista de almacenamiento. No se hizo ninguna solicitud a producción.",
+    "keyword0": "interpretar asignación de almacenamiento del espacio de trabajo",
+    "keyword1": "controles de almacenamiento del espacio de trabajo",
+    "keyword2": "cuota de almacenamiento del espacio de trabajo",
+    "keyword3": "almacenamiento en la nube para equipos",
+    "alt7": "Lectura del almacenamiento del espacio de trabajo: bytes usados, total mostrado, espacio libre efectivo y margen disponible compartido de la cuenta del propietario.",
+    "alt8": "Desglose de almacenamiento de dosya: uso del espacio de trabajo y almacenamiento asignado restante en la cuenta del propietario.",
+    "body0": "El selector de espacios de trabajo resume cuánto almacenamiento puede usar realmente cada uno. Lee {keep00024}, {keep00025} y {keep00026} juntos: se aplican a la vez el límite del espacio de trabajo y el almacenamiento de la cuenta del propietario.",
+    "body2": "Un límite no reserva bytes. {keep00027} es el menor valor entre el margen del espacio de trabajo y el almacenamiento restante de la cuenta del propietario. Otros espacios de trabajo de esa cuenta pueden reducirlo aunque este no haya cambiado.",
+    "body4": "{keep00004}{keep00005}{keep00006}{keep00007}{keep00008}Usa la línea **libres de total** del selector para saber cuánto puedes subir. Revisa **Límites máximos** para saber si el total procede de un límite del espacio de trabajo. {keep00009}Abrir captura a tamaño completo{keep00010}.{keep00011}{keep00012}",
+    "body6": "## Cómo se calculan los valores",
+    "body8": "| Campo | Cálculo |\n| --- | --- |\n| {keep00028} | Bytes no negativos imputados al espacio de trabajo. El contenido en la papelera cuenta hasta que se vacía de forma permanente. |\n| {keep00029} | Límite explícito del espacio de trabajo en bytes, si lo hay. Si no, almacenamiento efectivo de la cuenta del propietario. |\n| {keep00030} | {keep00002}. |\n| **límite** | {keep00031} × 1.073.741.824 bytes, o ausente si el espacio de trabajo no tiene límite. |\n| **uso de la cuenta** | Suma de los contadores de almacenamiento usado en todos los espacios de trabajo propiedad de la misma cuenta. |",
+    "body10": "La interfaz usa unidades binarias: 1 MB son 1.048.576 bytes, 1 GB son 1.073.741.824 bytes y 1 TB son 1.099.511.627.776 bytes. Los valores de al menos 1 GB se redondean. Usa los bytes exactos al probar cerca de un límite.",
+    "body12": "## Pasos",
+    "body14": "1. Abre el selector de espacios de trabajo y localiza el previsto por su nombre e icono.\n2. Anota la línea **… libres de …**. El primer valor es el espacio libre efectivo; el segundo, el total descrito antes.\n3. Cambia a ese espacio de trabajo y abre {keep00032} si tu rol tiene {keep00033}.\n4. Lee {keep00034}. Si está vacío, el total sigue el almacenamiento de la cuenta del propietario. No significa cero bytes.\n5. Compara el **margen disponible del límite del espacio de trabajo** con el restante de toda la cuenta del propietario. El menor explica el espacio libre del selector.\n6. Revisa {keep00035} si una persona no puede subir aunque quede espacio libre. Esa regla suma los bytes del miembro y el archivo entrante.\n7. En automatizaciones o clientes propios, consulta la respuesta upload-limits del espacio de trabajo. {keep00003} es orientativo: su caché puede tener 60 segundos de antigüedad. El servidor decide con los bytes medidos.",
+    "body16": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Todos los espacios de trabajo de la cuenta comparten su margen disponible. El límite de un espacio de trabajo solo afecta a sus propias escrituras. {keep00018}Abrir captura a tamaño completo{keep00019}.{keep00020}{keep00021}",
+    "body18": "## Ejemplos",
+    "body20": "Una cuenta tiene 100 GB en total y 80 GB usados entre sus espacios de trabajo. El espacio de trabajo A tiene un límite de 50 GB y usa 20 GB. Su límite deja 30 GB, pero la cuenta solo deja 20 GB. Por eso A muestra 20 GB libres.",
+    "body22": "Una cuenta tiene 500 GB en total y usa 100 GB. El espacio de trabajo B tiene un límite de 25 GB y usa 24 GB. La cuenta tiene un margen disponible de 400 GB, pero al espacio de trabajo le queda 1 GB. Por eso muestra 1 GB libre.",
+    "body24": "Enviar un archivo de 5 GB a la papelera no cambia de inmediato el contador de uso. Eliminar definitivamente ese contenido libera almacenamiento. Moverlo a otro espacio de trabajo de la misma cuenta puede cambiar ambos contadores, pero no reduce el uso total de la cuenta.",
+    "body26": "## Resuelve lecturas inesperadas",
+    "body28": "**El espacio de trabajo parece vacío, pero queda poco espacio libre.** Otro espacio de trabajo de la misma cuenta consume el almacenamiento compartido. Abre **Panel de espacios de trabajo** en la cuenta para localizar el uso de sus espacios de trabajo.",
+    "body30": "**El total es un número redondo menor que el plan.** Hay un {keep00036} explícito. Solo alguien con {keep00037} y {keep00038} puede cambiarlo.",
+    "body32": "**Se alcanza un límite de subida, pero queda espacio libre.** Mira {keep00039}, {keep00040}, las reglas de extensiones y los límites de la credencial. La cifra de almacenamiento solo cubre la capacidad total de la cuenta y del espacio de trabajo.",
+    "body34": "**El valor no refleja una transferencia reciente.** Actualiza cuando termine la operación. El valor de bytes restantes de la comprobación previa puede tardar hasta 60 segundos en actualizarse por la caché. El control final mide los bytes reales antes de guardarlos.",
+    "body36": "## Resultado esperado",
+    "body38": "El espacio libre anotado coincide con el menor margen disponible aplicable y nunca es negativo. Antes de cambiar ajustes, puedes determinar si la subida está limitada por el espacio de trabajo, el almacenamiento compartido del propietario o una regla por miembro o archivo.",
+    "body40": "## Guías relacionadas",
+    "body42": "- [Revisa la asignación de almacenamiento]({keep00022})\n- [Entiende el uso de almacenamiento]({keep00023})\n"
+  },
+  "terms": [
+    {
+      "en": "headroom",
+      "es": "margen disponible",
+      "pos": "noun m",
+      "where": "remaining capacity before a storage cap is reached",
+      "rejected": []
+    },
+    {
+      "en": "storage quota",
+      "es": "cuota de almacenamiento",
+      "pos": "noun f",
+      "where": "workspace and account storage allowance",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "upload appears only in exact source provenance path workspaces/[id]/upload-limits.ts; immutable implementation filename retained."
+    },
+    "body8": {
+      "decimal": "1.073.741.824 is a Spanish grouped integer byte count, equal to English1,073,741,824; dots are thousands separators."
+    },
+    "body10": {
+      "decimal": "Grouped byte counts use Spanish thousands dots, not decimal points. 1.048.576,1.073.741.824,1.099.511.627.776 preserve exact integer values."
+    },
+    "alt8": {
+      "term": "Final glossary correction (storage entitlement): Alt contrasts workspace usage with the owner account entitlement; preserve almacenamiento asignado distinctly from workspace allocation."
+    },
+    "body16": {
+      "term": "Final glossary correction (storage entitlement): Companion of alt8: keep separate alt and embedded figure alt exactly identical after the glossary correction."
+    }
+  }
+}

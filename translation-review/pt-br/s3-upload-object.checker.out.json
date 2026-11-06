@@ -1,0 +1,54 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Enviar um objeto com um cliente S3",
+    "summary": "Envie um objeto pequeno pelo endpoint S3 do dosya, interprete o ETag retornado e verifique com segurança a chave, o tamanho em bytes e o comportamento ao substituir.",
+    "verification": "Revisão local de “Enviar um objeto com um cliente S3” conforme a implementação lançada em 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`, `⟦KEEPTOKEND⟧`. A interface de produção continua nas rotas de `⟦KEEPTOKENE⟧` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+    "keyword0": "S3 enviar objeto",
+    "keyword1": "operações de cliente compatível com S3",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas para enviar um objeto com um cliente S3: registre o tamanho do arquivo de teste e a chave de objeto, escolha um destino seguro para substituição. Envie uma vez sem guardar segredos no histórico do shell, use o ID do espaço de trabalho como bucket. Exija HTTP 200 de PutObject, guarde o ETag retornado como comprovante do envio. Faça HEAD na mesma chave, compare tamanho armazenado e ETag.",
+    "alt8": "Referência para enviar um objeto com um cliente S3: visão geral do acesso compatível com S3 do dosya.",
+    "body0": "Um ⟦KEEPTOKENF⟧ S3 do dosya grava no bucket ⟦KEEPTOKENG⟧, na chave configurada. Segmentos de prefixo ausentes podem virar pastas se a função do membro permitir criá-las. Enviar para uma chave de arquivo existente cria uma nova versão no dosya.",
+    "body2": "⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧Este mapa mostra como enviar um objeto com um cliente S3: de “Registre o tamanho do arquivo de teste e a chave de objeto, escolha um destino seguro para substituição.”, passa por “Envie uma vez sem guardar segredos no histórico do shell, use o ID do espaço de trabalho como bucket.” e “Exija HTTP 200 de PutObject, guarde o ETag retornado como comprovante do envio.” e termina em “Faça HEAD na mesma chave, compare tamanho armazenado e ETag.”. ⟦KEEPTOKENY⟧Abrir captura de tela em tamanho original⟦KEEPTOKENZ⟧.⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body4": "## Antes de começar",
+    "body6": "Use o endpoint ⟦KEEPTOKENH⟧, a região ⟦KEEPTOKENI⟧, o endereçamento por caminho e uma credencial S3 com escopo de envio ou acesso total. A função do membro deve permitir S3 e envios.",
+    "body8": "Comece com um objeto descartável menor que 50 MB. Requisições simples exigem ⟦KEEPTOKENJ⟧ válido. Em vez disso, clientes podem usar o formato AWS em blocos compatível. A política de extensões do espaço de trabalho, os limites por arquivo, credencial ou função, a cota, os caminhos ocultos e os bloqueios de pasta continuam ativos.",
+    "body10": "## Etapas",
+    "body12": "1. Crie um pequeno arquivo local de teste. Registre o tamanho exato em bytes e a chave de destino, com maiúsculas e minúsculas e todos os segmentos do prefixo.\n2. Confirme que o bucket é o ID do espaço de trabalho e a chave fica dentro de qualquer pasta de acesso restrito atribuída à credencial.\n3. Envie uma vez com ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧ ou ⟦KEEPTOKENM⟧ do cliente, sem guardar credenciais no histórico de comandos.\n4. Exija resposta HTTP ⟦KEEPTOKENN⟧ e salve o ⟦KEEPTOKENO⟧ retornado. Um cabeçalho de soma de verificação só é devolvido após a verificação pelo dosya.\n5. Faça ⟦KEEPTOKENP⟧ ou uma listagem permitida da mesma chave. Compare o tamanho informado e o ETag armazenado com o resultado do envio.\n6. Abra o destino no dosya e confirme que existe um arquivo. Se enviar intencionalmente para a mesma chave outra vez, confira se o número da versão aumenta.",
+    "body14": "⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧Referência para enviar um objeto com um cliente S3: visão geral do acesso compatível com S3 do dosya. ⟦KEEPTOKENAH⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAI⟧.⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧",
+    "body16": "## Resultado esperado",
+    "body18": "O objeto é armazenado uma vez na chave solicitada, com os bytes esperados. Novos prefixos aninhados só criam pastas quando permitido. Uma substituição preserva o histórico como nova versão do arquivo, em vez de criar outra linha com o mesmo nome.",
+    "body20": "As recusas exatas identificam a restrição: **⟦LITERALB⟧**, **⟦LITERALC⟧**, **⟦LITERALD⟧**, **⟦LITERALE⟧**, **⟦LITERALF⟧**, **⟦LITERALG⟧** ou **⟦LITERALH⟧**. Corrija essa restrição antes de tentar de novo.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Conectar um cliente S3](⟦KEEPTOKENAL⟧)\n- [Restringir permissões S3](⟦KEEPTOKENAM⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "upload receipt (S3)",
+      "pt-BR": "comprovante do envio",
+      "pos": "noun m",
+      "where": "Returned ETag kept after successful PutObject as an upload result reference; distinct billing recibo and independent byte-integrity proof",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "The illustrated workflow is mapa de quatro etapas, distinct from n8n automation. Receipt is the scoped S3 upload result comprovante do envio, not billing recibo."
+    },
+    "body0": {
+      "term": "New modifies feminine versão, so nova versão is grammatical, not the Novo create-menu label."
+    },
+    "body2": {
+      "term": "Receipt is the scoped S3 upload result comprovante do envio, not billing recibo."
+    },
+    "body12": {
+      "term": "This occurrence ' the same key and compare the reported size and stored ETag with the upload result.' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    },
+    "body18": {
+      "term": "This occurrence 'The object is stored once at the requested key with the expected bytes. New nested prefixes create folders only when all' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    }
+  }
+}

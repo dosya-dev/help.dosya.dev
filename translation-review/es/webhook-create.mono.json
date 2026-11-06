@@ -1,0 +1,212 @@
+{
+  "title": {
+    "text": "Crea un punto de conexión de webhook",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Registra un punto de conexión de webhook del espacio de trabajo desde la web o por REST. Verifica eventos firmados y gestiona pruebas, reintentos, límites, renovación de claves y eliminación.",
+    "changed": true,
+    "why": "Acorta la referencia a la aplicación web sin perder la alternativa REST."
+  },
+  "verification": {
+    "text": "Código revisado el 14/10/2026. Evidencias: apps/web/src/pages/integrations/webhooks.tsx; apps/web/src/router.tsx; apps/api/src/pages/api/webhooks/index.ts; apps/api/src/pages/api/webhooks/index.cap.unit.test.ts; apps/api/src/pages/api/webhooks/[id]/index.ts; apps/api/src/pages/api/webhooks/[id]/test.ts; apps/api/src/pages/api/webhooks/[id]/roll-secret.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/index.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts; apps/api/src/lib/webhooks/events.ts; apps/api/src/lib/webhooks/events.unit.test.ts; apps/api/src/lib/webhooks/guard.ts; apps/api/src/lib/webhooks/guard.unit.test.ts; apps/api/src/lib/webhooks/emit.ts; apps/api/src/lib/webhooks/deliver.ts; apps/api/src/lib/webhooks/deliver.unit.test.ts; apps/api/src/lib/webhooks/retry.ts; apps/api/src/lib/webhooks/retry.unit.test.ts; apps/api/src/lib/webhooks/sign.ts; apps/api/src/lib/webhooks/sign.unit.test.ts; apps/api/src/lib/ssrf-guard.ts; apps/api/src/lib/upload/finalize-session.ts; src/pages/developer/api.astro; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/webhooks/emit.unit.test.ts; apps/api/src/lib/webhooks/authz.ts; apps/api/src/lib/webhooks/authz.unit.test.ts. Contratos y pruebas del repositorio verificados en local. No se usaron solicitudes ni credenciales de producción.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "crear webhook",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "punto de conexión de webhook",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "clave secreta de webhook",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Flujo para crear un punto de conexión de webhook: indica su URL y los eventos documentados. Genera un evento inocuo e inspecciona su envío.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Configura un webhook de almacenamiento en la nube para recibir notificaciones JSON firmadas en tu propio receptor HTTPS público. dosya admite `file.uploaded`, `file.deleted` y `share.accessed`. Crear el punto de conexión lo activa de inmediato. Despliega antes el receptor y su almacén privado de secretos para poder depender de los eventos de producción.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## Acceso y requisitos del receptor",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "Elige el espacio de trabajo cuya actividad recibirá tu servidor. Administrar webhooks requiere pertenecer a él y tener **manage_settings**. Sirven los roles integrados de propietario y administrador, y un rol personalizado con ese permiso. Una credencial REST también necesita **Acceso completo**, acceso al protocolo API REST y una restricción de espacio de trabajo compatible con el punto de conexión. Una clave de solo lectura o solo subida no puede administrar webhooks.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "La URL debe usar HTTPS y resolver a direcciones accesibles públicamente. Se rechazan localhost, redes privadas y direcciones no permitidas, también si cambia el DNS después de crearla. Puedes usar un túnel HTTPS público de desarrollo si su destino supera la validación. No puedes registrar `http://localhost`.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "El límite de puntos de conexión es de **16 por espacio de trabajo**, incluidos los inactivos. Los usuarios del plan gratuito pueden crear **3 en total entre sus espacios de trabajo**, contados por creador. Se comprueba antes el límite del espacio de trabajo que el gratuito. Antes de eliminar uno sin uso, decide si necesitas su historial de envíos.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-create-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-create-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" alt=\"Flujo para crear un punto de conexión de webhook: indica su URL y los eventos documentados. Genera un evento inocuo e inspecciona su envío.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Flujo para crear un punto de conexión de webhook: indica su URL y los eventos documentados. Genera un evento inocuo e inspecciona su envío. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-create-workflow-map-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Pasos: créalo en la aplicación",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. Abre [**Integraciones → Webhooks**](https://app.dosya.dev/integrations/webhooks) con el espacio de trabajo previsto activo.\n2. Selecciona **Nuevo punto de conexión**. En **Nuevo punto de conexión de webhook**, indica **URL del punto de conexión**.\n3. En **Eventos**, elige al menos uno de **Archivo subido**, **Archivo eliminado** o **Acceso a un enlace para compartir**. Añade **Descripción** si te ayudará a identificar el receptor.\n4. Selecciona **Crear punto de conexión**. Si la dirección no es HTTPS, se muestra `La URL debe ser una dirección https:// válida.` Si no eliges eventos, `Selecciona al menos un tipo de evento.`\n5. En **Clave secreta de firma**, selecciona **Copiar**. Guarda el valor `whsec_` en la configuración secreta del receptor antes de cerrar el diálogo. No volverá a mostrarse.\n6. La tarjeta debe mostrar **Activo** y los nombres de los eventos suscritos. Selecciona **Enviar evento de prueba** e inspecciona **Envíos** y los registros del receptor.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "El botón de prueba envía un evento sintético `file.uploaded` con `data.test: true`, `file_id: \"test_file\"`, `name: \"test.txt\"` y `size: 12`. No crea un archivo real. La prueba se envía aunque el punto de conexión solo esté suscrito a otro evento. Haz que el receptor lo gestione expresamente. El aviso **Evento de prueba enviado** confirma el inicio. El envío correcto y el registro verificado del receptor confirman la recepción.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Regístralo y pruébalo por REST",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Define `DOSYA_API_KEY` en privado con una clave autorizada de acceso completo. Sustituye los ejemplos de espacio de trabajo y receptor por tus valores reales:\n\n```bash\nset -e\numask 077\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/webhooks' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  --data-binary '{\n    \"workspace_id\": \"REPLACE_WITH_WORKSPACE_ID\",\n    \"url\": \"https://receiver.example.com/dosya\",\n    \"events\": [\"file.uploaded\"],\n    \"description\": \"File processing receiver\"\n  }' -o webhook-created.json\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "`receiver.example.com` es un marcador de ejemplo que no funciona. La respuesta **201** contiene `ok: true` y `webhook`, con `id`, `workspace_id`, `url`, `events`, `description`, `active: 1`, `source`, `secret` y `created_at`. Copia `webhook.secret` en la configuración privada del receptor, nunca en el campo de clave de API. La clave secreta de firma de webhook verifica eventos salientes. No es un token de autenticación REST.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Lee `webhook.id` y envía la prueba después de guardar la clave secreta:\n\n```bash\nDOSYA_WEBHOOK_ID=$(python3 -c 'import json; print(json.load(open(\"webhook-created.json\"))[\"webhook\"][\"id\"])')\ncurl --fail-with-body --silent --show-error --request POST \\\n  \"https://api.dosya.dev/api/webhooks/$DOSYA_WEBHOOK_ID/test\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\"\ncurl --fail-with-body --silent --show-error \\\n  \"https://api.dosya.dev/api/webhooks/$DOSYA_WEBHOOK_ID/deliveries?page=1&per_page=10\" \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\"\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "La respuesta de prueba devuelve `delivery_id`. El envío puede seguir ejecutándose cuando llegue la respuesta. La lista muestra estado, intentos, código de respuesta y errores registrados. Elimina `webhook-created.json` tras guardar la clave secreta mostrada una vez. `GET /api/webhooks?workspace_id=…` lista puntos de conexión sin revelar sus claves secretas.",
+    "changed": true,
+    "why": "Aclara qué puede llegar antes de que se complete el envío."
+  },
+  "body28": {
+    "text": "## Verifica cada solicitud recibida",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "El receptor recibe un HTTP **POST** con `Content-Type: application/json`, `User-Agent: dosya-webhooks/1` y estas cabeceras:",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "- `X-Dosya-Signature: t=TIMESTAMP,v1=LOWERCASE_HEX_HMAC`\n- `X-Dosya-Event-Id`: ID estable del evento\n- `X-Dosya-Event-Type`: nombre del evento\n- `X-Dosya-Delivery-Id`: ID del registro de envío",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "La estructura JSON tiene `id`, `type`, `created` en segundos Unix, `workspace_id` y `data`. Un evento de subida incluye `file_id`, `name`, `size` en bytes, `folder_id`, `version` y `is_new_version`. Es un aviso para el receptor. No incluye los bytes del archivo ni concede permiso para descargarlo.",
+    "changed": true,
+    "why": "Aclara que se describe la función del evento, no una acción del lector."
+  },
+  "body36": {
+    "text": "Verifica HMAC-SHA256 de `timestamp + \".\" + raw_body` con la clave secreta de firma. Conserva los bytes originales antes de analizar el JSON: serializarlo de nuevo puede cambiar la firma. Compara en tiempo constante y rechaza marcas de tiempo que difieran en más de **300 segundos** de tu reloj. Esta función de Node.js solo usa el módulo crypto integrado:\n\n```javascript\nimport { createHmac, timingSafeEqual } from 'node:crypto';\n\n// rawBody must be a Buffer of the untouched HTTP request body.\nexport function verified(rawBody, signature, secret, now = Math.floor(Date.now() / 1000)) {\n  const match = /^t=(\\d+),v1=([0-9a-f]{64})$/.exec(signature ?? '');\n  if (!match || Math.abs(now - Number(match[1])) > 300) return false;\n  const expected = createHmac('sha256', secret)\n    .update(match[1] + '.').update(rawBody).digest();\n  const received = Buffer.from(match[2], 'hex');\n  return received.length === expected.length && timingSafeEqual(expected, received);\n}\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "Analiza y pon en cola el evento solo tras verificarlo. Guarda de forma persistente un registro de eliminación de duplicados identificado por `id` de la estructura antes de aplicar efectos en tu aplicación. Los reintentos conservan la identidad de evento y envío. El reenvío manual usa otro ID de envío, pero conserva el ID y los datos del evento. Responder con 2xx antes de guardarlo de forma persistente puede confirmar un trabajo que después se pierde.",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "## Plazos de envío y recuperación",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "Cualquier respuesta **2xx** marca el envío como correcto. El receptor tiene un **tiempo de espera de 10 segundos**. Confirma pronto la recepción y deja el procesamiento largo en una cola persistente. Cuentan como fallos las respuestas distintas de 2xx, esperas agotadas y fallos de validación de URL. Se puede seguir una redirección permitida; una segunda falla. Una URL directa y estable facilita el diagnóstico.",
+    "changed": true,
+    "why": "Explicita la confirmación de recepción que debe realizar el servidor."
+  },
+  "body44": {
+    "text": "Hay **6 intentos en total**, no seis reintentos tras el primero. El inicial es inmediato. Tras cada fallo, las esperas son **30 segundos, 2 minutos, 10 minutos, 1 hora y 6 horas**, contadas desde el fallo anterior. La programación y la red pueden añadir retrasos. No son plazos de entrega garantizados.",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "El punto de conexión se desactiva tras **15 intentos fallidos consecutivos entre todos sus eventos**. Un intento correcto reinicia esa cuenta. Repara el receptor, inspecciona **Envíos** y usa **Reactivar** en la tarjeta desactivada. Reactivarlo borra el contador de fallos. No reactives un receptor que sigue averiado.",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "Para un envío conservado, usa **Reenviar** en su registro desplegado o `POST /api/webhooks/{id}/deliveries/{delivery_id}/redeliver`. Crea otro registro y conserva el ID y los datos del evento original. Mantén la eliminación de duplicados para no repetir una tarea, factura o acción externa. Prueba y reenvío admiten cada uno **20 llamadas por usuario cada 300 segundos**. Respeta `Retry-After` de una respuesta **429**.",
+    "changed": false,
+    "why": ""
+  },
+  "body50": {
+    "text": "## Errores de configuración y cambios irreversibles",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "| Fallo | Solución |\n| --- | --- |\n| **400**, `Endpoint URL not allowed: …` | Corrige HTTPS, DNS o el problema de validación indicado. La URL se comprueba al registrar y enviar. |\n| **400**, `events must be a non-empty array` | Envía al menos un evento admitido. |\n| **400**, `unknown event type: …` | Usa `file.uploaded`, `file.deleted` o `share.accessed` exactamente. |\n| **403**, `API key scope 'full' required` | Usa una credencial autorizada de acceso completo. Cambiar solo el rol no amplía una clave restringida. |\n| **403**, `You don't have permission to manage webhooks` | Pide **manage_settings** al administrador del espacio de trabajo. |\n| **400**, `Webhook endpoint limit reached (16 per workspace). Delete an unused endpoint first.` | Revisa los puntos de conexión del espacio de trabajo, incluidos los desactivados. |\n| **403**, `The free plan allows 3 webhook endpoints in total. Delete one or upgrade for more.` | Revisa los que creaste entre todos tus espacios de trabajo. |\n| **404**, `Webhook not found` o `Delivery not found` | Confirma los IDs y su asociación al punto de conexión antes de reintentar. |",
+    "changed": false,
+    "why": ""
+  },
+  "body54": {
+    "text": "**Renovar clave secreta** genera una clave secreta de firma nueva y la anterior deja de funcionar de inmediato, sin periodo de gracia. Prepara el receptor para aceptar pronto el nuevo valor, guárdalo al mostrarse y quita el anterior. Por REST, `POST /api/webhooks/{id}/roll-secret` devuelve `secret` una sola vez y admite **10 renovaciones por usuario y hora**. Si pierdes el valor mostrado, debes renovar otra vez.",
+    "changed": false,
+    "why": ""
+  },
+  "body56": {
+    "text": "**Editar** permite cambiar URL, eventos, descripción y estado activo. **Eliminar** pide confirmación y borra definitivamente el punto de conexión **y su historial de envíos**. No puedes deshacerlo. Dejará de recibir envíos futuros, pero no se pueden retirar eventos o datos ya recibidos por otro servidor.",
+    "changed": false,
+    "why": ""
+  },
+  "body58": {
+    "text": "El registro puede guardar hasta **500 caracteres** de respuesta del receptor. Devuelve una confirmación breve y neutra, sin credenciales ni datos confidenciales. Registra IDs de evento y envío y errores sin datos sensibles. No registres secretos, firmas ni los datos sensibles completos del evento. Tras la prueba sintética, genera un evento real inocuo suscrito y verifica que se acepta una vez antes de activar acciones de producción.",
+    "changed": false,
+    "why": ""
+  },
+  "body60": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body62": {
+    "text": "El punto de conexión está **Activo** en el espacio de trabajo elegido. El receptor verifica la firma y guarda de forma persistente un registro del evento. **Envíos** muestra éxito para la prueba sintética y el evento suscrito inocuo. El receptor guarda la clave secreta en privado. Las listas de puntos de conexión no la revelan.",
+    "changed": false,
+    "why": ""
+  },
+  "body64": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body66": {
+    "text": "- [Configura la autenticación REST](/developers/rest-api-quickstart)\n- [Crea o revoca una clave de API de integración](/developers/api-key)\n",
+    "changed": false,
+    "why": ""
+  }
+}

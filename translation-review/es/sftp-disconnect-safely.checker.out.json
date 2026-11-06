@@ -1,0 +1,38 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Desconecta un cliente SFTP con seguridad",
+    "summary": "Completa cada transferencia SFTP en cola, espera la respuesta final de cierre, desconecta la sesión y elimina o revoca la clave de API guardada con seguridad.",
+    "verification": "Código revisado en local el 14/10/2026: ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧ y ⟦KEEPTOKENE⟧. No se desconectó ninguna sesión SFTP ni revocó credenciales de producción. Corrección puntual contrastada el 23/10/2026 con ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧ y ⟦KEEPTOKENJ⟧. Se distinguieron TTL de cachés SFTP y propagación aparte de cachés de autorización API. Se matizaron latencia configurable de listados y sustitución de versiones cuando corresponde. La fecha de revisión integral y capturas conservan su alcance original. No hubo acciones de producción.",
+    "keyword0": "desconectar SFTP con seguridad",
+    "keyword1": "fiabilidad de la conexión SFTP",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "integración de almacenamiento en la nube",
+    "alt7": "Cuatro pasos: espera al cierre de las transferencias en cola, cierra los identificadores SFTP abiertos, quita la credencial guardada del dispositivo y revoca la clave dedicada.",
+    "alt8": "Página general de SFTP con ⟦LITERALC⟧, ⟦LITERALB⟧ y ⟦LITERALE⟧ visibles, usados antes de cerrar la sesión del cliente.",
+    "body0": "Una transferencia no termina con seguridad al llegar por primera vez al 100 %. dosya almacena temporalmente las subidas SFTP hasta que el cliente cierra el identificador del archivo. Solo una respuesta ⟦LITERALF⟧ correcta confirma la subida a la nube. Cerrar la conexión antes puede dejarte sin archivo remoto. Interrumpir una descarga puede dejar una copia local incompleta.",
+    "body2": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧Cuatro pasos: espera al cierre de las transferencias en cola, cierra los identificadores SFTP abiertos, quita la credencial guardada del dispositivo y revoca la clave dedicada. ⟦KEEPTOKENX⟧Abrir captura a tamaño completo⟦KEEPTOKENY⟧.⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧",
+    "body4": "Antes de desconectar, distingue si la cola tiene subidas, descargas o solo entradas completadas. Una subida puede fallar en ⟦LITERALF⟧ por cambio de acceso al espacio de trabajo, rechazo de almacenamiento o políticas, o error de API del servicio. La descarga solo está completa cuando el cliente local escribe el recuento de bytes previsto del archivo.",
+    "body6": "## Pasos",
+    "body8": "1. Deja de añadir trabajo a la cola SFTP. Espera a que cada transferencia necesaria deje el estado activo o de reintento. Conserva los mensajes de fallo que nombren ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧, estado 2, 3 o 4.\n2. Para subidas, actualiza o vuelve a listar el destino y compara nombre y tamaño remotos con el origen local. Para descargas, compara el tamaño local o calcula una suma de comprobación frente a una copia fiable.\n3. Cierra editores e identificadores de archivos remotos antes de acabar la sesión. En OpenSSH usa ⟦KEEPTOKENN⟧. En un cliente gráfico, usa la desconexión normal sin forzar el cierre del proceso.\n4. Confirma que no quedan transferencias en cola ni sesiones activas de dosya. Si sigue reconectándose, desactiva la sincronización en segundo plano del sitio guardado o quítalo de la lista de inicio del cliente.\n5. Quita la contraseña ⟦KEEPTOKENO⟧ guardada en el almacén privado del cliente si este ordenador ya no debe conectarse. Borrarla no invalida copias de la misma clave de API guardadas en otros sitios.\n6. Para retirar acceso, abre ⟦KEEPTOKENAM⟧, elige la clave dedicada y pulsa ⟦KEEPTOKENAN⟧. El aviso es ⟦KEEPTOKENAO⟧. SFTP guarda inicios de sesión correctos hasta 60 segundos. La autorización API tiene otras cachés. Cuando se propague la invalidación, reconecta y prueba una operación inocua para verificar el rechazo. Los 60 segundos no son un plazo total máximo de revocación.",
+    "body10": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧Página general de SFTP con ⟦LITERALC⟧, ⟦LITERALB⟧ y ⟦LITERALE⟧ visibles, usados antes de cerrar la sesión del cliente. ⟦KEEPTOKENAG⟧Abrir captura a tamaño completo⟦KEEPTOKENAH⟧.⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧",
+    "body12": "Revocar la clave impide operaciones posteriores, pero no borra archivos transferidos. Cerrar la sesión tampoco cancela una modificación en la nube con respuesta ⟦LITERALF⟧ correcta. Verifica el destino antes de decidir si necesitas limpiar algo.",
+    "body14": "Si la cola se atasca, conserva el nombre de operación y mensaje limitado del servidor. dosya convierte API 403 en ⟦KEEPTOKENAP⟧, API 404 en **⟦LITERALD⟧** y otros fallos en estado 4. Se oculta texto con forma de clave y se limita el mensaje a 180 caracteres.",
+    "body16": "## Resultado esperado",
+    "body18": "No quedan identificadores de archivo activos ni transferencias en cola. Se han verificado los bytes finales de los archivos necesarios y la sesión está cerrada. Las credenciales quitadas del dispositivo ya no están allí. Una clave revocada se rechaza en una nueva conexión o en una operación autenticada tras propagarse la invalidación de caché.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Conecta un cliente SFTP](⟦KEEPTOKENAK⟧)\n- [Resuelve problemas de SFTP](⟦KEEPTOKENAL⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is local code review. Scope is verification coverage, not an API-key ámbito."
+    },
+    "body0": {
+      "term": "Remote file means server-side file, not named rclone conexión remota."
+    },
+    "body8": {
+      "term": "Remote source/size means server file, not rclone conexión remota. End session is ordinary acabar/cerrar, not support-chat action finalizar. The saved credential is explicitly the API-key password in the private credential store."
+    }
+  }
+}

@@ -1,4 +1,8 @@
-import {categories,searchArticles} from '../lib/content';
+import {translator,categoriesFor} from '../lib/i18n';
+import {localeFromPath,localePath} from '../lib/locales';
+const locale=localeFromPath(location.pathname),t=translator(locale),categories=categoriesFor(locale);
+const localizedSearchPath=(q:string,page:number)=>localePath(searchPagePath(q,page),locale);
+import {searchArticles} from '../lib/content';
 import {paginateItems,searchPagePath} from '../lib/pagination';
 import {renderPagination} from './pagination';
 
@@ -14,14 +18,14 @@ let index:Promise<SearchGuide[]>|undefined,sequence=0;
 async function search(requestedPage=1){
   const seq=++sequence,q=input.value.trim().slice(0,200);
   list.replaceChildren();pager.hidden=true;fallback.hidden=true;
-  if(!q){status.textContent='Enter a task or keyword to find a guide.';return;}
-  status.textContent='Searching…';
+  if(!q){status.textContent=t('Enter a task or keyword to find a guide.');return;}
+  status.textContent=t('Searching…');
   try{
-    index??=fetch('/search-index.json').then(response=>{if(!response.ok)throw Error();return response.json();});
-    const results=searchArticles(await index,q);if(seq!==sequence)return;
+    index??=fetch(localePath('/search-index.json',locale)).then(response=>{if(!response.ok)throw Error();return response.json();});
+    const results=searchArticles(await index,q,locale,import.meta.env.DEV&&locale!=='en');if(seq!==sequence)return;
     const pagination=paginateItems(results,requestedPage);
-    history.replaceState(null,'',searchPagePath(q,pagination.current));
-    status.textContent=results.length?`${results.length} guide${results.length===1?'':'s'} found.`:'No matching guides.';
+    history.replaceState(null,'',localizedSearchPath(q,pagination.current));
+    status.textContent=results.length?t(results.length===1?'{count} guide found.':'{count} guides found.',{count:results.length}):t('No matching guides.');
     fallback.hidden=results.length>0;
     for(const article of pagination.items){
       const li=document.createElement('li'),link=document.createElement('a'),copy=document.createElement('span');
@@ -37,13 +41,13 @@ async function search(requestedPage=1){
       path.setAttribute('d','m9 5 7 7-7 7');arrow.append(path);
       copy.append(context,title,summary);link.append(copy,arrow);li.append(link);list.append(li);
     }
-    renderPagination(pager,pagination,page=>searchPagePath(q,page));
-  }catch{if(seq!==sequence)return;index=undefined;status.textContent='Search is unavailable. Please try again or browse the help home.';}
+    renderPagination(pager,pagination,page=>localizedSearchPath(q,page));
+  }catch{if(seq!==sequence)return;index=undefined;status.textContent=t('Search is unavailable. Please try again or browse the help home.');}
 }
 
 const params=new URLSearchParams(location.search);
 input.value=params.get('q')?.slice(0,200)??'';
 void search(Number(params.get('page')??1));
 form.addEventListener('submit',event=>{
-  event.preventDefault();history.replaceState(null,'',searchPagePath(input.value.trim().slice(0,200),1));void search(1);
+  event.preventDefault();history.replaceState(null,'',localizedSearchPath(input.value.trim().slice(0,200),1));void search(1);
 });

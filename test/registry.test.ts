@@ -18,12 +18,12 @@ it.skipIf(!inMonorepo)('publishes an edited draft at its existing revision and p
   } finally {db.close();}
 });
 
-it.skipIf(!inMonorepo)('has an API migration for every generated help revision',()=>{
+it.skipIf(!inMonorepo)('has an API migration for every published help revision',()=>{
   const revisionKeys=(sql:string)=>new Set(
     [...sql.matchAll(/VALUES\('([^']+)','([^']+)','(\d+)'/g)]
       .map(([,articleId,locale,revision])=>`${articleId}:${locale}:${revision}`),
   );
-  const generated=revisionKeys(readFileSync('generated/catalog.sql','utf8'));
+  const generated=revisionKeys(readFileSync('generated/catalog.sql','utf8').split('\n').filter(line=>line.includes(",'published',")).join('\n'));
   const migrationsDir='../api/migrations';
   const migrations=revisionKeys(
     readdirSync(migrationsDir)

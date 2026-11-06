@@ -1,0 +1,98 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Télécharger un fichier avec l’API REST",
+    "summary": "Obtenez une URL de téléchargement REST signée, choisissez sa durée ou la version du fichier, récupérez et vérifiez les octets, puis résolvez les blocages de droits, de verrou ou de quota.",
+    "verification": "Code source examiné le 14/10/2026. Éléments vérifiés : ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧ ; ⟦M⟧ ; ⟦N⟧. Contrats du dépôt et tests vérifiés localement, sans requête ni identifiant de production.",
+    "keyword0": "API REST",
+    "keyword1": "télécharger un fichier",
+    "keyword2": "stockage cloud",
+    "keyword3": "URL de téléchargement signée",
+    "keyword4": "authentification API",
+    "alt8": "Processus « Télécharger un fichier avec l’API REST » : demander l’URL autorisée et l’utiliser rapidement, puis vérifier que les octets téléchargés correspondent au fichier source.",
+    "body0": "Téléchargez un fichier stocké avec l’API REST en deux requêtes : obtenez une URL temporaire autorisée via ⟦P⟧, puis récupérez le fichier depuis le stockage. La réponse d’autorisation est du JSON, pas des octets de fichier ni une redirection. Gardez l’URL privée : toute personne qui la possède peut récupérer l’objet autorisé jusqu’à son expiration.",
+    "body2": "## Choisir un fichier que vous pouvez télécharger",
+    "body4": "Utilisez une clé API **Read only** ou ⟦BL⟧, avec ⟦BM⟧ activé. Au besoin, créez-la dans ⟦BN⟧, puis enregistrez le jeton complet lors de son unique affichage, avant de quitter l’écran. Une restriction à un espace de travail peut limiter la clé ; les clés ordinaires avec ancrage de dossier sont refusées sur ce protocole.",
+    "body6": "Utilisez ⟦Q⟧ pour trouver un identifiant de fichier. Ajoutez ⟦R⟧ pour un dossier précis. Le fichier doit appartenir à un espace de travail dont vous êtes membre, rester dans le périmètre autorisé au membre, être visible pour vous et autoriser le téléchargement. Votre rôle doit permettre l’accès à la page des fichiers et **download_files** : pouvoir afficher un aperçu ne suffit pas.",
+    "body8": "⟦AX⟧⟦AY⟧⟦AZ⟧⟦BA⟧⟦BB⟧⟦BC⟧⟦BD⟧⟦BE⟧Processus « Télécharger un fichier avec l’API REST » : demandez l’URL de téléchargement autorisée et utilisez-la rapidement. Vérifiez que les octets téléchargés correspondent au fichier source. ⟦BF⟧Ouvrir la capture en taille réelle⟦BG⟧.⟦BH⟧⟦BI⟧",
+    "body10": "## Étapes : demander et utiliser l’autorisation",
+    "body12": "Définissez ⟦S⟧ de façon privée et remplacez l’identifiant de fichier ci-dessous. Cet exemple Bash utilise curl et Python 3, enregistre l’autorisation dans un fichier aux droits d’accès restreints et n’affiche pas l’URL signée :\n⟦O⟧",
+    "body14": "Arrêtez-vous si l’autorisation échoue, au lieu de lire un ancien fichier JSON. L’exemple exige Python **3.8 ou ultérieur** et écrit dans ⟦T⟧. Choisissez un autre nom de sortie local avant de le relancer si vous devez conserver un téléchargement précédent.",
+    "body16": "Une réponse d’autorisation réussie (**200**) contient exactement les champs utiles : ⟦U⟧, ⟦V⟧ en octets, ⟦W⟧ et ⟦X⟧. Cette route n’inclut pas ⟦Y⟧. Récupérez ⟦Z⟧ tel que renvoyé, avec tous ses paramètres de signature, sans joindre votre clé API dosya à la requête de stockage. L’autorisation vérifie vos droits ; le stockage utilise la signature de l’URL.",
+    "body18": "Comparez la taille téléchargée à ⟦AA⟧. Pour mieux vérifier l’intégrité, comparez un SHA-256 local à une empreinte source fiable : un nom ou une longueur identiques ne prouvent pas que le contenu est identique. Conservez l’identité du fichier et de la version choisis avec le résultat de la vérification.",
+    "body20": "## Validité de l’URL, versions et décompte",
+    "body22": "| Paramètre de requête | Comportement pris en charge |\n| --- | --- |\n| ⟦AB⟧ | Secondes entières, **300 secondes (5 minutes)** par défaut. Les valeurs positives sont plafonnées à **3 600 secondes (1 heure)**. Absence, valeur invalide ou non positive : 300. |\n| ⟦AC⟧ | Un numéro de version positif sélectionne cette révision stockée. Omettez-le pour le fichier actuel. Une version valide inexistante renvoie **404** ⟦AD⟧. |\n| ⟦AE⟧ | Région attendue facultative. Une différence renvoie **404** ⟦AF⟧, sans rediriger le fichier vers un nouvel emplacement. |\n| ⟦AG⟧ | Jeton de déverrouillage valide pour le fichier de cet utilisateur sous verrouillage complet, si requis. Il ne contourne pas les contrôles de rôle ou de visibilité. |",
+    "body24": "Par exemple, ⟦AH⟧ demande la première version avec une URL valable une heure. La version initiale d’un fichier jamais modifié est prise en charge même sans entrée de version antérieure. Utilisez des entiers positifs explicites : une valeur ⟦AI⟧ mal formée ne sélectionne pas une révision de façon fiable.",
+    "body26": "L’expiration concerne les requêtes Range ultérieures autant que le premier GET. Pour télécharger longtemps ou lire un média, demandez une durée adaptée, au maximum une heure. Si le stockage refuse une URL expirée, obtenez une nouvelle autorisation avec un identifiant toujours autorisé. Modifier l’expiration dans l’ancienne URL invalide sa signature.",
+    "body28": "Le quota de téléchargement en octets applicable à l’identifiant ou au forfait est débité de la taille complète de la version choisie **dès l’émission de l’autorisation**, même sans téléchargement ou pour une simple plage. Des autorisations répétées peuvent donc débiter le quota plusieurs fois. Gardez en cache une autorisation privée non expirée pour la tâche prévue, au lieu de demander une URL par bloc. L’événement d’audit de téléchargement consigne l’émission : il ne prouve pas que le destinataire a reçu tous les octets.",
+    "body30": "## Diagnostiquer un téléchargement indisponible",
+    "body32": "| Statut et erreur | Signification et reprise |\n| --- | --- |\n| **401**, ⟦AJ⟧ | Remplacez le jeton absent, révoqué ou expiré avant de demander une autre autorisation. |\n| **403**, ⟦AK⟧ | Vous n’êtes pas membre de l’espace de travail du fichier. |\n| **403**, ⟦AL⟧ | Le périmètre de dossier du membre exclut ce fichier. |\n| **403**, ⟦AM⟧ | Demandez à un administrateur le droit de télécharger. L’autorisation d’aperçu ne le remplace pas. |\n| **403**, ⟦AN⟧ | Respectez le verrou de lecture seule : ce point de terminaison ne fournit pas d’octets téléchargeables. |\n| **403**, ⟦AO⟧ | Obtenez un jeton de déverrouillage de fichier valide par le processus autorisé, puis envoyez ⟦AP⟧. |\n| **403**, ⟦AQ⟧ | Répétez le déverrouillage autorisé : l’ancien jeton n’est plus valide. |\n| **404**, ⟦AR⟧ | Vérifiez l’identifiant et la région facultative. Contenu masqué et ancêtres verrouillés produisent volontairement la même réponse qu’un contenu absent. |\n| **429** avec ⟦AS⟧ | Attendez le délai en secondes. La limite de requêtes ou d’octets téléchargés d’une clé peut refuser l’autorisation avant qu’une URL existe. |\n| **500**, ⟦AT⟧ | La signature de l’URL n’a pas abouti. Conservez l’erreur sans données sensibles et réessayez plus tard. Ne publiez ni détails de stockage ni identifiants dans les journaux. |",
+    "body34": "Un fichier sous verrouillage complet peut être déverrouillé avec ⟦AU⟧ et le JSON ⟦AV⟧. Le ⟦AW⟧ renvoyé est valable **une heure**, appartient à l’appelant et ne retire pas le verrou. Ce POST exige l’accès complet : une clé REST en lecture seule ne peut pas l’appeler. Utilisez un identifiant à accès complet autorisé séparément ou l’application connectée pour cette étape avec mot de passe, puis gardez le jeton privé. Évitez les essais répétés de mots de passe : le déverrouillage est limité en fréquence.",
+    "body36": "Avant la signature de l’URL, les contrôles portent sur l’appartenance à l’espace de travail, l’accès à la page des fichiers, les restrictions de dossier, le droit de télécharger, les masquages et verrous des ancêtres, le verrou du fichier, la version et le quota d’octets. Une autorisation expirée n’efface pas le fichier stocké. Télécharger ne crée ni lien de partage ni notification à un destinataire choisi.",
+    "body38": "## Protéger la copie téléchargée et l’URL",
+    "body40": "Révoquer la clé API empêche de nouvelles autorisations authentifiées, sans révoquer une URL de stockage déjà émise : attendez la fin de sa courte durée de validité. Évitez les URL signées dans les captures, rapports de problème, journaux de requêtes ou analyses. N’exécutez pas de commandes avec le traçage du shell lorsque des secrets sont présents.",
+    "body42": "Le fichier local est une copie distincte sous votre contrôle. Supprimer ou modifier le fichier cloud n’efface pas cette copie téléchargée. Supprimez le fichier temporaire d’autorisation après usage et stockez les données téléchargées avec les droits requis par leur contenu.",
+    "body44": "## Résultat attendu",
+    "body46": "Le fichier local contient la version choisie et a la taille annoncée par l’autorisation. Le fichier stocké reste dans son espace de travail. L’URL temporaire ne donne accès que pendant sa validité ; une copie téléchargée reste disponible indépendamment de cette durée.",
+    "body48": "## Guides associés",
+    "body50": "- [Authentification API REST et liste des espaces de travail](⟦BJ⟧)\n- [Gérer l’identifiant des autorisations de téléchargement](⟦BK⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "download grant",
+      "fr": "autorisation de téléchargement",
+      "pos": "noun f",
+      "where": "API REST download-url : réponse autorisée contenant une URL signée temporaire et les métadonnées du fichier, distincte des octets téléchargés.",
+      "rejected": []
+    },
+    {
+      "en": "download-byte allowance",
+      "fr": "quota de téléchargement en octets",
+      "pos": "noun m",
+      "where": "API REST : quota du forfait ou de l’identifiant débité de la taille complète de la version dès l’émission de l’autorisation, même sans récupération des octets.",
+      "rejected": []
+    },
+    {
+      "en": "unlock token",
+      "fr": "jeton de déverrouillage",
+      "pos": "noun m",
+      "where": "API de fichiers verrouillés : jeton privé lié à l’appelant et fourni par un déverrouillage autorisé ; il ne supprime pas le verrou.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance."
+    },
+    "alt8": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance. Match signifie la correspondance du fichier ou de sa taille, pas une occurrence de recherche."
+    },
+    "body0": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance."
+    },
+    "body8": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance. Match signifie la correspondance du fichier ou de sa taille, pas une occurrence de recherche."
+    },
+    "body16": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance."
+    },
+    "body28": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance."
+    },
+    "body32": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance."
+    },
+    "body36": {
+      "term": "Octets est le pluriel français de byte, sans notation parenthétique d’unité obligatoire. Le quota mentionné concerne les téléchargements de fichiers ; allowance ne désigne pas ici le quota mensuel d’importation à distance."
+    },
+    "body18": {
+      "term": " Match signifie la correspondance du fichier ou de sa taille, pas une occurrence de recherche."
+    },
+    "body4": {
+      "catalog": "Read only est conservé comme dans la source : le catalogue fournit Read-only, mais pas ce libellé exact."
+    },
+    "body14": {
+      "decimal": "3.8 est un numéro de version de Python, conservé exactement ; ce n’est pas un nombre décimal à convertir en virgule."
+    }
+  }
+}

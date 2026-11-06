@@ -1,0 +1,39 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Utiliser les clés d’idempotence pour importer via l’API",
+    "summary": "Protégez l’importation en un appel par une clé d’idempotence UUID v4, distinguez répétition et opération en cours, et refusez la réutilisation accidentelle pour d’autres octets.",
+    "verification": "Vérification locale le 15/10/2026 à partir de {keep00000}, {keep00001} et {keep00002}. Aucune importation créée en production.",
+    "keyword0": "idempotence des importations API",
+    "keyword1": "sessions d’importation API REST",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre volets du processus : associer une clé UUID v4, garder le premier reçu 201, reconnaître une répétition identique et s’arrêter si la clé a été réutilisée.",
+    "alt8": "Vue développeur dosya : accès à l’API et aux SDK pour utiliser les clés d’idempotence des importations API.",
+    "body0": "L’idempotence de dosya s’applique à la route en un appel {keep00003}. Envoyez une valeur UUID v4 dans {keep00004}. Les routes de session multipart ont leur propre contrat de reprise par numéro de partie.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Le schéma montre comment associer une clé UUID v4, garder le premier reçu 201, reconnaître une répétition identique et s’arrêter si la clé a été réutilisée. {keep00023}Ouvrir la capture en taille réelle{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Avant de commencer",
+    "body6": "- Générez un nouvel UUID v4 par importation logique et conservez-le avec cette tâche jusqu’à vérification du résultat.\n- Gardez le même espace de travail, dossier, nom de fichier brut et {keep00005} à chaque essai : ils forment l’empreinte de requête.\n- Le corps de la requête doit pouvoir être renvoyé avant d’activer les tentatives automatiques.",
+    "body8": "## Étapes",
+    "body10": "1. Créez un UUID v4 comme {keep00006} et associez-le au chemin source local et à la destination prévue.\n2. Envoyez {keep00007} avec le {keep00008} exact, le jeton au porteur, le corps et {keep00009}.\n3. Sur HTTP 201, conservez le reçu du fichier renvoyé. Le serveur garde l’enregistrement d’idempotence terminé pendant 86 400 secondes : une nouvelle tentative correspondante peut récupérer la réponse.\n4. Après une panne de transport au résultat incertain, répétez la requête à l’identique avec la même clé. HTTP 200 et {keep00010} indiquent que dosya renvoie le résultat précédent sans second fichier.\n5. Sur HTTP 409 avec {keep00011}, une autre requête correspondante est encore en cours. Attendez et réessayez : une opération abandonnée peut être reprise par une autre requête après 600 secondes.\n6. Sur 409 avec le code {keep00012}, arrêtez. La clé a été associée à un autre espace de travail, à un autre dossier, à un autre nom de fichier brut ou à une autre taille déclarée. Ne créez une nouvelle clé que pour une véritable nouvelle importation.",
+    "body12": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}La vue développeur donne accès à l’API et aux SDK cités dans « Utiliser les clés d’idempotence pour importer via l’API ». {keep00032}Ouvrir la capture en taille réelle{keep00033}.{keep00034}{keep00035}",
+    "body14": "## Résultat attendu",
+    "body16": "La première importation acceptée renvoie 201. Une répétition identique renvoie le même résultat logique avec l’état 200 et l’en-tête de répétition. Une empreinte différente est refusée pour éviter de créer des données incertaines.",
+    "body18": "## Dépannage",
+    "body20": "**Le corps ne peut pas être renvoyé.** Stockez-le dans un fichier temporaire avant la première requête ou désactivez les tentatives automatiques.",
+    "body22": "**Réponse 409 sans code de réutilisation.** Respectez {keep00013}. Ne créez pas de nouvelle clé tant que l’opération d’origine peut encore aboutir.",
+    "body24": "**Les octets du fichier ont changé, mais pas la taille.** Vérifiez l’intégrité avec {keep00014} et utilisez une nouvelle clé d’idempotence pour la nouvelle importation logique.",
+    "body26": "## Guides associés",
+    "body28": "- [Importer avec l’API]({keep00036})\n- [Démarrage rapide de l’API REST]({keep00037})\n"
+  },
+  "terms": [
+    {
+      "en": "request fingerprint",
+      "fr": "empreinte de requête",
+      "pos": "noun f",
+      "where": "Importation REST en un appel : combinaison de l’espace de travail, du dossier, du nom de fichier brut et de Content-Length associée à la clé d’idempotence, distincte du hachage des octets.",
+      "rejected": []
+    }
+  ],
+  "notes": {}
+}

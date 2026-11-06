@@ -2,14 +2,14 @@
 {
   "articleId": "hc-mobile-audio-playback",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Play audio in the mobile viewer",
   "summary": "Play unlocked audio in Dosya mobile, understand the 500-track queue, previous and next behavior, background controls, signed-link retry, and skips.",
   "category": "files",
   "articleSlug": "mobile-audio-playback",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/player.tsx, apps/mobile/src/player/controller.ts, apps/mobile/src/player/queue.ts, and apps/mobile/src/player/service.ts. Production behavior was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/player.tsx, apps/mobile/src/player/controller.ts, apps/mobile/src/player/queue.ts, and apps/mobile/src/player/service.ts. Production behavior was not exercised; this revision is awaiting publication. Narrow control-label check on 2026-10-23: apps/mobile/app/player.tsx:144,156 uses audio.action.previousNextTrack and audio.action.nextTrack (Previous track / Next track); no behavior claim was changed.",
   "related": [
     "hc-media-preview",
     "hc-mobile-download-file"
@@ -33,9 +33,9 @@ The member needs file access, and only audio rows whose lock mode is **none** en
 ## Steps
 
 1. In the mobile **Files** view, enter the intended folder, apply any filter or sort order, and open an unlocked audio file.
-2. Use the controls labelled **Play**, **Pause**, **Previous**, **Next**, **Shuffle**, and **Repeat**. The seek position updates while the player screen is mounted.
-3. Press **Previous** after more than three seconds to restart the current track. At three seconds or earlier it opens the preceding track; on the first track it seeks to the beginning.
-4. A deliberate **Next** press wraps from the last track to the first. Automatic playback with repeat off still stops at the end; repeat cycles through off, queue, and track modes.
+2. Use the controls labelled **Play**, **Pause**, **Previous track**, **Next track**, **Shuffle**, and **Repeat**. The seek position updates while the player screen is mounted.
+3. Press **Previous track** after more than three seconds to restart the current track. At three seconds or earlier it opens the preceding track; on the first track it seeks to the beginning.
+4. A deliberate **Next track** press wraps from the last track to the first. Automatic playback with repeat off still stops at the end; repeat cycles through off, queue, and track modes.
 5. Lock the phone or background the app and test the system play, pause, previous, next, and seek controls. Android removes the playback notification if the app is killed.
 
 

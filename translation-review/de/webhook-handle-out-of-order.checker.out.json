@@ -1,0 +1,38 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Verspätete Webhook-Ereignisse richtig verarbeiten",
+    "summary": "Lehnen Sie veraltete Ereignisse anhand von Ereigniszeit und Dateiversion ab. Gleichen Sie den aktuellen Zustand ab, wenn kein Feld die Reihenfolge bestimmt.",
+    "verification": "Am 2026-10-14 lokal anhand von ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧ quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "keyword0": "Webhook-Ereignisse außerhalb der Reihenfolge",
+    "keyword1": "Webhook-Empfänger zuverlässig betreiben",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern.",
+    "alt8": "Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit ⟦KEEPTOKENAT⟧ und ⟦KEEPTOKENAU⟧.",
+    "body0": "Die Empfangsreihenfolge garantiert keine Zustandsreihenfolge. Wiederholungszeiten und manuelle Neuzustellung können alte Nutzdaten nach neuen Ereignissen liefern. Die Anlagezeit einer Zustellungszeile erfasst den Versuch, nicht die ursprüngliche fachliche Änderung.",
+    "body2": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern. ⟦KEEPTOKENAE⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAF⟧.⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧",
+    "body4": "## Schritte",
+    "body6": "1. Prüfen Sie die Signatur und deduplizieren Sie nach äußerer Ereignis-⟦KEEPTOKENG⟧. Parsen Sie ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧ und ⟦KEEPTOKENK⟧. Ereignis-IDs sind nicht interpretierbare Werte. Sortieren Sie nicht danach.\n2. Speichern Sie die äußere ⟦KEEPTOKENL⟧ als Ereigniszeit in Unix-Sekunden, nicht als vollständige Reihenfolge. Mehrere Ereignisse können dieselbe Sekunde haben. Neuzustellung behält alte Nutzdaten und erhält eine neue Zustellungszeile.\n3. Ordnen Sie bei ⟦KEEPTOKENM⟧ den Zustand nach ⟦KEEPTOKENN⟧ zu. Vergleichen Sie ganzzahliges ⟦KEEPTOKENO⟧. Übernehmen Sie höhere Versionen, werten Sie dieselbe Ereignis-ID als Duplikat und ignorieren Sie nachträglich eintreffende niedrigere Versionen.\n4. Nutzen Sie bei ⟦KEEPTOKENP⟧ die Zugriffszeit ⟦KEEPTOKENQ⟧ und behalten Sie jede eigene Ereignis-ID. Zwei Linkaufrufe sind getrennte Ereignisse, auch bei nahen Zeitstempeln.\n5. ⟦KEEPTOKENR⟧ liefert derzeit ⟦KEEPTOKENS⟧, ⟦KEEPTOKENT⟧ und ⟦KEEPTOKENU⟧, keine Ressourcenversion. Lesen Sie dosyas aktuellen Zustand mit unabhängig berechtigter API-Anfrage, bevor Sie endgültiges Löschen im Folgesystem auslösen.\n6. Verzögern Sie zum Test ein altes Upload-Ereignis. Verarbeiten Sie zuerst eine höhere Version, dann geben Sie die alte Anfrage frei. Die gespeicherte Version darf nicht zurückfallen. Bestätigen Sie beide Versuche bewusst.",
+    "body8": "Der Sender garantiert keine Reihenfolge über Ereignisse oder Endpunkte hinweg. Übernehmen Sie je Ressource nur einen neueren Zustand, wenn ein verlässliches Feld die Reihenfolge bestimmt. Andernfalls gleichen Sie den aktuellen Zustand ab.",
+    "body10": "⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit ⟦KEEPTOKENAT⟧ und ⟦KEEPTOKENAU⟧. ⟦KEEPTOKENAN⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAO⟧.⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Der Empfänger erreicht die neueste bekannte Dateiversion und behält getrennte Freigabezugriffe. Er leitet keine Löschreihenfolge aus zufälligen IDs oder Zustellungszeiten ab. Späte Wiederholungen setzen den Folgezustand nicht zurück.",
+    "body16": "**Zwei Ereignisse haben denselben ⟦KEEPTOKENV⟧-Wert.** Nutzen Sie ein ressourcenspezifisches Feld oder gleichen Sie den aktuellen Zustand ab. Der äußere Zeitstempel ist sekundengenau.",
+    "body18": "**Eine Löschung lässt sich nicht abgleichen.** Speichern Sie das Ereignis getrennt zur manuellen Prüfung. Antworten Sie gemäß der Wiederholungsregel Ihres Empfängers, statt einen endgültigen Zustandswechsel zu erraten.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Webhook-Signaturen prüfen](⟦KEEPTOKENAR⟧)\n- [Zustellungen prüfen](⟦KEEPTOKENAS⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "The webhook context is established by the title."
+    },
+    "verification": {
+      "term": "The complete webhook guide title is implicit in its article-specific verification provenance."
+    },
+    "body0": {
+      "term": "The webhook context is established by the title; arrival refers to those same event notifications."
+    }
+  }
+}

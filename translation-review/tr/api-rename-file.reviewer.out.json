@@ -1,0 +1,76 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "REST API veri değişikliği güvenliği",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "REST API ile dosyayı yeniden adlandırın",
+    "summary": "Dosyayı kimliğiyle yeniden adlandırıp adı tam olarak doğrulayın. Üst klasörü ve kimliği koruyun. Kilit, izin ve aynı klasörde ad çakışmasını güvenle çözün.",
+    "verification": "2026-10-15 tarihinde apps/api/src/pages/api/files/[id]/rename.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/repo/resolve.ts, apps/api/src/lib/db.ts, apps/api/src/middleware.ts ve apps/api/src/lib/validation-policy.generated.ts üzerinden yerel inceleme yapıldı. Üretim ortamı değiştirilmedi.",
+    "keyword0": "API dosya yeniden adlandırma",
+    "alt7": "Dört panelde mevcut dosya okunur. Doğrulanmış ad gövdesi hazırlanır. Yeniden adlandırma yanıtı yorumlanır. Aynı kimlik ve üst klasör yeniden okunur.",
+    "alt8": "REST API ile dosya yeniden adlandırma için API ve SDK girişlerini sunan dosya.dev geliştirici genel bakışı.",
+    "body0": "`PUT /api/files/:id/rename`, dosya kimliği, üst klasör ve sürüm geçmişini koruyarak saklanan adı değiştirir. Uzantı `name` değerinin parçasıdır. Değişmesi istemcilerin dosyayı sınıflandırma veya önizleme biçimini değiştirebilir.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rename-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" alt=\"Dört panelde mevcut dosya okunur. Doğrulanmış ad gövdesi hazırlanır. Yeniden adlandırma yanıtı yorumlanır. Aynı kimlik ve üst klasör yeniden okunur.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema mevcut dosyayı okumayı, doğrulanmış ad gövdesi hazırlamayı, yeniden adlandırma yanıtını yorumlamayı, aynı kimlik ve üst klasörü yeniden okumayı gösterir. <a class=\"workflow-map-full\" href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rename-file-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Başlamadan önce",
+    "body6": "- Tam erişimli API anahtarı ve `rename_files` içeren çalışma alanı rolü kullanın.\n- Kimliğini, üst klasörünü, kilit durumunu ve adını öğrenmek için mevcut dosyayı okuyun.\n- Baştaki ve sondaki boşluklar çıkarılınca 1–255 karakter kalan ad seçin. `/`, `\\` veya C0 denetim karakteri içeremez. Yalnız `.` veya `..` olamaz.",
+    "body8": "## Adımlar",
+    "body10": "1. `GET /api/files/file_id` alın. Üst klasör kimliğini saklayın. Uzantı önemliyse yeni ada istediğiniz uzantıyı açıkça ekleyin.\n2. Tam JSON gövdesini hazırlayın. Örnek: `{\"name\":\"Q4 forecast.pdf\"}`. Tırnak ve açılı ayraç kabul edilir. İstemci yine JSON kaçışlarını doğru yapmalıdır.\n3. Taşıyıcı yetkilendirmesi ve `Content-Type: application/json` ile `PUT /api/files/file_id/rename` gönderin. Çağrıyı ilgisiz toplu işlerden ayrı tutun.\n4. HTTP 200 ve `{ \"ok\": true, \"name\": \"Q4 forecast.pdf\" }` doğrulayın. 400 geçersiz girdidir. 403 kapsam, rol veya kilit reddidir. 404 erişilemezlik, 409 kardeş öğeyle ad çakışmasıdır.\n5. Aynı dosya kimliğini yeniden okuyun. `name` değişirken üst klasör kimliğinin değişmediğini doğrulayın. Dönen `X-D1-Bookmark` değerini D1 kontrollerinde iletin. Çalışma alanı nesnesi içeriği için sıralama garantisi saymayın.\n6. Uzantı değiştiyse dosyayı açın veya indirin. Bu kontrol, baytlar bozulmasa da uzantıyı yanlışlıkla değiştiren otomasyonu yakalar.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"REST API ile dosya yeniden adlandırma için API ve SDK girişlerini sunan dosya.dev geliştirici genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Geliştirici genel bakışı “REST API ile dosyayı yeniden adlandırın” rehberinin API ve SDK başlangıç noktalarını sunar. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body14": "## Beklenen sonuç",
+    "body16": "Başarı yanıtı normalleştirilmiş adı döndürür. Yeni üstveri okumasında aynı dosya kimliği ve üst klasör yeni adla görünür. Sürümler o kimliğe bağlı kalır.",
+    "body18": "## Sorun giderme",
+    "body20": "**Sunucu 400 döndürüyor.** Baş ve son boşlukları çıkarın. Uzunluk, eğik/ters eğik çizgi, denetim karakteri, `.` ve `..` kurallarına bakın.",
+    "body22": "**Sunucu 409 döndürüyor.** Kardeş öğe bu adı kullanıyor. Yeni istekten önce başka ad seçin veya kardeş öğeyle çakışmayı çözün.",
+    "body24": "**Sunucu 403 döndürüyor.** Anahtarın tam kapsamını, `rename_files` iznini ve dosyanın istek sahibine karşı kilitli olmadığını doğrulayın.",
+    "body26": "## İlgili rehberler",
+    "body28": "- [Klasör işlemlerini kullanma](/developers/api-folder-operations)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [
+    {
+      "en": "mutation (API)",
+      "tr": "veri değişikliği",
+      "pos": "noun",
+      "where": "API operation that changes stored state",
+      "rejected": []
+    },
+    {
+      "en": "postcondition",
+      "tr": "beklenen son durum",
+      "pos": "noun",
+      "where": "state that must be verified after an API write",
+      "rejected": []
+    },
+    {
+      "en": "idempotency key",
+      "tr": "tekrarlı istek anahtarı",
+      "pos": "noun",
+      "where": "request identity used to prevent applying the same operation more than once",
+      "rejected": []
+    },
+    {
+      "en": "bookmark (D1)",
+      "tr": "sıralama yer imi",
+      "pos": "noun",
+      "where": "D1 read-after-write ordering token; distinct from book reader bookmark",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Identity dosyanın sabit kimliğidir, profil bilgileri değildir."
+    },
+    "alt8": {
+      "term": "Entry point başlangıç noktasıdır, kayıt değildir."
+    },
+    "body10": {
+      "term": "Build burada JSON hazırlamadır, yazılım derlemesi değildir. Scope anahtarın işlem izin kapsamıdır."
+    },
+    "body12": {
+      "term": "Entry point API/SDK başlangıç noktasıdır."
+    },
+    "body24": {
+      "term": "Tam kapsam, anahtarın tam erişim işlem iznidir."
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "dosya.dev CLI otomasyon ayrıntıları",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "dosya.dev CLI çıkış kodlarını yönetin",
+    "summary": "Betikleri CLI çıkış kodlarına göre dallandırın. stderr saklayın. Kullanım, kimlik doğrulama, ağ, izin ve bakım hatalarını ayırt edin.",
+    "verification": "2026-10-15 tarihinde apps/cli/src/index.ts, apps/cli/src/output.ts, apps/cli/src/errors.ts, apps/cli/src/client.ts, apps/cli/src/commands/rm.ts, apps/cli/src/commands/mv.ts, apps/cli/src/commands/download.ts ve apps/cli/src/commands/sync.ts üzerinden yerel inceleme yapıldı. Üretim komutları çalıştırılmadı.",
+    "keyword0": "CLI çıkış kodu yönetimi",
+    "alt7": "Dört panelde akışlar ve durum yakalanır. --json ile üretilip çıkış 1 veren grup yanıtı ayrıştırılır. Kullanım/doğrulama hatası sınıflandırılır. Bakım yeniden zamanlanır.",
+    "alt8": "dosya.dev CLI çıkış kodları için kurulum ve komut başvuruları sunan CLI genel bakışı.",
+    "body0": "dosya.dev CLI otomasyonda sabit durum kodları kullanır: 0 başarı, 1 genel hata, 2 kullanım, 3 doğrulama, 4 ağ, 5 izin reddi, 75 bakım. Sinyal çıkışları SIGINT için 130, SIGTERM için 143 kalır.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp\" alt=\"Dört panelde akışlar ve durum yakalanır. --json ile üretilip çıkış 1 veren grup yanıtı ayrıştırılır. Kullanım/doğrulama hatası sınıflandırılır. Bakım yeniden zamanlanır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema akış ve durumu yakalamayı, kısmi hatada 1 ile çıkan `--json` çalışmasının komuta özel grup JSON yanıtını ayrıştırmayı, kullanım/doğrulama hatalarını sınıflandırmayı ve bakımı yeniden zamanlamayı gösterir. <a class=\"workflow-map-full\" href=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Başlamadan önce",
+    "body6": "- stdout, stderr ve `$?` ayrı yakalansın. Normal metin/JSON stdout kullanır. Tanılama, uyarı, hata ayıklama ve ilerleme stderr kullanır.\n- İşin hangi sınıfları tekrar deneyebileceğini belirleyin. Doğrulama ve izin hataları sık tekrar değil düzeltme ister.\n- `surface_disabled` kodlu 503 doğrudan bakım çıkışı 75 olur.",
+    "body8": "## Adımlar",
+    "body10": "1. stdout doğrudan başka işleme yönlendirilmeden komutu çalıştırın. Önce iki akışı ve ilk çıkış durumunu saklayın.\n2. 0 komut başarısıdır. Grup komutu `--json` ile çağrıldıysa bir veya daha fazla başarısız öğe genelde komuta özel JSON ve çıkış 1 üretir. Başarı sayıları ve hata ayrıntıları için yanıtı ayrıştırın.\n3. 2 geçersiz sözdizimi/argüman, 3 eksik veya reddedilen erişim bilgisi, 5 doğrulanmış kişinin izninin olmamasıdır.\n4. 4 aktarım veya bağlantı hatasıdır. Yalnız komutun tekrarı güvenliyse sınırlı deneyin.\n5. 75, `surface_disabled` dahil geçici bakımdır. Kalıcı ayar hatası saymak yerine sorumlu kişinin onayladığı gecikmeden sonra zamanlayın.\n6. stderr ve sayısal durumu kaydedin. 130/143 iptal olarak korunsun. Zamanlayıcı kesilen işi uygulama hatası sanmasın.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"dosya.dev CLI çıkış kodları için kurulum ve komut başvuruları sunan CLI genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>CLI genel bakışı “dosya.dev CLI çıkış kodlarını yönetin” rehberinin kurulum ve komut başvurularını sunar. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body14": "## Beklenen sonuç",
+    "body16": "Otomasyon ilk sayısal duruma göre dallanır. stderr tanılamasını okunabilir biçimde saklar. Hatanın kullanım, doğrulama, ağ, izin reddi veya bakım olduğunu tahmin etmek için mesaj ayrıştırmaz.",
+    "body18": "## Sorun giderme",
+    "body20": "**Boru hattı ayrıştırıcının durumunu bildiriyor.** `jq` çağırmadan dosya.dev işlem durumunu kaydedin. Ya da kabuğun boru hattı durum yönetimini bilinçli açın.",
+    "body22": "**Çıkış 1 ayrıntısı az.** stderr inceleyin. Daha dar duruma eşlenmeyen hataların genel sınıfıdır.",
+    "body24": "**Tekrar deneme veriyi iki kez değiştirebilir.** Önce uzak durumu doğrulayın. Kod hata sınıfını belirtir. Sunucunun bağlantı bitmeden yazmayı kaydedip kaydetmediğini belirtmez.",
+    "body26": "## İlgili rehberler",
+    "body28": "- [dosya.dev CLI kimlik doğrulaması](/developers/cli-authenticate)\n- [CLI JSON çıktısını kullanma](/developers/cli-json-output)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "Tekrar deneme retry anlamını korur. Tanılama diagnostics anlamını korur."
+    },
+    "body10": {
+      "term": "İzninin çekimli biçimi korunur. Map çıkış kodunu sınıfa eşlemektir, harita değildir. Deneyin retry bağlamını sürdürür."
+    },
+    "body16": {
+      "term": "Mesaj ayrıştırmaz olumsuzluğu never anlamını korur. Tanılama diagnostics anlamındadır."
+    },
+    "body22": {
+      "term": "Map hatayı daha dar sınıfa eşlemektir, harita değildir."
+    },
+    "body24": {
+      "term": "Tekrar deneme retry, uzak durum remote state anlamını korur."
+    }
+  }
+}

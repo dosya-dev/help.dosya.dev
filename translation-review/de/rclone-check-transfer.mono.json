@@ -1,0 +1,102 @@
+{
+  "title": {
+    "text": "Eine rclone-Übertragung mit Prüfsummen prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Vergleichen Sie eine fertige rclone-WebDAV-Übertragung anhand heruntergeladener Bytes. Notieren Sie fehlende oder abweichende Pfade. Ein erfolgreicher Befehl allein genügt nicht.",
+    "changed": true,
+    "why": "„Ein sauberer Befehlsabschluss ist nur eine Prüfung“ klingt unnatürlich; die neue Fassung stellt klar, dass ein erfolgreicher Abschluss allein nicht genügt."
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/help/src/content/articles/rclone-download.md, apps/api/src/lib/webdav/methods/get.ts, apps/api/src/lib/webdav/xml.ts, apps/api/src/lib/webdav/methods/get.content-headers.unit.test.ts im Quellcode geprüft. Befehle nicht gegen Produktionsspeicher ausgeführt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "rclone Übertragung prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Fortgeschrittene rclone-Dateiabläufe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: beide Pfade festhalten, heruntergeladene Bytes vergleichen, den Status bei Abweichungen sichern und eine heruntergeladene Datei prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu „Eine rclone-Übertragung mit Prüfsummen prüfen“: dosya-Übersichtsseite zu rclone.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Eine Erfolgsmeldung beim Kopieren ist kein Bytevergleich. Nutzen Sie für die veröffentlichte dosya-WebDAV-Funktion ein separates lokales Ziel und `rclone check --download`. So liest das allgemeine `other`-Backend Inhalte, statt einen passenden Remote-Hash vorauszusetzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: beide Pfade festhalten, heruntergeladene Bytes vergleichen, den Status bei Abweichungen sichern und eine heruntergeladene Datei prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: beide Pfade festhalten, heruntergeladene Bytes vergleichen, den Status bei Abweichungen sichern und eine heruntergeladene Datei prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Halten Sie die genaue Quelle und das Ziel der fertigen Übertragung fest. Beachten Sie, ob ein normaler Remote das Präfix `All/` braucht oder ein ordnergebundener Remote seinen Ordner direkt zeigt.\n2. Erfassen Sie beide Verzeichnisbäume vor der Prüfung rekursiv und sichern Sie die Ausgabe: `rclone lsf ./sample-source --recursive` und `rclone lsf dosya-webdav:All/rclone-checks --recursive`.\n3. Führen Sie einen nur lesenden Vergleich aus: `rclone check ./sample-source dosya-webdav:All/rclone-checks --download`.\n4. Ergänzen Sie `--one-way` nur, wenn zusätzliche Zieldateien erwartet werden und nicht als Fehler zählen sollen. Verbergen Sie damit keine im Ziel fehlenden Quelldateien.\n5. Lesen Sie jeden fehlenden, abweichenden oder unlesbaren Pfad. Sichern Sie danach sofort den Prozessstatus mit `echo $?` oder in PowerShell mit `$LASTEXITCODE`.\n6. Prüfen Sie eine heruntergeladene Datei, bevor Sie ihre lokale Quelle entfernen. Die Prüfung mit `--download` liest Remote-Bytes erneut und verbraucht Kontingent.",
+    "changed": true,
+    "why": "Die Einleitung erhält vollständige Artikel und formuliert die rekursive Erfassung natürlicher, ohne Befehle oder Prüfschritte zu ändern."
+  },
+  "body8": {
+    "text": "dosya-WebDAV kann Datumsangaben, ETags und eine gespeicherte SHA-256-Eigenschaft liefern. Das allgemeine `other`-Backend garantiert aber keinen vollständigen Vergleich kompatibler Hashes. Der ausdrückliche Download-Vergleich verändert keinen der beiden Verzeichnisbäume.",
+    "changed": true,
+    "why": "„Ändert keinen der Bäume“ ist unidiomatisch; die neue Fassung benennt beide Verzeichnisbäume ausdrücklich."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Referenz zu „Eine rclone-Übertragung mit Prüfsummen prüfen“: dosya-Übersichtsseite zu rclone.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu „Eine rclone-Übertragung mit Prüfsummen prüfen“: dosya-Übersichtsseite zu rclone. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Die Prüfung endet nur dann ohne Fehler, wenn zu jedem erforderlichen Quellpfad passende Bytes im Ziel vorhanden sind. Erwartete zusätzliche Zieldateien werden nur bei bewusst gewähltem `--one-way` ignoriert. Alle Abweichungen bleiben zur Behebung dokumentiert.",
+    "changed": true,
+    "why": "„Passende Zielbytes hat“ klingt unnatürlich; die Überarbeitung formuliert den byteweisen Vergleich klar."
+  },
+  "body16": {
+    "text": "HTTP-Fehler `401`, `403`, `404`, `423` und `429` sind Prüfungsfehler, keine Inhaltsübereinstimmung. Beheben Sie Zugangsdaten-, Berechtigungs-, Pfad-, Sperr- oder Retry-After-Bedingungen vor erneuter Prüfung.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- [Mit rclone kopieren](/integrations/rclone)\n- [Mit rclone herunterladen](/integrations/rclone-download)\n",
+    "changed": false,
+    "why": ""
+  }
+}

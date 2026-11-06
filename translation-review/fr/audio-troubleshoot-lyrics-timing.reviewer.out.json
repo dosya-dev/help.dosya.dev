@@ -1,0 +1,35 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Corriger des paroles décalées par rapport à la lecture",
+    "summary": "Corrigez le surlignage des paroles : syntaxe d’horodatage acceptée, repères triés, position de lecture et repli sans horodatage dans le navigateur.",
+    "verification": "Vérifié localement dans packages/audio-player/src/lyrics/lrc.ts, apps/web/src/components/audio/use-lyrics.ts, apps/web/src/components/audio/lyrics-panel.tsx et leurs tests unitaires. La synchronisation des paroles en production n’a pas été retestée.",
+    "keyword0": "dépannage du rythme des paroles audio",
+    "keyword1": "Détails du dépannage de lecture audio",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Processus de correction : comparer le temps de lecture aux repères valides, vérifier la syntaxe, importer un fichier de test corrigé distinct, puis franchir les limites des repères.",
+    "body0": "Le lecteur web surligne le dernier repère de paroles analysé dont le temps précède ou égale la position de lecture. Il le fait défiler vers le centre, ou le déplace sans animation si les animations sont réduites.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" alt=\"Processus de correction : comparer le temps de lecture aux repères valides, vérifier la syntaxe, importer un fichier de test corrigé distinct, puis franchir les limites des repères.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Processus de correction : comparez le temps de lecture aux repères valides, vérifiez la syntaxe, importez un fichier de test corrigé distinct, puis franchissez les limites des repères. <a class=\"workflow-map-full\" href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-lyrics-timing-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "### Syntaxe d’horodatage acceptée",
+    "body6": "Une ligne horodatée commence par `[mm:ss]`, `[mm:ss.xx]` ou `[mm:ss:xx]`. Les minutes ont un à trois chiffres, les secondes exactement deux. Plusieurs horodatages peuvent précéder une ligne : dosya crée un repère par horodatage et les trie par temps. Dès qu’un repère est analysé, les lignes sans horodatage initial valide et les en-têtes de métadonnées sont omis.",
+    "body8": "## Étapes",
+    "body10": "1. Ouvrez le MP3 dans le navigateur et choisissez **Paroles**. Lancez la lecture à une ligne facile à reconnaître.\n2. Comparez le temps écoulé affiché à la ligne active. Placez-vous juste avant puis après le repère pour distinguer un mauvais horodatage d’un décalage dans l’encodage audio.\n3. Inspectez les paroles intégrées d’une copie locale. Cherchez des crochets manquants, des secondes à un chiffre, des heures non prises en charge, des virgules décimales ou des horodatages après le texte.\n4. Vérifiez que les paroles occupent un bloc ID3 `USLT`/`ULT` pris en charge ou une description `TXXX`/`TXX` reconnue, dans les 256 premiers Kio.\n5. Corrigez les horodatages localement et importez un fichier de test distinct. Rouvrez-le et franchissez plusieurs repères avant de remplacer la version originale.",
+    "body12": "### Texte sans horodatage et décalages",
+    "body14": "Le repli en texte simple est global. Si aucun repère temporel n’est analysé, toute ligne brute non vide s’affiche au temps zéro sans surlignage, même malformée ou semblable à un en-tête. Dès qu’un seul repère est analysé, seuls les repères valides restent. Le texte sans horodatage ne les accompagne pas. L’analyseur trie les repères désordonnés. Il ne déduit pas de décalage global et ne compense pas le silence encodé avant la musique.",
+    "body16": "Si tous les repères sont en avance ou en retard, ajustez leurs horodatages dans les paroles source. dosya n’a pas d’éditeur de paroles intégré. Importer le média corrigé change les octets cloud et peut affecter les partages du fichier actuel. Conservez donc l’original jusqu’à la vérification du test.",
+    "body18": "## Résultat attendu",
+    "body20": "Avec des horodatages, chaque repère valide devient actif quand la lecture atteint son temps, sans les autres lignes. Sans repère analysé, toute ligne non vide reste lisible sans synchronisation. Les tests et déplacements dans la lecture ne modifient pas l’audio stocké.",
+    "body22": "## Guides associés",
+    "body24": "- [Afficher les paroles audio synchronisées](/files/audio-lyrics)\n- [Résoudre des paroles absentes](/files/audio-lyrics-troubleshoot)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Match désigne l’accord temporel paroles/lecture, pas une occurrence de recherche."
+    },
+    "body16": {
+      "term": "Bytes désigne les octets du contenu en prose, sans libellé d’unité octet (o)."
+    }
+  }
+}

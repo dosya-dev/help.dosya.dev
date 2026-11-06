@@ -1,0 +1,55 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Clone-warning trigger conditions and post-disconnect control; German preserves source fidelity.",
+  "entries": [
+    {
+      "keys": [
+        "body0"
+      ],
+      "sourceClaim": "The same credential reporting a different site or home URL marks the site copy-detected.",
+      "currentImplementation": "heartbeat compares body.site_url with stored siteUrl only when body.fingerprint equals the stored fingerprint. body.home_url is validated as a string but is not part of the detection comparison. lenientUrl ignores scheme, strips credentials/hash/trailing slash and compares host, path and query. A home-URL-only change or different fingerprint alone does not trigger this branch.",
+      "evidence": [
+        {
+          "file": "apps/api/src/pages/api/wp/sites/[id]/heartbeat.ts",
+          "lines": [
+            17,
+            28
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/wp/sites/[id]/heartbeat.ts",
+          "lines": [
+            57,
+            88
+          ]
+        }
+      ],
+      "resolution": "Qualify English body0 and affected locales with actual site-URL/same-fingerprint condition and comparison normalization; preserve legitimate migration versus cloning diagnosis."
+    },
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Disconnect the copied credential on the installation that should continue, then choose Connect again.",
+      "currentImplementation": "Connector::disconnect clears the local key even after a remote failure. ConnectCard key_state none then offers Connect to dosya, while Connect again is used for unreadable or revoked saved-key states. After an actual local disconnection the next button is Connect to dosya, not Connect again.",
+      "evidence": [
+        {
+          "file": "apps/wordpress/src/Wp/Connector.php",
+          "lines": [
+            89,
+            115
+          ]
+        },
+        {
+          "file": "apps/wordpress/src/Wp/Admin/ViewModel/ConnectCard.php",
+          "lines": [
+            30,
+            61
+          ]
+        }
+      ],
+      "resolution": "Qualify the English step and affected locales according to whether the copied local credential was cleared or is still unreadable/revoked. Keep actual plugin labels English until its own German catalog exists."
+    }
+  ]
+}

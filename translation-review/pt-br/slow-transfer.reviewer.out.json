@@ -1,0 +1,86 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Resolva problemas de lentidão em envios e downloads",
+    "summary": "Compare uma transferência pequena, confira status e fila, reduza tarefas concorrentes e diferencie atraso de rede de falhas de política ou armazenamento.",
+    "verification": "Revisados em 2026-10-12 estados de transferência no app web em inglês, controles de envio, status público, documentação de regiões e código web/API atuais. Capturas isoladas existentes mostram rótulos e progresso reais da fila. Código-fonte e documentação pública confirmaram local fixo de armazenamento do espaço de trabalho, roteamento pela borda mais próxima, envio em várias partes, simultaneidade e downloads por URL feitos no servidor. Não houve teste de largura de banda em produção nem velocidade garantida. Limitação de rede, caminhos VPN e incidentes variam por usuário e horário.",
+    "keyword0": "envio lento",
+    "keyword1": "download lento",
+    "keyword2": "velocidade de transferência",
+    "keyword3": "problema de rede",
+    "keyword4": "incidente no serviço",
+    "keyword5": "região do espaço de trabalho",
+    "keyword6": "envio na fila",
+    "keyword7": "largura de banda",
+    "alt11": "Página de envios Upload files do dosya com progresso ativo em bytes e exemplos dos estados Queued, Done, Error, Interrupted e Canceled.",
+    "body0": "Identifique o estado e compare uma transferência pequena no mesmo dispositivo e conexão. Um envio **Na fila** aguarda. **Erro** é recusa ou falha. Um envio ativo com a contagem de bytes aumentando devagar tem problema de velocidade.",
+    "body2": "Confira o [status do serviço dosya](https://status.dosya.dev/) se várias ações ou dispositivos falharem juntos. Se estiver normal e só uma conexão for afetada, teste rede local, navegador e tráfego concorrente antes de mudar o fluxo de trabalho.",
+    "body4": "## Antes de começar",
+    "body6": "- Mantenha a origem do envio e qualquer download local incompleto.\n- Registre nome, tamanho aproximado, início e fuso, espaço de trabalho, cliente e estado ou erro visível.\n- Evite iniciar repetidamente a mesma transferência grande. Tentativas duplicadas disputam largura de banda e dificultam a análise.\n- Confira [uso do armazenamento](/uploading/storage-usage), permissão da função e política de arquivo se houver recusa. Erro de cota ou permissão não é baixa taxa de transferência.\n- Compare com um arquivo pequeno inofensivo. Não envie dados confidenciais só para testar velocidade.",
+    "body8": "## Etapas para identificar a lentidão",
+    "body10": "1. Para envios, abra **Envios**. Para downloads, abra o indicador de downloads do navegador.\n2. Leia o estado individual. **Na fila** aguarda uma vaga. **Enviando** mostra progresso. **Erro** informa uma causa. **Interrompido** precisa de recuperação. **Cancelado** foi parado.\n3. Observe bytes transferidos por um intervalo curto. Mudanças indicam transferência ativa, possivelmente lenta. A porcentagem pode parar enquanto uma parte termina ou o serviço finaliza o arquivo.\n4. Compare um arquivo pequeno no mesmo espaço de trabalho e direção. Se funcionar, a conexão pode ser utilizável e o original mostrar o impacto da duração, do tamanho ou da quantidade de arquivos.\n5. Compare envio e download separadamente. Conexões domésticas costumam ter menor capacidade de envio. Um download rápido não comprova que um envio grande deva ser tão rápido.",
+    "body12": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/upload-transfer-states-2026-10-12.webp\"><img src=\"/screenshots/upload-transfer-states-2026-10-12.webp\" alt=\"Página de envios Upload files do dosya com progresso ativo em bytes e exemplos dos estados Queued, Done, Error, Interrupted e Canceled.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Leia o estado antes de tratar a linha como lenta. <strong>Queued</strong> aguarda uma vaga. O arquivo compactado ativo informa porcentagem e bytes transferidos. São exemplos locais controlados. <a href=\"/screenshots/upload-transfer-states-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>\n</figure>",
+    "body14": "## Etapas para diferenciar rede, cliente e serviço",
+    "body16": "1. Abra [status.dosya.dev](https://status.dosya.dev/) em outra aba. Um incidente correspondente entre usuários ou componentes aponta para o serviço. Uma página de status sem incidentes não comprova que toda rota local esteja normal.\n2. Pause sincronização da nuvem, streaming, backups e transferências grandes não relacionados. Em envios web, reduza **Opções de envio → Envios simultâneos** para menos arquivos dividirem a conexão.\n3. Mantenha o dispositivo ativo e a aba aberta. Use rede cabeada estável quando viável. Trocas de Wi-Fi, suspensão, reconexão de VPN e alternância entre rede móvel/Wi-Fi podem interromper requisições longas.\n4. Teste sem VPN ou proxy só se a organização permitir. O caminho corporativo pode causar o problema, mas contornar um controle obrigatório não é teste adequado.\n5. Tente outro navegador atual ou o fluxo de trabalho do app para computador/CLI com a mesma amostra inofensiva. Se o resultado acompanhar um cliente, aponta para ele. Se acompanhar a conexão, aponta para a rede.\n6. Se a origem já tiver URL pública de download direto, considere a integração **Download remoto** do dosya. Ele busca de servidor a servidor e pode continuar sem passar o arquivo pelo seu dispositivo.",
+    "body18": "## Etapas para muitos arquivos pequenos",
+    "body20": "1. Confira se a tarefa lenta tem milhares de arquivos pequenos. Cada item exige listagem, verificação de política e transferência, mesmo com poucos bytes no total.\n2. Se seu fluxo de trabalho permitir, compacte a pasta localmente e envie um arquivo compactado. Mantenha a pasta original até conferir o arquivo compactado e o destino.\n3. Para sincronização recorrente ou automação, use o fluxo de trabalho adequado com app para computador, CLI, rclone, WebDAV ou S3. Ajuste simultaneidade com cuidado e respeite cotas da credencial.\n4. Confira o conteúdo final. Maior velocidade não ajuda se compactar mudou metadados necessários ou inviabilizou a colaboração.",
+    "body22": "## Resultado esperado",
+    "body24": "Você consegue classificar: espera por vaga, transferência ativa limitada por largura de banda, interrupção, recusa por política/cota, problema de cliente/rede ou possível incidente no serviço. O teste pequeno controlado e as evidências de status dão ao suporte algo concreto para investigar.",
+    "body26": "Nenhum teste isolado garante velocidade. A taxa de transferência muda com dispositivo de origem, capacidade local de envio/download, rota, tráfego concorrente, número de arquivos, protocolo e resposta do destino.",
+    "body28": "## Limites e comportamento das regiões",
+    "body30": "- O local de armazenamento do espaço de trabalho é escolhido na criação e fica fixo. Selecionar ou criar outro espaço não move arquivos existentes.\n- Envios e downloads passam pela borda Cloudflare mais próxima antes de chegar ao armazenamento do espaço de trabalho. O armazenamento dos dados e a rota de rede são coisas distintas.\n- Criar um espaço de trabalho em outra região não move nem acelera uma transferência existente. Cria outro destino para novos arquivos.\n- Enviar em várias partes reduz o custo de recuperação após uma queda de conexão. Não faz uma conexão de envio lenta exceder a largura de banda disponível.\n- Credenciais gratuitas de API, WebDAV e S3 e links públicos de compartilhamento têm cotas documentadas de uso justo. Respostas que indicam limite de requisições ou de cota exigem renovação ou alguma ação em relação à política, e não um ajuste de velocidade. No uso comum do app web com login, investigue a própria mensagem.\n- O dosya não promete prazo de conclusão para um arquivo ou conexão específicos.",
+    "body32": "## Solução de problemas",
+    "body34": "**Um envio continua Na fila.** Confira linhas ativas e **Envios simultâneos**. O espaço de trabalho pode impor limite menor de envios simultâneos. Um item aguardando ainda não consome largura de banda de envio.",
+    "body36": "**A transferência está ativa, mas quase não avança.** Pare tráfego concorrente, mantenha o dispositivo ativo, teste rede cabeada estável e compare uma amostra pequena. Registre bytes transferidos em intervalo medido, sem só descrever como “lento”.",
+    "body38": "**Todas as páginas e transferências falham.** Confira status do serviço e outra rede, se disponível. Registre componentes afetados e horário. Não repita ações destrutivas ou pagas durante um incidente.",
+    "body40": "**Só envios ficam lentos.** Meça a capacidade de envio da conexão e confira outros envios. Conexões domésticas costumam ter bem menos largura de banda para envio do que para download.",
+    "body42": "**Só um arquivo grande é afetado.** Confira armazenamento restante, tamanho máximo no espaço de trabalho, política de tipo e mensagem da linha. Veja [envios de arquivos grandes](/uploading/large-files) e [recuperação de envio com falha](/troubleshooting/failed-upload).",
+    "body44": "**Outra região parece mais rápida no teste.** Trate como outro espaço de trabalho e outro teste, sem presumir migração ou garantia. O espaço de trabalho e os arquivos originais ficam no local fixo. A variação normal da rota pode afetar uma medição.",
+    "body46": "## Perguntas frequentes",
+    "body48": "### Mudar a região do espaço de trabalho acelera um envio existente?",
+    "body50": "Não. O local do espaço de trabalho é fixo, e uma transferência existente não muda. Um novo espaço de trabalho é outro destino. O dosya já roteia pela borda mais próxima, independentemente do local de armazenamento dos dados.",
+    "body52": "### Como diferenciar problema de rede de incidente no serviço?",
+    "body54": "Compare status do serviço, outra conexão/dispositivo e uma transferência pequena. Incidente correspondente com vários usuários aponta para o serviço. Problema que acompanha uma rede ou cliente aponta para causa local. Preserve horário e estado exato para o suporte.",
+    "body56": "### Devo aumentar os envios simultâneos?",
+    "body58": "Só se a conexão tiver capacidade livre e o espaço de trabalho permitir. Menor simultaneidade costuma ser mais estável para um arquivo grande. Aumentar pode ajudar muitos arquivos pequenos, mas também deixar cada um mais lento.",
+    "body60": "## Guias relacionados",
+    "body62": "- [Entenda o progresso de envio e estados de transferência](/uploading/progress-and-states)\n- [Envie arquivos grandes com armazenamento disponível](/uploading/large-files)\n- [Baixe um ou vários arquivos](/uploading/download-files)\n- [Resolva problemas de envio com falha](/troubleshooting/failed-upload)\n- [Entenda uso do armazenamento e recusas por cota](/uploading/storage-usage)\n"
+  },
+  "terms": [
+    {
+      "en": "bandwidth",
+      "pt-BR": "largura de banda",
+      "pos": "noun f",
+      "where": "available network capacity shared by transfers; not stored-byte allowance",
+      "rejected": []
+    },
+    {
+      "en": "throughput",
+      "pt-BR": "taxa de transferência",
+      "pos": "noun f",
+      "where": "observed bytes transferred per unit time, distinct guaranteed bandwidth",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt11": {
+      "catalog": "Actual English screenshot labels retained as pictured, no claim of localized screenshot."
+    },
+    "body12": {
+      "catalog": "Queued is the exact English state shown in the immutable captured screenshot, retained for visual identification."
+    },
+    "body16": {
+      "catalog": "Actual common.heading.remoteDownload label is Download remoto via integrations.ts:249. Catalog label beats generic glossary prose download por URL.",
+      "term": "routing is network traffic passing through the user device, not workspace placement. sem passar o arquivo pelo seu dispositivo preserves the exact server-to-server bypass consequence."
+    },
+    "verification": {
+      "term": "remote describes server-side URL fetching, not a named rclone conexão remota. downloads por URL feitos no servidor preserves this transfer mode."
+    },
+    "body44": {
+      "term": "new region is outra região and other workspace/test, not Novo create menu."
+    },
+    "body50": {
+      "term": "move is a transfer not changing destination, rendered não muda, not a Mover button."
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Task12 report
+Actual samecaller catalog-valued noun arguments now render EN and BR completecatalogvalues separately in exactwholeparenttemplates. Allreference fields required/exactshape, samecaller/surface, actualkeyusage+presence, plainliteralwithoutICU/markup/path/control. No recursion or fallback.
+GenuinepositiveRED unsupportedobject. Focused7/7realCLIcases (27skipped) afteraddition, including unknown/mixedreferences/provenance/unsafevalues/keyabsence/budgetatomic failures. FullHelp335/33522files88.65seconds exit0, onlyNodeSQLiteExperimentalWarning. Syntax/diff0. Freshindependentreviewclean withfocused7passes. Twofilescode-onlylocalcommit; no publication/merge/push/nativeapproval.

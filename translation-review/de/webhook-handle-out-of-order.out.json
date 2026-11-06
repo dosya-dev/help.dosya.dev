@@ -1,0 +1,38 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Verspätete Webhook-Ereignisse richtig verarbeiten",
+    "summary": "Lehnen Sie veraltete Ereignisse anhand von Ereigniszeit und Dateiversion ab. Gleichen Sie den aktuellen Zustand ab, wenn kein Feld die Reihenfolge bestimmt.",
+    "verification": "Am 2026-10-14 lokal anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005} quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "keyword0": "Webhook-Ereignisse außerhalb der Reihenfolge",
+    "keyword1": "Webhook-Empfänger zuverlässig betreiben",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern.",
+    "alt8": "Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit {keep00045} und {keep00046}.",
+    "body0": "Die Empfangsreihenfolge garantiert keine Zustandsreihenfolge. Wiederholungszeiten und manuelle Neuzustellung können alte Nutzdaten nach neuen Ereignissen liefern. Die Anlagezeit einer Zustellungszeile erfasst den Versuch, nicht die ursprüngliche fachliche Änderung.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Vier Schritte: Ereigniszeit vergleichen, ältere Dateiversion ablehnen, unversioniertes Löschen mit aktuellem Zustand abgleichen und neuesten akzeptierten Zustand speichern. {keep00030}Screenshot in voller Größe öffnen{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Schritte",
+    "body6": "1. Prüfen Sie die Signatur und deduplizieren Sie nach äußerer Ereignis-{keep00006}. Parsen Sie {keep00007}, {keep00008}, {keep00009} und {keep00010}. Ereignis-IDs sind nicht interpretierbare Werte. Sortieren Sie nicht danach.\n2. Speichern Sie die äußere {keep00011} als Ereigniszeit in Unix-Sekunden, nicht als vollständige Reihenfolge. Mehrere Ereignisse können dieselbe Sekunde haben. Neuzustellung behält alte Nutzdaten und erhält eine neue Zustellungszeile.\n3. Ordnen Sie bei {keep00012} den Zustand nach {keep00013} zu. Vergleichen Sie ganzzahliges {keep00014}. Übernehmen Sie höhere Versionen, werten Sie dieselbe Ereignis-ID als Duplikat und ignorieren Sie nachträglich eintreffende niedrigere Versionen.\n4. Nutzen Sie bei {keep00015} die Zugriffszeit {keep00016} und behalten Sie jede eigene Ereignis-ID. Zwei Linkaufrufe sind getrennte Ereignisse, auch bei nahen Zeitstempeln.\n5. {keep00017} liefert derzeit {keep00018}, {keep00019} und {keep00020}, keine Ressourcenversion. Lesen Sie dosyas aktuellen Zustand mit unabhängig berechtigter API-Anfrage, bevor Sie endgültiges Löschen im Folgesystem auslösen.\n6. Verzögern Sie zum Test ein altes Upload-Ereignis. Verarbeiten Sie zuerst eine höhere Version, dann geben Sie die alte Anfrage frei. Die gespeicherte Version darf nicht zurückfallen. Bestätigen Sie beide Versuche bewusst.",
+    "body8": "Der Sender garantiert keine Reihenfolge über Ereignisse oder Endpunkte hinweg. Übernehmen Sie je Ressource nur einen neueren Zustand, wenn ein verlässliches Feld die Reihenfolge bestimmt. Andernfalls gleichen Sie den aktuellen Zustand ab.",
+    "body10": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}Referenz zur Webhook-Reihenfolge: dosya-REST-API-Übersicht mit {keep00045} und {keep00046}. {keep00039}Screenshot in voller Größe öffnen{keep00040}.{keep00041}{keep00042}",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Der Empfänger erreicht die neueste bekannte Dateiversion und behält getrennte Freigabezugriffe. Er leitet keine Löschreihenfolge aus zufälligen IDs oder Zustellungszeiten ab. Späte Wiederholungen setzen den Folgezustand nicht zurück.",
+    "body16": "**Zwei Ereignisse haben denselben {keep00021}-Wert.** Nutzen Sie ein ressourcenspezifisches Feld oder gleichen Sie den aktuellen Zustand ab. Der äußere Zeitstempel ist sekundengenau.",
+    "body18": "**Eine Löschung lässt sich nicht abgleichen.** Speichern Sie das Ereignis getrennt zur manuellen Prüfung. Antworten Sie gemäß der Wiederholungsregel Ihres Empfängers, statt einen endgültigen Zustandswechsel zu erraten.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Webhook-Signaturen prüfen]({keep00043})\n- [Zustellungen prüfen]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "The webhook context is established by the title."
+    },
+    "verification": {
+      "term": "The complete webhook guide title is implicit in its article-specific verification provenance."
+    },
+    "body0": {
+      "term": "The webhook context is established by the title; arrival refers to those same event notifications."
+    }
+  }
+}

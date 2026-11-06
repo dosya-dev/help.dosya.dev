@@ -1,0 +1,31 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine Datei über die REST-API sicher verschieben",
+    "summary": "Verschieben Sie Dateien atomar per REST API. Klären Sie Berechtigungs-, Sperr- und Namenskonflikte und prüfen Sie stabile ID und Elternordner durch passende Leseanfragen.",
+    "verification": "Am 2026-10-15 lokal anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005} geprüft. Produktion weder geändert noch angesprochen.",
+    "keyword0": "Datei per API verschieben",
+    "keyword1": "REST-API-Änderungen absichern",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Datei- und Ziel-IDs erfassen, die Verschiebeanfrage erstellen, HTTP 200 oder Ablehnung auswerten und den gelieferten Elternordner prüfen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum sicheren Verschieben einer Datei über die REST-API.",
+    "body0": "{keep00006} ändert den Elternordner einer Datei, während ihre ID und Versionen unverändert bleiben. Senden Sie {keep00007} als Zielordner-ID oder {keep00008} für den Workspace-Stamm. Ergänzen Sie {keep00009} nur, wenn Sie die Datei in derselben atomaren Anfrage zugleich umbenennen möchten.",
+    "body2": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}Erfassen Sie Datei- und Ziel-IDs, erstellen Sie die Verschiebeanfrage, prüfen Sie die Antwort (HTTP 200 oder Ablehnung) und bestätigen Sie dieselbe Datei-ID unter dem gelieferten Elternordner. {keep00035}Screenshot in voller Größe öffnen{keep00036}.{keep00037}{keep00038}",
+    "body4": "## Vor dem Start",
+    "body6": "- Nutzen Sie einen REST-API-Schlüssel mit Vollzugriff. Nur-Lese- und Nur-Upload-API-Schlüssel können keine Dateien verschieben.\n- Ihre Workspace-Rolle braucht {keep00010}. Liefert die Anfrage auch {keep00011}, braucht sie {keep00012}.\n- Notieren Sie Datei-ID, aktuellen Ordner und Zielordner. Testen Sie Automatisierung mit einer entbehrlichen Datei.\n- Das Ziel muss zum selben Workspace gehören und für den Anfragenden sichtbar sein.",
+    "body8": "## Schritte",
+    "body10": "1. Lesen Sie Datei und Ziel zuerst. Notieren Sie Datei-ID, aktuellen Elternordner und genaue Ziel-ID vor der Änderung.\n2. Erstellen Sie das Ziel-JSON: {keep00013}. Nutzen Sie {keep00014} für den Stamm oder ergänzen Sie {keep00015}, wenn Sie die Datei zugleich verschieben und umbenennen.\n3. Senden Sie {keep00016} mit {keep00017} und {keep00018}. Wiederholen Sie den Aufruf nach einer verlorenen Antwort nicht blind.\n4. Verlangen Sie HTTP 200 und lesen Sie {keep00019}. Status 400 kann bedeuten, dass die Datei bereits im Zielordner liegt. Status 403 weist auf eine Berechtigungs- oder Sperrablehnung hin, Status 404 auf eine nicht verfügbare Ressource und Status 409 auf denselben Namen im Zielordner.\n5. Rufen Sie {keep00020} auf. Prüfen Sie, ob dieselbe ID die gewünschte {keep00021} und gegebenenfalls den neuen Namen hat. Geben Sie das gelieferte {keep00022} weiter. Es ordnet nur D1-Leseanfragen; Dateimetadaten können aus dem Workspace-Repository kommen.\n6. Listen Sie alten und Ziel-Elternordner auf, wenn Folgearbeit von der Zugehörigkeit abhängt. Fahren Sie erst fort, wenn die ID in der alten Liste fehlt und in der Zielliste erscheint.",
+    "body12": "{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine Datei über die REST-API sicher verschieben“. {keep00044}Screenshot in voller Größe öffnen{keep00045}.{keep00046}{keep00047}",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Bei Erfolg liefert die API HTTP 200 mit {keep00023}. Eine passende Metadatenanfrage zeigt dieselbe Datei-ID unter dem gewählten Elternordner. Bei kombinierter Umbenennung zeigt das geprüfte Ergebnis den gelieferten Namen.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Anfrage liefert 409.** Wählen Sie einen anderen {keep00024} oder klären Sie das bestehende Zielelement vor Wiederholung.",
+    "body22": "**Anfrage liefert 403.** Prüfen Sie {keep00025}, ergänzen Sie für Umbenennen {keep00026} und prüfen Sie Sperren. Geänderte API-Schlüsselberechtigung umgeht weder Workspace-Rolle noch Sperre.",
+    "body24": "**Antwort verloren.** Lesen Sie die Datei vor einer weiteren Änderung. Die Verschieberoute hat keinen Idempotenzschlüssel. Ein geprüftes Ziel bedeutet, dass die erste Anfrage schon geschrieben hat.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Ordneraktionen verwenden]({keep00048})\n- [REST-API-Schnellstart]({keep00049})\n"
+  },
+  "terms": [],
+  "notes": {}
+}

@@ -1,0 +1,40 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Tekrarlayan masaüstü senkronizasyon çakışma döngüsünü durdurun",
+    "summary": "Düzenlemeleri duraklatın, çakışma kopyalarını karşılaştırın, esas sonucu seçin. Kararlı sonuca ulaşıldığını doğrulayarak tekrarlayan masaüstü senkronizasyon çakışmalarını durdurun.",
+    "verification": "apps/desktop/src/renderer/pages/SyncPage.tsx, apps/desktop/src/main/sync/index.ts, apps/desktop/src/main/sync/deletion-guard.ts, apps/desktop/src/main/sync/conflict-name.ts, apps/desktop/src/main/sync/conflict-name.test.ts ve apps/desktop/src/main/sync/upload-metadata.ts üzerinden yerel olarak incelendi. Üretim dosyalarında çakışma çözülmedi veya silme yapılmadı.",
+    "keyword0": "masaüstü senkronizasyon çakışma döngüsü",
+    "keyword1": "masaüstü senkronizasyon hata ayrıntıları",
+    "keyword2": "dosya.dev yardımı",
+    "keyword3": "masaüstü bulut depolama",
+    "alt7": "Dört panel: aynı dosyaya yazanları duraklatma, sürümleri karşılaştırma, bulut kopyasını seçmede yerel çöp kutusu/kalıcı silmeyi kabul etme ve çakışmasız sürdürme.",
+    "alt8": "Çakışma kopyası bildirimlerinin ve çözülmemiş kartların işlemlerini gösteren masaüstü senkronizasyon sorunları.",
+    "body0": "Başka düzenleyici veya cihaz aynı yolu değiştirmeyi sürdürürse çakışma tekrarlayabilir. Önce yeni yazmaları durdurun. Sonra buluttaki asıl sürümle zaman damgalı yerel çakışma kopyası arasında karar verin.",
+    "body4": "**Başlamadan önce**",
+    "body6": "- Yolu değiştiren her cihazı veya düzenleyiciyi belirleyip kaydedilmemiş çalışmayı kaydedin.\n- Çözüm yerel sürümü bulut sürümünün üzerine yükleyebilir, yerel dosyayı kaldırabilir veya başka kopya oluşturabilir. **Bulut kopyasını sakla** önce sistemin çöp kutusunu dener. Çöp kutusuna taşıma reddedilirse yerel dosyayı kalıcı olarak kaldırır.",
+    "body8": "## Adımlar",
+    "body10": "1. **Senkronizasyon → Genel bakış** içinde çifti bulup **Duraklat** seçeneğini seçin. Çözmeden önce diğer cihazlarda aynı yolu düzenlemeyi durdurun.\n2. **Sorunlar** bölümünü açın. Varsayılan **İki kopyayı da sakla** stratejisinde dosya.dev çoğunlukla otomatik çözer, **İki sürümü de göster** içeren çakışma kopyası bildirimi gösterir.\n3. **İki sürümü de göster** seçeneğini seçip asıl yolu `name (conflict copy YYYY-MM-DD HH-MM-SS from Device).ext` ile karşılaştırın. Numaralı ekler aynı saniyedeki kopyaların birbirinin üzerine yazmasını önler.\n4. Çözülmemiş kartta **Yerel kopyayı sakla** yalnızca yerel baytlar bulut sürümünün yerine geçecekse kullanılmalıdır. Bu açık seçim, ilk çakışmaya neden olan eski sürüm denetimi olmadan yükler.\n5. Yalnızca bulut kopyası esas olacaksa **Bulut kopyasını sakla** seçeneğini seçin. dosya.dev izlenen yerel dosyayı sistemin çöp kutusuna taşımayı dener. Reddedilirse kalıcı olarak kaldırır. Yerel dizin kaydını silip hemen yoklama başlatır. Yerel sürümü yeniden adlandırıp yüklemek için **İki kopyayı da sakla** seçeneğini seçin.\n6. İstenmeyen kopyayı ancak istenen içerik güvenle mevcutsa silin. Çifti tek yazanla sürdürün. Sonraki döngüde yeni çakışma kopyası bildirimi veya çözülmemiş kart gelmediğini doğrulayın.",
+    "body14": "## Beklenen sonuç",
+    "body16": "Yol seçilen içerikte birleşir veya iki adlı sürüm bilerek yan yana kalır. Başarılı **Bulut kopyasını sakla**, atılan yerel sürümü sistemin çöp kutusunda bırakabilir. Çöp kutusu kullanılamıyorsa kalıcı olarak kaldırabilir. Başarısız çakışma çözümü kartı yeniden ekler.",
+    "body18": "Kopyalar sürüyorsa yeniden duraklatıp hâlâ yazan kaynağı bulun. Tekrarlayan çakışma kopyaları ayrışmanın sürdüğünü gösterir. En yeni görünen dosyayı sürekli silmeniz gerektiği anlamına gelmez.",
+    "body20": "## İlgili rehberler",
+    "body22": "- [Senkronizasyon sorunlarını inceleyin](/desktop/sync-issues)\n- [Çakışmaları çözün](/desktop/sync-conflicts)\n",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" alt=\"Dört panel: aynı dosyaya yazanları duraklatma, sürümleri karşılaştırma, bulut kopyasını seçmede yerel çöp kutusu/kalıcı silmeyi kabul etme ve çakışmasız sürdürme.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>İçeriği seçmeden önce her yazan kaynağı durdurun. Sistemin çöp kutusuna taşıma reddedilirse Bulut kopyasını sakla işlemini geri alınamaz olabilecek işlem sayın. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\" alt=\"Çakışma kopyası bildirimlerinin ve çözülmemiş kartların işlemlerini gösteren masaüstü senkronizasyon sorunları.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Otomatik korunmuş iki dosyayı hâlâ seçim bekleyen çakışmadan ayırmak için Sorunlar kullanın. <a href=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "context": "Keep local açık geçersiz kılma ile eski sürüm denetimini aşar. Keep remote önce OS trash, ret halinde kalıcı unlink uygular. Kaynak filename şablonu aynen korunur.",
+      "term": "unwanted duplicate yinelenen dosya anlamındadır, burada istenmeyen kopya olarak anlatılır. replace remote version Değiştir düğmesi değil, bulut sürümünün yerine geçme anlamındadır."
+    },
+    "alt8": {
+      "term": "Issues view bu bağlamda sorunlar görünümüdür, Görüntüle eylemi değildir."
+    },
+    "body16": {
+      "term": "leave in OS trash çöp kutusunda bırakmaktır, çalışma alanından ayrılma değildir."
+    }
+  },
+  "generator": "native-agent"
+}

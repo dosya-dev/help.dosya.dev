@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Eine API-Änderung vor dem nächsten Schritt prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie jeden API-Schreibzugriff anhand der Routen-Antwort und eines Abrufs der Nachbedingung. Nutzen Sie D1-Lesezeichen nur für die Reihenfolge D1-gestützter Leseanfragen.",
+    "changed": true,
+    "why": "Die Umstellung formuliert den Nachbedingungsabruf und den begrenzten Einsatz von D1-Lesezeichen natürlicher."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/lib/db.ts; apps/api/src/middleware.ts; apps/api/src/pages/api/files/[id]/move.ts; apps/api/src/pages/api/files/[id]/rename.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/pages/api/files/index.ts; apps/api/src/pages/api/upload/file.ts; apps/cli/src/client.ts geprüft. Keine Produktionsänderungen ausgeführt.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Änderung prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST-API-Änderungen absichern",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Nachbedingung festlegen, Routenantwort behalten, D1-Lesezeichen nur für die Reihenfolge von D1-Lesezugriffen verwenden und den passenden Prüfabruf vergleichen.",
+    "changed": true,
+    "why": "Die neue Formulierung beschreibt klar, wofür das D1-Lesezeichen verwendet wird."
+  },
+  "alt8": {
+    "text": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Prüfung einer API-Änderung vor dem nächsten Schritt.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Eine 2xx-Antwort belegt die Erfüllung des Routenvertrags. Ein passender Abruf belegt, dass der nächste Schritt den gewünschten Zustand sehen kann. Das von dosya gesetzte D1-Lesezeichen `X-D1-Bookmark` ordnet Lesezugriffe innerhalb der D1-Sitzung. Dateiinhalte können dagegen in einem Workspace-Objekt außerhalb dieser Reihenfolge liegen.",
+    "changed": true,
+    "why": "Die Umstellung führt den Header als D1-Lesezeichen ein und macht die zeitliche Reichweite klar."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Nachbedingung festlegen, Routenantwort behalten, D1-Lesezeichen nur für die Reihenfolge von D1-Lesezugriffen verwenden und den passenden Prüfabruf vergleichen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Legen Sie die Nachbedingung fest, behalten Sie die Routenantwort, verwenden Sie das D1-Lesezeichen `X-D1-Bookmark` nur für D1-Reihenfolge und vergleichen Sie den passenden Prüfabruf. <a class=\"workflow-map-full\" href=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-verify-mutation-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Alternativtext und Bildunterschrift bezeichnen den Marker mit dem festen Begriff D1-Lesezeichen."
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Legen Sie die Nachbedingung vor der Änderung fest: genaue ID, Elternordner, Name, Löschzustand, Version oder Bytegröße.\n- Kennen Sie das Wiederholungsverhalten der Route. Der Einzelupload verwendet einen Idempotenzschlüssel. Ein bloßer Datei-DELETE kann beim zweiten Aufruf endgültig löschen.\n- Behalten Sie Status und Antwortinhalt als Aktionsbeleg. Behalten Sie ein vorhandenes `X-D1-Bookmark` für spätere D1-Leseanfragen.",
+    "changed": true,
+    "why": "Die Ergänzungen vervollständigen den Einzelupload-Satz und glätten den Artikelgebrauch."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Lesen Sie die Ressource und notieren Sie ID und Zustand. Verwerfen Sie eine veraltete lokale Annahme, bevor daraus eine Schreibanfrage wird.\n2. Senden Sie eine eng begrenzte Änderung. Verlangen Sie dokumentierten Status und Felder, etwa `{ \"ok\": true, \"name\": \"…\" }` beim Verschieben/Umbenennen oder eine Upload-Dateiantwort.\n3. Erfassen Sie das gelieferte `X-D1-Bookmark`. Senden Sie es bei der nächsten Anfrage mit, damit die Reihenfolge innerhalb der D1-Sitzung erhalten bleibt. Es stellt keine speicherübergreifende Reihenfolge für ein Workspace-Objekt her.\n4. Prüfen Sie passend zur Änderung: dieselbe ID nach Verschieben/Umbenennen, Gelöscht-Liste nach Papierkorbverschieben oder die beim Upload gelieferte Datei-ID.\n5. Vergleichen Sie den Abruf mit der vorab festgelegten Nachbedingung. Eine leere alte Liste beweist nicht, dass das Element im gewünschten neuen Zustand existiert.\n6. Speichern Sie Änderungsantwort und geprüften Zustand vor der nächsten abhängigen Aktion. Ist die Prüfung nicht eindeutig, pausieren und untersuchen Sie, statt unsicher erneut zu schreiben.",
+    "changed": true,
+    "why": "Die Ergänzungen machen die Übergabe des D1-Lesezeichens und die Anweisung vor einer Wiederholung idiomatisch."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Prüfung einer API-Änderung vor dem nächsten Schritt.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine API-Änderung vor dem nächsten Schritt prüfen“. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Antwort und passender Leseabruf stimmen bei Ressource und geschriebenem Zustand überein. Folgeautomatisierung startet erst bei sichtbarer aktionsspezifischer Nachbedingung. Ein D1-Lesezeichen hilft nur, wenn der Abruf D1 nutzt.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**Änderung erfolgreich, Abruf wirkt veraltet.** Prüfen Sie dieselbe ID und denselben Workspace im Folgeabruf. Geben Sie das D1-Lesezeichen aus der Antwort bei D1-Leseabrufen weiter. Beurteilen Sie Workspace-Objektinhalte anhand der Routenantwort selbst.",
+    "changed": true,
+    "why": "Der feste Begriff D1-Lesezeichen und die Präposition „bei“ machen die Anweisung natürlich."
+  },
+  "body22": {
+    "text": "**Antwort verloren.** Prüfen Sie erst den Zustand. Wiederholen Sie nur bei dokumentierter Routenidempotenz oder wenn die beobachtete Vorbedingung belegt, dass die erste Anfrage nichts geschrieben hat.",
+    "changed": true,
+    "why": "Die Ergänzung benennt, was zuerst zu prüfen ist, statt den unvollständigen Imperativ „Lesen Sie zuerst“ stehen zu lassen."
+  },
+  "body24": {
+    "text": "**Alte Stelle leer.** Prüfen Sie Ziel oder Gelöscht-Liste per ID. Das bloße Fehlen ist keine vollständige Nachbedingung.",
+    "changed": true,
+    "why": "„Das bloße Fehlen“ formuliert die Aussage idiomatischer und behält die Einschränkung bei."
+  },
+  "body26": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [Ordneraktionen verwenden](/developers/api-folder-operations)\n- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n",
+    "changed": false,
+    "why": ""
+  }
+}

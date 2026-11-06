@@ -1,0 +1,43 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Trate eventos de webhook recebidos fora de ordem",
+    "summary": "Use campos de ocorrência do evento e números de versão do arquivo para recusar tarefas antigas de webhook. Sem campo de ordenação, confira o estado atual para reconciliar.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. O comportamento em produção de “Trate eventos de webhook recebidos fora de ordem” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "tratar webhook fora de ordem",
+    "keyword1": "confiabilidade do receptor de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: comparar dados de ocorrência do evento, recusar versão antiga do arquivo, reconciliar exclusão sem versão e efetivar o estado aceito mais recente.",
+    "alt8": "Referência para tratar eventos de webhook fora de ordem: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "A ordem de chegada do webhook não garante a ordem do estado. Intervalos de repetição e reenvios manuais podem trazer dados antigos após um evento novo. A criação da linha de entrega registra a tentativa, não a mudança de negócio original.",
+    "body2": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧Quatro painéis: comparar dados de ocorrência do evento, recusar versão antiga do arquivo, reconciliar exclusão sem versão e efetivar o estado aceito mais recente. ⟦KEEPTOKENAE⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAF⟧.⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧",
+    "body4": "## Etapas",
+    "body6": "1. Verifique a assinatura, deduplique pelo ⟦KEEPTOKENG⟧ do evento no nível superior e interprete ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧ e ⟦KEEPTOKENK⟧. IDs de eventos são opacos. Não os ordene.\n2. Guarde ⟦KEEPTOKENL⟧ do nível superior como horário da ocorrência em segundos Unix, não como sequência de ordem total. Eventos diferentes podem ter o mesmo segundo. Reenviar mantém os dados antigos, mas cria outra linha de entrega.\n3. Para ⟦KEEPTOKENM⟧, use ⟦KEEPTOKENN⟧ como chave de estado e compare o valor inteiro de ⟦KEEPTOKENO⟧. Aplique uma versão maior, trate o mesmo ID de evento como duplicata e ignore uma versão menor que chegue após uma mais nova.\n4. Para ⟦KEEPTOKENP⟧, use ⟦KEEPTOKENQ⟧ como ocorrência do acesso e guarde todo ID distinto. Duas visualizações do mesmo link são eventos separados, mesmo com horários próximos.\n5. Para ⟦KEEPTOKENR⟧, os dados atuais trazem ⟦KEEPTOKENS⟧, ⟦KEEPTOKENT⟧ e ⟦KEEPTOKENU⟧, sem versão do recurso. Reconcilie o estado atual do dosya com uma leitura independente e autorizada da API antes de disparar uma exclusão posterior irreversível.\n6. Teste atrasando um evento de envio antigo, processando primeiro uma versão maior do arquivo e liberando depois a requisição antiga. Confirme que a versão salva não regride e ambas as tentativas recebem confirmações deliberadas.",
+    "body8": "O remetente não oferece contrato de ordenação entre eventos nem entre endpoints. Mantenha, para cada recurso, um estado que só avance se houver um campo confiável. Sem ele, reconcilie com o estado atual.",
+    "body10": "⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧Referência para tratar eventos de webhook fora de ordem: visão geral da API REST do dosya com links Get API Key e View SDKs. ⟦KEEPTOKENAN⟧Abrir captura de tela em tamanho original⟦KEEPTOKENAO⟧.⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧",
+    "body12": "## Resultado esperado",
+    "body14": "O receptor converge para a versão mais recente conhecida do arquivo, guarda acessos distintos a compartilhamentos e não deduz ordem de exclusão por IDs aleatórios nem horários de entrega. Tentativas atrasadas não fazem o estado posterior regredir.",
+    "body16": "**Dois eventos têm o mesmo ⟦KEEPTOKENV⟧.** Use o campo do recurso ou reconcilie o estado atual. A marca de data e hora do envelope tem precisão de um segundo.",
+    "body18": "**Não é possível reconciliar uma exclusão.** Isole o evento para revisão de uma pessoa responsável e responda conforme a política de repetição do receptor. Não adivinhe uma transição irreversível.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Verifique assinaturas de webhook](⟦KEEPTOKENAR⟧)\n- [Confira entregas](⟦KEEPTOKENAS⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "catalog": "Get API Key and View SDKs remain exact English screenshot controls.",
+      "term": "The screenshot shows the exact English Get API Key link. Preserve that displayed English label rather than claiming this screenshot is localized."
+    },
+    "body10": {
+      "catalog": "English reference screenshot labels retained.",
+      "term": "The screenshot shows the exact English Get API Key link. Preserve that displayed English label rather than claiming this screenshot is localized."
+    },
+    "body6": {
+      "term": "Move backward is state regression (não regride), not the file Mover command. New refers to a newer version/delivery row, not the Novo create menu."
+    },
+    "body8": {
+      "term": "Reconcilie com o estado atual is the inflected reconciliation verb for webhook state handling, not the desktop three-state sync comparison."
+    }
+  }
+}

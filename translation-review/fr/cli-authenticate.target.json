@@ -1,0 +1,224 @@
+[
+  {
+    "key": "title",
+    "context": "Titre du guide, en texte brut sans mise en forme.",
+    "max": 80,
+    "text": "Authentifier le CLI dosya en sécurité"
+  },
+  {
+    "key": "summary",
+    "context": "Résumé du guide, en texte brut sans mise en forme.",
+    "max": 192,
+    "text": "Effectuez la connexion en mode interactif, via stdin ou DOSYA_API_KEY. Vérifiez le compte, comprenez la priorité des identifiants et révoquez l’accès enregistré en toute sécurité."
+  },
+  {
+    "key": "verification",
+    "context": "Note interne de vérification. Conservez exactement les chemins, les noms des tests et les dates.",
+    "max": 1134,
+    "text": "Sources examinées le 14/10/2026. Formes de connexion, validation de clé, priorité des identifiants, stockage de configuration, droits du fichier, sortie du compte, déconnexion et révocation côté serveur vérifiés dans apps/cli/src/commands/auth.ts ; apps/cli/src/commands/whoami.ts ; apps/cli/src/config.ts ; apps/cli/src/output.ts ; apps/cli/tests/integration/auth.test.ts ; apps/cli/tests/integration/whoami.test.ts et apps/cli/README.md. Preuves du dépôt local uniquement, sans requête de production. Correction examinée localement le 22/10/2026 dans apps/cli/src/commands/auth.ts, apps/api/src/pages/api/me/api-keys/current.ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/kv-cache.ts et apps/api/src/lib/kv-defer.ts. Confirmation : l’autorévocation supprime la clé et demande l’invalidation différée des caches. Une authentification déjà en cache n’est pas coupée immédiatement partout. Aucune requête de production."
+  },
+  {
+    "key": "keyword0",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "connexion au CLI dosya"
+  },
+  {
+    "key": "keyword1",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "variable DOSYA_API_KEY"
+  },
+  {
+    "key": "keyword2",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "authentification CLI"
+  },
+  {
+    "key": "keyword3",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "commande dosya auth login"
+  },
+  {
+    "key": "keyword4",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "révoquer une clé API du CLI"
+  },
+  {
+    "key": "alt8",
+    "context": "Texte alternatif de la capture d’écran. Décrivez l’écran anglais en français sans laisser entendre que ses commandes sont traduites.",
+    "max": 163,
+    "text": "Choix d’authentification du CLI dosya : invite masquée, entrée standard ou secret d’environnement, suivis d’une vérification d’identité."
+  },
+  {
+    "key": "alt9",
+    "context": "Texte alternatif de la capture d’écran. Décrivez l’écran anglais en français sans laisser entendre que ses commandes sont traduites.",
+    "max": 150,
+    "text": "Liste Clés API de Profil dans dosya : identifiants nommés distincts, reconnaissables et révocables par installation CLI."
+  },
+  {
+    "key": "body0",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 433,
+    "text": "Le CLI dosya s’authentifie avec une clé API `dos_`. Utilisez l’invite masquée sur un terminal personnel, l’entrée standard par pipe pour un script de configuration ou `DOSYA_API_KEY` dans un environnement d’automatisation. Évitez un secret réutilisable juste après `--key` : l’historique du shell et la liste des processus peuvent l’exposer."
+  },
+  {
+    "key": "body2",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Créez une clé pour cette installation CLI"
+  },
+  {
+    "key": "body4",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Créer une clé API**\"]",
+    "max": 263,
+    "text": "Ouvrez [Profil → Clés API](https://app.dosya.dev/profile/api), sélectionnez **Créer une clé API** et nommez-la pour cette machine ou tâche automatisée. Choisissez les droits minimaux compatibles avec les commandes prévues :"
+  },
+  {
+    "key": "body6",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Importation uniquement**\",\"**Accès total**\"]",
+    "max": 328,
+    "text": "- **Read only** permet de lister et télécharger, mais pas d’importer, déplacer ou supprimer.\n- **Importation uniquement** ajoute des fichiers, sans lister ni télécharger les fichiers stockés.\n- **Accès total** permet de lire et modifier le contenu, selon les droits du rôle dans l’espace de travail."
+  },
+  {
+    "key": "body8",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Protocoles**\",\"**API REST**\"]",
+    "max": 340,
+    "text": "Sous **Protocoles**, incluez **API REST** : le CLI appelle des routes REST. Ajoutez une restriction à un espace de travail, des plages IP, horaires actifs, limites d’usage ou une expiration si cela convient. Gardez le jeton complet affiché une seule fois. Le tableau n’en montre ensuite qu’un préfixe."
+  },
+  {
+    "key": "body10",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Les textes alternatifs des images sont revus dans leurs entrées dédiées : [\"alt8\"]. Recopiez ici le balisage des images et leurs attributs alt à l’identique, même si une entrée dédiée est réécrite. Révisez le texte et les légendes qui entourent les images.",
+    "max": 1554,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-authenticate-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-authenticate-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-authenticate-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-authenticate-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-authenticate-workflow-map-2026-10-14.webp\" alt=\"Choix d’authentification du CLI dosya : invite masquée, entrée standard ou secret d’environnement, suivis d’une vérification d’identité.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Choisissez la source d’identifiant adaptée à l’environnement, vérifiez-la avec `dosya whoami` et gardez la possibilité de révocation via l’entrée de clé API nommée. <a class=\"workflow-map-full\" href=\"/screenshots/cli-authenticate-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-authenticate-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-authenticate-workflow-map-2026-10-14-dark.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Étapes"
+  },
+  {
+    "key": "body14",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 156,
+    "text": "Exécutez la commande interactive et collez la clé à l’apparition de l’invite masquée :\n\n```bash\ndosya auth login\ndosya whoami\n```"
+  },
+  {
+    "key": "body16",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 259,
+    "text": "La connexion réussie affiche `Authenticated as NAME (EMAIL)`. `dosya whoami` affiche ensuite nom de compte, adresse e-mail, identifiant utilisateur et nombre d’espaces de travail. `dosya whoami --json` émet l’objet du compte pour un script."
+  },
+  {
+    "key": "body18",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 507,
+    "text": "Le CLI stocke jeton et adresse API dans `~/.dosya/config.json`, ou `$XDG_CONFIG_HOME/dosya/config.json` si `XDG_CONFIG_HOME` est défini. Sur les systèmes de type Unix, le dossier est créé en mode `0700` et le fichier en `0600`. Ce fichier protégé contient la clé sous forme de texte en clair. Si les droits restaurés permettent sa lecture par le groupe ou d’autres utilisateurs, le CLI avertit et propose une commande `chmod 600` corrective."
+  },
+  {
+    "key": "body20",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Authentifiez un script sans exposer la clé dans argv"
+  },
+  {
+    "key": "body22",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 145,
+    "text": "Transmettez la clé via stdin par pipe :\n\n```bash\nprintf '%s\\n' \"$MY_KEY\" | dosya auth login --key -\ndosya whoami --json\n```"
+  },
+  {
+    "key": "body24",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 325,
+    "text": "Un pipe vide donne `No API key on stdin.` Une exécution non interactive sans `--key -` ni `DOSYA_API_KEY` donne `Cannot prompt for API key in non-interactive mode.` Toute valeur ne commençant pas par `dos_` est rejetée avant la requête réseau."
+  },
+  {
+    "key": "body26",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 218,
+    "text": "Pour la CI ou un conteneur temporaire, injectez la clé comme secret d’environnement sans l’écrire sur disque :\n\n```bash\nexport DOSYA_API_KEY=\"$MY_KEY\"\ndosya whoami --json\n```"
+  },
+  {
+    "key": "body28",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 331,
+    "text": "Priorité des identifiants : `--key`, puis `DOSYA_API_KEY`, puis configuration enregistrée. Pour l’adresse API : `DOSYA_API_BASE`, puis fichier de configuration, puis `https://api.dosya.dev`. Sachez quelle source prime avant d’analyser un compte ou un environnement inattendu."
+  },
+  {
+    "key": "body30",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Les textes alternatifs des images sont revus dans leurs entrées dédiées : [\"alt9\"]. Recopiez ici le balisage des images et leurs attributs alt à l’identique, même si une entrée dédiée est réécrite. Révisez le texte et les légendes qui entourent les images.",
+    "max": 739,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-listed-2026-10-10.webp\"><img src=\"/screenshots/api-key-listed-2026-10-10.webp\" alt=\"Liste Clés API de Profil dans dosya : identifiants nommés distincts, reconnaissables et révocables par installation CLI.\" width=\"1160\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Nommez chaque identifiant CLI selon sa machine ou sa tâche pour révoquer la bonne clé sans toucher aux intégrations sans rapport. <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body32",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Corrigez les erreurs d’authentification courantes"
+  },
+  {
+    "key": "body34",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 1046,
+    "text": "| Sortie CLI | Action |\n| --- | --- |\n| `Authentication failed: invalid API key.` | Copiez le jeton complet affiché une seule fois ou créez-en un autre si l’original n’est plus disponible. |\n| `Not authenticated. Run: dosya auth login` | Fournissez `DOSYA_API_KEY` ou effectuez une connexion enregistrée. |\n| `Authentication failed. Run 'dosya auth login' to re-authenticate.` | Le serveur a renvoyé 401. Vérifiez expiration ou révocation, puis remplacez l’identifiant. |\n| `Permission denied. You don't have access to this resource (403).` | La clé est active, mais sa portée, son protocole, ses conditions d’origine, sa restriction à un espace de travail ou le rôle actuel refuse l’opération. |\n| La clé fonctionne en local, pas en CI | Comparez la clé injectée, `DOSYA_API_BASE`, les IP source autorisées, le fuseau des horaires actifs et l’adhésion à l’espace choisi. |"
+  },
+  {
+    "key": "body36",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 297,
+    "text": "Code de sortie **3** : erreur d’authentification ; **5** : refus d’un identifiant actif ; **4** : erreur réseau ; **2** : usage CLI invalide. Une automatisation ne doit pas répondre au code 5 par des reconnexions répétées."
+  },
+  {
+    "key": "body38",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Déconnectez-vous ou révoquez la clé"
+  },
+  {
+    "key": "body40",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 206,
+    "text": "`dosya auth logout` ne retire que le fichier de configuration local. La clé API fonctionne ailleurs jusqu’à son expiration ou sa révocation :\n\n```bash\ndosya auth logout\n```"
+  },
+  {
+    "key": "body42",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 150,
+    "text": "Pour détruire la clé enregistrée sur le serveur, puis effacer le fichier local, exécutez :\n\n```bash\ndosya auth logout --revoke\n```"
+  },
+  {
+    "key": "body44",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Profil → Clés API**\"]",
+    "max": 663,
+    "text": "La révocation côté serveur est irréversible. Elle supprime la clé et demande l’invalidation du cache. L’authentification en cache peut rester acceptée jusqu’à son effacement ou expiration. Arrêtez les anciens clients et vérifiez le refus avant de considérer l’accès fermé. Si la révocation échoue, le CLI garde l’identifiant local pour réessayer. Un 401 indique une clé déjà invalide, que le CLI efface sans risque. La déconnexion ne gère pas `DOSYA_API_KEY` fourni uniquement par l’environnement. Révoquez cet identifiant dans **Profil → Clés API**."
+  },
+  {
+    "key": "body46",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Résultat attendu"
+  },
+  {
+    "key": "body48",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 323,
+    "text": "`dosya whoami` identifie le compte voulu sans afficher la clé. Source d’identifiant et adresse API sont connues. Le fichier enregistré, s’il est utilisé, n’est lisible que par son propriétaire. La clé peut être révoquée séparément à l’abandon de cette installation CLI."
+  },
+  {
+    "key": "body50",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Guides connexes"
+  },
+  {
+    "key": "body52",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 225,
+    "text": "- [Installer le CLI dosya](/developers/cli-install)\n- [Choisir l’espace de travail par défaut du CLI](/developers/cli-workspace)\n- [Choisir les droits d’une clé API](/developers/api-key-scopes)\n"
+  }
+]

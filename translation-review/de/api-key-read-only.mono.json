@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "Einen nur lesenden dosya-API-Schlüssel erstellen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Erstellen Sie einen nur lesenden API-Schlüssel für Listen und Downloads. Begrenzen Sie den Zugriff und prüfen Sie, dass die Berechtigung das Erstellen eines Ordners verweigert.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/middleware.ts, apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/kv-cache.ts, apps/api/src/lib/kv-defer.ts quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Schlüssel nur lesen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "API-Schlüsselaktionen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Nur lesbar wählen, den REST-API-Schlüssel auf einen Workspace begrenzen, GET files erfolgreich ausführen und bei POST folders die Berechtigungsablehnung 403 erhalten.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu nur lesenden API-Schlüsseln: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Die Berechtigung **Nur lesbar** erlaubt das Auflisten und Herunterladen, aber keine Uploads oder Änderungen an gespeicherten Daten. Verwenden Sie sie für Berichte, lesende Sicherungen oder Bestandsabfragen.",
+    "changed": true,
+    "why": "Die Umformulierung macht die Berechtigung zum klaren Satzsubjekt."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Nur lesbar wählen, den REST-API-Schlüssel auf einen Workspace begrenzen, GET files erfolgreich ausführen und bei POST folders die Berechtigungsablehnung 403 erhalten.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Nur lesbar wählen, den REST-API-Schlüssel auf einen Workspace begrenzen, GET files erfolgreich ausführen und bei POST folders die Berechtigungsablehnung 403 erhalten. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Passenden Zugriffsbereich einrichten",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Die Berechtigungskarte sagt **Auflisten und herunterladen. Hochladen, Verschieben und Löschen sind nicht möglich.** Wählen Sie für REST **REST API** und binden Sie bei Bedarf einen Workspace. Setzen Sie keinen Ordneranker: Solche Zugangsdaten funktionieren nur über WebDAV oder S3.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Die aktuelle Rolle braucht weiterhin `access_files`. Verborgene oder gesperrte Ressourcen unterliegen ihren normalen Zugriffsschranken.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Öffnen Sie **Profil → API-Schlüssel** und **API-Schlüssel erstellen**. Benennen Sie den Berichts- oder Downloadclient eindeutig.\n2. Wählen Sie unter **Mögliche Aktionen** den Wert **Nur lesbar**, dann **Einschränkungen und Gültigkeit**.\n3. Erlauben Sie **REST API**. Binden Sie möglichst den gewünschten Workspace und setzen Sie passende Herkunfts-, Nutzungs- oder Gültigkeitsregeln.\n4. Wählen Sie **Schlüssel erstellen**. Kopieren Sie das Geheimnis einmal und speichern Sie es im Zugangsdatenmechanismus des Clients.\n5. Prüfen Sie die erlaubte Seite mit `GET /api/files?workspace_id=wks_…`. Die Antwort muss die erwartete Liste enthalten.\n6. Prüfen Sie die verbotene Seite mit einem entbehrlichen `POST /api/folders`. Verlangen Sie eine Berechtigungsablehnung 403 und prüfen Sie, dass kein Ordner entstand.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Berechtigungsgrenze",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "REST stuft GET, HEAD und OPTIONS als Lesen ein. Dokumentierte POST-Routen für Sammeldownloads zählen als Lesen, weil sie bestehende Bytes liefern. Uploadendpunkte und `POST /api/folders` erfordern Schreiben. Umbenennen, Verschieben, Freigeben und Löschen brauchen im Allgemeinen Vollzugriff.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Die verweigerte Ordneranfrage meldet `This credential's scope is 'read' and cannot perform POST /api/folders`. Andere 403 können vom Protokoll, einer Bindung, Rolle oder Sperre kommen. Prüfen Sie diese getrennt.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Widerrufen löscht die Zeile endgültig und plant die Cache-Invalidierung für REST und S3. Gespeicherte Authentifizierung kann noch bis zu fünf Minuten gelten. Stoppen Sie den Client und prüfen Sie die Ablehnung des alten Geheimnisses, bevor Sie Zugriff als beendet ansehen. Behalten Sie Produktionszugangsdaten erst nach erfolgreichem Listen-/Downloadtest und verweigerter Änderung.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Die Zugangsdaten liefern erlaubte Metadaten oder Downloads. Der harmlose Erstellungstest wird vor Datenänderungen abgelehnt. Die Workspace-Grenze bleibt bestehen.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu nur lesenden API-Schlüsseln: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu nur lesenden API-Schlüsseln: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [Einen API-Schlüssel erstellen](/developers/api-key)\n- [API-Schlüsselrechte wählen](/developers/api-key-scopes)\n",
+    "changed": false,
+    "why": ""
+  }
+}

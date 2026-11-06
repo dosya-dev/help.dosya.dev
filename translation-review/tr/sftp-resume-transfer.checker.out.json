@@ -1,0 +1,93 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Kesilen SFTP aktarımını sürdürün",
+    "summary": "Değişmemiş SFTP indirmesini bayt konumundan sürdürün. Başlangıç baytlarının kaybıyla bozulmayı önlemek için yüklemeyi sıfırdan başlatıp tüm baytları doğrulayın.",
+    "keyword0": "SFTP aktarımını sürdürme",
+    "keyword1": "SFTP istemci işlemleri",
+    "keyword2": "dosya.dev yardımı",
+    "keyword3": "bulut depolama entegrasyonu",
+    "alt7": "Kesilen SFTP kararı: İndirmeyi yüklemeden ayırın, indirme başlangıcının değişmediğini doğrulayın. Yerel kısmı reget ile sürdürüp tam baytları karşılaştırın.",
+    "body0": "**İndirmeyi yalnızca kısmi yerel dosyanız güncel uzak dosyanın değişmemiş başlangıcıysa sürdürün. Kesilen yüklemeyi sıfır bayttan başlatın.** SFTP sunucusu bayt konumundan okumayı destekler. Ama her OPEN’da yazma tanıtıcısı boş arabellekle başlar. İstemcinin yükleme Resume seçeneği mevcut başlangıç baytlarını güvenle yeniden oluşturamaz.",
+    "body2": "İstemciniz hem ⟦BN⟧ hem ⟦BO⟧ sunsa da bu ayrım önemlidir. Genel SFTP istemci yeteneği, bağlandığınız depolama sunucusunun desteklediğini kanıtlamaz.",
+    "body4": "⟦AY⟧⟦AZ⟧⟦BA⟧⟦BB⟧⟦BC⟧⟦BD⟧⟦BE⟧⟦BF⟧İndirmeyi sürdürmek değişmemiş kaynak baytları gerektirir. Yükleme kurtarma, tam özgünü sıfır konumundan gönderir. ⟦BG⟧Tam boy ekran görüntüsünü aç⟦BH⟧.⟦BI⟧⟦BJ⟧",
+    "body6": "## Sürdürüp sürdürmeyeceğinize karar verin",
+    "body8": "| Kesilen yön | Güvenli kurtarma |\n| --- | --- |\n| dosya.dev’den bilgisayara indirme | Yalnızca uzak dosya ve yerel başlangıç değişmediyse OpenSSH ⟦AK⟧ gibi konumdan okuyabilen istemci kullanın. |\n| Bilgisayardan dosya.dev’e yükleme | Resume/Append kapatıp tüm özgünü, tercihen benzersiz test/kurtarma adıyla yeniden gönderin. |\n| Yön veya kısmi dosya kimliği belirsiz | Yerel kısmın kopyasını tutup farklı yola temiz aktarım başlatın. |",
+    "body10": "Sürdürülen indirmede istemci genellikle kısmi yerel dosyanın uzunluğundan okumaya başlar. Sunucu bayt konumlu READ isteklerini kabul eder; konum uzak boyuta ulaşınca EOF döndürür. Yerel baytlarınızı uzak başlangıçla karşılaştırmaz; kopan oturumlar arasında kilitli anlık görüntü sağlamaz. Aynı ad veya boyut, içeriğin değişmediğini tek başına kanıtlamaz.",
+    "body12": "## Adımlar: değişmemiş indirmeyi OpenSSH ile sürdürün",
+    "body14": "1. Kesilen dosyayı mevcut yerel yolunda tutun. Hangi çalışma alanı, uzak klasör ve dosyadan geldiğini doğrulayın. Başka dosyayı bu kısım gibi göstermek için yeniden adlandırmayın.\n2. E-posta/API anahtarınız ve güvenilir SSH sunucu anahtarıyla yeniden bağlanın:\n⟦AI⟧",
+    "body16": "3. İstemde aynı uzak çalışma alanı/klasöre girin. ⟦AL⟧ bilgisini ilk aktarımla karşılaştırın. Daha küçük kaynak, değişmiş sürüm veya farklı dosya temiz indirme gerektirir. Başka üye veya entegrasyon değiştirmiş olabilirse bunun yerine yeni yerel yola ⟦AM⟧ kullanın.\n4. Değişmemiş kaynak ve gerçek kısmi dosyası için şunu çalıştırın:\n⟦AJ⟧",
+    "body18": "İki dosya adını gerçek yollarınızla değiştirin. OpenSSH [sftp kılavuzu](⟦BK⟧), ⟦AN⟧ işlemini sürdürülen indirme olarak belgeler; mevcut içerik değiştiyse sonucun bozulabileceğini belirtir. Kurulu istemcinizin kılavuzundan bu komut desteğini kontrol edin. Yüklemeyi sürdüren ⟦AO⟧ kullanmayın.\n5. Tamamlanınca son bayt sayısını ve tam SHA-256 özetini güvenilir özgün veya bağımsız indirilmiş başvuruyla karşılaştırın. Sürdürülen indirme, başlangıcı uyumsuz olsa da beklenen boyuta ulaşabilir.",
+    "body22": "## Beklenen sonuç",
+    "body24": "Sürdürülen indirme özgünün tam bayt sayısına ve SHA-256 özetine sahiptir. Sıfırdan yükleme, sunucudaki önceki kısmi veriye dayanmadan son kapatma başarılı olunca tam bulut dosyası olarak görünür.",
+    "body26": "## Zararsız indirme sürdürme testi",
+    "body28": "Özgün baytları zaten yerelde bulunan, yeni adlı ve eşzamanlı düzenlenmeyen geçici uzak örnek kullanın. Hassas veya yerine konamaz dosyalardan kaçının. ⟦AR⟧ yoluna indirin. Bazı baytlar geldikten sonra istemciyi kesin; yerel kısmı yerinde bırakın. Aynı kaynağa yeniden bağlanıp ⟦AS⟧ ile tam o kısmi yola sürdürün.",
+    "body30": "Uzak/kaynak boyutunu, son yerel boyutu ve SHA-256’yı özgününüzle karşılaştırın. İstemci kısmi dosyayı sildiyse veya kesilmeden bitirdiyse sürdürülecek kısım yoktur. Yalnızca yeterince büyük zararsız örnekle yineleyin. Bu test istemcinin indirme yolunu doğrular; üretimde yükleme sürdürme iddiası oluşturmaz. Kılavuz yazılırken canlı protokol testi yapılmadı.",
+    "body32": "## Kesilen yüklemeyi kurtarın",
+    "body34": "Ağ geçidi, bağlantı başına yazma parçalarını toplar; dosya.dev’e kaydetmeyi ⟦BP⟧ aşamasında başlatır. Öncesinde bu parçaları kalıcı uzak kısım olarak sunmaz. Bu yüzden CLOSE öncesi bağlantı kaybında sürdürülecek kayıtlı başlangıç yoktur. CLOSE sırasında veya sonrasında koparsa arka uç zaten kaydetmiş olabilir. Yükleme başarısız demeden ⟦BQ⟧, boyut ve indirilen baytları inceleyin.",
+    "body36": "Ad zaten var olsa da her yeni yazma OPEN’ı boş parçalardan başlar. Append, truncate ve exclusive-create bayrakları bu uygulamada önceki baytları veya çakışma korumasını garanti etmez. Küçük yüklemede gönderilmemiş boşluklar birleştirmede sıfır baytla dolabilir; büyük çok parçalı birleştirme kesintili boşlukları reddeder. Bu yüzden yalnızca kalan konumdan yükleme hata verebilir veya mevcut dosyayı bozuk içerikle değiştirebilir. ⟦BR⟧, **Append**, ⟦AT⟧, ⟦AU⟧ ve otomatik yükleme sürdürme modunu kullanmayın.",
+    "body38": "Kurtarmak için tam yerel özgününüzü koruyun. Yeni hedef adı seçip yeniden bağlanın. Sıfır konumundan tüm dosyayı gönderen olağan ⟦AV⟧ kullanın. Kapatma sonucunu bekleyin; tamamlanan bulut kopyasını başka yerel yola indirip tüm baytlarını/özetini karşılaştırın. Mevcut hedefi yalnızca doğrulama sonrası düzenleyin veya bilerek değiştirin.",
+    "body40": "Aynı bulut adı zaten varsa olağan tam yükleme dosya.dev’in değiştirme/sürüm yolunu kullanır. Eski sürümler saklamayla sınırlıdır. Varsayılan sayı 10’dur; ücretsiz sahibin eski sürümleri yedi günlük temizlemeye tabidir. Üzerine yazma süresiz yedek garantisi değildir. İstemcinin ⟦AW⟧/⟦AX⟧ işlemleri izin varsa bulut içeriğini çöp kutusuna taşır ve ilgili paylaşım bağlantılarını geçersiz kılar. Sürdürmeyi kolaylaştırmak için sağlam uzak özgünü kaldırmayın. Kalıcı temizleme saklanan içeriği geri alınamaz biçimde kaybettirir.",
+    "body42": "## Sınırlar, süreler ve hatalar",
+    "body44": "Dağıtılan SFTP ağ geçidi en fazla **352 MiB** yüklemeye izin verir. Kalan depolama alanı, çalışma alanı boyut/tür ilkesi veya açık anahtar/rol sınırları daha dar olabilir. Yalnızca son kısmı yüklemek sınırı aşmaz; en yüksek yazma konumu boyut denetimine katılır. Olağan indirmeler konumdan okur; 64 MiB ve üzerinde tüm dosyayı tek seferde okumak yerine sınırlı aralık getirir. Sürdürme, yerel istemciye yeniden aktarılan baytları azaltabilir. Ancak her yeni veya yenilenen indirme izni tam kaynak boyutuyla hesaplanır. İndirmeyi yeniden açmak yeni izin ister; süresi dolan aralıklı indirme URL’sini yenilemek bir tane daha isteyebilir. Bu nedenle dışarı veri aktarımı kotasından yalnızca son kısmın düşüleceği garanti edilmez.",
+    "body46": "Son kapatmada bekleme olağandır; bulut depolamasına aktarım bu aşamada başlar. Bu, Resume bekleyen kalıcı SFTP kısmı değildir. Başarıyı veya açık hatayı bekleyip hedefi inceleyin. Tamamlanma süresi garantisi yoktur.",
+    "body48": "| Hata veya şüpheli sonuç | Sonraki işlem |\n| --- | --- |\n| ⟦LITERALB⟧ / ⟦LITERALC⟧ | Uzak çalışma alanı ve yolu kontrol edin. Kaynak taşınmış veya kaldırılmış mı belirleyin. |\n| ⟦LITERALD⟧ veya ⟦LITERALE⟧ | Yeni indirme tanıtıcısıyla yeniden bağlanın. Kopmuş tanıtıcı yeniden kullanılamaz. |\n| ⟦LITERALF⟧ | Tam dosyayı uygun alternatif yükleyiciyle gönderin. Konumdan yinelemek sınırı artırmaz. |\n| ⟦LITERALG⟧ | Yüklemeyi sıfırdan başlatın. İstemci eksik aralık bıraktı. |\n| ⟦LITERALH⟧ | API durumu/ilke ayrıntısını ve Dosyalar’ı inceleyin. İlerleme yüzdesi kaydetme onayı değildir. |\n| Boyut doğru, özet farklı | Şüpheli kopyayı koruyun. Doğrulanmış kaynaktan yeni yola tam indirme yapın. |",
+    "body50": "İlgili SFTP giriş veya rol önbelleği, anahtar/rol kararını en fazla 60 saniye tutabilir. API yetkilendirmesinin ayrı önbellekleri vardır; bu aralık toplam geçersiz kılma garantisi değildir. Geçersiz kılma tamamlanınca değişen sınırı doğrulayın. Yükleme kapanırken izinler yeniden kontrol edilir; erişimi kaldırılmış hedef baytlar alındıktan sonra bile son kaydetmeyi reddedebilir. Yeniden başlamadan erişim veya sıklık sorununu çözün. Klasör kökü ve izinli IP kısıtı olmayan özel SFTP anahtarı kullanın.",
+    "body52": "## İlgili kılavuzlar",
+    "body54": "- [SFTP bağlantısı, güven ve erişim bilgileri](⟦BL⟧)\n- [Dosya sürümleri ve kurtarma](⟦BM⟧)\n",
+    "verification": "2026-10-14 tarihinde şu kaynaklarla incelendi: ⟦A⟧; ⟦B⟧; ⟦C⟧; ⟦D⟧; ⟦E⟧; ⟦F⟧; ⟦G⟧; ⟦H⟧; ⟦I⟧; ⟦J⟧; ⟦K⟧; ⟦L⟧; ⟦M⟧; ⟦N⟧; ⟦O⟧; ⟦P⟧; ⟦Q⟧; ⟦R⟧; ⟦S⟧; ⟦T⟧; ⟦U⟧; ⟦V⟧; ⟦W⟧; ⟦X⟧; ⟦Y⟧; ⟦Z⟧; ⟦AA⟧; ⟦AB⟧. İzin verilirken tam kaynak boyutunun dışarı aktarım hesabına yazılması, ⟦AC⟧ içindeki getFileDownloadUrl/openRangeReader ile incelendi. Konumdan indirme READ’den; yüklemeyi sürdürme desteğinin yokluğu boş yazma OPEN’ı ve CLOSE birleştirmesinden çıkarıldı. Süreç haritası yanıltıcı eski şemayı değiştirir. Canlı üretim aktarımı denenmedi. Resmî başvurular: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Dar kapsamlı kaynak düzeltmesi, 2026-10-23 tarihinde ⟦AD⟧, ⟦AE⟧, ⟦AF⟧, ⟦AG⟧ ve ⟦AH⟧ üzerinden kontrol edildi. SFTP önbellek süreleri ayrı API yetkilendirme önbelleğinin yayılmasından ayrıldı; uygulanabildiği yerde ayarlanabilir liste gecikmesi ve sürüm değiştirme açıklandı. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Canlı işlem yapılmadı. Komut anlamıyla ilgili dar kapsamlı düzeltme, 2026-10-23 tarihinde yerel geçici dosyalarla kontrol edildi: shasum -a 256, farklı girdiler için farklı özetler yazdırdı ve eşitliği karşılaştırmadan exit0 döndürdü. macOS ve PowerShell yönergeleri artık bildirilen özetlerin açıkça karşılaştırılmasını gerektirir. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Üretim aktarımı yapılmadı.",
+    "body20": "macOS’ta ⟦AP⟧ çalıştırıp iki özeti yazdırın. İki onaltılık değeri kendiniz karşılaştırın; komut eşitliği otomatik denetlemez. Windows PowerShell’de her yerel kopya için ⟦AQ⟧ kullanıp bildirilen özet değerlerini karşılaştırın. Eşleşen SHA-256 değerleri tüm baytların eşleştiğini doğrular; dosya adlarını karşılaştırmak doğrulamaz."
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Decision map is karar in this explanatory alt, preserving all workflow steps."
+    },
+    "body0": {
+      "term": "Remote means uzak file/path, not cloud-service setting; file identity means kısmi dosya kimliği, not profile information."
+    },
+    "body2": {
+      "third-party-controls": "Resume/Overwrite are external SFTP-client actions, absent from dosya UI for these operations; preserve source labels.",
+      "term": "Storage server is depolama sunucusu, not storage capacity label."
+    },
+    "body8": {
+      "term": "Remote means uzak file/path, not cloud-service setting; file identity means kısmi dosya kimliği, not profile information."
+    },
+    "body10": {
+      "term": "Remote means uzak file/path, not cloud-service setting; file identity means kısmi dosya kimliği, not profile information."
+    },
+    "body14": {
+      "term": "Email/API-key credentials are specific e-posta/API anahtarı, remote folder is uzak klasör."
+    },
+    "body16": {
+      "term": "Remote means uzak file/path, not cloud-service setting; file identity means kısmi dosya kimliği, not profile information."
+    },
+    "body28": {
+      "term": "Leave in place is yerinde bırakmak, not workspace departure or billing seat."
+    },
+    "body30": {
+      "term": "Remote means uzak file/path, not cloud-service setting; file identity means kısmi dosya kimliği, not profile information."
+    },
+    "body34": {
+      "protocol-opcode": "CLOSE is a raw SFTP opcode, not the localized Kapat button.",
+      "term": "Remote means uzak file/path, not cloud-service setting; file identity means kısmi dosya kimliği, not profile information."
+    },
+    "body36": {
+      "third-party-controls": "Resume/Append and protocol write flags retained exact source; these unsafe external-client modes are explicitly prohibited."
+    },
+    "body44": {
+      "term": "Expired URL uses correctly inflected süresi dolan."
+    },
+    "body48": {
+      "raw-diagnostics": "Exact SFTP error strings retained, not translated dosya UI.",
+      "term": "Protocol diagnostics remain exact English; remote is uzak and commit receipt is kaydetme onayı, not payment makbuz."
+    },
+    "verification": {
+      "term": "Scope means full-article review coverage, not permission scope. Exact shasum invocation and exit0 diagnostic preserved from new verification."
+    },
+    "body40": {
+      "term": "Delete verb is inflected siler in cloud-trash path, not a changed Sil button label."
+    }
+  },
+  "generator": "native-agent"
+}

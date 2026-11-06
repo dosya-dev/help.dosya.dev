@@ -1,0 +1,187 @@
+{
+  "title": {
+    "text": "Einen MCP-Client mit dosya verbinden",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Verbinden Sie einen MCP-Client per OAuth mit einem dosya-Workspace und prüfen Sie seine Leseaktionen, Berechtigungen, Limits, Tokenlaufzeiten und die Möglichkeit, die Verbindung zu trennen.",
+    "changed": true,
+    "why": "Die ursprüngliche Kurzform ab „Mit Berechtigungen“ ist ein Satzfragment; die Überarbeitung bindet die Themen vollständig an den Satz an."
+  },
+  "verification": {
+    "text": "Am 2026-10-14 quellengeprüft. Kein Produktionskonto verwendet und keinen nativen Client installiert. Produktaussagen anhand von src/pages/integration/mcp.astro; apps/mcp/src/index.ts; apps/mcp/src/server.ts; apps/mcp/src/tools/index.ts; apps/mcp/src/tools/simple-tools.ts; apps/mcp/src/tools/list-folder.ts; apps/mcp/src/tools/paging.ts; apps/mcp/src/tools/listing-tools.unit.test.ts; apps/mcp/src/tools/read-file.ts; apps/mcp/src/tools/result.ts; apps/mcp/src/cache.ts; apps/api/src/mcp-gateway.ts; apps/api/src/mcp-principal.ts; apps/api/src/lib/oauth/server.ts; apps/api/src/lib/oauth/consent.ts; apps/api/src/lib/oauth/token-cache.ts; apps/api/src/lib/oauth/connections.ts; apps/api/src/lib/plans.ts; apps/web/src/pages/connect/ai.tsx; apps/web/src/pages/profile/ai-apps.tsx; apps/mcp/src/tools/research.ts; apps/mcp/src/tools/index.unit.test.ts; apps/mcp/src/cache.unit.test.ts; apps/api/src/mcp-principal.unit.test.ts; apps/api/src/mcp-gateway.meter.unit.test.ts; apps/api/src/lib/oauth/token-cache.unit.test.ts; apps/api/src/lib/download-ttl.ts geprüft. Externes Clientverfahren anhand von https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization und https://modelcontextprotocol.io/specification/2025-06-18/basic/transports geprüft. Helle und dunkle Prozessdiagramme zeigen dokumentierte Bedienelemente und Ergebnisse, keine aufgenommenen Oberflächen.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "MCP-Client mit Cloud-Speicher verbinden",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Streamable-HTTP-Verbindung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya MCP OAuth",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "list_workspaces prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "Verbundene KI-Apps",
+    "changed": false,
+    "why": ""
+  },
+  "keyword5": {
+    "text": "MCP nur lesende Werkzeuge",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "dosya-MCP-OAuth: entfernten HTTPS-Server eintragen, Callback prüfen, einen Workspace freigeben und list_workspaces ohne Dateilesung testen.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Verbinden Sie den entfernten **Model Context Protocol (MCP)**-Client Ihrer KI-App mit **https://mcp.dosya.dev/mcp**. dosya nutzt **Streamable HTTP mit OAuth-Autorisierung**. Die Verbindung nutzt keinen API-Schlüssel. Der Konnektor kann erlaubte Dateien finden und lesen sowie Download-Links liefern. Hochladen, Ändern, Freigeben und Löschen sind nicht möglich.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## Clientunterstützung und Zugriff prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "Ihr Client muss Streamable HTTP über HTTPS, OAuth-Erkennung, Autorisierungscode mit PKCE und dynamische Clientregistrierung unterstützen. Nur lokale Befehle/stdio-Server oder feste API-Schlüssel-Header reichen nicht aus. Client-Tarif und Admins können entfernte Konnektoren begrenzen. Prüfen Sie die aktuellen offiziellen Anleitungen Ihrer App. dosya erkennt Claude- und ChatGPT-Callback-Domains. Das bestätigt weder jede Clientversion noch die Identität eines Clients allein anhand seines selbst gewählten Namens.",
+    "changed": true,
+    "why": "Die neue Satzstellung liest sich natürlicher und behält die geforderten Transport- und OAuth-Funktionen bei."
+  },
+  "body6": {
+    "text": "Verwenden Sie ein dosya-Konto mit Mitgliedschaft im gewünschten Workspace. Ende-zu-Ende-verschlüsselte **Bereiche** und **Vault** werden nicht verbunden. Jede Freigabe ist an einen Workspace gebunden. Bei jedem Werkzeugaufruf gelten weiterhin Mitgliedschaft, Ordnerbeschränkung, verborgene oder gesperrte Inhalte und Rolle. Eine KI-Verbindung kann keine Datei anzeigen, die Ihr Konto nicht lesen darf.",
+    "changed": true,
+    "why": "„Weiterhin“ und „anzeigen“ sind in diesem Hilfetext natürlicher als „weiter“ und „zeigen“."
+  },
+  "body8": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mcp-connect-process-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-connect-process-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-connect-process-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mcp-connect-process-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mcp-connect-process-2026-10-14.webp\" alt=\"dosya-MCP-OAuth: entfernten HTTPS-Server eintragen, Callback prüfen, einen Workspace freigeben und list_workspaces ohne Dateilesung testen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>OAuth legt den Workspace bei Zustimmung fest. list_workspaces prüft die Freigabe ohne API-Schlüssel und ohne Dateiänderung. <a class=\"workflow-map-full\" href=\"/screenshots/mcp-connect-process-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-connect-process-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-connect-process-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte: entfernten Server autorisieren",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Geben Sie der Verbindung in der Server-/Konnektoreinrichtung des Clients einen erkennbaren Namen. Tragen Sie die vollständige URL `https://mcp.dosya.dev/mcp` ein. Wählen Sie, falls angeboten, HTTP/Streamable HTTP. Richten Sie keinen Shellbefehl ein und ersetzen Sie `/mcp` nicht durch `/sse`.\n2. Starten Sie Verbinden/Autorisieren im Client. Er erkennt die geschützte Ressource beim MCP-Host und den Autorisierungsserver unter `https://api.dosya.dev`. Registrierung, Tokenaustausch und Erneuerung übernimmt der Client. Fügen Sie weder `dos_…`-API-Schlüssel noch Mobile-Token oder Ihr Kontopasswort in ein Bearer-Header-Feld ein.\n3. Prüfen Sie auf der Browser-Zustimmungsseite von dosya Konto und Callback-Ziel. Bekannte gehostete Clients zeigen **Verifiziert: …**, lokale oder unbekannte Ziele **Nicht verifiziert · sendet an …**. Lokale Loopback-Clients sind nicht automatisch verifiziert. Stimmen Sie nur zu, wenn Sie die App gerade selbst gestartet haben. Der registrierte Name ist eine Eigenangabe.\n4. Wählen Sie unter **Für die App lesbarer Workspace** das gewünschte Ziel. **Dateien und Ordner lesen** (`files.read`) ist Pflicht. **Tarif und Speichernutzung ansehen** (`account.read`) ist bei Anfrage optional. Lassen Sie es abgewählt, wenn der Client keine Kontonutzung braucht. Ausgeschlossen sind Ändern, Freigeben, Löschen sowie andere Workspaces und Vault.\n5. Wählen Sie **Zulassen**, bei bekannten Clients **Claude/ChatGPT zulassen**. Kehren Sie zum Ausgangsclient zurück und lassen Sie ihn abschließen. **Ablehnen** verwirft die Freigabe. Zustimmungstransaktionen enden nach **10 Minuten**. Starten Sie eine alte Anfrage im Client neu.",
+    "changed": true,
+    "why": "„Auf der Browser-Zustimmungsseite von dosya“ vermeidet ein unidiomatisches Genitiv-s; die übrigen Schritte bleiben unverändert."
+  },
+  "body14": {
+    "text": "Dies sind Verbindungswerte, kein allgemeingültiges JSON-Schema für jeden Client:\n\n```text\nServer URL: https://mcp.dosya.dev/mcp\nTransport: Streamable HTTP\nAuthorization: OAuth through the browser\nRequired scope: files.read\nOptional scope: account.read\nWorkspace: selected on the Dosya consent page\n```",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Ergebnis mit einem Leseaufruf prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Lassen Sie den Client **list_workspaces** mit dem leeren Argumentobjekt `{}` aufrufen und Workspace-ID samt Namen anzeigen. `structuredContent.workspaces` darf nur den autorisierten Workspace nennen. Damit prüfen Sie die Verbindung, ohne Dateiinhalte auszulesen. Ist der Workspace falsch, trennen und autorisieren Sie erneut. Eine andere Workspace-ID als Argument erweitert die Freigabe nicht.",
+    "changed": true,
+    "why": "„Dateiinhalte auszulesen“ und „anzeigen“ sind idiomatischere Verben für diese Anweisungen."
+  },
+  "body20": {
+    "text": "Rufen Sie danach bei Bedarf **list_folder** mit `{\"page\":1,\"per_page\":5}` auf. Ohne Ordner beginnt die Liste am zugänglichen Stammordner, bei beschränkter Mitgliedschaft am erlaubten Anker. Vergleichen Sie die Namen mit der Dateiansicht von dosya. Standard sind **25 Einträge**, erlaubt sind **1–100** je Seite. Lassen Sie das Modell keine vertraulichen Inhalte lesen, nur um die Anmeldung zu prüfen.",
+    "changed": true,
+    "why": "Die Satzstellung mit „der Dateiansicht von dosya“ und das ergänzte Verb machen die Passage natürlicher."
+  },
+  "body22": {
+    "text": "## Welche Daten der Client erhalten kann",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "| Werkzeug | Ergebnis oder Fähigkeit |\n| --- | --- |\n| `list_workspaces` | Kennungen und Namen autorisierter Workspaces. |\n| `list_folder`, `search_files` | Erlaubte Ordner- und Dateieinträge mit Seiten. Suche nach Name/Anfrage, kein uneingeschränktes Durchsuchen aller Konten. |\n| `get_file_info` | Name, Bytegröße, Typ, aktuelle Version, Ordner/Workspace und Web-URL ohne Inhaltslesung. |\n| `read_file` | Text oder Bildbeschreibung mit Quellen-/Versionsdaten und bei Kürzung einer Seitenmarke. |\n| `get_download_link` | URL für **300 Sekunden** samt `expires_in_seconds` zum Originaldownload. Alle mit dieser URL können sie bis Fristende nutzen. |\n| `get_account_info` | Kontotarif und Speichernutzung, nur mit optionalem account.read. |\n| `search`, `fetch` | Recherchekompatible Namenssuche und Dokumenttext mit Quellenlinks. |",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "Es gibt **9 Werkzeuge**, keines zum Schreiben, Hochladen oder Löschen. Download-Link-Ausgabe und Textkonvertierung erzeugen trotzdem Zugriffs-/Nutzungsaktivität. Gespeicherte Dateien bleiben unverändert. Freigegebener lesbarer Inhalt kann gemäß den Einstellungen der KI-App in deren Chat oder Verlauf gelangen. Späteres Trennen holt empfangene Bytes oder Gesprächsprotokolle nicht zurück. Halten Sie signierte Download-URLs aus öffentlichen Chats und Protokollen heraus.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Limits, Laufzeiten und erneute Autorisierung",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "Free erlaubt **100 Dateilesungen** und **25 Bildkonvertierungen pro Verbindung und UTC-Tag**. Bezahlte Tarife haben keine tägliche MCP-Zählgrenze für Lesen/Bilder. Anfragefrequenz, ausgehende Download-Daten und andere API-Tariflimits gelten weiter. Listen und Dateimetadaten führen keine Textlesung aus. Jeder angeforderte Textausschnitt kann als Lesung zählen, auch aus dem Cache. Die Zähler beginnen um **00:00 UTC** neu. Warten Sie bis zum in der Limitantwort genannten Neustart, statt wiederholt anzufragen.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "Der Standardtextausschnitt umfasst **100.000 Zeichen**. Konvertierung nimmt normalerweise Quellen bis **26.214.400 Bytes (25 MiB)** an und hat **45 Sekunden** Zeit. Bereitstellungseinstellungen können die Grenzen ändern. Bei zu großen oder nicht unterstützten Typen bleibt get_download_link möglich, sofern erlaubt. `read_file` liefert `truncated`, `cursor`, `offset`, `total_chars`, `file_version` und Quellenangaben. Setzen Sie mit der gelieferten Seitenmarke fort. Beginnen Sie ohne Marke neu, wenn sich die Dateiversion ändert. Ausschnitte verschiedener Versionen lassen sich nicht mischen.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "OAuth-Zugriffstoken gelten **1 Stunde**. Der Client erneuert sie. Nach **30 Tagen ohne Nutzung**, spätestens nach insgesamt **180 Tagen**, muss erneut autorisiert werden. Es gibt keine dauerhafte MCP-Sitzung als Ersatz für die OAuth-Freigabe. Aufrufe prüfen Kontosperre, Kontolöschung und Tarifänderungen. Der Verlust der Workspace-Mitgliedschaft sperrt weitere Zugriffe.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## Autorisierungs- und Werkzeugfehler beheben",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "| Meldung oder Zustand | Nächster Schritt |\n| --- | --- |\n| Browserzustimmung öffnet nicht | Entferntes HTTP/OAuth/DCR und Netzzugriff auf MCP- und API-Host prüfen. Ein API-Schlüssel ist kein Ersatz. |\n| **Sie haben keinen Workspace, den diese App lesen kann. Ende-zu-Ende-verschlüsselte Bereiche lassen sich nicht verbinden.** | Erlaubten gewöhnlichen Workspace mit Mitgliedschaft nutzen, keinen verschlüsselten Bereich. |\n| **This connection is not authenticated. Sign in to dosya again to reconnect.** | Gültigkeit/Widerruf prüfen, dann im Client neu autorisieren. |\n| **dosya could not be reached just now. This is temporary: try again in a moment. Do not reconnect.** | Warten und wiederholen. Infrastrukturausfall bedeutet keinen Widerruf. |\n| account.read fehlt | Für get_account_info die optionale Berechtigung bei erneuter Autorisierung gewähren. Andere Dateiwerkzeuge nutzen files.read. |\n| **Not visible to this connection.** | Workspace, Ordnerbeschränkung, Rolle und Dateizustand in dosya prüfen. Keine fremde Konto-ID versuchen. |\n| **dosya is rate limiting this connection right now. Wait a minute, then try again.** | Parallelität senken und mindestens die genannte Minute warten. |\n| Konvertierung, Typ oder Größe verweigert | Bei Bedarf Originaldownload nutzen oder kleineres unterstütztes Dokument wählen. |\n| Fortsetzungsmarke ungültig oder alt | read_file ohne alte Marke mit aktueller Dateiversion neu beginnen. |",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "## Verbindung trennen und Workspace wechseln",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "Öffnen Sie in dosya **Einstellungen → Verbundene KI-Apps**. Ordnen Sie die genaue Client-/Workspace-Zeile zu und wählen Sie **Verbindung trennen**. Entfernen Sie auch den Konnektor im KI-Client, wenn er dort nicht mehr angeboten werden soll. Widerruf sperrt neue Autorisierungsprüfungen. Ein bereits validiertes Token kann wegen des Caches noch bis zu **60 Sekunden** funktionieren. Bereits geladene Bytes, gelesener Text und ausgegebene Download-URLs werden nicht gelöscht.",
+    "changed": false,
+    "why": ""
+  },
+  "body44": {
+    "text": "Um den Workspace zu wechseln, widerrufen Sie die alte Freigabe und verbinden mit neuer Auswahl erneut. Zustimmen, Ablehnen und Trennen der KI-App ändern gespeicherte Dateien nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body46": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body48": {
+    "text": "Der Client erkennt die nur lesenden Werkzeuge von dosya. list_workspaces nennt die gewünschte Freigabe, erlaubte Listen stimmen mit der Web-App überein. Unter Verbundene KI-Apps können Sie genau diese Verbindung prüfen und widerrufen, ohne API-Schlüssel zu verwalten.",
+    "changed": true,
+    "why": "Die Überarbeitung vermeidet das unidiomatische Genitiv-s in „dosyas Werkzeuge“."
+  },
+  "body50": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body52": {
+    "text": "- [KI-App-Berechtigungen prüfen](/integrations/ai-app-permissions)\n- [Eine nur lesende MCP-Aktion testen](/developers/mcp-test-read-only-operation)\n",
+    "changed": false,
+    "why": ""
+  }
+}

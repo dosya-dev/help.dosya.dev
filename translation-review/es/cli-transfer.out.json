@@ -1,0 +1,60 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Sube y descarga archivos con la CLI de dosya",
+    "summary": "Transfiere un archivo de prueba con espacio de trabajo y rutas explícitos. Entiende la reanudación, la concurrencia y la sobrescritura y verifica los datos descargados.",
+    "verification": "Código revisado el 2026-10-14. Se verificaron opciones, resolución de rutas, filtrado de subidas, reintentos, umbrales multiparte, reanudación con archivos asociados, descarga por segmentos, renovación de URL, confirmaciones de sobrescritura, verificación ETag, JSON y salidas en {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007} y {keep00008}. Solo se usaron pruebas del repositorio local. No se hizo ninguna solicitud a producción. Corrección de unidades revisada localmente el 22/10/2026 con {keep00009} y {keep00010}: el umbral multiparte es de 50 × 1024 × 1024 bytes, por lo que ahora se usa MiB. No se hizo ninguna solicitud a producción.",
+    "keyword0": "subir con CLI de dosya",
+    "keyword1": "descargar con CLI de dosya",
+    "keyword2": "subida reanudable de archivos",
+    "keyword3": "transferir archivos por línea de comandos",
+    "keyword4": "subida de archivos",
+    "alt8": "Archivo de ida y vuelta con la CLI de dosya: espacio de trabajo explícito, resultado de subida, ruta de descarga aparte y comparación de tamaño o integridad.",
+    "alt9": "Configuración de dosya en Zapier, independiente de los comandos y la clave de API de la CLI de dosya.",
+    "body0": "Empieza con un archivo no confidencial, un espacio de trabajo explícito y rutas locales de origen y descarga distintas. Una subida correcta crea contenido guardado en dosya. Una descarga con {keep00016} puede sustituir un archivo local. Comprueba la ida y vuelta antes de automatizar los comandos.",
+    "body2": "## Pasos",
+    "body4": "Elige un espacio de trabajo y, si quieres, un ID de carpeta de destino:\n{keep00011}",
+    "body6": "Omite {keep00017} para subir a la raíz del espacio de trabajo. Si no hay {keep00018} ni valor predeterminado guardado, se detiene con {keep00019}. Una ruta local ausente produce {keep00020}. Se rechaza un directorio sin {keep00021} en vez de aplanarlo sin avisar.",
+    "body8": "La CLI lee las reglas de subida actuales del espacio de trabajo antes de transferir si ese punto de conexión está disponible. Las extensiones bloqueadas y los archivos mayores del máximo se rechazan localmente con la regla del servidor. Un total mayor que el almacenamiento libre genera un aviso, pero el servidor decide la cuota final. Tanto el rol como la clave deben permitir subir.",
+    "body10": "Los archivos de más de **50 MiB** usan subida multiparte. Se reintentan partes individuales y un archivo asociado {keep00022} guarda la sesión reanudable. Repite el comando tras una interrupción: solo se usa si coinciden el tamaño y la hora de modificación, y se borra al completarse. Los archivos menores usan una solicitud de flujo único, con esperas de 1, 3 y 8 segundos ante fallos reintentables.",
+    "body12": "{keep00038}{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}Conserva el archivo original, realiza una subida, descarga con otro nombre y compara antes de ampliar el uso del comando. {keep00046}Abrir captura a tamaño completo{keep00047}.{keep00048}{keep00049}",
+    "body14": "## Obtén el ID del archivo subido",
+    "body16": "En scripts, usa JSON en vez de analizar el texto de progreso:\n{keep00012}",
+    "body18": "La respuesta de un archivo contiene {keep00023} y {keep00024}. Conserva {keep00025} solo si necesitas sus metadatos. No contiene la clave de API. Para subir expresamente un sustituto como versión nueva, usa {keep00026} con el ID o la ruta de un archivo existente:\n{keep00013}",
+    "body20": "Subir una versión cambia la versión actual del archivo guardado. Conserva el origen local hasta que aparezca la nueva en dosya. No uses {keep00027} para crear un archivo aparte.",
+    "body22": "## Descarga a otra ruta local",
+    "body24": "Indica el archivo por el ID devuelto o una ruta relativa al espacio de trabajo:\n{keep00014}",
+    "body26": "Si {keep00028} indica un directorio, se usa dentro el nombre del servidor. Sin esa opción, se usa el directorio actual. Si ya existe el destino, un terminal interactivo pide confirmación. En JSON o sin interacción, se detiene con {keep00029} {keep00030} sustituye esa ruta local sin otra confirmación.",
+    "body28": "Las descargas usan una conexión con archivos pequeños y hasta **8 conexiones paralelas por defecto** con los grandes. {keep00031} admite 1–16. Las descargas segmentadas interrumpidas guardan {keep00032}. Repite el comando con el mismo archivo y ruta para continuar los rangos completados. Las URL temporales caducadas se renuevan hasta tres veces.",
+    "body30": "Tras transferir, la CLI comprueba el contenido guardado con un ETag de origen reconocido: MD5 normal o el compuesto multiparte de dosya. Omite formatos desconocidos en vez de adivinarlos. {keep00033} desactiva la comprobación: resérvalo para una incompatibilidad diagnosticada. El tamaño por sí solo no detecta todos los casos de corrupción.",
+    "body32": "{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}La CLI usa su propia clave de API con REST habilitado. Los controles de invitación y configuración de Zapier no configuran transferencias del terminal. {keep00055}Abrir captura a tamaño completo{keep00056}.{keep00057}{keep00058}",
+    "body34": "## Transfiere carpetas y varios archivos",
+    "body36": "Sube un directorio con {keep00034}. Por defecto, dosya crea una carpeta superior con su nombre local. Añade {keep00035} para colocar solo su contenido en el destino elegido:\n{keep00015}",
+    "body38": "La concurrencia de subida predeterminada es 3, con un máximo de 16, y se reduce si el espacio de trabajo permite menos subidas simultáneas. Para descargar una carpeta remota, sigue el proceso recursivo específico. Para varios archivos concretos en un archivo comprimido, usa {keep00036}.",
+    "body40": "## Resultado esperado",
+    "body42": "La subida devuelve un ID de archivo concreto en el espacio de trabajo y la carpeta previstos. Descargar ese ID a otra ruta local acaba sin ambigüedad de sobrescritura. {keep00037} o la comprobación de integridad confirma que los datos recibidos coinciden con el origen.",
+    "body44": "## Guías relacionadas",
+    "body46": "- [Elige el espacio de trabajo correcto de la CLI]({keep00059})\n- [Descarga toda una rama de carpetas]({keep00060})\n- [Sube archivos desde la web]({keep00061})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed significa código revisado, no origen de importación."
+    },
+    "body0": {
+      "term": "Replace se refiere a sustituir un archivo local, no al botón Reemplazar del editor."
+    },
+    "body36": {
+      "term": "Sube es el imperativo de subir. Place significa colocar contenido en un destino, no una plaza familiar."
+    },
+    "body38": {
+      "term": "Remote folder es una carpeta de Dosya en el servidor, no una conexión remota de rclone."
+    },
+    "title": {
+      "term": "Sube is the tú imperative of fixed subir, as required for help titles."
+    },
+    "body46": {
+      "term": "Sube is the tú imperative of fixed subir in the related web upload guide title."
+    }
+  }
+}

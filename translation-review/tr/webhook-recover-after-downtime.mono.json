@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Alıcı kesintisinden sonra web kancası teslimatını kurtarın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Web kancası alıcısını düzeltip kontrollü testle doğrulayın. Uç noktayı yeniden açın; gerekli eski hatalı olayları tekrar etki oluşturmadan elle teslim edin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde apps/api/src/lib/webhooks/retry.ts, apps/api/src/lib/webhooks/health.ts, apps/api/src/pages/api/internal/webhooks/retry.ts, apps/api/src/pages/api/webhooks/[id]/test.ts, apps/api/src/pages/api/webhooks/[id]/index.ts, apps/web/src/pages/integrations/webhooks.tsx kaynaklarıyla yerel olarak incelendi. “Alıcı kesintisinden sonra web kancası teslimatını kurtarın” üretimde denenmedi; bu revizyon yayımlanmayı bekliyor.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "kesinti sonrası web kancası kurtarma",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Web kancası alıcı güvenilirliği",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panel: alıcıyı düzeltme, kapalı uç noktada testle doğrulama, teslimatı yeniden açma ve yalnızca gerekli hatalı olayları elle teslim etme.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Kesinti sonrası kurtarma için Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Alıcı kurtarmada iki ayrı iş vardır: sonraki teslimatı açmak ve hangi geçmiş hatalı olayın hâlâ tekrarlanması gerektiğine karar vermek. Uç noktayı açmak son hatalı durumdaki birikimi işlemez.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14.webp\" alt=\"Dört panel: alıcıyı düzeltme, kapalı uç noktada testle doğrulama, teslimatı yeniden açma ve yalnızca gerekli hatalı olayları elle teslim etme.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panel: alıcıyı düzeltin, kapalı uç noktada testle doğrulayın, teslimatı açıp yalnızca gerekli hatalı olayları elle teslim edin. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-recover-after-downtime-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Herkese açık HTTPS alıcısını düzeltin. Güncel imzalama anahtarını doğruladığını, olayı kalıcı kaydettiğini ve dosya.dev için geçerli on saniyelik sürede 2xx döndüğünü kontrol edin.\n2. **Entegrasyonlar → Web kancaları** içinde uç noktayı bulun. Uzun kesintide **Art arda oluşan hatalar nedeniyle otomatik kapatıldı**, hata sayısı, kapatma saati ve **Yeniden etkinleştir** görünür.\n3. Hâlâ kapalıyken **Deneme olayı gönder** seçeneğini seçin. `active` false olsa da test gerçek imzalı istek gönderir. **Teslimatlar** bölümünü açıp kuyruk bildirimine güvenmek yerine yeni satırın **Başarılı** olmasını bekleyin.\n4. Yalnızca bu kanıttan sonra **Yeniden etkinleştir** seçeneğini seçin. Güncelleme `consecutive_failures` ve `disabled_at` alanlarını temizler ama **Tamamlanamadı** olmuş teslimatları değiştirmez.\n5. Eski satırları en yeniden başlayarak inceleyin. **Yeniden teslim et** seçeneğini yalnızca alıcının hâlâ ihtiyaç duyduğu iş olaylarında seçin. Her tekrar yeni teslimat kimliği taşır; asıl olay kimliği ve yük korunur. Olay kimliğiyle tekrar engeli etkin olmalıdır.\n6. Abone olunan kontrollü bir olay üretip normal teslimatın **Başarılı** olduğunu doğrulayın. Kurtarılan iş durumunu bir kez kontrol edin. Bilerek yeniden teslim edilmeyen olayları belgeleyin.",
+    "changed": true,
+    "why": "Doğal Türkçe anlatım ve kontrol adlarının cümleye bağlanışı düzeltildi."
+  },
+  "body8": {
+    "text": "Teslimat en fazla altı deneme alır: ilk, ardından 30 saniye, 2 dakika, 10 dakika, 1 saat ve 6 saat sonra sırası gelenler. Art arda on beş hata uç noktayı kapatır. Sonraki on dakikalık sağlık taraması, kalan bekleyen satırları `endpoint auto-disabled after sustained delivery failure` ile hatalı işaretler. Her tarama en fazla 50 sağlıksız uç noktayı inceler. Büyük kesintide tüm kapalı uç nokta kuyruklarının son duruma geçmesi birkaç tarama isteyebilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Kesinti sonrası kurtarma için Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“Alıcı kesintisinden sonra web kancası teslimatını kurtarın” başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Düzeltilmiş alıcı, uç nokta yeni trafiğe dönmeden kontrollü testten geçer. Yeniden açmak hata sayaçlarını temizler. Elle seçilmiş geçmiş olaylar sonraki değişikliği tekrar etmeden kurtarılır.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**Yeniden açınca hatalı satır hatalı kaldı.** Bu beklenen davranıştır. İş etkisini kontrol ettikten sonra o olay için **Yeniden teslim et** seçeneğini kullanın.",
+    "changed": true,
+    "why": "Doğal Türkçe anlatım ve kontrol adlarının cümleye bağlanışı düzeltildi."
+  },
+  "body18": {
+    "text": "**Test başarılı ama yeni olay yok.** Kartın **Etkin**, doğru olay rozetlerinin seçili olduğunu ve üretici işlemin aynı alanda yapıldığını doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Web kancası imzalarını doğrulayın](/developers/webhook-signatures)\n- [Teslimatları inceleyin](/developers/webhook-deliveries)\n",
+    "changed": false,
+    "why": ""
+  }
+}

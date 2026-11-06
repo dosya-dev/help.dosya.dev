@@ -1,0 +1,77 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Envie e baixe arquivos com a CLI do dosya",
+    "summary": "Transfira um arquivo de teste com espaço de trabalho e caminhos explícitos. Entenda retomada, simultaneidade e substituição. Verifique os bytes baixados com segurança.",
+    "verification": "Fontes revisadas em 2026-10-14. Opções de comando, resolução de caminhos, verificação de envios, limites para novas tentativas e envio em várias partes, retomada por arquivo auxiliar, segmentação de download, renovação de URL, confirmação de substituição, verificação de ETag, saída JSON e comportamento de saída verificados em apps/cli/src/commands/upload.ts, apps/cli/src/batch-upload.ts, apps/cli/src/multipart.ts, apps/cli/src/commands/download.ts, apps/cli/src/resolver.ts, apps/cli/tests/integration/upload.test.ts, apps/cli/tests/integration/download.test.ts, apps/cli/tests/unit/multipart.test.ts e apps/cli/README.md. Só evidências locais do repositório. Nenhuma requisição em produção. Correção de unidade revisada localmente em 2026-10-22 com base em apps/api/src/pages/api/upload/init.ts e apps/api/src/lib/upload/body-pipeline.ts: o limite para envio em várias partes é 50 × 1024 × 1024 bytes. O texto agora usa MiB. Nenhuma requisição em produção.",
+    "keyword0": "envio pela CLI do dosya",
+    "keyword1": "download pela CLI do dosya",
+    "keyword2": "envio de arquivo com retomada",
+    "keyword3": "transferência de arquivo pela linha de comando",
+    "keyword4": "envio de arquivo",
+    "alt8": "Envio e download de arquivo na CLI do dosya com espaço de trabalho explícito, resultado do envio, destino separado e comparação de tamanho ou integridade.",
+    "alt9": "Página de configuração do Zapier no dosya, separada dos comandos de terminal e da chave de API usados pela CLI do dosya.",
+    "body0": "Comece com um arquivo não confidencial, um espaço de trabalho explícito e caminhos locais separados de origem e download. Um envio bem-sucedido cria conteúdo salvo no dosya. Baixar com `--force` pode substituir um arquivo local. Verifique o envio e o download antes de automatizar qualquer comando.",
+    "body2": "## Etapas",
+    "body4": "Escolha um espaço de trabalho e, se quiser, um ID de pasta de destino:",
+    "body8": "Omita `--folder` para enviar à raiz do espaço de trabalho. Sem `--workspace` nem padrão salvo, o comando para com `Workspace ID required. Use -w <id> or set default: dosya workspace use <id>`. Um caminho local ausente gera `File not found: …`. Um diretório sem `--recursive` é recusado, sem perder a estrutura de pastas de forma inesperada.",
+    "body10": "A CLI lê as regras atuais de envio do espaço de trabalho antes da transferência, se o endpoint estiver disponível. Extensões bloqueadas e arquivos acima do tamanho máximo são recusados localmente com a regra do servidor. Um total acima do armazenamento restante gera aviso. A decisão final da cota cabe ao servidor. A função e a chave devem permitir envio.",
+    "body12": "Arquivos acima de **50 MiB** usam envio em várias partes. Cada parte pode ser tentada de novo. Um arquivo auxiliar de retomada `<filename>.dosya-upload` registra a sessão. Repita o comando após uma interrupção. O arquivo auxiliar só é usado se tamanho e hora de modificação ainda coincidirem. É removido após o sucesso. Arquivos menores usam uma requisição em fluxo, com novas tentativas após 1, 3 e 8 segundos para falhas que permitem repetição.",
+    "body14": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" alt=\"Envio e download de arquivo na CLI do dosya com espaço de trabalho explícito, resultado do envio, destino separado e comparação de tamanho ou integridade.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Guarde o arquivo original, envie uma vez, baixe com outro nome e compare o resultado antes de ampliar o uso do comando. <a class=\"workflow-map-full\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body16": "## Capture o ID do arquivo enviado",
+    "body18": "Para scripts, use JSON em vez de interpretar texto de progresso:",
+    "body22": "A resposta do envio de um único arquivo contém `file.id` e `file.name`. Guarde `upload-result.json` só se precisar dos metadados. Ele não contém a chave de API. Para enviar uma substituição deliberada como nova versão, use `--version-of` com o ID ou caminho de um arquivo existente:",
+    "body26": "Enviar uma versão muda a versão atual do arquivo salvo. Guarde a origem local até a nova versão aparecer no dosya. Não use `--version-of` ao criar um arquivo separado.",
+    "body28": "## Baixe para outro caminho local",
+    "body30": "Indique o arquivo pelo ID retornado ou caminho relativo ao espaço de trabalho:",
+    "body34": "Se `--output` indicar um diretório, o nome do servidor é usado dentro dele. Sem a opção de saída, a CLI usa o diretório atual. Se o destino já existir, a CLI pede confirmação antes de substituí-lo no terminal interativo. Em JSON ou execução não interativa, para com `already exists. Use --force to overwrite.` `--force` substitui o caminho local sem outra confirmação.",
+    "body36": "Downloads usam uma conexão para arquivos pequenos e até **8 conexões paralelas por padrão** para objetos maiores. `--connections` aceita 1–16. Downloads segmentados interrompidos mantêm `<output>.dosya-download`. Repita o comando com o mesmo arquivo e caminho para retomar e aproveitar as faixas já concluídas. URLs temporárias expiradas são renovadas até três vezes.",
+    "body38": "Após a transferência, a CLI confere o conteúdo salvo com um ETag de origem reconhecido: MD5 normal ou formato composto de várias partes do dosya. Formatos desconhecidos são ignorados, sem adivinhar. `--no-verify` desativa a verificação de integridade. Use essa opção apenas em caso de incompatibilidade diagnosticada. Só o tamanho não detecta toda corrupção.",
+    "body40": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Página de configuração do Zapier no dosya, separada dos comandos de terminal e da chave de API usados pela CLI do dosya.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A CLI usa sua própria chave de API com REST habilitado. Convite e configuração do Zapier não configuram transferências de terminal. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body42": "## Transfira pastas e vários arquivos",
+    "body44": "Envie um diretório com `--recursive`. Por padrão, o dosya cria uma pasta superior com o nome do diretório local. Adicione `--contents` para pôr só o conteúdo no destino selecionado:",
+    "body48": "Por padrão, são 3 envios simultâneos, com máximo de 16. Esse número é reduzido se o limite de envios simultâneos do espaço de trabalho for menor. Para baixar uma pasta remota, use o fluxo recursivo específico. Para vários arquivos escolhidos num arquivo compactado, use `dosya download --zip FILE... -o bundle.zip`.",
+    "body50": "## Resultado esperado",
+    "body52": "O envio informa um ID específico de arquivo no espaço de trabalho e na pasta desejados. Baixar esse ID para outro caminho local termina sem ambiguidade de substituição. `cmp` ou a verificação de integridade da CLI confirma que os bytes recebidos coincidem com a origem.",
+    "body54": "## Guias relacionados",
+    "body56": "- [Selecione o espaço de trabalho certo na CLI](/developers/cli-workspace)\n- [Baixe uma árvore inteira de pastas](/developers/cli-download-folder)\n- [Envie arquivos no app web](/uploading/files-and-folders)\n"
+  },
+  "terms": [
+    {
+      "en": "sidecar (transfer resume state)",
+      "pt-BR": "arquivo auxiliar de retomada",
+      "pos": "noun m",
+      "where": "local .dosya-upload or .dosya-download file holding resumable transfer session/range state; distinct cloud file, retain literal filename suffix",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Transfer is a verb (Transfira), not the noun transferência. The action covers both upload and download."
+    },
+    "body42": {
+      "term": "Transfer is a verb (Transfira), not the noun transferência. The action covers both upload and download."
+    },
+    "body12": {
+      "term": "Match means content/size/time coincidem, not an editor search resultado. New in body52 is another output path, not Files Novo."
+    },
+    "body52": {
+      "term": "Match means content/size/time coincidem, not an editor search resultado. New in body52 is another output path, not Files Novo."
+    },
+    "body14": {
+      "term": "New describes another local name/path or file version, not the Files Novo create menu."
+    },
+    "body22": {
+      "term": "New describes another local name/path or file version, not the Files Novo create menu."
+    },
+    "body26": {
+      "term": "New describes another local name/path or file version, not the Files Novo create menu."
+    },
+    "body28": {
+      "term": "New describes another local name/path or file version, not the Files Novo create menu."
+    },
+    "body48": {
+      "term": "Remote refers to a cloud folder (pasta remota), not an rclone conexão remota."
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "Crea una clave de API de dosya de solo lectura",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Crea una clave de API de solo lectura para listar y descargar, aplica restricciones de alcance compatibles y verifica que el ámbito rechace un intento de crear una carpeta.",
+    "changed": true,
+    "why": "Redacción más natural y completa en español."
+  },
+  "verification": {
+    "text": "Revisión local del 2026-10-15 frente a apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/middleware.ts, apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/kv-cache.ts y apps/api/src/lib/kv-defer.ts. Estado en producción: aún no se han repetido en una sesión real las comprobaciones del ámbito de solo lectura para este texto.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "clave de API de solo lectura",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "operaciones con claves de API",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "ayuda de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "API de almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Cuatro paneles: Solo lectura, clave REST limitada a un espacio de trabajo, GET de archivos correcto y 403 por ámbito al hacer POST de carpetas.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referencia para crear una clave de solo lectura: página general de la API REST de dosya con enlaces Get API Key y View SDKs.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Una credencial **Solo lectura** permite listar y descargar, pero no abrir transacciones de subida ni cambiar datos guardados. Úsala para informes, lecturas de copias de seguridad o inventarios.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" alt=\"Cuatro paneles: Solo lectura, clave REST limitada a un espacio de trabajo, GET de archivos correcto y 403 por ámbito al hacer POST de carpetas.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Cuatro paneles: Solo lectura, clave REST limitada a un espacio de trabajo, GET de archivos correcto y 403 por ámbito al hacer POST de carpetas. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-read-only-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Configura un alcance compatible",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "La tarjeta de permisos dice **Listar y descargar. No permite subir, mover ni eliminar nada.** Para un cliente REST, elige **API REST** y, si quieres, fija un espacio de trabajo. No configures una carpeta de referencia para REST: las credenciales ancladas solo funcionan por WebDAV o S3.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "El rol actual sigue necesitando `access_files`. Los recursos ocultos o bloqueados conservan sus controles habituales.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Abre **Perfil → Claves API**, elige **Crear clave API** y pon un nombre distintivo al cliente de informes o descargas.\n2. Elige **Solo lectura** en **¿Qué puede hacer?** y abre **Restricciones y caducidad**.\n3. Permite **API REST**, fija el espacio de trabajo previsto si puedes y configura restricciones de origen, uso o caducidad adecuadas para la tarea.\n4. Pulsa **Generar clave**, copia el secreto una vez y guárdalo en el sistema de credenciales del cliente.\n5. Prueba lo permitido con `GET /api/files?workspace_id=wks_…` y confirma que la respuesta contiene el listado esperado.\n6. Prueba lo prohibido con un `POST /api/folders` de prueba desechable. Comprueba que devuelva un 403 por ámbito y confirma que no se haya creado ninguna carpeta.",
+    "changed": true,
+    "why": "Redacción más natural y completa en español."
+  },
+  "body14": {
+    "text": "## Límite del ámbito",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "REST considera GET, HEAD y OPTIONS operaciones de lectura. Las rutas POST documentadas de descarga masiva también son lecturas: devuelven bytes existentes. Los puntos de conexión de subida y `POST /api/folders` exigen escritura. Renombrar, mover, compartir y eliminar suelen exigir **Acceso completo**.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "La solicitud de carpeta rechazada devuelve `This credential's scope is 'read' and cannot perform POST /api/folders`. Otro 403 puede deberse a reglas de protocolo, espacio fijado, rol o bloqueo. Diagnostícalo por separado.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Revocar elimina definitivamente la fila y programa la invalidación de cachés REST/S3. La autenticación en caché puede seguir siendo válida hasta cinco minutos. Detén el cliente y verifica el rechazo del secreto retirado antes de dar por cerrado el acceso. Conserva una credencial de lectura en producción solo cuando funcione la acción prevista de listado o descarga y se rechacen los cambios.",
+    "changed": true,
+    "why": "Redacción más natural y completa en español."
+  },
+  "body22": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "La credencial devuelve metadatos o descargas permitidos. La prueba inocua de creación se rechaza antes de cambiar datos y se mantiene el límite del espacio de trabajo.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referencia para crear una clave de solo lectura: página general de la API REST de dosya con enlaces Get API Key y View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referencia para crear una clave de solo lectura: página general de la API REST de dosya con enlaces Get API Key y View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [Crea una clave de API](/developers/api-key)\n- [Elige ámbitos de la clave](/developers/api-key-scopes)\n",
+    "changed": false,
+    "why": ""
+  }
+}

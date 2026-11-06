@@ -1,0 +1,41 @@
+{
+  "target": "es",
+  "results": {
+    "keyword1": "fiabilidad del receptor de webhooks",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "body4": "## Pasos",
+    "body12": "## Resultado esperado",
+    "body20": "## Guías relacionadas",
+    "title": "Confirma la recepción de un webhook a tiempo",
+    "summary": "Verifica la firma del webhook de dosya con el cuerpo original, guarda el evento de forma persistente y devuelve 2xx antes de que se agote el tiempo de espera de diez segundos.",
+    "keyword0": "confirmar recepción de webhook a tiempo",
+    "alt7": "Cuatro paneles: comprobar la marca de tiempo con margen de 300 segundos y la firma del cuerpo original, guardar el trabajo, responder con 2xx en diez segundos y confirmar Correcto.",
+    "alt8": "Referencia de «Confirma la recepción de un webhook a tiempo»: página de la API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "dosya considera correcta cualquier respuesta HTTP 2xx. El receptor tiene diez segundos para verificar y confirmar la solicitud. Guarda el evento de forma persistente al recibirla y deja las tareas lentas para después.",
+    "body2": "⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧Cuatro paneles: comprobar la marca de tiempo con margen de 300 segundos y la firma del cuerpo original, guardar el trabajo, responder con 2xx en diez segundos y confirmar Correcto. ⟦KEEPTOKENY⟧Abrir captura a tamaño completo⟦KEEPTOKENZ⟧.⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body6": "1. Lee los bytes de la solicitud sin modificarlos y la cabecera ⟦KEEPTOKENI⟧ antes de analizar el JSON. Separa sus valores ⟦KEEPTOKENJ⟧ y calcula HMAC-SHA256 de ⟦KEEPTOKENK⟧ con la clave secreta de firma del punto de conexión.\n2. Interpreta ⟦KEEPTOKENL⟧ como entero seguro y recházalo si difiere del reloj del receptor en más de 300 segundos. Compara el resumen calculado con ⟦KEEPTOKENM⟧ en tiempo constante. No pongas los datos del evento en cola si la firma es antigua, tiene formato incorrecto o no coincide.\n3. Recoge ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧ y ⟦KEEPTOKENP⟧. Confirma una escritura persistente del evento original verificado y de su registro de idempotencia por ID de evento.\n4. Responde con un 2xx vacío o sin datos sensibles en cuanto se confirme la transacción. Ejecuta después en un proceso de trabajo las llamadas a otras API, el tratamiento multimedia, las notificaciones y demás tareas lentas.\n5. Completa la solicitud en menos de diez segundos. Se registra un intento fallido si se agota la espera, hay un error de red, queda un 3xx tras la única redirección permitida o se recibe cualquier estado distinto de 2xx.\n6. En ⟦KEEPTOKENAN⟧, abre ⟦KEEPTOKENAO⟧. Verifica ⟦KEEPTOKENAP⟧, el estado de respuesta y un intento. dosya guarda hasta 500 caracteres de respuesta. No devuelvas secretos ni datos privados del evento en la confirmación.",
+    "body8": "Tras el primer fallo, el siguiente intento puede hacerse a los 30 segundos. Siguen esperas de 2 minutos, 10 minutos, 1 hora y 6 horas. La tarea de reintentos se ejecuta cada diez minutos, así que un intento puede llegar más tarde de lo previsto.",
+    "body10": "⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧Referencia de «Confirma la recepción de un webhook a tiempo»: página de la API REST de dosya con enlaces Get API Key y View SDKs. ⟦KEEPTOKENAH⟧Abrir captura a tamaño completo⟦KEEPTOKENAI⟧.⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧",
+    "body14": "Un envío válido se guarda de forma persistente una sola vez y recibe un 2xx antes de diez segundos. ⟦KEEPTOKENAQ⟧ muestra ⟦KEEPTOKENAR⟧. El procesamiento lento sigue por separado sin provocar reintentos.",
+    "body16": "**Se agota la espera en solicitudes válidas.** Guarda el evento en la cola antes de procesarlo y revisa la espera del proxy o la plataforma. Añadir trabajo no cambia el límite de diez segundos de dosya.",
+    "body18": "**La firma no coincide.** Calcula el hash de los bytes exactos recibidos, incluidos los espacios. No vuelvas a serializar el JSON. Verifica con la clave secreta actual del punto de conexión.",
+    "body22": "- [Verifica firmas de webhooks](⟦KEEPTOKENAL⟧)\n- [Inspecciona los envíos](⟦KEEPTOKENAM⟧)\n",
+    "verification": "Código revisado localmente el 14/10/2026 con ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧. No se probó en producción «Confirma la recepción de un webhook a tiempo». Esta revisión está pendiente de publicación."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is local implementation review, not a remote-import source. Historical review date and pending-publication/no-production-exercise scope preserved."
+    },
+    "alt8": {
+      "term": "Get API Key and View SDKs are literal links in the English developer screenshot/reference. No Spanish catalog exists for that surface; source labels are retained rather than borrowing Profile labels. Descriptive prose and guide titles are localized."
+    },
+    "body10": {
+      "term": "Get API Key and View SDKs are literal links in the English developer screenshot/reference. No Spanish catalog exists for that surface; source labels are retained rather than borrowing Profile labels. Descriptive prose and guide titles are localized."
+    },
+    "body6": {
+      "term": "Storage is durable event persistence, not the glossary quota/usage almacenamiento. «Escritura persistente» preserves the commit. Away is timestamp clock distance, not the support-chat Ausente status; «difiere ... en más de300segundos» preserves both time directions."
+    }
+  }
+}

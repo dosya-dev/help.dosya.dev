@@ -2,13 +2,13 @@
 {
   "articleId": "hc-mobile-backup-device-storage-low",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Free device storage when mobile backup pauses",
   "summary": "Fix a Dosya mobile backup paused by low phone storage, safely remove originals already confirmed in cloud storage, and retry the pending upload queue.",
   "category": "files",
   "articleSlug": "mobile-backup-device-storage-low",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-10-23",
   "verification": "Verified against current local product source for the mobile backup staging, pause, Free up space, and retry implementation on 2026-10-14. The guide distinguishes device storage from workspace cloud-storage quota. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed.",
   "related": [
     "hc-mobile-backup-retry-failed",
@@ -59,7 +59,7 @@ The recovery is complete when the low-storage attention item disappears, the pen
 
 **The message is about workspace storage.**
 
-Device cleanup will not fix a full workspace. Switch to the intended workspace, review its storage bar, remove permanently deleted files if appropriate, or increase its storage allowance. Then return to Backup and tap the backup button to retry.
+Device cleanup will not fix a full workspace. Switch to the intended workspace and review its storage bar. In Trash, review items and permanently delete only those you no longer need; permanent deletion cannot be undone. You can also increase the workspace's storage allowance. Then return to Backup and tap the backup button to retry.
 
 ## Expected result
 

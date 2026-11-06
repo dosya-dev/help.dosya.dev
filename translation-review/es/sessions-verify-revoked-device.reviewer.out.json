@@ -1,0 +1,42 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Comprueba que una sesión revocada está cerrada",
+    "summary": "Confirma que una credencial de navegador o móvil de dosya desaparece de la lista y se rechaza en una petición autenticada nueva tras propagarse la invalidación de la caché.",
+    "verification": "Verificado localmente con apps/api/src/pages/api/me/sessions/[id].ts, apps/api/src/pages/api/me/sessions/index.ts y apps/api/src/lib/mobile-auth.ts. No se probó el comportamiento de sesiones en producción. Corrección específica del código comprobada el 23/10/2026 con apps/api/src/pages/api/me/sessions/index.ts, apps/api/src/pages/api/me/sessions/[id].ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts y apps/api/src/lib/kv-cache.ts. La verificación de revocación se condiciona a la propagación de la caché, sin prometer el rechazo de la petición inmediatamente siguiente. La fecha de revisión del artículo completo y las capturas conservan su alcance original. No se actuó sobre cuentas de producción.",
+    "keyword0": "comprobar dispositivo de sesión revocada",
+    "keyword1": "gestión de sesiones activas",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento seguro en la nube",
+    "alt7": "Comprobación de revocación: lista de sesiones actualizada, petición autenticada en el dispositivo eliminado y fallo de inicio de sesión.",
+    "alt8": "Sesiones activas con dos filas de navegador Unknown device, insignia Actual y botón Revocar todas las demás sesiones.",
+    "body0": "Revocar elimina la fila de sesión del navegador o marca como revocada la familia de tokens del móvil e inicia la invalidación de su caché de autenticación. Otro entorno aislado de ejecución activo o una caché perimetral puede conservar brevemente la autorización. No puedes revocar la credencial que hace la petición.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/sessions-verify-revoked-device-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/sessions-verify-revoked-device-help-workflow-2026-10-14.webp\" alt=\"Comprobación de revocación: lista de sesiones actualizada, petición autenticada en el dispositivo eliminado y fallo de inicio de sesión.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Comprueba que falta la fila y se rechaza una petición al servidor: una pantalla ya cargada puede seguir visible. <a href=\"/screenshots/sessions-verify-revoked-device-help-workflow-2026-10-14.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "## Pasos",
+    "body6": "1. En el dispositivo de confianza, recarga **Perfil → Sesiones** tras revocar y comprueba que la fila ya no aparece.\n2. Si usaste **Revocar todas las demás sesiones**, confirma que se conserva **Actual**. También pueden conservarse extensiones vinculadas a quien hace la petición, pues son el mismo dispositivo.\n3. En el dispositivo revocado, actualiza una ruta privada o intenta otra acción autenticada. Una pantalla cargada puede seguir visible hasta contactar con el servidor. Verla no prueba que haya acceso.\n4. Tras propagarse la invalidación de la caché, una petición nueva debe exigir iniciar sesión o rechazarse por un fallo de autenticación. Un móvil revocado pierde su familia de tokens, incluidas las credenciales de la extensión Archivos vinculadas.\n5. Revisa el aviso en la app o push **A session was signed out**. Identifica el destino por navegador y sistema guardados, antigüedad y ubicación o IP como alternativa. Este evento rutinario no se envía por correo.\n6. Si reaparece una fila tras iniciar sesión de nuevo, compara su nueva hora. Un inicio de sesión legítimo crea una credencial nueva.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/sessions-review-2026-10-10.webp\"><img src=\"/screenshots/sessions-review-2026-10-10.webp\" alt=\"Sesiones activas con dos filas de navegador Unknown device, insignia Actual y botón Revocar todas las demás sesiones.\" width=\"1160\" height=\"730\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La lista muestra dos credenciales de Firefox con ubicación, IP y actividad actual bajo el control de revocación conjunta. <a href=\"/screenshots/sessions-review-2026-10-10.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body10": "Tras propagarse la invalidación de la caché, revocar impide futuros accesos al servidor. No recupera contenido ya descargado o en caché del equipo. Usa el borrado remoto del dispositivo si te preocupa el acceso a las copias locales.",
+    "body12": "## Resultado esperado",
+    "body14": "La entrada revocada no aparece al recargar la lista. Tras propagarse la invalidación de la caché, su credencial antigua no permite completar peticiones autenticadas nuevas y exige otro inicio de sesión. El aviso individual describe la credencial cerrada, no el dispositivo de confianza que la revocó. La revocación conjunta informa del número total de dispositivos.",
+    "body16": "## Guías relacionadas",
+    "body18": "- [Revisa las sesiones activas](/account/sessions)\n- [Revoca otras sesiones](/account/revoke-other-sessions)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "scope is the original evidence/review reach (alcance), not API-key ámbito; source is review provenance, not remote-import origin."
+    },
+    "body0": {
+      "term": "matching means corresponding credential cache, not a search match."
+    },
+    "body6": {
+      "term": "compare refers to comparing times, not search hits."
+    },
+    "body10": {
+      "term": "cached or downloaded is expressed by descargado; no instruction to download."
+    },
+    "body14": {
+      "term": "ended is a revoked credential, not ending a support-chat conversation."
+    }
+  }
+}

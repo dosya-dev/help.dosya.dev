@@ -1,0 +1,76 @@
+{
+  "target": "tr",
+  "results": {
+    "keyword1": "REST API yükleme oturumları",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "title": "API yüklemesinde dosya boyutunu doğrulayın",
+    "summary": "Bildirilen ve ölçülen yükleme boyutu sınırlarını uygulayın. SHA-256 bütünlük kontrolü ekleyin. dosya.dev dosya yanıtındaki son ölçülen bayt boyutunu okuyun.",
+    "verification": "2026-10-15 tarihinde apps/api/src/pages/api/upload/file.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/measured-body.ts, apps/api/src/lib/upload/extension-policy.ts, apps/api/src/lib/usage/enforce.ts ve apps/api/src/middleware.ts üzerinden yerel inceleme yapıldı. Üretim ortamında yükleme oluşturulmadı.",
+    "keyword0": "API yükleme boyutu doğrulama",
+    "alt7": "Dört panelde kaynak ölçülür. Tek istek veya sürdürülebilir aktarım seçilir. SHA-256 kontrol edilir. Saklanan boyut yanıtı doğrulanır.",
+    "alt8": "API yüklemesinde boyut doğrulamak için API ve SDK başlangıç noktaları sunan dosya.dev geliştirici genel bakışı.",
+    "body0": "dosya.dev baytları kabul etmeden önce bildirilen boyutu kontrol eder. Gövdeyi okurken ölçer. Tek istekle yükleme onluk tabanda `Content-Length` gerektirir. 50 MiB üzerindeki dosyalar yükleme oturumu akışını kullanmalıdır.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" alt=\"Dört panelde kaynak ölçülür. Tek istek veya sürdürülebilir aktarım seçilir. SHA-256 kontrol edilir. Saklanan boyut yanıtı doğrulanır.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema kaynağı ölçmeyi, tek istek veya sürdürülebilir aktarımı seçmeyi, SHA-256 kontrolünü ve saklanan boyut yanıtını doğrulamayı gösterir. <a class=\"workflow-map-full\" href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body4": "## Başlamadan önce",
+    "body6": "- API anahtarının `max_file_size_bytes` değerini, çalışma alanı depolama kotasını ve `max_file_size_gb` ayarını kontrol edin. REST yüklemeleri rol düzeyinde dosya boyutu sınırı uygulamaz.\n- Anahtar seçilen çalışma alanına erişebilmelidir. Bu REST yüklemesi için üye rolü `upload_files` ve `access_upload` izni vermelidir.\n- Uçtan uca bayt eşitliği önemliyse küçük harfli, 64 karakterlik SHA-256 özeti hesaplayın.\n- `Content-Length` değerini boyut kanıtı değil sınır denetimi sayın. Son yanıt gerçekten alınan baytları gösterir.",
+    "body8": "## Adımlar",
+    "body10": "1. Aktarımdan önce kaynağı ölçün. 50 MiB veya altında tek istekle yükleyin. Üzerindeyse sürdürülebilir yükleme başlatın.\n2. Tek istekli aktarımda yalnız rakam içeren `Content-Length` gönderin. Eksik veya bozuk uzunluk 411 döndürür. 50 MiB üzeri, 413 ve `Files over 50 MB use /api/upload/init and the resumable upload` döndürür.\n3. Varsa `X-Dosya-Sha256: digest` ekleyin. Uyuşmazlık 400 ile `hash_mismatch`, beklenen ve alınan değerleri döndürür.\n4. Gövdeyi gönderirken durumu ve JSON hatasını saklayın. İzinli arabelleği aşan ölçülmüş gövde 413 ve `upload_declared_size_mismatch` döndürebilir.\n5. Politika retlerini tam mesajlarına göre ele alın: `This API key does not permit files larger than N bytes (max_file_size_bytes)`, `File exceeds the X GB size limit for this workspace` veya depolama kotası yanıtı.\n6. Başarılıysa yanıttaki gerçek saklanan boyutu ve dosya kimliğini okuyup üstveriyi alın. Sırf bildirilenden az bayt geldi diye başarılı yüklemeyi reddetmeyin. Ölçülen sonuç ve özete göre karar verin.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"API yüklemesinde boyut doğrulamak için API ve SDK başlangıç noktaları sunan dosya.dev geliştirici genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Geliştirici genel bakışı “API yüklemesinde dosya boyutunu doğrulayın” rehberinin API ve SDK başlangıç noktalarını sunar. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body14": "## Beklenen sonuç",
+    "body16": "İzinli gövde, ölçülen boyutu üstveriyle eşleşen dosya yanıtı üretir. İsteğe bağlı SHA-256 baytları doğrular. Fazla büyük, izin verilmeyen veya bozuk girdi güvenilir sonuca dönüşmeden reddedilir.",
+    "body18": "## Sorun giderme",
+    "body20": "**Sunucu 411 döndürüyor.** Gerçek bayt uzunluğunu onluk tabanda verin. Tek istekli aktarımda gövdeyi parçalar halinde göndermek bu gereği kaldırmaz.",
+    "body22": "**Dosya 50 MiB üzerinde.** `/api/upload/init`, 10 MiB parçalar ve tamamlama yolunu kullanın.",
+    "body24": "**Bildirilen ve saklanan boyut farklı.** Yanıtı esas alın. Özeti karşılaştırın. Devam etmeden veriyi üreten sistemi araştırın.",
+    "body26": "## İlgili rehberler",
+    "body28": "- [API ile yükleme](/developers/api-upload-file)\n- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [
+    {
+      "en": "content hash",
+      "tr": "içerik özeti",
+      "pos": "noun",
+      "where": "cryptographic digest used to verify byte identity",
+      "rejected": []
+    },
+    {
+      "en": "checksum",
+      "tr": "sağlama toplamı",
+      "pos": "noun",
+      "where": "integrity-check value; a missing check is distinct from a mismatch",
+      "rejected": []
+    },
+    {
+      "en": "multipart upload",
+      "tr": "çok parçalı yükleme",
+      "pos": "noun",
+      "where": "upload session split into numbered parts",
+      "rejected": []
+    },
+    {
+      "en": "one-shot upload",
+      "tr": "tek istekle yükleme",
+      "pos": "noun",
+      "where": "file sent in one upload request, distinct from resumable multipart sessions",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt8": {
+      "term": "Entry point API/SDK başlangıç noktasıdır."
+    },
+    "body6": {
+      "term": "Identity burada uçtan uca bayt eşitliğidir, profil bilgileri değildir."
+    },
+    "body10": {
+      "term": "Depolama kotası storage-quota anlamını korur."
+    },
+    "body12": {
+      "term": "Entry point API/SDK başlangıç noktasıdır."
+    },
+    "body20": {
+      "term": "Replace gerekliliği kaldırmak anlamındadır, metin düzenleyici düğmesi değildir."
+    }
+  }
+}

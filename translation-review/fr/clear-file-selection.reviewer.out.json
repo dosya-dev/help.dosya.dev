@@ -1,0 +1,44 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Effacer une sélection de plusieurs fichiers",
+    "summary": "Videz la sélection de fichiers et dossiers depuis la barre groupée de Fichiers. Comprenez les réinitialisations automatiques et évitez d’agir sur des éléments périmés.",
+    "verification": "Code source vérifié localement le 2026-10-14 dans apps/web/src/pages/files.tsx, apps/web/src/hooks/use-files-listing.ts, apps/web/src/lib/files-request.ts et apps/web/src/lib/library-request.ts. Le processus de sélection n’a pas été testé sur la page Fichiers en production.",
+    "keyword0": "effacer la sélection de fichiers",
+    "keyword1": "actions groupées sur les fichiers",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "keyword4": "gestion des fichiers",
+    "alt8": "Barre groupée de Fichiers avec badge de sélection et bouton d’effacement de tous les surlignages de fichiers et dossiers.",
+    "alt9": "Vue Fichiers permettant de vérifier qu’aucune carte ni ligne de fichier ou dossier ne reste marquée après l’effacement.",
+    "body0": "La page web Fichiers conserve en mémoire côté client les identifiants des fichiers et dossiers sélectionnés. **Effacer** vide les deux ensembles sans appel API. Aucun objet stocké ni traitement serveur ne change.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/clear-file-selection-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/clear-file-selection-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/clear-file-selection-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/clear-file-selection-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/clear-file-selection-workflow-map-2026-10-14.webp\" alt=\"Barre groupée de Fichiers avec badge de sélection et bouton d’effacement de tous les surlignages de fichiers et dossiers.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Utilisez Effacer dans la barre d’actions groupées, puis vérifiez la disparition du badge et de tous les surlignages de sélection. <a class=\"workflow-map-full\" href=\"/screenshots/clear-file-selection-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/clear-file-selection-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/clear-file-selection-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Avant de commencer",
+    "body6": "- Utilisez Fichiers dans le navigateur. La barre décrite est une commande web.\n- Vérifiez le badge, par exemple **Sélection : 3**, avant d’effacer pour contrôler la réinitialisation complète.\n- Si une confirmation de suppression ou d’une autre opération est ouverte, annulez-la d’abord. Effacer la sélection n’annule pas une requête déjà lancée.",
+    "body8": "## Étapes",
+    "body10": "1. Repérez les lignes ou cartes surlignées. Dossiers et fichiers comptent dans le même total.\n2. Dans la barre d’actions groupées, choisissez **Effacer** à côté de **Tout sélectionner**.\n3. Attendez l’animation de fermeture de 140 ms, ou son équivalent immédiat si les animations sont réduites.\n4. Vérifiez que le badge disparaît et que cases, contours et lignes surlignées reviennent à leur état normal.\n5. Commencez la sélection suivante à zéro.",
+    "body12": "Changer d’espace de travail, dossier, filtre, groupe, recherche, tri, page de liste ordinaire, type de bibliothèque ou tri de bibliothèque efface aussi la sélection. Une actualisation en arrière-plan ne vide pas une sélection en cours simplement parce que les lignes ont changé.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/organize-files-overview-2026-10-12.webp\"><img src=\"/screenshots/organize-files-overview-2026-10-12.webp\" alt=\"Vue Fichiers permettant de vérifier qu’aucune carte ni ligne de fichier ou dossier ne reste marquée après l’effacement.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Une sélection vide laisse la vue Fichiers inchangée et rend la barre d’actions groupées inactive. <a href=\"/screenshots/organize-files-overview-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body16": "## Résultat attendu",
+    "body18": "Le nombre d’éléments sélectionnés devient zéro, la barre groupée est inactive et repliée, et aucune route d’action groupée ne reçoit de requête. Fichiers, dossiers, favoris, groupes, versions et totaux de stockage restent inchangés.",
+    "body20": "Aucune annulation n’est enregistrée : l’effacement réinitialise seulement l’interface locale. Resélectionnez les éléments voulus en cas d’erreur.",
+    "body22": "## Dépannage",
+    "body24": "**Effacer n’est pas visible.** La barre apparaît après une première sélection par case ou clic avec touche de modification. Si rien n’est surligné, il ne reste rien à effacer.",
+    "body26": "**L’ancien nombre apparaît pendant la fermeture.** Le composant garde volontairement le dernier nombre pendant les 140 ms de fermeture pour ne pas afficher brièvement zéro. La barre n’est plus cliquable dès que la sélection est vide.",
+    "body28": "**Une action groupée a continué.** Effacer n’annule aucune opération déjà lancée : déplacement, suppression, restauration ou travail d’archivage. Lisez la notification de résultat et actualisez le dossier concerné.",
+    "body30": "## Guides associés",
+    "body32": "- [Organiser les fichiers](/files/organize-files)\n- [Déplacer et renommer les fichiers](/files/move-and-rename)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Processus est le terme fixe de workflow. Source désigne le code source, pas une connexion distante."
+    },
+    "body6": {
+      "free": "Sélection : 3 suit files.status.shownselectedSelected, utilisé dans files.tsx:1854, avec la valeur d’exemple 3 inchangée. Supprimer est l’action du catalogue, pas une autre opération."
+    },
+    "body18": {
+      "free": "Endpoint désigne la route d’API d’une action groupée, aucune requête n’est lancée par le seul effacement."
+    }
+  }
+}

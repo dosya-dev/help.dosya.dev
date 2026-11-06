@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Ergebnisse der Duplikatsuche prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Klären Sie fehlende oder stockende Ergebnisse anhand von Scanstatus, exakter Bytegleichheit, Größen- und Wiederholungsgrenzen sowie aktueller Workspace-Sichtbarkeit.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 anhand von apps/api/src/pages/api/duplicates.ts, apps/api/src/pages/api/internal/duplicate-hash-scan.ts, apps/api/src/lib/duplicates/plan.ts, apps/web/src/pages/duplicates.tsx, apps/cron/src/index.ts und apps/cron/wrangler.jsonc geprüft. Produktionswarteschlangen nicht untersucht.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Duplikatsuche Fehler beheben",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Bereinigung von Dateiduplikaten",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte zur Fehlerbehebung: Duplicates öffnen, Scanfortschritt abwarten, verdächtige Dateien auf exakte Gleichheit prüfen und neu laden.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Seite Duplicates mit zwei Gruppen exakter Kopien und insgesamt 55 MB freigebbarem Speicher.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Duplikate erscheinen erst nach der Berechnung der Inhaltshashes geeigneter Dateien. Die Seite kann daher während laufender Suche leer sein oder leer bleiben, weil verdächtige Dateien nicht bytegleich sind.",
+    "changed": true,
+    "why": "Die Hashberechnung wird ohne schwer lesbare Zusammensetzung in einer vollständigen Nominalphrase beschrieben."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicates-troubleshoot-scan-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/duplicates-troubleshoot-scan-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte zur Fehlerbehebung: Duplicates öffnen, Scanfortschritt abwarten, verdächtige Dateien auf exakte Gleichheit prüfen und neu laden.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Übersicht trennt Scanverzögerung vom gültigen Ergebnis, dass ähnliche Dateien keine exakten Duplikate sind. <a href=\"/screenshots/duplicates-troubleshoot-scan-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "**Seitenzustand erkennen.** Solange Kandidaten ausstehen, zeigt dosya **Ihre Dateien werden geprüft** und kündigt spätere Ergebnisse an. Die Webseite ruft alle 15 Sekunden ab. Bei einem Anfragefehler erscheint **Die Duplikate ließen sich nicht laden.** mit **Wiederholen**. **Keine Duplikate gefunden** allein beweist nichts. Die Suche wird je Workspace aktiviert. Bei API-Antwort `scan_enabled: false` zeigt die Seite dieselbe Leermeldung.",
+    "changed": true,
+    "why": "Ergebnisankündigung und Anfragefehler erhalten natürliche zeitliche Bezüge und Artikel."
+  },
+  "body6": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. Prüfen Sie Workspace und Zugriffsbereich. Mitgliedschaft und `access_files` sind nötig. Eine Ordnerbeschränkung begrenzt den Zugriff auf Ihren Unterbaum. Ausgeblendete Dateien werden herausgefiltert.\n2. Bestätigen Sie die aktivierte Workspace-Duplikatsuche. Anfangs ist sie deaktiviert, bis jemand mit der Berechtigung `change_duplicate_scan` sie einschaltet. Fehlt die Einstellung auf der Seite, lassen Sie Inhaber oder Support die Antwort von `/api/duplicates?workspace_id=...` prüfen. `scan_enabled: false` bedeutet, dass noch keine Aussage über Duplikate vorliegt.\n3. Warten Sie bei **Ihre Dateien werden geprüft** mindestens einen 15-Sekunden-Abruf und laden Sie dann neu. Der geplante Worker läuft alle zwei Minuten. Die Prüfung neuer Dateien startet daher nicht unbedingt sofort.\n4. Vergleichen Sie Dateien außerhalb der optischen Vorschau. Eine Gruppe benötigt gleiche Bytegröße und gleichen Inhaltshash. Ähnliche Bilder, Exporte oder Dokumente mit anderen Metadaten sind keine exakten Treffer.\n5. Prüfen Sie die Größe. Ein Lauf nimmt bis zu 100 Kandidaten und insgesamt 384 MiB an. Eine einzelne Datei über 256 MiB gilt für diesen Scan als zu groß. Nach drei erfolglosen Versuchen enden Wiederholungen.\n6. Bei mehr als 100 Gruppen zeigt die Seite nur die größten 100. Die Summen gelten weiter für alle Gruppen. Nach Bereinigung rücken kleinere Gruppen nach.\n7. Nutzen Sie **Wiederholen** nur bei Seitenladefehlern. Browserwiederholungen umgehen keine Dateigrenzen und setzen erschöpfte Hashversuche nicht zurück.",
+    "changed": true,
+    "why": "Zugriff, deaktivierte Suche, fehlende Aussage und der Start der Dateiprüfung werden grammatisch vollständig und mit passenden Handlungsträgern erklärt."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicate-groups-2026-10-12.webp\"><img src=\"/screenshots/duplicate-groups-2026-10-12.webp\" alt=\"Seite Duplicates mit zwei Gruppen exakter Kopien und insgesamt 55 MB freigebbarem Speicher.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Der Screenshot zeigt Gruppen nach erfolgreicher Hashberechnung, getrennt von laufender Suche und Leerzustand. <a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "**Aktuelle Speicherbegrenzung.** Der geplante Scan liest unterstützte D1-Dateizeilen. Workspaces mit Dateidatensätzen oder Objektwarteschlangen ausschließlich im Durable Object werden nicht verarbeitet. Ein leeres Ergebnis kann dort die Implementierungsgrenze statt einzigartiger Inhalte zeigen.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "**Angaben zur Eskalation.** Notieren Sie Workspace-ID, betroffene Datei-IDs, Bytegrößen, Uploadzeiten und den genauen Ladefehler. Halten Sie auch fest, ob **Ihre Dateien werden geprüft** weiterhin angezeigt wird. Laden Sie große Dateien nicht immer wieder zum Auslösen der Hashberechnung hoch. Das belegt zusätzlichen Speicher, ohne die Dateigrenze des Scans zu ändern.",
+    "changed": true,
+    "why": "Die unveränderte Statusmeldung wird als weiterhin angezeigte Meldung grammatisch korrekt eingebunden."
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Geeignete bytegleiche Dateien erscheinen gemeinsam. Andernfalls zeigt die Prüfung, ob eine ausgeschaltete Suche, der Zugriffsbereich, Sichtbarkeit, Größe, erschöpfte Versuche, eine nicht unterstützte Speicherablage oder tatsächliche Byteunterschiede die Ursache sind.",
+    "changed": true,
+    "why": "Die Prüfung klärt mögliche Ursachen; die Aufzählung erhält einen vollständigen Satzbezug."
+  },
+  "body20": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Exakte Duplikate nach der Suche verstehen](/files/review-duplicates)\n- [Dateien nach der Duplikatprüfung zurückholen](/files/restore-deleted)\n",
+    "changed": false,
+    "why": ""
+  }
+}

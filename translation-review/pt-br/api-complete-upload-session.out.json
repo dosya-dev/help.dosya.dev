@@ -1,0 +1,67 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Conclua e verifique um envio pela API",
+    "summary": "Envie todas as partes, conclua a sessão uma vez, recupere uma resposta perdida pelo status e confirme o registro do arquivo retornado com segurança.",
+    "verification": "Revisado localmente em 2026-10-15 com base em {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Status em produção: o fluxo de conclusão revisado ainda não foi conferido de novo ao vivo.",
+    "keyword0": "concluir sessão de envio pela API",
+    "keyword1": "sessões de envio da API REST",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: conferir números das partes enviadas, requisitar a conclusão, recuperar confirmação perdida pelo status e validar ID e bytes do arquivo retornado.",
+    "alt8": "Referência para concluir e verificar um envio pela API: página da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "A conclusão em várias partes transforma as partes enviadas em um registro de arquivo. Só se aplica se a criação da sessão retornou um objeto {keep00005} diferente de null. Um envio pequeno por PUT único termina na própria URL de envio.",
+    "body2": "{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}{keep00046}Quatro painéis: conferir números das partes enviadas, requisitar a conclusão, recuperar confirmação perdida pelo status e validar ID e bytes do arquivo retornado. {keep00047}Abrir captura de tela em tamanho original{keep00048}.{keep00049}{keep00050}",
+    "body4": "## Antes de concluir",
+    "body6": "Envie partes a {keep00006}. A numeração começa em 1 e não pode passar de {keep00007}. Todo corpo que não for o último deve ter exatamente o {keep00008} retornado. O último não pode ser vazio, mas pode ser menor. Hoje, cada parte tem 10 MiB, e nenhum corpo pode exceder esse limite. Repetir um número já aceito retorna {keep00009} com o ETag salvo, sem enviar os bytes de novo.",
+    "body8": "{keep00010} informa {keep00011}, {keep00012}, {keep00013}, {keep00014}, {keep00015}, a lista numérica {keep00016} e {keep00017}. Seu {keep00018} fica null até concluir com sucesso.",
+    "body10": "## Etapas",
+    "body12": "1. Busque o status da sessão e compare {keep00019} com cada número de 1 até {keep00020}.\n2. Reenvie só as partes faltantes, mantendo exatamente {keep00021} nas que não são finais. Aceite {keep00022} como sucesso de uma tentativa anterior.\n3. Chame {keep00023} sem corpo JSON após todas as partes exigidas estarem presentes.\n4. Guarde {keep00024}, {keep00025} real, {keep00026}, {keep00027}, nome, extensão, tipo MIME, região e data e hora de criação da resposta HTTP 201.\n5. Se a resposta de conclusão se perder, consulte o endpoint de status antes de repetir. {keep00028} e seu {keep00029} diferente de null recuperam o resultado.\n6. Consulte {keep00030} com credencial que permita leitura ou confirme no dosya. Compare destino, nome e total real de bytes.",
+    "body14": "## Respostas de conclusão",
+    "body16": "Uma conclusão bem-sucedida em várias partes retorna {keep00031} e {keep00032}. Esse booleano significa que as partes montadas não foram conferidas com um hash do cliente. Não indica divergência de soma de verificação.",
+    "body18": "O dosya recusa uma sessão desconhecida com {keep00033}. Retorna {keep00034} se não houver envio em várias partes no armazenamento e {keep00035} se faltarem partes. Repetir a conclusão retorna 409 {keep00036}. Uma reserva de conclusão antiga pode responder {keep00037}.",
+    "body20": "Uma sessão em várias partes pendente, em envio ou com falha pode entrar na limpeza após 24 horas sem atividade. Isso não garante o horário da limpeza. Uma inicialização posterior pode agendá-la, e a rotina de cobrança por hora faz uma passagem limitada pelos dados no D1. Sessões em Durable Objects dependem de atividade posterior de membros. Como último recurso, o ciclo de vida do armazenamento cancela partes incompletas sete dias após iniciar.",
+    "body22": "Para espaços de trabalho com dados no D1, a rotina de cobrança remove sessões concluídas e com falha após sete dias. Recuperar uma resposta de conclusão perdida pelo status fica limitado a essa retenção. A limpeza citada não estabelece o mesmo prazo de retenção de registros em Durable Objects. Recupere a confirmação logo, enquanto a rota de status ainda responde. Registros pendentes têm um limite separado de 600 segundos nas limpezas. Uma vaga de transferência da credencial sem renovação é liberada após 15 minutos. Concluir libera essa vaga. A gravação final no armazenamento e no banco de dados não pode ser desfeita pela sessão de envio. Remover depois exige o fluxo comum de lixeira e exclusão permanente de arquivos.",
+    "body24": "O envio pode se tornar uma nova versão de um arquivo ativo com o mesmo nome. Use um nome de destino único se precisar de um arquivo separado.",
+    "body26": "## Resultado esperado",
+    "body28": "Uma resposta HTTP 201 identifica o arquivo concluído e informa os bytes contados das partes enviadas. Consultar o status depois retorna {keep00038} e o mesmo identificador de arquivo.",
+    "body30": "{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}Referência para concluir e verificar um envio pela API: página da API REST do dosya com links Get API Key e View SDKs. {keep00056}Abrir captura de tela em tamanho original{keep00057}.{keep00058}{keep00059}",
+    "body32": "## Guias relacionados",
+    "body34": "- [Envie pela API]({keep00060})\n- [Início rápido da API REST]({keep00061})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "catalog": "Get API Key and View SDKs are English screenshot labels and remain exact.",
+      "term": "Get API Key is immutable English screenshot text."
+    },
+    "body30": {
+      "catalog": "English screenshot controls remain unchanged.",
+      "term": "Get API Key is immutable English screenshot text."
+    },
+    "verification": {
+      "term": "Fluxo de conclusão names this specific completion workflow."
+    },
+    "alt7": {
+      "term": "Confirmação is the API completion result, not billing checkout recibo."
+    },
+    "body2": {
+      "term": "Confirmação is the API completion result, not billing checkout recibo."
+    },
+    "body12": {
+      "term": "Consultar/chamar/buscar is the actual imperative request action here."
+    },
+    "body22": {
+      "term": "Confirmação is the API completion result, not billing checkout recibo."
+    },
+    "body24": {
+      "term": "Nova/outra is correctly inflected for the version/session; glossary Novo only names the creation menu."
+    },
+    "body28": {
+      "term": "Consultar/chamar/buscar is the actual imperative request action here."
+    },
+    "body6": {
+      "term": "Build every body is the ordinary instruction to form each request body; the target preserves exactly returned part_size and final-part conditions. No generated development build artifact is involved. In this field, 'cepted returns `already_uploaded:true` with the stored ETag instead of sending the bytes again.' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence."
+    }
+  }
+}

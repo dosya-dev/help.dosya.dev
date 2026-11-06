@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Connect an SFTP client",
   "summary": "Configure SFTP host, port and password authentication, verify the SSH host key, and test workspace transfers within the gateway’s limits.",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Source-derived connection and process map, no production fingerprint or live-client certification. OPEN/CLOSE inspected: write handles start empty, zero-byte CLOSE skips upload, and the current gateway does not support durable upload resume. Official reference: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5.",
+  "verification": "Reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Source-derived connection and process map, no production fingerprint or live-client certification. OPEN/CLOSE inspected: write handles start empty, zero-byte CLOSE skips upload, and the current gateway does not support durable upload resume. Official reference: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -104,7 +104,7 @@ SFTP translates API 403 to permission denied, 404 to no-such-file and other fail
 
 ## Disconnect and revoke
 
-Use `bye` or disconnect the client. Remove saved credentials separately and revoke the dedicated key in **Profile → API keys** when its access should end. A successful login cache and role-permission cache can each lag up to 60 seconds; an already-open connection is not proof a revoked key can still commit operations. Reconnect after a role change and verify the required action. Revoking credentials does not delete existing workspace files.
+Use `bye` or disconnect the client. Remove saved credentials separately and revoke the dedicated key in **Profile → API keys** when its access should end. The SFTP successful-login and role-permission caches each last up to 60 seconds, but API authorization has separate caches, so 60 seconds is not a total revocation guarantee. After invalidation settles, reconnect and verify the required action is refused. An already-open connection is not proof a revoked key can still commit operations. Revoking credentials does not delete existing workspace files.
 
 ## Related guides
 

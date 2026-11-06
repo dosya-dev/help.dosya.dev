@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "Revisa los miembros de Vault en la aplicación de escritorio",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Revisa la pertenencia a Vault, invita a un usuario existente de dosya, revoca acceso renovando las claves y conoce los permisos y límites aplicables.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Verificado localmente frente a apps/desktop/src/renderer/components/vault/VaultMembers.tsx, apps/desktop/src/renderer/lib/vault/engine.ts, packages/e2ee-client/src/workspace.ts y apps/api/src/pages/api/e2ee/role-gates.unit.test.ts. No se probó el comportamiento ni se realizó ninguna acción en producción.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "miembros de Vault en escritorio",
+    "changed": true,
+    "why": "Conservo la grafía oficial del área."
+  },
+  "keyword1": {
+    "text": "Vault en la aplicación de escritorio",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "ayuda de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "almacenamiento en la nube de escritorio",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Flujo de miembros de Vault en escritorio: lista de miembros, campo de invitación por correo y confirmación de revocación.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Vista de Vault con claves del espacio cifrado selladas por separado para cada miembro autorizado.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "**Miembros** lista las cuentas cuyas claves de cifrado pueden abrir el espacio elegido. Compartir sella la clave del espacio para la clave pública de cifrado de un usuario existente de dosya. dosya guarda esa concesión de acceso sellada sin conocer la clave del espacio.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-vault-members-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-vault-members-help-workflow-2026-10-14.webp\" alt=\"Flujo de miembros de Vault en escritorio: lista de miembros, campo de invitación por correo y confirmación de revocación.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Verifica el nombre del espacio y el correo del miembro antes de conceder o revocar acceso cifrado. <a href=\"/screenshots/desktop-vault-members-help-workflow-2026-10-14.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Completo los artículos de la coordinación."
+  },
+  "body4": {
+    "text": "## Antes de empezar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Desbloquea Vault y abre el espacio previsto. El título dice **Miembros: _Space name_**.\n- El destinatario ya debe tener cuenta de dosya e identidad E2EE. Si el directorio de claves no encuentra identidad para ese correo, indica **Esa persona aún no ha configurado el cifrado.**.\n- Si el espacio está vinculado a un espacio de trabajo de almacenamiento, ver miembros requiere **view_team_members**, invitar requiere **invite_members** y revocar a otra persona requiere **manage_roles**. Los espacios antiguos sin vincular usan la pertenencia al espacio cifrado: no hay rol de espacio de trabajo que consultar.\n- Vault no requiere un plan aparte. Los roles del espacio de trabajo y la pertenencia actual al espacio controlan estas acciones.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Pulsa **Miembros** en el espacio abierto. Busca tu correo: aparece con **Tú** y sin botón de revocación en esa fila.\n2. Para invitar, escribe el correo exacto de su cuenta en **compañero@ejemplo.com** y pulsa **Invitar**. Intro hace lo mismo.\n3. Verifica a la persona por otro canal antes de compartir. El diálogo avisa: **El acceso se concede al confiar en el primer uso. Verifica la identidad por otro medio. La protección automática mediante transparencia de claves llegará más adelante.**\n4. Confirma que el correo nuevo aparece en la lista. El destinatario descubre el espacio en **Compartido conmigo** cuando su aplicación actualiza la lista de pertenencia. No se envía ningún archivo sin cifrar por correo.\n5. Para quitar a otro miembro, elige **Revocar acceso**, lee **¿Revocar el acceso?** y pulsa **Revocar** solo tras confirmar el correo y el nombre del espacio.",
+    "changed": true,
+    "why": "Completo los artículos de la coordinación."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-overview-2026-10-13.webp\"><img src=\"/screenshots/vault-overview-2026-10-13.webp\" alt=\"Vista de Vault con claves del espacio cifrado selladas por separado para cada miembro autorizado.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Cada miembro autorizado recibe una concesión de acceso con clave sellada, no la clave de cifrado del espacio sin cifrar. <a href=\"/screenshots/vault-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Qué cambia al revocar",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "La revocación renueva la clave del espacio y vuelve a sellar registros de archivos y carpetas para los miembros restantes. Un espacio grande puede estar ocupado un tiempo apreciable: deja dosya abierto hasta que se actualice la lista. La persona eliminada no puede leer contenido futuro, pero conserva lo descargado antes, que no puedes retirar.",
+    "changed": true,
+    "why": "Aclaro que la revocación no retira las copias descargadas."
+  },
+  "body18": {
+    "text": "No puedes revocar tu propio acceso: la interfaz omite **Revocar acceso** en tu fila y el cliente de cifrado rechaza hacerlo antes de enviar la renovación de claves. Otro miembro actual puede elegir al creador del espacio, pero el servidor rechaza la petición con **The creator of this workspace cannot be revoked**. La revocación afecta a la seguridad y no se deshace automáticamente. Si fue un error, hay que conceder acceso de nuevo con otra clave sellada.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Resolución de problemas",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- **You don’t have permission to view members of this workspace**: pide **view_team_members** a un administrador del espacio de trabajo.\n- **You don’t have permission to add members to this workspace**: un propietario o gestor de roles debe conceder **invite_members** o invitar.\n- **You don’t have permission to remove members from this workspace**: al rol actual le falta **manage_roles**.\n- **No se pudo revocar.** conserva la pertenencia existente. Reintenta tras recuperar conexión o permiso. No des por completada la renovación de claves.\n- **Aún no hay miembros.** puede indicar que la petición no devolvió filas visibles. Confirma que sigues siendo miembro y reabre el espacio antes de intentar una concesión de acceso.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "La lista refleja la concesión de acceso o la revocación completada. El invitado recibe acceso cifrado mediante sus claves. Tras renovar las claves con éxito, la cuenta revocada pierde acceso futuro al espacio; las copias exportadas antes quedan fuera del control de dosya.",
+    "changed": true,
+    "why": "Completo los artículos de la coordinación."
+  },
+  "body28": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [Entiende Vault](/files/vault-overview)\n- [Recupera Vault](/files/vault-recovery)\n",
+    "changed": false,
+    "why": ""
+  }
+}

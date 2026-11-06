@@ -1,0 +1,77 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Corrige un error de hora en la firma S3",
+    "summary": "Distingue una firma S3 que no coincide de una URL prefirmada caducada, revisa el reloj del equipo que firma y reintenta con una solicitud nueva de solo lectura a dosya.",
+    "verification": "Revisado el 14/10/2026 frente a implementación y pruebas locales. Evidencias: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧. El código no implementa ⟦LITERALB⟧ ni tolerancia al desfase en cabeceras normales o prefirmas futuras. Referencias oficiales: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://support.apple.com/guide/mac-help/set-the-date-and-time-mchlp2996/mac; https://learn.microsoft.com/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings; https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html. Comandos externos derivados de fuentes y comprobados con casos locales temporales donde se indica; sin credenciales de producción ni escrituras remotas. Las capturas mantienen su alcance de verificación original. Fuentes oficiales adicionales consultadas: https://github.com/systemd/systemd/blob/main/man/timedatectl.xml; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Corrección de revisión: la ilustración anterior se sustituyó por un diagrama del proceso derivado de fuentes que sigue la guía actual. Se inspeccionaron ambos temas de 1200x675 sin texto cortado y el comportamiento en página estrecha y a tamaño completo; muestran fases de comandos, no una interfaz inventada. Corrección puntual del 22/10/2026 frente a ⟦KEEPTOKENJ⟧, ⟦KEEPTOKENK⟧ y ⟦KEEPTOKENL⟧: distingue pérdida de clave secreta de posible exposición, prioriza revocarla ante exposición y mantiene la salvedad de propagación de caché documentada. La fecha de revisión completa y las capturas mantienen su alcance original. No se cambió ninguna credencial ni se ejecutó ninguna solicitud remota.",
+    "keyword0": "corregir error S3 ⟦LITERALB⟧",
+    "keyword1": "error SignatureDoesNotMatch",
+    "keyword2": "URL prefirmada caducada",
+    "keyword3": "reloj y firma S3",
+    "alt7": "Diagrama: distingue una firma que no coincide de una URL prefirmada caducada, comprueba quién firma, crea una solicitud nueva y prueba un listado del contenedor de solo lectura.",
+    "body0": "Lee los valores exactos ⟦KEEPTOKENBN⟧ y ⟦KEEPTOKENBO⟧ de la respuesta S3 antes de cambiar el reloj o las credenciales. ⟦KEEPTOKENP⟧, ⟦KEEPTOKENQ⟧ y una URL prefirmada caducada son errores distintos. La pasarela actual de dosya devuelve los dos últimos casos descritos abajo: **no** implementa una respuesta ⟦KEEPTOKENR⟧ ni una tolerancia documentada al desfase del reloj en solicitudes normales.",
+    "body2": "⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧Diagrama: distingue una firma que no coincide de una URL prefirmada caducada, comprueba quién firma, crea una solicitud nueva y prueba un listado del contenedor de solo lectura. ⟦KEEPTOKENBF⟧Abrir captura a tamaño completo⟦KEEPTOKENBG⟧.⟦KEEPTOKENBH⟧⟦KEEPTOKENBI⟧",
+    "body4": "## Antes de empezar: identifica el error real",
+    "body6": "Guarda el estado, los valores ⟦LITERALD⟧ del XML sin datos sensibles, la versión del cliente y el servidor/ruta real del punto de conexión de una operación con error. El XML de autenticación de dosya incluye **⟦LITERALG⟧** (ahora ⟦KEEPTOKENS⟧), no un campo garantizado de hora del servidor o desfase máximo. Quita ⟦LITERALC⟧, los secretos S3 y toda la consulta de la URL prefirmada de lo que compartas.",
+    "body8": "| Respuesta | Significado en la implementación actual de dosya |\n| --- | --- |\n| 403 ⟦KEEPTOKENT⟧ / ⟦KEEPTOKENU⟧ | La firma SigV4 recalculada difiere. Revisa el par de claves o los datos firmados que hayan cambiado. Este mensaje por sí solo no prueba que el reloj esté mal. |\n| 403 ⟦KEEPTOKENV⟧ / ⟦KEEPTOKENW⟧ | La solicitud prefirmada supera su marca de tiempo firmada más la duración declarada. |\n| 400 ⟦KEEPTOKENX⟧ / ⟦KEEPTOKENY⟧ | La solicitud autenticada por consulta omitió la duración de validez obligatoria. |\n| 400 ⟦KEEPTOKENZ⟧ / ⟦KEEPTOKENAA⟧ | La duración declarada no es válida. Regenera la solicitud en vez de editarla. |\n| 400 ⟦KEEPTOKENAB⟧ / ⟦KEEPTOKENAC⟧ | La fecha prefirmada no tiene el formato ⟦KEEPTOKENAD⟧ que lee el analizador. |\n| 403 ⟦KEEPTOKENAE⟧ / ⟦KEEPTOKENAF⟧ | La solicitud firmada por cabecera no tiene marca de tiempo. |\n| 403 ⟦KEEPTOKENAG⟧ | Su ID de acceso no es válido, está revocado o caducado, o no está disponible por otro motivo. Sincronizar la hora no restablece la clave. |",
+    "body10": "La duración verificada de una prefirma es **1–604.800 segundos (siete días)**. El servidor acepta el instante exacto de caducidad y rechaza cualquier instante posterior. El código actual de cabeceras no comprueba un margen general de «±5/15 minutos» y las prefirmas no tienen margen de desfase futuro. No confíes en que una firma de cabecera antigua siga sirviendo ni supongas una tolerancia AWS: genera una solicitud nueva en cada reintento.",
+    "body12": "Si el cliente indica **⟦LITERALB⟧**, comprueba si la solicitud fue realmente a ⟦KEEPTOKENAH⟧, en vez de AWS, otro servicio o un proxy. La explicación del cliente puede resumir otra respuesta subyacente. La [guía de resolución de problemas](⟦KEEPTOKENBJ⟧) de AWS explica errores de firma AWS por el reloj; no establece una política de hora de dosya.",
+    "body14": "## Pasos: revisa la hora en el equipo que firma",
+    "body16": "1. Pausa la tarea automática con errores para que deje de reenviar los mismos datos firmados. Anota si firma tu ordenador, un contenedor, un ejecutor de compilaciones o un servidor de aplicaciones: corregir el reloj del navegador no repara una firma creada en otro equipo.\n2. Inspecciona la hora UTC de ese sistema. Los comandos siguientes solo muestran hora y estado; no cambian el equipo:\n⟦KEEPTOKENM⟧\n⟦KEEPTOKENN⟧",
+    "body18": "3. Compara con una referencia horaria de confianza de tu organización. UTC representa el mismo instante en todas las zonas; cambiar solo la zona visible no sincroniza el reloj. La cabecera ⟦LITERALH⟧ de un servidor puede revelar grandes diferencias, pero no es un servicio de referencia horaria y los proxies o cachés pueden hacerla engañosa.\n4. Si la hora es incorrecta, usa el ajuste automático admitido por el sistema o el servicio horario del administrador. En macOS, ⟦LITERALE⟧ ofrece fecha/hora automáticas; en Windows, ⟦LITERALF⟧ ofrece controles de sincronización; en Linux con systemd, revisa el estado NTP. En dispositivos gestionados, máquinas virtuales y contenedores, puede hacer falta que el administrador del anfitrión corrija la sincronización. Vuelve a confirmar la salida UTC tras cambiarla.",
+    "body20": "Estos comandos pueden necesitar un servicio o permiso de tu plataforma. Que ⟦KEEPTOKENAI⟧ o ⟦KEEPTOKENAJ⟧ dé error no prueba que las credenciales de dosya sean inválidas. Mantén sincronizado al firmante sin desactivar la verificación HTTPS ni ampliar los permisos de la clave.",
+    "body22": "## Pasos: prueba una solicitud nueva de solo lectura",
+    "body24": "Usa un perfil de AWS CLI v2 bien configurado, aquí ⟦KEEPTOKENAK⟧. Debe tener el par ID de acceso/clave secreta **S3**, con ⟦KEEPTOKENAL⟧ y ⟦KEEPTOKENAM⟧ fijado en ⟦KEEPTOKENAN⟧. Obtén el par en ⟦KEEPTOKENBP⟧, despliega una clave con S3 y elige ⟦KEEPTOKENBQ⟧; la clave secreta solo está disponible en ese diálogo de generación. Usa una clave **Solo lectura** para diagnosticar, limitada a tu espacio de trabajo y con la pasarela S3 permitida. Tu rol también debe permitir S3 y el listado de archivos.",
+    "body26": "Configura el perfil de forma interactiva con ⟦KEEPTOKENAO⟧ en vez de pasar la clave secreta como argumento del intérprete. Nunca sobrescribas otro perfil no relacionado. Fija el direccionamiento por ruta con ⟦KEEPTOKENAP⟧. Sustituye ⟦KEEPTOKENAQ⟧ por **⟦LITERALJ⟧** de **Integraciones → S3**:\n⟦KEEPTOKENO⟧",
+    "body28": "Este comando firma una solicitud nueva; reintentar una URL prefirmada guardada no lo hace. Espera una página de listado, quizá sin ⟦LITERALI⟧ si la ubicación está vacía, y un código de salida cero de la CLI. Listar en solo lectura no sobrescribe ni elimina archivos. Si la solicitud se rechaza por protocolo, rol, IP, horas activas o uso, se ha resuelto el síntoma de hora/firma, pero aún debes corregir el acceso. La clave no puede superar tu rol. No hace falta mejorar el plan solo para corregir la firma, aunque siguen vigentes los límites de claves y las cuotas habituales.",
+    "body30": "## Enlaces prefirmados, proxies y firmas que no coinciden",
+    "body32": "**URL caducada.** Pide a la aplicación de confianza que la generó que cree otra cuando su firmante tenga la hora correcta. No amplíes ⟦KEEPTOKENAR⟧, reescribas ⟦KEEPTOKENAS⟧ ni quites parámetros a mano: participan en la firma. Una URL prefirmada contiene credenciales: compártela solo con el destinatario previsto y nunca en diagnósticos públicos. Regenerarla da una URL nueva, no un enlace público permanente de dosya. Revocar la credencial de la que depende también elimina el acceso.",
+    "body34": "**La hora es correcta pero persiste SignatureDoesNotMatch.** Empareja el ID ⟦KEEPTOKENAT⟧ con la clave secreta generada para esa misma clave. Confirma que el punto de conexión incluye ⟦KEEPTOKENAU⟧, está activo el direccionamiento por ruta y llegan intactos el método, la ruta del objeto, la consulta codificada, la cabecera ⟦LITERALK⟧ y la cabecera de hash del contenido firmados. Un proxy que reescriba un componente firmado puede invalidar la firma. Revisa qué perfil elige la tarea que falla: sin ⟦KEEPTOKENAV⟧ explícito, puede usar credenciales del entorno. Inspecciona en privado los orígenes previstos con ⟦KEEPTOKENAW⟧.",
+    "body36": "**Solicitud en caché o repetida.** Evita que la tarea reutilice cabeceras ⟦LITERALC⟧ o URLs prefirmadas guardadas y deja que su SDK firme cada solicitud al enviarla. Reenviar los mismos bytes conserva la caducidad antigua. Si pruebas acceso directo sin proxy, compara las rutas con una firma nueva en cada una, sin llevar la misma firma entre servidores distintos.",
+    "body38": "**Clave secreta perdida o expuesta.** ⟦KEEPTOKENBR⟧ de S3 no permite recuperarla. Si se ha perdido sin sospecha de exposición, crea credenciales de sustitución, actualiza el firmante, valídalas y después revoca la clave antigua. Si sospechas exposición, revoca primero la clave de API expuesta y acepta la interrupción temporal: no la mantengas activa mientras pruebas otra. Revocar es irreversible y afecta a todos los clientes que usan esa clave o par, pero deja intactos los archivos en la nube. La invalidación de caché empieza al revocar, aunque otros entornos aislados o cachés perimetrales pueden retener la autorización temporalmente. Verifica que la credencial antigua se rechace con una solicitud inocua de solo lectura. No renueves claves de otros clientes solo porque una solicitud esté mal formada.",
+    "body40": "## Resultado esperado",
+    "body42": "Una solicitud nueva de solo lectura funciona en el contenedor de dosya previsto o devuelve un rechazo de acceso exacto que puedes diagnosticar aparte. No hizo falta modificar datos para comprobar la firma. Anota en privado el firmante, punto de conexión y marca de tiempo corregidos para que la tarea programada use la misma configuración la próxima vez.",
+    "body44": "## Guías relacionadas",
+    "body46": "- [Perfil de AWS CLI y prueba de transferencia](⟦KEEPTOKENBK⟧)\n- [Campos de conexión S3 y límites de permisos](⟦KEEPTOKENBL⟧)\n- [Resuelve otros errores de acceso S3](⟦KEEPTOKENBM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source is implementation provenance and diagram provenance, not remote-import origen; scope is review scope alcance, not API-key ámbito."
+    },
+    "body10": {
+      "numbers": "604,800 is English thousands notation; Spanish preserves the same integer as 604.800.",
+      "decimal": "604.800 is the integer 604800 with Spanish thousands point, not a decimal."
+    },
+    "body34": {
+      "term": "Match means correctly pair the exact ID and secret, not a search-hit coincidencia."
+    },
+    "body38": {
+      "term": "Replacement credentials are sustitución, not text-editor Reemplazar; rotate is key renewal, not unrelated changes."
+    },
+    "summary": {
+      "term": "Expiry is expressed by caducada, the inflected adjective of caducidad."
+    },
+    "alt7": {
+      "term": "Expiry is expressed by caducada, the inflected adjective of caducidad."
+    },
+    "body2": {
+      "term": "Expiry is expressed by caducada, the inflected adjective of caducidad."
+    },
+    "body8": {
+      "term": "Expiry is the declared validity duration duración and exceeded signed deadline in the exact error table."
+    },
+    "body16": {
+      "term": "Payload here is signed HTTP request content datos firmados, not webhook event datos del evento."
+    },
+    "body18": {
+      "term": "Source is a trusted time reference referencia horaria, not remote-import origen."
+    },
+    "body22": {
+      "term": "Issue is the verb send a request, not support-rating issue problema."
+    },
+    "body26": {
+      "term": "Replace is substituting the example bucket placeholder, not editor Reemplazar."
+    }
+  }
+}

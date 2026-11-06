@@ -1,0 +1,58 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Retomar um envio após uma interrupção de rede",
+    "summary": "Recupere um envio à nuvem interrompido pela rede: repita na mesma aba ou selecione o arquivo original novamente após recarregar a página.",
+    "verification": "Revisão local do código em 2026-10-14 com base em apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-persistence.ts, apps/web/src/stores/uploads.ts, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.test.ts, apps/web/src/lib/upload-persistence.test.ts, apps/api/src/lib/upload/body-pipeline.ts e apps/api/src/pages/api/upload/[sessionId]/status.ts. Foram verificados o tratamento de erros de rede, a preservação de Erro após recarregar, a recuperação de linhas na fila/em envio como Interrompido, a mudança por Reenviar todas as falhas sem objeto File mantido, a validação exata de nome e tamanho em Retomar, o limite de 50 MiB para envio em várias partes, o reuso de partes de 10 MiB, o reinício em requisição única, as sessões concluídas sem atalhos de arquivo e os itens cancelados. A captura de tela existente da linha com falha foi examinada. Nenhum recurso visual mudou.",
+    "keyword0": "retomar envio após falha de rede",
+    "keyword1": "repetir envio à nuvem com falha",
+    "keyword2": "envio de arquivo interrompido pela rede",
+    "keyword3": "fila de envios do dosya",
+    "alt7": "Página Upload files do dosya com recovery-example.txt marcado Error após Network error e Retry disponível na linha com falha.",
+    "body0": "Uma transferência com falha pode mostrar **Erro de rede.** em uma linha **Erro**. Se a mesma aba ainda tiver o arquivo original, **Repetir** recoloca a linha na fila. Recarregar mantém a linha **Erro**, mas remove seus bytes. Escolha **Reenviar todas as falhas** para mudá-la para **Interrompido** e use **Retomar** para selecionar o original. Uma linha ainda **Na fila** ou **Uploading** ao recarregar vira **Interrompido** imediatamente.",
+    "body2": "## Antes de começar",
+    "body4": "- Mantenha o arquivo original com o mesmo nome e tamanho. Retomar recusa outra seleção com **O arquivo não corresponde: o nome ou o tamanho é diferente.**\n- Confirme o espaço de trabalho e o destino da linha antes de continuar. Repetir não move o envio para a pasta aberta no momento.\n- Restabeleça uma conexão estável antes de escolher uma ação. Repetir várias vezes não corrige uma rede indisponível.",
+    "body6": "## Etapas: retomar um envio após uma interrupção de rede",
+    "body8": "1. Abra **Envios** ou expanda a lista de envios no canto inferior direito.\n2. Identifique a linha com falha pelo nome, tamanho, espaço de trabalho e destino. Registre o erro antes de mudar algo.\n3. Restabeleça a conexão e abra uma página normalmente para confirmar que a condição **Erro de rede.** foi resolvida.\n4. Se a aba ficou aberta e **Repetir** está ativo na linha **Erro**, selecione-o. O dosya limpa o erro anterior e devolve o mesmo item a **Na fila**.\n5. Após recarregar, uma linha com falha continua **Erro**, com Repetir desativado. Confira todas as linhas com falha e escolha **Reenviar todas as falhas**. As linhas sem originais mantidos mudam para **Interrompido** e guardam o erro anterior como referência.\n6. Escolha **Retomar** na linha **Interrompido** afetada, selecione o arquivo original sem alterações e confirme no seletor. Uma linha que estava Na fila ou Uploading ao recarregar pode começar nesta etapa, pois a recuperação já a marcou como Interrompido.\n7. Acompanhe a volta da linha a **Na fila** ou **Uploading**. Aguarde **Concluído** e use **Ver arquivo** ou **Abrir local de destino** para conferir o resultado armazenado.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/upload-error-retry-2026-10-11.webp\"><img src=\"/screenshots/upload-error-retry-2026-10-11.webp\" alt=\"Página Upload files do dosya com recovery-example.txt marcado Error após Network error e Retry disponível na linha com falha.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption><strong>Network error</strong> aparece abaixo do arquivo afetado. Restabeleça a conexão e escolha <strong>Retry</strong> nessa linha. <a href=\"/screenshots/upload-error-retry-2026-10-11.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body12": "Primeiro, tente reenviar um item afetado. **Reenviar todas as falhas** só recoloca na fila linhas cujos arquivos ainda estão disponíveis nesta aba. Linhas recarregadas ficam como **Interrompido** para você selecionar os originais novamente.",
+    "body14": "## Resultado esperado",
+    "body16": "A linha original da fila chega a **Concluído**, e um arquivo aparece no destino original. Arquivos maiores que 50 MiB usam envio em várias partes de 10 MiB e podem reaproveitar partes que o servidor ainda registra como enviadas. Arquivos de até 50 MiB reiniciam sua requisição única do zero após serem selecionados novamente.",
+    "body18": "Se o servidor indicar que a sessão retomada já terminou, a linha muda para **Concluído** sem enviar novamente. A linha recuperada pode não ter atalho direto **Ver arquivo** ou **Abrir local de destino**. Abra **Arquivos** e confira manualmente o destino registrado.",
+    "body20": "## Limites e detalhes importantes",
+    "body22": "- Repetir continua o mesmo item da fila. Soltar o arquivo na área principal de envio cria outro item e pode gerar duplicata ou conflito de nome.\n- Arquivos maiores que 50 MiB usam partes de 10 MiB e podem retomar a partir das partes ainda registradas no servidor. Retomar consulta o estado do servidor, sem confiar só na porcentagem salva no navegador.\n- Arquivos de até 50 MiB usam uma requisição. Não têm partes reaproveitáveis. Retomar reinicia essa requisição do zero.\n- Retomar só valida nome e tamanho na seleção. Mantenha o original sem alterações, pois outro arquivo pode ter os mesmos valores.\n- Recarregar preserva no máximo os 50 registros mais recentes nesse navegador. Preserva metadados, não o conteúdo local do arquivo.\n- O dosya avisa antes de fechar ou recarregar se houver linhas **Na fila** ou **Uploading**. Desligar o navegador ou dispositivo ainda pode interrompê-las.\n- Uma tentativa parada de propósito, com estado **Cancelado**, não pode ser retomada. Confira Arquivos e inicie um novo envio se não houver cópia concluída.",
+    "body24": "## Solução de problemas",
+    "body26": "**Repetir está desativado após recarregar.** A linha com falha continua corretamente **Erro**, mas o navegador não tem mais os bytes do original. Escolha **Reenviar todas as falhas** para mudá-la para **Interrompido**. Selecione **Retomar** e escolha o arquivo original com o mesmo nome e tamanho.",
+    "body28": "**A linha já está Interrompido após recarregar.** Estava Na fila ou Uploading. Selecione **Retomar** diretamente. **Reenviar todas as falhas** só é necessário para mudar linhas Erro mantidas.",
+    "body30": "**Retomar diz que o arquivo não corresponde.** Selecione o arquivo com o nome original e o tamanho original em bytes. Se o arquivo foi editado ou substituído, mantenha a linha interrompida como referência e inicie intencionalmente um novo envio.",
+    "body32": "**A linha falha de novo imediatamente.** Copie a nova mensagem. Falhas de armazenamento, extensão, permissão, bloqueio de destino e limite do espaço de trabalho exigem corrigir a causa indicada antes de tentar o envio novamente.",
+    "body34": "**Há duas linhas para o mesmo arquivo.** Não continue repetindo ambas. Confira se alguma cópia chegou a Arquivos, cancele a tentativa ativa desnecessária e mantenha a linha com destino correto.",
+    "body36": "## Guias relacionados",
+    "body38": "- [Resolver problemas de envio](/troubleshooting/failed-upload)\n- [Recuperar um envio após atualizar a página](/uploading/upload-recover-after-refresh)\n- [Cancelar um envio](/uploading/cancel-upload)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed means code inspection, rendered revisão do código, not import origem/document fonte. Canceled-item handling uses regular BR plural itens cancelados."
+    },
+    "body8": {
+      "term": "Rows move to a state means mudam para, not the Mover file operation."
+    },
+    "body16": {
+      "term": "Multipart transfer is the scoped approved envio em várias partes, preserving the multipart technical noun rather than a generic transferência."
+    },
+    "body22": {
+      "term": "Server status is session estado, not service availability status."
+    },
+    "body26": {
+      "term": "Move that row to Interrupted means mudar o estado, not the Mover file operation."
+    },
+    "body30": {
+      "term": "File does not match means arquivo não corresponde, not search resultado."
+    },
+    "body32": {
+      "term": "Copy is imperative Copie, not file-name suffix cópia."
+    }
+  }
+}

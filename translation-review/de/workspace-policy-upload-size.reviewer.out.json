@@ -1,0 +1,67 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Maximale Upload-Dateigröße im Workspace festlegen",
+    "summary": "Begrenzen Sie einzelne Upload-Dateien. Verstehen Sie die Durchsetzung in GiB über Uploadwege hinweg und testen Sie die Grenze ohne Produktionsdaten.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/settings.tsx, apps/api/src/pages/api/workspaces/[id]/settings.ts, upload-limits.ts, lib/upload/extension-policy.ts, init-gates.ts, measured-quota.ts und deren Grenzwerttests geprüft. Keine Produktionseinstellung oder kein Produktions-Upload versucht.",
+    "keyword0": "Workspace-Richtlinie zur Upload-Größe",
+    "keyword1": "Workspace-Richtlinien durchsetzen",
+    "keyword2": "Dateigrößenlimit für Uploads",
+    "keyword3": "Cloud-Speicher im Team",
+    "alt7": "Upload-Größe festlegen: ganzzahliges GB-Maximum eingeben und Dateien unter und über der Grenze testen.",
+    "alt8": "Referenz der Obergrenzeneinstellungen mit maximaler Upload-Dateigröße und zeilenweiser Speicheraktion.",
+    "body0": "**Maximale Upload-Dateigröße** begrenzt eine einzelne Datei im ganzen Workspace. Sie gilt unabhängig von Kontospeicher, Workspace-Gesamtgrenze, Speicher pro Mitglied, gleichzeitigen Uploads und API-Zugangsdatenlimits.",
+    "body2": "Die Anzeige nutzt GB, die Durchsetzung binäre Bytes: ein eingegebenes GB sind 1.073.741.824 Bytes. Genau an der Grenze akzeptiert diese Regel die Datei. Ein Byte darüber wird abgelehnt.",
+    "body4": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-upload-size-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/workspace-policy-upload-size-help-workflow-2026-10-14.webp\" alt=\"Upload-Größe festlegen: ganzzahliges GB-Maximum eingeben und Dateien unter und über der Grenze testen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Speichern Sie **Maximale Upload-Dateigröße**. Prüfen Sie die Grenze danach mit Testdateien bekannter exakter Bytegröße. <a href=\"/screenshots/workspace-policy-upload-size-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body6": "## Berechtigungen und Werte",
+    "body8": "Inhaber und Admin können das Feld ändern. Eine eigene Rolle braucht **Einstellungen aufrufen** und **Maximale Dateigröße ändern**. Mitglieder ohne Änderungsberechtigung können die geltende Upload-Grenze trotzdem vor dem Senden lesen.",
+    "body10": "Nutzen Sie für eine praktikable Richtlinie eine ganze Zahl ab 1 GB. Die API rundet speicherbezogene Felder auf ganze GB. Ein leerer Wert entfernt diese Obergrenze. Werte über dem effektiven Speicheranspruch des Inhabers sowie negative oder nicht numerische Werte werden abgelehnt. `0` setzt null Bytes und blockiert jede nicht leere Datei. Leeren Sie das Feld, wenn keine Workspace-Einzeldateigrenze gelten soll.",
+    "body12": "Vor einem fortsetzbaren Upload prüft der Server die angegebene Größe und bei Abschluss erneut die empfangenen Bytes. Zu niedrige Größenangaben umgehen die Regel nicht. Dieselbe Prüfung gilt für normale Upload-Sitzungen und gemessene Bytes bei Stapel-, Synchronisierungs- und Importwegen. Ein Client oder Protokoll kann zusätzlich enger begrenzen.",
+    "body14": "## Schritte",
+    "body16": "1. Wechseln Sie zum Ziel-Workspace und öffnen Sie **Einstellungen → Obergrenzen**.\n2. Suchen Sie **Maximale Upload-Dateigröße**. Die Einheit muss **GB** sein. Verwechseln Sie es nicht mit **Speicher pro Mitglied** oder **Gesamte Workspace-Speicherobergrenze**.\n3. Geben Sie den genehmigten ganzzahligen GB-Wert ein, höchstens die angezeigte effektive Tarifkapazität des Inhabers.\n4. Speichern Sie mit dem Symbol neben der Zeile. Es erscheint **Limit geändert** mit **Ihre feste Obergrenze wurde gespeichert.**\n5. Laden Sie **Einstellungen → Obergrenzen** neu. Dieselbe Zahl muss zurückkehren.\n6. Laden Sie eine Testdatei deutlich unter der Grenze hoch. Prüfen Sie Abschluss und exakte Bytegröße.\n7. Versuchen Sie eine zweite Testdatei über `configured GB × 1,073,741,824`. Der Server muss sie mit der Workspace-Größenmeldung ablehnen und darf keine abgeschlossene Datei veröffentlichen.\n8. Löschen Sie die erlaubte Testdatei. Leeren Sie bei Bedarf den Papierkorb, um ihre Bytes aus der Speicherabrechnung zu lösen.",
+    "body18": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\"><img src=\"/screenshots/workspace-policy-security-2026-10-12.webp\" alt=\"Referenz der Obergrenzeneinstellungen mit maximaler Upload-Dateigröße und zeilenweiser Speicheraktion.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Einzeldateigrenze hat eine eigene Berechtigung und Speicheraktion. Eine Änderung erhöht weder Konto- noch Workspace-Gesamtkapazität. <a href=\"/screenshots/workspace-policy-security-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body20": "## Rückmeldungen für Mitglieder und Clients",
+    "body22": "- Vorabantworten nennen angemeldeten Workspace-Mitgliedern `max_file_size_gb`, damit Clients vor Versand warnen können.\n- Über der Workspace-Regel erscheint **File exceeds the … GB size limit for this workspace**.\n- Strengere Zugangsdaten können zuerst mit eigener HTTP-413-Ablehnung antworten. Beide Regeln müssen erfüllt sein.\n- Auch der Multipart-Inhalt muss zur anfangs angegebenen Größe passen. Zu viel Inhalt kann **Upload body is larger than the file_size declared at init** auslösen.\n- Der kleine Stapelendpunkt hat unabhängig davon 5 MiB Transportgrenze pro Datei. Er kann trotz höherem Workspace-Wert **File too large for batch** melden.",
+    "body24": "Eine Senkung ändert oder löscht keine vorhandenen Dateien oder fertigen Versionen. Die neue Grenze gilt für alle späteren Aktionen, die Bytes hinzufügen, auch für eine neue Version unter vorhandenem Dateinamen.",
+    "body26": "## Fehlerbehebung",
+    "body28": "**You don't have permission: change max file size.** Bitten Sie einen Inhaber um die Einzelberechtigung samt Einstellungszugriff oder einen befugten Admin, die Regel zu speichern.",
+    "body30": "**max_file_size_gb must be a positive number or empty.** Entfernen Sie Text und negative Werte. Nutzen Sie ganze GB oder lassen Sie das Feld ohne Workspace-Dateimaximum leer.",
+    "body32": "**max file size gb cannot exceed your plan's … GB storage limit. Upgrade your plan for more.** Senken Sie den Wert auf die genannte Tarifgrenze. Keine einzelne Datei darf den gesamten effektiven Speicheranspruch übersteigen.",
+    "body34": "**Eine vermeintlich kleinere Datei wird abgelehnt.** Prüfen Sie echte Bytes statt der gerundeten Betriebssystemanzeige. Prüfen Sie dann Zugangsdaten-, Tarif-, Workspace-, Mitglieds-, Erweiterungs- und Stapelweggrenzen.",
+    "body36": "**Die Speichermeldung fehlt.** Die UI meldet **Nicht gespeichert.** Der vorige Serverwert bleibt wirksam. Laden Sie Einstellungen neu, bevor Sie sich auf die bearbeitete Zahl verlassen.",
+    "body38": "## Erwartetes Ergebnis",
+    "body40": "Das ganze GB-Maximum bleibt nach Neuladen erhalten. Eine Testdatei unter oder genau an der Bytegrenze kann diese Regel passieren. Zu große Dateien werden vor Abschluss als Workspace-Datei abgelehnt. Die Änderung entfernt keine vorhandenen Dateien.",
+    "body42": "## Weitere Anleitungen",
+    "body44": "- [Workspace-Richtlinien festlegen](/workspaces/policies)\n- [Rollen wählen](/workspaces/roles)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body2": {
+      "decimal": "1.073.741.824 is German thousands grouping for the exact binary 1073741824-byte conversion, not a decimal fraction."
+    },
+    "alt7": {
+      "term": " The active workspace is already explicitly established; its exact scope remains unchanged."
+    },
+    "body8": {
+      "term": " Edit means change a setting/expiry value here, not a Bearbeiten button label."
+    },
+    "body10": {
+      "term": " Settings means saved configuration values here, expressed as Felder or Änderung, not an Einstellungen navigation label."
+    },
+    "body12": {
+      "term": " The whole paragraph concerns file uploads and sizes; Größe/Größenangabe retains that established file context. Shared here means common code reused by upload paths, not the Freigaben navigation."
+    },
+    "body16": {
+      "term": " German correctly uses the separated imperative Laden Sie … hoch; the checker does not recognize inflected/separated verbs."
+    },
+    "body22": {
+      "term": " Match is the comparison of received and declared byte sizes, not a text-search Treffer."
+    },
+    "body30": {
+      "term": " Leave here means keep an input empty, not the workspace-verlassen action."
+    },
+    "body40": {
+      "term": " Settings means saved configuration values here, expressed as Felder or Änderung, not an Einstellungen navigation label."
+    }
+  }
+}

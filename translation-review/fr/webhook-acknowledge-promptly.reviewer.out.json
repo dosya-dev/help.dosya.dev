@@ -1,0 +1,44 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Accuser rapidement réception d’un envoi de webhook",
+    "summary": "Vérifiez la signature du webhook dosya sur le corps brut, stockez durablement l’événement et renvoyez une réponse 2xx avant l’expiration du délai d’envoi de dix secondes.",
+    "verification": "Sources examinées localement le 2026-10-14 dans apps/api/src/lib/webhooks/sign.ts, apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/deliver.unit.test.ts, apps/api/src/lib/webhooks/retry.ts, apps/cron/src/index.ts, apps/help/src/content/articles/webhook-signature.md, apps/help/src/content/articles/webhook-create.md, apps/web/src/pages/integrations/webhooks.tsx. L’accusé de réception rapide d’un envoi de webhook n’a pas été testé en production. Cette révision attend sa publication.",
+    "keyword0": "accusé de réception rapide webhook",
+    "keyword1": "fiabilité du récepteur de webhook",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre panneaux : contrôle de l’horodatage à 300 secondes et de la signature du corps brut, validation durable, réponse 2xx en moins de dix secondes et confirmation de Success.",
+    "alt8": "Référence pour accuser rapidement réception d’un envoi de webhook : présentation de l’API REST dosya avec les liens Get API Key et View SDKs.",
+    "body0": "dosya considère toute réponse HTTP 2xx comme une réussite. Le récepteur a dix secondes pour vérifier la requête et en accuser réception. L’enregistrement durable doit donc précéder la réponse, et le travail métier lent doit suivre.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" alt=\"Quatre panneaux : contrôle de l’horodatage à 300 secondes et de la signature du corps brut, validation durable, réponse 2xx en moins de dix secondes et confirmation de Success.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatre panneaux : contrôle de l’horodatage à 300 secondes et de la signature du corps brut, validation durable, réponse 2xx en moins de dix secondes et confirmation de Success. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Étapes",
+    "body6": "1. Lisez les octets intacts de la requête et l’en-tête `X-Dosya-Signature` avant d’analyser le JSON. Séparez ses valeurs `t=<unix-seconds>,v1=<hex>` et calculez HMAC-SHA256 sur `${t}.${rawBody}` avec le secret de signature du point de terminaison.\n2. Interprétez `t` comme un entier représentable sans perte et rejetez-le si son écart avec l’horloge du récepteur dépasse 300 secondes. Comparez ensuite l’empreinte calculée à `v1` en temps constant. Une signature périmée, mal formée ou incorrecte ne doit pas mettre la charge utile en file d’attente.\n3. Relevez `X-Dosya-Event-Id`, `X-Dosya-Delivery-Id` et `X-Dosya-Event-Type`, puis validez dans un stockage durable l’événement brut vérifié et sa trace d’idempotence fondée sur l’ID d’événement.\n4. Renvoyez une réponse 2xx vide ou expurgée dès la validation de cette transaction. Terminez les appels API en aval, les traitements de médias, les notifications et les autres effets lents dans une unité d’exécution après l’accusé de réception.\n5. Veillez à ce que la requête entière dure moins de dix secondes. Un délai dépassé, une erreur réseau, un 3xx persistant après l’unique redirection autorisée par dosya ou tout statut non-2xx est enregistré comme tentative échouée.\n6. Dans **Intégrations → Webhooks**, ouvrez **Envois** et vérifiez **Réussite**, le statut de réponse et une seule tentative. dosya stocke jusqu’à 500 caractères de réponse : ne renvoyez jamais de secret ni de charge utile privée dans le corps de l’accusé de réception.",
+    "body8": "Après un premier échec, la reprise est prévue au bout de 30 secondes, puis de 2 minutes, 10 minutes, 1 heure et 6 heures. Le traitement des reprises s’exécute toutes les dix minutes : une tentative peut donc survenir après sa première échéance.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Référence pour accuser rapidement réception d’un envoi de webhook : présentation de l’API REST dosya avec les liens Get API Key et View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Référence pour accuser rapidement réception d’un envoi de webhook : présentation de l’API REST dosya avec les liens Get API Key et View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body12": "## Résultat attendu",
+    "body14": "Un envoi valide est accepté durablement une seule fois et reçoit un 2xx avant dix secondes. **Envois récents** affiche **Réussite**, tandis que le traitement lent se poursuit indépendamment sans provoquer de reprises.",
+    "body16": "**Les requêtes valides dépassent le délai.** Reportez le travail après la mise en file durable et vérifiez les délais du proxy ou de la plateforme. Allonger le travail côté récepteur ne change pas la limite dosya de dix secondes.",
+    "body18": "**La signature diffère.** Hachez les octets exacts reçus, espaces compris, sans sérialiser à nouveau le JSON. Vérifiez avec le secret actuel du point de terminaison.",
+    "body20": "## Guides associés",
+    "body22": "- [Vérifier les signatures webhook](/developers/webhook-signatures)\n- [Examiner les envois](/developers/webhook-deliveries)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    },
+    "body10": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    },
+    "alt7": {
+      "free": "Success est le statut montré sur la capture anglaise."
+    },
+    "body2": {
+      "free": "Success est le statut montré sur la capture anglaise."
+    },
+    "body6": {
+      "term": "Away décrit l’écart temporel à l’horloge du récepteur, pas le statut Absent de l’assistance."
+    }
+  }
+}

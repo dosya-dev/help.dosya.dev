@@ -1,0 +1,102 @@
+{
+  "title": {
+    "text": "rclone aktarım eşzamanlılığını sınırlayın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "rclone paralel dosyalarını ve indirme akışlarını azaltın, kontrollü WebDAV kopyası çalıştırın. Kararlı eşzamanlılığı Retry-After verisiyle seçin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde apps/help/src/content/articles/rclone-copy.md, apps/help/src/content/articles/rclone-download.md, apps/api/src/pages/webdav/[...path].usage-placement.unit.test.ts ve apps/api/src/lib/webdav/methods/get.ts kaynakları yerel olarak incelendi. Üretime yük testi uygulanmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "rclone aktarım eşzamanlılığı sınırlama",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "rclone otomasyon ayrıntıları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama entegrasyonu",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Önizlemeyle yönü kontrol etme, aktarım ve kontrolcü sınırı, çoklu iş parçacığı akışlarını kapatma ve Retry-After saklama adımları.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "“rclone aktarım eşzamanlılığını sınırlayın” referansı: dosya.dev rclone genel bakış sayfası.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "rclone normalde dört dosyayı paralel taşır. Buluttan yerele büyük dosyalar 256 MiB eşiğinin üstünde ayrıca dört aralık akışı açabilir. Dolayısıyla tek başına `--transfers 1`, tek bir etkin dosya.dev indirmesini garanti etmez.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" alt=\"Önizlemeyle yönü kontrol etme, aktarım ve kontrolcü sınırı, çoklu iş parçacığı akışlarını kapatma ve Retry-After saklama adımları.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Önizlemeyle yönü kontrol etme, aktarım ve kontrolcü sınırı, çoklu iş parçacığı akışlarını kapatma ve Retry-After saklama adımları. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-limit-transfer-concurrency-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Gizli bilgi içermeyen tek klasörle başlayın. Geçerli komutu, rclone sürümünü, yönü ve API anahtarı/rol aktarım sınırlarını kaydedin.\n2. Aynı yolları `--dry-run` ile önizleyin. Eşzamanlılık değişikliği ters kaynak ve hedefi düzeltmez.\n3. Yükleme veya normal kopyada `--transfers 1 --checkers 2` ile başlayın. Ancak hatasız ölçülmüş çalıştırmadan sonra tek seferde bir değeri artırın.\n4. dosya.dev üzerinden yerele indirmede bir dosya bir aralık akışı kullanacaksa `--multi-thread-streams 0` ekleyin: `rclone copy dosya-webdav:All/sample ./sample-download --transfers 1 --multi-thread-streams 0 --progress`.\n5. HTTP `429` yanıtlarını izleyip `Retry-After` değerini saklayın. Eşzamanlılığı azaltmak günlük dışa aktarım, depolama alanı, istek sıklığı veya dosya boyutu sınırını aşmaz.\n6. Geçen süreyi, son hataları ve çıkış durumunu alın. Sürekli kısıtlanmadan işi zamanında bitiren en düşük ayarları tutun.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Aralık istekleri dahil her WebDAV akış GET isteği ayrı kullanım yuvası alır. Protokol trafiğine planın çağrı/eşzamanlılık üst sınırları uygulanmaz. Belirlenen anahtar ve rol sınırları geçerlidir. Yüklemeler depolama alanı ve dosya politikası koşullarına tabidir.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"“rclone aktarım eşzamanlılığını sınırlayın” referansı: dosya.dev rclone genel bakış sayfası.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“rclone aktarım eşzamanlılığını sınırlayın” referansı: dosya.dev rclone genel bakış sayfası. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Kontrollü aktarım açıklanamayan `429`, zaman aşımı veya yuva reddi olmadan tamamlanır. Kaydedilen bayraklar paralel dosyaları ve indirmede büyük dosya içindeki akışları sınırlar.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Sunucu yeniden deneme süresi verirse üst üste işler başlatmak yerine bekleyin. Düşük eşzamanlılıkta hatasız çalışırken yüksek değerde hata görülmesi son kararlı ayara dönmek için kanıttır. Sınırsız yeniden deneme eklemeyin.",
+    "changed": true,
+    "why": "Türkçe anlatım ve cümle yapısı doğallaştırıldı."
+  },
+  "body18": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- [dosya.dev ile rclone kullanın](/integrations/rclone)\n- [rclone senkronizasyonunu önizleyin](/integrations/rclone-sync-dry-run)\n",
+    "changed": false,
+    "why": ""
+  }
+}

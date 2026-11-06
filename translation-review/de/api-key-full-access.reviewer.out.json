@@ -1,0 +1,53 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen API-Schlüssel mit Vollzugriff sicher erstellen",
+    "summary": "Erstellen Sie einen API-Schlüssel mit Vollzugriff. Begrenzen Sie Bereich, Protokolle, Herkunft, Nutzung und Gültigkeit. Testen Sie die Änderung und die Wirksamkeit einer gesetzten Grenze.",
+    "verification": "Am 2026-10-15 lokal anhand von apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/kv-cache.ts, apps/api/src/lib/kv-defer.ts, apps/api/src/middleware.ts quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+    "keyword0": "API-Schlüssel Vollzugriff",
+    "keyword1": "API-Schlüsselaktionen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Vollzugriff wählen, für SFTP keine IP-Regel setzen und separate S3-Zugangsdaten aktivieren, benötigte Aktionen testen und eine gesetzte Grenze belegen.",
+    "alt8": "Referenz zu API-Schlüsseln mit Vollzugriff: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.",
+    "body0": "**Vollzugriff** erlaubt jede Aktionsklasse, die die Zugangsdaten sonst erreichen dürfen. Die aktuelle Mitgliedsrolle und alle gesetzten Schutzregeln gelten weiterhin.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-full-access-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-full-access-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-full-access-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-full-access-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-full-access-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Vollzugriff wählen, für SFTP keine IP-Regel setzen und separate S3-Zugangsdaten aktivieren, benötigte Aktionen testen und eine gesetzte Grenze belegen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Vollzugriff wählen, für SFTP keine IP-Regel setzen und separate S3-Zugangsdaten aktivieren, benötigte Aktionen testen und eine gesetzte Grenze belegen. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-full-access-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-full-access-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-full-access-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Prüfen, ob Vollzugriff nötig ist",
+    "body6": "Die Oberfläche beschreibt dies als **Alles, was Ihr Konto kann: lesen, hochladen, verschieben und löschen.** Wählen Sie es für nötige Verwaltungsänderungen wie Umbenennen, Verschieben, Freigeben oder Löschen. Ein Lese-/Berichtsclient oder reiner Annahmejob sollte engere Berechtigungen nutzen.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie **Profil → API-Schlüssel** und **API-Schlüssel erstellen**. Geben Sie unter **Verwendungszweck** einen passenden Namen ein.\n2. Wählen Sie unter **Mögliche Aktionen** den Wert **Vollzugriff**. Lesen Sie **weitreichendste Berechtigungen**, bevor Sie fortfahren.\n3. Öffnen Sie **Einschränkungen und Gültigkeit**. Erlauben Sie nur benötigte Protokolle. Binden Sie einen Workspace, falls kontoweiter Zugriff unnötig ist.\n4. Setzen Sie passende IP-Bereiche, aktive Zeiten, Nutzungslimits und 30 oder 90 Tage Gültigkeit. Setzen Sie für SFTP keinen IP-Bereich.\n5. Wählen Sie **Schlüssel erstellen** und speichern Sie den einmaligen Wert `dos_…`. Für S3 wählen Sie in der aufgeklappten Zeile unter **S3-Zugangsdaten** den Wert **Aktivieren**. Sichern Sie separate Zugriffsschlüssel-ID, einmaliges Geheimnis, Endpunkt und Region vor dem Test.\n6. Überschreiten Sie eine harmlose gesetzte Grenze, etwa ein ausgeschlossenes Protokoll oder einen anderen Workspace. Verlangen Sie Ablehnung, bevor Sie Produktionsdaten zulassen.",
+    "body12": "## Wirksame Berechtigung",
+    "body14": "Vollzugriff setzt keine dieser Grenzen außer Kraft: Mitgliedsrolle und Workspace-Richtlinie, Workspace- oder Ordnerbindung, verborgene und gesperrte Daten, Protokollwahl, IP-/Zeitregeln, Nutzungslimits, Tarifobergrenzen und Sicherungssperren. Jede anwendbare Regel schränkt die Anfrage weiter ein.",
+    "body16": "Ordneranker gelten nur für WebDAV und S3. Nutzen Sie für REST-Verwaltung eine Workspace-Bindung ohne Ordneranker. Mit IP-Regel funktioniert SFTP nicht: Der Proxy kann die Quelladresse der Person nicht prüfen. API-Schlüssel sind nach Erstellung unveränderlich. **Einstellungen duplizieren** erzeugt ein neues Geheimnis für geänderte Einschränkungen.",
+    "body18": "`dos_…` erscheint nur im Dialog **Neuer Schlüssel:**. Ein S3-Geheimnis erscheint nur beim Aktivieren. Widerruf löscht die Zeile endgültig und plant die Leerung der REST-/S3-Caches. Gespeicherte Authentifizierung kann bis zu fünf Minuten bleiben. Stoppen Sie den Client und prüfen Sie die Ablehnung aller alten Zugangsdaten, bevor Sie den Entzug als abgeschlossen ansehen.",
+    "body20": "## Erwartetes Ergebnis",
+    "body22": "Die Zugangsdaten ermöglichen die benötigte Verwaltungsänderung und Leseaktion des Clients. Der bewusst ausgeschlossene Workspace, das Protokoll, die Herkunft oder das Zeitfenster bleiben unzugänglich.",
+    "body24": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu API-Schlüsseln mit Vollzugriff: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu API-Schlüsseln mit Vollzugriff: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Einen API-Schlüssel erstellen](/developers/api-key)\n- [Berechtigung wählen](/developers/api-key-scopes)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Origin means client source IP/usage conditions here, not the web-security CORS Ursprungsadresse term. The same restriction remains explicit."
+    },
+    "alt8": {
+      "term": "This is a reference overview or independent verification view, not a share Aufruf metric or a renamed Ansehen permission."
+    },
+    "body0": {
+      "term": "The same Free account-level key cap is explicit; no workspace-local cap or cross-account scope is substituted."
+    },
+    "body6": {
+      "term": "The same operation permission is identified by its exact German option or rights in context; no member-role permission is added or removed."
+    },
+    "body10": {
+      "term": "The separable German instruction richten … ein or configuring the client retains the same setup operation."
+    },
+    "body22": {
+      "term": "Origin means client source IP/usage conditions here, not the web-security CORS Ursprungsadresse term. The same restriction remains explicit."
+    },
+    "body24": {
+      "term": "This is a reference overview or independent verification view, not a share Aufruf metric or a renamed Ansehen permission."
+    }
+  }
+}

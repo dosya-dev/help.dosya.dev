@@ -1,0 +1,68 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Corriger une importation refusée ou incomplète par demande de fichiers",
+    "summary": "Reliez l’erreur exacte à sa cause, reprenez un transfert interrompu et confirmez la réception du fichier par dosya avant de réessayer.",
+    "verification": "Code source local examiné le 2026-10-14 dans src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/multipart/init.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/part/[partNumber].ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/lib/upload-request/access.ts, apps/api/src/lib/quota.ts et leurs tests ciblés. Confirmés : messages visiteurs exacts, sélection multipart à 50 Mio, parties de 10 Mio, trois transferts de fichiers et trois parties par fichier en parallèle, reprise sur la même page depuis la partie 1 avec confirmation idempotente des parties existantes, nouveau déverrouillage, désactivation de session et libération de place tentées séparément sans garantie, vérification du reçu entre onglets et retrait définitif par le visiteur. Captures existantes inspectées et toujours exactes.",
+    "keyword0": "échec d’importation par demande de fichiers",
+    "keyword1": "demande de fichiers refusée",
+    "keyword2": "importation client incomplète",
+    "keyword3": "reprendre une importation interrompue",
+    "keyword4": "limite de fichiers par demande",
+    "keyword5": "message d’erreur d’importation",
+    "keyword6": "quota de stockage cloud",
+    "alt10": "Demande de fichiers publique : SVG accepté prêt au transfert et EXE refusé par la règle d’extension.",
+    "alt11": "Formulaire de demande avec extensions autorisées, taille maximale et nombre maximal de fichiers à recevoir.",
+    "body0": "Lisez le message du fichier avant un nouveau transfert. dosya vérifie à différents moments le nom, la taille en octets, les places restantes, l’état de la demande, le verrou de destination et le stockage de l’espace de travail. Réessayer aide après une panne de connexion, mais ne contourne pas une règle et ne rouvre pas une demande fermée.",
+    "body2": "## Étapes : repérez l’arrêt de l’importation",
+    "body4": "| Étape | Indice sur la page | Signification |\n| --- | --- | --- |\n| Avant importation | Motif rouge sous le nom du fichier préparé | Aucun octet envoyé pour ce fichier |\n| Pendant l’importation | Pourcentage, puis **Retry** et erreur | Le navigateur n’a pas terminé le transfert |\n| Après importation | Fichier dans la liste datée des reçus, page confirmant sa réception par le demandeur | dosya a enregistré le fichier |\n| Après réouverture | Fichier sous une date antérieure avec **Received** | Ce navigateur ou lien destinataire peut voir l’envoi terminé |",
+    "body6": "Après une coupure de connexion, la page peut afficher **The connection dropped. Nothing was saved.** Ce message réseau du navigateur ne prouve pas que le serveur n’avait pas terminé avant la perte de réponse. Gardez la page d’origine ouverte pour conserver fichier sélectionné et session multipart éventuelle. Ouvrez la même demande dans un autre onglet, inspectez l’historique des fichiers reçus, puis réessayez sur la page d’origine seulement si aucun reçu ne confirme la fin.",
+    "body8": "## Corrigez un fichier refusé avant transfert",
+    "body10": "La page publique effectue les contrôles de base avant d’activer **Upload N files** :",
+    "body12": "- **This file has no extension, so its type cannot be checked** : la demande impose une liste d’extensions et le nom n’a aucun suffixe. Demandez au propriétaire le format réel à fournir.\n- Un message comme **.exe is not accepted here - send .pdf, .docx** indique une extension finale absente de **Accepts**. Renommer un contenu d’un autre type ne le convertit pas.\n- Un message comme **84 MB is over the 50 MB limit for this request** compare un fichier au maximum affiché sous **Per file**.\n- **This file is empty** refuse un fichier de zéro octet.\n- **There is no slot left on this request** signifie que les fichiers dont l’importation est terminée et les sessions en cours réservées ont consommé les places prévues par **Fichiers max.**.",
+    "body14": "Retirez la ligne refusée, corrigez le problème et resélectionnez le fichier. La comparaison des extensions ignore la casse. Le serveur peut encore refuser si une autre personne prend la dernière place ou si le propriétaire change une règle après chargement.",
+    "body16": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/request-upload-ready-2026-10-12.webp\">\n    <img src=\"/screenshots/request-upload-ready-2026-10-12.webp\" alt=\"Demande de fichiers publique : SVG accepté prêt au transfert et EXE refusé par la règle d’extension.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>Le fichier accepté reste préparé ; la ligne refusée indique la règle d’extension à corriger. <a href=\"/screenshots/request-upload-ready-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "body18": "## Reliez les erreurs serveur aux actions du propriétaire",
+    "body20": "| Erreur ou état | Changement | Solution |\n| --- | --- | --- |\n| **This request has expired** | Échéance passée | Le propriétaire définit une date future ou **Jamais** |\n| **This request was closed** | Demande révoquée | Révocation irréversible : le propriétaire crée une demande |\n| **This request has reached its file limit.** | Aucune capacité pour la réservation atomique de place | Le propriétaire relève ou efface **Fichiers max.**, ou crée une demande |\n| **This upload request can no longer accept files.** | Verrouillage complet de la destination ou d’un dossier parent | Le propriétaire retire ou modifie le verrou configuré, ou change la destination |\n| **File is too large. Maximum size is N MB** | Taille mesurée ou déclarée supérieure au maximum actuel | Fournissez un fichier autorisé plus petit ou faites revoir la limite |\n| **File type .ext is not allowed. Accepted: ...** | Extension finale refusée par le serveur | Envoyez un format listé |\n| Message de limite de stockage | Capacité disponible insuffisante dans l’espace destinataire | Le propriétaire libère définitivement du stockage, modifie la capacité de stockage ou choisit un autre espace de travail |",
+    "body22": "Le propriétaire peut consulter **Demandes de fichiers**, ouvrir la demande, puis choisir **Modifier** pour vérifier **Expire**, **Destination de l’importation**, **Extensions autorisées**, **Taille maximale du fichier (Mo)** et **Fichiers max.**. Modifier ne rétablit pas un jeton révoqué.",
+    "body24": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/request-advanced-limits-2026-10-12.webp\">\n    <img src=\"/screenshots/request-advanced-limits-2026-10-12.webp\" alt=\"Formulaire de demande avec extensions autorisées, taille maximale et nombre maximal de fichiers à recevoir.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption>Comparez le fichier en échec aux réglages actuels du propriétaire : extension, taille par fichier et nombre total avant de réessayer. <a href=\"/screenshots/request-advanced-limits-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "body26": "## Reprenez un transfert interrompu",
+    "body28": "Au-delà de 50 Mio, une session permet la reprise. dosya divise le fichier en parties de 10 Mio, jusqu’à trois simultanées par fichier et trois fichiers en parallèle. Tant que la même page garde le fichier source et l’ID de session, **Retry** réutilise la session mais relance les requêtes depuis la partie 1. Le navigateur retente chaque partie ; pour un numéro déjà enregistré, le serveur renvoie le résultat stocké sans réécrire ces octets au stockage objet.",
+    "body30": "1. Gardez l’onglet de demande ouvert et le fichier original disponible sur l’appareil.\n2. Quand la ligne passe en échec, lisez l’erreur exacte.\n3. Rétablissez une connexion stable, puis choisissez **Retry** sur cette ligne.\n4. Si la demande protégée par mot de passe affiche **Your access timed out**, saisissez le mot de passe actuel et choisissez **Unlock and continue**. Les fichiers restants reprennent ; les lignes terminées du reçu le restent.\n5. Attendez le reçu daté et le message confirmant que le demandeur a le fichier.",
+    "body32": "Actualiser ferme la file en mémoire et fait perdre l’accès aux objets File sélectionnés. Une nouvelle page ne peut reconstruire cette session depuis le disque. Après actualisation, vérifiez le reçu ; si le fichier manque, resélectionnez-le pour une nouvelle importation.",
+    "body34": "Les petits fichiers utilisent une requête, pas une session multipart. Ils ne reprennent pas à un octet antérieur. Réessayer renvoie le fichier entier, après confirmation de son absence du reçu.",
+    "body36": "## Annulez, écartez ou retirez",
+    "body38": "- **Cancel all** arrête les requêtes actives du navigateur. Un élément préparé reste disponible pour un nouvel envoi.\n- Retirer une ligne multipart en échec tente un abandon serveur. Désactivation de session et libération de place sont deux écritures distinctes sans garantie ; chacune peut rester en attente malgré une réponse de réussite. Un mot de passe refusé ou une demande inactive peut bloquer l’appel avant les deux écritures. Si la désactivation échoue, la session en attente ou en cours d’importation reste à traiter par le nettoyage des sessions périmées. Si la libération échoue, la place peut rester comptée sans expiration automatique ; le propriétaire ou l’assistance dosya peut devoir corriger le nombre de places occupées. Si la session est terminée, l’abandon renvoie un conflit : le fichier enregistré conserve sa place.\n- Retirer un élément préparé jamais démarré ne change que la liste du navigateur.\n- Retirer un ancien élément **Received** constitue un retrait, accessible uniquement avec le même jeton destinataire ou la même identité visiteur que lors de l’importation.",
+    "body40": "Le retrait purge définitivement le fichier de l’espace de travail, ses versions et partages associés, décrémente le compteur de la demande et libère le stockage mesuré. Il ne passe pas par **Supprimé** : ni son auteur ni le propriétaire ne peuvent le restaurer depuis la corbeille dosya. Une suppression par le propriétaire depuis **Fichiers** est différente : elle est réversible, occupe du stockage tant que le fichier est conservé et ne restitue pas de place à la demande.",
+    "body42": "Le retrait public cesse de fonctionner après expiration ou révocation. Interrogez le propriétaire sur la conservation si la demande est déjà fermée.",
+    "body44": "## Mot de passe et invitations",
+    "body46": "Le mot de passe de demande diffère de celui du compte dosya. Cinq tentatives de déverrouillage sont permises par jeton et IP client en 15 minutes. Au-delà, la page annonce une pause de 15 minutes. Un déverrouillage réussi accorde 30 minutes d’accès à ce navigateur.",
+    "body48": "L’invitation par e-mail ajoute un jeton destinataire à l’URL. Il associe les importations à l’adresse invitée sans envoyer ni vérifier de code reçu par e-mail. Transférer cette URL peut donc attribuer l’envoi d’autrui à cette adresse. Utilisez le lien original du destinataire pour le suivi, sans traiter **Importé** comme preuve d’identité.",
+    "body50": "## Résultat attendu",
+    "body52": "Le transfert n’est terminé que lorsque le fichier reçu figure dans le registre daté et que le cachet confirme le nombre, la taille reçue, l’heure et la référence de la demande. Le propriétaire doit aussi le voir dans le tableau des importations et le dossier de destination.",
+    "body54": "Si un petit test autorisé échoue encore, envoyez au propriétaire titre de demande, heure et fuseau, navigateur, taille approximative, vraie extension et message exact expurgé des données sensibles. Ne publiez ni URL, ni mot de passe, ni contenu des fichiers. Le propriétaire doit vérifier état, accès à la destination et stockage de l’espace de travail avant de contacter [l’assistance dosya](https://dosya.dev/contact/).",
+    "body56": "## Guides associés",
+    "body58": "- [Importer via une demande de fichiers](/sharing/request-upload)\n- [Définir types, tailles et nombres de fichiers](/sharing/request-limits)\n- [Protéger une demande par mot de passe](/sharing/request-password)\n- [Modifier ou fermer une demande](/sharing/manage-file-request)\n- [Comprendre l’utilisation du stockage de l’espace de travail](/uploading/storage-usage)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "match signifie relier un message à sa cause, pas occurrence de recherche."
+    },
+    "body18": {
+      "term": "match signifie relier les erreurs aux actions, pas occurrence de recherche."
+    },
+    "body20": {
+      "term": "allowance signifie ici capacité de stockage de l’espace de travail, distincte du quota d’importation distante mensuel."
+    },
+    "body0": {
+      "term": "byte est une taille en prose : octet(s), pas le libellé octet (o)."
+    },
+    "body12": {
+      "term": "byte est une taille en prose : octet(s), pas le libellé octet (o)."
+    },
+    "body34": {
+      "term": "byte est une taille en prose : octet(s), pas le libellé octet (o)."
+    }
+  }
+}

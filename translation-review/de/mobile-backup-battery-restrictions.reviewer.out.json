@@ -1,0 +1,32 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Akkubeschränkungen prüfen, die Sicherungen pausieren",
+    "summary": "Unterscheiden Sie bei Akkubeschränkungen Dosyas Startbedingungen, Betriebssystem-Zeitplanung, Wartezustände laufender Sicherungen und manuelle Ausnahmen.",
+    "verification": "Lokal am 2026-10-14 anhand der Quelldateien apps/mobile/src/backup/policy.ts, apps/mobile/src/backup/background.ts, apps/mobile/app/(tabs)/backup.tsx und apps/mobile/app/backup-settings.tsx geprüft. Das Produktionsverhalten wurde nicht getestet; diese Fassung ist noch unveröffentlicht. Gezielte Beschriftungsprüfung am 2026-10-23: apps/mobile/src/backup/ui/CoverageRing.tsx nutzt common.action.startBackup (Start backup) für den manuellen Start; Verhalten unverändert.",
+    "keyword0": "Akkubeschränkungen bei mobiler Sicherung",
+    "keyword1": "Abhilfe bei mobiler Sicherung im Detail",
+    "keyword2": "Dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "alt7": "Dunkle Grafik mit vier Schritten: Backup settings, Hintergrundberechtigung, Test bei offener App am Ladegerät und Warteschlangenprüfung.",
+    "body0": "Dosya prüft eigene Stromregeln. Unabhängig davon bestimmen iOS und Android, wann Hintergrundarbeit laufen darf. Prüfen Sie beide Ebenen getrennt; ein einzelner Akkuschalter erzwingt keine sofortige Sicherung.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/mobile-backup-battery-restrictions-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/mobile-backup-battery-restrictions-help-workflow-2026-10-14.webp\" alt=\"Dunkle Grafik mit vier Schritten: Backup settings, Hintergrundberechtigung, Test bei offener App am Ladegerät und Warteschlangenprüfung.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Öffnen Sie Backup settings, erlauben Sie Hintergrundarbeit, lassen Sie die App am Ladegerät geöffnet und prüfen Sie, ob eingereihte Vorgänge fortgesetzt werden. <a href=\"/screenshots/mobile-backup-battery-restrictions-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "**Dosyas Strombedingungen**",
+    "body6": "Ohne Stromanschluss startet kein automatischer Sicherungslauf unter der festen Akkugrenze von 20 %. Diese Grenze ist nicht einstellbar. **Nur beim Aufladen** verlangt zusätzlich Stromzufuhr. Nach dem Start pausiert ein Sinken unter 20 % den Lauf nicht; bei laufender Sicherung werden Verbindung, WLAN- und Ladepflicht-Einstellungen geprüft.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie den Tab **Sicherung** und lesen Sie vor Systemänderungen den Status. Prüfen Sie den aktiven Workspace und ob die App auf Ladegerät, WLAN oder Verbindung wartet.\n2. Prüfen Sie unter den mobilen **Sicherungseinstellungen** die Werte von **Automatische Sicherung**, **Nur WLAN**, **Nur beim Aufladen** und **Upload bei gesperrtem Bildschirm**. Notieren Sie die ursprünglichen Werte.\n3. Prüfen Sie die Betriebssystemeinstellungen für Dosyas Hintergrundarbeit und Akku. Bezeichnungen variieren nach System und Hersteller. Nutzen Sie die tatsächlichen Systembeschriftungen; es gibt keinen einheitlichen Menüpfad.\n4. Lassen Sie für einen kontrollierten Test Dosya offen, schließen Sie das Gerät an die Stromversorgung an und sichern Sie ein nicht sensibles Element. **Sicherung starten** startet manuell: Dieser Lauf umgeht die Ladepflicht. Eine Mobilfunkbestätigung kann einmalig die WLAN-Beschränkung umgehen, ohne gespeicherte Einstellungen zu ändern.\n5. Prüfen Sie die Cloud-Kopie unter **Dateien**, bevor Sie etwas vom Telefon löschen. Aktivieren Sie nach dem Test wieder die gewünschten Beschränkungen.",
+    "body12": "**Hintergrundgrenzen**",
+    "body14": "Dosya fordert für Hintergrundarbeit einen Abstand von mindestens 15 Minuten an; die tatsächliche Zeit bestimmt das Betriebssystem. iOS gibt der geplanten Aufgabe rund 120 Sekunden zur Vorbereitung. **Upload bei gesperrtem Bildschirm** aktiviert, wo unterstützt, den nativen Transport bei gesperrtem Gerät; in Expo Go fehlt er. Android nutzt bei aktiver Arbeit einen Vordergrunddienst.",
+    "body16": "Erwarten Sie nach einer Änderung der Akkueinstellungen keinen sofortigen Neustart. Ein erlaubtes Zeitfenster, eine Netzwerkverbindung, Zugriff auf die Fotomediathek und den Workspace sowie Speicher sind weiterhin nötig.",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Das Testelement wird bei offener App mit Stromanschluss verarbeitet. Spätere automatische Sicherungsläufe werden fortgesetzt, wenn Dosyas gespeicherte Regeln und die Betriebssystem-Zeitplanung es zulassen.",
+    "body22": "## Verwandte Anleitungen",
+    "body24": "- [Fehlerhafte Sicherungselemente erneut versuchen](/files/mobile-backup-retry-failed)\n- [Hintergrundsicherung prüfen und beheben](/troubleshooting/mobile-background-backup)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "backup appears only in immutable source paths and exact English action identifiers."
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "title": {
+    "text": "Conectar por SFTP com uma chave restrita",
+    "changed": false
+  },
+  "summary": {
+    "text": "Crie uma chave de API do dosya exclusiva para SFTP, conecte-se na porta 2222 com o e-mail da conta e entenda quais restrições bloqueiam a autenticação SFTP.",
+    "changed": true,
+    "why": "Completa a relação entre a chave de API e o serviço."
+  },
+  "verification": {
+    "text": "Revisão local do código em 2026-10-14 com base em apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/lib/access/anchor.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts e apps/ftp-server/src/sftp.ts. Nenhuma tentativa de login SFTP em produção. Correção pontual do código conferida em 2026-10-23 com base em apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Diferenciados os prazos dos caches SFTP da propagação dos caches separados de autorização da API. Ressalvadas a latência configurável das listagens e a substituição de versões, quando aplicável. A data de revisão do artigo completo e as capturas existentes mantêm o escopo original. Nenhuma ação em produção.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "chave restrita SFTP",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "chave de API exclusiva para SFTP",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "sftp.dosya.dev porta 2222",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "transferência segura de armazenamento na nuvem",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Fluxo de credencial só para SFTP com restrição de protocolo, vínculo opcional a um espaço de trabalho, login por e-mail, porta 2222 e listagem de espaços de trabalho permitidos.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Visão geral da integração SFTP dosya com host sftp.dosya.dev, porta 2222, e-mail como usuário e chave de API como senha.",
+    "changed": false
+  },
+  "body0": {
+    "text": "O SFTP do dosya usa autenticação por senha com uma chave de API. Não usa uma chave privada SSH: o usuário é o e-mail da sua conta no dosya, e a chave de API `dos_…` completa é inserida quando a senha é solicitada.",
+    "changed": true,
+    "why": "Usa as preposições naturais com o nome do serviço."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" alt=\"Fluxo de credencial só para SFTP com restrição de protocolo, vínculo opcional a um espaço de trabalho, login por e-mail, porta 2222 e listagem de espaços de trabalho permitidos.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Restrinja a credencial a SFTP, mantenha desativadas as restrições incompatíveis de pasta e IP e confira se é possível listar o espaço de trabalho desejado. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-restricted-key-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Crie um conjunto de restrições compatível",
+    "changed": false
+  },
+  "body6": {
+    "text": "Em **Perfil → Chaves de API**, crie uma credencial dedicada e abra **Restrições e validade**:",
+    "changed": false
+  },
+  "body8": {
+    "text": "1. Em **Até onde ela alcança? → Protocolos**, escolha **Somente os que eu escolher** e marque apenas **SFTP**. O formulário explica que todos os protocolos não selecionados recusam a chave.\n2. Use **Espaço de trabalho** para limitar a credencial a um espaço de trabalho, se necessário. Essa restrição é compatível com SFTP e impede o acesso aos demais espaços de trabalho.\n3. Não restrinja o acesso a uma **Pasta**. Credenciais restritas a uma pasta só funcionam no WebDAV e no gateway S3 e são recusadas deliberadamente pelo SFTP.\n4. Deixe **Faixas de IP permitidas** vazio. O formulário avisa **SFTP stops working on this key** porque o servidor SFTP se conecta à API em seu nome e não pode apresentar o endereço do seu cliente.\n5. **Active hours:** um período semanal opcional se aplica à credencial. Autenticação e operações fora desse período serão recusadas.\n6. Escolha **Somente leitura** para listar e baixar. Use **Acesso total** apenas se o cliente precisar enviar, criar pastas, renomear, mover ou excluir. A função no espaço de trabalho ainda pode negar essas ações.",
+    "changed": false
+  },
+  "body10": {
+    "text": "Sua função em cada espaço de trabalho visível deve permitir `access_sftp`. A página de integração mostra **Sua função não permite usar SFTP** quando o espaço de trabalho atual nega essa permissão. Um proprietário ou administrador deve mudar a função. Outra chave não pode contornar essa permissão.",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body14": {
+    "text": "1. Em um terminal, inicie a conexão `sftp` documentada:",
+    "changed": false
+  },
+  "body18": {
+    "text": "2. Digite a chave de API `dos_…` quando a senha for solicitada. Não a inclua na linha de comando: o histórico do shell e a saída de processos podem expô-la.\n3. No prompt `sftp>`, execute `ls` para ver as raízes dos espaços de trabalho permitidos pela credencial e pela sua participação como membro.\n4. Entre no espaço de trabalho vinculado à chave ou no desejado, liste um caminho conhecido e baixe um arquivo de teste inofensivo com `get`.\n5. Se a chave tiver acesso total e forem necessárias gravações, envie um arquivo pequeno descartável com `put`, confira-o em Arquivos do dosya e remova o arquivo de teste por um meio aprovado.",
+    "changed": true,
+    "why": "Explicita o item descartável que deve ser removido."
+  },
+  "body20": {
+    "text": "Para salvar um atalho OpenSSH, use:",
+    "changed": false
+  },
+  "body24": {
+    "text": "Depois, execute `sftp dosya` e forneça a chave de API de forma interativa.",
+    "changed": false
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"Visão geral da integração SFTP dosya com host sftp.dosya.dev, porta 2222, e-mail como usuário e chave de API como senha.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Use os valores exatos da integração SFTP: host `sftp.dosya.dev`, porta `2222`, e-mail do proprietário da chave como usuário e chave de API completa como senha. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Solução de problemas",
+    "changed": false
+  },
+  "body30": {
+    "text": "- Uma recusa imediata da senha pode indicar chave inválida ou revogada, usuário diferente do e-mail do proprietário da chave, protocolo SFTP excluído, restrição a uma pasta, restrição de IP ou horário fora do período ativo.\n- Cinco falhas de credenciais do mesmo endereço em **1 minuto** causam um bloqueio temporário do IP por **15 minutos**. Corrija a credencial em vez de repetir tentativas por adivinhação.\n- Login bem-sucedido seguido de recusa de um caminho indica que o espaço de trabalho está fora da restrição da chave ou dos limites da sua participação como membro, ou não permite SFTP na sua função.\n- Uma chave só de leitura pode se conectar e baixar, mas não gravar. Conceder **Acesso total** ainda não contorna permissões de envio/exclusão nem bloqueios de conteúdo do espaço de trabalho.\n- O dosya expõe apenas o subsistema SFTP. Canais de shell e execução remota são recusados. Comandos como `ssh host command` não são um teste de conectividade compatível.\n- O SFTP mantém logins bem-sucedidos em cache por até **60 segundos**, e a autorização da API tem caches separados. Esse prazo não limita o tempo total da revogação. Após a propagação da invalidação, confira a recusa com uma nova conexão e uma operação inofensiva. Operações em andamento também conferem o acesso ao espaço de trabalho em pontos sensíveis.",
+    "changed": true,
+    "why": "Usa a forma natural de conectar."
+  },
+  "body32": {
+    "text": "Revogar esta chave de API ou deixá-la vencer impede acessos futuros. Isso não exclui arquivos já transferidos. Uma exclusão em uma sessão permitida de acesso total altera dados reais na nuvem. Para recuperar os dados, use o meio de retenção aplicável do dosya, quando disponível.",
+    "changed": true,
+    "why": "Distingue a exclusão da recuperação dos dados sem alterar a ressalva de disponibilidade."
+  },
+  "body34": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body36": {
+    "text": "O cliente se autentica em `sftp.dosya.dev:2222`, lista apenas espaços de trabalho permitidos pela restrição da chave e pelo acesso atual do membro e permite apenas operações autorizadas tanto pelo escopo da chave de API quanto pela função no espaço de trabalho.",
+    "changed": true,
+    "why": "Usa a forma pronominal natural para a autenticação do cliente."
+  },
+  "body38": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body40": {
+    "text": "- [Conectar com WebDAV](/integrations/webdav)\n- [Restringir o acesso por protocolo](/developers/api-key-protocols)\n",
+    "changed": false
+  }
+}

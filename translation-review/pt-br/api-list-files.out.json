@@ -1,0 +1,61 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Liste pastas e arquivos com a API REST",
+    "summary": "Use GET /api/files com uma chave de leitura, percorra páginas de um espaço de trabalho ou pasta e interprete falhas de acesso, bloqueio, conteúdo oculto e escopo.",
+    "verification": "Código-fonte revisado em 2026-10-14. Parâmetros de consulta, limites de paginação, campos de resposta, ordenação, controles de espaço de trabalho e pasta, conteúdo oculto, pastas bloqueadas, permissão de função e escopo REST verificados em {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007} e {keep00008}. Evidências apenas do repositório local. Nenhuma requisição de produção foi feita. Exemplo corrigido em 2026-10-22: DOSYA_WORKSPACE_ID exportado para o exemplo de paginação em Python. Propagação verificada em shell local isolado, sem requisições à API.",
+    "keyword0": "requisição GET /api/files",
+    "keyword1": "API para listar arquivos no armazenamento na nuvem",
+    "keyword2": "listagem de arquivos da API REST",
+    "keyword3": "paginação de arquivos na API",
+    "keyword4": "parâmetro de pasta folder_id",
+    "alt8": "Fluxo de listagem de arquivos REST: do ID do espaço de trabalho e chave de leitura aos metadados paginados e às verificações de limites de acesso.",
+    "alt9": "Seletor de permissões de chave de API do dosya com Somente leitura, adequado para listar metadados de pastas e arquivos por REST.",
+    "body0": "Use {keep00012} para listar as pastas e os arquivos visíveis em um local do espaço de trabalho. A requisição retorna metadados, caminhos de navegação, permissões e paginação da página de arquivos. Não retorna bytes dos arquivos nem cria link de compartilhamento.",
+    "body2": "## Requisitos de credencial e acesso",
+    "body4": "Crie uma chave de API **Somente leitura** ou {keep00093} com o protocolo {keep00094} permitido em {keep00095}. Fixe a chave no espaço de trabalho desejado se a integração não deve listar outros espaços. Chaves comuns restritas a uma pasta são recusadas por REST. Para este endpoint, fixe um espaço de trabalho sem pasta de acesso restrito.",
+    "body6": "A chave restringe o acesso da conta que a criou. A conta ainda precisa ser membro do espaço de trabalho, e sua função precisa de {keep00013}. Restrição a uma pasta, regras de pastas ocultas, bloqueios completos e participação no espaço de trabalho são verificados antes de retornar a listagem.",
+    "body8": "Uma chave {keep00096} não pode chamar este endpoint GET. A recusa cita a operação exata: {keep00014}.",
+    "body10": "{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}{keep00074}{keep00075}{keep00076}Liste a raiz de um espaço de trabalho conhecido, siga a paginação e confira se conteúdo restrito ou oculto não aparece na resposta. {keep00077}Abrir captura de tela em tamanho original{keep00078}.{keep00079}{keep00080}",
+    "body12": "## Etapas",
+    "body14": "Defina o segredo de forma privada e use um ID de espaço de trabalho retornado por {keep00015}:",
+    "body18": "{keep00016} é obrigatório. Se for omitido, a resposta é {keep00017}. Sem {keep00018}, a rota lista a raiz do espaço de trabalho ou a raiz restrita do membro, se essa conta estiver restrita a uma pasta.",
+    "body20": "O JSON de sucesso contém:",
+    "body22": "- {keep00019}: metadados das pastas filhas no local atual.\n- {keep00020}: página atual de metadados dos arquivos, com IDs usados nas rotas seguintes.\n- {keep00021}: nomes das pastas da raiz até a atual ao listar uma subpasta.\n- {keep00022} e o {keep00023} resolvido.\n- {keep00024}, {keep00025} e {keep00026} para a função atual de quem faz a chamada e o estado da pasta.\n- {keep00027}, {keep00028}, {keep00029} e {keep00030}.",
+    "body24": "Pastas e arquivos vêm em arrays separados. {keep00031} e {keep00032} descrevem a página de arquivos, não a quantidade de pastas filhas.",
+    "body26": "{keep00081}{keep00082}{keep00083}{keep00084}{keep00085}Uma chave **Somente leitura** basta para listar e impede que a mesma credencial envie, mova, compartilhe ou exclua conteúdo. {keep00086}Abrir captura de tela em tamanho original{keep00087}.{keep00088}{keep00089}",
+    "body28": "## Liste uma subpasta ou filtre pelo nome",
+    "body30": "Passe um ID de pasta conhecido para listar seus filhos diretos:",
+    "body34": "Os espaços nas extremidades de {keep00033} são removidos, e o valor é comparado aos nomes sem diferenciar maiúsculas de minúsculas. Caracteres especiais de curinga são tratados como texto de busca, não como padrões SQL diretos. Um membro restrito que informe uma pasta fora da subárvore permitida recebe {keep00034} com HTTP 403.",
+    "body36": "Chaves de ordenação aceitas: {keep00035}, {keep00036}, {keep00037}, {keep00038}, {keep00039}, {keep00040}, {keep00041}, {keep00042}, {keep00043}, {keep00044}, {keep00045}, {keep00046} e {keep00047}. Use {keep00048} ou {keep00049} com uma chave simples. Valores antigos como {keep00050}, {keep00051}, {keep00052} e {keep00053} também são aceitos. Ordenação desconhecida usa os mais recentes primeiro com segurança.",
+    "body38": "## Busque todas as páginas de arquivos",
+    "body40": "O tamanho padrão é 100 itens por página. {keep00054} é limitado a **10–500**, e {keep00055} começa em 1. Continue até a página retornada chegar a {keep00056}:",
+    "body44": "Arquivos podem mudar entre páginas baseadas em deslocamento. Para uma exportação estável, evite renomeações, envios e exclusões simultâneos durante a execução e elimine linhas duplicadas pelo ID do arquivo.",
+    "body46": "## Interprete respostas de acesso e bloqueio",
+    "body48": "| Resposta | Significado e próxima ação |\n| --- | --- |\n| **401**, {keep00057} ou texto de chave inválida | Reponha o token Bearer completo e confira a validade ou a revogação. |\n| **403**, {keep00058} | Crie uma chave cuja seleção de protocolos inclua API REST. |\n| **403**, {keep00059} | Confirme o ID do espaço de trabalho e restaure a participação. Uma chave não pode conceder participação. |\n| **403**, {keep00060} | A função atual não tem {keep00061}. Peça a um administrador do espaço de trabalho que ajuste. |\n| **403** com {keep00062} e {keep00063} | Desbloqueie a pasta por um fluxo autorizado e informe o token {keep00064} atual, se a integração aceitar pastas bloqueadas. |\n| **404**, {keep00065} | A pasta não existe para quem fez a requisição, incluindo pastas ocultas ou sob pastas ancestrais ocultas. Não use a resposta para deduzir conteúdo oculto. |",
+    "body50": "Arquivos e pastas ocultos são removidos dos resultados comuns, a menos que quem faz a chamada tenha permissão para gerenciar conteúdo oculto. Uma pasta {keep00066} ainda pode ser listada, e a resposta define {keep00067} para o cliente ocultar ações de download.",
+    "body52": "## Resultado esperado",
+    "body54": "Cada requisição retorna HTTP 200 apenas com as pastas e os arquivos que o titular da credencial pode ver no local solicitado. Seguir {keep00068} retorna o conjunto de arquivos acessíveis sem baixar bytes nem alterar o espaço de trabalho.",
+    "body56": "## Guias relacionados",
+    "body58": "- [Comece com a API REST]({keep00090})\n- [Escolha uma chave de API com leitura]({keep00091})\n- [Trate erros e paginação da API]({keep00092})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt9": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS."
+    },
+    "body4": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS.",
+      "term": "Pin is workspace confinement of a REST API key, preserved by Fixe a chave ... fixe um espaço de trabalho, distinct from map or browser-toolbar pin."
+    },
+    "body26": {
+      "catalog": "Read only documentary spacing corresponds to actual Read-only card; exact BR Somente leitura copied from verified SCOPE_OPTIONS."
+    },
+    "body48": {
+      "term": "Grant is the verb conceder for workspace membership, not cryptographic access-grant noun."
+    },
+    "body54": {
+      "term": "Credential owner means the credential holder, translated titular, not necessarily the workspace proprietor role."
+    }
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-share-recipient-report-problem",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Report a sharing-link access problem",
   "summary": "Record the exact share-page state and safe context, contact the sender or Dosya, and use the prefilled abuse form without exposing passwords or codes.",
   "category": "sharing",
   "articleSlug": "share-recipient-report-problem",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: src/components/share/ShareShell.astro, src/pages/report-abuse.astro, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts.",
+  "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: src/components/share/ShareShell.astro, src/pages/report-abuse.astro, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts. Narrow source correction checked 2026-10-23 against src/components/share/ShareShell.astro, apps/api/src/pages/api/share/[token]/download-all.ts, apps/api/src/pages/api/share/[token]/unlock.ts and apps/api/src/lib/share/apply-update.ts. Aligned current bundle ZIP delivery and network-error recovery; a missing response does not establish that a request was never processed, and password changes do not reset the independent token/IP limiter. Existing full-article review date and captures retain their original scope. No production recipient action was performed.",
   "related": [
     "hc-unavailable-link",
     "hc-share-recipient-verification"
@@ -30,7 +30,7 @@ Report the visible title, time, browser, and share URL while omitting secrets. T
 
 1. Copy the exact error title and description, current time with time zone, device, browser version, and whether the failure happened before or after email or password verification.
 2. Record the full share URL privately for the sender or Dosya support. Do not post it publicly; anyone holding a public bearer URL may be able to open the content.
-3. Retry once only for **Network error. Try again.**, **Could not load that folder.**, or **Something went wrong**. Preserve terminal states such as **Link expired**, **Link revoked**, **File deleted**, and **Region restricted** without repeated attempts.
+3. After checking connectivity, retry once for **Could not reach the server. Try again.**, **Could not load that folder.**, or **Something went wrong**. A missing response does not prove the server never processed the request; avoid repeated password or code submissions. Preserve terminal states such as **Link expired**, **Link revoked**, **File deleted**, and **Region restricted** without repeated attempts.
 4. Contact the sender first for an expired or revoked link, wrong invited address, password, view-only policy, exhausted download cap, or deleted source. Only the owner can change those conditions.
 5. Choose **Contact** in the share page footer for a Dosya service problem. Include the safe context from step 1, but never include the password or six-digit email code.
 6. Choose **Report abuse** for harmful or unauthorized content. The form opens with the current share URL prefilled; review it, add the requested description, and submit through that page.

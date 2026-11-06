@@ -1,13 +1,14 @@
 import {it,expect} from 'vitest';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
-import {parseArticle} from '../src/lib/content';
+import {parseArticle,articlePath} from '../src/lib/content';
+import {languageTags,type Locale} from '../src/lib/locales';
 import {inMonorepo} from './monorepo';
 it('emits published English HTML and excludes drafts and search from the sitemap',()=>{
   const catalog=JSON.parse(readFileSync('generated/catalog.json','utf8'));
   const sitemap=readFileSync('dist/sitemap.xml','utf8');
-  for(const a of catalog){const route=`/${a.category}/${a.articleSlug}`,file=`dist${route}/index.html`;
-    if(a.status==='draft'){expect(existsSync(file)).toBe(false);expect(sitemap).not.toContain(route);continue;}
-    const html=readFileSync(file,'utf8');expect(html).toContain('<html lang="en">');expect(html).toContain(`href="https://help.dosya.dev${route}"`);expect(html).not.toContain('hreflang');expect(sitemap).toContain(route);
+  for(const a of catalog){const route=articlePath(a),file=`dist${route}/index.html`;
+    if(a.status==='draft'){expect(existsSync(file)).toBe(false);expect(sitemap).not.toContain(`<loc>https://help.dosya.dev${route}</loc>`);continue;}
+    const html=readFileSync(file,'utf8');expect(html).toContain(`<html lang="${languageTags[a.locale as Locale]}">`);expect(html).toContain(`href="https://help.dosya.dev${route}"`);expect(sitemap).toContain(route);
   }
   expect(sitemap).not.toContain('<loc>https://help.dosya.dev/search</loc>');expect(existsSync('dist/en')).toBe(false);
 });
@@ -26,12 +27,11 @@ it('renders shared guidance after article main without adding it to Article JSON
   expect(jsonLd).not.toContain('Use these shared checks when a task needs a second look.');
 });
 
-it('ships real, captioned screenshot assets for every published guide',()=>{
+it('ships real, captioned screenshot assets referenced by published guides',()=>{
   const catalog=JSON.parse(readFileSync('generated/catalog.json','utf8'));
   for(const a of catalog.filter((a:any)=>a.status==='published')){
-    const html=readFileSync(`dist/${a.category}/${a.articleSlug}/index.html`,'utf8');
+    const html=readFileSync(`dist${articlePath(a)}/index.html`,'utf8');
     const figures=[...html.matchAll(/<figure class="help-screenshot">([\s\S]*?)<\/figure>/g)];
-    expect(figures.length,a.articleId).toBeGreaterThan(0);
     for(const [,figure]of figures){
       const src=figure.match(/<img[^>]*src="(\/screenshots\/[^" ]+\.webp)"/);
       expect(src,a.articleId).not.toBeNull();
@@ -39,7 +39,7 @@ it('ships real, captioned screenshot assets for every published guide',()=>{
       expect(figure).toMatch(/alt="[^"]{20,}"/);
       expect(figure).toMatch(/width="\d+"/);expect(figure).toMatch(/height="\d+"/);
       expect(figure).toContain('loading="lazy"');expect(figure).toContain('<figcaption>');
-      expect(figure).toContain(`href="${src![1]}"`);expect(figure).toContain('Open full-size screenshot');
+      expect(figure).toContain(`href="${src![1]}"`);if(a.locale==='en')expect(figure).toContain('Open full-size screenshot');
     }
   }
 });

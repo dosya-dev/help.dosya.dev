@@ -1,0 +1,43 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Séparer les profils CLI dosya",
+    "summary": "Isolez les identifiants du CLI dosya avec des racines XDG distinctes ou des clés d’environnement, puis vérifiez le compte et l’espace de travail cible avant chaque tâche.",
+    "verification": "Examen local le 2026-10-15 de apps/cli/src/config.ts, apps/cli/src/parse-args.ts, apps/cli/src/commands/config-cmd.ts et apps/cli/src/commands/whoami.ts. Aucun profil de production modifié.",
+    "keyword0": "séparer les profils CLI",
+    "keyword1": "détails d’automatisation du CLI dosya",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Processus en quatre panneaux : racines XDG privées, connexion sans option de profil non prise en charge, vérification de whoami et choix explicite d’espace de travail.",
+    "alt8": "Présentation du CLI dosya : installation et commandes pour des profils CLI séparés.",
+    "body0": "Le CLI n’a ni registre de profils nommés ni option `--profile`. Isolez les identités dans des dossiers `XDG_CONFIG_HOME` distincts ou injectez des valeurs `DOSYA_API_KEY` différentes dans chaque processus.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" alt=\"Processus en quatre panneaux : racines XDG privées, connexion sans option de profil non prise en charge, vérification de whoami et choix explicite d’espace de travail.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Le schéma montre la création de racines XDG privées, la connexion sans option de profil non prise en charge, la vérification de whoami et le choix explicite d’un espace de travail. <a class=\"workflow-map-full\" href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-separate-profiles-help-workflow-2026-10-14-dark.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Avant de commencer",
+    "body6": "- Le fichier XDG habituel est `$XDG_CONFIG_HOME/dosya/config.json`. Sans configuration XDG, le repli est `~/.dosya/config.json`.\n- La clé de `--key` en ligne de commande prime sur `DOSYA_API_KEY`, puis sur la configuration. L’URL de base définie dans l’environnement prime sur la valeur enregistrée et la valeur par défaut intégrée.\n- Le CLI crée son dossier de configuration en mode 0700 et son fichier en 0600. Des droits existants trop larges déclenchent un avertissement.",
+    "body8": "## Étapes",
+    "body10": "1. Créez une racine de configuration privée par identité, par exemple `~/.config/dosya-work` et `~/.config/dosya-personal`, et réservez l’accès à chaque dossier parent au propriétaire du compte.\n2. Définissez `XDG_CONFIG_HOME` pour l’identité voulue, puis enregistrez sa clé via l’entrée standard, sans argument littéral. N’inventez jamais `--profile` : l’analyse des arguments ne le prend pas en charge.\n3. Exécutez `XDG_CONFIG_HOME=… dosya whoami --json` et vérifiez l’identifiant de compte attendu avant toute modification.\n4. Indiquez explicitement l’espace de travail voulu aux commandes qui l’acceptent, ou vérifiez l’espace actuel renvoyé par la lecture appropriée. Isoler la configuration ne choisit pas d’espace pour vous.\n5. Pour les tâches éphémères, préférez `DOSYA_API_KEY` du coffre de secrets de l’ordonnanceur et une racine XDG vide isolée. `--key` reste prioritaire sur les deux.\n6. Consignez le nom non secret du profil, sa racine de configuration, l’ID de compte vérifié et l’ID d’espace de travail. Refusez l’exécution si une valeur diffère de la définition de la tâche.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Présentation du CLI dosya : installation et commandes pour des profils CLI séparés.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La présentation du CLI fournit les références d’installation et de commandes utilisées pour séparer les profils CLI dosya. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Voir la capture en taille réelle</a>.</figcaption></figure>",
+    "body14": "## Résultat attendu",
+    "body16": "Chaque processus sélectionne la clé voulue depuis une racine de configuration privée ou l’environnement, vérifie son compte et n’agit que dans l’espace de travail contrôlé explicitement. Aucune option de profil non prise en charge n’est nécessaire.",
+    "body18": "## Dépannage",
+    "body20": "**Le mauvais compte apparaît.** Cherchez un `--key` ou `DOSYA_API_KEY` prioritaire avant de modifier le fichier de configuration.",
+    "body22": "**Le CLI signale des droits incorrects.** Rétablissez 0700 sur le dossier et 0600 sur `config.json`, puis vérifiez le propriétaire.",
+    "body24": "**Deux tâches interfèrent encore.** Donnez-leur des valeurs `XDG_CONFIG_HOME` distinctes et évitez d’exporter une clé partagée dans le shell parent.",
+    "body26": "## Guides associés",
+    "body28": "- [Authentifier le CLI dosya](/developers/cli-authenticate)\n- [Utiliser la sortie JSON du CLI](/developers/cli-json-output)\n"
+  },
+  "terms": [
+    {
+      "en": "CLI profile",
+      "fr": "profil CLI",
+      "pos": "noun m",
+      "where": "Isolation logique du client par racine de configuration XDG et environnement ; aucun magasin intégré de profils nommés ni option --profile.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body10": {
+      "term": "Support est ici le verbe prendre en charge une option par l’analyseur d’arguments, pas l’assistance client."
+    }
+  }
+}

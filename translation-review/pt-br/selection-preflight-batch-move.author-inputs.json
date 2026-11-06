@@ -1,0 +1,47 @@
+{
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "0e712ffbd70cb287ad9262edf78c8f62abbbcda23fc7ad1662bf97473ae55076",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "sourceFields": 20,
+  "sourceLanguage": "en",
+  "translationDirection": "direct en to pt-BR",
+  "fullEnglishArticleRead": "apps/help/src/content/articles/selection-preflight-batch-move.md",
+  "sourcePacketRead": "apps/help/translation-review/pt-br/selection-preflight-batch-move.json",
+  "catalogsRead": [
+    "packages/i18n/web/pt-BR.json"
+  ],
+  "author": "/root/pt_br_ui_author",
+  "independentReview": "pending",
+  "nativeHuman": "pending",
+  "componentsRead": [
+    "apps/web/src/pages/files.tsx:1297-1327,1852-1885",
+    "apps/web/src/components/folder-picker-dialog.tsx:45-80,100-145",
+    "apps/api/src/pages/api/folders/[id]/move.ts:66-132",
+    "apps/api/src/pages/api/files/[id]/move.ts:88-119",
+    "apps/api/src/lib/repo/file-move.ts:21-51"
+  ],
+  "catalogDecisions": [
+    "Actual Search folders... placeholder common.placeholder.searchFolders=Buscar pastas…, with source ellipsis variation not changing the actual BR label.",
+    "Actual badge Itens selecionados: N. Moved=Movidos, Move finished=Movimentação concluída. Canonical Root (top level) label translates Raiz (nível superior), but see source issue about its picker role."
+  ],
+  "sourceIssues": [
+    {
+      "field": "body4",
+      "sourceFile": "apps/api/src/pages/api/folders/[id]/move.ts:75-78,106-116",
+      "evidence": "Canonical English states a confined member cannot move content outside its assigned subtree. Folder move checks confinement only for source folder.id at line77; destination block checks live existence and hidden state, without requireFolderInScope. File move separately checks both source and destination in repo/file-move.ts:28-32. Generalization across files and folders needs source-owner review. Canonical English meaning retained in Portuguese.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    },
+    {
+      "field": "body8",
+      "sourceFile": "apps/web/src/components/folder-picker-dialog.tsx:67,132-138",
+      "evidence": "Canonical instruction names Root (top level) as picker choice. The clickable root row actually renders common.action.root=Root/Raiz at138. Root (top level) is the pickedName fallback at67, not that row. Canonical label retained without changing extraction.",
+      "requiresSourceOwnerReviewBeforePublication": true
+    }
+  ],
+  "glossaryDecisions": [
+    "Added preflight (batch action)→verificação prévia under advisory lock in same authoring run. Existing preflight term is explicitly upload-scoped."
+  ]
+}

@@ -17,6 +17,8 @@ it.skipIf(!inMonorepo)('offers a crawlable card for every shipped integration an
   expect(home).toContain('id="browse-heading"');
   expect(home).toContain('sign in first, then open <strong>Integrations</strong>');
   expect(cards.find(html=>html.includes('data-product="remote-download"'))).toContain('href="https://dosya.dev/remote-downloads/"');
+  expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('href="https://app.dosya.dev/integrations/remote-rclone"');
+  expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('Sign in to your Dosya account');
   expect(cards.find(html=>html.includes('data-product="webdav"'))).toContain('href="/integrations/webdav"');
   expect(cards.find(html=>html.includes('data-product="mobile"'))).toContain('href="/mobile"');
   for(const card of cards){

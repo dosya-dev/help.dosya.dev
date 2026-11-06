@@ -1,0 +1,53 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Envie um webhook de teste",
+    "summary": "Envie a amostra assinada file.uploaded do dosya, confira o receptor e Entregas recentes e distinga um teste na fila de uma resposta bem-sucedida.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em apps/api/src/pages/api/webhooks/[id]/test.ts, apps/web/src/pages/integrations/webhooks.tsx, apps/api/src/lib/webhooks/deliver.ts e apps/api/src/lib/webhooks/retry.ts. O comportamento em produção de “Envie um webhook de teste” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "enviar teste de webhook",
+    "keyword1": "gerenciamento de endpoints de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem",
+    "alt7": "Quatro painéis: selecionar Send test event para criar a amostra assinada fixa, identificar a confirmação de agendamento, abrir Recent deliveries e conferir o resultado no receptor.",
+    "alt8": "Referência para enviar um webhook de teste: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "O teste é uma entrega real de webhook assinado. O aviso imediato confirma a criação, não o sucesso no receptor. Use a linha resultante e o registro do receptor como confirmação da entrega.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-send-test-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-send-test-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-send-test-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-send-test-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-send-test-workflow-map-2026-10-14.webp\" alt=\"Quatro painéis: selecionar Send test event para criar a amostra assinada fixa, identificar a confirmação de agendamento, abrir Recent deliveries e conferir o resultado no receptor.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: selecionar Send test event para criar a amostra assinada fixa, identificar a confirmação de agendamento, abrir Recent deliveries e conferir o resultado no receptor. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-send-test-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-send-test-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-send-test-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Etapas",
+    "body6": "1. Abra **Integrações → Webhooks**, selecione o espaço de trabalho e ache o endpoint pela URL completa. A ação exige uma função com `manage_settings`. A rota de teste funciona mesmo com endpoint desativado.\n2. Prepare o receptor para capturar identificadores seguros e validar a assinatura com o segredo atual. Não registre corpo completo nem assinatura no teste.\n3. Selecione **Enviar evento de teste**. O dosya cria um evento `file.uploaded` com `file_id: \"test_file\"`, `name: \"test.txt\"`, `size: 12`, `folder_id: null`, `version: 1`, `is_new_version: false` e `test: true`.\n4. Leia **Evento de teste enviado — Confira o resultado no registro de entregas abaixo.** Isso indica criação de uma linha `whd_…` e agendamento da primeira tentativa, sem afirmar resposta 2xx.\n5. Abra **Entregas recentes** e confira a nova linha `file.uploaded`. Compare `X-Dosya-Event-Id` e `X-Dosya-Delivery-Id` no receptor. Exija **Sucesso**, resposta 2xx e contagem esperada de tentativas.\n6. Se estiver **Pendente**, use **Próxima tentativa** em vez de repetir testes. Se estiver **Erro**, corrija o erro de resposta ou transporte registrado. Crie um teste controlado e verifique de ponta a ponta.",
+    "body8": "Cada teste pode seguir o esquema normal de seis tentativas e suas falhas entram na contagem de falhas do endpoint. O dosya limita a criação de testes a 20 requisições por usuário a cada cinco minutos.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para enviar um webhook de teste: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para enviar um webhook de teste: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body12": "## Resultado esperado",
+    "body14": "Uma amostra assinada aparece no receptor e chega a **Sucesso** em **Entregas recentes**. Seus dados fixos de `test_file` se distinguem claramente de um envio real. Nenhum segredo entra nos registros.",
+    "body16": "**Não foi possível concluir o teste** significa que o dosya não criou a requisição de teste. Leia o erro, confira permissão e limite de requisições. Não trate a ausência de linha como falha do receptor.",
+    "body18": "**A linha mostra Erro.** Confira DNS, TLS, validação de HTTPS público, redirecionamento ou tempo limite excedido no receptor. Falha de transporte não tem status HTTP.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Crie um webhook](/developers/webhook-create)\n- [Confira entregas](/developers/webhook-deliveries)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "catalog": "Named English workflow-map controls remain English; actual prose controls use complete BR values.",
+      "term": "Confirmação means the webhook scheduling/delivery result, not a checkout recibo."
+    },
+    "alt8": {
+      "catalog": "Get API Key/View SDKs are English screenshot labels and remain unchanged.",
+      "term": "Get API Key is an English screenshot control retained exact."
+    },
+    "body6": {
+      "catalog": "Whole actual toast title and detail copied from testEventSent/checkTheDeliveriesLogBelowForTheResult and joined by the same documentary emdash.",
+      "term": "Requisição means the same test call; criar teste describes that actual endpoint request. Nova/outra/um novo refers to a new row/attempt, not the creation-menu Novo."
+    },
+    "summary": {
+      "term": "file.uploaded is the exact immutable event name; same file-upload sample meaning remains."
+    },
+    "body0": {
+      "term": "Confirmação means the webhook scheduling/delivery result, not a checkout recibo."
+    },
+    "body2": {
+      "term": "Confirmação means the webhook scheduling/delivery result, not a checkout recibo."
+    },
+    "body10": {
+      "term": "Get API Key is an English screenshot control retained exact."
+    }
+  }
+}

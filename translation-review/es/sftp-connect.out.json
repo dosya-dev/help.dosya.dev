@@ -1,0 +1,90 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Conecta un cliente SFTP",
+    "summary": "Configura el servidor, el puerto y la contraseña SFTP. Verifica la clave del servidor SSH y prueba transferencias del espacio de trabajo dentro del límite de la pasarela.",
+    "verification": "Revisión del 14/10/2026: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}. Conexión y esquema basados en código; sin huella de producción ni certificación de cliente real. OPEN/CLOSE revisados: los manejadores de escritura empiezan vacíos, CLOSE con cero bytes omite la subida y la pasarela actual no permite reanudación duradera de subidas. Referencias oficiales: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Corrección puntual comprobada el 23/10/2026 en {keep00022}, {keep00023}, {keep00024}, {keep00025} y {keep00026}. Se distinguieron los TTL de caché SFTP de la propagación de la caché de autorización API. Se precisaron la latencia configurable de listados y la sustitución de versiones cuando corresponde. La fecha de revisión integral y capturas conservan su alcance original. Sin acciones en producción.",
+    "keyword0": "conexión SFTP",
+    "keyword1": "servidor SFTP",
+    "keyword2": "credencial SFTP",
+    "keyword3": "almacenamiento en la nube",
+    "alt7": "Conexión SFTP con servidor sftp.dosya.dev, puerto 2222, verificación de la clave del servidor, elección del espacio de trabajo y comparación de bytes de prueba.",
+    "body0": "Conecta a **sftp.dosya.dev**, puerto **2222**, con **SFTP sobre SSH**. El usuario es el correo de tu cuenta de dosya; la contraseña, una clave de API completa. El servicio solo ofrece operaciones con archivos: no es FTP, FTPS ni una consola SSH interactiva.",
+    "body2": "## Crea credenciales que admita este cliente",
+    "body4": "En la web, elige el espacio de trabajo y abre **Integraciones → SFTP**. Si aparece {keep00070}, pide acceso al propietario o administrador antes de crear el perfil de cliente. SFTP y los permisos para subir, descargar y borrar se deciden por separado en el rol.",
+    "body6": "Abre {keep00071}. En {keep00072}, identifica este ordenador. Elige **Solo lectura** para listar y descargar, o {keep00073} para subir y gestionar. Abre {keep00074}, marca **SFTP** y elige la fijación de {keep00075} adecuada. Genera la clave y guarda el secreto mostrado una vez en privado.",
+    "body8": "No elijas {keep00076} para una credencial SFTP: SFTP rechaza claves limitadas a una carpeta. Sí admite fijarlas a un espacio de trabajo. Una clave {keep00077} no permite listar lo necesario para esta conexión. Evita también restricciones de IP: la pasarela se conecta a la API en tu nombre y no permite verificar tu dirección original; la API rechaza claves con IP restringida. Siguen vigentes la caducidad, el horario activo y las restricciones de uso aplicables.",
+    "body10": "## Configura la conexión",
+    "body12": "| Ajuste del cliente | Valor de dosya |\n| --- | --- |\n| Protocolo | SFTP / SSH File Transfer Protocol |\n| Servidor | {keep00028} |\n| Puerto | {keep00029} |\n| Usuario | Correo de la cuenta propietaria de la clave, con las mismas mayúsculas |\n| Autenticación | Contraseña |\n| Contraseña | Clave de API {keep00030} completa |\n| Directorio inicial | {keep00031} para listar espacios de trabajo |",
+    "body14": "El servidor admite autenticación por contraseña, no por clave pública SSH. Tu correo no es un nombre de espacio de trabajo; aquí no se inicia sesión con la contraseña de la cuenta. Guarda la clave solo en el almacén privado de credenciales del cliente.",
+    "body16": "{keep00056}{keep00057}{keep00058}{keep00059}{keep00060}{keep00061}{keep00062}{keep00063}Usa autenticación por contraseña para la clave de API. Elige después el espacio de trabajo antes de transferir una muestra. {keep00064}Abrir captura a tamaño completo{keep00065}.{keep00066}{keep00067}",
+    "body18": "En OpenSSH, separa el correo del servidor con la opción de usuario SSH:\n{keep00027}",
+    "body20": "Sustituye el correo de ejemplo por el tuyo. Introduce la clave de API solo cuando se pida la contraseña. No debe aparecer en comandos, scripts ni historial. {keep00032} elige el puerto SFTP; {keep00033}, en minúscula, tiene otro significado. Instala el cliente en tu ordenador.",
+    "body22": "## Comprueba el servidor antes de autenticar",
+    "body24": "La primera conexión puede mostrar una huella de la clave del servidor SSH y pedir confianza. Esa clave identifica al servidor; la clave de API, a tu cuenta. Antes de aceptar, compara el servidor, el puerto, el tipo de clave y la huella con un valor fiable de soporte de dosya o tu administrador, recibido por otro canal. Esta guía no certifica una huella de producción. Obtener una clave solo con {keep00034} no prueba su identidad.",
+    "body26": "Si aparece **REMOTE HOST IDENTIFICATION HAS CHANGED!**, detente y confirma un cambio legítimo antes de editar los servidores conocidos. No uses {keep00035} como arreglo habitual. La confianza guardada es independiente de la contraseña; renovar la clave de API no resuelve una discrepancia de clave de servidor.",
+    "body28": "## Pasos: navega y verifica una transferencia",
+    "body30": "1. Conecta y usa {keep00036} y {keep00037}. En {keep00038}, SFTP lista los espacios de trabajo disponibles para esta clave y rol, sin las colecciones All ni vistas inteligentes de WebDAV.\n2. Usa {keep00039} con un nombre del listado. También resuelve un slug de espacio de trabajo. Repite {keep00040} para ver sus carpetas y archivos reales.\n3. Entra en una carpeta de destino existente o crea una desechable con {keep00041} si tienes permiso. No se crean espacios de trabajo desde la raíz SFTP.\n4. Sube una muestra local no vacía, con nombre único, mediante {keep00042}. Espera al final y la respuesta de cierre. La pasarela confirma la subida al cerrar el archivo; una barra al 100% puede preceder a la finalización en la nube.\n5. Comprueba el nombre y el tamaño en {keep00078} de dosya, en el mismo espacio de trabajo y carpeta. Descarga con {keep00043} y compara sus bytes o SHA-256 con el original.\n6. Vuelve a conectar y a listar para confirmar la ubicación guardada. Los cambios de otros clientes pueden tardar algo: la caché de directorios dura 10 segundos por defecto; si no se encuentra algo, se vuelve a consultar.",
+    "body32": "Con solo lectura, valida una muestra remota conocida con {keep00044}. Las descargas admiten lecturas por desplazamiento; a partir de 64 MiB usan intervalos acotados, por lo que la llegada del primer byte y el rendimiento pueden variar. No hay comando de hash ni sesión de consola del servidor: calcula los hashes en el origen local y la copia descargada.",
+    "body34": "## Resultado esperado",
+    "body36": "La ruta del espacio de trabajo lista los archivos deseados y la descarga de prueba completada coincide con el original. Una muestra subida aparece como archivo normal en Archivos de dosya solo tras confirmarse en la nube; no es un enlace público para compartir.",
+    "body38": "## Operaciones admitidas y límites",
+    "body40": "La pasarela admite listar y consultar atributos, {keep00045}, {keep00046}, {keep00047}, renombrar o mover, {keep00048} y {keep00049}. Acepta peticiones de atributos {keep00050}/{keep00051} sin cambiar permisos del espacio de trabajo. No admite enlaces simbólicos ni consola o exec SSH. Si el cliente busca una consola, continúa en modo solo SFTP.",
+    "body42": "La configuración distribuida limita cada subida a **352 MiB (369.098.752 bytes)**. El despliegue puede fijar un máximo menor; el error indica el valor activo en MB. Es independiente del almacenamiento total del plan. Las políticas de tamaño y extensión del espacio de trabajo, el espacio disponible y los límites de uso explícitos de credencial o rol pueden rechazar archivos menores. SFTP admite cuentas gratuitas y de pago. No aplica los límites de solicitudes o concurrencia del plan, pero sí la transferencia de salida diaria y los límites explícitos. Empieza con una transferencia y reduce la concurrencia si el servicio limita el ritmo.",
+    "body44": "Las subidas se guardan en memoria de la sesión SFTP hasta CLOSE; si están vacías, no crean archivo. Una subida interrumpida no se puede reanudar de forma duradera. **No uses Resume ni Append en subidas, ni {keep00052} ni {keep00053}**: al abrir para escribir, el servidor no carga el prefijo anterior. Reinicia toda la subida desde cero, preferiblemente con un nombre nuevo.",
+    "body46": "Subir un archivo completo a un nombre existente pasa su ID a la subida con versiones de dosya. Puede sustituir los bytes actuales y añadir una versión. El historial tiene 10 por defecto, salvo otra configuración, y está sujeto a retención y depuración. Conserva originales independientes antes. {keep00054} y borrar carpetas cambian la nube: envían elementos aptos a la papelera y revocan sus enlaces para compartir. La retención es de siete días para propietarios gratuitos y 30 para otros planes; el borrado definitivo es irreversible. Restaurar contenido no reactiva la URL revocada.",
+    "body48": "## Diagnostica rechazos",
+    "body50": "| Mensaje o estado | Acción |\n| --- | --- |\n| Falla la autenticación por contraseña | Revisa mayúsculas del correo, clave de API completa, protocolo SFTP, espacio de trabajo fijado, caducidad y límites de carpeta o IP. Repetir intentos de credenciales puede causar un bloqueo temporal de IP. |\n| {keep00079} | Pide acceso al espacio de trabajo; cambiar de cliente no evita el control de rol. |\n| **access to that workspace is not permitted for this credential** (estado SFTP 3) | Verifica pertenencia y permiso SFTP del rol. |\n| **no such file or directory** (estado 2) | Revisa nombre y ruta del espacio de trabajo. Lo que no puedes ver puede parecer ausente. |\n| **the parent directory does not exist or is not writable by this credential** | Entra en un espacio de trabajo o carpeta existente y confirma permisos para crear y subir. |\n| **write past the 352 MB per-file limit** (u otro valor activo) | Usa la web u otro protocolo adecuado para archivos mayores. No dividas desplazamientos para evitar el límite. |\n| **close failed: API 403 …** o **close failed: API 429 (rate limited - back off and retry) …** | Revisa permisos y políticas o espera. WRITE correcto no prueba que CLOSE confirmase la subida. |\n| **access to this workspace was revoked while the upload was in flight** | La confirmación final fue rechazada. Contacta con el propietario en vez de reanudar la escritura parcial. |",
+    "body52": "SFTP convierte errores API 403 en permiso denegado, 404 en archivo ausente y otros en estado 4. El cliente puede mostrar solo esos nombres genéricos. El detalle del servidor se limita a 180 caracteres y oculta secretos con formato de clave. Anota la operación, el error y la hora sin exponer credenciales.",
+    "body54": "## Desconecta y revoca",
+    "body56": "Usa {keep00055} o desconecta el cliente. Borra aparte las credenciales guardadas y revoca la clave dedicada en {keep00080} cuando deba acabar el acceso. Las cachés de inicio de sesión correcto y permisos de rol SFTP duran hasta 60 segundos cada una. La autorización API tiene cachés separadas: 60 segundos no garantizan la revocación total. Tras propagarse la invalidación, vuelve a conectar y verifica que la acción necesaria se rechaza. Una conexión abierta no prueba que la clave revocada aún pueda confirmar operaciones. Revocar credenciales no borra los archivos existentes del espacio de trabajo.",
+    "body58": "## Guías relacionadas",
+    "body60": "- [Recupera una transferencia SFTP interrumpida]({keep00068})\n- [Configura claves de API y restricciones]({keep00069})\n"
+  },
+  "terms": [
+    {
+      "en": "SSH host key",
+      "es": "clave del servidor SSH",
+      "pos": "noun f",
+      "where": "SFTP server identity key checked before client API-key authentication; distinct from API credentials",
+      "rejected": []
+    },
+    {
+      "en": "host-key fingerprint",
+      "es": "huella de la clave del servidor",
+      "pos": "noun f",
+      "where": "SFTP SHA fingerprint checked against independently trusted server identity; not file fingerprint or browser fingerprinting",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "source-derived/review means local code provenance; scope means historical verification alcance, not API credential ámbito. support here means protocol capability, not the support team."
+    },
+    "body20": {
+      "term": "Replace is substitute the sample email, not find-bar Reemplazar."
+    },
+    "body32": {
+      "term": "remote is an adjective for the server sample, not a named rclone conexión remota. issue means perform offset reads, not a support-chat problema."
+    },
+    "body36": {
+      "term": "matches is content equality, not a search hit/coincidencia."
+    },
+    "body42": {
+      "decimal": "369.098.752 is the Spanish thousands-grouped integer for 369,098,752 bytes.",
+      "nbsp": "raw MB protocol errors are masked; MiB prose uses NBSP."
+    },
+    "body46": {
+      "term": "replace means overwrite file bytes, not find-bar Reemplazar. retention is version/Trash retención, distinct from the WordPress-only retention (backup) glossary scope."
+    },
+    "body56": {
+      "term": "end refers to access expiry, not finalizing a support chat."
+    },
+    "body6": {
+      "term": "pin is the API-key workspace restriction, not a personal group-item acceso."
+    },
+    "body12": {
+      "term": "file occurs only inside the literal protocol name SSH File Transfer Protocol, not an untranslated file noun."
+    }
+  }
+}

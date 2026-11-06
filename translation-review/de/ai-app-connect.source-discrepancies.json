@@ -1,0 +1,41 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "AI-app connect and permissions guides describe the approve button as always including an app name; unverified clients use generic Zulassen/Allow.",
+  "entries": [
+    {
+      "articles": [
+        "ai-app-connect",
+        "ai-app-permissions",
+        "mcp-connect-restricted-credential"
+      ],
+      "keys": [
+        "ai-app-connect:body10",
+        "ai-app-permissions:body6",
+        "ai-app-permissions:body12",
+        "mcp-connect-restricted-credential:body6"
+      ],
+      "sourceClaim": "Choose Allow app name / Allow name for the AI client.",
+      "currentImplementation": "ConnectAiPage renders connect-ai.action.allowBrandSelectTrueCnameOther with brand true only for a recognized brand. German true branch is {cName} zulassen and other branch is Zulassen; English true branch is Allow {cName} and other branch is Allow. Unverified clients with permitted callback hosts therefore do not show the asserted app name in the button.",
+      "evidence": [
+        {
+          "file": "apps/web/src/pages/connect/ai.tsx",
+          "symbols": [
+            "isAiBrand(c.brand)",
+            "connect-ai.action.allowBrandSelectTrueCnameOther",
+            "brand: brand ? true : empty string"
+          ]
+        },
+        {
+          "file": "apps/web/src/i18n/messages/de.json",
+          "key": "connect-ai.action.allowBrandSelectTrueCnameOther"
+        },
+        {
+          "file": "apps/web/src/i18n/messages/en.json",
+          "key": "connect-ai.action.allowBrandSelectTrueCnameOther"
+        }
+      ],
+      "resolution": "Qualify source and affected locales: verified brands may show the brand name; unverified clients show the generic Allow/Zulassen button. German keeps the source example as a catalog-backed branded label and remains unpublished pending coordinated correction."
+    }
+  ]
+}

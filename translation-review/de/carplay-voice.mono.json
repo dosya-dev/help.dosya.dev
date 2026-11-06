@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "dosya-Audio mit Sprache steuern",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Suchen Sie mit Siri eine eindeutige dosya-Audiodatei. Beachten Sie aktiven Workspace, Mehrdeutigkeit, fehlende Treffer, Kaltstart und Grenzen der sicheren Bedienung.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Lokal anhand von apps/mobile/src/incar/voice.ts, apps/mobile/src/incar/search.ts, apps/mobile/modules/dosya-siri-search/ios/SiriSearchModule.swift, apps/mobile/modules/dosya-siri-search/ios/DosyaPlayMediaIntentHandler.swift, apps/mobile/src/incar/carplayNative.ts und apps/mobile/app.config.ts geprüft. Produktions-Siri-Erkennung nicht im Fahrzeug getestet.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "CarPlay-Sprachsteuerung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Audiowiedergabe im Auto",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Freigeschalteter Siri-Ablauf: dosya-Medien-Intents prüfen, eine eindeutige entsperrte Audiodatei anfragen und den Titel in der nativen Now Playing-Ansicht kontrollieren.",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body0": {
+    "text": "Siri-Medien-Intents sind nur in einem mit `DOSYA_CARPLAY=1` erstellten dosya-iOS-Build enthalten. Standard-Produktionsbuilds lassen sie ohne Apples beschränktes CarPlay-Audio-Entitlement weg. Im freigeschalteten Build übergibt die Schnittstelle gesprochenen Medien-, Künstler- oder Albumtext an die Suche im aktiven Workspace.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/carplay-voice-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/carplay-voice-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/carplay-voice-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/carplay-voice-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/carplay-voice-workflow-map-2026-10-14.webp\" alt=\"Freigeschalteter Siri-Ablauf: dosya-Medien-Intents prüfen, eine eindeutige entsperrte Audiodatei anfragen und den Titel in der nativen Now Playing-Ansicht kontrollieren.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Prüfen Sie, welche dosya-Medien-Intents verfügbar sind, fordern Sie einen eindeutigen entsperrten Audiotitel an und prüfen Sie ihn in der nativen Ansicht **Now Playing**. <a class=\"workflow-map-full\" href=\"/screenshots/carplay-voice-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/carplay-voice-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/carplay-voice-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body4": {
+    "text": "### Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Prüfen Sie die Siri-Medienintegration des installierten dosya-Builds. Melden Sie sich auf dem iPhone an, bevor Sie es mit dem Fahrzeug verbinden, und wählen Sie den richtigen Workspace.\n- Wählen Sie einen eindeutigen Audionamen oder einen Teil des Pfads. Entscheidend ist die dosya-Suche; Künstler- oder Album-Tags, die der Browser ausliest, werden nicht semantisch abgeglichen.\n- Üben Sie im Stand. Der JavaScript-Handler bietet bei Mehrdeutigkeit weder eine sichtbare Auswahl noch eine gesprochene Hilfe zur Wiederherstellung.",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Prüfen Sie das Audio am Telefon unter **Dateien**. Notieren Sie einen markanten Teil des gespeicherten Namens.\n2. Rufen Sie im freigeschalteten Build Siri zur Medienwiedergabe in dosya auf und sprechen Sie Ihre Anfrage. Der genaue Wortlaut hängt von der Siri-Sprache und dem verfügbaren App-Vokabular ab.\n3. dosya stellt die mobile Sitzung wieder her und liest den zuletzt aktiven Workspace. Bei einem Kaltstart wartet die Anfrage auf den JavaScript-Handler. Bei laufender App trifft sie als Ereignis ein.\n4. Die Suche filtert Dateien nach Audio, nicht nach Sperren. Bei genau einer Audiodatei ohne Ordner fordert dosya eine Einzeltitel-Warteschlange unter **Suchergebnisse** an. Abspielbare, entsperrte Dateien starten. Gesperrte oder anderweitig ungeeignete Treffer werden beim Aufbau entfernt, starten nicht und können **Diese Datei lässt sich nicht abspielen.** anzeigen.\n5. Prüfen Sie den gewünschten Titel in der nativen Ansicht **Now Playing**. Wenn nichts zu hören ist, prüfen Sie zuerst am Telefon, ob der Titel gesperrt ist oder die Wiedergabe abgelehnt wurde. Bestätigen Sie dann den Workspace und präzisieren Sie bei einem mehrdeutigen Ergebnis die Anfrage.",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body12": {
+    "text": "### Kein Treffer, Mehrdeutigkeit und Fehler",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Ohne Datei- oder Ordnertreffer startet nichts. Eine sichtbare Erklärung fehlt. Eine eindeutige, aber gesperrte oder anderweitig nicht abspielbare Audiodatei kann **Diese Datei lässt sich nicht abspielen.** anzeigen, obwohl die Sprachverarbeitung nach dem Startauftrag intern `played` zurückgibt. Suchfehler stehen nur im App-Protokoll. Mehrere Dateien oder bereits ein Ordner neben einer Datei gelten als mehrdeutig und starten ebenfalls nichts. Eine leere Anfrage, ein fehlender Workspace oder eine abgemeldete Sitzung führen zu keiner Aktion.",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body16": {
+    "text": "Mit Sprachaktionen lassen sich Audiodateien weder umbenennen noch verschieben, löschen oder bearbeiten. Eine Umbenennung zur eindeutigen Benennung ändert dauerhaft Cloud-Daten und kann Links oder die Zusammenarbeit beeinträchtigen. Testen Sie Änderungen an Produktionsnamen zuerst an einem eindeutigen Element.",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body18": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Im freigeschalteten Build startet eine eindeutige, abspielbare und entsperrte Audiodatei in einer Einzeltitel-Warteschlange. Mehrdeutige, leere, abgemeldete, erfolglose, gesperrte oder anderweitig nicht abspielbare Ergebnisse müssen am Telefon geprüft werden.",
+    "changed": true,
+    "why": "Die Formulierung wurde für natürliches, klares Deutsch überarbeitet; Bezeichnungen und technische Angaben bleiben erhalten."
+  },
+  "body22": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [CarPlay-Mediathek durchsuchen](/files/carplay-browse-library)\n- [Gesicherte Dateien mobil durchsuchen](/files/mobile-browse-files)\n",
+    "changed": false,
+    "why": ""
+  }
+}

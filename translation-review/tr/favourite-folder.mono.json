@@ -1,0 +1,157 @@
+{
+  "title": {
+    "text": "Klasörü Favoriler’e ekleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Klasör kısayolunu dosya.dev REST API’siyle ekleyin. Mevcut web/mobil istemciler dosya favorileri sunar; klasör favorileme denetimi sunmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde yerel kaynakla doğrulandı: apps/api/src/pages/api/favourites.ts, apps/api/src/pages/api/favourites.unit.test.ts, apps/api/src/lib/access/rest-scope.ts, apps/web/src/components/files-sidebar.tsx, apps/web/src/pages/files.tsx, apps/mobile/src/files/FolderActionsSheet.tsx, apps/mobile/src/files/api.ts ve apps/mobile/app/favourites.tsx. Üretime API veri değişikliği isteği gönderilmedi.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "klasörü favorilere ekleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "favoriler ve gruplar",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "dosya yönetimi",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Çalışma alanı ve klasör kimliklerinden mobil liste veya API yanıtıyla doğrulanan kişisel kısayola klasör favorileme REST akışı.",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "Grafik arayüzde favori denetimi olmayan klasör için desteklenen Gruba ekle alternatifini gösteren düzenleme denetimleri.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Veri modeli kişisel klasör favorilerini destekler. Ancak incelenen web/mobil menüler klasörlerde **Favorilere ekle** sunmaz. Tamamen grafik arayüz için kişisel grup kullanın. İleri düzey kullanıcılar REST API’siyle klasör kısayolu oluşturabilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "Klasör favorisi mevcut klasöre başvurur. İçeriği kopyalamaz, üst klasörünü değiştirmez, ek depolama alanı tüketmez veya başkasına erişim vermez.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/favourite-folder-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" alt=\"Çalışma alanı ve klasör kimliklerinden mobil liste veya API yanıtıyla doğrulanan kişisel kısayola klasör favorileme REST akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Tam kapsamlı, çalışma alanına sabitlenmiş API erişim bilgisiyle tek klasör kısayolu oluşturun. Ağacı değiştirmeden geri okuyun. <a class=\"workflow-map-full\" href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/favourite-folder-workflow-map-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "- Yalnızca istemciden kısayol gerekiyorsa **Gruba ekle** seçeneğini tercih edin. Tarayıcı/mobil menüler klasörlere grup sunar.\n- POST için çalışma alanı ve mevcut klasör kimliğini alın. `full` kapsamlı, API erişimli ve aynı çalışma alanına sabitlenmiş taşıyıcı API anahtarı kullanın. Kısıtlı `read`, `upload`, `clipper` veya `wp_site` kapsamı bu POST’u yapamaz.\n- Anahtar sahibi klasöre sınırlandırılmamış üye olmalıdır. POST üyelik, görünürlük ve üst tam kilit zincirini kontrol eder. Rolün Dosyalar sayfası iznini istemez.\n- Sonucu okumak daha sıkıdır. GET `/api/favourites`, sınırlandırılmış üyeyi reddeder; görünür ve kilidi açık satırları döndürmeden Dosyalar erişimi ister.\n- Erişim bilgisini terminal geçmişinden, görsellerden ve destek mesajlarından uzak tutun.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Gizli değeri korunan ortam değişkenine koyun. Gerçek kimliklerinizle şu isteği gönderin:",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "       curl --fail-with-body --request POST \"https://api.dosya.dev/api/favourites\" \\\n         -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n         -H \"Content-Type: application/json\" \\\n         --data '{\"workspace_id\":\"ws_...\",\"folder_id\":\"fld_...\"}'",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "2. İlk ekleme başarıda HTTP 201 ve ok: true ile yeni favori satırı kimliğini içeren nesne döndürür.\n3. GET /api/favourites?workspace_id=ws_... ile doğrulayın. Rolde Dosyalar erişimi varsa eşleşen nesne folders dizisinde gerçek folder_id, folder_name, üst kimliği ve oluşturulma zamanıyla görünür.\n4. Mobilde **Ayarlar → Favoriler**, API’nin döndürdüğü klasör satırlarını gösterebilir. Tarayıcı kenar çubuğu yalnızca yanıtın files dizisini okur; klasör kaydını göstermez.\n5. Klasörü mobilde veya normal Dosyalar yolundan açın. İlk gezinti yolunu ve içeriği doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Aynı hesap/klasör için ikinci POST, HTTP 409 ile “Already in favourites.” döndürür. Bilinmeyen veya gizli hedef “Folder not found.” yanıtlar. Üst tam kilit “folder_locked,”; başka çalışma alanına bağlı bilgi “This API key is pinned to a different workspace.” döndürür.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/organize-create-group-2026-10-12.webp\"><img src=\"/screenshots/organize-create-group-2026-10-12.webp\" alt=\"Grafik arayüzde favori denetimi olmayan klasör için desteklenen Gruba ekle alternatifini gösteren düzenleme denetimleri.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Günlük gezinme için kişisel grup, mevcut grafik istemcilerde klasör kısayolunu gösterir. <a href=\"/screenshots/organize-create-group-2026-10-12.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Sunucu klasör için tek kişisel favori satırı saklar. Kaynak klasör eski konumunda; içerik ve izinleri değişmeden kalır. GET üyelik ve Dosyalar erişimi koşullarını geçen çağıran okuyabilir; mobil dönen satırı gösterebilir. Mevcut tarayıcı kenar çubuğu gösteremez.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body26": {
+    "text": "Kaldırmak geri alınabilir; yalnızca kısayolu etkiler. Aynı workspace_id ve folder_id ile DELETE /api/favourites çağırın. Tekrar gerekirse POST ile geri ekleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "**Dosyalar’da klasör yıldızı yok.** Mevcut istemcide beklenen davranıştır. **Gruba ekle** veya yukarıdaki REST isteğini kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "**POST klasöre ulaşmadan reddediliyor.** Taşıyıcı anahtarın `full` kapsamı ve API erişimini doğrulayın. GET dışı REST, açık dar kapsam istisnası yoksa varsayılan tam kapsam ister. Favoriler POST’unda böyle istisna yoktur.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "**GET “Not a member” veya Dosyalar erişim reddi döndürüyor.** Çalışma alanı kimliğini, anahtar sabitlemesini, etkin üyeliği, klasör kısıtı bulunmadığını ve rolün Dosyalar iznini doğrulayın. GET kuralları, başarılı POST kısayolunu geriye dönük geçersiz kılmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "**İstek tekrar kaydı bildiriyor.** Yeniden denemeyin. Mevcut favori satırını okuyun. Sunucu hesap ve klasör başına tek kısayol uygular.",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "- [Dosyaları düzenleyin](/files/organize-files)\n- [Dosya arayın](/files/search-files)\n",
+    "changed": false,
+    "why": ""
+  }
+}

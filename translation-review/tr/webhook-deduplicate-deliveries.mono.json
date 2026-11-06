@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Yinelenen web kancası teslimatlarını eleyin",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Otomatik ve elle yeniden teslimat sonraki etkileri tekrarlamasın diye dosya.dev olay kimliğini veritabanı işlemi içinde tekrarlı istek anahtarı olarak kullanın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14 tarihinde apps/api/src/lib/webhooks/deliver.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/lib/webhooks/emit.ts, apps/web/src/pages/integrations/webhooks.tsx kaynaklarıyla yerel olarak incelendi. “Yinelenen web kancası teslimatlarını eleyin” üretimde denenmedi; bu revizyon yayımlanmayı bekliyor.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "yinelenen web kancası teslimatlarını eleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Web kancası alıcı güvenilirliği",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Dört panel: olay/teslimat kimliklerini okuma, işlem içinde olay kimliğini ayırma, yinelenen olayı atlama ve her teslimat denemesini ayrı izleme.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Yinelenen web kancası teslimatları için Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "İş mantığının tekrarlanmaması için olay kimliğini kullanın. Otomatik denemeler iki kimliği de kullanır. Elle yeniden teslimat ise aynı olay kimliğini ve tam yükü koruyarak bilinçli olarak yeni teslimat kimliği oluşturur.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" alt=\"Dört panel: olay/teslimat kimliklerini okuma, işlem içinde olay kimliğini ayırma, yinelenen olayı atlama ve her teslimat denemesini ayrı izleme.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panel: olay/teslimat kimliklerini okuyun, işlem içinde olay kimliğini ayırın, yinelenen olayı atlayıp her teslimat denemesini ayrı izleyin. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Ham gövdede `X-Dosya-Signature` doğrulayın. `X-Dosya-Event-Id` değerini okuyup gövdenin üst düzey `id` alanıyla eşleştiğini doğrulayın. Eksik/çelişkili değeri bozuk girdi sayın.\n2. Veritabanı işlemi başlatıp olay kimliğini benzersizlik kısıtı olan tabloya ekleyin. Yükü normal günlüğe açmadan olay türü, ilk teslimat kimliği, alınma saati ve işleme durumunu kaydedin.\n3. Ekleme çakışırsa mevcut kaydın tamamlandığını doğrulayıp 2xx döndürün. Sırf `X-Dosya-Delivery-Id` farklı diye sonraki değişikliği yinelemeyin.\n4. Ekleme başarılıysa durum değişikliğini ve tekrarı önleme kaydını aynı veritabanı işleminde veya atomik akışta tamamlayın. Etkiyle işareti arasındaki çökme, bu tasarımın kapattığı tekrar aralığıdır.\n5. Her teslimat kimliğini tanılama için deneme günlüğünde tutun. Otomatik deneme asıl kimliği korur. **Yeniden teslim et**, yeni `whd_…` oluşturur ama asıl `evt_…` olay kimliğini kopyalar.\n6. Alıcıda bir hata oluşturup yeniden denemeye izin verin. Sonra o satırda **Yeniden teslim et** seçeneğini kullanın. Tüm istekler izlenirken iş tablosunun ortak olay kimliği için tam bir kez değiştiğini doğrulayın.",
+    "changed": true,
+    "why": "Cümle yapısı ve teknik anlatımın Türkçe doğallığı düzeltildi; korunan etiketler değişmedi."
+  },
+  "body8": {
+    "text": "dosya.dev olay kimliği, yayımlanan her olay için bir kez üretilir. Bir olay abone birçok uç noktaya gidebilir. Olay bazlı tekrar engeli yanlışlıkla birden çok kayıtlı alıcıyı da korur.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Yinelenen web kancası teslimatları için Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“Yinelenen web kancası teslimatlarını eleyin” başvurusu: Get API Key ve View SDKs bağlantılarıyla dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "İlk doğrulanmış olay sonraki bir etkiyi tamamlar. Otomatik denemeler ve elle kuyruğa alınan yeniden teslimat o etkiyi yinelemeden 2xx onayı alır. Teslimat kimlikleri operasyonel izleme için kalır.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**Yinelenen etkiler hâlâ var.** Benzersiz olay kimliği kaydıyla iş verisi değişikliğinin aynı işlemde olduğunu kontrol edin. Ayrı “sonra işlendi” yazımı, veri değiştikten sonra başarısız olabilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "**Elle tekrar beklenmedik biçimde atlandı.** Tamamlanmış bir olay için bu beklenen davranıştır. Operatör gerçekten ikinci etki istiyorsa yeni iş komutu oluşturun.",
+    "changed": true,
+    "why": "Cümle yapısı ve teknik anlatımın Türkçe doğallığı düzeltildi; korunan etiketler değişmedi."
+  },
+  "body20": {
+    "text": "## İlgili rehberler",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Web kancası imzalarını doğrulayın](/developers/webhook-signatures)\n- [Teslimatları inceleyin](/developers/webhook-deliveries)\n",
+    "changed": false,
+    "why": ""
+  }
+}

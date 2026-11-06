@@ -1,0 +1,41 @@
+{
+  "target": "de",
+  "results": {
+    "title": "dosya-API-Anfragelimits behandeln",
+    "summary": "Lesen Sie die Anfragelimit-Header von dosya, beachten Sie Retry-After und ergänzen Sie eine begrenzte Zufallswartezeit. Wiederholen Sie sicher, statt bei 429 ständig neu anzufragen.",
+    "verification": "Am 2026-10-15 lokal anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003} geprüft. Kein Lasttest in Produktion.",
+    "keyword0": "API-Anfragelimits behandeln",
+    "keyword1": "Entwicklerbetrieb",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Anfragelimit-Header prüfen, Retry-After lesen, nur sichere Aktionen wiederholen und drei Wartezeiten auf je 60 Sekunden begrenzen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen für Anfragelimits.",
+    "body0": "dosya setzt mehrere Limits durch. Allgemeiner angemeldeter Verkehr und Uploads erlauben 300 Anfragen pro Minute und Konto, Listen 600 pro Minute. Für angemeldeten IP-Verkehr gelten außerhalb der Desktop-Synchronisierungsausnahme 600 pro Minute. Ein API-Schlüssel kann zusätzlich ein eigenes Minutenkontingent haben.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Vier Schritte: Anfragelimit-Header prüfen, Retry-After lesen, nur sichere Aktionen wiederholen und drei Wartezeiten auf je 60 Sekunden begrenzen. {keep00020}Screenshot in voller Größe öffnen{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Vor dem Start",
+    "body6": "- Lassen Sie den Client Antwortstatus und Header bewahren. Ein JSON-Parser allein verliert das Wiederholungssignal.\n- Entscheiden Sie, ob die Anfrage sicher wiederholbar ist. Lesen ist meist sicher. Änderungen brauchen einen routenspezifischen Nachweis oder eine Idempotenzzusage.\n- Halten Sie Parallelität unter der dokumentierten Grenze. Wiederholungen ersetzen keine Steuerung.",
+    "body8": "## Schritte",
+    "body10": "1. Prüfen Sie jede Antwort auf {keep00004}, {keep00005} und {keep00006}. Der allgemeine Begrenzer liefert diese Header auch bei Erfolg.\n2. Lesen Sie bei 429 zuerst {keep00007}, dann den Inhalt. Ein API-Schlüssel kann {keep00008} melden. Dabei ist nur {keep00009} garantiert.\n3. Warten Sie die Serverfrist und ergänzen Sie eine kleine Zufallswartezeit, damit parallele Worker nicht gemeinsam fortfahren. Begrenzen Sie fehlerhafte oder überlange Werte passend zur Jobfrist.\n4. Wiederholen Sie danach Lesen oder einen idempotenten Upload. Prüfen Sie bei ungewissem Verschieben, Umbenennen, Papierkorbverschieben oder anderen Änderungen den entfernten Zustand, statt automatisch zu wiederholen.\n5. Begrenzen Sie die Versuche. dosya CLI wiederholt höchstens dreimal. Ersatzwartezeiten sind 1, 3 und 8 Sekunden. Ein gültiges {keep00010} wird auf 60 Sekunden begrenzt.\n6. Notieren Sie Route, Status, Versuch und Wartezeit ohne Zugangsdaten. Senken Sie Parallelität, wenn 429 nach einem vollen Rücksetzfenster wiederkehrt.",
+    "body12": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Die Entwicklerübersicht liefert die in dieser Anleitung zu Anfragelimits genannten API- und SDK-Einstiege. {keep00029}Screenshot in voller Größe öffnen{keep00030}.{keep00031}{keep00032}",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der Client wartet. Sobald wieder Kapazität verfügbar ist, ist die Anfrage erfolgreich. Ist sein Wiederholungsbudget erschöpft, stoppt er. Die Automatisierung unterscheidet API-Schlüsselkontingente von Konto- oder IP-Limits. Dabei setzt sie nicht voraus, dass die Header identisch sind.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**{keep00011} fehlt.** Nutzen Sie vorsichtige exponentielle Wartezeiten mit Zufallsanteil. Die CLI nutzt ersatzweise 1, 3 und 8 Sekunden.",
+    "body22": "**Eine Änderung überschreitet die Wartefrist vor der Statusantwort.** Lesen Sie die Ressource oder den Bestätigungsendpunkt. Wiederholen Sie nur bei dokumentierter Idempotenz der Aktion.",
+    "body24": "**429 bleibt nach dem Zurücksetzen.** Senken Sie Parallelität und prüfen Sie die Minutenbegrenzung des API-Schlüssels. Ein neuer API-Schlüssel hebt Konto- oder IP-Limits nicht auf.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [REST-API-Schnellstart]({keep00033})\n- [Webhook-Zustellungen prüfen]({keep00034})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body22": {
+      "term": "This is the route-specific operation response/evidence used to verify a mutation, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body24": {
+      "term": "A replacement API key does not lift account/IP limits; hebt … nicht auf retains that prohibition. This is not a missing Entfernen control."
+    }
+  }
+}

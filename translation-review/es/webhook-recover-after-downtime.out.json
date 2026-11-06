@@ -1,0 +1,44 @@
+{
+  "target": "es",
+  "results": {
+    "keyword1": "fiabilidad del receptor de webhooks",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "body4": "## Pasos",
+    "body12": "## Resultado esperado",
+    "body20": "## Guías relacionadas",
+    "title": "Recupera los envíos tras una caída del receptor de webhooks",
+    "summary": "Restablece el receptor de webhooks, compruébalo con una prueba controlada, reactiva el punto de conexión y reenvía los eventos fallidos necesarios sin duplicarlos.",
+    "keyword0": "recuperar webhooks tras caída del receptor",
+    "alt7": "Cuatro paneles: restablecer el receptor, comprobarlo con el punto de conexión desactivado, reactivar los envíos y reenviar solo los eventos fallidos necesarios.",
+    "alt8": "Referencia de «Recupera los envíos tras una caída del receptor de webhooks»: página de la API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "Recuperar el receptor implica dos tareas distintas: reanudar los envíos futuros y decidir qué eventos fallidos anteriores aún deben reenviarse. Reactivar un punto de conexión no procesa su cola de fallos definitivos.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Cuatro paneles: restablecer el receptor, comprobarlo con el punto de conexión desactivado, reactivar los envíos y reenviar solo los eventos fallidos necesarios. {keep00018}Abrir captura a tamaño completo{keep00019}.{keep00020}{keep00021}",
+    "body6": "1. Restablece el receptor HTTPS público. Confirma que verifica con la clave secreta de firma actual, guarda un evento de forma persistente y responde con 2xx antes de diez segundos.\n2. Localiza el punto de conexión en {keep00033}. Un incidente prolongado muestra {keep00034}, el número de intentos fallidos, la hora de desactivación y {keep00035}.\n3. Aún desactivado, elige {keep00036}. La ruta de prueba envía una solicitud real firmada incluso si {keep00006} es false. Abre {keep00037} y espera a que la nueva fila muestre {keep00038}. No te fíes solo del aviso de puesta en cola.\n4. Selecciona {keep00039} solo tras comprobarlo. La actualización borra {keep00007} y {keep00008}, pero no cambia envíos ya marcados {keep00040}.\n5. Revisa el historial del más reciente al más antiguo. Elige {keep00041} solo en eventos que aún necesite el receptor. Cada reenvío crea otro ID de envío y conserva el ID de evento y sus datos. Debes tener activa la eliminación de duplicados por ID de evento.\n6. Produce un evento controlado de un tipo suscrito y verifica {keep00042} en su envío normal. Comprueba el estado recuperado una sola vez y documenta los eventos fallidos que decidas no reenviar.",
+    "body8": "Cada envío tiene como máximo seis intentos: el inicial y otros tras 30 segundos, 2 minutos, 10 minutos, 1 hora y 6 horas. Quince intentos fallidos consecutivos en un punto de conexión lo desactivan. Una revisión de salud posterior, cada diez minutos, marca sus filas pendientes como fallidas con {keep00009}. Cada revisión examina hasta 50 puntos de conexión con problemas. En un incidente grande pueden hacer falta más revisiones para dar por finalizadas todas las colas de puntos de conexión desactivados.",
+    "body10": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Referencia de «Recupera los envíos tras una caída del receptor de webhooks»: página de la API REST de dosya con enlaces Get API Key y View SDKs. {keep00027}Abrir captura a tamaño completo{keep00028}.{keep00029}{keep00030}",
+    "body14": "El receptor reparado supera una prueba controlada antes de reanudar el tráfico futuro. Reactivarlo borra los contadores del incidente. Los eventos anteriores elegidos manualmente se recuperan sin duplicar cambios en el sistema receptor.",
+    "body16": "**Una fila sigue fallida tras reactivar.** Es lo previsto. Comprueba el efecto del evento en la aplicación y usa {keep00043} para ese evento concreto.",
+    "body18": "**La prueba funciona, pero no llegan eventos nuevos.** Confirma que la tarjeta indica {keep00044}, que siguen seleccionados los tipos de evento previstos y que la acción ocurrió en el mismo espacio de trabajo.",
+    "body22": "- [Verifica firmas de webhooks]({keep00031})\n- [Inspecciona los envíos]({keep00032})\n",
+    "verification": "Código revisado localmente el 14/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}. No se probó en producción «Recupera los envíos tras una caída del receptor de webhooks». Esta revisión está pendiente de publicación."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is local implementation review, not a remote-import source. Historical review date and pending-publication/no-production-exercise scope preserved."
+    },
+    "alt8": {
+      "term": "Get API Key and View SDKs are literal links in the English developer screenshot/reference. No Spanish catalog exists for that surface; source labels are retained rather than borrowing Profile labels. Descriptive prose and guide titles are localized."
+    },
+    "body10": {
+      "term": "Get API Key and View SDKs are literal links in the English developer screenshot/reference. No Spanish catalog exists for that surface; source labels are retained rather than borrowing Profile labels. Descriptive prose and guide titles are localized."
+    },
+    "body6": {
+      "term": "The exact ten-second timeout is expressed as «antes de diez segundos». This wording preserves the deadline and the functional timeout condition rather than naming a control."
+    },
+    "body14": {
+      "term": "Reactivating the endpoint is expressed by «Reactivarlo», referring to the endpoint named throughout the immediately preceding steps; clears incident counters and restores future traffic are both retained."
+    }
+  }
+}

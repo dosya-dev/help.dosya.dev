@@ -1,0 +1,182 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Escolha quais eventos de webhook receber"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 180,
+    "text": "Escolha eventos de envio ou exclusão de arquivos e acesso a compartilhamentos, entenda os dados de cada um e teste as alterações exatas que seu receptor deve processar."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 883,
+    "text": "Fontes revisadas em 2026-10-14. Nomes aceitos, rótulos do seletor, campos dos dados, atualização e cabeçalhos de entrega verificados em apps/api/src/lib/webhooks/events.ts, apps/api/src/lib/webhooks/emit.ts, apps/api/src/lib/webhooks/is-new-version-contract.unit.test.ts, apps/api/src/lib/webhooks/share-accessed-timestamp-contract.unit.test.ts, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts, apps/api/src/pages/api/share/[token]/download-all.ts, apps/api/src/pages/api/webhooks/[id]/index.ts, apps/web/src/pages/integrations/webhooks.tsx e src/pages/developer/api.astro. Só evidências locais do repositório, sem requisições de produção."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "eventos de webhook"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "webhook de arquivo enviado"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "webhook de arquivo excluído"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "webhook de compartilhamento acessado"
+  },
+  {
+    "key": "keyword4",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "dados de webhook"
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 132,
+    "text": "Mapa de decisão para escolher eventos de webhook do dosya e validar um exemplo dos dados de cada evento selecionado."
+  },
+  {
+    "key": "alt9",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 149,
+    "text": "Página de configuração do Zapier no dosya, separada do seletor de eventos de webhook personalizado em Integrations e Webhooks."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 422,
+    "text": "O dosya notifica um endpoint sobre três tipos de evento: `file.uploaded`, `file.deleted` e `share.accessed`. Selecione só alterações que seu receptor consiga autenticar e processar. A seleção de eventos filtra notificações futuras desse endpoint. Não repete atividades anteriores ao salvamento dessa seleção."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## O que cada evento significa"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 969,
+    "text": "| Evento | Quando ocorre | Campos em `data` |\n| --- | --- | --- |\n| `file.uploaded` | Um arquivo novo termina de ser enviado ou uma versão nova termina de substituir um arquivo, inclusive por app web, CLI, WebDAV, SFTP ou gateway S3. | `file_id`, `name`, `size` em bytes, `folder_id` que aceita null, `version` numérico e `is_new_version` |\n| `file.deleted` | Um arquivo vai à lixeira ou é apagado permanentemente. Excluir pasta gera um evento para cada arquivo descendente afetado. | `file_id`, `name` e `permanent` booleano |\n| `share.accessed` | Alguém visualiza um compartilhamento público, baixa arquivo compartilhado ou baixa arquivo compactado de pasta compartilhada. | `share_id`, `token`, `access_type`, `accessed_at` e `file_id` ou `folder_id` correspondente |"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 537,
+    "text": "`file.uploaded` pode indicar “novo arquivo” ou “nova versão”. Distinga por `data.is_new_version`, sem deduzir pelo nome do evento. Na exclusão, `permanent: false` significa envio à lixeira. `permanent: true` significa exclusão permanente, sem restauração. Acesso a compartilhamentos usa valores `access_type` como `view`, `download` e `download_all`. Uma visualização pode identificar arquivo, pasta ou conjunto de arquivos."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 367,
+    "text": "Todos os eventos também têm no nível superior `id` do evento, `type`, `created` em segundos Unix, `workspace_id` e `data`. Os cabeçalhos repetem a identidade do evento em `X-Dosya-Event-Id` e o nome selecionado em `X-Dosya-Event-Type`. Use `id` do nível superior como chave durável de deduplicação."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1469,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" alt=\"Mapa de decisão para escolher eventos de webhook do dosya e validar um exemplo dos dados de cada evento selecionado.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Associe cada tarefa posterior a um evento documentado e teste dados representativos antes de ativar efeitos de produção. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-events-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-events-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Etapas"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 689,
+    "text": "1. Abra [**Integrações → Webhooks**](https://app.dosya.dev/integrations/webhooks) com o espaço de trabalho do endpoint ativo.\n2. Ache a URL do endpoint e selecione **Editar**.\n3. Em **Eventos**, marque **Arquivo enviado**, **Arquivo excluído** ou **Compartilhamento acessado**. Mantenha pelo menos um selecionado. Caso contrário, o formulário mostra `Select at least one event type.`\n4. Confira **URL do endpoint**, **Descrição** e **Ativo** na caixa de diálogo aberta. Selecione **Salvar alterações**.\n5. Confirme que o cartão do endpoint mostra os nomes de eventos pretendidos como indicadores."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 409,
+    "text": "Gerenciar webhooks exige participação no espaço de trabalho e a permissão `manage_settings`. Credenciais REST devem ter **Acesso total** para gerenciar endpoints. Se a API receber um identificador não aceito, responde `unknown event type: VALUE`. Uma lista vazia retorna `events must be a non-empty array`."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 267,
+    "text": "O equivalente REST é `PATCH /api/webhooks/{endpoint_id}`. Envie a lista completa que substituirá a anterior. `events` descreve a seleção de eventos salva do endpoint, não um item a acrescentar à lista:"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 166,
+    "text": "Não use `share.created`, `folder.created` nem `member.joined`. Não são tipos de evento de webhook aceitos na API atual."
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Comprove a seleção de eventos com ações reais"
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 354,
+    "text": "**Enviar evento de teste** sempre envia dados sintéticos de `file.uploaded` com `data.test: true`, mesmo se só houver outro tipo de evento selecionado. Use-o para comprovar a acessibilidade da URL e o tratamento da assinatura. Depois, faça uma ação real inofensiva para cada tipo escolhido:"
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 489,
+    "text": "- Envie um arquivo pequeno descartável e confira `is_new_version: false`.\n- Envie outra versão dele e confira `is_new_version: true` com número de versão maior.\n- Mova o arquivo de teste à lixeira e verifique `permanent: false`. Só apague permanentemente se os dados de teste forem descartáveis.\n- Abra um compartilhamento de teste, depois baixe e confirme que o receptor distingue `view` de `download`."
+  },
+  {
+    "key": "body30",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 415,
+    "text": "Abra **Ver entregas** no cartão do endpoint e compare `event_type`, data e hora de criação, status e ID do evento com o registro do receptor. Um receptor bem-sucedido autentica o corpo bruto, salva o ID e só responde 2xx após aceitar o evento de forma durável. Receber o evento duas vezes não pode repetir um efeito externo."
+  },
+  {
+    "key": "body32",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 744,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Página de configuração do Zapier no dosya, separada do seletor de eventos de webhook personalizado em Integrations e Webhooks.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A configuração do Zapier gerencia credenciais e convites do Zapier. Escolha os eventos de saída personalizados em **Integrations → Webhooks**. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body34",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body36",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 344,
+    "text": "O cartão do endpoint lista só os nomes de eventos necessários. Cada ação controlada do produto cria uma entrega assinada correspondente. O receptor registra o evento uma vez com os campos dos dados documentados. Tipos não selecionados não criam entregas nesse endpoint."
+  },
+  {
+    "key": "body38",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guias relacionados"
+  },
+  {
+    "key": "body40",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 251,
+    "text": "- [Crie um endpoint de webhook](/developers/webhook-create)\n- [Confira tentativas de entrega de webhooks](/developers/webhook-deliveries)\n- [Verifique a assinatura do webhook](/developers/webhook-signatures)\n"
+  }
+]

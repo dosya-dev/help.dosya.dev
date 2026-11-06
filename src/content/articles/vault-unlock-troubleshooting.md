@@ -1,5 +1,30 @@
 ---
-{"articleId":"hc-vault-unlock-troubleshooting","locale":"en","revision":1,"title":"Troubleshoot a Vault that will not unlock","summary":"Diagnose encryption-status, passphrase and recovery-key failures without exposing secrets or destroying an encrypted Vault by mistake.","category":"troubleshooting","articleSlug":"vault-unlock","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed Vault identity-status retry, generic passphrase failure, recovery-key failure and destructive reset safeguards against the local current web app and store on 2026-10-12. The screenshot contains no real secret.","related":["hc-vault-recovery","hc-vault-setup","hc-vault-overview","hc-two-factor-recovery"],"keywords":["vault will not unlock","incorrect vault passphrase","recovery key rejected","encryption status error","vault troubleshooting","destroy vault warning"]}
+{
+  "articleId": "hc-vault-unlock-troubleshooting",
+  "locale": "en",
+  "revision": 2,
+  "title": "Troubleshoot a Vault that will not unlock",
+  "summary": "Diagnose encryption-status, passphrase and recovery-key failures without exposing secrets or destroying an encrypted Vault by mistake.",
+  "category": "troubleshooting",
+  "articleSlug": "vault-unlock",
+  "status": "published",
+  "lastReviewed": "2026-10-12",
+  "verification": "Reviewed Vault identity-status retry, generic passphrase failure, recovery-key failure and destructive reset safeguards against the local current web app and store on 2026-10-12. The screenshot contains no real secret. Narrow source check on 2026-10-23: Verified caller-only identity/grant/member deletion and shared-data preservation in apps/api/src/pages/api/e2ee/user-keys.ts and user-keys.delete.unit.test.ts; corrected the scope of irreversible access loss. Confirmed account-password/TOTP reauthentication and explicit refusal for email-code 2FA. Original full-article review date retained; no production Vault action.",
+  "related": [
+    "hc-vault-recovery",
+    "hc-vault-setup",
+    "hc-vault-overview",
+    "hc-two-factor-recovery"
+  ],
+  "keywords": [
+    "vault will not unlock",
+    "incorrect vault passphrase",
+    "recovery key rejected",
+    "encryption status error",
+    "vault troubleshooting",
+    "destroy vault warning"
+  ]
+}
 ---
 A Vault unlock failure usually belongs to one of three stages: Dosya cannot check whether the encrypted identity exists, the Vault passphrase is rejected, or the recovery key is rejected. Identify the stage before changing anything.
 
@@ -31,8 +56,8 @@ A successful passphrase or recovery-key attempt opens the existing encrypted Spa
 - Dosya cannot reset the Vault passphrase or reconstruct a missing recovery key.
 - The account password-reset flow does not decrypt Vault data.
 - If the current build reports that recovery-key unlock is unavailable, update to the current version and retry; do not destroy the Vault to bypass a client-version problem.
-- Destroying the Vault identity makes every file encrypted under it permanently unreadable to you and everyone with whom a Space was shared.
-- Destructive reset requires the account password and, when enabled, a two-factor code. These checks authorize destruction; they do not decrypt old data.
+- Destroying your Vault identity permanently removes your access through that identity and deletes your grants and Space memberships. It does not destroy other members’ identities or their access to shared Space data. A Space with no surviving member has nobody left who can open it.
+- Destructive reset requires the account password, acknowledgement and a current authenticator-app code when that 2FA method is enabled. Email-code 2FA cannot complete this operation; switch to an authenticator app before using it. These checks authorize destruction; they do not decrypt old data.
 
 ## Troubleshooting specific messages
 

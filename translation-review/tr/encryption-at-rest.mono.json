@@ -1,0 +1,162 @@
+{
+  "title": {
+    "text": "Depolama ve aktarım sırasında şifrelemeyi anlayın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Normal dosya.dev dosyalarında depolamada AES-256 korumasını, aktarım bağlantılarını ve Vault istemci tarafı şifrelemesinin ne zaman uygun olduğunu öğrenin.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Yayımlanmış Gizlilik Politikası, src/pages/help.astro, src/pages/vault.astro, güncel Vault API kaynak kodu ve protokol belgeleriyle 2026-10-15 tarihinde incelendi. Bu bir mimari açıklamadır. Üretim şifreleme anahtarlarına veya müşteri verilerine erişilmedi.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "bulut depolama şifreleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "depolamada AES-256 şifreleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "şifreli dosya depolama",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "TLS dosya yükleme",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "dosya.dev güvenlik",
+    "changed": false,
+    "why": ""
+  },
+  "keyword5": {
+    "text": "istemci tarafı şifreleme",
+    "changed": false,
+    "why": ""
+  },
+  "alt9": {
+    "text": "HTTPS veya SSH aktarımını, normal şifreli depolamayı ve istemci tarafı Vault korumasını karşılaştıran şifreleme sınırları şeması.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Normal dosya.dev dosyalarında depolama hizmeti **Depolamada AES-256 şifreleme** uygular. Ağ bağlantıları aktarım sırasında veriyi korur. HTTPS hizmetleri **TLS 1.2 veya üstü** gerektirir. Güncel desteklenen istemciler **TLS 1.3** anlaşması yapar. SFTP oturumları TLS yerine **SSH** kullanır.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "Depolama şifrelemesi ve istemci tarafı şifreleme farklı sorunları çözer. Normal dosyalar şifreli bağlantıyla dosya.dev hizmetine ulaşır. Sonra sunucu tarafı depolama şifrelemesiyle korunur. **Vault** istemci tarafı şifreleme ekler. Cihaz yüklemeden önce Vault içeriğini şifreler. Hizmet şifrelenmiş veri saklar.",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-light-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-dark-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" alt=\"HTTPS veya SSH aktarımını, normal şifreli depolamayı ve istemci tarafı Vault korumasını karşılaştıran şifreleme sınırları şeması.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Aktarım ve sunucu koruması yeterli mi, yoksa dosya önce cihazınızda mı şifrelenmeli belirleyerek depolama yolunu seçin. <a class=\"workflow-map-full\" href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-light-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15.webp\" data-dark-href=\"/screenshots/encryption-at-rest-workflow-map-2026-10-15-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Adımlar: doğru korumayı seçin",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. Dosyayı hassasiyetine, ortak çalışma ve kurtarma gereksinimlerine, kuruluşunuzun uyması gereken kurallara göre sınıflandırın.\n2. Normal Dosyalar arayüzü, önizleme, entegrasyon, paylaşım ve hesap kurtarma gerekiyorsa normal depolama kullanın.\n3. Web ve API uç noktalarının `https://` kullandığını doğrulayın. SFTP istemcisinde SSH üzerinden `sftp.dosya.dev` kullanın.\n4. İçeriğin dosya.dev hizmetine ulaşmadan önce cihazda şifrelenmesi gerekiyorsa ve ayrı Vault parolası ile kurtarma anahtarını yönetebiliyorsanız **Vault** kullanın.\n5. Yerine koyamayacağınız içeriği şifreli alana koymadan önce Vault kurtarma anahtarını oturum açık tarayıcıdan bağımsız yerde saklayın.\n6. Yolu hassas olmayan dosyayla test edin. Beklenen istemciden indirin. Akışı benimsemeden önce oluşan dosyayı doğrulayın.",
+    "changed": true,
+    "why": "Eksik tamlamalar ve yönerge ekleri tamamlandı; anlatım ve sözlük terimleri netleştirildi."
+  },
+  "body10": {
+    "text": "## Her katman neyi korur?",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "**Aktarım şifrelemesi** istemci ile dosya.dev arasındaki bağlantıyı korur. HTTPS, TLS kullanır. SFTP, SSH kullanır. Bu katman ağdaki açığa çıkma riskini azaltır. İsteği alan hizmette sona erer.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "**Depolama şifrelemesi**, kayıtlı normal dosya nesnelerini AES-256 ile korur. Sunucu tarafı depolama korumasıdır. Normal dosyanın uçtan uca şifreli olduğunu göstermez. Hesabınız, çalışma alanı rolü, entegrasyon, API anahtarı veya paylaşım bağlantısıyla verilen erişimi engellemez.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**Vault istemci tarafı şifrelemesi** dosyayı aktarımdan önce korur. Vault parolası veya kurtarma anahtarı yerel şifreleme kimliğinin kilidini açar. İkisini kaybetmek içeriği kalıcı olarak okunamaz yapabilir. dosya.dev, hesap parolasındaki gibi Vault parolasını sıfırlayamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Uygulamada güvenlik sınırları",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- Parolalı paylaşım bağlantısı normal kayıtlı dosyaya alıcı erişimini kontrol eder. Dosyayı Vault şifrelenmiş verisine dönüştürmez.\n- API anahtarı, WebDAV bağlantısı, S3 ağ geçidi veya SFTP oturumu yalnızca hesabın, rolün, çalışma alanının ve anahtar kısıtlarının izin verdiği normal içeriğe erişir. Vault dosyaları bu bağlantı yollarından dışlanır.\n- Şifreleme, cihazı denetleyen kişiye karşı kilidi açık oturumu koruyamaz. Vault kilidini kapatın, ortak cihazda çıkış yapın, iki adımlı doğrulamayı açın ve tanımadığınız oturumları sonlandırın.\n- Vault dosyasını indirmek seçtiğiniz hedefte şifresi çözülmüş yerel kopya oluşturur. Düz metin kopyayı cihaz ilkenize göre koruyun veya silin.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Her aşamanın korumasını adlandırabilir, seçili depolama yolunun kilidini kimin açabildiğini açıklayabilir ve sunucu tarafı ile istemci tarafı şifrelemeyi karıştırmadan normal depolama veya Vault seçebilirsiniz.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## Sık sorulan sorular",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "### Yüklenen tüm dosyalar şifreli mi?",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "Normal dosyalar aktarımda ve depolamada şifrelenir. Vault dosyaları yükleme öncesi istemci tarafı şifreleme ekler.",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "### Depolamada AES-256, uçtan uca şifrelemeyle aynı mı?",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "Hayır. AES-256 normal kayıtlı dosyalarda kullanılan depolama şifreleme algoritmasını tanımlar. Uçtan uca koruma şifrelemenin nerede yapıldığına ve anahtarların kimde olduğuna bağlıdır. Vault, dosya.dev üzerinde bu daha güçlü sınır için tasarlanmıştır.",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "### SFTP trafiğini hangi protokol korur?",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "SFTP, SSH üzerinde çalışır. Bu oturumda HTTPS veya TLS kullanmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body42": {
+    "text": "- [dosya.dev Vault işleyişini anlayın](/files/vault-overview)\n- [Vault kimliğinizi oluşturun ve kilidini açın](/files/vault-setup)\n- [SFTP istemcisi bağlayın](/integrations/sftp-connect)\n- [Güvenlik bildirimlerini inceleyin](/account/security-notifications)\n",
+    "changed": false,
+    "why": ""
+  }
+}

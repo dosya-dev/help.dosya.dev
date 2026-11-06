@@ -1,0 +1,152 @@
+{
+  "title": {
+    "text": "Speicherregion und Routing eines Workspace verstehen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie den bei Erstellung gewählten Speicherort, regionale Platzierung und Routing. Migrieren Sie Daten geprüft, wenn ein anderer Speicherort nötig ist.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/create-workspace.tsx, settings.tsx, apps/api/src/pages/api/regions.ts, workspaces/index.ts, workspaces/[id]/index.ts, lib/workspace/region.ts, lib/workspace-do/location.ts und deren Tests geprüft. Keine Produktionsanfrage gesendet.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Speicherregion",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Datenspeicherort",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Übertragungsrouting",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Workspace-Speicherort prüfen: feste Erstellungsauswahl, aktueller Einstellungswert und geprüfter Kopierplan für einen anderen Speicherort.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Speicherortauswahl bei Workspace-Erstellung mit gewählter Stadt vor dem endgültigen Senden.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Der **Speicherort** wird bei der Workspace-Erstellung gewählt. dosya nutzt ihn für den Workspace-Dienst und den freigegebenen regionalen Objekt-Bucket. Uploads können keinen anderen Speicherort je Datei angeben.",
+    "changed": true,
+    "why": "Formulierung grammatisch und idiomatisch geglättet, ohne die Aussage zu ändern."
+  },
+  "body2": {
+    "text": "Der Speicherort bleibt fest. Ein schnellerer Netzweg, naher Edge-Knoten, Protokollendpunkt oder Upload-Position ändert ihn nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/region-and-routing-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/region-and-routing-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/region-and-routing-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/region-and-routing-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/region-and-routing-workflow-map-2026-10-14.webp\" alt=\"Workspace-Speicherort prüfen: feste Erstellungsauswahl, aktueller Einstellungswert und geprüfter Kopierplan für einen anderen Speicherort.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Lesen Sie den gespeicherten Speicherort unter Workspace-Info. Bei neuen Anforderungen erstellen Sie einen Ziel-Workspace. Prüfen Sie Kopien vor dem Entfernen der Quelldaten. <a class=\"workflow-map-full\" href=\"/screenshots/region-and-routing-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/region-and-routing-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/region-and-routing-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Wie der Speicherort gewählt wird",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Das Formular lädt den aktuellen Katalog und schlägt anhand von Land oder Kontinent der Anfrage einen Speicherort vor. Ohne geladenen Katalog bleibt es nutzbar; der Server wählt einen Vorschlag. Ohne Geodaten gilt Sydney (`ap-southeast-2`). Unbekannte gesendete Codes werden mit **Unknown location** abgelehnt.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "Der Speicherortkatalog bietet derzeit 46 Städte in Nordamerika, Südamerika, Europa, Asien-Pazifik, Nahost und Afrika. Der Ersteller wählt die Stadtbezeichnung. Mehrere können denselben regionalen Bucket oder Dienstplatzierungshinweis nutzen. Neun EU-Mitgliedstaatenoptionen nutzen den EU-Rechtsraum. London und Istanbul sind europäische Katalogorte ohne diese EU-Zuordnung.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/workspace-location-picker-2026-10-12.webp\"><img src=\"/screenshots/workspace-location-picker-2026-10-12.webp\" alt=\"Speicherortauswahl bei Workspace-Erstellung mit gewählter Stadt vor dem endgültigen Senden.\" width=\"448\" height=\"780\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Speicherortauswahl erfolgt bei Workspace-Erstellung. Danach lässt sich der Workspace keinem anderen Speicherort zuweisen. <a href=\"/screenshots/workspace-location-picker-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "1. Wechseln Sie zum zu prüfenden Workspace.\n2. Öffnen Sie **Einstellungen → Workspace-Info** und lesen Sie **Speicherort**. Die Zeile ist schreibgeschützt. Sie zeigt Stadt und bei Abweichung den gespeicherten Regionscode in Klammern.\n3. Gleichen Sie den Wert mit der betrieblichen Speicherortentscheidung ab. Latenz, IP-Ortung oder Integrationsendpunkte belegen den Speicherort nicht.\n4. Passt er, lassen Sie ihn bestehen. Es gibt keine Speicheraktion für den Speicherort.\n5. Öffnen Sie bei nötigem Wechsel **Workspace erstellen**. Wählen Sie den Ziel-**Speicherort** und optional eine Speicherobergrenze innerhalb der nicht zugeteilten Kontokapazität.\n6. Kopieren oder laden Sie eine Probe in den neuen Workspace. Prüfen Sie Name, exakte Bytes, Inhalt und Ziel-Workspace vor Übertragung des Gesamtbestands.\n7. Erstellen Sie unter **Zielzugriff** Mitgliedschaften, API-Zugangsdaten, Freigabelinks, Dateianfragen und Automatisierungsziele nach Bedarf neu. Workspace-gebundene Einträge entstehen nicht durch bloßes Kopieren der Bytes.\n8. Behalten Sie die Quelle bis zum Mengen-/Byteabgleich und bis Empfänger oder Integrationen neue Links nutzen. Workspace-Löschung entfernt restliche Dateien, Versionen, Papierkorb, Freigaben und Mitglieder endgültig.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Routing ändert den Speicherort nicht",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- Bei aktivierter Einstellung kann die ungefähre Position beim Hochladen als Upload-Herkunft erfasst werden. Sie bestimmt keine Objektplatzierung.\n- Browser-Uploads und -Downloads nutzen kurz gültige signierte Objekt-URLs des zugewiesenen Buckets. Der Netzweg durch Cloudflare ändert den gespeicherten Workspace-Speicherort nicht.\n- S3-Clients nutzen dokumentierte Signaturregion und Gateway-Endpunkt. Diese Protokollwerte belegen keinen Workspace-Umzug.\n- Kopien innerhalb desselben Workspace behalten die Region in Dateimetadaten. Ein Ziel-Workspace schreibt neue Einträge unter seiner eigenen Platzierung.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Fehler und Wiederherstellung",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Location is fixed when a workspace is created.** Speicherortänderungen an `default_region` liefern HTTP 409. Keine Rolle oder Berechtigung umgeht dies. Erstellen Sie den nötigen Ziel-Workspace und migrieren Sie geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "**Die Liste der Speicherregionen ließ sich nicht laden. Wiederholen** Wiederholen Sie die Kataloganfrage. Bleibt sie erfolglos, ist Erstellung ohne manuelle Wahl möglich. Der Server wählt seinen aktuellen geografischen Vorschlag.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "**Wählen Sie einen Speicherort für diesen Workspace.** Die Auswahl wurde geladen, aber keine Option gewählt. Wählen Sie vor Senden die genehmigte Stadt.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "**Von Ihrem Tarif sind nur … GB noch nicht zugeteilt.** Die optionale Zielobergrenze übersteigt die freien ganzen GB. Senken Sie die gewünschte Obergrenze oder die Grenze eines anderen eigenen Workspace, oder ergänzen Sie Speicher.",
+    "changed": true,
+    "why": "Formulierung grammatisch und idiomatisch geglättet, ohne die Aussage zu ändern."
+  },
+  "body32": {
+    "text": "**Free plan allows a maximum of 3 workspaces. Upgrade to create more.** Die Regionswahl selbst hat keine Tarifgrenze. Ein Free-Inhaber mit drei Workspaces muss für das Umzugsziel upgraden oder eigene Workspaces reduzieren.",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "Workspace-Info zeigt nach Neuladen denselben festen Speicherort. War ein Wechsel nötig, zeigt der Ziel-Workspace seinen eigenen gewählten Speicherort. Geprüfte Kopien sind dort vor jeder endgültigen Quellbereinigung zugänglich.",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body40": {
+    "text": "- [Workspace erstellen und Speicherort wählen](/workspaces/create-and-choose-region)\n- [Workspace wechseln](/account/switch-workspaces)\n",
+    "changed": false,
+    "why": ""
+  }
+}

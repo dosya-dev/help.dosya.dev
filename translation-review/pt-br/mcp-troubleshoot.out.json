@@ -1,0 +1,62 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Resolva problemas de conexão do MCP do dosya",
+    "summary": "Diferencie erros de transporte MCP, OAuth, escopo, visibilidade do espaço de trabalho, limite de requisições e conversão de arquivos. Confira com uma ferramenta só de leitura.",
+    "verification": "Código-fonte revisado em 2026-10-14 com base em {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}. Nenhum cliente MCP externo foi conectado. Só evidências do repositório local, sem requisição em produção.",
+    "keyword0": "erro do MCP do dosya",
+    "keyword1": "MCP OAuth não autorizado",
+    "keyword2": "ferramentas MCP ausentes",
+    "keyword3": "arquivo não visível no MCP",
+    "alt7": "Diagnóstico do MCP: descoberta do servidor remoto, OAuth, lista de ferramentas, visibilidade do espaço de trabalho e uma chamada list_workspaces para conferir.",
+    "alt8": "Restrições de chave de API do dosya, mostradas só para diferenciar credenciais de API da concessão de acesso OAuth exigida pelo MCP.",
+    "body0": "Comece pela mensagem exata e pela primeira etapa que falha. Se o cliente não descobre o servidor, há um problema de transporte. Se lista ferramentas, mas não as executa, confira autorização, escopo, espaço de trabalho, visibilidade, uso ou conversão. Reconectar a cada erro pode descartar estado útil e não corrige uma indisponibilidade temporária do serviço.",
+    "body2": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}Use uma chamada inofensiva a list_workspaces para distinguir uma concessão de acesso válida de uma recusa específica de arquivo antes de pedir leitura de conteúdo ao cliente. {keep00039}Abrir captura de tela em tamanho original{keep00040}.{keep00041}{keep00042}",
+    "body4": "## Etapas",
+    "body6": "O servidor usa a URL {keep00012}, HTTPS remoto com **Streamable HTTP** e OAuth no navegador. Não configure {keep00013}, comando stdio local, chave de API {keep00014}, token do celular ou sua senha do dosya.",
+    "body8": "O cliente precisa ter suporte a descoberta OAuth, código de autorização com PKCE, registro dinâmico de cliente e transporte remoto. Se só aceitar comando local ou cabeçalho Bearer estático, esse modo não conclui a autorização do dosya. Confira se o plano do cliente ou administrador da organização permite conectores remotos.",
+    "body10": "Ao abrir o consentimento, confira a conta, o destino do retorno de autenticação e {keep00055}. {keep00056} ({keep00015}) é obrigatório. {keep00057} ({keep00016}) é opcional e só necessário para {keep00017}. A transação de consentimento vence em 10 minutos. Reinicie pelo cliente se a página do navegador ficar aberta por mais tempo.",
+    "body12": "## Escolha a correção pela mensagem recebida",
+    "body14": "| Mensagem ou sintoma | Significado e próximo passo |\n| --- | --- |\n| A página de consentimento nunca abre no navegador | Confira URL exata do servidor, suporte a HTTP/OAuth remoto e acesso de rede a {keep00018} e {keep00019}. Chave de API não é transporte alternativo. |\n| {keep00058} | Entre em um espaço de trabalho comum que permita leitura ou selecione um. Vault e Spaces criptografados ficam fora deste conector por definição. |\n| **This connection is not authenticated. Sign in to dosya again to reconnect.** | O token de acesso ou a concessão de acesso é inválido, venceu ou foi revogado. Inicie uma nova autorização no cliente. |\n| **dosya could not be reached just now. This is temporary: try again in a moment. Do not reconnect.** | Mantenha a concessão de acesso e tente após o serviço se recuperar. Autorizar de novo não corrige a falha da dependência. |\n| O cliente lista ferramentas, mas {keep00020} é recusado | Renove a autorização com {keep00021} só se precisar de dados de plano/armazenamento. Ferramentas de arquivo continuam usando {keep00022}. |\n| **Not visible to this connection.** | Confira espaço de trabalho selecionado, participação atual, restrição de pasta, função, estado oculto/bloqueado e ID atual do arquivo no dosya. Outro ID de espaço de trabalho no argumento não amplia a concessão de acesso. |\n| **dosya is rate limiting this connection right now. Wait a minute, then try again.** | Pare chamadas paralelas e aguarde ao menos o minuto indicado. Reconectar não aumenta a cota. |\n| A cota de leitura/imagem do dia acabou | Conexões gratuitas permitem 100 leituras de arquivo e 25 conversões de imagem por dia UTC. Aguarde 00:00 UTC ou use um plano pago aplicável. Chamadas de metadados/listagem são separadas. |\n| Cursor de continuação inválido ou antigo | Reinicie {keep00023} sem cursor e use a versão atual do arquivo. Não combine trechos de versões diferentes. |",
+    "body16": "## Resultado esperado",
+    "body18": "Peça ao cliente para executar {keep00024} com {keep00025}. A resposta correta identifica exatamente o espaço de trabalho fixado no consentimento. Se for o espaço errado, abra {keep00059} no dosya, desconecte a linha exata de cliente/espaço de trabalho e autorize de novo com a seleção desejada.",
+    "body20": "Depois, execute {keep00026} com {keep00027}, sem ID de pasta. O tamanho padrão de página é 25, com intervalo permitido de 1–100. Um membro com acesso restrito começa na pasta permitida. Compare os nomes retornados com a visualização de arquivos do dosya na mesma conta, em vez de pedir ao modelo que leia um arquivo confidencial.",
+    "body22": "O dosya oferece nove ferramentas só de leitura. Não há ferramenta MCP de envio, edição, compartilhamento ou exclusão. Se nenhuma aparecer após concluir a autorização OAuth, remova e adicione a definição do conector ou atualize a descoberta de ferramentas. Ampliar permissões de arquivo não cria ferramentas de gravação inexistentes.",
+    "body24": "## Identifique erros de leitura de arquivo e link de download",
+    "body26": "{keep00028} pode retornar trechos de texto de até 100.000 caracteres por padrão. A conversão normalmente aceita arquivos de origem compatíveis de até 26.214.400 bytes (25 MiB), com prazo de 45 segundos. As configurações de implantação podem reduzir esses valores. Para tipos incompatíveis ou grandes demais, use metadados ou {keep00029} se o acesso for permitido.",
+    "body28": "A URL gerada para o arquivo original vale por 300 segundos. Quem a tiver pode baixar durante a validade. Não a cole em registros públicos ou mensagens de suporte. Emitir um link ou converter conteúdo pode registrar atividade de acesso/uso, embora o conector não altere arquivos armazenados.",
+    "body30": "Tokens de acesso OAuth duram uma hora e devem ser renovados pelo cliente. Autorize a conexão de novo após 30 dias sem uso ou 180 dias no total. Perda de participação, estado da conta e mudanças de plano são conferidos nas chamadas. A desconexão pode levar até 60 segundos para afetar um token já aceito pelo cache de validação. A desconexão não remove conteúdo, transcrições ou URLs de download já recebidos pelo app externo.",
+    "body32": "{keep00043}{keep00044}{keep00045}{keep00046}{keep00047}O MCP não usa o formulário de chave de API mostrado aqui. Remova do cliente qualquer chave de API colada e reinicie a conexão OAuth. {keep00048}Abrir captura de tela em tamanho original{keep00049}.{keep00050}{keep00051}",
+    "body34": "## Peça ajuda com evidências seguras",
+    "body36": "Se {keep00030} continuar falhando, registre nome/versão do cliente, URL do servidor, horário aproximado e fuso, etapa alcançada, mensagem exata sem segredos e se o consentimento aparece em {keep00060}. Não inclua tokens Bearer, códigos de autorização, URLs assinadas de download ou conteúdo de arquivos no chamado.",
+    "body38": "## Guias relacionados",
+    "body40": "- [Conecte o MCP]({keep00052})\n- [Desconecte um app de IA]({keep00053})\n- [Fale com o suporte]({keep00054})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "catalog": "Streamable HTTP is the protocol transport name (MCP SDK import/transport), not a dosya action label.",
+      "term": "remote qualifies HTTPS transport, not an rclone remote configuration; HTTPS remoto matches this protocol context."
+    },
+    "body14": {
+      "catalog": "Exact English diagnostic constants from apps/mcp/src/tools/result.ts are emitted without a translated catalog. Preserve literals; surrounding diagnosis and actions are Portuguese.",
+      "term": "Text windows are returned text segments, rendered trechos, not the Windows operating-system proper name. Exact continuation/version limits are retained."
+    },
+    "alt7": {
+      "term": "remote describes a remote server, not a named rclone conexão remota. servidor remoto preserves the protocol topology."
+    },
+    "body20": {
+      "term": "anchor is the folder confining a member, not a comment marker. pasta permitida preserves the confined start location."
+    },
+    "body30": {
+      "term": "reach is propagation of revocation to a previously cached token, not credential reach. atingir preserves the delay and scope."
+    },
+    "body26": {
+      "decimal": "100.000 and 26.214.400 are Brazilian thousands-grouped integers, not decimal fractions; exact 100000-character and26214400-byte caps retained.",
+      "term": "Text windows are returned text segments, rendered trechos, not the Windows operating-system proper name. Exact continuation/version limits are retained."
+    },
+    "body28": {
+      "term": "This occurrence 'activity even though the connector cannot alter stored files.' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    }
+  }
+}

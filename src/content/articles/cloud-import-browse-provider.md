@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cloud-import-browse-provider",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Browse a connected cloud account before importing",
   "summary": "Navigate a connected provider safely, interpret picker labels and paging, and keep an exact selection while moving between remote folders before import.",
   "category": "integrations",
   "articleSlug": "cloud-import-browse-provider",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/web/src/components/cloud-import/use-cloud-browser.ts, apps/api/src/pages/api/cloud/browse.ts, apps/api/src/lib/cloud-import/types.ts. Production behavior for “Browse a connected cloud account before importing” was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/components/cloud-import/provider-picker-dialog.tsx, apps/web/src/components/cloud-import/use-cloud-browser.ts, apps/api/src/pages/api/cloud/browse.ts, apps/api/src/lib/cloud-import/types.ts. Production behavior for “Browse a connected cloud account before importing” was not exercised; this revision is awaiting publication. Narrow import-control label recheck on 2026-10-22 against apps/web/src/pages/integrations/google.tsx, apps/web/src/pages/integrations/onedrive.tsx, apps/web/src/pages/integrations/dropbox.tsx and apps/web/src/components/cloud-import/connected-accounts-card.tsx: provider pages use provider-specific import labels; account rows use Import. The full-article lastReviewed date is unchanged.",
   "related": [
     "hc-cloud-import-connect",
     "hc-cloud-import-progress"
@@ -28,7 +28,7 @@ The provider picker is a read-only browser for Google Drive, OneDrive, or Dropbo
 
 ## Steps
 
-1. Open the provider integration page, choose **Import files**, and verify the dialog title says **Import from Google Drive**, **OneDrive**, or **Dropbox** as intended.
+1. Open the provider integration page, choose its provider-specific import button, and verify the dialog title says **Import from Google Drive**, **OneDrive**, or **Dropbox** as intended.
 2. If an account selector appears, match its email before browsing; changing accounts resets the breadcrumb to **Home** and clears the old selection.
 3. Choose a folder name to enter it, then use the breadcrumb back to **Home** without losing selections in that account.
 4. Check only wanted rows; leave **Cannot be imported** entries disabled and note the exact extension on any provider document marked **will import as …**.

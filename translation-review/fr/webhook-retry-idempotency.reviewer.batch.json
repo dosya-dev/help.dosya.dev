@@ -1,0 +1,133 @@
+{
+  "target": "fr",
+  "mode": "help",
+  "screen": "Complete help article flow: Retry webhook deliveries safely. Build transactional event-ID idempotency around Dosya’s six-attempt retry schedule so repeated requests change downstream state only once safely.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Retry webhook deliveries safely",
+      "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Retry webhook deliveries safely. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Build transactional event-ID idempotency around Dosya’s six-attempt retry schedule so repeated requests change downstream state only once safely.",
+      "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Retry webhook deliveries safely. Preserve every limit, condition, permission and consequence.",
+      "max": 189
+    },
+    {
+      "key": "verification",
+      "source": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/retry.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/lib/webhooks/health.ts. Production behavior for “Retry webhook deliveries safely” was not exercised; this revision is awaiting publication.",
+      "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 442
+    },
+    {
+      "key": "keyword0",
+      "source": "webhook retry idempotency",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry webhook deliveries safely.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "Developer operations",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry webhook deliveries safely.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "Dosya help",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry webhook deliveries safely.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "cloud storage API",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Retry webhook deliveries safely.",
+      "max": 80
+    },
+    {
+      "key": "alt7",
+      "source": "Four panels show transactionally claiming the event ID, applying one downstream effect, acknowledging after commit, and surviving Dosya’s six-attempt retry schedule.",
+      "context": "HELP MODE: Screenshot alternative text for Retry webhook deliveries safely. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 215
+    },
+    {
+      "key": "alt8",
+      "source": "Reference for “Retry webhook deliveries safely”: Dosya REST API overview page with Get API Key and View SDKs links.",
+      "context": "HELP MODE: Screenshot alternative text for Retry webhook deliveries safely. Describe the shown English screen in French; do not claim its controls are localized.",
+      "max": 150
+    },
+    {
+      "key": "body0",
+      "source": "Retries are normal delivery behavior, so the receiver must make one event safe to execute more than once. Dosya’s stable business identifier is the event ID; a delivery ID identifies an attempt record and can change during manual replay.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 309
+    },
+    {
+      "key": "body2",
+      "source": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" alt=\"Four panels show transactionally claiming the event ID, applying one downstream effect, acknowledging after commit, and surviving Dosya’s six-attempt retry schedule.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four panels show transactionally claiming the event ID, applying one downstream effect, acknowledging after commit, and surviving Dosya’s six-attempt retry schedule. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1737
+    },
+    {
+      "key": "body4",
+      "source": "## Steps",
+      "context": "HELP MODE: Section heading in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body6",
+      "source": "1. Verify `X-Dosya-Signature` against the raw body and require matching `X-Dosya-Event-Id` and body `id` before entering the business transaction.\n2. Insert the event ID into a uniquely constrained idempotency table inside the same transaction that applies the downstream mutation. Store processing status and a safe result reference for recovery.\n3. On a unique-key conflict, read the committed result and return 2xx without repeating the mutation. Do not use `X-Dosya-Delivery-Id` as the sole key because **Redeliver** assigns a new one.\n4. Commit durable work before acknowledging. A receiver crash before commit causes a safe retry; committing a side effect and its marker separately creates a window where the next attempt can duplicate state.\n5. Exercise the failure path once. Dosya sends an initial attempt and, while failure continues, schedules five more after 30 seconds, 2 minutes, 10 minutes, 1 hour, and 6 hours; the sweep may run later than each due time.\n6. Let the retry succeed and inspect **Deliveries**. Confirm one business result, one shared event ID, the attempt count, and **Success** with no next retry.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Redeliver**\",\"target\":\"**Renvoyer**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Deliveries**\",\"target\":\"**Envois**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Success**\",\"target\":\"**Réussite**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "max": 1467
+    },
+    {
+      "key": "body8",
+      "source": "Any 2xx ends retry. A non-2xx response, network error, disallowed redirect, or ten-second timeout increments the endpoint’s consecutive-failure counter; 15 such failed attempts auto-disable the endpoint.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 264
+    },
+    {
+      "key": "body10",
+      "source": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Reference for “Retry webhook deliveries safely”: Dosya REST API overview page with Get API Key and View SDKs links.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Reference for “Retry webhook deliveries safely”: Dosya REST API overview page with Get API Key and View SDKs links. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 761
+    },
+    {
+      "key": "body12",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body14",
+      "source": "Repeated requests for the same event either create the single intended downstream result or return its committed result. Delivery attempts remain observable without becoming additional business actions.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 263
+    },
+    {
+      "key": "body16",
+      "source": "**The effect happened twice.** Move the idempotency claim and mutation into one atomic boundary, then repair existing duplicates before replaying the event.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 203
+    },
+    {
+      "key": "body18",
+      "source": "**A poison event retries repeatedly.** Quarantine its verified payload durably and choose a deliberate acknowledgement policy; returning failure consumes the six-attempt schedule and contributes to auto-disable.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 275
+    },
+    {
+      "key": "body20",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body22",
+      "source": "- [REST API quickstart](/developers/rest-api-quickstart)\n- [Inspect webhook deliveries](/developers/webhook-deliveries)\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Retry webhook deliveries safely. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 156
+    }
+  ]
+}

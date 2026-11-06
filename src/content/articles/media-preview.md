@@ -2,14 +2,14 @@
 {
   "articleId": "hc-media-preview",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Use image, audio and video preview controls",
   "summary": "Preview images, audio, and video in Dosya, use each format's real controls, understand browser limits, and recover without changing originals.",
   "category": "files",
   "articleSlug": "media-preview-controls",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/web/src/components/file-viewer.tsx, apps/web/src/components/file-preview-image.tsx, apps/web/src/lib/helpers.ts and apps/mobile/src/viewer/useFilePreview.ts. Production preview delivery was not tested and no production action was performed.",
+  "verification": "Verified locally against apps/web/src/components/file-viewer.tsx, apps/web/src/components/file-preview-image.tsx, apps/web/src/lib/helpers.ts and apps/mobile/src/viewer/useFilePreview.ts. Production preview delivery was not tested and no production action was performed. Narrow source check on 2026-10-23 against apps/web/src/components/file-viewer.tsx, apps/web/src/components/video/video-player.tsx, packages/video-player/src/controls.ts and packages/video-player/src/player.ts: current web video uses Dosya controls, ten-second jumps, playback speed and timeline comment markers rather than native browser chrome. The viewer header download still targets the current version; historical downloads use version-row links. Original full-article review date retained; no production media action.",
   "related": [
     "hc-preview-files",
     "hc-download-files"
@@ -37,9 +37,9 @@ Dosya previews stored media without replacing its bytes. Opening a preview can r
 
 1. Select a media file in **Files** to open the full-screen viewer. Use **Previous file** and **Next file**, or the left and right arrow keys, to move through the loaded file set.
 2. For an image, use **Zoom out**, **Zoom in**, and **Fit to screen**. Desktop web zoom moves in 25-point steps from 25% through 300%; **Fit to screen** returns to 100%. These header controls are hidden on narrow screens.
-3. For video, use the browser's native play, pause, timeline, volume, and full-screen controls. Playback starts automatically when browser policy allows it.
+3. For video, use Dosya’s play/pause, timeline, volume, playback-speed, and full-screen controls. The player also offers ten-second backward and forward jumps. Playback starts automatically when browser policy allows it.
 4. For audio, use **Play** or **Pause**, the seek control, 15-second back/forward controls, volume, and playback speed. Waveform analysis is skipped above 80 MiB, but a plain seek slider remains available.
-5. Open **Details** to verify type, region, uploader, and size. Use the header **Download** control when local playback or exact metadata matters.
+5. Open **Details** to verify type, region, uploader, and size. Use the header **Download** control for a local copy of the current version. Selecting an older preview does not change that header link; use the version-row download icon in the Files details panel for historical bytes.
 
 <figure class="help-screenshot"><a href="/screenshots/preview-supported-image-2026-10-12.webp"><img src="/screenshots/preview-supported-image-2026-10-12.webp" alt="Supported PNG open in Dosya with image content centered beside the file Details panel." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>The image stage keeps the stored filename and metadata visible while zoom changes only the on-screen rendering. <a href="/screenshots/preview-supported-image-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
 

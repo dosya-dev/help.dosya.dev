@@ -1,0 +1,72 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Añade una carpeta a Favoritos",
+    "summary": "Añade un acceso a una carpeta por API REST: web y móvil actuales ofrecen favoritos de archivos, pero no un control de carpeta favorita.",
+    "verification": "Verificado con código local el 2026-10-14: ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧ y ⟦KEEPTOKENH⟧. Sin solicitudes de modificación API en producción.",
+    "keyword0": "carpeta favorita",
+    "keyword1": "favoritos y grupos",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en nube",
+    "keyword4": "gestión de archivos",
+    "alt8": "Favorito de carpeta por REST: identificadores de espacio de trabajo y carpeta, acceso personal y comprobación móvil o API.",
+    "alt9": "Controles de organización con alternativa Añadir al grupo cuando no hay control gráfico de favorito de carpeta.",
+    "body0": "El modelo admite carpetas favoritas personales, pero los menús de archivos web y móvil revisados no tienen ⟦KEEPTOKENAN⟧ para carpetas. Usa un grupo personal para hacerlo gráficamente. Un usuario avanzado puede crear el acceso por API REST.",
+    "body2": "El favorito hace referencia a una carpeta existente: no copia contenido, cambia padre, consume almacenamiento ni da acceso ajeno.",
+    "body4": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧Crea acceso de carpeta con credencial API de ámbito completo fijada al espacio de trabajo y léelo sin cambiar árbol. ⟦KEEPTOKENX⟧Abrir captura a tamaño completo⟦KEEPTOKENY⟧.⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧",
+    "body6": "## Antes de empezar",
+    "body8": "- Prefiere ⟦KEEPTOKENAO⟧ para acceso solo desde clientes: los menús web y móvil lo ofrecen para carpetas.\n- Para POST, obtén ID del espacio de trabajo y carpeta activa. Usa clave de API Bearer con ámbito ⟦KEEPTOKENI⟧, acceso API y fijada al mismo espacio. ⟦KEEPTOKENJ⟧, ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧ y ⟦KEEPTOKENM⟧ no permiten este POST.\n- El propietario de la clave debe ser miembro sin restricción de carpeta. POST comprueba pertenencia, visibilidad y cadena de bloqueo completo superior, no permiso de página Archivos del rol.\n- GET ⟦KEEPTOKENN⟧ es más estricto: rechaza miembro limitado y exige página Archivos antes de devolver filas visibles y desbloqueadas.\n- No guardes la credencial en historial de terminal, capturas ni mensajes a soporte.",
+    "body10": "## Pasos",
+    "body12": "1. Guarda el secreto en una variable de entorno protegida y envía con identificadores reales:",
+    "body14": "⟦KEEPTOKENAR⟧",
+    "body16": "2. El primer éxito devuelve HTTP 201 con objeto ok: true e ID de fila favorita nueva.\n3. Verifica con ⟦LITERALC⟧ Si el rol tiene acceso a página Archivos, el objeto está en el array folders con ⟦LITERALE⟧, folder_name, ID de padre y fecha reales.\n4. En móvil, ⟦KEEPTOKENAP⟧ muestra filas de carpeta devueltas por API. La barra web solo lee el array files: no muestra carpeta.\n5. Abre la carpeta desde móvil o ruta normal de Archivos y confirma ruta y contenido originales.",
+    "body18": "Repetir POST para misma cuenta y carpeta da HTTP 409 y «Already in favourites.» Desconocida u oculta da «Folder not found.» Bloqueo completo superior da «folder_locked»; credencial de otro espacio de trabajo da «⟦LITERALB⟧»",
+    "body20": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧Para navegar cada día, un grupo personal muestra acceso a carpeta en clientes gráficos actuales. ⟦KEEPTOKENAG⟧Abrir captura a tamaño completo⟦KEEPTOKENAH⟧.⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧",
+    "body22": "## Resultado esperado",
+    "body24": "Guarda una fila personal de favoritos; la carpeta original conserva ubicación, contenido y permisos. Quien supera pertenencia y página Archivos de GET puede leerla; el móvil muestra la fila devuelta. La barra web actual no.",
+    "body26": "Quitar es reversible y solo afecta al acceso: DELETE /api/favourites con los mismos ⟦LITERALD⟧ y ⟦LITERALE⟧ de espacio de trabajo y carpeta; POST otra vez lo restaura.",
+    "body28": "## Solución de problemas",
+    "body30": "**No hay estrella de carpeta en Archivos.** Es el comportamiento actual esperado. Usa ⟦KEEPTOKENAQ⟧ o REST de arriba.",
+    "body32": "**POST se rechaza antes de llegar a carpeta.** Confirma ámbito ⟦KEEPTOKENO⟧ y acceso a superficie API de clave Bearer. Operaciones REST no GET exigen ámbito completo por defecto salvo excepción explícita menor; el POST de favoritos no tiene ninguna.",
+    "body34": "**GET da «Not a member» o rechazo de Archivos.** Confirma ID del espacio de trabajo, fijación de clave, pertenencia activa como miembro, sin restricción de carpeta y permiso del rol de página Archivos. No invalidan retroactivamente POST correcto.",
+    "body36": "**Dice duplicado.** No repitas: lee el favorito existente. Solo permite un acceso por usuario y carpeta.",
+    "body38": "## Guías relacionadas",
+    "body40": "- [Organiza archivos](⟦KEEPTOKENAK⟧)\n- [Busca archivos](⟦KEEPTOKENAL⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "favourite",
+      "es": "favorito",
+      "pos": "noun m",
+      "where": "Personal file or folder shortcut; actual common.label.favourites catalog Favoritos",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Source describe código revisado, no origen de importación."
+    },
+    "body14": {
+      "free": "Ejemplo curl inmutable copiado byte por byte del batch; no se ejecutó ni se envió solicitud.",
+      "identical": "Código curl inmutable: identidad con inglés es obligatoria. El ejemplo completo se protegió con autorización de root y prueba de igualdad de bytes."
+    },
+    "body18": {
+      "free": "Errores REST ingleses exactos sin localización de catálogo; se mantienen identificadores y condiciones."
+    },
+    "body34": {
+      "term": "Key pin here is an API-key workspace restriction, translated fijación de clave. It is not a personal group-item pointer (acceso)."
+    },
+    "summary": {
+      "term": "shortcut: Folder favourite shortcut is a personal account navigation acceso, not a Google Drive shortcut."
+    },
+    "body2": {
+      "term": "grant: A favourite pointer does not confer anyone access to the folder, correctly no da acceso ajeno; no Vault sealed-key object."
+    },
+    "body8": {
+      "term": "shortcut: Client-only shortcut through Add to group is the personal group-item acceso sense; not a Google Drive pointer."
+    },
+    "body20": {
+      "term": "shortcut: The group’s folder shortcut is a personal navigation acceso a carpeta, not a Drive shortcut object."
+    }
+  }
+}

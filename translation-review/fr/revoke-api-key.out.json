@@ -1,0 +1,37 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Révoquer et remplacer une clé API",
+    "summary": "Identifiez la clé API par son nom et son préfixe, remplacez-la dans l’ordre adapté à l’incident, puis révoquez-la et vérifiez le refus de l’ancien secret.",
+    "verification": "Sources vérifiées localement le 14/10/2026 : {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}. Le comportement de « Révoquer et remplacer une clé API » n’a pas été testé en production. Cette révision attend sa publication.",
+    "keyword0": "révoquer une clé API",
+    "keyword1": "renouveler une clé",
+    "keyword2": "remplacer un identifiant",
+    "keyword3": "jeton compromis",
+    "keyword4": "stockage cloud",
+    "alt8": "Quatre vues : identification de la clé API, préparation de sa remplaçante, révocation irréversible et attente de cinq minutes avant de vérifier le refus.",
+    "alt9": "Liste des clés API dosya avec leurs noms et commandes de gestion pour identifier la bonne clé à révoquer.",
+    "body0": "Révoquer une clé API invalide cet identifiant sans modifier le mot de passe du compte, les sessions du navigateur ni les autres clés. Choisissez l’ordre de remplacement selon la priorité : continuité du service ou arrêt immédiat de l’accès.",
+    "body4": "## Étapes",
+    "body6": "1. Ouvrez {keep00038}, recherchez le nom descriptif du client ou le préfixe visible {keep00007}, puis dépliez la ligne. Comparez {keep00039}, {keep00040}, {keep00041}, {keep00042}, {keep00043} et {keep00044} avant d’agir.\n2. Arrêtez le client ou la tâche planifiée utilisant la clé. Pour une clé hors WordPress, choisissez {keep00045}, créez une remplaçante aux droits restreints, copiez le secret affiché une seule fois, mettez à jour le client et vérifiez une opération autorisée et une refusée avant de révoquer l’ancienne clé. Une ligne {keep00008} n’a pas d’action {keep00046} : reconnectez le site via son plugin WordPress.\n3. En cas de fuite présumée, évitez le chevauchement : révoquez d’abord la clé exposée, quitte à interrompre le service. La remplaçante peut utiliser **Read only**, {keep00047} ou {keep00048}, des protocoles choisis, un espace de travail ou dossier, des plages IP, des horaires et une expiration.\n4. Choisissez {keep00049} sur la bonne ligne. Dans **Révoquer _name_ ?**, lisez {keep00009}, puis choisissez {keep00050}. La commande supprime définitivement la ligne, mais une autorisation en cache peut subsister brièvement après la confirmation affichée.\n5. Vérifiez {keep00051} et {keep00010} dosya lance l’invalidation du cache de la clé API et du cache de toute clé d’accès S3 associée. Une autre instance de traitement isolée ou un cache en périphérie peut encore utiliser l’autorisation jusqu’à l’expiration de son entrée.\n6. Envoyez des requêtes sans risque avec l’ancien secret jusqu’au refus d’authentification. Prévoyez jusqu’à cinq minutes pour le cache de clé API le plus long. Gardez l’ancien client arrêté durant ce délai, puis reprenez uniquement avec la remplaçante testée.",
+    "body8": "Un compte gratuit accepte trois clés API, avec un plafond absolu de 20 par utilisateur. Les clés ne sont pas modifiables après création. Révoquer une clé {keep00011} déconnecte aussi le site WordPress, car elle est son seul identifiant.",
+    "body12": "## Résultat attendu",
+    "body14": "L’ancienne ligne disparaît des {keep00052}, l’invalidation du cache démarre et le secret est refusé sous cinq minutes. Un remplacement ordinaire ne conserve que les restrictions copiées et passe le test de limite. En urgence, l’ancien client reste arrêté jusqu’à confirmation du refus.",
+    "body16": "{keep00053} laisse le résultat incertain. Rechargez la liste : si la ligne reste, arrêtez le client et réessayez. Sinon, testez l’ancien secret plutôt que de créer des remplaçantes en doublon.",
+    "body18": "**Impossible de créer la remplaçante.** Supprimez une clé inutilisée ou passez à un forfait supérieur si dosya indique {keep00012} Le refus global est {keep00013}.",
+    "body20": "## Guides associés",
+    "body22": "- [Créer et gérer une clé API]({keep00035})\n- [Choisir les droits de la clé]({keep00036})\n- [Réagir à une activité suspecte]({keep00037})\n",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}Quatre vues : identification de la clé API, préparation de sa remplaçante, révocation irréversible et attente de cinq minutes avant de vérifier le refus. {keep00022}Ouvrir la capture en taille réelle{keep00023}.{keep00024}{keep00025}",
+    "body10": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}Choisissez des noms descriptifs pour révoquer la bonne clé d’un client compromis ou abandonné. {keep00031}Ouvrir la capture en taille réelle{keep00032}.{keep00033}{keep00034}"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "free": "Read only demeure sans traduction exacte au catalogue. Le titre dynamique profile.heading.revokeName est Révoquer {name} ? ; le marqueur de nom du texte source est préservé.",
+      "term": "Receipt désigne ici la confirmation de révocation dans l’interface, pas le reçu de paiement du glossaire."
+    },
+    "body18": {
+      "term": "Upgrade est ici une instruction en prose pour passer à un forfait supérieur, et non le bouton Mettre à niveau du glossaire."
+    }
+  }
+}

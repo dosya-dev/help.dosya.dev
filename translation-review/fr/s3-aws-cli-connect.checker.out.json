@@ -1,0 +1,81 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Connectez AWS CLI à S3 dosya",
+    "summary": "Configurez un profil AWS CLI isolé pour S3 dosya avec adressage par chemin. Listez, importez, téléchargez et comparez un échantillon, puis supprimez-le sans risque.",
+    "verification": "Vérifié le 14/10/2026 à partir du code et des tests du dépôt local. Sources locales : ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧ ; ⟦M⟧ ; ⟦N⟧ ; ⟦O⟧ ; ⟦P⟧ ; ⟦Q⟧ ; ⟦R⟧ ; ⟦S⟧ ; ⟦T⟧. Références officielles : https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html ; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html ; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html ; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html ; https://docs.aws.amazon.com/cli/latest/reference/s3api/list-objects-v2.html ; https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html ; https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html ; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.html. Commandes externes tirées des sources et vérifiées sur des jeux d’essai locaux temporaires lorsque cela est indiqué. Aucun identifiant de production ni écriture distante utilisé. Les captures existantes conservent leur périmètre de vérification initial. Source officielle complémentaire vérifiée : https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Correction après relecture : l’ancienne illustration a été remplacée par un schéma du processus tiré des sources et conforme au guide actuel. Les deux thèmes 1200x675 ont été inspectés, sans texte coupé, sur page étroite et en taille réelle. Les schémas montrent les étapes des commandes, sans inventer d’interface. Sources des réponses de limitation : ⟦U⟧ ; ⟦V⟧.",
+    "keyword0": "AWS CLI point de terminaison compatible S3",
+    "keyword1": "profil aws",
+    "keyword2": "adressage par chemin",
+    "keyword3": "importation S3 dosya",
+    "alt7": "Schéma du processus : configurer un profil AWS dédié, lister le compartiment de l’espace de travail, importer et examiner un échantillon neuf, puis le télécharger et comparer ses octets.",
+    "body0": "Utilisez un profil AWS CLI nommé et dédié pour tester S3 dosya sans modifier vos identifiants AWS habituels. Ce guide liste un espace de travail, importe un fichier texte au nom unique, le télécharge et vérifie ses octets. Les appels directs à ⟦AB⟧ facilitent l’inspection du test sur ce petit fichier.",
+    "body2": "⟦BJ⟧⟦BK⟧⟦BL⟧⟦BM⟧⟦BN⟧⟦BO⟧⟦BP⟧⟦BQ⟧Schéma du processus : configurer un profil AWS dédié, lister le compartiment de l’espace de travail, importer et examiner un échantillon neuf, puis le télécharger et comparer ses octets. ⟦BR⟧Ouvrir la capture en taille réelle⟦BS⟧.⟦BT⟧⟦BU⟧",
+    "body4": "## Avant de commencer",
+    "body6": "Installez AWS CLI v2 selon les [instructions AWS pour votre système](⟦BV⟧), puis exécutez ⟦AC⟧. Les exemples ci-dessous emploient la syntaxe POSIX de macOS/Linux. Les commandes ⟦AD⟧ fonctionnent aussi dans PowerShell, mais remplacez les vérifications locales ⟦AE⟧, ⟦AF⟧ et ⟦AG⟧ par leurs équivalents.",
+    "body8": "Dans l’espace de travail dosya voulu, ouvrez **Intégrations → S3** et copiez l’ID ⟦CM⟧. Le point de terminaison est ⟦AH⟧, la région ⟦AI⟧, l’adressage **path**. Aucun préfixe WebDAV ⟦AJ⟧. Avec un ancrage de dossier, les clés partent sous cet ancrage : écrivez-y avec ⟦AK⟧, pas ⟦AL⟧.",
+    "body10": "Préparez les identifiants dans ⟦CA⟧ : choisissez ⟦CB⟧ pour les trois tests, le bon ⟦CC⟧, puis ⟦CD⟧ dans ⟦CE⟧. Générez la clé, dépliez sa ligne et sélectionnez ⟦CF⟧. Copiez ⟦CG⟧ et ⟦CH⟧ depuis cette fenêtre. Le jeton ⟦AM⟧ n’est pas le secret AWS CLI. Le secret S3 n’apparaît qu’à sa création. ⟦CI⟧ ne permet pas de le récupérer ensuite. En cas de perte, remplacez la clé et la paire, migrez les clients, puis révoquez l’ancienne clé.",
+    "body12": "Votre rôle doit autoriser S3, le listage, l’importation et le téléchargement de fichiers. Un préfixe imbriqué neuf exige aussi la création de dossiers. Le forfait gratuit donne accès au service dans ses quotas : trois clés API par compte gratuit, avec un maximum global de 20. Les restrictions explicites d’accès et d’usage s’appliquent à chaque commande.",
+    "body14": "## Étapes : configurez un profil privé",
+    "body16": "1. **Choisissez un profil qui n’existe pas encore.** Ce guide utilise ⟦AN⟧. Consultez d’abord ⟦AO⟧. Si ce profil sert déjà à une connexion, utilisez un autre nom partout.\n2. **Saisissez la paire de façon interactive.** Exécutez :\n⟦W⟧",
+    "body18": "Aux invites, entrez l’identifiant d’accès S3 généré, son secret S3, ⟦AP⟧ et ⟦AQ⟧. Ne collez pas d’identifiants dans les arguments et ne versionnez pas les fichiers créés. L’invite évite d’inscrire le secret dans l’historique du shell, mais n’utilisez pas une session de terminal enregistrée : la configuration AWS CLI ne garantit pas une saisie masquée.",
+    "body20": "AWS CLI enregistre par défaut la paire dans ⟦AR⟧ et les paramètres dans ⟦AS⟧, dans votre dossier personnel, y compris sous Windows. Ces fichiers locaux ne sont pas un coffre chiffré de mots de passe. Sur un compte Unix privé, restreignez leurs droits après configuration :\n⟦X⟧",
+    "body22": "3. **Activez l’adressage S3 par chemin pour ce profil.** Seule sa configuration change :\n⟦Y⟧",
+    "body24": "Vous devez obtenir ⟦AT⟧ et ⟦AU⟧. Chaque commande distante fournit explicitement ⟦AV⟧. Sans cette option, la requête peut aller à AWS au lieu de dosya. Ne validez pas ces identifiants par une commande d’identité STS : dosya fournit une passerelle S3, pas AWS STS.",
+    "body26": "4. **Vérifiez les sources choisies en privé.** Exécutez ⟦AW⟧ : avec le profil nommé explicitement dans ce guide, les identifiants doivent venir du fichier d’identifiants partagé et la région de sa configuration. Sans ⟦AX⟧, les commandes suivent un autre ordre de résolution et peuvent choisir les identifiants de l’environnement. Gardez donc l’option de profil à chaque test. Même si la liste masque presque tous les caractères des identifiants, réservez sa sortie au diagnostic privé. Voir [l’ordre de priorité des identifiants AWS](⟦BW⟧).",
+    "body28": "## Étapes : listez, importez et téléchargez un échantillon",
+    "body30": "Remplacez partout ⟦AY⟧ par l’ID d’espace de travail copié et ⟦AZ⟧ par un nouveau nom dont vous avez vérifié la disponibilité. Travaillez dans un dossier local jetable. Ne choisissez pas une clé existante importante : PUT peut remplacer son contenu par une nouvelle version dosya.\n⟦Z⟧",
+    "body32": "L’option ⟦BA⟧ demande une petite page de résultats. Une racine vide autorisée peut légitimement ne pas avoir de champ Contents. Cela ne prouve pas l’absence d’autres pages. Pour parcourir davantage de résultats, suivez la pagination. La passerelle limite chaque page à 1 000 entrées.",
+    "body34": "PUT renvoie normalement du JSON avec **ETag**, HEAD inclut **ContentLength**, et GET écrit le fichier de destination et affiche ses métadonnées de réponse. La ligne ci-dessus fait 31 octets, saut de ligne compris. Choisissez aussi un nouveau nom pour le fichier téléchargé, car un fichier local existant peut être écrasé. ⟦BB⟧ n’affiche rien et se termine avec le code zéro si les fichiers sont identiques. Dans PowerShell, comparez ⟦BC⟧ et ⟦BD⟧, puis inspectez ⟦BE⟧ juste après chaque commande AWS native. Dans un shell POSIX, utilisez aussitôt ⟦BF⟧. Toute commande ultérieure remplace ce statut.",
+    "body36": "Dans ⟦CJ⟧ de dosya, vérifiez le nom et la taille dans l’espace de travail choisi ou l’ancrage de la clé. Le test de connexion repose sur un code de sortie CLI nul et des octets téléchargés identiques. Les ETag des fichiers multipart ne sont pas des hachages MD5 ordinaires. Cette procédure ne donne aucun lien public à un destinataire.",
+    "body38": "## Résultat attendu et nettoyage volontaire",
+    "body40": "Votre profil dédié permet de lister directement le compartiment et le téléchargement de l’échantillon a été vérifié octet par octet. Gardez ce profil seulement si vous comptez l’utiliser, avec des fichiers d’identifiants privés.",
+    "body42": "Pour supprimer **uniquement cet échantillon connu**, revérifiez le compartiment et la clé, puis exécutez :\n⟦AA⟧",
+    "body44": "DeleteObject renvoie 204 même si la clé est absente. Une réponse silencieuse ne prouve donc pas que l’objet existait. Une suppression réelle place le fichier dans la corbeille dosya et révoque ses partages, sans libérer aussitôt le stockage. La purge suit la durée de conservation applicable au propriétaire : sept jours en gratuit, 30 jours en payant. Elle détruit définitivement les octets récupérables.",
+    "body46": "Pour retirer la connexion, utilisez ⟦CK⟧ sur sa clé API dédiée. Cette action irréversible désactive aussi sa paire S3, sans supprimer vos données cloud. Vérifiez le profil que vous modifiez, puis retirez uniquement le bloc ⟦BG⟧ du fichier local d’identifiants et le bloc ⟦BH⟧ de la configuration. Ne supprimez pas les fichiers de configuration AWS partagés. Effacez les échantillons locaux après toute inspection encore nécessaire.",
+    "body48": "## Dépannage",
+    "body50": "**AccessDenied au listage ou au téléchargement.** L’importation seule ne suffit pas. Vérifiez la portée de la clé, S3, la restriction à un espace de travail, le rôle du membre, les adresses et horaires autorisés. Le listage racine S3 utilise des chemins de fichiers ordinaires, pas les noms de collections WebDAV.",
+    "body52": "**SignatureDoesNotMatch.** Vérifiez que l’identifiant d’accès et le secret viennent de la même fenêtre S3, et que le client signe le point de terminaison, la région et le chemin exacts envoyés. Une réécriture par un proxy ou un autre profil choisi par un intermédiaire peut faire échouer un profil bien enregistré.",
+    "body54": "**Limitation d’usage ou à l’entrée.** Une réponse XML 429 **SlowDown** vient des limites d’usage de la clé ou du rôle : lisez Message et respectez Retry-After, si présent. Si trop de transferts sont simultanés, réduisez leur nombre. Réessayer ne reconstitue pas le quota d’octets. La limite distincte à l’entrée renvoie 429 en JSON ⟦CL⟧, avec Retry-After, après 600 requêtes/minute par utilisateur ou 1 200/minute par IP. Attendez ce délai et espacez les tâches riches en requêtes. Les règles de stockage et de fichiers de l’espace de travail et le trafic sortant quotidien ont des limites distinctes.",
+    "body56": "**Un client de sauvegarde exige le versionnage du compartiment ou Object Lock.** Ces fonctions AWS ne sont pas prises en charge ici. L’adressage par chemin ne les active pas. Les importations au même nom utilisent l’historique dosya : 10 versions par défaut, élagage et conservation de sept jours des anciennes versions pour un propriétaire gratuit. Aucun ID de version AWS S3. Gardez des originaux indépendants.",
+    "body58": "Ne publiez jamais d’identifiants complets, d’URL de requête signée ou de sortie ⟦BI⟧ non expurgée dans un signalement de problème public. Pour les refus liés à l’horloge ou à la présignature, consultez le guide dédié.",
+    "body60": "## Guides associés",
+    "body62": "- [Paramètres S3, opérations prises en charge et erreurs de droits](⟦BX⟧)\n- [Signature des requêtes S3 et résolution des expirations](⟦BY⟧)\n- [Référence de configuration AWS CLI](⟦BZ⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "body12": {
+      "term": "allowance désigne ici les quotas généraux du forfait, pas le quota mensuel d’importation distante."
+    },
+    "body54": {
+      "term": "byte allowance désigne ici le quota d’octets de transfert, pas le quota mensuel d’importation distante. La réponse JSON est protégée comme exemple exact."
+    },
+    "body56": {
+      "term": "support désigne la prise en charge technique, pas l’assistance. Matching-name compare des noms, pas une occurrence de recherche."
+    },
+    "alt7": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body0": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body2": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body34": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body36": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body40": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body44": {
+      "term": "byte désigne des octets dans la prose, sans libellé d’unité (o). Matching décrit une égalité de contenu, pas une occurrence de recherche."
+    },
+    "body62": {
+      "term": "support désigne les opérations techniquement prises en charge, pas l’assistance."
+    }
+  }
+}

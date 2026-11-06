@@ -1,0 +1,68 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Revisa las sesiones activas",
+    "summary": "Busca en Perfil los dispositivos con sesión, identifica la actual y revoca otras sesiones cuando ya no las necesites.",
+    "verification": "Verificado en la app web y API locales aisladas el 10/10/2026: se revocó otro acceso real, que devolvió 401 mientras la sesión actual seguía autenticada. Se revisaron capturas reales del antes y después. Los demás tipos se comprobaron en código. No se verificó producción. Texto visual y repetido revisado según las instrucciones y capturas de esta guía; migración: {keep00000}. No se cambiaron funciones ni imágenes. Corrección limitada comprobada el 23/10/2026 con {keep00001}, {keep00002}, {keep00003}, {keep00004} y {keep00005}. Se aclaró la propagación de caché y la comprobación con peticiones nuevas, conservando credenciales vinculadas de quien hace la petición. La fecha de revisión integral y las capturas conservan su alcance original. No se hicieron acciones en cuentas de producción.",
+    "keyword0": "sesiones",
+    "keyword1": "dispositivos",
+    "keyword2": "cerrar sesión",
+    "keyword3": "revocar",
+    "keyword4": "inicio de sesión",
+    "keyword5": "cuenta",
+    "alt9": "Sesiones activas con dos filas: la marca 1 señala Actual y la 2, Revocar todas las demás sesiones.",
+    "alt10": "Sesiones activas tras revocar, con una fila restante. La marca 1 señala Actual.",
+    "body0": "Abre {keep00036} para revisar dispositivos con acceso a tu cuenta. {keep00037} marca la sesión que usas. Pulsa {keep00038} para cerrar las demás y conservar esta.",
+    "body2": "## Antes de empezar",
+    "body4": "- Inicia sesión en el dispositivo que quieras seguir usando. La revocación conserva la sesión de quien hace la petición.\n- Avisa a quienes usen tu cuenta en otros dispositivos de que quizá deban iniciar sesión de nuevo. Los clientes de escritorio o móvil afectados pueden necesitarlo para continuar trabajando con autenticación.\n- Completa el trabajo necesario en otros dispositivos antes de revocarlos.\n- Si te preocupa un script o integración, revisa también {keep00039}. Las claves de API se gestionan aparte de las sesiones.",
+    "body6": "## Pasos: revisa tus dispositivos",
+    "body8": "1. **Abre Perfil.** Pulsa {keep00040} en el avatar de la barra superior y elige {keep00041}.\n2. **Busca Sesiones.** Pulsa {keep00042} en la navegación del perfil o abre [la página de sesiones]({keep00030}). Busca {keep00043}.\n3. **Identifica esta sesión.** Busca la insignia {keep00044}. Úsala como referencia antes de cerrar otras sesiones.\n4. **Revisa las demás filas.** Comprueba etiquetas y detalles. En sesiones web pueden incluir navegador, ubicación, IP y tiempo relativo, si están disponibles. Las filas móviles identifican la app de dosya.\n5. **Decide cuáles conservar.** Distintos accesos web pueden crear filas separadas aunque sean del mismo dispositivo físico. Investiga las etiquetas desconocidas: no demuestran por sí solas la identidad de una persona.",
+    "body10": "{keep00006}\n  {keep00007}\n    {keep00008}\n  {keep00009}\n  {keep00010}{keep00011}1.{keep00012} Identifica con Actual la sesión que quieras conservar. {keep00013}2.{keep00014} Pulsa Revocar todas las demás sesiones para cerrar los otros accesos. {keep00015}Abrir captura a tamaño completo{keep00016}.{keep00017}\n{keep00018}",
+    "body12": "## Pasos: cierra otras sesiones",
+    "body14": "1. **Quédate en el dispositivo que conservarás.** Confirma {keep00045} junto a su fila.\n2. **Pulsa Revocar todas las demás sesiones.** Aparece bajo la lista si hay más de una sesión. En la web actual inicia la revocación directamente, sin otro diálogo de confirmación.\n3. **Espera el resultado.** Una petición correcta muestra {keep00046} y {keep00047} La lista se recarga.\n4. **Comprueba el acceso restante.** Tu sesión sigue disponible. Tras propagarse la invalidación de la caché, los dispositivos revocados deben autenticarse otra vez en una petición nueva. También puede conservarse una extensión del sistema vinculada al dispositivo actual.",
+    "body16": "Para cerrar la sesión del navegador actual, abre {keep00048} y pulsa {keep00049}.",
+    "body18": "{keep00019}\n  {keep00020}\n    {keep00021}\n  {keep00022}\n  {keep00023}{keep00024}1.{keep00025} La sesión actual sigue disponible tras revocar el otro acceso de prueba. {keep00026}Abrir captura a tamaño completo{keep00027}.{keep00028}\n{keep00029}",
+    "body20": "## Resultado esperado",
+    "body22": "Has revisado las sesiones activas y cerrado las demás si lo solicitaste. La revocación afecta a las otras sesiones web y credenciales móviles gestionadas por esta acción de la cuenta. No borra tu cuenta ni tus archivos.",
+    "body24": "## Limitaciones",
+    "body26": "- La página web ofrece {keep00050}, pero no un control individual {keep00051} junto a cada dispositivo.\n- Las etiquetas se deducen de datos del cliente. Puede aparecer **Unknown device** o {keep00052} si no permiten identificarlo mejor.\n- La lista no es un historial completo de accesos ni un registro de actividad. En filas web no actuales, el tiempo relativo parte de la creación de la sesión. No demuestra la última acción del dispositivo.\n- Se conserva la sesión actual y pueden conservarse sus extensiones vinculadas. No exige que quede exactamente una fila.\n- La invalidación de la caché empieza al revocar. Otro entorno aislado de ejecución activo o caché perimetral puede conservar brevemente la autorización. Comprueba el rechazo con una petición autenticada nueva desde un dispositivo controlado que revoques.\n- Revocar no borra archivos ya descargados en ese dispositivo. Las claves de API y enlaces para compartir tienen controles propios.",
+    "body28": "## Solución de problemas",
+    "body30": "Si falta el botón, comprueba si solo hay una sesión. Es lo previsto: no quedan otras sesiones de la lista que revocar.",
+    "body32": "Si aparece {keep00053}, lee el mensaje adjunto y comprueba la conexión. Si caducó tu sesión, vuelve a iniciar sesión, vuelve a {keep00054} y revisa la lista antes de reintentar.",
+    "body34": "Si aparece {keep00055} sin esperarlo, comprueba la conexión y recarga. La pantalla vacía no demuestra que los demás dispositivos hayan cerrado sesión: confirma el resultado tras cargar correctamente.",
+    "body36": "Acude al [soporte privado]({keep00031}) si no reconoces un dispositivo o falla repetidamente la revocación. Comparte en privado su etiqueta y el error. Oculta IP y otros datos personales en capturas públicas.",
+    "body38": "## Preguntas frecuentes",
+    "body40": "### ¿Revocar todas las demás sesiones cierra esta sesión?",
+    "body42": "La acción conserva la sesión de quien hace la petición. Usa {keep00056} en {keep00057} si quieres cerrar la sesión del navegador actual.",
+    "body44": "### ¿Por qué hay varias filas del mismo tipo de dispositivo?",
+    "body46": "Las filas representan sesiones o credenciales de apps, no dispositivos físicos únicos. Varios accesos en un Mac pueden crear varias filas **Mac**.",
+    "body48": "### ¿También detiene una herramienta que use una clave de API?",
+    "body50": "Las claves de API tienen su propia página. Ve a {keep00058}, busca la clave y usa {keep00059} si esa credencial debe dejar de funcionar. Consulta [la gestión de claves de API]({keep00032}).",
+    "body52": "## Guías relacionadas",
+    "body54": "- [Activa la verificación en dos pasos]({keep00033})\n- [Gestiona claves de API]({keep00034})\n- [Mira el tutorial de sesiones existente]({keep00035})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "source is code-review provenance and scope is review reach, not remote origen or API-key ámbito."
+    },
+    "body8": {
+      "term": "end account session means cerrar, not support-chat finalizar."
+    },
+    "body14": {
+      "term": "session authentication flow, no support-chat end action."
+    },
+    "body22": {
+      "term": "end sign-ins means cerrar sesiones, not support-chat finalizar."
+    },
+    "body42": {
+      "term": "end sign-in means cerrar sesión, not support-chat finalizar."
+    },
+    "body10": {
+      "term": "end sign-ins means cerrar access, not support-chat finalizar."
+    },
+    "body12": {
+      "term": "cierra otras sesiones is tú imperative with intervening modifier of cerrar sesión."
+    }
+  }
+}

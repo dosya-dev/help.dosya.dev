@@ -1,0 +1,53 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Inspecciona y reenvía envíos de webhooks",
+    "summary": "Revisa estados, respuestas, plazos de reintento e identificadores de los envíos de webhooks. Corrige el receptor y reenvía después con seguridad.",
+    "keyword0": "registro de envíos de webhooks",
+    "keyword1": "reintentos de webhooks",
+    "keyword2": "reenvío de webhooks",
+    "keyword3": "estado fallido de webhook",
+    "keyword4": "tiempo de espera de webhook",
+    "alt8": "Mapa de diagnóstico: desde la fila de envío del webhook, repara el receptor, reenvía y verifica que no haya efectos duplicados.",
+    "alt9": "Configuración de Zapier en dosya. No contiene el historial de envíos de los puntos de conexión de webhooks personalizados.",
+    "body0": "El registro muestra qué intentó dosya, cuándo toca reintentar y qué respondió el receptor. Distingue así problemas al generar eventos de fallos de red, firma o aplicación. Corrige el receptor antes de reenviar un evento manualmente.",
+    "body2": "## Pasos",
+    "body4": "Abre [**Integraciones → Webhooks**](⟦KEEPTOKENAT⟧), activa el espacio de trabajo previsto, busca el punto de conexión y selecciona ⟦KEEPTOKENAX⟧. ⟦KEEPTOKENAY⟧ muestra diez filas por página con estas columnas:",
+    "body6": "- ⟦KEEPTOKENAZ⟧ es el ⟦KEEPTOKENJ⟧ suscrito, como ⟦KEEPTOKENK⟧.\n- ⟦KEEPTOKENBA⟧ indica cuándo se añadió el registro de envío.\n- ⟦KEEPTOKENBB⟧ es ⟦KEEPTOKENBC⟧, ⟦KEEPTOKENBD⟧ o ⟦KEEPTOKENBE⟧.\n- ⟦KEEPTOKENBF⟧ muestra el estado HTTP, ⟦KEEPTOKENL⟧ si hay un fallo de transporte registrado o ⟦KEEPTOKENM⟧ si aún no se ha guardado resultado.\n- ⟦KEEPTOKENBG⟧ cuenta las solicitudes completadas, incluida la primera.\n- ⟦KEEPTOKENBH⟧ solo tiene valor mientras un envío fallido sigue pendiente.",
+    "body8": "Pasa el cursor por ⟦KEEPTOKENBI⟧ para leer el error o fragmento de respuesta. dosya guarda como máximo los primeros 500 caracteres. Devuelve un cuerpo breve y neutro, como ⟦KEEPTOKENN⟧. No incluyas tokens, datos personales, trazas de errores ni datos del evento de la solicitud.",
+    "body10": "Cada solicitud saliente lleva ⟦KEEPTOKENO⟧ y ⟦KEEPTOKENP⟧. Los intentos automáticos de un envío conservado usan los mismos IDs. ⟦KEEPTOKENBJ⟧ crea otro ID de envío y conserva el ID y los datos JSON del evento original. Elimina duplicados por ID de evento para que ambas vías sean seguras.",
+    "body12": "⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧Parte de los IDs de evento y envío, repara el fallo registrado y comprueba que el mismo evento no puede producir una segunda acción en la aplicación. ⟦KEEPTOKENAG⟧Abrir captura a tamaño completo⟦KEEPTOKENAH⟧.⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧",
+    "body14": "## Cómo funcionan los reintentos automáticos",
+    "body16": "Cualquier estado HTTP de 200 a 299 es correcto. Una respuesta distinta de 2xx, error de red, URL del punto de conexión rechazada o receptor que no termine en **10 segundos** cuenta como fallo. dosya puede seguir una redirección HTTPS permitida. Una segunda sigue siendo un fallo distinto de 2xx.",
+    "body18": "Hay **seis intentos en total**. Si falla el primero inmediato, se programan otros tras **30 segundos, 2 minutos, 10 minutos, 1 hora y 6 horas**. La cola y la red pueden alargar la espera observada. Si falla el sexto, pasa a ⟦KEEPTOKENBK⟧ y no tiene próximo reintento.",
+    "body20": "El punto de conexión pasa a ⟦KEEPTOKENBL⟧ tras 15 intentos de envío fallidos consecutivos entre sus eventos. Un intento correcto reinicia ese incidente de fallos. Ante ⟦KEEPTOKENBM⟧, repara primero el receptor y elige ⟦KEEPTOKENBN⟧. Borra el contador, pero no envía retroactivamente eventos perdidos.",
+    "body22": "## Diagnostica un intento fallido",
+    "body24": "1. Copia el ID de evento, ID de envío, tipo, respuesta HTTP y hora registrada en el registro del incidente. Excluye la firma y la clave secreta de firma.\n2. Busca el ID de envío en el registro de accesos del receptor. Si no hay solicitud, suele indicar problemas de DNS, TLS, validación de dirección pública, cortafuegos o tiempo de espera.\n3. Ante 4xx, revisa el análisis de firma y la ruta o middleware de autenticación. Ante 5xx, corrige el fallo de la aplicación antes de reintentar.\n4. Confirma que el controlador lee el cuerpo sin modificar y valida ⟦KEEPTOKENQ⟧ antes de analizar el JSON.\n5. Reproduce los datos del evento capturados solo en un entorno de prueba controlado, con una firma deliberadamente inválida como prueba negativa. No omitas la verificación en producción para que la fila aparezca verde.\n6. Haz que el receptor guarde de forma persistente el registro de eliminación de duplicados y la tarea en cola antes de devolver 2xx.",
+    "body26": "Si no puedes abrir ⟦KEEPTOKENBO⟧, administrar webhooks requiere pertenecer a ese espacio de trabajo y tener el permiso ⟦KEEPTOKENR⟧. La API REST también exige una credencial de acceso completo. Si no, devuelve ⟦KEEPTOKENS⟧.",
+    "body28": "## Reenvía tras corregir el fallo",
+    "body30": "Selecciona ⟦KEEPTOKENBP⟧ en la fila afectada. El aviso ⟦KEEPTOKENBQ⟧ significa que se creó otro registro, no que el receptor lo aceptara. Vuelve a la página 1, actualiza ⟦KEEPTOKENBR⟧ y busca la nueva fila. Si tiene éxito, debe mostrar una respuesta 2xx y un intento.",
+    "body32": "La secuencia REST es:\n⟦KEEPTOKENI⟧",
+    "body34": "El punto de conexión de la lista admite ⟦KEEPTOKENT⟧ y limita ⟦KEEPTOKENU⟧ a **10–100**, con 25 por defecto. Si no existe el punto de conexión, devuelve ⟦KEEPTOKENV⟧. Si el envío no pertenece a él, ⟦KEEPTOKENW⟧. El reenvío manual admite **20 llamadas por usuario cada 300 segundos**. Superarlo puede devolver 429 con ⟦KEEPTOKENX⟧.",
+    "body36": "⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧El estado de los envíos de webhooks personalizados está en ⟦KEEPTOKENBS⟧, separado de la configuración de Zapier. ⟦KEEPTOKENAP⟧Abrir captura a tamaño completo⟦KEEPTOKENAQ⟧.⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧",
+    "body38": "## Resultado esperado",
+    "body40": "El nuevo envío llega a ⟦KEEPTOKENBT⟧. El registro del receptor coincide con sus IDs de envío y evento y el estado posterior cambia una sola vez. Conserva la fila fallida original como prueba del incidente. Eliminar el webhook borra definitivamente el punto de conexión y todo su historial.",
+    "body42": "## Guías relacionadas",
+    "body44": "- [Elige los tipos de evento suscritos](⟦KEEPTOKENAU⟧)\n- [Verifica las firmas antes de procesar](⟦KEEPTOKENAV⟧)\n- [Resuelve fallos de envío de webhooks](⟦KEEPTOKENAW⟧)\n",
+    "verification": "Código revisado el 14/10/2026. Verificados campos de envío, etiquetas de interfaz, paginación, intervalos de reintento, tiempo de espera, captura de respuesta, reenvío, límites de solicitudes y desactivación automática en ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧. Solo evidencias locales del repositorio. No se hicieron solicitudes de producción."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed refers to implementation evidence, not a remote import origin. Historical review date and local-only/no-production scope are retained."
+    },
+    "summary": {
+      "term": "Service is the webhook receiving service, not a remote-import source servicio control. «Receptor» preserves the same receiving service."
+    },
+    "body24": {
+      "term": "Match means locate/correlate the exact delivery ID in receiver access logs, not a search-hit coincidencia. «Busca el ID de envío» retains this."
+    },
+    "body26": {
+      "term": "Membership is expressed naturally as «pertenecer» to that same workspace; the permission and full-access gates remain explicit."
+    }
+  }
+}

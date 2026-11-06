@@ -1,0 +1,38 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Dépannez le téléchargement d’une archive de dossier",
+    "summary": "Utilisez l’onglet d’archive et le refus exact pour distinguer contenu vide ou verrouillé, volume excessif, droit, sélection trop grande et autres échecs du navigateur.",
+    "verification": "Sources examinées localement le 2026-10-15. Le comportement en production n’a pas été testé pour cette révision. Vérification dans : {keep00000}, {keep00001}, {keep00002}, {keep00003}. Contrôle ciblé des sources le 2026-10-23 : {keep00004}, {keep00005} et {keep00006}. Le ZIP respecte les autorisations personnelles des dossiers ancêtres, mais exclut toujours un fichier ayant son propre mode view_only/full_lock. Déverrouiller son aperçu ne change pas ce mode enregistré. Date de vérification complète initiale conservée, aucun téléchargement en production.",
+    "keyword0": "dépanner le téléchargement d’un dossier",
+    "keyword1": "archives téléchargées par le navigateur",
+    "keyword2": "aide dosya",
+    "keyword3": "transfert de fichiers",
+    "alt7": "Diagnostic d’un dossier en quatre étapes : droit de téléchargement, contenu vide ou masqué, limite de 10 000 fichiers et plafond de 5 Gio de données source.",
+    "alt8": "Barre de sélection de Fichiers dosya : Télécharger en ZIP au-dessus des lignes choisies, dont un dossier et des fichiers individuels.",
+    "body0": "L’action {keep00032} sur la ligne d’un dossier ou {keep00033} sur une sélection envoie {keep00007} en flux direct au navigateur. Le serveur ne crée pas de tâche d’archive en arrière-plan. Le nouvel onglet, la liste de téléchargements et le refus API exact servent au diagnostic.",
+    "body2": "Un dossier fait toujours l’objet d’une seule requête d’archive, quel que soit son nombre de descendants. Le serveur applique ensuite les plafonds de 10 000 entrées et 5 Gio aux fichiers inclus. Les fichiers masqués et le contenu bloqué par un verrou de fichier ou de dossier ancêtre sont omis. Si tout est bloqué, la réponse neutre peut être **No items found**.",
+    "body4": "{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}Rattachez le refus exact au droit, à la visibilité, à la limite de 10 000 fichiers ou au total source de 5 Gio avant de choisir un plus petit dossier. {keep00017}Ouvrir la capture en taille réelle{keep00018}.{keep00019}{keep00020}",
+    "body6": "## Étapes",
+    "body8": "1. Rouvrez {keep00034}, repérez le dossier et vérifiez que votre rôle vous donne accès à {keep00035}. Une action absente indique un problème de droit de téléchargement, pas de taille d’archive.\n2. Lancez le téléchargement une seule fois et gardez le nouvel onglet visible. Notez la réponse complète au lieu de recliquer alors qu’un flux démarre peut-être déjà.\n3. Pour **This folder is empty - there's nothing to download**, ajoutez un fichier ou sélectionnez un dossier rempli. Pour **No items found**, vérifiez la visibilité et déverrouillez les dossiers ancêtres admissibles protégés par mot de passe. Le mode {keep00036} ou {keep00037} propre à un fichier l’exclut toujours du ZIP après déverrouillage de l’aperçu. Seul le retrait volontaire de ce verrou par un gestionnaire autorisé change cela.\n4. Pour **Too many files to archive at once (max 10000)**, divisez l’arborescence sous le dossier problématique et téléchargez des dossiers enfants plus petits.\n5. Pour **Archive too large (max 5 GiB)**, répartissez selon le total d’octets source. Supprimer les copies locales du navigateur ne réduit pas la taille côté serveur.\n6. Confirmez la fin du nouveau {keep00008}, puis examinez chemins et noms : une arborescence partiellement bloquée peut légitimement omettre des fichiers non téléchargeables pour vous.",
+    "body10": "{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}Utilisez la même barre de sélection pour un lot de diagnostic réduit si un dossier dépasse un plafond d’archive. {keep00026}Ouvrir la capture en taille réelle{keep00027}.{keep00028}{keep00029}",
+    "body12": "## Résultat attendu",
+    "body14": "Un dossier de test autorisé, non vide et sous les deux plafonds donne lieu à un seul téléchargement. L’archive terminée conserve les chemins internes du contenu inclus et laisse l’espace de travail intact.",
+    "body16": "{keep00038} exige qu’un propriétaire ou admin de l’espace de travail modifie le rôle. **Nothing to download - the selection contains no files** signifie que les lignes actives sélectionnées n’ont produit aucune entrée d’archive. Un échec réseau du navigateur après le début du flux peut laisser un fichier local partiel sans commande dosya de relance. Jetez cette copie partielle et repartez de Fichiers après stabilisation de la connexion.",
+    "body18": "## Guides associés",
+    "body20": "- [Testez un dossier plus petit depuis Fichiers]({keep00030})\n- [Corrigez une importation ou un téléchargement lent]({keep00031})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "term": "Match means associate a refusal with its cause, not a search occurrence."
+    },
+    "body8": {
+      "term": "Octets source describes uncompressed source size, not octet (o) unit label.",
+      "free": "Raw API archive error messages preserved exactly; French explanations use Gio for GiB."
+    },
+    "body16": {
+      "term": "Download occurs in exact raw English server refusal, not a French télécharger control. Prose describes transfer failure."
+    }
+  }
+}

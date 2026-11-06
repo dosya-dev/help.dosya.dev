@@ -1,0 +1,52 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Restreignez les identifiants S3 et vérifiez les accès",
+    "summary": "Limitez un identifiant S3 par droits, protocole, espace de travail, dossier, adresse, horaires et usage, puis vérifiez les opérations sur objets autorisées et refusées.",
+    "verification": "Sources vérifiées le 14/10/2026. Contrôles de clés API, création d’identifiants S3, droits de rôles, ancrages, erreurs de portée, paramètres de connexion et limites de requêtes vérifiés dans ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧ et ⟦M⟧. Sources locales du dépôt uniquement. Aucune requête de production exécutée. Correction ciblée vérifiée le 22/10/2026 dans ⟦N⟧, ⟦O⟧, ⟦P⟧ et ⟦Q⟧ : distinction entre refus d’usage XML et limitation distincte de requêtes JSON, correction de l’ordre des contrôles de la passerelle et conseils de nouvelle tentative adaptés au motif du refus. La date de relecture de l’article complet et les captures conservent leur portée initiale. Aucune requête distante exécutée.",
+    "keyword0": "droits S3",
+    "keyword1": "erreur S3 AccessDenied",
+    "keyword2": "clé S3 limitée à un dossier",
+    "keyword3": "clé S3 en lecture seule",
+    "keyword4": "identifiants S3 à privilèges minimaux",
+    "alt8": "Processus S3 à privilèges minimaux : droits de la clé API et périmètre de dossiers, puis test d’objet autorisé et test refusé à la limite du périmètre.",
+    "alt9": "Restrictions de création de clé API dosya : protocoles, espace de travail, périmètre de dossiers et expiration.",
+    "body0": "Une requête S3 doit passer tous les contrôles de l’identifiant et de l’espace de travail. Les droits de la clé API limitent l’opération. ⟦BY⟧ doit autoriser la passerelle S3. Les paramètres d’espace de travail et de dossier limitent l’emplacement. Le rôle actuel de l’appelant dans l’espace de travail peut encore réduire l’accès. Créer un identifiant ne permet pas de contourner un changement ultérieur de rôle ou d’appartenance.",
+    "body2": "## Étapes",
+    "body4": "dosya propose trois niveaux de droits de clé API pour S3 :",
+    "body6": "| Droits | Usage S3 prévu | Opérations volontairement refusées |\n| --- | --- | --- |\n| **Read only** | Lister les compartiments et objets, consulter les métadonnées, télécharger les objets. | Les importations renvoient ⟦T⟧. La suppression et la copie exigent aussi l’accès total. |\n| ⟦BZ⟧ | Ajouter des objets sans exposer le contenu stocké. | Le listage renvoie ⟦U⟧, la lecture ⟦V⟧. |\n| ⟦CA⟧ | Lire, importer, copier, déplacer via les opérations client prises en charge et supprimer si le rôle le permet aussi. | Les droits du rôle, verrous, ancrages, limites d’usage et règles d’espace de travail restent applicables. |",
+    "body8": "Supprimer un objet S3 place le fichier dosya dans la corbeille et renvoie 204, sans libérer aussitôt le stockage. La clé doit avoir ⟦CB⟧ et le rôle doit autoriser ⟦W⟧ ou ⟦X⟧ pour cet objet. Traitez ⟦Y⟧ comme une action destructrice, même si une récupération reste possible dans la corbeille.",
+    "body10": "## Créez une clé au périmètre restreint",
+    "body12": "1. Connectez-vous, ouvrez [Profil → Clés API](⟦BU⟧) et sélectionnez ⟦CC⟧.\n2. Saisissez un nom propre au client dans ⟦CD⟧, puis choisissez **Read only**, ⟦CE⟧ ou ⟦CF⟧ dans ⟦CG⟧\n3. Dépliez ⟦CH⟧, puis ouvrez ⟦CI⟧\n4. Dans ⟦CJ⟧, choisissez ⟦CK⟧ et cochez ⟦CL⟧. Si S3 reste décoché, l’activation des identifiants affiche ⟦CM⟧ et la passerelle renvoie ⟦Z⟧.\n5. Sélectionnez le bon ⟦CN⟧. Choisissez ⟦CO⟧ pour ne rendre visibles que ce dossier et ses descendants. Avec un ancrage, ce dossier devient la racine S3.\n6. Configurez ⟦CP⟧, activez ⟦CQ⟧ ou ajoutez des limites dans ⟦CR⟧ si les besoins du client sont stables. Les champs d’usage vides n’imposent pas de limite explicite à la clé. Les plafonds du forfait et du rôle peuvent toujours s’appliquer.\n7. Choisissez une expiration, relisez la phrase décrivant la clé et sélectionnez ⟦CS⟧. Enregistrez la valeur ⟦AA⟧ affichée une seule fois.\n8. Dépliez la nouvelle clé. À côté de ⟦CT⟧, sélectionnez ⟦CU⟧ et enregistrez les valeurs ⟦AB⟧ et ⟦AC⟧ révélées. Le secret ne peut pas être récupéré ensuite.",
+    "body14": "Les identifiants S3 héritent de la portée, du périmètre, des conditions liées à la source, de l’expiration et des limites d’usage de la clé. S’ils existent déjà, l’activation renvoie ⟦AD⟧ Les clés API ne sont plus modifiables après création. Utilisez ⟦CV⟧, créez une clé de remplacement corrigée, testez-la, puis révoquez l’ancienne clé.",
+    "body16": "⟦AZ⟧⟦BA⟧⟦BB⟧⟦BC⟧⟦BD⟧⟦BE⟧⟦BF⟧⟦BG⟧Vérifiez une opération S3 requise et une requête sans risque hors du périmètre déclaré de la clé avant de déplacer des données de production. ⟦BH⟧Ouvrir la capture en taille réelle⟦BI⟧.⟦BJ⟧⟦BK⟧",
+    "body18": "⟦BL⟧⟦BM⟧⟦BN⟧⟦BO⟧⟦BP⟧Sélectionnez explicitement la passerelle S3, puis restreignez l’identifiant au plus petit espace de travail ou dossier nécessaire au client. ⟦BQ⟧Ouvrir la capture en taille réelle⟦BR⟧.⟦BS⟧⟦BT⟧",
+    "body20": "## Configurez le client",
+    "body22": "Utilisez ⟦AE⟧, la région ⟦AF⟧ et l’ID de l’espace de travail comme nom de compartiment. Un nom d’affichage n’identifie pas un compartiment.\n⟦R⟧",
+    "body24": "Avec un ancrage de dossier, les chemins partent du dossier choisi. N’ajoutez pas son chemin depuis l’application web : cela chercherait un enfant de même nom sous l’ancrage.",
+    "body26": "## Testez l’intérieur et l’extérieur du périmètre",
+    "body28": "Utilisez un fichier non confidentiel et les commandes adaptées à la portée choisie :\n⟦S⟧",
+    "body30": "Émettez ensuite une requête sans risque censée être refusée : lister avec une clé d’importation seule, importer avec une clé de lecture seule, viser un autre espace de travail avec une clé restreinte, ou un chemin voisin hors de l’ancrage de dossier. Attendez une erreur S3 XML HTTP 403 avec ⟦AG⟧. La tentative dans un autre espace de travail renvoie ⟦AH⟧.",
+    "body32": "Le rôle dans l’espace de travail doit inclure ⟦CW⟧. Lister les objets exige aussi l’accès à la page des fichiers ; télécharger exige ⟦AI⟧, importer exige ⟦AJ⟧ et créer automatiquement les dossiers manquants exige ⟦AK⟧. Les refus correspondants incluent ⟦AL⟧, ⟦AM⟧, ⟦AN⟧, ⟦AO⟧ et ⟦AP⟧.",
+    "body34": "Les limites distinctes de fréquence autorisent 600 requêtes par minute par utilisateur et 1 200 par minute par IP. La passerelle contrôle d’abord les limites explicites d’usage des requêtes de la clé et du rôle. Un refus d’usage renvoie HTTP ⟦AQ⟧, XML ⟦AR⟧ et ⟦AS⟧. Les limites de fréquence distinctes renvoient HTTP ⟦AT⟧, JSON ⟦AU⟧ et ⟦AV⟧. Lisez le motif et respectez ⟦AW⟧. Réduisez les transferts simultanés si leur nombre cause le refus. Attendre ou remplacer un identifiant valide ne reconstitue pas un quota d’octets épuisé.",
+    "body36": "## Expiration, ancrages et révocation",
+    "body38": "Une clé API expirée ne peut servir ni à l’authentification ni à la création d’identifiants S3. Si le dossier d’ancrage est mis à la corbeille ou supprimé, les requêtes échouent avec ⟦AX⟧. Un membre ensuite limité à un autre dossier ne peut pas utiliser un ancrage d’identifiant hors de cette sous-arborescence autorisée.",
+    "body40": "Révoquer la clé API empêche son jeton au porteur et sa clé d’accès S3 associée de s’authentifier. C’est irréversible. Configurez donc le client S3 avec un remplacement testé avant de retirer un identifiant utilisé par une sauvegarde ou une automatisation. Les fichiers déjà importés restent dans dosya. La révocation ne les supprime ni ne les rappelle.",
+    "body42": "## Résultat attendu",
+    "body44": "L’opération requise réussit dans le compartiment et le dossier choisis. La requête prévue hors périmètre ou hors portée renvoie ⟦AY⟧. La ligne de la clé indique ses droits, S3, son périmètre, son expiration et sa dernière utilisation : vous pouvez auditer et révoquer cet identifiant indépendamment.",
+    "body46": "## Guides associés",
+    "body48": "- [Connectez un client compatible S3](⟦BV⟧)\n- [Choisissez les droits de lecture, d’importation ou d’accès total](⟦BW⟧)\n- [Ancrez une clé à un dossier](⟦BX⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "term": "supported décrit les opérations prises en charge, pas l’assistance. Read only est le libellé exact non présent au catalogue français."
+    },
+    "body30": {
+      "term": "issue désigne le verbe émettre une requête, pas un problème."
+    },
+    "body34": {
+      "term": "byte allowance désigne ici le quota d’octets de transfert, pas le quota mensuel d’importation distante. Octets se lit en prose sans symbole d’unité."
+    }
+  }
+}

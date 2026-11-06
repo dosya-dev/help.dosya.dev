@@ -1,0 +1,132 @@
+{
+  "title": {
+    "text": "Vault-Wiederherstellungsschlüssel prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Testen Sie den Vault-Wiederherstellungsschlüssel durch echtes mobiles Entsperren. Erkennen Sie die genaue Fehlermeldung und bewahren Sie die einzige Offline-Kopie auf.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Lokal anhand von apps/mobile/src/vault/ui/onboarding/RecoveryKeyStep.tsx, apps/mobile/src/vault/ui/UnlockCard.tsx, apps/mobile/src/vault/store.ts, apps/mobile/src/vault/engine.ts, packages/e2ee-client/src/session.ts und packages/e2ee-core/src/keys.ts geprüft. Produktionsverhalten bei dieser Dokumentationsänderung nicht getestet. Begrenzte Quellprüfung am 2026-10-23: Entfernten RecoveryKeyCard-Verweis durch aktuelle onboarding/RecoveryKeyStep.tsx ersetzt. UnlockCard.tsx steuert Moduswahl, Feld und Absenden und leert den Wert vor jedem asynchronen Versuch. RecoveryKeyStep.tsx zeigt den Wert einmal und entfernt ihn bei Finish setup. Anweisungen unverändert. Ursprüngliches Datum der vollständigen Artikelprüfung beibehalten. Kein Produktionstest der Wiederherstellung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Vault-Wiederherstellungsschlüssel prüfen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Vault-Wiederherstellung und Diagnose",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Mobil prüfen: Wiederherstellungsschlüssel verwenden → Mit Wiederherstellungsschlüssel entsperren.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-Vault-Wiederherstellung mit Wiederherstellungsschlüssel-Feld und Entsperraktion.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya bietet keine gesonderte Prüfung für den Wiederherstellungsschlüssel. Testen Sie ihn durch echtes Entsperren der vorhandenen Vault-Identität mit dem gesicherten Wert. Der Erfolg belegt, dass sich die Bereiche mit derselben Identität entschlüsseln lassen. Dabei wird der Wiederherstellungsschlüssel nicht rotiert und keine nicht eingegebene Druckkopie geprüft.",
+    "changed": true,
+    "why": "Ergänzt den fehlenden Artikel und formuliert den Testzweck natürlicher, ohne eine zusätzliche Schlüsselprüfung zu behaupten."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-verify-recovery-key-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/vault-verify-recovery-key-help-workflow-2026-10-14.webp\" alt=\"Mobil prüfen: Wiederherstellungsschlüssel verwenden → Mit Wiederherstellungsschlüssel entsperren.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Prüfen Sie die vorhandene Kontoidentität. Bewahren Sie dabei die ursprüngliche Offline-Aufzeichnung auf. <a href=\"/screenshots/vault-verify-recovery-key-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Lassen Sie den maßgeblichen Offline-Wiederherstellungsschlüssel gesichert. Erstellen Sie zur Eingabe eine vorläufige Arbeitskopie. Verschieben oder vernichten Sie nicht die einzige Kopie.\n- Prüfen Sie, ob das angemeldete Konto den Wiederherstellungsschlüssel erstellt hat. Ein richtiger Wert eines anderen dosya-Kontos besteht die Prüfung nicht.\n- Der erzeugte Wiederherstellungswert hat 32 zufällige Bytes und erscheint als 64 kleingeschriebene Hexadezimalzeichen. Mobil sind Leerzeichen, Zeilenumbrüche und Bindestriche zulässig.\n- Stellen Sie Netzverbindung her, damit die App das verschlüsselte Schlüsselpaket Ihres Kontos abrufen kann. Wiederherstellung sendet den Wiederherstellungsschlüssel nicht an dosya und ruft keinen Passphrase-OPRF-Endpunkt auf.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Tippen Sie bei offenem Vault auf **Sperren**. Dadurch werden die aktive Sitzung und der entschlüsselte Vault-Cache geleert, ohne Clouddaten oder gespeicherte Wiederherstellungsdaten zu ändern.\n2. Tippen Sie unter **Vault entsperren** auf **Wiederherstellungsschlüssel verwenden**.\n3. Fügen Sie die Arbeitskopie in **Wiederherstellungsschlüssel** ein. Vergleichen Sie die erste und letzte Gruppe mit dem Offline-Original.\n4. Tippen Sie auf **Mit Wiederherstellungsschlüssel entsperren**. Das Feld leert sich sofort beim Absenden, bei Erfolg wie bei einem Fehler.\n5. Prüfen Sie die erwarteten Einträge unter **Meine Bereiche** und **Für mich freigegeben**. Öffnen Sie einen bekannten Bereich und Ordner. So belegen Sie, dass die wiederhergestellte Identität vorhandene Freigaben nutzen kann.\n6. Sperren Sie Vault erneut. Entfernen Sie vorläufige Zwischenablage- oder Notizkopien. Behalten Sie das gesicherte Offline-Original.",
+    "changed": true,
+    "why": "Ergänzt Artikel und Parallelform bei der Beschreibung des Cache-Leerens und glättet kleinere Formulierungen; alle Schutzschritte und Oberflächenlabels bleiben erhalten."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\"><img src=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\" alt=\"dosya-Vault-Wiederherstellung mit Wiederherstellungsschlüssel-Feld und Entsperraktion.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Erfolgreiche Wiederherstellung lädt dieselbe Identität für diese Sitzung in den Arbeitsspeicher. <a href=\"/screenshots/vault-recovery-unlock-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Vault entsperrt. Bekannte Bereichsinhalte werden mit der vorhandenen Identität entschlüsselt. Die Prüfung ändert weder Passphrase, Wiederherstellungsdaten, öffentliches Schlüsselmaterial, Mitgliedschaft, Dateien noch Tarif. Bei späterem Passphraseverlust bleibt nur der Wiederherstellungsschlüssel.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Fehlerbehebung",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**„Mit dem Wiederherstellungsschlüssel ließ sich der Vault nicht entsperren.“** Prüfen Sie Konto und alle 64 Hexadezimalzeichen. Leerzeichen und Bindestriche entfallen automatisch. Fehlendes Halbbyte, Nicht-Hex-Zeichen, Wert eines anderen Kontos oder geänderte gespeicherte Wiederherstellungsdaten bestehen die kryptografische Prüfung nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**„Verschlüsselungsstatus nicht prüfbar.“** Der Abruf des Konto-Schlüsselpakets scheiterte vor der Prüfung. Stellen Sie die Verbindung her und tippen Sie auf **Erneut versuchen**. Wählen Sie bei unbekanntem Identitätsstatus keine Einrichtung.",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "**Entsperren gelingt, aber ein Bereich fehlt.** Wiederherstellung stellt die Kontoidentität her, keine widerrufene Mitgliedschaft. Laden Sie die Bereichsliste neu. Lassen Sie bei gemeinsamem Bereich ein aktuelles Mitglied den Zugriff prüfen.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "**„Wiederherstellungsschlüssel speichern“ ohne Sicherung geschlossen.** Die Einrichtung zeigt den erzeugten Wert einmal. Danach verwirft ihn der mobile Zustand. dosya kann ihn später weder offenlegen noch rekonstruieren. Bewahren Sie die Passphrase sicher auf. Sind beide Geheimnisse verloren, lassen sich Identität und Daten nicht wiederherstellen.",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "**Sie erwarten eine neue Passphrase durch Wiederherstellung.** Mobil wird nur eine Sitzung mit dem abgeleiteten Wiederherstellungsmaterial entsperrt. Die Identitätsverschlüsselung und die alte Passphrase werden nicht ersetzt.",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "- [Vault wiederherstellen](/files/vault-recovery)\n- [Vault-Entsperrfehler beheben](/troubleshooting/vault-unlock)\n",
+    "changed": false,
+    "why": ""
+  }
+}

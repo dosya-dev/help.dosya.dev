@@ -1,0 +1,55 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Comprendre le chiffrement au repos et en transit",
+    "summary": "Découvrez le chiffrement AES-256 au repos des fichiers ordinaires de dosya, la protection des données en transit et les cas où le chiffrement côté client de Vault répond à vos besoins.",
+    "verification": "Vérifié le 2026-10-15 à partir de la politique de confidentialité publiée, de ⟦A⟧, de ⟦B⟧, du code source actuel de l’API Vault et de la documentation des protocoles. Cette explication décrit l’architecture. Aucune clé de chiffrement de production ni donnée client n’a été consultée.",
+    "keyword0": "chiffrement du stockage cloud",
+    "keyword1": "chiffrement AES-256 au repos",
+    "keyword2": "stockage de fichiers chiffrés",
+    "keyword3": "importation de fichiers via TLS",
+    "keyword4": "sécurité de dosya",
+    "keyword5": "chiffrement côté client",
+    "alt9": "Schéma des périmètres de chiffrement comparant le transport HTTPS ou SSH, le stockage ordinaire chiffré et la protection côté client de Vault.",
+    "body0": "Les fichiers du stockage ordinaire de dosya sont chiffrés sur le service de stockage avec ⟦U⟧. Les connexions réseau protègent les données en transit : les services HTTPS exigent **TLS 1.2 ou supérieur** et les clients actuels pris en charge négocient **TLS 1.3**. Les sessions SFTP utilisent **SSH**, et non TLS.",
+    "body2": "Le chiffrement au repos et le chiffrement côté client répondent à des besoins différents. Les fichiers ordinaires arrivent chez dosya par une connexion chiffrée, puis sont protégés par le chiffrement du stockage côté serveur. **Vault** ajoute le chiffrement côté client : l’appareil chiffre le contenu du Vault avant l’importation, et le service stocke du texte chiffré.",
+    "body4": "⟦E⟧⟦F⟧⟦G⟧⟦H⟧⟦I⟧⟦J⟧⟦K⟧⟦L⟧Choisissez le mode de stockage selon vos besoins : la protection du transport et du stockage côté serveur suffit-elle, ou faut-il d’abord chiffrer le fichier sur votre appareil ? ⟦M⟧Ouvrir la capture en taille réelle⟦N⟧.⟦O⟧⟦P⟧",
+    "body6": "## Étapes : choisissez la protection adaptée",
+    "body8": "1. Classez le fichier selon sa sensibilité, les besoins de collaboration et de récupération, et les règles de votre organisation.\n2. Utilisez le stockage ordinaire si vous avez besoin de l’interface Files habituelle, des aperçus, des intégrations, du partage et de la récupération du compte.\n3. Vérifiez que les points d’accès web et API utilisent ⟦C⟧. Pour un client SFTP, utilisez ⟦D⟧ via SSH.\n4. Utilisez **Vault** si le contenu doit être chiffré sur l’appareil avant de parvenir à dosya et si vous pouvez gérer un mot de passe du Vault et une clé de récupération distincts.\n5. Conservez la clé de récupération du Vault en dehors du navigateur utilisé pour vous connecter avant de placer du contenu irremplaçable dans un espace chiffré.\n6. Testez le mode choisi avec un fichier non sensible, téléchargez-le avec le client prévu et vérifiez le fichier obtenu avant d’adopter ce processus.",
+    "body10": "## Ce que protège chaque couche",
+    "body12": "Le **chiffrement en transit** protège la connexion entre un client et dosya. HTTPS utilise TLS, et SFTP utilise SSH. Cette couche réduit l’exposition sur le réseau, mais s’arrête au service qui reçoit la requête.",
+    "body14": "Le **chiffrement au repos** protège les fichiers ordinaires stockés en les chiffrant avec AES-256. Cette protection du stockage côté serveur n’est pas un chiffrement de bout en bout. Elle ne bloque pas les accès accordés via votre compte, votre rôle dans l’espace de travail, une intégration, une clé API ou un lien de partage.",
+    "body16": "Le **chiffrement côté client de Vault** protège le fichier avant son transfert. Le mot de passe du Vault ou la clé de récupération déverrouille l’identité de chiffrement locale. Perdre les deux peut rendre le contenu définitivement illisible. dosya ne peut pas réinitialiser ce mot de passe comme celui du compte.",
+    "body18": "## Limites pratiques de la protection",
+    "body20": "- Un lien de partage protégé par mot de passe contrôle l’accès des destinataires à un fichier ordinaire stocké. Il ne le convertit pas en texte chiffré par Vault.\n- Une clé API, une connexion WebDAV, une passerelle S3 ou une session SFTP n’accède qu’au contenu ordinaire autorisé par les restrictions du compte, du rôle, de l’espace de travail et de la clé. Ces accès excluent les fichiers Vault.\n- Le chiffrement ne protège pas une session déverrouillée si quelqu’un contrôle l’appareil. Verrouillez Vault, déconnectez-vous des appareils partagés, activez l’authentification à deux facteurs et révoquez les sessions inconnues.\n- Télécharger un fichier Vault crée une copie locale déchiffrée à l’emplacement choisi. Protégez ou supprimez cette copie de texte en clair selon votre politique de sécurité des appareils.",
+    "body22": "## Résultat attendu",
+    "body24": "Vous pouvez nommer la protection à chaque étape, expliquer qui peut déverrouiller le stockage choisi et choisir entre stockage ordinaire et Vault sans confondre chiffrement côté serveur et chiffrement côté client.",
+    "body26": "## Questions fréquentes",
+    "body28": "### Tous les fichiers importés sont-ils chiffrés ?",
+    "body30": "Les fichiers ordinaires sont chiffrés en transit et au repos. Vault ajoute un chiffrement côté client avant l’importation.",
+    "body32": "### AES-256 au repos équivaut-il au chiffrement de bout en bout ?",
+    "body34": "Non. AES-256 désigne le chiffrement au repos des fichiers ordinaires stockés. La protection de bout en bout dépend de l’endroit où les données sont chiffrées et de qui détient les clés. Vault est le processus de dosya conçu pour ce niveau de protection renforcé.",
+    "body36": "### Quel protocole protège le trafic SFTP ?",
+    "body38": "SFTP utilise SSH. La session n’utilise ni HTTPS ni TLS.",
+    "body40": "## Guides associés",
+    "body42": "- [Comprendre dosya Vault](⟦Q⟧)\n- [Créer et déverrouiller votre identité Vault](⟦R⟧)\n- [Connecter un client SFTP](⟦S⟧)\n- [Consulter les notifications de sécurité](⟦T⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "provenance": "La date et les éléments de vérification traduisent les informations du texte source. Ils ne constituent pas une nouvelle vérification effectuée pour cette traduction.",
+      "process": "Aucun outil n’étant disponible, les passes par sous-agents et l’exécution du vérificateur n’ont pas été réalisées."
+    },
+    "body0": {
+      "decimal": "Les points de TLS 1.2 et TLS 1.3 séparent les composantes des numéros de version du protocole. Ce ne sont pas des séparateurs décimaux : les remplacer par des virgules altérerait ces désignations techniques."
+    },
+    "body14": {
+      "term": "Le mot anglais end appartient ici à end-to-end encrypted, rendu par chiffrement de bout en bout selon le glossaire. Il ne désigne pas l’action de terminer une conversation d’assistance ; le terme terminer ne s’applique donc pas."
+    },
+    "body34": {
+      "term": "Le mot anglais end appartient ici à End-to-end protection, rendu par protection de bout en bout. Il ne désigne pas l’action de terminer une conversation d’assistance ; le terme terminer ne s’applique donc pas."
+    }
+  },
+  "generator": "codex4everyone/gpt-6.1-sol#medium",
+  "translationReviewedAt": "2026-10-28"
+}

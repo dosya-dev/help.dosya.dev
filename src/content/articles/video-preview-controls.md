@@ -2,14 +2,14 @@
 {
   "articleId": "hc-video-preview-controls",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Use video preview controls",
   "summary": "Play and seek a Dosya video preview, understand browser and mobile decoder differences, and recover from a stalled or unsupported format safely.",
   "category": "files",
   "articleSlug": "video-preview-controls",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified locally against apps/web/src/components/file-viewer.tsx, apps/web/src/lib/helpers.ts, apps/mobile/src/viewer/stages/VideoStage.tsx and apps/mobile/src/viewer/videoSupport.ts. Production streaming was not tested and no production action was performed.",
+  "verification": "Verified locally against apps/web/src/components/file-viewer.tsx, apps/web/src/lib/helpers.ts, apps/mobile/src/viewer/stages/VideoStage.tsx and apps/mobile/src/viewer/videoSupport.ts. Production streaming was not tested and no production action was performed. Narrow source check on 2026-10-23 against apps/web/src/components/file-viewer.tsx, apps/web/src/components/video/video-player.tsx, packages/video-player/src/controls.ts and packages/video-player/src/player.ts: current web video uses Dosya controls, ten-second jumps, playback speed and timeline comment markers rather than native browser chrome. The viewer header download still targets the current version; historical downloads use version-row links. Original full-article review date retained; no production media action.",
   "related": [
     "hc-media-preview",
     "hc-preview-files"
@@ -23,7 +23,7 @@
   ]
 }
 ---
-The web viewer passes the stored video to the browser's native player. Dosya recognizes MP4, MOV, AVI, MKV, WebM, WMV, and FLV by extension, but actual playback still depends on the browser, operating system, and codec inside the container.
+The web viewer plays the stored video with Dosya’s own playback controls, using the browser’s media-decoding support. Dosya recognizes MP4, MOV, AVI, MKV, WebM, WMV, and FLV by extension, but actual playback still depends on the browser, operating system, and codec inside the container.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/video-preview-controls-workflow-map-2026-10-14.webp" data-light-href="/screenshots/video-preview-controls-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/video-preview-controls-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/video-preview-controls-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/video-preview-controls-workflow-map-2026-10-14.webp" alt="Video preview workflow from opening a named file through seeking, checking duration, and downloading after a decoder failure." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Confirm that a real frame and duration load before relying on the timeline or time-based comments. <a class="workflow-map-full" href="/screenshots/video-preview-controls-workflow-map-2026-10-14.webp" data-light-href="/screenshots/video-preview-controls-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/video-preview-controls-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 
@@ -35,11 +35,11 @@ The web viewer passes the stored video to the browser's native player. Dosya rec
 
 ## Steps
 
-1. Open the video from **Files**. On web, the player attempts autoplay and exposes the controls supplied by the current browser.
+1. Open the video from **Files**. On web, Dosya’s player attempts autoplay and provides play/pause, a seek timeline, volume, playback speed, and full-screen controls. Ten-second backward and forward buttons let you revisit a short section.
 2. Select play or pause, drag the timeline to a known scene, and adjust volume or full-screen mode. Wait for duration metadata before treating the timeline as ready.
-3. If a comment marker appears below the web player, select it to seek to that timestamp and open the matching comment.
+3. If a comment marker appears on the web player’s timeline, select it to seek to that timestamp, pause, and open the matching comment.
 4. On mobile, wait for the first frame. Native playback reports **Still loading** after 15 seconds without a frame and offers retry or save actions.
-5. If playback fails, use **Download** on web or **Save to phone** on mobile, then open the original in a compatible player.
+5. If playback fails, use **Download** on web or **Save to phone** on mobile, then open the permitted local copy in a compatible player. The web viewer’s header Download targets the current version even when an older version is previewed; use the version-row download icon in the Files details panel for historical bytes.
 
 <figure class="help-screenshot"><a href="/screenshots/preview-supported-image-2026-10-12.webp"><img src="/screenshots/preview-supported-image-2026-10-12.webp" alt="Dosya file viewer shell whose header and inspector remain available around a media preview." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>The common viewer header supplies file identity and download recovery even when the embedded video decoder refuses the content. <a href="/screenshots/preview-supported-image-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
 

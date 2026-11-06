@@ -1,0 +1,51 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Fehlende Archivvorschau prüfen und Fehler beheben",
+    "summary": "Ordnen Sie den genauen Fehlerzustand in dosya den Format-, Listen- und Eintragsgrenzen zu. So prüfen Sie ungültige, zu große, nicht unterstützte oder geänderte Archive.",
+    "verification": "Lokal anhand von apps/web/src/components/archive-viewer/archive-viewer.tsx, apps/api/src/lib/container/refusals.ts, apps/api/src/pages/api/files/[id]/archive/index.ts und apps/api/src/pages/api/files/[id]/archive/entry.ts geprüft. Fehler im Produktivbetrieb wurden nicht nachgestellt.",
+    "keyword0": "Fehlerbehebung bei Archivvorschau",
+    "keyword1": "Archivwerkzeuge",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "alt7": "Archivvorschau prüfen: genauen Fehler notieren, Listen- von Eintragsfehlern trennen, kleine nachweislich intakte ZIP vergleichen und passende Abhilfe wählen.",
+    "body0": "Fehler können beim Lesen der Archivstruktur, beim Abrufen eines indizierten Eintrags oder bei dessen Browserdekodierung auftreten. Die sichtbare Meldung zeigt, welche Ebene Sie prüfen müssen.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14.webp\" alt=\"Archivvorschau prüfen: genauen Fehler notieren, Listen- von Eintragsfehlern trennen, kleine nachweislich intakte ZIP vergleichen und passende Abhilfe wählen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Archivvorschau prüfen: genauen Fehler notieren, Listen- von Eintragsfehlern trennen, kleine nachweislich intakte ZIP vergleichen und passende Abhilfe wählen. <a class=\"workflow-map-full\" href=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-preview-troubleshoot-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "### Bevor Sie beginnen",
+    "body6": "- Bewahren Sie das Originalarchiv auf. Erneutes Packen oder das Hochladen eines Ersatzes erzeugt andere Bytes und eventuell eine neue Dateiversion in dosya.\n- Testen Sie mit demselben Konto, Workspace und Ordnerpfad, damit übergeordnete Sperren und Sichtbarkeitsregeln vergleichbar bleiben.\n- Nutzen Sie als Kontrollfall eine kleine, sicher intakte ZIP-Datei mit einem Deflate-komprimierten Bild.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie den gespeicherten Container erneut. Notieren Sie die genaue Überschrift. **Keine gültige Datei: zip** oder **Keine gültige Datei: Datenträgerabbild** bedeutet, dass die Verarbeitung 422 ergab.\n2. Laden Sie bei **Archiv ist zu groß für die Inhaltsliste.** die ganze Datei herunter. 413 bedeutet, dass das Verzeichnisbudget von 16 MiB oder eine andere Listengrenze überschritten wurde. Dieselben Bytes erneut anzufragen, verkleinert sie nicht.\n3. Prüfen Sie bei **Archiv ließ sich nicht öffnen.** den Zugriff auf das Archiv und die übergeordneten Ordner. Erneuern Sie die Netzwerksitzung und versuchen Sie es einmal erneut. Als Ersatzdetail kann **Netzwerkfehler. Versuchen Sie es erneut.** erscheinen.\n4. Lädt der Baum, aber eine Zeile nicht, prüfen Sie deren Symbol. Verschlüsselte Einträge werden mit **Dieser Eintrag ist passwortgeschützt** abgelehnt. Andere Verfahren als Store und Deflate unterstützt die ZIP-Vorschau nicht.\n5. Öffnen Sie dasselbe sicher intakte Bildarchiv. Funktioniert es, liegt die Ursache beim Originalcontainer oder Eintrag. Gelingt auch das nicht, testen Sie einen anderen unterstützten Browser und prüfen Sie den Workspace-Zugriff.",
+    "body12": "### Abhilfe nach Fehlerart wählen",
+    "body14": "Wählen Sie bei einer gültigen, aber zu großen Ordnerstruktur **Datei herunterladen** und prüfen Sie die Datei lokal. Entpacken Sie verschlüsselte oder mit nicht unterstützten Verfahren komprimierte Inhalte mit einem vertrauenswürdigen lokalen Programm. Laden Sie bei Bedarf nur das geprüfte Ergebnis in die Cloud hoch. Ist ein Eintrag zu groß für seine Inline-Darstellung, nutzen Sie **Diese Datei herunterladen**, statt das Archiv zu ändern.",
+    "body16": "Archivindexe können bis zu 3.600 Sekunden im privaten Cache bleiben. Anfragen enthalten jedoch die gewählte Version. Schließen Sie nach dem Ersetzen einer Datei die Ansicht und öffnen Sie die gewünschte Version erneut. Der Baum einer Version beschreibt nicht automatisch eine andere.",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Der Archivfehler ist als Zugriffs- oder Netzfehler, fehlerhaftes Format, Strukturgrenze, Eintragsverschlüsselung oder -komprimierung oder Darstellungsgrenze eingeordnet. Die Diagnose allein überschreibt, löscht oder entpackt das gespeicherte Objekt nicht.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Archiv vor dem Entpacken prüfen](/files/archive-preview)\n- [Dateivorschau in dosya](/files/preview-files)\n\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Member bezeichnet einen Archiveintrag, kein Workspace-Mitglied."
+    },
+    "body0": {
+      "term": "Member bezeichnet den abgerufenen und dekodierten Archiveintrag."
+    },
+    "body2": {
+      "term": "Member bezeichnet einen Archiveintrag, kein Workspace-Mitglied."
+    },
+    "body6": {
+      "term": "Kontrollfall bezeichnet die kleine intakte ZIP-Kontrolldatei."
+    },
+    "body10": {
+      "term": "Member bezeichnet den Archiveintrag; laden … herunter ist die regulär getrennte Verbform."
+    },
+    "body14": {
+      "term": "Laden Sie … hoch ist die regulär getrennte Form von hochladen."
+    },
+    "body16": {
+      "term": "Ansicht ist das Anzeigemodul, keine Workspace-Rolle Betrachter.",
+      "decimal": "3.600 ist deutsche Tausendergliederung."
+    }
+  }
+}

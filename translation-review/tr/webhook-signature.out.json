@@ -1,0 +1,48 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "dosya.dev web kancası imzalarını doğrulayın",
+    "summary": "X-Dosya-Signature zamanını ve HMAC değerini dokunulmamış istek gövdesiyle doğrulayın. Tekrarlı istekleri reddedip açığa çıkan anahtarları güvenle yenileyin.",
+    "verification": "2026-10-14 kaynak incelemesi. Üstbilgi biçimi, HMAC girdisi, SHA-256 çıktısı, tek seferlik anahtar gösterimi, ham istek teslimatı ve yenileme {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006} ile doğrulandı. Yalnızca yerel kaynak kanıtı; üretim isteği yapılmadı.",
+    "keyword0": "X-Dosya-Signature doğrulama",
+    "keyword1": "web kancası imza doğrulama",
+    "keyword2": "web kancası HMAC SHA-256",
+    "keyword3": "web kancası imzalama anahtarı",
+    "keyword4": "web kancası tekrar koruması",
+    "alt8": "Gövdeyi koruma, zamanı kontrol etme, HMAC-SHA256 hesaplama ve ancak sonra olayı ayrıştırma üzerinden dosya.dev imza doğrulama sırası.",
+    "alt9": "Özel web kancası için gösterilen imzalama anahtarından ayrı dosya.dev Zapier kurulum sayfası.",
+    "body0": "JSON ayrıştırmadan veya işe başlamadan her web kancasını doğrulayın. dosya.dev tam istek gövdesini uç noktanın {keep00009} anahtarıyla imzalayıp sonucu {keep00010} içinde gönderir. Geçerli imza o anahtara sahip olunduğunu kanıtlar. Sonraki işin gerektirebileceği yetkilendirme kontrolünün yerine geçmez.",
+    "body2": "## İmza sözleşmesi",
+    "body4": "Üstbilginin tam biçimi:\n{keep00007}",
+    "body6": "{keep00011} hesaplayıp 32 baytlık özeti sabit zamanlı işlemle {keep00012} ile karşılaştırın. {keep00013}, dokunulmamış HTTP varlık baytlarıdır. JSON ayrıştırıp yeniden serileştirmek, boşluk değiştirmek, Unicode normalleştirmek veya satır sonu dönüştürmek farklı özet üretir.",
+    "body8": "Tekrar koruması için {keep00014} kullanın. dosya.dev API başvurusu alıcı saatinden **300 saniyeden** fazla uzak imzayı reddetmeyi önerir. Alıcı saatlerini eşit tutun, olayı kuyruğa almadan zamanı değerlendirin. Beş dakikalık kontrolü alıcınız yapar; dosya.dev uygulamanızın uygulayıp uygulamadığını bilmez.",
+    "body12": "## Adımlar",
+    "body14": "Yolu asıl gövdeyi içeren {keep00015} sunacak şekilde ayarlayın. Çatıların JSON ara katmanı gövdeyi tüketir veya dönüştürür. Bu yüzden genel JSON ayrıştırıcıdan önce bu yola ham gövde işleme uygulayın.\n{keep00008}",
+    "body16": "{keep00016} verin. {keep00017} olarak önceden ayrıştırılmış nesne kullanmayın. İşlev {keep00018} döndürünce JSON ayrıştırın. Beklenen üst düzey {keep00019}, {keep00020}, {keep00021}, {keep00022}, {keep00023} alanları zorunlu olsun. Olay kimliğini benzersiz tekrar önleme deposuna yazın. Kalıcı kabulden sonra 2xx döndürün. dosya.dev 2xx dışını ve zaman aşımını yeniden dener; doğrulamayı doğru yapan alıcı da aynı olayı tekrar görebilir.",
+    "body18": "## Geçerli ve geçersiz yolları deneyin",
+    "body20": "1. Kontrollü uç noktada [Entegrasyonlar → Web kancaları]({keep00047}) açıp {keep00051} seçeneğini seçin.\n2. Alıcının imzalı isteği kabul edip {keep00024}, {keep00025}, olay türü ve zamanı kaydettiğini doğrulayın. İmza/anahtarı kaydetmeyin.\n3. Yerel testte üstbilgiyi koruyup alınan gövdenin tek baytını değiştirin. JSON işlemeden doğrulama reddetmelidir.\n4. Farklı anahtarı, eksik üstbilgiyi, bozuk onaltılık değeri ve izin verilen zaman penceresinin 301 saniye dışındaki bir zaman damgasını deneyin. Bunların hiçbiri işi kuyruğa almamalıdır.\n5. Geçerli olayı yeniden teslim edin. Benzersiz olay kimliği kısıtının ikinci iş etkisini önlediğini doğrulayın.",
+    "body22": "dosya.dev içindeki {keep00052} rozeti uç noktanın 2xx döndüğünü belirtir. Alıcının imzayı kontrol ettiğini kanıtlamaz. Belirleyici kanıt olarak alıcı tarafında geçerli/geçersiz durum testini tutun.",
+    "body24": "## İmza uyuşmazlığının nedenini bulun",
+    "body26": "| Belirti | Düzeltme |\n| --- | --- |\n| Dağıtımdan sonra her teslimat hatalı | Yol JSON/form ara katmanından önce baytları almalı ve tam bu uç noktanın anahtarını kullanmalıdır. |\n| Yalnızca ASCII dışı veya biçimli yükler hatalı | HMAC girdisinden metin çözme ve yeniden serileştirmeyi kaldırın; alınan baytların özetini hesaplayın. |\n| Geçerli trafik eski sayılıyor | Alıcı saatini eşitleyin. Milisaniye yerine Unix saniyesi karşılaştırın. |\n| Yakalanmış eski istekler hâlâ geçiyor | 300 saniyelik pencereyi ve kalıcı olay kimliği kaydını ekleyin. |\n| {keep00053} sonrası hatalar başladı | Yeni gösterilen anahtarı kurun. Önceki anahtar yeni teslimatlarda hemen geçersiz olur. |",
+    "body28": "Anahtar {keep00054} içinde yalnızca oluşturma veya yenilemede görünür. Kaybedilirse {keep00055} gerekir. Eski değer birlikte kullanım süresi olmadan geçersiz olur. Yenileme uç noktası kişi başına saatte 10 çağrı kabul eder, yeni değeri bir kez döndürür. Anahtar kaynak kontrolü, günlük, görüntü veya sohbete girdiyse yalnızca açık kopyayı silmek yerine yenileyin.",
+    "body32": "## Beklenen sonuç",
+    "body34": "Kayıtlı uç nokta anahtarıyla imzalı, güncel ve dokunulmamış istek kabul edilir. Eksik, bozuk, eski, değiştirilmiş veya yanlış imzalı istek durumu değiştirmeden reddedilir. Tekrarlanan geçerli olay iş etkisini yinelemeden onaylanır.",
+    "body36": "## İlgili rehberler",
+    "body38": "- [Uç noktayı oluşturup deneyin]({keep00048})\n- [Teslimat durumu ve denemeleri inceleyin]({keep00049})\n- [İmzalama anahtarını yenileyin]({keep00050})\n",
+    "body10": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Önce baytları alın, eski zaman damgalarını reddedin, sabit uzunluktaki özetleri karşılaştırın. Yalnızca özgünlük doğrulandıktan sonra JSON ayrıştırın. {keep00034}Tam boy ekran görüntüsünü aç{keep00035}.{keep00036}{keep00037}",
+    "body30": "{keep00038}{keep00039}{keep00040}{keep00041}{keep00042}Özel uç noktanın anahtarı {keep00056} üzerinden gösterilir. Zapier API anahtarı farklı erişim bilgisidir; HMAC doğrulamasında kullanılmamalıdır. {keep00043}Tam boy ekran görüntüsünü aç{keep00044}.{keep00045}{keep00046}"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "The caption describes the already identified webhook verification sequence; no separate transport is implied."
+    },
+    "body0": {
+      "term": "Yerine geçmez denies substituting for authorization checks; not a Replace control."
+    },
+    "body20": {
+      "term": "Kaydeder/logging is the recording action; duplicate is a second downstream business effect, not duplicate files."
+    }
+  },
+  "generator": "native-agent"
+}

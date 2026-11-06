@@ -1,0 +1,150 @@
+{
+  "title": {
+    "text": "Resolva problemas de autenticação e transferência na CLI do dosya",
+    "changed": false
+  },
+  "summary": {
+    "text": "Use códigos de saída e registros da CLI para identificar erros de instalação, base da API, credenciais, espaço de trabalho, permissão, tempo limite, cota e envio.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Código-fonte revisado em 2026-10-14 com base em apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/client.ts; apps/cli/src/errors.ts; apps/cli/src/output.ts; apps/cli/src/runtime.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/whoami.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/ls.ts; apps/cli/src/commands/upload.ts; apps/cli/src/multipart.ts. Os comandos não foram executados com credenciais de produção.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "erro de autenticação na CLI do dosya",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "códigos de saída da CLI do dosya",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "erro de envio na CLI",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "configuração de DOSYA_API_BASE",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Diagnóstico da CLI: conferir executável e origem da API, executar whoami, listar espaços de trabalho, selecionar o espaço explicitamente e tentar uma transferência.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Lista de chaves de API do dosya para identificar pelo nome a credencial dedicada à CLI antes de revisar, substituir ou revogar.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Execute um comando só de leitura antes de repetir uma transferência. A CLI do dosya distingue erros de uso, autenticação, rede, permissão e manutenção por códigos de saída. Guarde a mensagem e `$?`/`%ERRORLEVEL%`, em vez de criar uma chave a cada recusa.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-workflow-map-2026-10-14.webp\" alt=\"Diagnóstico da CLI: conferir executável e origem da API, executar whoami, listar espaços de trabalho, selecionar o espaço explicitamente e tentar uma transferência.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Um `whoami` bem-sucedido comprova a credencial e a origem da API. Listar os espaços de trabalho distingue o contexto de uma política específica da transferência. <a class=\"workflow-map-full\" href=\"/screenshots/cli-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body6": {
+    "text": "Execute nesta ordem:",
+    "changed": false
+  },
+  "body10": {
+    "text": "Se `--version` falhar, o executável está ausente, bloqueado ou fora de `PATH`. Se `--help` funcionar, mas `whoami` falhar, o executável inicia e o problema é de configuração, rede ou autorização. `whoami` mostra nome, e-mail, ID da conta autenticada e número de espaços de trabalho. Confira a identidade antes de qualquer gravação.",
+    "changed": false
+  },
+  "body12": {
+    "text": "Use `--debug` para mostrar método da requisição, URL, tentativa e status HTTP em stderr. A chave de API não é mostrada intencionalmente, mas revise a saída antes de compartilhar: comandos, caminhos e mensagens do servidor podem revelar nomes privados. `--json` mantém resultados legíveis por máquina em stdout e o diagnóstico em stderr.",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Corrija credenciais e origem da API",
+    "changed": false
+  },
+  "body16": {
+    "text": "A precedência da credencial é `--key`, depois `DOSYA_API_KEY` e, por fim, a configuração salva. Uma variável de ambiente antiga pode substituir um login recém-salvo. Confira o ambiente e execute `dosya whoami` sem substituições indesejadas.",
+    "changed": false
+  },
+  "body18": {
+    "text": "A base normal da API é `https://api.dosya.dev`. `DOSYA_API_BASE` prevalece sobre a configuração salva e o padrão. Se apontar para o site de divulgação ou outro endpoint HTML, a mensagem 4xx inclui **the API returned a non-JSON response - check DOSYA_API_BASE** e a origem configurada.",
+    "changed": false
+  },
+  "body20": {
+    "text": "Use `dosya auth login` para informar a chave sem exibi-la no terminal ou passe-a por pipe com `dosya auth login --key -`. Informar a chave literal em `--key <key>` a expõe no histórico do shell e na lista de processos. As chaves devem começar com `dos_`. Crie-as em `https://app.dosya.dev/profile/api`.",
+    "changed": false
+  },
+  "body22": {
+    "text": "| Mensagem / saída | Significado | Ação correta |\n| --- | --- | --- |\n| **Not authenticated. Run: dosya auth login** / saída 3 | Nenhuma chave disponível por opção, ambiente ou configuração salva | Autentique ou defina `DOSYA_API_KEY` para esse processo. |\n| **Authentication failed. Run 'dosya auth login' to re-authenticate.** / saída 3 | O servidor retornou 401: chave inválida, vencida ou revogada | Substitua a credencial e teste `whoami`. |\n| Mensagem de permissão do servidor / saída 5 | O servidor retornou 403: a credencial é válida, mas uma restrição de escopo, protocolo, IP/horário, participação ou função impediu a operação | Corrija a restrição indicada. Autenticar com a mesma autoridade repetirá o erro. |\n| **Cannot reach … Check your internet connection.** / saída 4 | Erro de DNS, conectividade ou transporte | Confira a rede e a base da API. Repita uma requisição só de leitura. |\n| **Request timed out after …s.** / saída 4 | A requisição excedeu o tempo limite | Confira serviço e rede. Aumente `--timeout <seconds>` só se a operação precisar de mais tempo. |\n| **The dosya CLI is paused for maintenance.** / saída 75 | Um controle administrativo da plataforma desativou requisições da CLI | Nada foi enviado ou alterado. Acompanhe `https://status.dosya.dev` e tente depois. |",
+    "changed": true,
+    "why": "Explicita que a recusa decorre de uma restrição, mantendo os diagnósticos literais."
+  },
+  "body24": {
+    "text": "`dosya config path` mostra o caminho da configuração salva. No macOS/Linux, costuma ficar em `~/.dosya/config.json` ou `$XDG_CONFIG_HOME/dosya/config.json`, com modo 0600. Se a CLI avisar que outros usuários podem ler o arquivo, aplique o comando `chmod 600` mostrado e substitua uma chave que possa ter sido exposta.",
+    "changed": false
+  },
+  "body26": {
+    "text": "## Corrija o contexto do espaço de trabalho",
+    "changed": false
+  },
+  "body28": {
+    "text": "Execute `dosya workspace list` e copie o ID do espaço de trabalho desejado. `dosya workspace use <id>` salva um padrão sem consultar o servidor para validar o ID. Confirme com:",
+    "changed": false
+  },
+  "body32": {
+    "text": "No diagnóstico, prefira `--workspace` explícito a um padrão antigo. **Workspace ID required** encerra com código 2 sem fazer requisição. Um 403 após selecionar um espaço de trabalho real indica um problema de participação/função ou de alcance da chave. Um 404 pode indicar que recurso/caminho não existe mais ou não está visível.",
+    "changed": true,
+    "why": "Completa a referência ao problema indicado pelo status 403."
+  },
+  "body34": {
+    "text": "## Identifique erros de envio",
+    "changed": false
+  },
+  "body36": {
+    "text": "Antes de repetir, compare nome/tamanho do arquivo local e destino com regras de envio do espaço de trabalho e armazenamento disponível. Quando o endpoint está disponível, a CLI confere extensões permitidas/bloqueadas, tamanho máximo e espaço restante. A decisão do servidor prevalece.",
+    "changed": false
+  },
+  "body38": {
+    "text": "`dosya upload` usa três arquivos simultâneos por padrão, aceita `--parallel` até 16 e respeita o limite ativo de envios simultâneos do espaço de trabalho. Sem vaga, aguarda 0,5, 1,5, 3, 5 e 8 segundos antes de retornar a recusa do servidor. Outros dispositivos e sessões pendentes dividem essa capacidade.",
+    "changed": false
+  },
+  "body40": {
+    "text": "Em envios pequenos por fluxo, erros de transporte/5xx levam a três novas tentativas, após 1, 3 e 8 segundos, com o fluxo recriado a cada vez. Acima do limiar de envio em várias partes, um arquivo auxiliar `.dosya-upload` permite retomar partes enviadas ao repetir a mesma origem. Mantenha-o ao lado do arquivo inalterado até concluir. Mudar o tamanho da origem ou a origem da API invalida a sessão salva.",
+    "changed": true,
+    "why": "Esclarece que são feitas novas tentativas após os erros, preservando os intervalos e a recriação do fluxo."
+  },
+  "body42": {
+    "text": "Requisições de metadados têm tempo limite padrão de 30 segundos. Envios/downloads usam padrões maiores conforme a operação, como 10 minutos para enviar um arquivo inteiro, salvo substituição global explícita por `--timeout`. Um 4xx é recusa por política/entrada. Repetir os mesmos bytes não a corrige.",
+    "changed": false
+  },
+  "body44": {
+    "text": "O cliente HTTP repete GET, HEAD e PUT após erros elegíveis de transporte/5xx, com esperas de 1, 3 e 8 segundos. Não repete POST indiscriminadamente, pois pode criar duplicatas, nem DELETE, pois repetir a exclusão pode torná-la permanente. Após erro de gravação com resultado incerto, confira o dosya antes de repetir o comando.",
+    "changed": false
+  },
+  "body46": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body48": {
+    "text": "1. Confirme que `dosya whoami` informa a conta desejada.\n2. Liste o destino com o ID explícito do espaço de trabalho.\n3. Tente enviar um arquivo inofensivo com nome único e o menor número viável de envios simultâneos.\n4. Abra **Arquivos** no dosya e confira o nome, o tamanho e a pasta. Baixe e compare a amostra quando a integridade for importante.",
+    "changed": true,
+    "why": "Usa uma expressão mais natural para a simultaneidade e inclui os artigos nas verificações."
+  },
+  "body50": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-listed-2026-10-10.webp\"><img src=\"/screenshots/api-key-listed-2026-10-10.webp\" alt=\"Lista de chaves de API do dosya para identificar pelo nome a credencial dedicada à CLI antes de revisar, substituir ou revogar.\" width=\"1160\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Nomeie chaves da CLI por máquina ou automação para substituir uma credencial com problema sem revogar clientes não relacionados. <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body52": {
+    "text": "Se o mesmo comando mínimo falhar, envie ao suporte privado: versão da CLI, sistema operacional, comando exato sem segredos, código de saída, horário aproximado/fuso, ID do espaço de trabalho, tamanho do arquivo e saída de diagnóstico/erro sem dados sensíveis. Nunca inclua chave completa, cópia do ambiente, arquivo de configuração ou bytes confidenciais.",
+    "changed": false
+  },
+  "body54": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body56": {
+    "text": "- [Instale a CLI](/developers/cli-install)\n- [Autentique a CLI](/developers/cli-authenticate)\n- [Selecione um espaço de trabalho](/developers/cli-workspace)\n",
+    "changed": false
+  }
+}

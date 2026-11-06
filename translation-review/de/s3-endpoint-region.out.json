@@ -1,0 +1,86 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Endpunkt und Region in einem S3-Client festlegen",
+    "summary": "Richten Sie einen S3-Client mit dem genauen dosya-Endpunkt, us-east-1 als Signaturregion, pfadbasierter Adressierung, Workspace-Bucket und einmaligen Zugangsdaten ein.",
+    "verification": "Am 2026-10-14 lokal für S3 anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003} mit der veröffentlichten Implementierung abgeglichen. Die Produktionsoberfläche wird weiterhin über {keep00004} und die zugehörigen API-Handler bereitgestellt. Beschrieben wird nur veröffentlichtes Verhalten.",
+    "keyword0": "S3 Endpunkt und Region",
+    "keyword1": "Protokoll-Clients einrichten",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: S3 in den API-Schlüssel-Einstellungen aktivieren und S3-Gateway zulassen. Zugriffsschlüssel-ID und einmalig sichtbaren geheimen Zugriffsschlüssel vor dem Schließen sichern. /s3, us-east-1 und pfadbasierte Adressierung einrichten. Ein erlaubtes Präfix auflisten, mit passendem API-Zugriff und passender Mitgliedsrolle.",
+    "body0": "Erstellen Sie S3-Zugangsdaten aus einem bestehenden dosya-API-Schlüssel. Übernehmen Sie die genauen Gateway-Werte aus dem veröffentlichten Dialog. Nach dem Schließen lässt sich der geheime S3-Zugriffsschlüssel nicht mehr abrufen.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Vier Schritte: S3 in den API-Schlüssel-Einstellungen aktivieren und S3-Gateway zulassen. Zugriffsschlüssel-ID und einmalig sichtbaren geheimen Zugriffsschlüssel vor dem Schließen sichern. /s3, us-east-1 und pfadbasierte Adressierung einrichten. Ein erlaubtes Präfix auflisten, mit passendem API-Zugriff und passender Mitgliedsrolle. {keep00016}Screenshot in voller Größe öffnen{keep00017}.{keep00018}{keep00019}",
+    "body4": "## Vor dem Start",
+    "body6": "Verwenden Sie unter {keep00034} einen API-Schlüssel ohne Protokollbeschränkung oder mit ausdrücklich erlaubtem {keep00022}. Bei Workspace-Bindung sind aktuelle Mitgliedschaft und eine Rolle mit S3-Zugriff nötig. Abgelaufene API-Schlüssel lassen sich nicht aktivieren.",
+    "body8": "Wählen Sie je nach Aufgabe {keep00035}, {keep00023} oder {keep00024}. Begrenzen Sie den Zugriff möglichst auf einen Workspace oder Ordner. Ein Ordneranker wird zum sichtbaren S3-Stammordner dieser Zugangsdaten.",
+    "body10": "## Schritte",
+    "body12": "1. Klappen Sie die gewünschte API-Schlüsselzeile auf und wählen Sie im S3-Abschnitt {keep00025}. Erstellen Sie bei Bedarf einen API-Schlüssel mit {keep00026} unter den Protokollbeschränkungen.\n2. Kopieren Sie in {keep00027} die Werte für {keep00028} und {keep00029} vor dem Schließen in ein geschütztes Clientprofil.\n3. Setzen Sie {keep00030} genau wie angezeigt auf {keep00005} und {keep00031} auf {keep00006}.\n4. Aktivieren Sie pfadbasierte Adressierung. Verwenden Sie die genaue Workspace-ID als Bucket-Namen.\n5. Listen Sie Buckets oder ein Präfix ohne Datenänderung auf, soweit API-Schlüssel und Rolle dies erlauben. Mit reinem Upload-Zugriff lassen sich bestehende Dateien nicht auflisten.\n6. Prüfen Sie den erwarteten Workspace und einen bekannten erlaubten Objektschlüssel im Ergebnis. Entfernen Sie Zugangsdaten danach aus Terminalverlauf und temporären Dateien.",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der Client erreicht dosya über AWS Signature V4 unter {keep00007}. Die Zugriffsschlüssel-ID bleibt in der API-Schlüsselzeile sichtbar. Beim erneuten Öffnen von {keep00032} sehen Sie, dass der geheime Zugriffsschlüssel nicht abrufbar ist. Ein Austausch erfordert einen neuen API-Schlüssel.",
+    "body18": "Fehlt {keep00033}, prüfen Sie Protokollbeschränkung und Gültigkeit. Der Server verweigert S3-Zugangsdaten bei ausgeschlossenem S3, abgelaufenem API-Schlüssel, verlorener Workspace-Mitgliedschaft oder einer Rolle ohne S3-Zugriff.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Mit WebDAV verbinden]({keep00020})\n- [Protokollzugriff beschränken]({keep00021})\n"
+  },
+  "terms": [
+    {
+      "en": "bucket",
+      "de": "Bucket",
+      "pos": "noun m",
+      "where": "S3 workspace container named by the literal workspace ID; distinct from a folder.",
+      "rejected": []
+    },
+    {
+      "en": "prefix",
+      "de": "Präfix",
+      "pos": "noun n",
+      "where": "S3 object-key prefix, relative to an optional folder anchor.",
+      "rejected": []
+    },
+    {
+      "en": "object key",
+      "de": "Objektschlüssel",
+      "pos": "noun m",
+      "where": "Full case-sensitive S3 object path, not an API credential or secret.",
+      "rejected": []
+    },
+    {
+      "en": "access key ID",
+      "de": "Zugriffsschlüssel-ID",
+      "pos": "noun f",
+      "where": "S3 credential identifier; catalog label profile.label.accessKeyId.",
+      "rejected": []
+    },
+    {
+      "en": "secret access key",
+      "de": "geheimer Zugriffsschlüssel",
+      "pos": "noun m",
+      "where": "One-time S3 signing secret; catalog field capitalizes Geheimer Zugriffsschlüssel.",
+      "rejected": []
+    },
+    {
+      "en": "signing region",
+      "de": "Signaturregion",
+      "pos": "noun f",
+      "where": "SigV4 credential-scope region used in signature derivation, distinct from physical storage region.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": " The German separable imperative richten … ein, Einrichtung or explicit setting values retains the same client setup action."
+    },
+    "verification": {
+      "term": " The original dated source-review provenance is retained without repeating the article title as a product label. The original dated source-review provenance is retained without repeating the article title as a product label."
+    },
+    "alt7": {
+      "term": " The same literal us-east-1 region is retained; no different storage or signing region is substituted. Sichern means retaining the same credential or response evidence, not a separate Speichern form control. This is a process diagram, not the geographic Karte view. The same exact /s3 endpoint is explicit as URL or address; no different service is introduced."
+    },
+    "body0": {
+      "term": " The German separable imperative richten … ein, Einrichtung or explicit setting values retains the same client setup action."
+    },
+    "body2": {
+      "term": " The same literal us-east-1 region is retained; no different storage or signing region is substituted. Sichern means retaining the same credential or response evidence, not a separate Speichern form control. This is a process diagram, not the geographic Karte view. The same exact /s3 endpoint is explicit as URL or address; no different service is introduced."
+    }
+  }
+}

@@ -2,16 +2,24 @@
 {
   "articleId": "hc-vault-verify-recovery-key",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Verify a Vault recovery key",
   "summary": "Test a Vault recovery key through the real mobile unlock path, identify the exact failure message, and preserve the only offline recovery copy.",
   "category": "files",
   "articleSlug": "vault-verify-recovery-key",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Reviewed locally against apps/mobile/src/vault/ui/RecoveryKeyCard.tsx, apps/mobile/src/vault/ui/UnlockCard.tsx, apps/mobile/src/vault/store.ts, apps/mobile/src/vault/engine.ts, packages/e2ee-client/src/session.ts, and packages/e2ee-core/src/keys.ts. Production behavior was not tested during this documentation update.",
-  "related": ["hc-vault-recovery", "hc-vault-unlock-troubleshooting"],
-  "keywords": ["vault verify recovery key", "Vault recovery and diagnostics", "Dosya help", "cloud storage"]
+  "verification": "Reviewed locally against apps/mobile/src/vault/ui/onboarding/RecoveryKeyStep.tsx, apps/mobile/src/vault/ui/UnlockCard.tsx, apps/mobile/src/vault/store.ts, apps/mobile/src/vault/engine.ts, packages/e2ee-client/src/session.ts, and packages/e2ee-core/src/keys.ts. Production behavior was not tested during this documentation update. Narrow source check on 2026-10-23: The removed RecoveryKeyCard reference was replaced with the current onboarding/RecoveryKeyStep.tsx. Confirmed UnlockCard.tsx owns the recovery toggle, field and submit, clears the value before every async attempt, and RecoveryKeyStep.tsx displays the one-time key and clears it on Finish setup. Existing task instructions remain unchanged. Original full-article review date retained; no production recovery test.",
+  "related": [
+    "hc-vault-recovery",
+    "hc-vault-unlock-troubleshooting"
+  ],
+  "keywords": [
+    "vault verify recovery key",
+    "Vault recovery and diagnostics",
+    "Dosya help",
+    "cloud storage"
+  ]
 }
 ---
 Dosya has no separate recovery-key checker. The supported verification is a real unlock of the existing Vault identity with the saved key. Success proves that the key can unwrap the same encrypted identity used by your Spaces; it does not rotate the key or validate a printed copy you did not enter.

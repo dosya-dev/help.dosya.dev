@@ -2,14 +2,14 @@
 {
   "articleId": "hc-rotate-protocol-key",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Rotate a protocol credential safely",
   "summary": "Duplicate a protocol key’s restrictions, test the replacement secret on its intended surface, migrate every client, and revoke the old key safely.",
   "category": "integrations",
   "articleSlug": "rotate-protocol-key",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed for “Rotate a protocol credential safely” against the released implementation on 2026-10-14: `apps/web/src/components/api-keys/api-keys-section.tsx`, `apps/web/src/components/api-keys/create-key-dialog.tsx`, `apps/web/src/lib/api-keys.ts`, `apps/api/src/pages/api/me/api-keys/[id].ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described.",
+  "verification": "Locally reviewed for “Rotate a protocol credential safely” against the released implementation on 2026-10-14: `apps/web/src/components/api-keys/api-keys-section.tsx`, `apps/web/src/components/api-keys/create-key-dialog.tsx`, `apps/web/src/lib/api-keys.ts`, `apps/api/src/pages/api/me/api-keys/[id].ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described. Narrow revocation-cache correction source-checked on 2026-10-22 against apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/kv-cache.ts and focused API-key/cache tests. The full-article lastReviewed date is unchanged; no production credential was used.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key-protocols"
@@ -45,7 +45,7 @@ Each API-key secret is shown once. S3 additionally creates a 21-character `DOSYA
 
 ## Expected result
 
-The replacement authenticates within the same intended boundaries, every client has moved, and the old API key is deleted. Dosya invalidates both its API-key cache and any linked S3 credential cache immediately; a later request with the retired credential is refused.
+The replacement authenticates within the same intended boundaries, every client has moved, and the old API key is deleted. Deleting the old key initiates invalidation of both its API-key cache and any linked S3 credential cache. Another worker isolate or edge cache can briefly retain authorization beyond the UI confirmation. The API-key cache TTL is five minutes. Send harmless requests with the retired credential until authentication is refused rather than treating the UI receipt as proof.
 
 If **Generate key** is refused, the account may have reached its cap: 20 keys generally and three under free-plan fair use. Revoke an unrelated stale key only after verifying it is unused.
 

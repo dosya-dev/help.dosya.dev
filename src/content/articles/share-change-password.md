@@ -1,5 +1,30 @@
 ---
-{"articleId":"hc-share-change-password","locale":"en","revision":3,"title":"Change a sharing-link password","summary":"Replace a protected link from the web app for immediate access cutoff, or understand the existing-recipient effect of an in-place API password rotation.","category":"sharing","articleSlug":"share-change-password","status":"published","lastReviewed":"2026-10-14","verification":"Local source-reviewed on 2026-10-14 against apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/web/src/components/share-modal.tsx, apps/api/src/pages/api/shares/[id].ts, apps/api/src/pages/api/shares/[id].unit.test.ts, apps/api/src/lib/share/apply-update.ts, apps/api/src/lib/share/update.ts, apps/api/src/lib/auth.ts, apps/api/src/lib/share/access.ts and apps/api/src/pages/api/share/[token]/unlock.ts. Verified that the current web UI creates and revokes links but exposes no in-place edit control, revocation is immediate and irreversible, API PATCH preserves the URL, password updates reset the failed-attempt throttle, unlock grants remain token-bound for 30 minutes, restricted-recipient verification is independent, and forced-password/full-lock policies prevent password removal. The existing creation-dialog capture was inspected and remains accurate.","related":["hc-password-link","hc-revoke-link","hc-share-preflight-private-window","hc-named-recipients"],"keywords":["change share link password","rotate file sharing password","replace password protected link","revoke old share URL","sharing link existing access","Dosya link password"]}
+{
+  "articleId": "hc-share-change-password",
+  "locale": "en",
+  "revision": 4,
+  "title": "Change a sharing-link password",
+  "summary": "Replace a protected link from the web app for immediate access cutoff, or understand the existing-recipient effect of an in-place API password rotation.",
+  "category": "sharing",
+  "articleSlug": "share-change-password",
+  "status": "published",
+  "lastReviewed": "2026-10-14",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/web/src/components/share-modal.tsx, apps/api/src/pages/api/shares/[id].ts, apps/api/src/pages/api/shares/[id].unit.test.ts, apps/api/src/lib/share/apply-update.ts, apps/api/src/lib/share/update.ts, apps/api/src/lib/auth.ts, apps/api/src/lib/share/access.ts and apps/api/src/pages/api/share/[token]/unlock.ts. Verified that the current web UI creates and revokes links but exposes no in-place edit control, revocation is immediate and irreversible, API PATCH preserves the URL, password updates reset the failed-attempt throttle, unlock grants remain token-bound for 30 minutes, restricted-recipient verification is independent, and forced-password/full-lock policies prevent password removal. The existing creation-dialog capture was inspected and remains accurate. Narrow source correction checked 2026-10-23 against apps/web/src/components/share-modal.tsx, apps/api/src/pages/api/files/share-bundle.ts, apps/api/src/lib/share/create.ts, apps/api/src/pages/api/share/[token]/download-all.ts and src/components/share/ShareShell.astro. Corrected current bundle creation fields and ZIP behavior; qualified generic download-policy instructions to avoid promising ignored bundle controls or universal image derivatives. Existing full-article review date and captures retain their original scope. No production sharing action was performed.",
+  "related": [
+    "hc-password-link",
+    "hc-revoke-link",
+    "hc-share-preflight-private-window",
+    "hc-named-recipients"
+  ],
+  "keywords": [
+    "change share link password",
+    "rotate file sharing password",
+    "replace password protected link",
+    "revoke old share URL",
+    "sharing link existing access",
+    "Dosya link password"
+  ]
+}
 ---
 The current Dosya web app does not expose an editor for an existing sharing-link password. For a web user, changing the password means revoking the old URL and creating a replacement link. This immediately ends service through the old token and gives you a clean recipient cutoff.
 
@@ -42,6 +67,8 @@ Revocation ends that token even for a browser that previously unlocked it. An ol
 6. Choose **Generate link** or **Send**.
 7. Open the new URL in a fresh private window. Confirm the old password returns **Incorrect password** and the new password unlocks the item.
 8. Send the new URL and password to the intended recipients, and update any message, document or automation that held the revoked address.
+
+For a bundle replacement, the current creation endpoint applies the password, expiry, recipients, title and message but ignores the dialog’s view-only, metadata-removal and download-limit fields. Set and verify any required view-only or download cap through the mobile link editor before delivering that bundle; do not assume the creation checkboxes applied those controls.
 
 <figure class="help-screenshot">
   <a href="/screenshots/share-password-2026-10-10.webp"><img src="/screenshots/share-password-2026-10-10.webp" alt="Dosya Share dialog with Advanced options open, a replacement password entered and Generate link ready." width="454" height="748" loading="lazy" decoding="async" /></a>

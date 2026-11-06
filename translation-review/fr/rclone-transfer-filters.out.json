@@ -1,0 +1,76 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Filtrez les fichiers d’un transfert rclone",
+    "summary": "Excluez des fichiers par des règles rclone, revoyez les chemins choisis, simulez la copie WebDAV dosya et vérifiez les octets sans suppression accidentelle par synchronisation.",
+    "verification": "Vérifié le 14/10/2026 à partir du code et des tests du dépôt local. Sources locales : {keep00000} ; {keep00001} ; {keep00002} ; {keep00003} ; {keep00004} ; {keep00005} ; {keep00006} ; {keep00007}. Références officielles : https://rclone.org/filtering/ ; https://rclone.org/webdav/ ; https://rclone.org/commands/rclone_copy/ ; https://rclone.org/commands/rclone_sync/ ; https://rclone.org/commands/rclone_check/ ; https://rclone.org/docs/ ; https://rclone.org/commands/rclone_obscure/. Commandes externes tirées des sources et vérifiées sur des jeux d’essai locaux temporaires lorsque cela est indiqué. Aucun identifiant de production utilisé ni aucune écriture distante effectuée. Les captures existantes conservent leur périmètre de vérification initial. Correction après relecture : l’ancienne illustration a été remplacée par un schéma du processus tiré des sources et conforme au guide actuel. Les deux thèmes 1200x675 ont été inspectés, sans texte coupé, sur page étroite et en taille réelle. Les schémas montrent les étapes des commandes, sans inventer d’interface.",
+    "keyword0": "rclone exclure fichiers du transfert",
+    "keyword1": "option rclone filter-from",
+    "keyword2": "règles d’inclusion et d’exclusion",
+    "keyword3": "importation WebDAV",
+    "alt7": "Schéma du processus : lister les chemins sélectionnés par transfer.rules, simuler et exécuter la même copie filtrée, puis comparer les octets choisis à destination.",
+    "body0": "Utilisez les filtres rclone pour exclure des sauvegardes, des dossiers temporaires ou des extensions indésirables d’un transfert. Listez d’abord les chemins choisis, puis simulez {keep00082} avec les mêmes règles. Un filtre limite une commande cliente, pas l’accès offert par un identifiant dosya volé.",
+    "body2": "{keep00067}{keep00068}{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}{keep00074}Schéma du processus : lister les chemins sélectionnés par transfer.rules, simuler et exécuter la même copie filtrée, puis comparer les octets choisis à destination. {keep00075}Ouvrir la capture en taille réelle{keep00076}.{keep00077}{keep00078}",
+    "body4": "## Avant de commencer",
+    "body6": "Les exemples importent le {keep00083} de {keep00014} dans un dossier {keep00015} existant, via une connexion rclone WebDAV nommée {keep00016}. Créez une arborescence source sans risque avec {keep00017}, {keep00018}, {keep00019} et {keep00020}. Choisissez une destination sans fichier important.",
+    "body8": "Pour une nouvelle connexion rclone, créez une clé dans {keep00084}. Choisissez {keep00085}, votre {keep00086}, puis autorisez **WebDAV** dans {keep00087}. Enregistrez la clé {keep00021} complète à sa génération. Copiez l’URL HTTPS de montage entière dans **Intégrations → WebDAV**. Exécutez {keep00022}, choisissez une connexion {keep00023} neuve, {keep00090} {keep00024}, cette URL, l’adresse e-mail du propriétaire pour {keep00091} et la clé API à l’invite masquée {keep00092}. Gardez la configuration privée : le masquage du mot de passe rclone est réversible.",
+    "body10": "Un montage normal liste six collections. Écrivez via {keep00025}, pas une vue intelligente comme {keep00026}. Une clé ancrée expose déjà les enfants du dossier choisi à la racine : remplacez {keep00027} ci-dessous par {keep00028}. Créez d’abord cette destination dans Fichiers ou avec {keep00029}. Les droits de la clé et votre rôle d’espace de travail doivent autoriser WebDAV et le transfert. Choisir Accès total n’élargit pas votre rôle.",
+    "body12": "## Étapes : excluez des fichiers et simulez le transfert",
+    "body14": "1. **Confirmez les deux chemins.** Le premier argument de copie est la source, le second reçoit les fichiers. Pour télécharger, inversez-les et choisissez une cible locale vide. Ces exemples n’utilisent jamais {keep00030}.\n2. **Listez les fichiers source choisis.** Plusieurs options {keep00031} omettent les fichiers {keep00032} partout et la sous-arborescence {keep00033} à la racine :\n{keep00008}",
+    "body16": "Attendez {keep00034} et {keep00035}, sans {keep00036} ni {keep00037}. Un {keep00038} initial ancre la règle à **la racine de l’argument source**. {keep00039} n’exclut pas {keep00040}. {keep00041} traverse les séparateurs de dossiers, tandis que {keep00042} reste dans un segment. Utilisez des barres obliques dans les motifs sur tout système. La correspondance respecte la casse, sauf ajout volontaire de {keep00043}.",
+    "body18": "3. **Simulez sans écrire.** Gardez exactement ces filtres :\n{keep00009}",
+    "body20": "Lisez les chemins prévus et les erreurs. Une simulation peut contacter et lister la destination, sans importer les fichiers prévus. Ses compteurs simulés ne prouvent pas l’arrivée d’octets. Si un nom inattendu est choisi, corrigez la règle et relancez le listage et la simulation.",
+    "body22": "4. **Exécutez la copie vérifiée.** Retirez seulement {keep00044}, sans changer les chemins ni les règles :\n{keep00010}",
+    "body24": "Mettez les motifs entre guillemets pour transmettre le joker à rclone. Les apostrophes conviennent à ces exemples dans les shells POSIX et PowerShell. Utilisez des guillemets doubles dans l’invite de commandes Windows. N’employez pas {keep00045} à la place d’un filtre.",
+    "body26": "## Incluez certains types ou ordonnez des règles mixtes",
+    "body28": "Pour les PDF seuls, utilisez uniquement la famille d’inclusion :\n{keep00011}",
+    "body30": "{keep00046} ajoute implicitement une règle finale excluant tout. Pour combiner les types autorisés et les exceptions, utilisez **seulement** la famille de filtres, sans mélanger {keep00047}, {keep00048} et {keep00049}. Créez {keep00050} hors de l’arborescence source avec ce contenu :\n{keep00012}",
+    "body32": "Les règles s’appliquent de haut en bas. La première correspondance l’emporte. {keep00051} seul ne rejette pas le reste : la règle finale explicite {keep00052} est donc essentielle. Les commentaires sur une ligne entière avec {keep00053} et {keep00054} sont acceptés. Un commentaire en fin de règle fait partie du motif. Gardez le même fichier pour tout le processus :\n{keep00013}",
+    "body34": "Pour l’exemple, ces règles sélectionnent {keep00055} et {keep00056}. {keep00057} lit les octets pour les comparer et consomme du quota de téléchargement. {keep00058} vérifie les fichiers source sélectionnés sans exiger l’absence d’autres fichiers à destination. Le code zéro, la liste de candidats attendue et un contrôle des octets réussi établissent le résultat de cette copie filtrée. Tout autre code demande une analyse.",
+    "body36": "## Résultat attendu et risques de suppression",
+    "body38": "Seuls les fichiers sélectionnés par les règles vérifiées sont copiés. Les fichiers locaux exclus restent sur l’ordinateur et {keep00088} ne supprime pas les objets uniquement à destination. Un fichier de même nom peut toutefois être remplacé si rclone juge un transfert nécessaire. dosya crée une nouvelle version, avec conservation limitée de l’historique, sans garantir une récupération permanente.",
+    "body40": "Avec {keep00089}, les fichiers de destination dans le périmètre choisi peuvent être supprimés pour correspondre à la source. Les chemins exclus sont normalement protégés de la suppression par synchronisation. {keep00059} retire cette protection et peut supprimer précisément les fichiers masqués par les filtres. {keep00060} ignore les filtres. N’utilisez aucun des deux pour nettoyer ce test plus vite. Une suppression distante place les fichiers admissibles dans la corbeille et révoque leurs liens de partage. Une suppression locale ne se récupère pas par la corbeille dosya.",
+    "body42": "## Dépannage",
+    "body44": "**Aucun élément choisi.** Vérifiez la barre initiale et la casse. Vérifiez aussi si vous avez ciblé seulement un dossier ({keep00061}) au lieu de ses fichiers ({keep00062}). {keep00063} affiche les règles appliquées. Ne changez pas le sens du transfert pendant le dépannage des motifs.",
+    "body46": "**Exception ignorée.** Placez l’exclusion avant l’inclusion plus large dans le fichier de filtres. Mélanger les familles ne conserve pas l’ordre visuel de la ligne de commande. Regroupez les règles dans un seul fichier utilisé avec {keep00064}.",
+    "body48": "**403, Locked ou quota dépassé.** Les filtres ne contournent ni les restrictions du rôle ou de la clé, ni les verrous, ni les extensions bloquées, ni les limites de capacité de stockage. Importer par WebDAV exige Content-Length et un dossier parent existant. Pour un 429, respectez Retry-After et réduisez la simultanéité. Plusieurs flux GET par plages peuvent exiger {keep00065} en plus de {keep00066} lors du téléchargement.",
+    "body50": "## Guides associés",
+    "body52": "- [Configurez une connexion rclone dosya]({keep00079})\n- [Comprenez les suppressions de copie et de synchronisation]({keep00080})\n- [Règles officielles de filtrage rclone]({keep00081})"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. download allowance désigne ici le quota de téléchargement, pas celui d’importation distante."
+    },
+    "alt7": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. download allowance désigne ici le quota de téléchargement, pas celui d’importation distante."
+    },
+    "body2": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. download allowance désigne ici le quota de téléchargement, pas celui d’importation distante."
+    },
+    "body20": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. download allowance désigne ici le quota de téléchargement, pas celui d’importation distante."
+    },
+    "body34": {
+      "term": "byte désigne les octets en prose, sans symbole d’unité. download allowance désigne ici le quota de téléchargement, pas celui d’importation distante."
+    },
+    "body16": {
+      "term": "match décrit une correspondance de motif ou de contenu, pas une occurrence de recherche. support décrit les commentaires acceptés par le parseur, pas l’assistance."
+    },
+    "body32": {
+      "term": "match décrit une correspondance de motif ou de contenu, pas une occurrence de recherche. support décrit les commentaires acceptés par le parseur, pas l’assistance."
+    },
+    "body38": {
+      "term": "match décrit une correspondance de motif ou de contenu, pas une occurrence de recherche. support décrit les commentaires acceptés par le parseur, pas l’assistance."
+    },
+    "body40": {
+      "term": "match décrit une correspondance de motif ou de contenu, pas une occurrence de recherche. support décrit les commentaires acceptés par le parseur, pas l’assistance."
+    },
+    "body44": {
+      "term": "match décrit une correspondance de motif ou de contenu, pas une occurrence de recherche. support décrit les commentaires acceptés par le parseur, pas l’assistance."
+    },
+    "body48": {
+      "term": "storage allowance désigne ici la capacité de stockage disponible, pas une réservation temporaire pour écritures en cours ni le quota mensuel d’importation distante."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Lancer une analyse des doublons exacts",
+    "summary": "Comprenez quand dosya peut analyser les fichiers en doublon exact, sa restriction au stockage D1, le plafond de 256 Mio, la progression, la visibilité et le sens d’un résultat vide.",
+    "verification": "Code source vérifié le 14/10/2026 dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007} et {keep00008}. Vérification de l’activation, limite de l’analyseur D1 pour data_home=do, cadence automatique de deux minutes, interrogation de page toutes les 15 secondes, limites de 100 candidats et 384 Mio par passage, 256 Mio par fichier, trois tentatives, accès et visibilité, plafond de groupes et libellés exacts de vide/erreur. Sources et tests locaux uniquement ; ni planification ni lectures d’objets en production testées.",
+    "keyword0": "lancement d’analyse des doublons",
+    "keyword1": "nettoyage des fichiers en doublon",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Carte en quatre étapes de l’analyse des doublons : activation par espace de travail, hachage planifié, compteur et groupes de contenu identique dans dosya.",
+    "alt8": "Doublons dosya : groupes de copies exactes, badges Le plus récent, dossiers, tailles par groupe et totaux d’octets récupérables.",
+    "body0": "dosya trouve les doublons exacts en arrière-plan. Ouvrir {keep00035} ne lance pas d’analyse à la demande ; la page web actuelle n’a pas de bouton {keep00048}. Le réglage doit être activé via l’API des paramètres de l’espace de travail, par une session dont le rôle dispose des autorisations {keep00036} et {keep00037}, ou par un opérateur. Aucun client livré ne propose ce réglage.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Après activation, dosya met les fichiers admissibles en file, calcule les empreintes par lots planifiés et actualise Doublons tant qu’il reste du travail. {keep00020}Ouvrir la capture en taille réelle{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Étapes",
+    "body6": "1. Confirmez l’activation de l’analyse des doublons avec l’administrateur, puis ouvrez {keep00038} dans l’espace de travail voulu. Votre rôle doit avoir l’autorisation {keep00039}, sinon l’API répond {keep00009}. La page ne montre pas sa réponse {keep00010} et peut afficher {keep00040} quand l’analyse est désactivée : un écran vide seul ne prouve pas l’activation.\n2. Faites confirmer l’emplacement du contenu par un opérateur ou l’assistance. L’analyseur planifié lit encore les fichiers directement dans D1. Quand {keep00011} vaut {keep00012}, activer le réglage réarme la file côté objet, mais l’analyseur D1 ne la consomme pas : le hachage automatique est actuellement indisponible pour ces fichiers.\n3. Cherchez la puce de progression, par exemple {keep00049}. Tant que le nombre en attente dépasse zéro, la page demande des résultats toutes les 15 secondes. Vous pouvez la quitter : l’analyseur suit son calendrier indépendamment pour un espace de travail en stockage D1.\n4. Laissez se vider une file planifiée fonctionnelle. Le cron de production est réglé toutes les deux minutes et demande au plus 100 candidats par passage. Un passage lit au plus 384 Mio de contenu admissible ; un grand nombre de fichiers en attente exige plusieurs cycles.\n5. Examinez les groupes à leur apparition. dosya compare d’abord les tailles, puis lit tous les octets uniquement pour les fichiers ayant un autre fichier de même taille. Des hachages identiques forment un groupe exact ; les noms, extensions et dossiers peuvent différer.\n6. Utilisez la commande de dossier par ligne pour examiner l’emplacement. Les fichiers sont triés par création décroissante ; la première copie porte {keep00041}.\n7. Lisez le total avant nettoyage. La réponse contient au plus les 100 groupes au plus grand total récupérable. S’il y en a davantage, la page affiche {keep00050} Les totaux de tête couvrent toujours tous les groupes.",
+    "body8": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Chaque résultat regroupe des fichiers identiques octet par octet et montre le dossier et l’ordre de création pour choisir la copie à garder. {keep00029}Ouvrir la capture en taille réelle{keep00030}.{keep00031}{keep00032}",
+    "body10": "Les fichiers de plus de 268 435 456 octets (256 Mio) sont marqués trop grands et ne sont pas hachés par cette version. Le hachage d’un fichier est tenté au plus trois fois en cas d’échec. {keep00042} signifie donc qu’aucun groupe exact n’est actuellement connu parmi les fichiers admissibles visibles ; cela ne prouve pas que les fichiers trop grands ou en échec répété diffèrent.",
+    "body12": "Pour un espace de travail {keep00013}, un compteur qui ne baisse pas concorde avec cette limite connue. Des hachages existants peuvent encore produire des groupes, mais davantage de cycles cron ne hacheront pas les lignes en file de l’objet ; contactez l’assistance tant que le produit n’a pas d’analyseur tenant compte des dépôts.",
+    "body14": "Les résultats respectent aussi le périmètre du lecteur. Un membre limité à un dossier ne voit que sa sous-arborescence. Les fichiers masqués sont retirés avant regroupement : une copie masquée n’apparaît pas et ne laisse pas un faux groupe d’un fichier. Les membres avec {keep00051} voient le contenu masqué selon la règle de visibilité privilégiée.",
+    "body16": "Si le chargement échoue, la page affiche {keep00043} avec {keep00044}. {keep00045} signifie qu’il reste du travail admissible. Une fois le compteur à zéro, l’état vide stabilisé affiche {keep00046} et {keep00047}",
+    "body18": "## Résultat attendu",
+    "body20": "Dans un espace de travail D1 avec analyse activée, les fichiers admissibles sont traités automatiquement, le compteur baisse au fil des passages et les groupes exacts apparaissent sans modifier le contenu. Un espace de travail {keep00014} n’obtiendra pas ce résultat avec l’analyseur actuel. Le hachage est en lecture seule ; la suppression exige de choisir séparément des copies et de confirmer leur mise à la corbeille.",
+    "body22": "## Guides associés",
+    "body24": "- [Examiner les doublons exacts]({keep00033})\n- [Restaurer des fichiers supprimés]({keep00034})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Byte total désigne un total d’octets, pas un libellé octet (o)."
+    },
+    "body8": {
+      "term": "Byte-for-byte matches est une égalité octet par octet, pas des occurrences de recherche."
+    }
+  }
+}

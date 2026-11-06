@@ -1,17 +1,24 @@
+import {translator} from '../lib/i18n';
+import {localeFromPath} from '../lib/locales';
+const locale=localeFromPath(location.pathname),t=translator(locale);
 const root=document.querySelector<HTMLElement>('#article-interactions');
 if(root) {
   const byId=<T extends HTMLElement>(id:string)=>root.querySelector<T>(`#${id}`)!;
   const api=root.dataset.api!,article=root.dataset.article!,revision=Number(root.dataset.revision);
-  const endpoint=`/api/help/articles/${article}`,base={locale:'en',revision};
+  const endpoint=`/api/help/articles/${article}`,base={locale,revision};
   let sequence=0,commentsPage=0,ballotReady:Promise<void>|undefined,questionKey=crypto.randomUUID();
   type Summary={yes:number;no:number;views:number;authenticated:boolean;myVote?:{choice:string;sequence:number};comments:Comment[];commentsPage:number;commentsPages:number;totalQuestions:number;myComments:{id:string;message:string;status:string;created_at:number}[]};
-  type Comment={id:string;message:string;author:string;isStaff:boolean;createdAt:number;parentId:string|null;revision:number};
+  type Comment={id:string;message:string;author:string;authorIsFallback?:boolean;isStaff:boolean;createdAt:number;parentId:string|null;revision:number};
   async function request<T=any>(path:string,body?:unknown):Promise<T> {
     const response=await fetch(`${api}${path}`,{credentials:'include',cache:'no-store',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});
     const result=await response.json().catch(()=>({error:'The help service could not respond. Try again.'}));
-    if(!response.ok)throw Error(result.error??'Could not save. Try again.');return result;
+    if(!response.ok){
+      const error=String(result.error??'Could not save. Try again.');
+      const length=error.match(/^Enter text between (\d+) and (\d+) characters\.$/);
+      throw Error(length?t('Enter text between {min} and {max} characters.',{min:length[1],max:length[2]}):t(error));
+    }return result;
   }
-  const message=(id:string,value:string,error=false)=>{const el=byId(id);el.textContent=value;el.classList.toggle('error',error);};
+  const message=(id:string,value:string,error=false)=>{const el=byId(id);el.textContent=t(value);el.classList.toggle('error',error);};
   // User text is never interpreted as HTML. Only http(s) URLs become links.
   function appendText(el:HTMLElement,value:string){let index=0;for(const m of value.matchAll(/https?:\/\/[^\s<>]+/g)){
       el.append(document.createTextNode(value.slice(index,m.index)));const link=document.createElement('a');
@@ -19,29 +26,29 @@ if(root) {
       index=m.index!+m[0].length;}el.append(document.createTextNode(value.slice(index)));}
   function render(data:Summary){
     sequence=Math.max(sequence,data.myVote?.sequence??0);
-    message('vote-result',data.yes+data.no?`${data.yes} of ${data.yes+data.no} voters found this helpful.`:'No votes yet.');
+    message('vote-result',data.yes+data.no?t('{yes} of {total} voters found this helpful.',{yes:data.yes,total:data.yes+data.no}):'No votes yet.');
     for(const c of ['yes','no'])byId(`vote-${c}`).setAttribute('aria-pressed',String(data.myVote?.choice===c));
     byId('feedback-form').hidden=!data.myVote;
-    message('view-result',`${data.views} opt-in view${data.views===1?'':'s'}. A view counts an opening, not reading or task completion.`);
+    message('view-result',t('{count} opt-in views. A view counts an opening, not reading or task completion.',{count:data.views}));
     const list=byId<HTMLUListElement>('comments');list.replaceChildren();
     for(const comment of data.comments){const li=document.createElement('li'),meta=document.createElement('div'),p=document.createElement('p');
       li.className=`comment${comment.parentId?' comment-reply':''}`;meta.className='comment-meta';
-      const author=document.createElement('span');author.textContent=comment.author; if(comment.isStaff)author.className='staff-label';
-      meta.append(author,document.createTextNode(` · ${new Date(comment.createdAt*1000).toLocaleDateString('en')}${comment.isStaff?' · Staff reply':''}${comment.revision!==revision?` · Earlier revision ${comment.revision}`:''}`));appendText(p,comment.message);li.append(meta,p);list.append(li);}
+      const author=document.createElement('span');author.textContent=comment.isStaff?t('Dosya team'):comment.authorIsFallback?t('Former member'):comment.author; if(comment.isStaff)author.className='staff-label';
+      meta.append(author,document.createTextNode(` · ${new Date(comment.createdAt*1000).toLocaleDateString(locale)}${comment.isStaff?' · '+t('Staff reply'):''}${comment.revision!==revision?' · '+t('Earlier revision {revision}',{revision:comment.revision}):''}`));appendText(p,comment.message);li.append(meta,p);list.append(li);}
     commentsPage=data.commentsPage;
-    message('comments-status',data.totalQuestions?`Showing ${Math.min(20,data.totalQuestions-commentsPage*20)} of ${data.totalQuestions} published questions${data.commentsPages>1?` · page ${commentsPage+1} of ${data.commentsPages}`:''}. Newest questions appear first.`:'No published questions yet.');
+    message('comments-status',data.totalQuestions?t('Showing {count} of {total} published questions. Newest questions appear first.',{count:Math.min(20,data.totalQuestions-commentsPage*20),total:data.totalQuestions})+(data.commentsPages>1?' · '+t('Page {page} of {pages}',{page:commentsPage+1,pages:data.commentsPages}):''):'No published questions yet.');
     byId('comments-pagination').hidden=data.commentsPages<2;
     byId<HTMLButtonElement>('comments-newer').disabled=commentsPage===0;
     byId<HTMLButtonElement>('comments-older').disabled=commentsPage+1>=data.commentsPages;
     byId('comment-sign-in').hidden=data.authenticated;byId('question-form').hidden=!data.authenticated;
     const mine=byId<HTMLUListElement>('my-comments');mine.replaceChildren();byId('my-questions').hidden=!data.myComments.length;
     for(const comment of data.myComments){const li=document.createElement('li'),p=document.createElement('p'),state=document.createElement('span'),remove=document.createElement('button');
-      li.className='comment';p.textContent=comment.message;state.className='comment-meta';state.textContent=`${comment.status==='pending'?'Pending review':comment.status==='approved'?'Published':'Not published'}`;
-      remove.type='button';remove.className='button secondary small';remove.textContent='Remove my question';
-      remove.addEventListener('click',async()=>{remove.disabled=true;try{await request(`/api/help/comments/${comment.id}/remove`,{});await load();}catch(e){message('question-status',String((e as Error).message),true);remove.disabled=false;}});
+      li.className='comment';p.textContent=comment.message;state.className='comment-meta';state.textContent=t(comment.status==='pending'?'Pending review':comment.status==='approved'?'Published':'Not published');
+      remove.type='button';remove.className='button secondary small';remove.textContent=t('Remove my question');
+      remove.addEventListener('click',async()=>{remove.disabled=true;try{await request(`/api/help/comments/${comment.id}/remove`,{locale});await load();}catch(e){message('question-status',String((e as Error).message),true);remove.disabled=false;}});
       li.append(state,p,remove);mine.append(li);}
   }
-  async function load(page=commentsPage){try{render(await request<Summary>(`${endpoint}?locale=en&revision=${revision}&commentsPage=${page}`));}catch(e){message('vote-status',(e as Error).message,true);message('comments-status','Questions are unavailable. Reload this page to try again.',true);}}
+  async function load(page=commentsPage){try{render(await request<Summary>(`${endpoint}?locale=${locale}&revision=${revision}&commentsPage=${page}`));}catch(e){message('vote-status',(e as Error).message,true);message('comments-status','Questions are unavailable. Reload this page to try again.',true);}}
   for(const [id,step] of [['comments-newer',-1],['comments-older',1]] as const)byId(id).addEventListener('click',()=>void load(commentsPage+step));
   byId('refresh-account').addEventListener('click',()=>void load());
   for(const choice of ['yes','no'])byId(`vote-${choice}`).addEventListener('click',async()=>{

@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Soluciona la falta de letras de audio",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Recupera Letras: comprueba tramas ID3 de MP3, posición en los primeros 256 KiB, codificación y falta de letras en MP4/M4A, sin editar archivos en dosya.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Verificado localmente con apps/web/src/components/audio/use-audio-tags.ts, apps/web/src/components/audio/use-lyrics.ts, packages/audio-player/src/tags/id3.ts, packages/audio-player/src/tags/mp4.ts y packages/audio-player/src/lyrics/lrc.ts. No se probaron etiquetas en producción.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "solucionar letras de audio ausentes",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Reproducción avanzada de audio",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Ayuda de dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "almacenamiento en la nube",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Diagnóstico de letras ausentes: examina una trama compatible de letras MP3, mantenla en los primeros 256 KiB, sube una copia de prueba aparte y vuelve a abrir Letras.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "El reproductor web solo muestra **Letras** si el analizador encuentra texto de letras no vacío. No puedes abrir Letras manualmente si no se ha leído una trama compatible.",
+    "changed": true,
+    "why": "Evita describir una pestaña como manual."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14.webp\" alt=\"Diagnóstico de letras ausentes: examina una trama compatible de letras MP3, mantenla en los primeros 256 KiB, sube una copia de prueba aparte y vuelve a abrir Letras.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Diagnóstico de letras ausentes: examina una trama compatible de letras MP3, mantenla en los primeros 256 KiB, sube una copia de prueba aparte y vuelve a abrir Letras. <a class=\"workflow-map-full\" href=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-lyrics-troubleshoot-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "### Antes de empezar",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Usa el reproductor del navegador para esta prueba. Las funciones pueden variar según el cliente.\n- dosya solo lee los primeros 256 KiB del archivo de audio para obtener etiquetas.\n- Las letras se extraen de tramas ID3 de MP3. El analizador actual de MP4/M4A no devuelve letras y el reproductor no busca archivos `.lrc` vecinos.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Pasos",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Abre el MP3 afectado en dosya y comprueba si aparece **Letras** junto a **A continuación** y otras secciones.\n2. Examina una copia local con un editor de etiquetas de confianza. Busca ID3 `USLT`/`ULT`, o un campo `TXXX`/`TXX` descrito como `USLT`, `LYRICS` o `UNSYNCEDLYRICS`.\n3. Confirma que la trama y su texto quepan en las etiquetas accesibles en los primeros 262.144 bytes. Una carátula grande al principio puede desplazar las tramas posteriores fuera del intervalo de dosya.\n4. Guarda una copia pequeña de prueba con texto UTF y una trama de letras compatible. Súbela con un nombre claramente distinto antes de sustituir una versión existente.\n5. Vuelve a abrir el archivo de prueba. Si aparece **Letras**, reetiqueta el original localmente y sube los bytes corregidos solo después de conservar el original que necesites.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "### Cómo se interpreta el texto con tiempos",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Las líneas que empiezan por `[mm:ss]`, `[mm:ss.xx]` o `[mm:ss:xx]` pueden generar marcas de tiempo; se aceptan de uno a tres dígitos para minutos y exactamente dos para segundos. Si se interpreta alguna marca, dosya devuelve solo las marcas válidas: omite texto sin tiempos, tiempos mal formados y cabeceras de metadatos. Si no se interpreta ninguna, cada línea original no vacía se muestra como texto sin tiempos, incluidas las que parecen cabeceras.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "dosya no tiene un editor de etiquetas de audio integrado. Volver a subir un archivo o una versión corregidos cambia el contenido en la nube y puede afectar a destinatarios de enlaces; eliminar después el original es otra acción.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Una trama ID3 de letras compatible y accesible habilita **Letras** en el navegador. El texto ausente o no compatible mantiene oculta la sección, aunque el audio y el título alternativo basado en el nombre pueden funcionar.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [Muestra letras sincronizadas](/files/audio-lyrics)\n- [Revisa la carátula y los metadatos de audio](/files/audio-artwork-metadata)\n",
+    "changed": false,
+    "why": ""
+  }
+}

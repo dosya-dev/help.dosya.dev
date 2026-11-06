@@ -1,0 +1,60 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Klasörü parolayla kilitleyin",
+    "summary": "En az sekiz karakterlik klasör parolası koyun. Devralınan engelleri anlayın; gizli bilgiyi paylaşmadan bir saatlik kişisel açmayı test edin.",
+    "verification": "2026-10-14 tarihinde apps/web/src/components/lock-modal.tsx, apps/web/src/lib/lock-mode.ts, apps/web/src/pages/files.tsx, apps/web/src/components/folder-locked-panel.tsx, apps/api/src/pages/api/folders/[id]/lock.ts, apps/api/src/pages/api/folders/[id]/unlock.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/unlock-throttle.ts, apps/api/src/lib/repo/repo-d1/folders.ts, apps/api/src/lib/download-guard.ts, apps/api/src/lib/folder-lock-gate.unit.test.ts ve apps/api/src/lib/folder-lock-write-gate.unit.test.ts ile kaynak incelendi. Etiketler, kırpılmış sekiz karakter alt sınırı, lock_files izni, işlem örneğine özel istek sınırı ve sunucuda kayıtlı deneme engeli, devralınan tam kilit, bir saatlik belirteç ve paylaşım/senkronizasyon etkisi doğrulandı. Yalnızca yerel kaynak/odaklı test; üretim klasörü kilitlenmedi.",
+    "keyword0": "klasör kilitleme",
+    "keyword1": "dosya ve klasör koruması",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama",
+    "keyword4": "dosya yönetimi",
+    "alt8": "Kilitle menüsü, Parola modu, sekiz karakter alt sınırı ve bir saatlik üye erişimiyle dosya.dev klasör parolası akışı.",
+    "alt9": "Kilitsiz, Salt görüntüleme, Parola ve parola girişiyle dosya.dev Klasör kilidi iletişim kutusu.",
+    "body0": "Klasör parolası, o klasörün kilidini açmamış üyelerden klasörü ve alt öğelerini korur. Çalışma alanı üyeliği, rol, klasör kısıtı ve gizlemeyle birlikte çalışır. Parolayı bilmek üyelik veya eksik rol izni vermez.",
+    "body4": "## Adımlar",
+    "body6": "1. **Dosyalar** bölümünde hedefe sağ tıklayıp **Kilitle** seçeneğini seçin. Menü yalnızca liste rolün kilitleme iznini bildiriyorsa görünür. API **Dosya ve klasörleri kilitle** izni ister; yoksa `You don't have permission to lock folders` döndürür.\n2. **Klasör kilidi** içinde klasör adını, dosya sayısını ve bilinen toplam boyutu kontrol edin. Kilit varsa **Şu anda parolayla kilitli** veya koyan üye/göreli zaman görünebilir.\n3. **Parola** seçeneğini seçin. Açıklama yalnızca parolayla açılacağını, kilitliyken eklenemeyeceğini, içeriğe paylaşımın duracağını ve açmanın bir saat süreceğini söyler.\n4. Baş/son boşluklar kırpılınca en az sekiz karakterli parola girin. İç boşluklar sayılır. İstemci **En az 8 karakter kullanın.**, kısa değerde sunucu `Password must be at least 8 characters` der.\n5. Onaylı parola yöneticisine kaydedip **Parolayla kilitle** düğmesine basın. **Parolayla kilitlendi** ve artık açmak için parola gerektiği görünür.\n6. Ayrılıp yeniden açın. **“_Folder_” kilitli** veya **Bu klasör kilitli**, **Klasör parolası**, **Kilidi aç** ve **Geri dön** görünür.\n7. Doğru parolayı girin. O üyeye 3.600 saniyelik kişisel erişim belirteci verilir. İkinci üyeyi ayrı test edin. Başkasının belirteci onun için açmaz.",
+    "body10": "Tam kilit tüm alt klasörlere yayılır. Görüntüleyen üst klasörün kilidini açana kadar alt ağacın normal okumaları, üstveri işlemleri, taşınması, silinmesi ve yeni içeriği engellenir. Senkronizasyon parolalı/salt görüntüleme ağaçlarını dışlar. Genel paylaşım oluşturma ve mevcut paylaşım, kişisel belirteci ödünç almaz. Üst klasör parolalı kaldıkça alt öğelere bağlantılar engelli kalır.",
+    "body12": "Zaten **Dosya ve klasörleri kilitle** izni olan üye, iletişim kutusunda korumayı değiştirmek için parolayı bilmek zorunda değildir. Mevcut kilitte **Parola** seçmek **Yeni parola** ve **Parolayı güncelle** ister; yeni değer eskisinin yerine geçer. **Kilidi kaldır**, kayıtlı modu **Kilitsiz** yapar. Geçici erişim için parola girmekten farklıdır.",
+    "body14": "Kilit açma uç noktası önce aynı klasör/IP için 900 saniyede beş istek işlem örneği sınırı uygular. Bu hafif katman HTTP 429 ve `Retry-After` ile `Too many requests` yanıtlayabilir. Sayaçlar Worker örnekleri arasında ortak değildir; aşağıdaki sunucuda kayıtlı deneme engelinden ayrıdır.",
+    "body16": "Her yanlış parola, aralık veya IP’den bağımsız kayıtlı hata sayısını artırır. Beşinci yanlış 900 saniyelik kilit koyar ama o yanıt hâlâ `Incorrect password` olur. Kayıtlı kontrole ulaşan sonrakiler `Too many attempts, try again later.` döndürür. Doğru parola, parola değişimi veya kilit kaldırma sayıyı sıfırlar. `Folder not found`, atanmış alt ağaç dışını veya sizden gizlenmeyi de belirtebilir.",
+    "body18": "## Beklenen sonuç",
+    "body20": "Klasör **Parola** modunu korur. Doğrulanmamış üye ağaca giremez. Tek doğru erişim bilgisi ağacı yalnızca istekte bulunan üyeye bir saat açar. Kilidi kaldırmak/değiştirmek ayrıca yapılması gereken bir işlemdir.",
+    "body22": "## İlgili kılavuzlar",
+    "body24": "- [Dosyaları kilitleyin ve gizleyin](/files/lock-and-hide)\n- [Çalışma alanı ilkeleri](/workspaces/policies)\n",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/lock-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/lock-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/lock-folder-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/lock-folder-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/lock-folder-workflow-map-2026-10-14.webp\" alt=\"Kilitle menüsü, Parola modu, sekiz karakter alt sınırı ve bir saatlik üye erişimiyle dosya.dev klasör parolası akışı.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Bilinen klasöre **Parola** uygulayın. Sınıra güvenmeden hem engelli durumu hem üyeye özel bir saatlik açmayı test edin. <a class=\"workflow-map-full\" href=\"/screenshots/lock-folder-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/lock-folder-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/lock-folder-workflow-map-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/file-lock-modes-2026-10-12.webp\"><img src=\"/screenshots/file-lock-modes-2026-10-12.webp\" alt=\"Kilitsiz, Salt görüntüleme, Parola ve parola girişiyle dosya.dev Klasör kilidi iletişim kutusu.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Aynı kutudaki **Salt görüntüleme** gezinme/önizlemeye izin verir; indirmeyi engeller. **Kilitsiz** kilidi kaldırır. <a href=\"/screenshots/file-lock-modes-2026-10-12.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Personal unlock is kişisel açma, not a separate action label."
+    },
+    "verification": {
+      "term": "Permission is inflected izni; viewer grant is kişisel belirteç in precise scoped test provenance."
+    },
+    "alt8": {
+      "term": "Member unlock is üye erişimi."
+    },
+    "alt9": {
+      "term": "Password entry is parola girişi, not database entry."
+    },
+    "body0": {
+      "term": "Workspace membership explicit as çalışma alanı üyeliği."
+    },
+    "body2": {
+      "term": "Member-specific unlock is üyeye özel açma."
+    },
+    "body6": {
+      "term": "Contents is içerik, not book contents. Personal token is erişim belirteci. Actual role label common.label.lockFilesFolders=Dosya ve klasörleri kilitle; dynamic helper uses min8.",
+      "decimal": "3.600 is Turkish thousands grouping for source3,600 seconds."
+    },
+    "body10": {
+      "term": "Requester/member identity context explicit; file reads are normal okumalar."
+    },
+    "body16": {
+      "term": "Folder-specific stored count is explicit from preceding endpoint paragraph."
+    }
+  },
+  "generator": "native-agent"
+}

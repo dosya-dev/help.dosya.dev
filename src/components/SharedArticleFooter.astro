@@ -1,17 +1,24 @@
+---
+import {localeFromPath,localePath} from '../lib/locales';
+import {translator} from '../lib/i18n';
+const locale=localeFromPath(Astro.url.pathname);
+const t=translator(locale);
+const l=(path:string)=>localePath(path,locale);
+---
 <section class="shared-article-footer" aria-labelledby="shared-article-footer-heading">
   <div>
-    <p class="shared-article-footer-kicker">Common next steps</p>
-    <h2 id="shared-article-footer-heading">Check the outcome before you retry</h2>
-    <p>Use these shared checks when a task needs a second look.</p>
+    <p class="shared-article-footer-kicker">{t("Common next steps")}</p>
+    <h2 id="shared-article-footer-heading">{t("Check the outcome before you retry")}</h2>
+    <p>{t("Use these shared checks when a task needs a second look.")}</p>
   </div>
-  <nav aria-label="Shared help guidance">
-    <a href="/troubleshooting/verify-change-worked">
-      <span>Check that a change worked</span>
-      <small>Confirm the saved state before repeating an action.</small>
+  <nav aria-label={t("Common next steps")}>
+    <a href={l("/troubleshooting/verify-change-worked")}>
+      <span>{t("Check that a change worked")}</span>
+      <small>{t("Confirm the saved state before repeating an action.")}</small>
     </a>
-    <a href="/troubleshooting/contact-support-safely">
-      <span>Prepare a safe support request</span>
-      <small>Send useful evidence without exposing secrets.</small>
+    <a href={l("/troubleshooting/contact-support-safely")}>
+      <span>{t("Prepare a safe support request")}</span>
+      <small>{t("Send useful evidence without exposing secrets.")}</small>
     </a>
   </nav>
 </section>

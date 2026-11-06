@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Aplique deduplicação às entregas de webhook"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 190,
+    "text": "Use o ID do evento do dosya como chave de idempotência transacional com segurança, para impedir que tentativas automáticas e reenvios manuais repitam efeitos posteriores."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 452,
+    "text": "Fontes revisadas localmente em 2026-10-14 com base em apps/api/src/lib/webhooks/deliver.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/lib/webhooks/emit.ts e apps/web/src/pages/integrations/webhooks.tsx. O comportamento em produção de “Aplique deduplicação às entregas de webhook” não foi exercitado. Esta revisão aguarda publicação."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "deduplicação de entregas de webhook"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "confiabilidade do receptor de webhook"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ajuda do dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API de armazenamento na nuvem"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 214,
+    "text": "Quatro painéis: ler IDs de evento e entrega, reservar o ID do evento em transação, ignorar evento repetido e rastrear cada tentativa de entrega à parte."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 149,
+    "text": "Referência para deduplicação de entregas de webhook: visão geral da API REST do dosya com links Get API Key e View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 247,
+    "text": "Use o ID do evento para a idempotência de negócio. Tentativas automáticas reutilizam os dois IDs. Reenviar manualmente cria outro ID de entrega de propósito, mantendo o mesmo ID do evento e os dados exatos."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1787,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: ler IDs de evento e entrega, reservar o ID do evento em transação, ignorar evento repetido e rastrear cada tentativa de entrega à parte.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: ler IDs de evento e entrega, reservar o ID do evento em transação, ignorar evento repetido e rastrear cada tentativa de entrega à parte. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Etapas"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1550,
+    "text": "1. Verifique `X-Dosya-Signature` sobre o corpo bruto. Leia `X-Dosya-Event-Id` e confirme que corresponde ao `id` do nível superior do corpo. Valor ausente ou divergente é entrada malformada.\n2. Inicie uma transação no banco e insira o ID do evento numa tabela com restrição de unicidade. Guarde o tipo do evento, primeiro ID de entrega, horário de recebimento e estado de processamento, sem expor dados em registros comuns.\n3. Se houver conflito ao inserir, responda 2xx após confirmar que o registro existente foi efetivado. Não reaplique a mudança posterior só porque `X-Dosya-Delivery-Id` difere.\n4. Se a inserção funcionar, aplique a mudança e efetive o registro de idempotência na mesma transação ou fluxo de trabalho atômico. Isso fecha a janela de duplicação entre o efeito e seu marcador em caso de falha.\n5. Guarde cada ID de entrega no registro de tentativas para diagnóstico. A tentativa automática mantém o ID original. **Reenviar** cria outro valor `whd_…`, mas copia o ID do evento `evt_…` original.\n6. Force uma falha no receptor, permita outra tentativa e use **Reenviar** nessa linha. Comprove que todas as requisições são rastreáveis e a tabela de negócio muda exatamente uma vez para o ID compartilhado."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 264,
+    "text": "O dosya gera o ID uma vez por evento emitido. Um evento pode chegar a vários endpoints com esse tipo selecionado. Deduplicar pelo evento também protege um receptor cadastrado mais de uma vez sem querer."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 758,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para deduplicação de entregas de webhook: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para deduplicação de entregas de webhook: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 297,
+    "text": "O primeiro evento verificado efetiva um efeito posterior. Tentativas automáticas e reenvios manuais na fila recebem confirmação 2xx sem duplicar esse efeito. Os IDs de entrega continuam disponíveis para rastrear a operação."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 232,
+    "text": "**Ainda surgem duplicatas.** Confira se a reserva única do ID do evento e a alteração de negócio usam a mesma transação. Gravar “processado depois” à parte pode falhar após a alteração."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 220,
+    "text": "**Um reenvio manual foi ignorado sem você esperar.** Esse é o comportamento correto para um evento já concluído. Crie outro comando de negócio se a pessoa responsável realmente quiser um segundo efeito."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guias relacionados"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 153,
+    "text": "- [Verifique assinaturas de webhook](/developers/webhook-signatures)\n- [Confira entregas](/developers/webhook-deliveries)\n"
+  }
+]

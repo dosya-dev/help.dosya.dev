@@ -2,14 +2,14 @@
 {
   "articleId": "hc-share-analytics-export",
   "locale": "en",
-  "revision": 6,
-  "title": "Export sharing analytics safely",
+  "revision": 7,
+  "title": "Record sharing analytics safely",
   "summary": "Understand why per-link analytics cannot currently be exported, what the visible 25-row log contains, and which evidence can be recorded safely.",
   "category": "sharing",
   "articleSlug": "export-analytics",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified against local analytics UI, API, repository contract, and account-export builder: apps/web/src/pages/share-analytics.tsx; apps/api/src/pages/api/shares/[id]/analytics.ts; apps/api/src/lib/repo/repo-d1/shares.ts; apps/api/src/lib/repo/contract/shares.contract.unit.test.ts; apps/api/src/lib/account/export/report.ts. No production export attempt was made.",
+  "verification": "Verified against local analytics UI, API, repository contract, and account-export builder: apps/web/src/pages/share-analytics.tsx; apps/api/src/pages/api/shares/[id]/analytics.ts; apps/api/src/lib/repo/repo-d1/shares.ts; apps/api/src/lib/repo/contract/shares.contract.unit.test.ts; apps/api/src/lib/account/export/report.ts. No production export attempt was made. Narrow source check on 2026-10-23 against apps/web/src/pages/share-analytics.tsx and apps/api/src/pages/api/shares/[id]/analytics.ts: there is no per-link export action; the title now describes manual recording or capture of the limited visible evidence. Body instructions and original full-article review date retained; no production export attempted.",
   "related": [
     "hc-share-analytics",
     "hc-workspace-activity"

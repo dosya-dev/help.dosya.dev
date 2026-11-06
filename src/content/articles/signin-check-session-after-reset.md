@@ -1,7 +1,30 @@
 ---
-{"articleId":"hc-signin-check-session-after-reset","locale":"en","revision":2,"title":"Check your sessions after resetting your password","summary":"Confirm the new password and second factor work, then verify that the password reset removed every earlier browser and mobile session.","category":"account","articleSlug":"signin-check-session-after-reset","status":"published","lastReviewed":"2026-10-14","verification":"Reviewed the current web reset form, password-reset API, browser and mobile credential revocation, two-factor challenge path and Sessions page against local product source and relevant tests on 2026-10-14. Screenshots use an isolated account.","related":["hc-password-reset","hc-sessions","hc-two-factor"],"keywords":["sessions after password reset","sign out devices after password change","secure Dosya account","password reset session revocation","account recovery"]}
+{
+  "articleId": "hc-signin-check-session-after-reset",
+  "locale": "en",
+  "revision": 3,
+  "title": "Check your sessions after resetting your password",
+  "summary": "Confirm the new password and second factor work, then verify that the password reset removed every earlier browser and mobile session.",
+  "category": "account",
+  "articleSlug": "signin-check-session-after-reset",
+  "status": "published",
+  "lastReviewed": "2026-10-14",
+  "verification": "Reviewed the current web reset form, password-reset API, browser and mobile credential revocation, two-factor challenge path and Sessions page against local product source and relevant tests on 2026-10-14. Screenshots use an isolated account. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/auth/reset-password.ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/lib/kv-cache.ts, apps/web/src/pages/profile/sessions.tsx, apps/api/src/lib/totp.ts and src/pages/contact.astro. Qualified cache propagation and caller-linked credential preservation where applicable, aligned web revocation and signed-out contact instructions, and distinguished the three-step TOTP window from clock-offset tolerance. Existing full-article review date and captures retain their original scope. No production account action was performed.",
+  "related": [
+    "hc-password-reset",
+    "hc-sessions",
+    "hc-two-factor"
+  ],
+  "keywords": [
+    "sessions after password reset",
+    "sign out devices after password change",
+    "secure Dosya account",
+    "password reset session revocation",
+    "account recovery"
+  ]
+}
 ---
-A completed Dosya password reset invalidates the account's earlier browser sessions and mobile access tokens. The reset browser receives a fresh session when no second factor is enrolled. Accounts with two-factor authentication must finish the verification challenge first.
+A completed Dosya password reset revokes the account's earlier browser and mobile credentials and starts cache invalidation. Another warm worker isolate or edge cache can briefly retain cached authorization. The reset browser receives a fresh session when no second factor is enrolled. Accounts with two-factor authentication must finish the verification challenge first.
 
 ## Before you start
 
@@ -18,13 +41,13 @@ A completed Dosya password reset invalidates the account's earlier browser sessi
 4. If Dosya reports that the password changed but it could not send the verification code, return to sign in and use the new password to start a fresh challenge.
 5. After access is restored, open **Profile → Sessions**.
 6. Confirm that the current post-reset session is present and earlier browsers or phones are absent. The reset revokes them automatically.
-7. Test one other device you previously used. It should require a new sign-in rather than opening the account from its old credential.
+7. After cache invalidation settles, test a fresh authenticated request on another device you still control. Its old credential should require a new sign-in rather than continuing authenticated access.
 
 <figure class="help-screenshot"><a href="/screenshots/account-password-reset-2026-10-12.webp"><img src="/screenshots/account-password-reset-2026-10-12.webp" alt="Dosya Set a new password page with password and confirmation fields." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Complete the reset on a trusted device. The submitted reset invalidates earlier browser and mobile credentials. <a href="/screenshots/account-password-reset-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## Expected result
 
-The new password works, any required two-factor check completes, and the Sessions page contains only sessions created after the reset. Every older browser and mobile device must authenticate again.
+The new password works, any required two-factor check completes, and the Sessions page contains only sessions created after the reset. After cache invalidation settles, every older browser and mobile credential must authenticate again on a fresh request.
 
 ## Limits and important details
 
@@ -37,7 +60,7 @@ The new password works, any required two-factor check completes, and the Session
 
 **The new password works but Dosya asks for a code.** This is expected when two-factor authentication is enrolled. Complete the challenge using the configured method.
 
-**An old device still displays cached content.** Refresh it and try an authenticated action. The revoked credential should be refused even if an old screen remains visible.
+**An old device still displays cached content.** After cache invalidation settles, refresh it and try a fresh authenticated action. The revoked credential should be refused even if an old screen remains visible.
 
 **You still see an unfamiliar new session.** Revoke it immediately, secure the email account and two-factor method, then contact private support with nonsecret timestamps and device labels.
 

@@ -1,0 +1,37 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Resuelve un conflicto de nombre de carpeta",
+    "summary": "Resuelve conflictos al crear, renombrar, mover o restaurar con nombres únicos y entiende los sufijos automáticos al recuperar carpetas.",
+    "verification": "Revisado localmente con ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧ y pruebas de conflictos. No se probó comportamiento de producción al actualizar documentación.",
+    "keyword0": "conflicto de nombre de carpeta",
+    "keyword1": "gestión de carpetas",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en nube",
+    "keyword4": "gestión de archivos",
+    "alt8": "Decisiones de conflictos de carpeta al crear, renombrar, mover y restaurar desde Eliminado.",
+    "alt9": "Selector de destino con nombres de carpeta visibles antes de resolver colisión bajo el mismo padre.",
+    "body0": "Solo se permite una carpeta activa con un nombre bajo el mismo padre. Crear, renombrar, mover y restaurar resuelven colisiones de distinta forma: depende de qué acción dio el mensaje.",
+    "body2": "⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧Crear reutiliza ruta; renombrar y mover rechazan colisión; restaurar elige nombre numerado libre. ⟦KEEPTOKENAC⟧Abrir captura a tamaño completo⟦KEEPTOKENAD⟧.⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧",
+    "body4": "## Antes de empezar",
+    "body6": "- Compara la ruta completa: nombres iguales se permiten bajo distintos padres.\n- Se recortan espacios; máximo 100 caracteres. No admite ⟦KEEPTOKENJ⟧, ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧ ni controles.\n- Crear admite ruta de hasta 500 caracteres; barras normales e inversas separan carpetas, no forman parte del nombre.\n- La comparación de carpetas hermanas en el servidor usa ⟦KEEPTOKENN⟧ de SQLite, sensible a mayúsculas. ⟦KEEPTOKENO⟧ y ⟦KEEPTOKENP⟧ son distintos: comprueba también mayúsculas al buscar conflicto.",
+    "body8": "## Pasos",
+    "body10": "1. Identifica la acción y la regla:\n   - **Crear carpeta:** una ruta existente funciona y devuelve la carpeta final existente. ⟦KEEPTOKENQ⟧ puede ser cero; no duplica.\n   - **Renombrar:** rechaza con **A folder with this name already exists in this folder**.\n   - **Mover a carpeta:** deja el origen intacto y da **A folder with this name already exists in the target folder**.\n   - **Restaurar:** usa el nombre original, luego ⟦KEEPTOKENR⟧, ⟦KEEPTOKENS⟧ hasta ⟦KEEPTOKENT⟧; una colisión excepcional mayor usa sufijo de fecha/hora.\n2. Ante rechazo al mover o renombrar, abre la carpeta superior de destino y decide cuál conserva el nombre.\n3. Renombra una carpeta con valor único significativo. No uses barras provisionales: renombrar solo admite un tramo.\n4. Repite mover o renombrar y actualiza padre.\n5. Tras restaurar, lee el nombre real en aviso ⟦KEEPTOKENAR⟧ y búscalo con ese nombre.",
+    "body12": "⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧Inspecciona el destino antes de renombrar: otra carpeta homónima en otro lugar no causa conflicto. ⟦KEEPTOKENAL⟧Abrir captura a tamaño completo⟦KEEPTOKENAM⟧.⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧",
+    "body14": "## Resultado esperado",
+    "body16": "Cada nombre tiene una fila activa bajo el padre. Rechazar mover o renombrar no cambia nada. Crear una ruta existente conserva la carpeta y el contenido. Restaurar conserva la rama recuperada; solo la raíz recibe un nombre libre entre hermanos.",
+    "body18": "## Solución de problemas",
+    "body20": "- **Crear dice que existe tras solicitud simultánea.** Una carrera rara da **⟦LITERALB⟧**. Actualiza y, si existe la ruta, ábrela sin volver a crear.\n- **Rechaza nombre antes de comparar.** Sigue ⟦KEEPTOKENAS⟧, **El nombre supera 100 caracteres.**, ⟦KEEPTOKENAT⟧ o equivalentes de creación con tramo concreto.\n- **Mover falla tras renombrar destino.** Comprueba que el origen no entre en sí mismo o descendiente y actualiza el árbol del selector.\n- **Restauró en raíz del espacio de trabajo.** El padre aún está eliminado o ya no existe. Restáuralo o créalo y mueve la carpeta recuperada allí.",
+    "body22": "## Guías relacionadas",
+    "body24": "- [Organiza archivos](⟦KEEPTOKENAP⟧)\n- [Mueve y renombra archivos](⟦KEEPTOKENAQ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "free": "Crear carpeta/Renombrar/Mover a carpeta/Restaurar copian etiquetas reales de files.tsx y catálogo web es; respuestas de colisión API quedan inglesas."
+    },
+    "body20": {
+      "free": "El nombre supera100 caracteres copia common.error.nameTooLongMaxMax con max100 del validador traducido por translateExternal en files.tsx:1016. La carrera de creación conserva mensaje inglés del original."
+    }
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "batch": {
+    "target": "pt-BR",
+    "mode": "help",
+    "screen": "Complete help article flow: Run an exact duplicate scan. Understand when Dosya's exact-file scan can run, its D1-only storage limitation, 256 MiB ceiling, progress, visibility, and empty-result meaning.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Run an exact duplicate scan",
+        "context": "HELP MODE: Plain-text title metadata of the files guide; no Markdown formatting. Article flow: Run an exact duplicate scan. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Understand when Dosya's exact-file scan can run, its D1-only storage limitation, 256 MiB ceiling, progress, visibility, and empty-result meaning.",
+        "context": "HELP MODE: Plain-text summary metadata of the files guide; no Markdown formatting. Article flow: Run an exact duplicate scan. Preserve every limit, condition, permission and consequence.",
+        "max": 189
+      },
+      {
+        "key": "verification",
+        "source": "Source-reviewed on 2026-10-14 against {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007} and {keep00008}. Verified opt-in state, D1-only scanner limitation for data_home=do, automatic two-minute schedule, 15-second page polling, 100-candidate and 384 MiB run bounds, 256 MiB per-file ceiling, three attempts, access and visibility scope, group cap and exact empty/error labels. Local source and tests only; production scheduling and object reads were not exercised.",
+        "context": "HELP MODE: Plain-text verification metadata of the files guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 960
+      },
+      {
+        "key": "keyword0",
+        "source": "duplicates run scan",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "Duplicate file cleanup",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "Dosya help",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "cloud storage",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Run an exact duplicate scan.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Four-stage duplicate scan map showing workspace opt-in, scheduled hashing, a scanning counter, and exact-content groups in Dosya.",
+        "context": "HELP MODE: Screenshot alternative text for Run an exact duplicate scan. Describe the shown English screen in Brazilian Portuguese; do not claim its controls are localized.",
+        "max": 168
+      },
+      {
+        "key": "alt8",
+        "source": "Dosya Duplicates page with exact-copy groups, newest markers, folder locations, per-group sizes, and reclaimable-byte totals.",
+        "context": "HELP MODE: Screenshot alternative text for Run an exact duplicate scan. Describe the shown English screen in Brazilian Portuguese; do not claim its controls are localized.",
+        "max": 163
+      },
+      {
+        "key": "body0",
+        "source": "Dosya finds exact duplicates in a background job. Opening {keep00035} does not start an on-demand scan, and the current web page has no **Run scan** button. The workspace setting must be enabled through the workspace-settings API by a session whose role has {keep00036} and {keep00037}, or by an operator. Current shipped clients do not expose that switch.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 501
+      },
+      {
+        "key": "body2",
+        "source": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Dosya queues eligible files after duplicate scanning is enabled, hashes exact-content candidates in scheduled batches, and refreshes the Duplicates page while work remains. {keep00020}Open full-size screenshot{keep00021}.{keep00022}{keep00023}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 896
+      },
+      {
+        "key": "body4",
+        "source": "## Steps",
+        "context": "HELP MODE: Section heading in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body6",
+        "source": "1. Confirm with the workspace administrator that duplicate scanning is enabled, then open {keep00038} in the intended workspace. Your role needs {keep00039}; otherwise the API returns {keep00009}. The current page does not surface its {keep00010} response and can show {keep00040} when scanning is off, so an empty screen alone cannot verify opt-in.\n2. Ask an operator or support to confirm the workspace's content placement. The scheduled scanner still reads file rows directly from D1. When {keep00011} is {keep00012}, enabling the setting re-arms the object-side queue but the D1-only scanner does not consume it, so automatic hashing is currently unavailable for those files.\n3. Look for the progress chip, such as **24 files still being scanned**. While the reported pending count is above zero, the web page requests fresh results every 15 seconds. You may leave the page: the scanner runs independently on its schedule when the workspace uses D1 storage.\n4. Allow a working scheduled queue to drain. The production cron is configured every two minutes and asks for at most 100 candidates per run. A run reads at most 384 MiB of eligible content, so a large backlog can need several cycles.\n5. Review groups as they appear. Dosya first compares file sizes and reads the complete bytes only for files with a same-size peer. Matching content hashes form an exact group; filenames, extensions and folders can differ.\n6. Use each row's folder control to inspect its containing location. Files in a group are ordered by creation time, newest first, and the first copy carries the {keep00041} label.\n7. Read the page total before cleanup. The response can contain at most the 100 groups with the largest reclaimable total. If more exist, the page says **Showing the 100 largest groups of _N_. Clean these up and the rest move up.** The headline totals still cover all groups.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 2506
+      },
+      {
+        "key": "body8",
+        "source": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Each result groups byte-for-byte matches and keeps folder location and creation order visible so you can choose a keeper deliberately. {keep00029}Open full-size screenshot{keep00030}.{keep00031}{keep00032}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 775
+      },
+      {
+        "key": "body10",
+        "source": "Files larger than 268,435,456 bytes (256 MiB) are marked too large and are not hashed by this scanner version. A hash failure is tried no more than three times. Therefore {keep00042} means no exact groups are currently known among eligible, visible files; it is not proof that oversized or repeatedly failed files differ.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 433
+      },
+      {
+        "key": "body12",
+        "source": "For a {keep00013} workspace, a pending counter that does not fall is consistent with the known scanner limitation. Existing hashes can still produce groups, but waiting through more cron cycles will not hash the object's queued rows; contact support while the product lacks a repository-aware scanner.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 398
+      },
+      {
+        "key": "body14",
+        "source": "The result also follows the viewer's boundaries. A folder-confined member sees only that subtree. Files hidden from the viewer are removed before grouping, so a hidden copy neither appears nor leaves a misleading one-file group. Members with **Hide files** can see hidden content according to the product's privileged visibility rule.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 435
+      },
+      {
+        "key": "body16",
+        "source": "If loading fails, the page shows {keep00043} with {keep00044}. {keep00045} means eligible work remains. Once the pending value reaches zero, the settled empty state reads {keep00046} and {keep00047}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 409
+      },
+      {
+        "key": "body18",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body20",
+        "source": "In a D1-backed workspace with scanning enabled, eligible files are processed automatically, the pending counter falls over successive scheduled runs, and exact-content groups become available without changing file content. A {keep00014} workspace will not reach that result through the current scanner. Hashing is read-only; deletion happens only if you separately choose copies and confirm moving them to trash.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 543
+      },
+      {
+        "key": "body22",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body24",
+        "source": "- [Review exact duplicates]({keep00033})\n- [Restore deleted files]({keep00034})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Run an exact duplicate scan. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 136
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-duplicates-run-scan",
+      "locale": "en",
+      "revision": 5,
+      "title": "Run an exact duplicate scan",
+      "summary": "Understand when Dosya's exact-file scan can run, its D1-only storage limitation, 256 MiB ceiling, progress, visibility, and empty-result meaning.",
+      "category": "files",
+      "articleSlug": "duplicates-run-scan",
+      "status": "published",
+      "lastReviewed": "2026-10-14",
+      "verification": "Source-reviewed on 2026-10-14 against apps/web/src/pages/duplicates.tsx, apps/web/src/lib/duplicates.ts, apps/api/src/pages/api/duplicates.ts, apps/api/src/pages/api/internal/duplicate-hash-scan.ts, apps/api/src/lib/duplicates/plan.ts, apps/api/src/lib/duplicates/group.ts, apps/api/src/pages/api/workspaces/[id]/settings.ts, apps/cron/src/index.ts and apps/cron/wrangler.jsonc. Verified opt-in state, D1-only scanner limitation for data_home=do, automatic two-minute schedule, 15-second page polling, 100-candidate and 384 MiB run bounds, 256 MiB per-file ceiling, three attempts, access and visibility scope, group cap and exact empty/error labels. Local source and tests only; production scheduling and object reads were not exercised.",
+      "related": [
+        "hc-review-duplicates",
+        "hc-restore-deleted"
+      ],
+      "keywords": [
+        "duplicates run scan",
+        "Duplicate file cleanup",
+        "Dosya help",
+        "cloud storage"
+      ]
+    },
+    "body": "Dosya finds exact duplicates in a background job. Opening **Duplicates** does not start an on-demand scan, and the current web page has no **Run scan** button. The workspace setting must be enabled through the workspace-settings API by a session whose role has **Access settings** and **Change duplicate scanning**, or by an operator. Current shipped clients do not expose that switch.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\" alt=\"Four-stage duplicate scan map showing workspace opt-in, scheduled hashing, a scanning counter, and exact-content groups in Dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Dosya queues eligible files after duplicate scanning is enabled, hashes exact-content candidates in scheduled batches, and refreshes the Duplicates page while work remains. <a href=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Steps\n\n1. Confirm with the workspace administrator that duplicate scanning is enabled, then open **Duplicates** in the intended workspace. Your role needs **Access files**; otherwise the API returns `You don't have access to the files page`. The current page does not surface its `scan_enabled: false` response and can show **No duplicates found** when scanning is off, so an empty screen alone cannot verify opt-in.\n2. Ask an operator or support to confirm the workspace's content placement. The scheduled scanner still reads file rows directly from D1. When `data_home` is `do`, enabling the setting re-arms the object-side queue but the D1-only scanner does not consume it, so automatic hashing is currently unavailable for those files.\n3. Look for the progress chip, such as **24 files still being scanned**. While the reported pending count is above zero, the web page requests fresh results every 15 seconds. You may leave the page: the scanner runs independently on its schedule when the workspace uses D1 storage.\n4. Allow a working scheduled queue to drain. The production cron is configured every two minutes and asks for at most 100 candidates per run. A run reads at most 384 MiB of eligible content, so a large backlog can need several cycles.\n5. Review groups as they appear. Dosya first compares file sizes and reads the complete bytes only for files with a same-size peer. Matching content hashes form an exact group; filenames, extensions and folders can differ.\n6. Use each row's folder control to inspect its containing location. Files in a group are ordered by creation time, newest first, and the first copy carries the **newest** label.\n7. Read the page total before cleanup. The response can contain at most the 100 groups with the largest reclaimable total. If more exist, the page says **Showing the 100 largest groups of _N_. Clean these up and the rest move up.** The headline totals still cover all groups.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicate-groups-2026-10-12.webp\"><img src=\"/screenshots/duplicate-groups-2026-10-12.webp\" alt=\"Dosya Duplicates page with exact-copy groups, newest markers, folder locations, per-group sizes, and reclaimable-byte totals.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Each result groups byte-for-byte matches and keeps folder location and creation order visible so you can choose a keeper deliberately. <a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nFiles larger than 268,435,456 bytes (256 MiB) are marked too large and are not hashed by this scanner version. A hash failure is tried no more than three times. Therefore **No duplicates found** means no exact groups are currently known among eligible, visible files; it is not proof that oversized or repeatedly failed files differ.\n\nFor a `data_home = do` workspace, a pending counter that does not fall is consistent with the known scanner limitation. Existing hashes can still produce groups, but waiting through more cron cycles will not hash the object's queued rows; contact support while the product lacks a repository-aware scanner.\n\nThe result also follows the viewer's boundaries. A folder-confined member sees only that subtree. Files hidden from the viewer are removed before grouping, so a hidden copy neither appears nor leaves a misleading one-file group. Members with **Hide files** can see hidden content according to the product's privileged visibility rule.\n\nIf loading fails, the page shows **Duplicates could not be loaded** with **Retry**. **Scanning your files** means eligible work remains. Once the pending value reaches zero, the settled empty state reads **No duplicates found** and **Every file in this workspace is unique. New uploads are checked automatically.**\n\n## Expected result\n\nIn a D1-backed workspace with scanning enabled, eligible files are processed automatically, the pending counter falls over successive scheduled runs, and exact-content groups become available without changing file content. A `data_home = do` workspace will not reach that result through the current scanner. Hashing is read-only; deletion happens only if you separately choose copies and confirm moving them to trash.\n\n## Related guides\n\n- [Review exact duplicates](/files/review-duplicates)\n- [Restore deleted files](/files/restore-deleted)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}\n\n{text_body24}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/web/src/pages/duplicates.tsx",
+        "sourceValue": "apps/web/src/pages/duplicates.tsx",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/web/src/lib/duplicates.ts",
+        "sourceValue": "apps/web/src/lib/duplicates.ts",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/api/src/pages/api/duplicates.ts",
+        "sourceValue": "apps/api/src/pages/api/duplicates.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/api/src/pages/api/internal/duplicate-hash-scan.ts",
+        "sourceValue": "apps/api/src/pages/api/internal/duplicate-hash-scan.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "apps/api/src/lib/duplicates/plan.ts",
+        "sourceValue": "apps/api/src/lib/duplicates/plan.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "apps/api/src/lib/duplicates/group.ts",
+        "sourceValue": "apps/api/src/lib/duplicates/group.ts",
+        "kind": "source file path"
+      },
+      "keep00006": {
+        "value": "apps/api/src/pages/api/workspaces/[id]/settings.ts",
+        "sourceValue": "apps/api/src/pages/api/workspaces/[id]/settings.ts",
+        "kind": "source file path"
+      },
+      "keep00007": {
+        "value": "apps/cron/src/index.ts",
+        "sourceValue": "apps/cron/src/index.ts",
+        "kind": "source file path"
+      },
+      "keep00008": {
+        "value": "apps/cron/wrangler.jsonc",
+        "sourceValue": "apps/cron/wrangler.jsonc",
+        "kind": "source file path"
+      },
+      "keep00009": {
+        "value": "`You don't have access to the files page`",
+        "sourceValue": "`You don't have access to the files page`",
+        "kind": "inline code"
+      },
+      "keep00010": {
+        "value": "`scan_enabled: false`",
+        "sourceValue": "`scan_enabled: false`",
+        "kind": "inline code"
+      },
+      "keep00011": {
+        "value": "`data_home`",
+        "sourceValue": "`data_home`",
+        "kind": "inline code"
+      },
+      "keep00012": {
+        "value": "`do`",
+        "sourceValue": "`do`",
+        "kind": "inline code"
+      },
+      "keep00013": {
+        "value": "`data_home = do`",
+        "sourceValue": "`data_home = do`",
+        "kind": "inline code"
+      },
+      "keep00014": {
+        "value": "`data_home = do`",
+        "sourceValue": "`data_home = do`",
+        "kind": "inline code"
+      },
+      "keep00015": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00016": {
+        "value": "<a href=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\">",
+        "sourceValue": "<a href=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00017": {
+        "value": "<img src=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\" alt=\"Four-stage duplicate scan map showing workspace opt-in, scheduled hashing, a scanning counter, and exact-content groups in Dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00018": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00019": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00020": {
+        "value": "<a href=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\">",
+        "sourceValue": "<a href=\"/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00021": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00022": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00023": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00024": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00025": {
+        "value": "<a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">",
+        "sourceValue": "<a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00026": {
+        "value": "<img src=\"/screenshots/duplicate-groups-2026-10-12.webp\" alt=\"{text_alt8}\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/duplicate-groups-2026-10-12.webp\" alt=\"Dosya Duplicates page with exact-copy groups, newest markers, folder locations, per-group sizes, and reclaimable-byte totals.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00027": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00028": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00029": {
+        "value": "<a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">",
+        "sourceValue": "<a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00030": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00031": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00032": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00033": {
+        "value": "/files/review-duplicates",
+        "sourceValue": "/files/review-duplicates",
+        "kind": "link destination"
+      },
+      "keep00034": {
+        "value": "/files/restore-deleted",
+        "sourceValue": "/files/restore-deleted",
+        "kind": "link destination"
+      },
+      "keep00035": {
+        "value": "**Duplicatas**",
+        "sourceValue": "**Duplicates**",
+        "kind": "catalog UI label"
+      },
+      "keep00036": {
+        "value": "**Acessar configurações**",
+        "sourceValue": "**Access settings**",
+        "kind": "catalog UI label"
+      },
+      "keep00037": {
+        "value": "**Alterar busca de duplicatas**",
+        "sourceValue": "**Change duplicate scanning**",
+        "kind": "catalog UI label"
+      },
+      "keep00038": {
+        "value": "**Duplicatas**",
+        "sourceValue": "**Duplicates**",
+        "kind": "catalog UI label"
+      },
+      "keep00039": {
+        "value": "**Acessar arquivos**",
+        "sourceValue": "**Access files**",
+        "kind": "catalog UI label"
+      },
+      "keep00040": {
+        "value": "**Nenhuma duplicata encontrada**",
+        "sourceValue": "**No duplicates found**",
+        "kind": "catalog UI label"
+      },
+      "keep00041": {
+        "value": "**Mais recente**",
+        "sourceValue": "**newest**",
+        "kind": "catalog UI label"
+      },
+      "keep00042": {
+        "value": "**Nenhuma duplicata encontrada**",
+        "sourceValue": "**No duplicates found**",
+        "kind": "catalog UI label"
+      },
+      "keep00043": {
+        "value": "**Não foi possível carregar as duplicatas**",
+        "sourceValue": "**Duplicates could not be loaded**",
+        "kind": "catalog UI label"
+      },
+      "keep00044": {
+        "value": "**Repetir**",
+        "sourceValue": "**Retry**",
+        "kind": "catalog UI label"
+      },
+      "keep00045": {
+        "value": "**Verificando seus arquivos**",
+        "sourceValue": "**Scanning your files**",
+        "kind": "catalog UI label"
+      },
+      "keep00046": {
+        "value": "**Nenhuma duplicata encontrada**",
+        "sourceValue": "**No duplicates found**",
+        "kind": "catalog UI label"
+      },
+      "keep00047": {
+        "value": "**Todos os arquivos deste espaço de trabalho são únicos. Novos envios são verificados automaticamente.**",
+        "sourceValue": "**Every file in this workspace is unique. New uploads are checked automatically.**",
+        "kind": "catalog UI label"
+      }
+    },
+    "sourceHash": "4171217d0406f061c47534097cd47b6035fb19f1f42443ddac730e1c5ce46eea",
+    "translationDate": "2026-11-01"
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-mobile-file-details",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Review mobile file details and actions",
   "summary": "Open the mobile file record, distinguish visible preview metadata from expanded details, and understand which rows appear only when data exists.",
   "category": "files",
   "articleSlug": "mobile-file-details",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/viewer/ViewerSheet.tsx, apps/mobile/src/viewer/ViewerDetails.tsx, apps/mobile/src/viewer/ViewerMoreSheet.tsx, apps/mobile/src/viewer/viewerModel.ts. Production behavior was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/viewer/ViewerSheet.tsx, apps/mobile/src/viewer/ViewerDetails.tsx, apps/mobile/src/viewer/ViewerMoreSheet.tsx, apps/mobile/src/viewer/viewerModel.ts. Production behavior was not exercised; this revision is awaiting publication. Narrow footer-label check on 2026-10-23: apps/mobile/src/viewer/ViewerActions.tsx:61 uses ringLabel from apps/mobile/src/files/downloadModel.ts:171; idle action is Download, distinct from video-stage Save fallback. Behavior unchanged.",
   "related": [
     "hc-mobile-browse",
     "hc-review-duplicates"
@@ -35,7 +35,7 @@ The viewer’s summary starts with size and a readable type such as **JPEG image
 3. Read the summary for size, kind, and added date; images may add dimensions, media duration, documents pages or lines, contacts a count, and books reading progress.
 4. Drag the bottom sheet upward, or choose **More** → **File details** while the sheet is collapsed.
 5. Inspect the rows that exist: **Kind**, **Size**, **Added**, and optional **Modified**, **Added by**, **Stored in**, **Version**, **Links**, and **Extension**.
-6. Recheck the filename and preview before choosing Save, Link, Versions, More, or a destructive action.
+6. Recheck the filename and preview before choosing Download, Link, Versions, More, or a destructive action.
 
 ### Detail rules
 

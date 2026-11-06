@@ -1,0 +1,24 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The completed-response recovery window needs its actual start time stated.",
+  "entries": [
+    {
+      "articles": [
+        "api-upload-idempotency"
+      ],
+      "keys": [
+        "body10"
+      ],
+      "sourceClaim": "The server retains a completed idempotency record for 86,400 seconds, so a matching retry can recover the response.",
+      "currentImplementation": "The sweep compares created_at with now minus 86,400 seconds. created_at is written when the claim is inserted or a stale pending claim is taken over. Completion stores file_id and response_json without restarting that clock. A completed upload therefore does not necessarily have 86,400 further seconds of recovery after completion. The sweep is bounded, so it is not an exact expiry promise either.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/upload/idempotency.ts",
+          "symbol": "claimIdempotencyKey / completeIdempotencyKey / sweepIdempotencyKeys / IDEMPOTENCY_RETENTION_SECONDS"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate English and affected locale wording to measure retention from claim creation or takeover and avoid promising a full day after completion. This unpublished German draft retains the English claim pending coordinated source correction."
+}

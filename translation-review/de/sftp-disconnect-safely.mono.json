@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Einen SFTP-Client sicher trennen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Beenden Sie alle SFTP-Warteschlangentransfers. Warten Sie auf die letzte CLOSE-Antwort, trennen Sie die Sitzung und entfernen oder widerrufen Sie den API-Schlüssel sicher.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/web/src/components/api-keys/api-keys-section.tsx und apps/help/src/content/articles/sftp-connect.md geprüft. Es wurde keine Produktions-SFTP-Sitzung getrennt und kein Zugang widerrufen. Die begrenzte Quellkorrektur wurde am 2026-10-23 anhand von apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts und apps/api/src/lib/kv-cache.ts geprüft. SFTP-Cache-TTLs wurden von der separaten Ausbreitung der API-Autorisierung getrennt; einstellbare Listenverzögerung und möglicher Versionsersatz wurden präzisiert. Das Prüfdatum des Gesamtartikels und die Aufnahmen behalten ihren ursprünglichen Prüfumfang. Keine Produktionsaktion ausgeführt.",
+    "changed": true,
+    "why": "Die Formulierung wird grammatisch klarer und natürlicher."
+  },
+  "keyword0": {
+    "text": "SFTP sicher trennen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "SFTP-Clients und zuverlässige Verbindungen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Warteschlangentransfers bis zum Abschluss abwarten, offene SFTP-Dateizugriffe schließen, gespeicherte Gerätezugangsdaten entfernen und den eigenen API-Schlüssel widerrufen.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "dosya-SFTP-Übersicht mit Get API Key, Connect on port 2222 und Transfer vor dem Beenden einer Clientsitzung.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "100 % in der Fortschrittsanzeige bedeutet noch keinen sicheren Abschluss. dosya speichert SFTP-Uploads erst beim Schließen des Dateizugriffs. Erst ein erfolgreiches CLOSE bestätigt die Cloud-Speicherung. Früheres Trennen kann dazu führen, dass keine Datei gespeichert wird. Ein unterbrochener Download kann eine unvollständige lokale Kopie hinterlassen.",
+    "changed": true,
+    "why": "Die Formulierung wird grammatisch klarer und natürlicher."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Warteschlangentransfers bis zum Abschluss abwarten, offene SFTP-Dateizugriffe schließen, gespeicherte Gerätezugangsdaten entfernen und den eigenen API-Schlüssel widerrufen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Warteschlangentransfers bis zum Abschluss abwarten, offene SFTP-Dateizugriffe schließen, gespeicherte Gerätezugangsdaten entfernen und den eigenen API-Schlüssel widerrufen. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-disconnect-safely-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "Prüfen Sie vor dem Trennen, ob Uploads, Downloads oder nur fertige Einträge anstehen. Ein Upload kann bei CLOSE noch scheitern, wenn sich der Workspace-Zugriff geändert hat, Speicher oder Richtlinien die Datei ablehnen oder der Dienst einen API-Fehler liefert. Ein Download ist erst fertig, wenn der lokale Client die erwartete Bytezahl geschrieben hat.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "1. Fügen Sie keine neue SFTP-Arbeit hinzu. Warten Sie, bis alle nötigen Transfers weder aktiv sind noch wiederholt werden. Bewahren Sie Fehler mit `close`, `read`, `write`, Status 2, 3 oder 4 auf.\n2. Listen Sie nach Uploads das Ziel neu auf. Vergleichen Sie entfernten Namen und Größe mit der lokalen Quelle. Vergleichen Sie nach Downloads lokale Größe oder lokal berechnete Prüfsumme mit einer bekannten korrekten Kopie.\n3. Schließen Sie entfernte Editoren und Dateizugriffe vor Sitzungsende. Nutzen Sie in OpenSSH `bye`, in grafischen Clients die normale Trennaktion statt Prozessabbruch.\n4. Prüfen Sie leere Warteschlange und keine aktive dosya-Sitzung. Bei automatischem Neuverbinden schalten Sie die Hintergrundsynchronisierung dieser gespeicherten Verbindung ab oder entfernen sie aus der Client-Startliste.\n5. Entfernen Sie das gespeicherte Passwort `dos_…` aus der privaten Clientablage, wenn dieser Computer keinen Zugriff mehr braucht. Das macht Kopien desselben API-Schlüssels anderswo nicht ungültig.\n6. Soll Zugriff enden, öffnen Sie **Profil → API-Schlüssel**, wählen Sie den eigenen API-Schlüssel und **Widerrufen**. Die Bestätigung ist **Schlüssel widerrufen**. SFTP speichert erfolgreiche Anmeldungen bis zu 60 Sekunden, API-Autorisierung nutzt separate Caches. Verbinden Sie nach wirksamer Invalidierung neu und prüfen Sie die Ablehnung einer harmlosen Aktion. 60 Sekunden sind keine Gesamtgrenze für den Widerruf.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"dosya-SFTP-Übersicht mit Get API Key, Connect on port 2222 und Transfer vor dem Beenden einer Clientsitzung.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>dosya-SFTP-Übersicht mit Get API Key, Connect on port 2222 und Transfer vor dem Beenden einer Clientsitzung. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "Widerruf verhindert spätere Aktionen, löscht aber keine übertragenen Dateien. Sitzungsende macht auch keine Cloud-Änderung mit bereits erfolgreichem CLOSE rückgängig. Prüfen Sie das Ziel vor einer nötigen Bereinigung.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Bewahren Sie bei hängender Warteschlange Aktion und begrenzte Servermeldung auf. dosya bildet API 403 auf **Permission denied**, API 404 auf **No such file** und andere Fehler auf Status 4 ab. API-Schlüsselähnlicher Text wird geschwärzt. Meldungen haben höchstens 180 Zeichen.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Es gibt keine offenen Dateizugriffe oder anstehenden Transfers. Nötige Dateien haben geprüfte vollständige Bytes, die Sitzung ist geschlossen. Lokal entfernte Zugangsdaten fehlen auf diesem Gerät. Widerrufene API-Schlüssel werden nach wirksamer Cache-Invalidierung bei neuer Verbindung oder authentifizierter Aktion abgelehnt.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Einen SFTP-Client verbinden](/integrations/sftp-connect)\n- [SFTP-Fehler beheben](/troubleshooting/sftp)\n",
+    "changed": false,
+    "why": ""
+  }
+}

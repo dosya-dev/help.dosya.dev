@@ -1,0 +1,59 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Mover um arquivo no celular",
+    "summary": "Mova um arquivo na nuvem para uma pasta visível do mesmo espaço de trabalho, resolva erros de restrição, bloqueio e nome repetido e confira a alteração só nos metadados.",
+    "verification": "Verificado localmente com apps/mobile/app/pick-destination.tsx, src/files/FileActionsSheet.tsx, mutations.ts, mutationHooks.ts e apps/api/src/pages/api/files/[id]/move.ts, além de testes das restrições. O guia revisado aguarda publicação em produção.",
+    "keyword0": "mover arquivo no celular",
+    "keyword1": "ações de arquivo no celular",
+    "keyword2": "mover arquivo na nuvem",
+    "keyword3": "armazenamento na nuvem",
+    "keyword4": "backup de arquivos",
+    "alt8": "Fluxo de mover arquivo no celular: ações na origem, navegação só por pastas e verificações do destino no servidor.",
+    "alt9": "Cartões de download dos apps para iPhone e Android usados para escolher o destino de arquivos na nuvem.",
+    "body0": "Ao mover um arquivo armazenado, você o leva de uma pasta a outra no espaço de trabalho atual. A ação altera metadados na nuvem, sem baixar nem duplicar os dados. O seletor do celular não permite levar o objeto a outro espaço de trabalho.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mobile-move-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-move-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mobile-move-file-workflow-map-2026-10-14.webp\" alt=\"Fluxo de mover arquivo no celular: ações na origem, navegação só por pastas e verificações do destino no servidor.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Navegue pelas pastas do espaço de trabalho atual, escolha o diretório exibido e deixe a API validar a origem e o destino. <a class=\"workflow-map-full\" href=\"/screenshots/mobile-move-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/mobile-move-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body4": "## Etapas",
+    "body6": "1. Abra **Arquivos**, selecione o espaço de trabalho correto e encontre o arquivo a mover.\n2. Abra as ações dele e toque em **Mover**. A ação aparece para funções cujas permissões carregadas incluem `upload_files`. A API confere essa permissão novamente ao concluir.\n3. Em **Mover para…**, toque nas pastas para entrar nelas. O seletor só mostra subpastas, ordenadas pelo nome. **Sem subpastas** indica que o diretório exibido não tem pastas filhas visíveis, mas você ainda pode selecioná-lo.\n4. Toque em **Mover para cá** para usar o diretório exibido. No nível superior, é a raiz do espaço de trabalho.\n5. Aguarde **Movido**. O seletor fecha e as consultas de arquivos são atualizadas. Abra o destino e confirme que o item saiu da pasta anterior.",
+    "body8": "O seletor usa o espaço de trabalho ativo e não oferece destinos em outros espaços. Um membro restrito a uma pasta só pode navegar e mover dentro da pasta de acesso restrito atribuída. Escolher a raiz fora dessa área gera **You cannot move a file outside the folder you're confined to**. Selecionar uma origem fora do escopo retorna **This file is outside the folder you're confined to**.",
+    "body10": "Outras recusas exatas indicam a restrição que impediu a ação:",
+    "body12": "- **You don't have permission to move files** indica que a função não tem `upload_files`.\n- **This file is locked and cannot be moved** protege uma origem bloqueada.\n- **This file is inside a locked folder. Unlock the folder to move it.** indica uma pasta ancestral bloqueada.\n- **Target folder not found** indica um destino ausente ou oculto.\n- **Target folder is locked** impede gravar nele.\n- **File is already in this folder** recusa uma ação sem mudança.\n- **A file with this name already exists in the target folder** impede nomes repetidos. O app não renomeia automaticamente o arquivo movido.",
+    "body14": "Um bloqueio ativo de backup do WordPress também pode impedir a movimentação na origem ou no destino. A mensagem informa até quando o backup está protegido, em UTC. O aviso de erro vem do servidor, o seletor fica aberto e nenhuma movimentação parcial é gravada.",
+    "body16": "Se a movimentação for concluída, a API muda a referência à pasta do arquivo, invalida as listas de origem e destino e as cópias instantâneas de sincronização e registra a atividade `file_moved`. O ID, os dados armazenados e o histórico de versões permanecem. O estado na nuvem é compartilhado imediatamente. Não há botão específico para desfazer. Se o destino estiver errado, mova o arquivo de volta manualmente.",
+    "body18": "<figure class=\"help-screenshot\"><a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\"><img src=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\" alt=\"Cartões de download dos apps para iPhone e Android usados para escolher o destino de arquivos na nuvem.\" width=\"900\" height=\"766\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Use o app atual para celular para acessar o seletor **Move to…** descrito acima, que só mostra pastas. <a href=\"/screenshots/app-choice-mobile-availability-2026-10-12.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "body20": "## Resultado esperado",
+    "body22": "Após atualizar a tela, o arquivo existente na nuvem aparece uma vez na pasta escolhida e sai da lista de origem. Nenhuma cópia é criada no dispositivo, e o uso de armazenamento do espaço de trabalho não deve aumentar só por mover o arquivo.",
+    "body24": "Se o erro persistir, resolva a condição indicada de função, restrição à pasta, bloqueio, destino ou nome repetido antes de tentar de novo. Mudar o cabeçalho do espaço de trabalho altera o que Arquivos exibe, mas não permite mover entre espaços de trabalho.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Localizar arquivos armazenados pelo celular](/files/mobile-browse-files)\n- [Entender os controles de acesso no celular](/account/mobile-permissions)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "File names occur in immutable code paths, not translatable prose."
+    },
+    "body8": {
+      "english": "Exact raw API MOVE_REFUSALS outside_anchor_dest/source literals in apps/api/src/pages/api/files/[id]/move.ts:21–22. No matching mobile catalog controls. Confined-folder anchor uses the approved member-scope pasta de acesso restrito, not comment marcador.",
+      "term": "File occurs only in exact raw English errors. Folder-confined anchor is the approved member-scope pasta de acesso restrito, not comment marcador."
+    },
+    "body12": {
+      "english": "All bold refusal messages are complete raw MOVE_REFUSALS values in apps/api/src/pages/api/files/[id]/move.ts:21–33. No invented BR error controls."
+    },
+    "body16": {
+      "term": "Snapshot here is a sync listing snapshot, rendered cópias instantâneas de sincronização. It is not a managed-device snapshot or a screenshot. Move back is the inflected imperative mova o arquivo de volta, rather than infinitive mover."
+    },
+    "summary": {
+      "term": "Move is the imperative Mova, preserving the instruction rather than forcing infinitive mover."
+    },
+    "body0": {
+      "term": "Transfer is a verb here, rendered levar o objeto a outro espaço de trabalho, not the noun transferência."
+    },
+    "body14": {
+      "term": "No partial move is rendered nenhuma movimentação parcial é gravada, the noun result rather than infinitive mover."
+    },
+    "body24": {
+      "term": "Transfer between workspaces is a verb capability, rendered não permite mover entre espaços de trabalho, not a transfer noun."
+    }
+  }
+}

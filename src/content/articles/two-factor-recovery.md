@@ -1,5 +1,28 @@
 ---
-{"articleId":"hc-two-factor-recovery","locale":"en","revision":1,"title":"Recovering access when a second factor is unavailable","summary":"Use a saved one-time recovery code when an authenticator device is unavailable, then replace codes and review account security.","category":"account","articleSlug":"two-factor-recovery","status":"published","lastReviewed":"2026-10-12","verification":"Reviewed the current login 2FA recovery-code path, one-time code behavior and regeneration controls against the local current web app, API and automated tests on 2026-10-12. No real recovery code was entered or captured.","related":["hc-two-factor","hc-password-reset","hc-suspicious-activity"],"keywords":["lost authenticator","recovery code","2FA recovery","second factor","lost phone"]}
+{
+  "articleId": "hc-two-factor-recovery",
+  "locale": "en",
+  "revision": 2,
+  "title": "Recovering access when a second factor is unavailable",
+  "summary": "Use a saved one-time recovery code when an authenticator device is unavailable, then replace codes and review account security.",
+  "category": "account",
+  "articleSlug": "two-factor-recovery",
+  "status": "published",
+  "lastReviewed": "2026-10-12",
+  "verification": "Reviewed the current login 2FA recovery-code path, one-time code behavior and regeneration controls against the local current web app, API and automated tests on 2026-10-12. No real recovery code was entered or captured. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/auth/reset-password.ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/lib/kv-cache.ts, apps/web/src/pages/profile/sessions.tsx, apps/api/src/lib/totp.ts and src/pages/contact.astro. Qualified cache propagation and caller-linked credential preservation where applicable, aligned web revocation and signed-out contact instructions, and distinguished the three-step TOTP window from clock-offset tolerance. Existing full-article review date and captures retain their original scope. No production account action was performed.",
+  "related": [
+    "hc-two-factor",
+    "hc-password-reset",
+    "hc-suspicious-activity"
+  ],
+  "keywords": [
+    "lost authenticator",
+    "recovery code",
+    "2FA recovery",
+    "second factor",
+    "lost phone"
+  ]
+}
 ---
 Authenticator-based two-factor authentication provides one-time recovery codes during setup. Use one when you know the account password but cannot access the authenticator device.
 
@@ -47,7 +70,7 @@ A valid unused recovery code completes the second-factor challenge and creates t
 
 **The account uses email 2FA.** Recovery codes are not used. Restore inbox access and request a new email code through the sign-in flow.
 
-**No recovery material remains.** From a still-signed-in trusted session, open Password & 2FA and regenerate codes. Without a trusted session, contact [private support](https://app.dosya.dev/support) and do not share secrets.
+**No recovery material remains.** From a still-signed-in trusted session, open Password & 2FA and regenerate codes. Without a trusted session, use the [public contact form](https://dosya.dev/contact/) and do not share secrets.
 
 ## Related guides
 

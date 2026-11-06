@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Envie um arquivo criptografado ao Vault no computador",
+    "changed": true,
+    "why": "Dirige a instrução ao leitor no registro com você."
+  },
+  "summary": {
+    "text": "Envie arquivos a um Espaço desbloqueado do Vault, entenda a criptografia local e os limites de armazenamento e recupere os envios após falhas de pasta ou cota no computador.",
+    "changed": true,
+    "why": "Mantém a grafia fixa do Espaço criptografado."
+  },
+  "verification": {
+    "text": "Conferido localmente com apps/desktop/src/renderer/components/vault/VaultBrowser.tsx, apps/desktop/src/renderer/lib/vault/store.ts, packages/e2ee-core/src/chunker.ts e apps/api/src/pages/api/e2ee/chunk-upload-url.ts. O comportamento em produção não foi testado e nenhuma ação foi feita em produção.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "envio ao Vault no computador",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "Vault no app para computador",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "ajuda do dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "armazenamento na nuvem no computador",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Fluxo de envio ao Vault no computador: da seleção de um espaço desbloqueado à confirmação Uploaded.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Visão da criptografia do Vault: texto em claro fica no aparelho enquanto blocos criptografados entram no armazenamento na nuvem.",
+    "changed": false
+  },
+  "body0": {
+    "text": "O Vault criptografa cada arquivo selecionado no computador antes de enviar os dados criptografados. O envio atual lê um arquivo inteiro na memória e o divide em blocos com limites definidos pelo conteúdo: tamanho mínimo desejado de 256 KiB, média de cerca de 1 MiB e limite máximo de 4 MiB de texto em claro. O bloco final pode ter menos de 256 KiB.",
+    "changed": true,
+    "why": "Explicita que o mínimo desejado se refere ao tamanho do bloco."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-vault-upload-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-vault-upload-help-workflow-2026-10-14.webp\" alt=\"Fluxo de envio ao Vault no computador: da seleção de um espaço desbloqueado à confirmação Uploaded.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Selecione arquivos no espaço desejado e aguarde a confirmação de envio com o nome. <a href=\"/screenshots/desktop-vault-upload-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Antes de começar",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Desbloqueie o **Vault**, abra um Espaço e navegue até a pasta de destino no caminho de navegação.\n- Confira o armazenamento livre no espaço de trabalho de armazenamento vinculado a esse Espaço. Os bytes do Vault contam no plano ativo do proprietário e em qualquer limite do espaço de trabalho, em GB inteiros. A recusa de cota orienta esvaziar a lixeira ou ampliar a capacidade disponível.\n- Escolha arquivos que caibam na memória livre do aparelho. O processo da interface mantém cada arquivo na memória antes de criptografar. Arquivos muito grandes podem falhar localmente mesmo com espaço na cota da nuvem.\n- Você ainda precisa ser membro do Espaço criptografado. O envio não exige um plano separado do Vault, mas o espaço de trabalho de destino deve existir e ter cota disponível.",
+    "changed": true,
+    "why": "Mantém a grafia fixa de Espaço e inclui o artigo do plano."
+  },
+  "body8": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. No **Vault**, selecione o Espaço correto e abra a pasta de destino.\n2. Clique em **Enviar**, selecione um ou mais arquivos e confirme no seletor do sistema operacional. A grade mostra um estado ocupado enquanto os arquivos são processados um de cada vez.\n3. Ou arraste arquivos soltos até a área tracejada do Vault. Se a seleção arrastada contiver um diretório, o app mostra **O Vault ainda não aceita pastas**. Só arquivos soltos no nível superior são enviados. O conteúdo de subpastas não é importado.\n4. Mantenha o app aberto até o aviso temporário dizer **Enviado** e mostrar o nome do arquivo ou a quantidade de arquivos.\n5. Confira se cada novo cartão de arquivo criptografado aparece na mesma pasta. O rótulo da extensão vem do nome. Ele não é uma pré-visualização descriptografada.",
+    "changed": true,
+    "why": "Melhora a descrição do arraste, separa as frases e mantém a grafia fixa de Espaço."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/vault-overview-2026-10-13.webp\"><img src=\"/screenshots/vault-overview-2026-10-13.webp\" alt=\"Visão da criptografia do Vault: texto em claro fica no aparelho enquanto blocos criptografados entram no armazenamento na nuvem.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>O fluxo de envio transmite blocos e metadados criptografados, em vez do conteúdo original do arquivo. <a href=\"/screenshots/vault-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Armazenamento, criptografia e recuperação",
+    "changed": false
+  },
+  "body16": {
+    "text": "Cada bloco criptografado pode conter até 4.194.304 bytes de texto em claro. A criptografia autenticada soma 16 bytes ao bloco na transmissão. Um manifesto criptografado do arquivo registra a sequência dos blocos e a raiz de integridade. Um manifesto raiz assinado separadamente vincula a raiz de Merkle do índice de pastas. O limite do bloco não é um limite de 4 MiB por arquivo.",
+    "changed": true,
+    "why": "Esclarece que o manifesto é criptografado e aplica o espaço inseparável das unidades."
+  },
+  "body18": {
+    "text": "Se um Espaço antigo não tiver vínculo válido com um espaço de trabalho de armazenamento, o primeiro envio pode receber HTTP 412. O app para computador vincula o Espaço ao espaço de trabalho de armazenamento ativo e tenta de novo uma vez. Esse vínculo define qual espaço de trabalho paga pelos bytes. Confira o espaço de trabalho ativo antes de enviar.",
+    "changed": true,
+    "why": "Distingue o Espaço criptografado do espaço de trabalho de armazenamento."
+  },
+  "body20": {
+    "text": "## Solução de problemas",
+    "changed": false
+  },
+  "body22": {
+    "text": "- **Erro ao enviar.** seguido de uma mensagem de cota: esvazie a lixeira desse espaço de trabalho, aumente o limite de armazenamento definido pelo administrador ou mude para um plano com armazenamento suficiente para toda a conta.\n- **This Space is not attached to a storage workspace yet - attach it to one of your workspaces before adding files** significa que não há espaço de trabalho válido para cobrar. Selecione um espaço de trabalho ativo válido e tente de novo.\n- **Arquivo não enviado**: tente um arquivo pequeno para distinguir um problema de memória ou conexão de um problema específico do arquivo. Os arquivos enviados com sucesso anteriormente numa seleção múltipla continuam armazenados. O lote não é uma operação em que tudo dá certo ou nada é aplicado.\n- Não presuma que soltar uma pasta preservou a árvore. Crie primeiro a estrutura necessária por um cliente compatível ou envie os arquivos à pasta atual do Vault.",
+    "changed": true,
+    "why": "Melhora os artigos, a comparação de problemas e a descrição dos envios anteriores preservados."
+  },
+  "body24": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body26": {
+    "text": "O dosya mostra **Enviado**, atualiza a pasta selecionada e mostra cada item confirmado com sucesso. O conteúdo foi criptografado localmente. O armazenamento recebe blocos de dados criptografados, um manifesto criptografado do arquivo e dados criptografados do índice de pastas. Um manifesto raiz assinado separadamente vincula a raiz de Merkle do índice de pastas. Uma falha num arquivo posterior não desfaz os envios já concluídos.",
+    "changed": true,
+    "why": "Esclarece o manifesto criptografado e distingue os arquivos dos envios concluídos."
+  },
+  "body28": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body30": {
+    "text": "- [Entenda o Vault](/files/vault-overview)\n- [Recupere o Vault](/files/vault-recovery)\n",
+    "changed": true,
+    "why": "Mantém os links de ação no registro com você."
+  }
+}

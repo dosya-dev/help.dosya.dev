@@ -1,0 +1,102 @@
+{
+  "title": {
+    "text": "Einen gescheiterten dosya-Node in n8n behandeln",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie dosya-Node-Fehler, begrenzte Wiederholungen, Continue-On-Fail-Ausgabe sowie Tarif- und Berechtigungsablehnungen vor erneuter Verarbeitung eines Elements.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/n8n/nodes/Dosya/Dosya.node.ts, apps/n8n/nodes/Dosya/transport.ts, apps/n8n/test/transport.test.mts, apps/n8n/test/actions.test.mts quellengeprüft. n8n-Produktionsverhalten nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "n8n dosya-Node-Fehler beheben",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "n8n-Operationen im Dateiablauf",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Node-Fehler sichern, 403-Ablehnung beheben, Retry-After beachten und über sichere Wiederholung entscheiden.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zur Behandlung eines gescheiterten dosya-Nodes in n8n: Übersichtsseite der dosya-n8n-Integration.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Lesen Sie vor der erneuten Verarbeitung die Fehlermeldung und Beschreibung des Nodes. Der Node gibt die lesbare dosya-Ablehnung nach Möglichkeit unverändert zurück, ergänzt einen Behebungshinweis und wiederholt automatisch nur Anfragen, die sicher erneut ausgeführt werden können.",
+    "changed": true,
+    "why": "Die Sätze verwenden klare Bezüge auf den Node und die Wiederholungsbedingung."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Node-Fehler sichern, 403-Ablehnung beheben, Retry-After beachten und über sichere Wiederholung entscheiden.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Node-Fehler sichern, 403-Ablehnung beheben, Retry-After beachten und über sichere Wiederholung entscheiden. <a class=\"workflow-map-full\" href=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/n8n-handle-dosya-node-error-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Öffnen Sie den gescheiterten Durchlauf. Notieren Sie Node-Name, Elementindex, HTTP-Code, Meldung, Beschreibung und Zeit. Schwärzen Sie vor Weitergabe API-Schlüssel und öffentliche URLs.\n2. Ersetzen Sie bei **dosya.dev did not accept the API key** (`401`) falsch geschriebene, abgelaufene oder widerrufene Zugangsdaten. Wiederholung mit denselben stellt sie nicht wieder her.\n3. Folgen Sie bei `403` der genauen Ablehnung: Schreiben braucht Vollzugriff, REST erlaubt keinen Ordneranker, Mitgliedsberechtigungen und Workspace-Bindung gelten weiter.\n4. Prüfen Sie bei `404` die ID sowie Papierkorb oder Unsichtbarkeit für den API-Schlüssel. Vergleichen Sie bei `413` Datei und Tarif-/Workspace-/Schlüsselgrenzen pro Datei.\n5. Beachten Sie bei `429` Retry-After. Höchstens drei Versuche, Warten nur bis 30 Sekunden. Längere Fristen werden für einen Wait-Node oder späteren Durchlauf gemeldet.\n6. Entscheiden Sie über Wiederholung: Idempotente Leseabfragen/Ordnererstellung und Uploads mit Idempotenzkennung dürfen vorübergehende Transportfehler und 502/503/504 wiederholen, Freigabelinkerstellung nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Mit **Continue On Fail** wird jede gescheiterte Eingabe zu `{ \"error\": \"…\" }` mit zugeordnetem Eingabeindex. Spätere Eingaben laufen weiter. Ohne diese Option löst der Node einen Fehler aus und stoppt. Frühere Erfolge werden bei späterem Fehler nicht rückgängig gemacht.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/n8n-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/n8n-integration-overview-2026-10-13.webp\" alt=\"Referenz zur Behandlung eines gescheiterten dosya-Nodes in n8n: Übersichtsseite der dosya-n8n-Integration.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zur Behandlung eines gescheiterten dosya-Nodes in n8n: Übersichtsseite der dosya-n8n-Integration. <a href=\"/screenshots/n8n-integration-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Der korrigierte Durchlauf endet erfolgreich oder liefert bewusst ein Fehlerelement je gescheiterter Eingabe. Wiederholungen bleiben begrenzt, lange Serverfristen werden beachtet. Möglicherweise abgeschlossene nicht idempotente Aktionen werden vor einer weiteren Anfrage geprüft.",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "**Could not reach dosya.dev** warnt bei nicht idempotenten Schritten ausdrücklich davor, dass die Aktion bereits ausgeführt worden sein kann. Speichermeldungen, die mit **You’ve used …** beginnen, erfordern freien Speicher im Tarif oder ein Upgrade. Eine Workspace-Speichergrenze muss dessen Admin separat erhöhen.",
+    "changed": true,
+    "why": "Die Warnung und die Tarifmeldung sind in vollständigen, natürlichen Sätzen formuliert."
+  },
+  "body18": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "- [dosya mit n8n verbinden](/integrations/n8n-connect)\n- [n8n-Dateiablauf erstellen](/integrations/n8n-workflow)\n",
+    "changed": false,
+    "why": ""
+  }
+}

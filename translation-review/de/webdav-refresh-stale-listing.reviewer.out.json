@@ -1,0 +1,46 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine veraltete WebDAV-Ordnerliste erneuern",
+    "summary": "Erneuern Sie WebDAV-Ordnerlisten nach Änderungen anderer Clients. Beachten Sie 60 Sekunden Servercache und erkennen Sie gekürzte große Listen.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/api/src/lib/webdav/listing-cache.ts, apps/api/src/lib/webdav/methods/propfind.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/lib/webdav/path-resolver.ts, apps/api/src/lib/webdav/views.ts, apps/api/src/pages/webdav/[...path].ts quellengeprüft. Keinen Produktionsordnercache gemessen.",
+    "keyword0": "Veraltete WebDAV-Ordnerliste erneuern",
+    "keyword1": "WebDAV-Verbindungen zuverlässig nutzen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: Element in dosyas Dateiansicht prüfen, passenden Ordner unter All öffnen, 60 Sekunden warten und PROPFIND-Kürzung prüfen.",
+    "alt8": "dosya-WebDAV-Seite mit benannter Verbindungs-URL und dem hier aktualisierten Schritt Browse.",
+    "body0": "dosya verwirft WebDAV-Ordnercaches nach unterstützten Änderungen. Falls das ausbleibt, begrenzt eine serverseitige Frist von 60 Sekunden veraltete Listen direkter Kinder. Desktop-Clients können länger selbst zwischenspeichern. Aktualisieren Sie daher den genauen Ordner und vergleichen Sie ihn vor erneutem Mounten mit dosyas Dateiansicht.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: Element in dosyas Dateiansicht prüfen, passenden Ordner unter All öffnen, 60 Sekunden warten und PROPFIND-Kürzung prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Element in dosyas Dateiansicht prüfen, passenden Ordner unter All öffnen, 60 Sekunden warten und PROPFIND-Kürzung prüfen. <a class=\"workflow-map-full\" href=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-refresh-stale-listing-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "Ein Cache-Treffer kann einen alten Kindeintrag bis zum Gültigkeitsende behalten. Fehlende Elemente bedeuten aber nicht immer Berechtigungsfehler. Verborgener Inhalt bleibt ohne Zugriff bewusst unsichtbar. Flache virtuelle Ansichten können sich unabhängig vom echten Dateispeicherort unter **All** ändern.",
+    "body6": "## Schritte",
+    "body8": "1. Prüfen Sie unter dosya **Dateien** den aktuellen Workspace, den echten Ordner, den genauen Namen und ob das Element erstellt, umbenannt, verschoben, ersetzt, gelöscht oder wiederhergestellt wurde. Nutzen Sie diese Browseransicht als maßgebliche Referenz.\n2. Öffnen Sie im WebDAV-Client den passenden Ordner unter **All** oder im gebundenen Stamm. Vergleichen Sie keinen echten Ordner mit **Documents**, **Images**, **Shared** oder einer anderen flachen Ansicht.\n3. Aktualisieren oder laden Sie diesen Ordner im Client neu. Verlassen Sie ihn und öffnen Sie ihn erneut. Ein erfolgreiches WebDAV-Schreiben verwirft Quell- und Ziellisten normalerweise sofort.\n4. Bleibt die alte Liste bestehen, warten Sie mindestens 60 Sekunden und aktualisieren Sie erneut. dosyas serverseitiger Lesecache nutzt diese feste Gültigkeitsdauer bei höchstens 1.000 direkten Kindern. Größere Ordner werden frisch gelesen.\n5. Trennen und mounten Sie erst nach dem zweiten Neuladen und ohne aktive Schreibzugriffe neu. Öffnen Sie denselben Pfad und vergleichen Sie Namen und Größe mit dem Browser.\n6. Fehlen weiterhin Einträge, testen Sie einen bekannten Pfad direkt und erfassen Sie die PROPFIND-Antwort. Depth:1 begrenzt auf 25.000 sichtbare Elemente und meldet `X-Dosya-Truncated: returned/total`. Ein Neuladen zeigt keine Einträge jenseits dieser Grenze.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-webdav-overview-2026-10-13.webp\" alt=\"dosya-WebDAV-Seite mit benannter Verbindungs-URL und dem hier aktualisierten Schritt Browse.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>dosya-WebDAV-Seite mit benannter Verbindungs-URL und dem hier aktualisierten Schritt Browse. <a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "**Resource not found** kann einen fehlenden oder verborgenen Pfad meinen. Ein ordnergebundener API-Schlüssel zeigt nur seinen Teilbaum. Wird der Anker gelöscht, verweigert der Mount Zugriff. Wechseln Sie nicht zum Sichtbarmachen auf breitere Zugangsdaten, sofern Rolle und Aufgabe diesen Umfang nicht wirklich brauchen.",
+    "body14": "Aktualisieren und erneutes Mounten sind Leseaktionen, solange keine Datei geöffnet ist. Sie nehmen kein Umbenennen zurück, stellen nichts Gelöschtes wieder her und erzeugen keinen fehlenden Upload neu.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Nach dem Aktualisieren, dem Verstreichen der 60-Sekunden-Frist oder einem sauberen Neu-Mount entspricht der gemountete Ordner der geprüften dosya-Dateiansicht. Andernfalls belegen die Daten einen verborgenen oder gebundenen Pfad, den falschen Workspace, eine fehlende Ressource oder eine Kürzung auf 25.000 Elemente statt einer unbegrenzten Cache-Annahme.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Mit WebDAV verbinden](/integrations/webdav)\n- [WebDAV-Sperr- und Berechtigungsfehler beheben](/integrations/webdav-lock-permission-errors)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Account for means allowing for cache expiry, not a Konto."
+    },
+    "body8": {
+      "term": "Save means preserving evidence/listing state, not a form action. Depth:1 and the 25,000-item limit are literal protocol details.",
+      "decimal": "Dots mark German thousands groups (1.000, 1.200 and/or 25.000), not decimal fractions. All original integer limits are unchanged."
+    },
+    "body18": {
+      "decimal": "Dots mark German thousands groups (1.000, 1.200 and/or 25.000), not decimal fractions. All original integer limits are unchanged.",
+      "term": " The same verified workspace and real folder remain the comparison location; no geographic session location is introduced."
+    },
+    "alt8": {
+      "term": " Hier refers to the same WebDAV guide and its reference capture, not a different operation."
+    },
+    "body10": {
+      "term": " Hier refers to the same WebDAV guide and its reference capture, not a different operation."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Envie um arquivo com a API REST",
+    "summary": "Inicialize um envio REST, envie bytes em uma ou várias partes retomáveis, verifique o arquivo armazenado e trate limites, conflitos e respostas perdidas com segurança.",
+    "verification": "Fontes revisadas em 2026-10-14. Evidências: ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧, ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧, ⟦KEEPTOKENQ⟧, ⟦KEEPTOKENR⟧, ⟦KEEPTOKENS⟧, ⟦KEEPTOKENT⟧, ⟦KEEPTOKENU⟧, ⟦KEEPTOKENV⟧, ⟦KEEPTOKENW⟧, ⟦KEEPTOKENX⟧, ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧, ⟦KEEPTOKENAA⟧, ⟦KEEPTOKENAB⟧, ⟦KEEPTOKENAC⟧, ⟦KEEPTOKENAD⟧ e ⟦KEEPTOKENAE⟧. Contratos e testes do repositório verificados localmente, sem usar requisições nem credenciais de produção.",
+    "keyword0": "API REST",
+    "keyword1": "envio de arquivos",
+    "keyword2": "armazenamento na nuvem",
+    "keyword3": "envio em várias partes",
+    "keyword4": "autenticação da API",
+    "alt8": "Fluxo de trabalho para enviar um arquivo com a API REST: criar o envio, enviar bytes, concluir e verificar o arquivo retornado na pasta de destino.",
+    "body0": "Envie um arquivo pela API REST abrindo uma sessão de envio, enviando seus bytes e lendo a resposta final do arquivo. A inicialização reserva uma transferência. Ela **não** indica que o arquivo armazenado está pronto. Arquivos pequenos terminam com um PUT. Envios em várias partes exigem uma chamada de conclusão separada.",
+    "body2": "## Credencial e destino",
+    "body4": "Abra [**Perfil → Chaves de API**](⟦KEEPTOKENDX⟧), selecione ⟦KEEPTOKENEA⟧, escolha ⟦KEEPTOKENEB⟧ e abra ⟦KEEPTOKENEC⟧. Escolha ⟦KEEPTOKENED⟧ e marque ⟦KEEPTOKENEE⟧. Guarde de forma privada o token mostrado uma vez em ⟦KEEPTOKENEF⟧. Fixar um espaço de trabalho é aceito, mas uma pasta de acesso restrito em uma chave comum não funciona por REST.",
+    "body6": "Você precisa do ⟦KEEPTOKENAJ⟧ de destino e, para uma subpasta, de ⟦KEEPTOKENAK⟧. Uma chave só de envio abre e consulta sessões de envio, mas não lista arquivos comuns nem espaços de trabalho. Obtenha IDs com outra credencial autorizada para leitura ou pelas requisições do app autenticado. Não amplie temporariamente uma chave de produção só para descobrir o destino.",
+    "body8": "Para descobrir IDs com uma chave de leitura autorizada, forneça-a de forma privada como ⟦KEEPTOKENAL⟧ e requisite a lista de espaços de trabalho:",
+    "body12": "Copie o ⟦KEEPTOKENAM⟧ do espaço de trabalho pretendido em ⟦KEEPTOKENAN⟧. Depois, requisite ⟦KEEPTOKENAO⟧ com a mesma autorização de leitura para ver a listagem da raiz. Copie o ID da pasta de destino das pastas retornadas. Para examinar uma pasta aninhada, informe também ⟦KEEPTOKENAP⟧. Use esses IDs com a credencial de envio. Nomes legíveis não são IDs de API.",
+    "body14": "Sua participação no espaço de trabalho deve permitir **upload_files** e acesso à página de envios. O destino deve estar dentro da restrição do membro, ser visível a ele e aceitar novo conteúdo. Bloqueios de pasta ou arquivo, regra de extensão, cota do proprietário, limite de armazenamento do membro ou configuração de envios simultâneos podem impedir a transferência.",
+    "body16": "⟦KEEPTOKENDL⟧⟦KEEPTOKENDM⟧⟦KEEPTOKENDN⟧⟦KEEPTOKENDO⟧⟦KEEPTOKENDP⟧⟦KEEPTOKENDQ⟧⟦KEEPTOKENDR⟧⟦KEEPTOKENDS⟧Fluxo de trabalho para enviar um arquivo com a API REST: criar o envio, enviar bytes, concluir e verificar o arquivo retornado na pasta de destino. ⟦KEEPTOKENDT⟧Abrir captura de tela em tamanho original⟦KEEPTOKENDU⟧.⟦KEEPTOKENDV⟧⟦KEEPTOKENDW⟧",
+    "body18": "## Etapas: envie um arquivo pequeno de teste com curl",
+    "body20": "Forneça ⟦KEEPTOKENAQ⟧ de forma privada e troque o marcador do espaço de trabalho por um ID real autorizado. O exemplo exige curl e Python 3. Ele cria um arquivo de **12 bytes** e o envia à raiz do espaço de trabalho:",
+    "body24": "Pare se a inicialização falhar. Não faça o PUT com um caminho antigo de outra tentativa. Inclua ⟦KEEPTOKENAR⟧ no JSON de inicialização para uma pasta de destino conhecida. Nomes são normalizados para remover separadores de caminho, travessia e caracteres de controle, depois validados pelo limite de **255 caracteres**. Em ⟦KEEPTOKENAS⟧, envie o número inteiro de bytes reais, não MB nem texto formatado.",
+    "body26": "A inicialização retorna **201** com ⟦KEEPTOKENAT⟧, ⟦KEEPTOKENAU⟧, ⟦KEEPTOKENAV⟧, ⟦KEEPTOKENAW⟧, ⟦KEEPTOKENAX⟧, ⟦KEEPTOKENAY⟧, ⟦KEEPTOKENAZ⟧, ⟦KEEPTOKENBA⟧ e ⟦KEEPTOKENBB⟧. Para arquivos de até **52.428.800 bytes (50 MiB)**, ⟦KEEPTOKENBC⟧ é null, exceto se ⟦KEEPTOKENBD⟧ tiver sido solicitado. A região vem do espaço de trabalho. Informar outra no cliente não altera a região do arquivo.",
+    "body28": "A resposta **201** do PUT contém ⟦KEEPTOKENBE⟧ e ⟦KEEPTOKENBF⟧, incluindo ⟦KEEPTOKENBG⟧, ⟦KEEPTOKENBH⟧, ⟦KEEPTOKENBI⟧, ⟦KEEPTOKENBJ⟧, ⟦KEEPTOKENBK⟧, ⟦KEEPTOKENBL⟧, ⟦KEEPTOKENBM⟧ e ⟦KEEPTOKENBN⟧. Compare ⟦KEEPTOKENBO⟧ com o arquivo local e guarde o ID. Uma chave só de envio pode confirmar a conclusão pelo status da sessão. Use a lista do app autenticado ou uma chave de leitura para verificar o arquivo de forma independente. Só enviar não cria link público nem manda e-mail a destinatários.",
+    "body30": "## Envio em várias partes e retomada",
+    "body32": "Acima de 50 MiB, use os valores de ⟦KEEPTOKENBP⟧ retornados. Cada parte tem **10.485.760 bytes (10 MiB)**, exceto a última, menor. ⟦KEEPTOKENBQ⟧ é o tamanho declarado dividido pelo tamanho da parte, arredondado para cima. Para arquivos maiores que zero, você também pode solicitar ⟦KEEPTOKENBR⟧. Forçar várias partes para zero bytes é recusado.",
+    "body34": "Para um arquivo local maior, monte um novo corpo de inicialização com o tamanho real, sem manter os valores de teste de 12 bytes. Este comando Python substitui ⟦KEEPTOKENBS⟧ usando o espaço de trabalho já escolhido. Mude ⟦KEEPTOKENBT⟧ e inclua ⟦KEEPTOKENBU⟧ conhecido se necessário:",
+    "body38": "Execute o ⟦KEEPTOKENBV⟧ anterior com esse corpo, salve a resposta em ⟦KEEPTOKENBW⟧ e use o mesmo arquivo local inalterado no programa retomável abaixo. Guarde o JSON de inicialização bem-sucedida para retomar a mesma sessão após interrupções. O programa Python 3 abaixo envia as partes faltantes em sequência e conclui o envio. Salve como ⟦KEEPTOKENBX⟧, defina a variável de ambiente privada ⟦KEEPTOKENBY⟧ e execute ⟦KEEPTOKENBZ⟧. A inicialização precisa ter ⟦KEEPTOKENCA⟧ diferente de null:",
+    "body42": "Mantenha o arquivo local inalterado. O mesmo tamanho não garante o mesmo conteúdo. A numeração das partes começa em um e não pode passar de ⟦KEEPTOKENCB⟧. Repetir uma parte já registrada retorna seu ETag salvo com ⟦KEEPTOKENCC⟧, sem substituir seus bytes. HTTP **413** com ⟦KEEPTOKENCD⟧ indica parte grande demais. Partes vazias são recusadas com ⟦KEEPTOKENCE⟧.",
+    "body44": "A requisição de conclusão é um ⟦KEEPTOKENCF⟧ a ⟦KEEPTOKENCG⟧. O servidor já registra as partes, sem exigir uma lista de ETags do cliente. A resposta sobre partes faltantes informa ⟦KEEPTOKENCH⟧ Consulte o status, envie as partes faltantes e conclua de novo. Não repita a inicialização como operação idempotente: ela abre outra sessão, e nenhum cabeçalho ⟦KEEPTOKENCI⟧ protege este endpoint.",
+    "body46": "## Tempos limite, conflitos e recuperação segura",
+    "body48": "⟦KEEPTOKENCJ⟧ retorna ⟦KEEPTOKENCK⟧, ⟦KEEPTOKENCL⟧, ⟦KEEPTOKENCM⟧, ⟦KEEPTOKENCN⟧, ⟦KEEPTOKENCO⟧, ⟦KEEPTOKENCP⟧ e ⟦KEEPTOKENCQ⟧. ⟦KEEPTOKENCR⟧ é null até concluir. Se perder a resposta final, confira esse endpoint primeiro. Uma sessão ⟦KEEPTOKENCS⟧ e seu ID permitem recuperar o resultado sem enviar outra versão.",
+    "body50": "Uma sessão pendente nunca iniciada pode ser encerrada após ⟦KEEPTOKENEG⟧ sem atividade. Sessões em várias partes iniciadas podem ser encerradas após ⟦KEEPTOKENEH⟧ sem gravar dados. A limpeza não promete um prazo de validade exato. Reinicie uma sessão encerrada com nova inicialização e reenvie todas as partes. Uma vaga abandonada no limite de transferências simultâneas da credencial expira após ⟦KEEPTOKENEI⟧ sem renovação. Requisições de partes renovam a vaga do envio ativo.",
+    "body52": "| Erro | Recuperação |\n| --- | --- |\n| **403**, ⟦KEEPTOKENCT⟧ | Peça ao administrador do espaço de trabalho a permissão necessária ou escolha um destino permitido. |\n| **403**, ⟦KEEPTOKENCU⟧ | A função precisa de acesso à página e permissão de envio para envios REST. |\n| **404**, ⟦KEEPTOKENCV⟧ | Confirme que o ID é deste espaço de trabalho e está visível. Não use o nome da pasta no lugar. |\n| **403**, ⟦KEEPTOKENCW⟧ | Resolva o bloqueio de destino com um administrador autorizado antes de repetir. |\n| **400**, ⟦KEEPTOKENCX⟧ | Use um arquivo menor ou peça ao administrador para alterar essa regra do espaço de trabalho. |\n| **413** por limite de tamanho de arquivo da credencial | Troque a chave só se houver autorização para limite maior. O servidor também confere os bytes recebidos. |\n| **400** com ⟦KEEPTOKENCY⟧ | Conclua ou cancele outras transferências. Confira ⟦KEEPTOKENCZ⟧ na resposta. |\n| **409**, ⟦KEEPTOKENDA⟧ | Consulte o status e recupere o ID do arquivo armazenado. |\n| **429** ou **503** que permite nova tentativa | Respeite ⟦KEEPTOKENDB⟧. Guarde o estado das partes e reenvie as faltantes em vez de abrir sessões substitutas em paralelo. |",
+    "body54": "As verificações de armazenamento, tamanho/extensão, limite por membro e envios simultâneos vêm antes da validação de destino/versão. A conclusão verifica de novo os limites aplicáveis com os bytes recebidos. Passar na inicialização não garante sucesso ao finalizar.",
+    "body56": "Um envio com nome igual pode virar nova versão de um arquivo existente se seu acesso permitir. Um envio nem sempre cria um arquivo novo. Para substituir de propósito, envie ⟦KEEPTOKENDC⟧ e o último ⟦KEEPTOKENDD⟧ visto na inicialização. Uma versão desatualizada gera **409** ⟦KEEPTOKENDE⟧. Atualize e decida se vai substituir os dados mais recentes. Use nome único em testes para evitar mudar versões sem querer. A regra de retenção max_versions do espaço de trabalho pode apagar permanentemente objetos de versões antigas após uma substituição bem-sucedida. Sem essa configuração, o padrão é **10 entradas de versão retidas**. Salve as revisões antigas necessárias antes de substituir, sem supor que todo envio mantém histórico ilimitado.",
+    "body58": "Para abandonar uma sessão incompleta, envie ⟦KEEPTOKENDF⟧ com a mesma autorização. Isso cancela o armazenamento parcial e encerra a sessão. Sessões ausentes ou com falha retornam ⟦KEEPTOKENDG⟧ com ⟦KEEPTOKENDH⟧. Sessões concluídas retornam **409** e não são excluídas por este endpoint. Cancelar descarta o progresso não salvo da transferência, sem desfazer um arquivo ou versão concluídos.",
+    "body60": "No caminho de PUT único, você pode enviar ⟦KEEPTOKENDI⟧ com exatamente 64 caracteres hexadecimais do SHA-256 esperado. Um hash igual define ⟦KEEPTOKENDJ⟧. Divergência gera **400** ⟦KEEPTOKENDK⟧ com hashes esperado e recebido. Sem esse cabeçalho, false indica que o cliente não enviou hash, não uma verificação malsucedida. A conclusão em várias partes não tem a mesma garantia de hash em uma única operação. Confira os bytes baixados separadamente quando a integridade for essencial.",
+    "body62": "Não inclua tokens nos registros de depuração e guarde os metadados da sessão de forma privada. Não é possível recuperar um token perdido pela linha mascarada da lista. Revogue credenciais comprometidas. Não envie cabeçalhos de autorização de envio ao suporte.",
+    "body64": "## Resultado esperado",
+    "body66": "Uma sessão concluída informa um arquivo durável no espaço de trabalho e na pasta escolhidos. O total de bytes retornado reflete o corpo recebido. Um alvo existente de mesmo nome pode ter recebido outra versão. Confirme ID, tamanho e versão antes de considerar o envio bem-sucedido.",
+    "body68": "## Guias relacionados",
+    "body70": "- [Crie uma credencial de API com escopo limitado](⟦KEEPTOKENDY⟧)\n- [Verifique os bytes do arquivo ao baixá-lo](⟦KEEPTOKENDZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body4": {
+      "catalog": "Profile/API keys path uses the established actual web profile navigation and page heading; remaining supplied controls retained exact."
+    },
+    "body50": {
+      "nbsp": "24 horas is immutable catalog value of supplied protected emphasis; other actual protected timings retain exact approved catalog spacing.",
+      "term": "Nova modifies inicialização. Glossary Novo is restricted to the creation menu."
+    },
+    "body26": {
+      "number": "52,428,800 bytes rendered with Brazilian thousands grouping 52.428.800; 50 MiB unchanged.",
+      "decimal": "52.428.800 is Brazilian thousands grouping, not a decimal point. Byte count remains exactly52428800.",
+      "term": "Muda de região is the location change denied by the canonical sentence; not a Move button."
+    },
+    "body32": {
+      "number": "10,485,760 bytes rendered with Brazilian grouping 10.485.760; 10 MiB unchanged.",
+      "decimal": "10.485.760 is Brazilian thousands grouping, not decimal point. Exactbytecount10485760 unchanged.",
+      "term": "Pedir force_multipart is an optional initialization request setting, not a visible label."
+    },
+    "alt8": {
+      "term": "Enviar bytes is the upstream transfer in this upload flow; no download baixar is being described."
+    },
+    "body8": {
+      "term": "Requisite is the imperative for requesting the workspace list."
+    },
+    "body12": {
+      "term": "Copie is imperative inflection; glossary cópia is file-name suffix, not the verb copying an ID."
+    },
+    "body16": {
+      "term": "Enviar bytes describes the upload transfer, not download."
+    },
+    "body20": {
+      "term": "Marcador is the example workspace placeholder to replace; representação local is only a synced-file placeholder."
+    },
+    "body30": {
+      "term": "Envio em várias partes names this same multipart transfer flow."
+    },
+    "body42": {
+      "term": "Parte is the upload multipart payload; glossary bloco applies to encrypted chunks, a different concept."
+    },
+    "body52": {
+      "term": "Grant here means the administrator authorizing an upload action, not a sealed cryptographic concessão de acesso."
+    },
+    "body56": {
+      "term": "Nova versão/outra versão retains new-version meaning. Novo menu noun does not apply."
+    },
+    "body66": {
+      "term": "Envio refers to this same upload transfer; outra versão is its new version in context, not a Novo menu."
+    },
+    "summary": {
+      "term": "In this field, 'single or resumable multipart bytes, verify the stored file, and recover safely from limits, conflicts and lost responses.' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence."
+    },
+    "body0": {
+      "term": "In this field, 'nse reserves a transfer; it does **not** mean a stored file is ready. Small files finish with one PUT; multipart uploads need a separate completion call.' describes saved/persisted data or configuration. The reviewed target retains that persistence (or the same contextual reference to the cloud file) rather than asserting a compression method. The glossary stored→sem compressão is explicitly scoped to ZIP method0; that scope does not apply to this occurrence."
+    },
+    "body34": {
+      "term": "Build a fresh initialization body is Monte um novo corpo de inicialização using the actual file size. This is an ordinary construct verb, not compilation."
+    }
+  }
+}

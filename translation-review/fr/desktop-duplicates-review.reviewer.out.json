@@ -1,0 +1,104 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Examiner les doublons dans l’application de bureau",
+    "summary": "Examinez les groupes de doublons selon le chemin, l’ancienneté, le nombre de copies et le volume récupérable avant de choisir, dans chaque espace de travail, les fichiers cloud à conserver.",
+    "verification": "Regroupement et visibilité des doublons vérifiés dans `apps/desktop/src/renderer/pages/DuplicatesPage.tsx`, `renderer/lib/duplicates.ts` et l’API `duplicates.ts`/`lib/duplicates/group.ts` le 14/10/2026. L’état de l’analyse en production n’a pas été échantillonné.",
+    "keyword0": "examen des doublons sur ordinateur",
+    "keyword1": "Carte, doublons et médias sur le bureau",
+    "keyword2": "Aide Dosya",
+    "keyword3": "stockage cloud sur ordinateur",
+    "alt7": "Processus d’examen des doublons : groupes au contenu identique, chemins de dossiers, indication de la copie la plus récente et octets récupérables.",
+    "alt8": "Interface de bureau Dosya utilisée pour accéder à la page Doublons de l’espace de travail actif et examiner les emplacements des fichiers.",
+    "body0": "Ouvrez **Doublons** pour examiner les fichiers actifs ayant le même hachage de contenu. Le regroupement compare le contenu, et non le nom. Un groupe peut contenir des fichiers de noms différents, tandis que les fichiers de même nom mais aux octets différents restent séparés.",
+    "body2": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\" alt=\"Processus d’examen des doublons : groupes au contenu identique, chemins de dossiers, indication de la copie la plus récente et octets récupérables.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Examinez chaque groupe au contenu identique et ouvrez les liens vers ses dossiers avant de décider quelle copie conserver. <a href=\"/screenshots/desktop-duplicates-review-help-workflow-2026-10-14.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "body4": "## Avant de commencer",
+    "body6": "- Sélectionnez le bon espace de travail. Les résultats restent séparés entre espaces de travail.\n- L’accès aux pages de fichiers est requis. Les membres limités à un dossier ne voient que les doublons de leur sous-arborescence autorisée. Les éléments masqués non consultables sont exclus avant le regroupement.\n- Attendez que l’indicateur d’analyse se stabilise avant de conclure à l’absence de doublons. Le calcul des hachages lit le contenu des fichiers et s’effectue de manière asynchrone.\n- Tenez compte du contexte métier, juridique ou lié au processus. Des fichiers ayant des octets identiques peuvent néanmoins avoir des usages différents selon leur chemin.",
+    "body8": "## Étapes",
+    "body10": "1. Choisissez **Doublons** dans le menu de navigation de l’application de bureau. Le sous-titre indique **Fichiers identiques par leur contenu, et non par leur nom.**\n2. Si la bannière affiche **Still scanning N files. This list will fill in as it goes.**, laissez la page ouverte. L’application de bureau actualise la page toutes les **15 secondes** tant que des candidats restent en attente.\n3. Lisez le récapitulatif : **N duplicate groups · X reclaimable**. Le total récupérable est l’espace libérable en conservant une copie par groupe de contenu identique. Les groupes sont classés par volume récupérable décroissant, et la page affiche au plus **100 groupes**, même si les totaux du récapitulatif couvrent l’ensemble des résultats.\n4. Dans chaque carte, comparez le nombre de copies et les octets récupérables. Les copies sont classées de la plus récente à la plus ancienne ; la première porte le badge **Le plus récent**. Ce badge se fonde sur la date de création ; il ne garantit ni que la copie est la bonne ni que son dossier est à privilégier.\n5. Sélectionnez l’un des chemins de dossier affichés, comme **Racine de l’espace de travail**, pour ouvrir le fichier dans le panneau de détails Fichiers. Vérifiez le nom, l’importateur, le chemin et l’usage prévu avant de cocher sa case.\n6. Si nécessaire, choisissez **Sélectionner tout sauf le plus récent**. Cela sélectionne toutes les copies autres que l’entrée la plus récente dans chaque groupe affiché. Examinez chaque ligne sélectionnée ; utilisez **Effacer** pour annuler la sélection sans modifier les fichiers.",
+    "body12": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"Interface de bureau Dosya utilisée pour accéder à la page Doublons de l’espace de travail actif et examiner les emplacements des fichiers.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Confirmez l’espace de travail actif dans l’interface de bureau, car les groupes de doublons sont limités aux fichiers visibles du membre dans cet espace. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "body14": "Les fichiers de plus de **256 Mio** sont marqués comme trop volumineux par l’analyseur de hachage actuel et ne sont pas hachés dans cette version. Le hachage n’est plus réessayé après **3 tentatives**. Ces limites peuvent expliquer pourquoi des fichiers que vous pensez identiques n’apparaissent pas ensemble.",
+    "body16": "## Résultat attendu",
+    "body18": "Chaque carte visible contient au moins deux fichiers actifs ayant le même hachage de contenu, leurs dossiers, leur âge et le volume récupérable calculé. Votre sélection ne contient que des copies que vous avez examinées vous-même. Aucun fichier n’est modifié tant que vous n’utilisez pas **Supprimer** et ne confirmez pas la boîte de dialogue de la corbeille.",
+    "body20": "Un état **Pas de doublons** signifie qu’aucun groupe de contenu identique n’est actuellement affiché dans le périmètre visible par ce membre. L’analyse des doublons s’active à la demande pour chaque espace de travail, mais la page actuelle de l’application de bureau n’affiche pas l’indicateur d’API `scan_enabled` ; une analyse désactivée peut donc ressembler à un résultat vide. Si l’analyse est en attente, désactivée, a épuisé ses tentatives ou a ignoré un fichier dépassant la limite de hachage, ne considérez pas l’état vide comme la preuve que chaque objet stocké a été comparé.",
+    "body22": "## Résolution des problèmes",
+    "body24": "La page indique « Couldn't check for duplicates. » Sélectionnez **Réessayer**. Vérifiez que l’espace de travail existe encore, que votre session est active et que votre rôle a accès aux fichiers.",
+    "body26": "**Une copie masquée est absente.** L’API applique les mêmes règles de visibilité des éléments masqués que la page Fichiers avant le regroupement. Demandez à un administrateur autorisé de l’espace de travail de l’examiner ; la page des doublons ne divulgue pas les chemins masqués.",
+    "body28": "**L’option Select all but newest a conservé la mauvaise copie.** Choisissez **Effacer**, puis sélectionnez les lignes individuellement. Le repère du plus récent repose sur `created_at` ; l’ID départage les égalités de façon stable.",
+    "body30": "**Le récapitulatif dépasse le contenu affiché.** Seuls les 100 premiers groupes sont renvoyés, classés selon les octets récupérables. Nettoyez les groupes examinés, puis actualisez pour afficher les résultats suivants.",
+    "body32": "## Guides associés",
+    "body34": "- [Examiner les doublons exacts](/files/review-duplicates)\n- [Restaurer les fichiers supprimés](/files/restore-deleted)\n"
+  },
+  "terms": [
+    {
+      "en": "duplicate",
+      "fr": "doublon",
+      "pos": "noun m",
+      "where": "desktop duplicate-file help article",
+      "rejected": []
+    },
+    {
+      "en": "duplicate group",
+      "fr": "groupe de doublons",
+      "pos": "noun m",
+      "where": "desktop duplicate-file help article",
+      "rejected": []
+    },
+    {
+      "en": "hash scanner",
+      "fr": "analyseur de hachage",
+      "pos": "noun m",
+      "where": "desktop duplicate scanning limits",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body10": {
+      "correction": "À l’étape 5, le chemin affiché peut être choisi librement ; le libellé protégé est un exemple, et non une condition. La formulation reste dans la limite de 1 579 caractères.",
+      "term": "Le texte en gras « N duplicate groups · X reclaimable » est un contrôle d’interface anglais sans traduction au catalogue et doit rester strictement inchangé.",
+      "meaning": "À l’étape 4, la mise en garde est rétablie : la date de création détermine la copie la plus récente, sans garantir qu’il s’agit de la bonne copie ni que son dossier est à privilégier. Le reste du texte est inchangé.",
+      "length": "À l’étape 3, « au maximum » devient « au plus » pour ramener la longueur développée de 1 580 à 1 577 caractères, sans modifier la limite de 100 groupes ni les libellés protégés."
+    },
+    "summary": {
+      "correction": "« Les fichiers du stockage cloud » devient « les fichiers cloud » pour respecter la limite de 198 caractères. Le terme « doublons » et les critères d’examen sont conservés."
+    },
+    "alt7": {
+      "correction": "Description raccourcie pour respecter la limite de 147 caractères, avec maintien de tous les éléments décrits."
+    },
+    "body0": {
+      "correction": "Formulation condensée pour respecter la limite, libellé protégé compris. La distinction entre contenu et nom reste explicite."
+    },
+    "body6": {
+      "correction": "Liste raccourcie sans modifier les restrictions d’accès, le filtrage préalable des éléments masqués ni le fonctionnement asynchrone du hachage."
+    },
+    "body14": {
+      "correction": "Phrase sur les nouvelles tentatives raccourcie et espace insécable entre 256 et Mio. Le seuil et le nombre de tentatives restent inchangés."
+    },
+    "body18": {
+      "correction": "Description des dossiers et du volume récupérable condensée pour respecter la limite, libellé protégé compris. Les deux conditions préalables à toute modification restent explicites."
+    },
+    "body26": {
+      "correction": "Dernier verbe mis au présent pour respecter la limite sans modifier la règle de confidentialité."
+    },
+    "body28": {
+      "correction": "« A gardé la mauvaise copie » distingue la copie conservée des copies sélectionnées pour suppression. Le critère temporel, le départage stable par ID et les jetons protégés sont conservés."
+    },
+    "body30": {
+      "correction": "Texte raccourci en conservant les 100 premiers groupes, leur classement et l’actualisation. « Nettoyez » évite de transformer le nettoyage des groupes en instruction de supprimer toutes leurs copies."
+    },
+    "body24": {
+      "correction": "Prose raccourcie pour respecter la limite, libellé protégé compris. Le message anglais et les trois vérifications restent inchangés dans leur sens."
+    },
+    "verification": {
+      "term": "Faux positif : « renderer » apparaît uniquement dans les chemins de code immuables `apps/desktop/src/renderer/pages/DuplicatesPage.tsx` et `renderer/lib/duplicates.ts`, et non comme terme de prose désignant le moteur de rendu. Ces chemins restent inchangés."
+    },
+    "keyword1": {
+      "correction": "Le thème de la carte est rétabli, en conservant les doublons, les médias et le contexte de bureau."
+    },
+    "body20": {
+      "correction": "« S’active sur demande » rétablit le caractère volontaire de l’activation pour chaque espace de travail, sans modifier les autres conditions ni la conséquence d’un résultat vide."
+    }
+  },
+  "generator": "codex4everyone/gpt-6.1-sol#medium",
+  "translationReviewedAt": "2026-10-28"
+}

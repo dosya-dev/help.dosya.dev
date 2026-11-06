@@ -40,9 +40,9 @@ export interface CategoryPage<T> {
   category:CategoryMeta;
   pagination:Paginated<T>;
 }
-export function categoryPages<T extends Guide>(articles:T[]):CategoryPage<T>[] {
+export function categoryPages<T extends Guide>(articles:T[],includeDrafts=false):CategoryPage<T>[] {
   return Object.entries(categories).flatMap(([categoryId,category])=>{
-    const guides=articles.filter(article=>article.data.status==='published'&&article.data.category===categoryId)
+    const guides=articles.filter(article=>(article.data.status==='published'||(includeDrafts&&article.data.status==='draft'))&&article.data.category===categoryId)
       .sort((a,b)=>a.data.articleSlug.localeCompare(b.data.articleSlug,'en'));
     if(!guides.length)return [];
     return Array.from({length:Math.ceil(guides.length/GUIDE_PAGE_SIZE)},(_,i)=>({

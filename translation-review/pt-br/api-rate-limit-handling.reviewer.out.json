@@ -1,0 +1,62 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Trate limites de requisições da API do dosya",
+    "summary": "Leia cabeçalhos de limite de requisições, respeite Retry-After, adicione variação aleatória limitada e repita com segurança, sem transformar um 429 temporário em tentativas contínuas.",
+    "verification": "Revisado localmente em 2026-10-15 com base em apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/usage/enforce.ts e apps/cli/src/client.ts. Não houve teste de carga em produção.",
+    "keyword0": "tratar limite de requisições da API",
+    "keyword1": "operações para desenvolvedores",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis do fluxo de trabalho mostram conferir cabeçalhos de limite de requisições, ler Retry-After, repetir só uma operação segura e limitar três esperas a 60 segundos.",
+    "alt8": "Visão geral para desenvolvedores do dosya com acessos à API e aos SDKs para tratar limites de requisições.",
+    "body0": "O dosya aplica mais de um limite. Tráfego autenticado geral e de envio tem limite de 300 requisições por minuto por usuário. Listagem tem 600 por minuto, e tráfego autenticado por IP tem 600 por minuto fora da exceção de sincronização do app para computador. Uma chave de API também pode ter sua própria cota por minuto.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis do fluxo de trabalho mostram conferir cabeçalhos de limite de requisições, ler Retry-After, repetir só uma operação segura e limitar três esperas a 60 segundos.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>O diagrama mostra conferir cabeçalhos de limite de requisições, ler Retry-After, repetir só uma operação segura e limitar três esperas a 60 segundos. <a class=\"workflow-map-full\" href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-rate-limit-handling-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Antes de começar",
+    "body6": "- Configure o cliente para preservar o status e os cabeçalhos. Analisar apenas o JSON faz você perder a indicação de nova tentativa.\n- Decida se repetir a requisição é seguro. Leituras geralmente são seguras. Alterações precisam de um comprovante específico da rota ou de um contrato de idempotência.\n- Mantenha a simultaneidade abaixo do limite documentado, em vez de depender de novas tentativas para controlar o fluxo.",
+    "body8": "## Etapas",
+    "body10": "1. Confira `X-RateLimit-Limit`, `X-RateLimit-Remaining` e `X-RateLimit-Reset` em toda resposta. O limitador geral também inclui esses cabeçalhos em requisições bem-sucedidas.\n2. Se o status for 429, leia `Retry-After` antes de analisar o corpo. Uma recusa por chave pode dizer `This API key has exceeded its requests-per-minute limit`. Nessa resposta, só a inclusão de `Retry-After` é garantida.\n3. Aguarde o prazo do servidor e acrescente uma pequena variação aleatória para os workers paralelos não retomarem juntos. Limite uma espera malformada ou excessiva conforme o prazo da tarefa.\n4. Após esperar, repita uma leitura ou um envio idempotente. Para movimentação, renomeação, envio à lixeira ou outra alteração com resultado incerto, confira o estado remoto em vez de repetir automaticamente.\n5. Limite o número de tentativas. A CLI do dosya faz no máximo três novas tentativas, usa esperas alternativas de 1, 3 e 8 segundos e limita um valor válido de `Retry-After` a 60 segundos.\n6. Registre a rota, o status, o número da tentativa e a espera sem registrar credenciais. Reduza a simultaneidade se os 429 voltarem após um intervalo completo de reinício do limite.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Visão geral para desenvolvedores do dosya com acessos à API e aos SDKs para tratar limites de requisições.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>A visão geral para desenvolvedores fornece os acessos à API e aos SDKs citados em “Trate limites de requisições da API do dosya”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body14": "## Resultado esperado",
+    "body16": "O cliente espera em vez de tentar continuamente, funciona quando a capacidade volta e para ao atingir seu limite de tentativas. A automação diferencia a cota por chave dos limites gerais por usuário ou IP, sem presumir cabeçalhos idênticos.",
+    "body18": "## Solução de problemas",
+    "body20": "**`Retry-After` ausente.** Use uma espera exponencial conservadora com variação aleatória. A alternativa da CLI é 1, 3 e depois 8 segundos.",
+    "body22": "**Uma alteração atingiu o tempo limite antes de receber o status.** Consulte o recurso ou o endpoint de comprovante. Só repita se a operação tiver idempotência documentada.",
+    "body24": "**O 429 continua após o reinício do limite.** Reduza a simultaneidade e confira a cota de requisições por minuto configurada na chave de API. Uma chave nova não remove proteções por usuário ou IP.",
+    "body26": "## Guias relacionados",
+    "body28": "- [Início rápido da API REST](/developers/rest-api-quickstart)\n- [Confira as entregas de webhook](/developers/webhook-deliveries)\n"
+  },
+  "terms": [
+    {
+      "en": "jitter (retry delay)",
+      "pt-BR": "variação aleatória",
+      "pos": "noun f",
+      "where": "small randomized addition to retry wait preventing synchronized workers; not media timing instability",
+      "rejected": []
+    },
+    {
+      "en": "idempotency",
+      "pt-BR": "idempotência",
+      "pos": "noun f",
+      "where": "documented operation contract allowing safe repeated execution without additional effect; distinct proof that an uncertain mutation completed",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body10": {
+      "term": "Remote state means server-side resource state, not an rclone conexão remota. Move is the noun movimentação, not button infinitive mover."
+    },
+    "body22": {
+      "term": "Receipt here is an operation confirmation, not a billing transaction receipt recibo."
+    },
+    "body24": {
+      "term": "New here is adjective nova for a replacement credential, not the creation-menu label Novo."
+    },
+    "alt8": {
+      "term": "Entry points are links/access points to API and SDKs, not archive entries entrada. Accessos preserves the scoped meaning."
+    },
+    "body12": {
+      "term": "Entry points are links/access points to API and SDKs, not archive entries entrada. Accessos preserves the scoped meaning."
+    }
+  }
+}

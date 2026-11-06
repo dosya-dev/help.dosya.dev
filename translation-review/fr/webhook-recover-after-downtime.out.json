@@ -1,0 +1,35 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Rétablir les envois de webhook après une panne du récepteur",
+    "summary": "Rétablissez le récepteur de webhook, vérifiez-le par un test contrôlé, réactivez le point de terminaison et renvoyez manuellement les événements en échec nécessaires sans doublons.",
+    "verification": "Sources examinées localement le 2026-10-14 dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}. Le rétablissement des envois de webhook après une panne du récepteur n’a pas été testé en production. Cette révision attend sa publication.",
+    "keyword0": "rétablir les webhooks après une panne",
+    "keyword1": "fiabilité du récepteur de webhook",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre panneaux : rétablissement du récepteur, test avec le point désactivé, réactivation des envois et renvoi manuel des seuls événements en échec nécessaires.",
+    "alt8": "Référence pour rétablir les envois de webhook après une panne : présentation de l’API REST dosya avec les liens Get API Key et View SDKs.",
+    "body0": "Rétablir le récepteur comprend deux tâches : rétablir les envois futurs et choisir les anciens événements en échec à renvoyer. Réactiver un point ne traite pas son stock d’envois en échec définitif.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Quatre panneaux : rétablissement du récepteur, test avec le point désactivé, réactivation des envois et renvoi manuel des seuls événements en échec nécessaires. {keep00018}Voir la capture en taille réelle{keep00019}.{keep00020}{keep00021}",
+    "body4": "## Étapes",
+    "body6": "1. Rétablissez le récepteur HTTPS public. Vérifiez qu’il peut contrôler le secret de signature actuel, valider durablement un événement et répondre 2xx en moins de dix secondes, le délai de dosya.\n2. Dans {keep00033}, repérez le point. Un incident prolongé affiche {keep00034}, le nombre de tentatives échouées, l’heure de désactivation et {keep00035}.\n3. Tant que le point reste désactivé, choisissez {keep00036}. La route de test envoie une vraie requête signée même si {keep00006} est faux. Ouvrez {keep00037} et attendez que la nouvelle ligne affiche {keep00038}, sans vous fier à l’avis de mise en attente.\n4. Sélectionnez {keep00039} seulement après cette preuve. La mise à jour efface {keep00007} et {keep00008}, sans modifier les envois déjà marqués {keep00040}.\n5. Examinez l’historique du plus récent au plus ancien et choisissez {keep00041} uniquement pour les événements métier encore nécessaires au récepteur. Chaque renvoi crée un ID d’envoi, mais garde l’ID d’événement et la charge utile d’origine. La déduplication par ID d’événement doit donc être active.\n6. Produisez un événement contrôlé auquel le point est abonné et vérifiez la {keep00042} normale. Confirmez une fois le rétablissement de l’état métier, puis documentez les événements en échec volontairement non renvoyés.",
+    "body8": "Un envoi reçoit au plus six tentatives : la première, puis après 30 secondes, 2 minutes, 10 minutes, 1 heure et 6 heures. Quinze échecs consécutifs sur un point le désactivent. Un contrôle de santé ultérieur, exécuté toutes les dix minutes, marque ses lignes encore en attente en échec avec {keep00009}. Chaque passage examine au plus 50 points défaillants. Un incident majeur peut donc nécessiter plusieurs passages avant que toutes les files des points désactivés atteignent un état définitif.",
+    "body10": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Référence pour rétablir les envois de webhook après une panne : présentation de l’API REST dosya avec les liens Get API Key et View SDKs. {keep00027}Voir la capture en taille réelle{keep00028}.{keep00029}{keep00030}",
+    "body12": "## Résultat attendu",
+    "body14": "Le récepteur réparé réussit un test contrôlé avant que le point reprenne le trafic futur. La réactivation efface les compteurs d’incident. Les événements historiques choisis manuellement sont récupérés sans doublons dans les modifications en aval.",
+    "body16": "**Une ligne reste en échec après réactivation.** C’est normal. Utilisez {keep00043} pour cet événement précis après vérification de son effet métier.",
+    "body18": "**Le test réussit, mais les nouveaux événements n’arrivent pas.** Vérifiez que la carte affiche {keep00044}, que les badges d’événement voulus sont sélectionnés et que l’action émettrice a eu lieu dans le même espace de travail.",
+    "body20": "## Guides associés",
+    "body22": "- [Vérifier les signatures webhook]({keep00031})\n- [Examiner les envois]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    },
+    "body10": {
+      "term": "Get API Key est le libellé exact du lien sur la capture anglaise sans traduction fournie au catalogue."
+    }
+  }
+}

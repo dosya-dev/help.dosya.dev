@@ -1,0 +1,64 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Filtra archivos en una transferencia con rclone",
+    "summary": "Excluye archivos con reglas de rclone, revisa las rutas elegidas, simula una copia WebDAV de dosya y verifica bytes sin borrados accidentales por sincronización.",
+    "verification": "Revisado el 14/10/2026 con implementación y pruebas del repositorio local. Pruebas locales: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}. Referencias oficiales: https://rclone.org/filtering/; https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_check/; https://rclone.org/docs/; https://rclone.org/commands/rclone_obscure/. Los comandos externos derivan de las fuentes y se comprobaron en entornos locales temporales donde se indica. No se usaron credenciales ni escrituras remotas de producción. Las capturas mantienen su alcance de verificación original. Corrección de revisión: se sustituyó la ilustración anterior por un esquema derivado de las fuentes que sigue la guía actual. Se inspeccionaron ambos temas 1200x675 sin texto cortado y el comportamiento en página estrecha y a tamaño completo. El esquema muestra etapas de comandos, no una interfaz inventada.",
+    "keyword0": "excluir archivos de transferencia rclone",
+    "keyword1": "reglas rclone filter-from",
+    "keyword2": "reglas de inclusión y exclusión",
+    "keyword3": "subida WebDAV",
+    "alt7": "Esquema del proceso: lista las rutas elegidas por transfer.rules, previsualiza y ejecuta la misma copia filtrada y compara los bytes elegidos del destino.",
+    "body0": "Usa filtros de rclone para omitir archivos de copia de seguridad, carpetas temporales o extensiones no deseadas de una transferencia. Lista primero las rutas elegidas y simula {keep00082} con las mismas reglas. Un filtro limita un comando del cliente. No restringe el acceso de una credencial de dosya robada.",
+    "body2": "{keep00067}{keep00068}{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}{keep00074}Esquema del proceso: lista las rutas elegidas por transfer.rules, previsualiza y ejecuta la misma copia filtrada y compara los bytes elegidos del destino. {keep00075}Abrir captura a tamaño completo{keep00076}.{keep00077}{keep00078}",
+    "body4": "## Antes de empezar",
+    "body6": "Los ejemplos suben el {keep00083} de {keep00014} a una carpeta {keep00015} existente mediante una conexión remota WebDAV llamada {keep00016}. Crea un árbol de origen sin datos importantes con {keep00017}, {keep00018}, {keep00019} y {keep00020}. El destino no debe contener archivos importantes.",
+    "body8": "Para configurar otra conexión remota, crea una clave en {keep00084}. Elige {keep00085} y tu {keep00086}. En {keep00087}, permite **WebDAV**. Guarda la clave {keep00021} entera al generarla. En **Integraciones → WebDAV**, copia toda la URL HTTPS de montaje. Ejecuta {keep00022}, elige una nueva conexión remota {keep00023}, Vendor {keep00024}, esa URL, correo del propietario como User y la clave de API en el campo oculto Password. Guarda la configuración en privado: la contraseña ofuscada de rclone es reversible.",
+    "body10": "Un montaje normal lista seis colecciones. Escribe en {keep00025}, no en una vista inteligente como {keep00026}. Con carpeta de referencia, sus hijos ya son la raíz: sustituye {keep00027} por {keep00028} abajo. Crea antes ese destino en Archivos o con {keep00029}. Los permisos de la clave y del rol del espacio de trabajo deben permitir WebDAV y la transferencia. Elegir acceso completo no amplía tu rol.",
+    "body12": "## Pasos: excluye archivos y previsualiza la transferencia",
+    "body14": "1. **Confirma ambas rutas.** El primer argumento de copia es el origen. El segundo recibe los archivos. Para descargar, inviértelos y elige un destino local vacío. Estos ejemplos nunca usan {keep00030}.\n2. **Lista los archivos de origen elegidos.** Las opciones {keep00031} repetidas omiten archivos {keep00032} en cualquier lugar y la rama {keep00033} del nivel superior:\n{keep00008}",
+    "body16": "En el árbol de ejemplo deben aparecer {keep00034} y {keep00035}, sin {keep00036} ni {keep00037}. La {keep00038} inicial fija la regla a **la raíz del argumento de origen**. {keep00039} no excluye {keep00040}. {keep00041} cruza separadores de directorio. {keep00042} queda dentro de un segmento de ruta. Usa barras inclinadas en patrones en todas las plataformas. Se distinguen mayúsculas salvo que añadas {keep00043}.",
+    "body18": "3. **Previsualiza sin escribir.** Conserva exactamente esos filtros:\n{keep00009}",
+    "body20": "Lee las rutas previstas y los errores. La simulación puede contactar con el destino o listarlo, pero no sube los archivos previstos. Sus contadores de transferencia simulada no prueban que llegaran bytes. Si se elige un nombre inesperado, corrige la regla y repite el listado y la simulación.",
+    "body22": "4. **Ejecuta la copia comprobada.** Quita solo {keep00044} y conserva rutas y reglas:\n{keep00010}",
+    "body24": "Entrecomilla los patrones para que el intérprete pase el comodín a rclone. En estos ejemplos, usa comillas simples en POSIX y PowerShell. En el símbolo del sistema de Windows, usa dobles. No sustituyas un filtro por {keep00045}.",
+    "body26": "## Incluye tipos elegidos u ordena reglas mixtas",
+    "body28": "Para incluir solo PDF, usa únicamente la familia de inclusión:\n{keep00011}",
+    "body30": "{keep00046} añade implícitamente una regla final que excluye todo. Si necesitas tipos permitidos y excepciones, usa **solo** la familia de filtros. No mezcles {keep00047}, {keep00048} y {keep00049}. Crea {keep00050} fuera del árbol de origen con este contenido:\n{keep00012}",
+    "body32": "Las reglas se aplican de arriba abajo. Gana la primera coincidencia. {keep00051} por sí sola no rechaza lo demás: aquí es esencial la {keep00052} final explícita. Se admiten comentarios de línea completa con {keep00053} y {keep00054}. Un comentario al final de una regla forma parte del patrón. Usa el mismo archivo durante todo el flujo:\n{keep00013}",
+    "body34": "En el árbol de ejemplo, ese archivo de reglas elige {keep00055} y {keep00056}. {keep00057} lee bytes para compararlos y consume cuota de descarga. {keep00058} comprueba archivos elegidos del origen sin exigir que no haya extras en destino. El código de salida cero, la lista esperada y una comprobación de bytes correcta confirman esta copia filtrada. Investiga un código de salida distinto de cero.",
+    "body36": "## Resultado esperado y riesgos de borrado",
+    "body38": "Solo se copian los archivos elegidos por las reglas comprobadas. Los excluidos siguen en tu ordenador. El comando {keep00088} normal no borra objetos exclusivos del destino. Si rclone decide transferir, sí puede sustituir nombres coincidentes. dosya crea una versión nueva con historial de conservación limitado. No garantiza la recuperación indefinida de versiones.",
+    "body40": "Si cambias el comando a {keep00089}, pueden borrarse archivos del destino dentro de la selección para igualar el origen. Normalmente, las rutas excluidas se protegen del borrado por sincronización. {keep00059} quita esa protección y puede borrar justo los archivos ocultos por tus filtros. {keep00060} ignora filtros. No uses ninguno como atajo para limpiar la prueba. El borrado remoto mueve archivos aptos a la papelera y revoca enlaces para compartir. El borrado en destino local no tiene recuperación en la papelera de dosya.",
+    "body42": "## Solución de problemas",
+    "body44": "**No se elige nada.** Revisa la barra relativa a la raíz, las mayúsculas del nombre y si elegiste solo un directorio ({keep00061}), en vez de sus archivos ({keep00062}). {keep00063} muestra las reglas aplicadas. No cambies la dirección mientras corriges patrones.",
+    "body46": "**Se ignora una excepción.** Pon la exclusión antes de la inclusión más amplia en el archivo de filtros. Mezclar familias no conserva el orden visual de la línea de comandos. Convierte el comando a un único archivo {keep00064}.",
+    "body48": "**403, Locked o rechazo de cuota.** Los filtros no evitan restricciones de rol o clave, destinos bloqueados, extensiones prohibidas ni cuota de almacenamiento. La subida WebDAV requiere Content-Length y carpeta padre existente. Ante 429, respeta Retry-After y reduce concurrencia. Varias descargas GET por rangos pueden requerir {keep00065} además de {keep00066}.",
+    "body50": "## Guías relacionadas",
+    "body52": "- [Configura una conexión remota rclone de dosya]({keep00079})\n- [Conoce el borrado de copy y sync]({keep00080})\n- [Reglas oficiales de filtros rclone]({keep00081})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-derived means sourced from implementation/docs (derivado de las fuentes), not remote-import origen. Scope is verification reach, not API-key ámbito. Remote writes describes cloud storage operations, not rclone named configuration."
+    },
+    "body10": {
+      "term": "Replace is command-path substitution, not text-editor Reemplazar."
+    },
+    "body38": {
+      "term": "Replace is file-content replacement/versioning, not text-editor Reemplazar. History retention outside WordPress backup scope uses conservación naturally."
+    },
+    "body40": {
+      "term": "Scope means selected transfer paths, not API-key ámbito. Remote is cloud deletion, not named rclone remote configuration. Match means equality with source for mirroring, not text-editor search hit coincidencia."
+    },
+    "body32": {
+      "term": "Match means filter rule applicability, not text-editor search hit. Comments are filter syntax, not support-chat rating feedback."
+    },
+    "body6": {
+      "term": "Suben/sube are finite inflections of fixed subir; upload action is preserved."
+    },
+    "body20": {
+      "term": "Suben/sube are finite inflections of fixed subir; upload action is preserved."
+    }
+  }
+}

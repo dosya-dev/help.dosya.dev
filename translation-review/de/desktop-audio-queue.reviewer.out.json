@@ -1,0 +1,66 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Die Audio-Warteschlange in der Desktop-App nutzen",
+    "summary": "Spielen Sie Audiodateien in der bestehenden Ordnerreihenfolge ab, wählen Sie andere Titel und beachten Sie Vor-/Zurück-Navigation und automatischen Wechsel an den Warteschlangengrenzen.",
+    "verification": "Quellcode am 2026-10-14 lokal anhand von apps/desktop/src/renderer/components/files/audio/AudioPlayer.tsx, apps/desktop/src/renderer/components/files/audio/QueuePanel.tsx, apps/desktop/src/renderer/components/files/audio/useAudioKeys.ts, apps/desktop/src/renderer/lib/file-type.ts und apps/desktop/tests/e2e/audio-viewer.spec.ts geprüft. Bestätigt: Filterung der Nachbardateien, feste Reihenfolge, Navigationsgrenzen, Drei-Sekunden-Neustartregel und automatischer Titelwechsel. Verhalten in Produktion nicht erneut getestet.",
+    "keyword0": "Desktop-Audio-Warteschlange",
+    "keyword1": "Desktop-Medienwiedergabe",
+    "keyword2": "Dosya-Hilfe",
+    "keyword3": "Desktop-Cloud-Speicher",
+    "alt7": "Audioplayer-Bereich Up next mit Nachbartiteln in fester Dateiansichtsreihenfolge und hervorgehobener aktiver Zeile.",
+    "alt8": "Dosya-Desktop-Mediathek, deren geladene benachbarte Audiodateien die Reihenfolge unter Up next bestimmen.",
+    "body0": "Die Desktop-Warteschlange entsteht automatisch aus benachbarten Audiodateien, die bereits in der Dateiansicht geladen sind. Sie behält deren Reihenfolge. Der Bereich bietet weder Umordnen noch Hinzufügen.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-audio-queue-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/desktop-audio-queue-help-workflow-2026-10-14.webp\" alt=\"Audioplayer-Bereich Up next mit Nachbartiteln in fester Dateiansichtsreihenfolge und hervorgehobener aktiver Zeile.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Up next entsteht aus benachbarten Audiodateien, die bereits in der Dateiansicht vorhanden sind. Die Reihenfolge lässt sich nicht manuell ändern. <a href=\"/screenshots/desktop-audio-queue-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "Öffnen Sie eine Audiodatei aus einem Ordner mit mindestens einer weiteren erkannten Audiodatei. **Als Nächstes** erscheint nur bei mehr als einem Titel. Der Zugriff entspricht dem Dateizugriff. Es gibt keine eigene Warteschlangen-Tarif- oder Rolleneinstellung.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie den ersten Titel und wählen Sie **Als Nächstes**. Die Kennzeichnung zeigt die Zahl der Audiodateien in der Nachbardateiliste der Ansicht.\n2. Prüfen Sie die hervorgehobene Zeile. Jede Zeile zeigt Nummer, Titelname und Dateigröße. Die aktive Zeile hat eine Wiedergabeanzeige.\n3. Wählen Sie eine andere Zeile, um genau diese Cloud-Datei in der Ansicht zu öffnen. Sie wird weder kopiert noch verschoben.\n4. Nutzen Sie **Nächster Titel**, sofern der aktuelle Titel nicht der letzte ist. Wählen Sie **Vorheriger Titel** in den ersten drei Sekunden für den vorigen Titel. Nach drei Sekunden startet diese Schaltfläche den aktuellen Titel bei 00:00 neu.\n5. Lassen Sie einen Titel zum Test des automatischen Wechsels enden. Danach öffnet sich der folgende Titel, sofern vorhanden. Am letzten Titel stoppt die Wiedergabe.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"Dosya-Desktop-Mediathek, deren geladene benachbarte Audiodateien die Reihenfolge unter Up next bestimmen.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Warteschlange übernimmt den Kontext dieser Dateiansicht. Prüfen Sie vor dem Reihenfolgetest Ordner und sichtbare Nachbardateien. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "Die Tastaturaktionen unterscheiden sich etwas: **Shift+Right Arrow** öffnet den nächsten Titel, **Shift+Left Arrow** immer den vorigen, unabhängig von der Wiedergabezeit. Beim Tippen in Eingabe-, Auswahl- oder bearbeitbare Felder ignoriert der Player diese Tasten.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Eine gewählte Warteschlangenzeile öffnet genau diese Audiodatei. Am Titelende folgt der nächste Titel; jeder wird einmal gespielt. Dabei werden gespeicherte Elemente weder umbenannt noch umgeordnet oder anderweitig geändert.",
+    "body20": "## Fehlerbehebung",
+    "body22": "Fehlt **Als Nächstes**, öffnen Sie einen Titel erneut aus dem Ordner, wenn mehrere unterstützte benachbarte Audiodateien vorhanden sind. Eine gefilterte oder unvollständige Dateiliste kann eine Warteschlange mit nur einem Titel ergeben.",
+    "body24": "Reagiert die Titelnavigation nicht, prüfen Sie die jeweilige Warteschlangengrenze. Scheitert die Wiedergabe selbst, zeigt der Player **„Dieses Audioformat lässt sich nicht wiedergeben. Laden Sie die Datei herunter und öffnen Sie sie mit einer anderen App.“**",
+    "body26": "## Verwandte Anleitungen",
+    "body28": "- [Medienvorschau nutzen](/files/media-preview-controls)\n- [Audio-Warteschlange verwalten](/files/audio-queue)\n\n"
+  },
+  "terms": [
+    {
+      "en": "play queue",
+      "de": "Warteschlange",
+      "pos": "noun f",
+      "where": "Help: ordered audio tracks waiting for playback; context distinguishes it from upload and sync work queues, actual UI follows its catalog",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body6": {
+      "free": "Als Nächstes is exact common.action.upNextQueueCount visible fragment, count badge separate; actual AudioPlayer.tsx413."
+    },
+    "body10": {
+      "free": "Actual audio control curation confirmed by root with unchanged keep IDs. Queue Next/Previous use common.accessibility.nextTrack/previousTrack; waveform Space uses Leertaste fragment from actual common.tooltip.playSpace/pauseSpace. Free tab uses Als Nächstes fragment, technical arrow-key notation retained.",
+      "term": "Viewer denotes the file display (Dateiansicht/Ansicht), not the workspace role Betrachter."
+    },
+    "body14": {
+      "free": "Source technical keyboard notation Shift+Right Arrow / Shift+Left Arrow retained exactly; actual useAudioKeys dispatches ArrowRight/ArrowLeft with shiftKey, not localized app command names."
+    },
+    "body24": {
+      "free": "Exact AudioPlayer common.error.thisAppCanTDecodeThisAudioFormatDownload, German quote marks wrap catalog wording.",
+      "term": "Laden Sie ... herunter is the separated formal imperative of herunterladen in the exact catalog message. End is Warteschlangengrenze, not support-chat beenden."
+    },
+    "alt7": {
+      "term": "Viewer denotes the file display (Dateiansicht/Ansicht), not the workspace role Betrachter."
+    },
+    "body0": {
+      "term": "Viewer denotes the file display (Dateiansicht/Ansicht), not the workspace role Betrachter."
+    },
+    "body2": {
+      "term": "Viewer denotes the file display (Dateiansicht/Ansicht), not the workspace role Betrachter."
+    },
+    "body12": {
+      "term": "Viewer denotes the file display (Dateiansicht/Ansicht), not the workspace role Betrachter."
+    }
+  }
+}

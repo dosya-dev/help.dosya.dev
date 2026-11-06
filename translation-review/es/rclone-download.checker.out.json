@@ -1,0 +1,121 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Descarga archivos con rclone",
+    "summary": "Descarga archivos de la nube con una conexión remota WebDAV de rclone de solo lectura. Previsualiza rutas, resuelve colisiones locales y verifica el contenido descargado.",
+    "verification": "Revisión del código el 14/10/2026: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧. Referencias oficiales: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_check/; https://rclone.org/local/; https://rclone.org/docs/; https://rclone.org/commands/rclone_obscure/. Se retiró una imagen ajena de Cyberduck y se reutilizó la captura real rclone-download-complete del 11/10/2026 y las comprobaciones de bytes de origen del historial de hc-rclone-copy. Se conserva el esquema; la nueva comprobación y las opciones son documentación, probadas de forma segura con archivos locales de prueba, sin producción. Revisión local del repositorio; comandos comprobados sin credenciales de producción. Corrección: adquisición de plazas de uso por GET comprobada en ⟦KEEPTOKENM⟧; archivos en paralelo frente a flujos por intervalos de cada archivo contrastados con https://rclone.org/docs/#multi-thread-streams-int y #multi-thread-cutoff-sizesuffix. Opciones de descarga en serie y contenido verificados con archivos locales temporales, no con una conexión remota de producción.",
+    "keyword0": "descargar archivos del almacenamiento en la nube con rclone",
+    "keyword1": "descarga WebDAV con rclone",
+    "keyword2": "copia remota a local",
+    "keyword3": "comprobación con rclone",
+    "keyword4": "clave de API de solo lectura",
+    "keyword5": "descarga de archivos",
+    "alt9": "Flujo de «Descarga archivos con rclone»: copia desde la conexión remota a una carpeta local vacía y verifica que los archivos locales coincidan con la selección remota.",
+    "alt10": "Captura de terminal al descargar la muestra rclone-checks: dos transferencias completadas a sample-download y el comando terminado correctamente.",
+    "body0": "Para descargar archivos del almacenamiento en la nube de dosya con rclone, pon primero la ruta remota y después el directorio local. El ejemplo copia el contenido de ⟦KEEPTOKENR⟧ a ⟦KEEPTOKENS⟧ y conserva los originales en la nube:\n⟦KEEPTOKENN⟧",
+    "body2": "Empieza con un destino local nuevo. Revisa la configuración y la vista previa siguientes antes de usar tus archivos.",
+    "body4": "⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧⟦KEEPTOKENBF⟧Flujo de «Descarga archivos con rclone»: copia desde la conexión remota a una carpeta local vacía y verifica que los archivos locales coincidan con la selección remota. ⟦KEEPTOKENBG⟧Abrir captura a tamaño completo⟦KEEPTOKENBH⟧.⟦KEEPTOKENBI⟧⟦KEEPTOKENBJ⟧",
+    "body6": "## Prepara una conexión remota WebDAV de solo lectura",
+    "body8": "Instala rclone desde sus [descargas oficiales](⟦KEEPTOKENBX⟧) y ejecuta ⟦KEEPTOKENT⟧. Inicia sesión en dosya con la cuenta del propietario de la clave. Elige el espacio de trabajo con los archivos. La cuenta debe poder acceder a archivos y descargarlos, y su rol debe permitir WebDAV.",
+    "body10": "En [Perfil → Claves API](⟦KEEPTOKENBY⟧), pulsa ⟦KEEPTOKENCL⟧, elige **Solo lectura** para esta descarga y permite **WebDAV** en ⟦KEEPTOKENCM⟧. Revisa el acceso al espacio de trabajo y la carpeta. Guarda la clave completa tras ⟦KEEPTOKENCN⟧. Una credencial ⟦KEEPTOKENCO⟧ no permite leer. En **Integraciones → WebDAV** del espacio de trabajo elegido, copia la dirección HTTPS completa de ⟦KEEPTOKENCP⟧, con ruta de montaje y barra final.",
+    "body12": "Ejecuta ⟦KEEPTOKENU⟧, crea una conexión remota llamada ⟦KEEPTOKENV⟧ e introduce:",
+    "body14": "| Ajuste | Valor |\n| --- | --- |\n| ⟦LITERALF⟧ | ⟦KEEPTOKENW⟧ |\n| URL | Dirección de montaje WebDAV copiada del espacio de trabajo |\n| ⟦LITERALG⟧ | ⟦KEEPTOKENX⟧ |\n| ⟦LITERALH⟧ | Correo del propietario de la clave de API |\n| ⟦LITERALE⟧ | Introduce la clave de API completa en los campos de contraseña ocultos |\n| ⟦LITERALC⟧ | Vacío |\n| ⟦LITERALB⟧ | No en esta configuración |\n| ⟦LITERALD⟧ | Sí |",
+    "body16": "La [referencia oficial de WebDAV](⟦KEEPTOKENBZ⟧) documenta estos ajustes. Protege el archivo de configuración y no expongas la credencial en argumentos de procesos. La ofuscación de contraseñas es reversible; consulta [rclone obscure](⟦KEEPTOKENCA⟧).",
+    "body18": "## Pasos: localiza el origen correcto y previsualízalo\n⟦KEEPTOKENO⟧",
+    "body20": "Usa una carpeta existente de la nube que puedas leer. Una conexión normal lista ⟦KEEPTOKENCQ⟧, ⟦KEEPTOKENCR⟧, ⟦KEEPTOKENCS⟧, ⟦KEEPTOKENCT⟧, ⟦KEEPTOKENCU⟧ y ⟦KEEPTOKENCV⟧; ⟦KEEPTOKENY⟧ abre el árbol activo del espacio de trabajo. Una clave limitada a una carpeta muestra directamente sus elementos; el origen correcto puede ser ⟦KEEPTOKENZ⟧. Si la carpeta de referencia es la propia ⟦KEEPTOKENAA⟧, usa ⟦KEEPTOKENAB⟧. Verifica la lista raíz en vez de añadir ⟦KEEPTOKENAC⟧ a cada dirección.",
+    "body22": "La vista previa no transfiere datos de forma permanente. Revisa los nombres y confirma que la transferencia vaya desde la conexión remota al destino local; repite la copia sin ⟦KEEPTOKENAD⟧. Pon entre comillas una ruta local con espacios. Una ruta relativa parte del directorio actual del terminal. Si no existe, se crea el directorio de destino; recibe el contenido del origen, sin otro nivel ⟦KEEPTOKENAE⟧. Estas reglas figuran en [rclone copy](⟦KEEPTOKENCB⟧).",
+    "body24": "⟦KEEPTOKENBK⟧\n  ⟦KEEPTOKENBL⟧⟦KEEPTOKENBM⟧⟦KEEPTOKENBN⟧\n  ⟦KEEPTOKENBO⟧Verificación en Terminal nativo: rclone descarga los dos archivos de ⟦KEEPTOKENBP⟧All/rclone-checks⟦KEEPTOKENBQ⟧ al directorio independiente ⟦KEEPTOKENBR⟧sample-download⟦KEEPTOKENBS⟧ y termina con código cero. ⟦KEEPTOKENBT⟧Abrir captura a tamaño completo⟦KEEPTOKENBU⟧.⟦KEEPTOKENBV⟧\n⟦KEEPTOKENBW⟧",
+    "body26": "La captura real usa rclone **1.75.2 en macOS** con un espacio de trabajo de dosya aislado de prueba. Los dos archivos descargados se compararon con sus bytes de origen. Tu dirección y los nombres de archivo serán distintos; la captura no demuestra una transferencia en producción ni verifica todos los sistemas operativos.",
+    "body28": "## Archivos locales existentes y descargas interrumpidas",
+    "body30": "⟦KEEPTOKENAF⟧ conserva los archivos que solo existen en el destino local, pero puede sobrescribir uno distinto en la misma ruta relativa. Elige un directorio vacío para evitarlo. Para añadir descargas a una carpeta existente, ⟦KEEPTOKENAG⟧ omite las rutas existentes, incluidas copias obsoletas o incompletas con esos nombres. No comprueba la integridad. rclone documenta la opción en sus [opciones de copia](⟦KEEPTOKENCC⟧).",
+    "body32": "Por defecto, rclone descarga a un archivo temporal y lo renombra al completar. ⟦KEEPTOKENAH⟧ cambia esto y puede dejar el destino parcialmente escrito. Tras una interrupción, conserva los archivos locales completados y repite la copia revisada. rclone puede omitir elementos que considera sin cambios; no supongas que reanudará un archivo parcial desde el mismo byte entre ejecuciones. Comprueba el resultado tras reintentar, sobre todo si hay pocos metadatos comparables. Consulta el [destino local de rclone](⟦KEEPTOKENCD⟧) y la [opción de transferencia directa](⟦KEEPTOKENCE⟧).",
+    "body34": "WebDAV de dosya anuncia intervalos de bytes y sirve **un intervalo de bytes por petición**. Uno válido devuelve **206** con ⟦KEEPTOKENAI⟧; uno imposible, **416**. Cada GET con transmisión, incluidas las peticiones por intervalo, ocupa su propia plaza de uso. Admitir intervalos no garantiza que el cliente reanude un archivo parcial.",
+    "body36": "rclone suele transferir **4 archivos a la vez**. Además, un archivo de remoto a local que supere el umbral de **256 MiB** puede usar **4 flujos por intervalos simultáneos**. ⟦KEEPTOKENAJ⟧ solo limita archivos en paralelo; un archivo grande aún puede superar una única plaza disponible. Reintenta la descarga revisada con ambos controles:\n⟦KEEPTOKENP⟧",
+    "body38": "⟦KEEPTOKENAK⟧ desactiva varios flujos dentro de cada archivo. El [control de archivos en paralelo](⟦KEEPTOKENCF⟧) y los [controles de varios hilos](⟦KEEPTOKENCG⟧) limitan concurrencias distintas. Ninguno elimina las cuotas diarias de transferencia de salida ni los límites de solicitudes. Sigue cualquier indicación de reintento HTTP **429** antes de probar otra vez.",
+    "body40": "## Verifica los bytes descargados",
+    "body42": "Revisa el resumen y el código de salida justo después de copiar: ⟦KEEPTOKENAL⟧ en macOS/Linux o ⟦KEEPTOKENAM⟧ en PowerShell. rclone devuelve **0** si no quedan errores, incluso si no hubo que transferir archivos. Con un código distinto de cero, revisa los errores anteriores; la [referencia de códigos de salida](⟦KEEPTOKENCH⟧) explica sus categorías.",
+    "body44": "Lista el directorio descargado, compara los nombres y los tamaños con la selección remota y abre archivos representativos. Para una comprobación más profunda sin depender de un hash compatible del servidor:\n⟦KEEPTOKENQ⟧",
+    "body46": "Esto vuelve a leer datos remotos y los compara con los locales sin modificar ninguno. ⟦KEEPTOKENAN⟧ ignora archivos que solo existen localmente. Usa la [referencia de rclone check](⟦KEEPTOKENCI⟧) para interpretar diferencias y archivos ausentes. Si descargas una carpeta entera, verifica los archivos esperados, no solo un recuento de éxitos.",
+    "body48": "Con el proveedor ⟦KEEPTOKENAO⟧, WebDAV básico no ofrece todas las comparaciones de hash y fecha de modificación de rclone. dosya devuelve fechas de archivos, ETag y propiedades SHA-256 guardadas cuando existen; eso no garantiza que el cliente genérico las use para comparar byte a byte. Esta configuración no garantiza propietarios Unix, permisos, atributos extendidos ni todos los metadatos originales.",
+    "body50": "## Transferencia de salida, errores de permisos y datos en la nube",
+    "body52": "La descarga conserva el archivo de origen de dosya, sus ajustes para compartir y su historial de versiones. Crea una copia local independiente que permanece en tu ordenador aunque se revoque el acceso a la nube. Revocar la cuenta no borra un archivo descargado.",
+    "body54": "Cada GET de WebDAV descuenta el tamaño solicitado de la cuota de transferencia de salida aplicable antes de transmitir. Un intervalo consume su longitud solicitada. HEAD y respuestas condicionales sin cambios no consumen cuerpo. Repetir descargas o ⟦KEEPTOKENAP⟧ consume más cuota; no supongas que una interrupción la devuelve. El valor de reserva integrado para el plan gratuito es **100 GiB diarios**. El catálogo activo y las restricciones más estrictas de clave o rol fijan el límite efectivo. Los protocolos evitan los límites de solicitudes y concurrencia del plan; siguen vigentes los explícitos de clave o rol.",
+    "body56": "| Respuesta del servidor | Resuélvelo antes de reintentar |\n| --- | --- |\n| ⟦KEEPTOKENAQ⟧ (401) | Revisa el correo del propietario, la clave completa, la caducidad y la revocación. |\n| ⟦KEEPTOKENAR⟧ (403) | Sustituye la credencial de solo subidas por una que permita leer. |\n| ⟦KEEPTOKENAS⟧ (403) | Pide al administrador del espacio de trabajo que revise el permiso de descarga. |\n| ⟦KEEPTOKENAT⟧ (404) | Revisa la raíz remota, la ruta, el acceso a carpetas y la visibilidad para esta pertenencia. |\n| ⟦KEEPTOKENAU⟧ (423) | Resuelve el bloqueo del archivo o de una carpeta superior mediante el flujo autorizado de dosya. |\n| Rechazo por uso (429) | Respeta ⟦KEEPTOKENAV⟧ si aparece; revisa los límites de transferencia de salida, solicitudes o transferencias. |",
+    "body58": "Conserva el directorio descargado y la lista original de la nube hasta completar la verificación. No sustituyas la copia por ⟦KEEPTOKENAW⟧ ni ⟦KEEPTOKENAX⟧ para resolver un fallo de lectura: sus efectos de borrado son distintos.",
+    "body60": "## Resultado esperado",
+    "body62": "Los archivos remotos elegidos se pueden leer en sample-download y coinciden con el contenido esperado. La carpeta original sigue en el espacio de trabajo, sin borrar archivos de la nube ni los que solo existían localmente.",
+    "body64": "## Guías relacionadas",
+    "body66": "- [Configura WebDAV en rclone](⟦KEEPTOKENCJ⟧)\n- [Elige entre copiar y sincronizar](⟦KEEPTOKENCK⟧)\n"
+  },
+  "terms": [
+    {
+      "en": "remote (rclone)",
+      "es": "conexión remota",
+      "pos": "noun f",
+      "where": "Named rclone backend configuration entry, distinct from a dosya workspace or server-side remote import job",
+      "rejected": []
+    },
+    {
+      "en": "password obscuring",
+      "es": "ofuscación de contraseñas",
+      "pos": "noun f",
+      "where": "rclone reversible config-file credential encoding, not secure encryption",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "source means review provenance or source bytes; place/slots are transfer usage concurrency rather than family-plan seats.",
+      "decimal": "1.75.2 if present is an exact version, not a decimal."
+    },
+    "alt9": {
+      "term": "match means file-content equality, not search-hit coincidencia."
+    },
+    "body4": {
+      "term": "match means file-content equality, not search-hit coincidencia."
+    },
+    "body14": {
+      "term": "Storage/User/Password/Bearer token/Keep remote/Advanced configuration are English interactive rclone prompts; no translated rclone catalog. Bearer token row is a CLI label, not prose missing fixed token Bearer. storage/user/password etc are literal CLI prompt names."
+    },
+    "body26": {
+      "decimal": "1.75.2 is the exact rclone version verified by the EN guide, not a decimal."
+    },
+    "body30": {
+      "term": "replace means overwrite a local file, not find-bar Reemplazar."
+    },
+    "body34": {
+      "term": "usage slot is a concurrency place, not family-plan plaza. support means protocol capability/admitir, not dosya support team/soporte.",
+      "nbsp": "206 and 416 are protocol codes, no units."
+    },
+    "body36": {
+      "term": "usage slot means concurrency place, not family-plan plaza. remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "body54": {
+      "term": "body means HTTP response body, not product entity; explicit key/role limits remain effective."
+    },
+    "body56": {
+      "term": "replace means substitute the upload-only credential, not find-bar Reemplazar. remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "body62": {
+      "term": "match means content equality, not search-hit coincidencia. remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "keyword2": {
+      "term": " remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "body0": {
+      "term": " remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota. in place means originals stay where they are, not family-plan plaza."
+    },
+    "body22": {
+      "term": " remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "body44": {
+      "term": " remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "body46": {
+      "term": " remote is adjectival remote path/data/direction, not named rclone configuration entry/conexión remota."
+    },
+    "body32": {
+      "term": "in-place is a transfer-writing option, not a family-plan place/plaza."
+    }
+  }
+}

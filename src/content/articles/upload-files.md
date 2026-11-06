@@ -2,14 +2,14 @@
 {
   "articleId": "hc-upload-files",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Uploading files and folders to Dosya",
   "summary": "Choose a cloud workspace and folder, upload individual files or a complete folder tree, then verify every completed item in Dosya.",
   "category": "uploading",
   "articleSlug": "files-and-folders",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/pages/role-create.tsx, apps/web/src/lib/dropped-entries.ts, apps/web/src/lib/dropped-entries.test.ts, apps/web/src/lib/folder-upload.ts, apps/web/src/lib/upload-drop.ts, apps/web/src/lib/upload-drop.test.ts, apps/web/src/lib/upload-tree.ts, apps/web/src/lib/upload-concurrency.ts, apps/web/src/lib/upload-runner.ts, apps/api/src/pages/api/folders/batch.ts, apps/api/src/pages/api/workspaces/[id]/upload-limits.ts and apps/api/src/lib/upload/init-gates.ts. Verified exact destination and picker labels, Access Upload, Upload files and Create folders role rules, failed-subtree skipping, retained source-folder names, dropped empty-directory reconstruction, the 2,000-file expansion ceiling and exact refusal copy, drag-and-drop fallback, concurrency controls, workspace policy checks, and completed-item actions. All three screenshots were inspected against current UI; no asset changed.",
+  "verification": "Local source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/pages/role-create.tsx, apps/web/src/lib/dropped-entries.ts, apps/web/src/lib/dropped-entries.test.ts, apps/web/src/lib/folder-upload.ts, apps/web/src/lib/upload-drop.ts, apps/web/src/lib/upload-drop.test.ts, apps/web/src/lib/upload-tree.ts, apps/web/src/lib/upload-concurrency.ts, apps/web/src/lib/upload-runner.ts, apps/api/src/pages/api/folders/batch.ts, apps/api/src/pages/api/workspaces/[id]/upload-limits.ts and apps/api/src/lib/upload/init-gates.ts. Verified exact destination and picker labels, Access Upload, Upload files and Create folders role rules, failed-subtree skipping, retained source-folder names, dropped empty-directory reconstruction, the 2,000-file expansion ceiling and exact refusal copy, drag-and-drop fallback, concurrency controls, workspace policy checks, and completed-item actions. All three screenshots were inspected against current UI; no asset changed. Narrow source check on 2026-10-23: apps/web/src/pages/uploads.tsx renders upload.action.selectFiles and upload.action.selectFolder in the drop area. Updated only the quoted picker controls to Select files and Select folder; no production upload was performed.",
   "related": [
     "hc-create-link",
     "hc-failed-upload"
@@ -23,7 +23,7 @@
   ]
 }
 ---
-Open **Uploads**, choose the destination under **Upload options → Folder**, then use **browse for files** or **pick a folder**. Wait for **Done** in the upload queue before checking or sharing the uploaded files.
+Open **Uploads**, choose the destination under **Upload options → Folder**, then use **Select files** or **Select folder**. Wait for **Done** in the upload queue before checking or sharing the uploaded files.
 
 ## Before you start
 
@@ -49,8 +49,8 @@ Open **Uploads**, choose the destination under **Upload options → Folder**, th
 
 ## Steps: add files or a folder
 
-1. **Pick individual files.** Select **browse for files** in the drop area, choose the loose files, and confirm. Loose files land directly in the destination selected under **Folder**.
-2. **Or pick a whole folder.** Select **pick a folder** and confirm the directory. The browser supplies relative paths including the selected folder name, so `Photos/a.jpg` is stored as `destination/Photos/a.jpg`.
+1. **Pick individual files.** Select **Select files** in the drop area, choose the loose files, and confirm. Loose files land directly in the destination selected under **Folder**.
+2. **Or pick a whole folder.** Select **Select folder** and confirm the directory. The browser supplies relative paths including the selected folder name, so `Photos/a.jpg` is stored as `destination/Photos/a.jpg`.
 3. **Or drag and drop.** Drop files or a directory into **Drop files or folders here to upload**. A supported directory drop retains its top-level name and nested structure. It also recreates nested empty directories and a wholly empty dropped directory.
 4. **Check the queue.** The **Upload queue** appears after files are added. Review the file names, total size and individual progress. A selected file does not count as a completed upload until its row shows **Done**.
 5. **Adjust simultaneous uploads only if useful.** The browser defaults to 3 concurrent files and offers 1 through 5. A lower workspace maximum removes choices above that cap. Reduce the setting if several transfers overwhelm the connection.

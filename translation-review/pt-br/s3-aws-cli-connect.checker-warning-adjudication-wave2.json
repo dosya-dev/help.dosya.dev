@@ -1,0 +1,42 @@
+{
+  "article": "s3-aws-cli-connect",
+  "wave": "checker-warning-review-wave2",
+  "adjudicator": "/root/pt_br_ui_author",
+  "guidanceHashes": {
+    "en.voice.md": "0b564e7ba56d0b2e2a26e4dc16715abd9e72ed6bf56cca512c3b95685e91a939",
+    "pt-BR.voice.md": "1b194dd3fc8dc35407b1aa0fa8fbfee99aa3f7dd34993ce49ac1b6b165129617",
+    "pt-BR.terms.json": "9700bb5ebb8c6cfdab9e09956b364f1592c5781ecdfd890cf649b0adc3193e27",
+    "do-not-translate.txt": "a09fc585104b37c662f7d43cd8ed910ef01515ccf39e73d4913a89318cea9d28"
+  },
+  "resultsSha256Before": "f32d72430d031726b5022583d9d3dd56d5c4873c1730c50e059a517a42bf8cac",
+  "resultsSha256After": "f32d72430d031726b5022583d9d3dd56d5c4873c1730c50e059a517a42bf8cac",
+  "resultTextUnchanged": true,
+  "expandedTargetUnchanged": true,
+  "warnings": [
+    {
+      "key": "body64",
+      "term": "concurrency",
+      "warning": "warn  body64: [term] 'concurrency' in source but none of [transferências simultâneas] found in target",
+      "decision": "acknowledged-contextual-match",
+      "rationale": "S3 key/role admission uses simultaneidade, not the desktop transfer-setting label. The separate front-door request budgets and byte allowances remain distinct.",
+      "source": "**Usage or front-door throttling.** A 429 XML **SlowDown** comes from key/role usage enforcement: read its Message and honor Retry-After if supplied. Reduce parallel transfers for a concurrency refusal; retries cannot replenish byte allowance. The separate front-door throttle returns 429 JSON **{\"ok\":false,\"error\":\"Too many requests\"}**, with Retry-After, after its 600 requests/minute per-user or 1,200/minute per-IP budget is exhausted. Wait for that interval and stagger request-heavy jobs. Workspace storage/file policies and daily egress remain separate limits.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Connect the AWS CLI to Dosya S3. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "expandedTarget": "**Limite de uso ou de requisições na entrada.** Um 429 XML **SlowDown** vem do controle de uso da chave ou função. Leia o campo Message e respeite Retry-After se fornecido. Reduza transferências paralelas se a recusa for de simultaneidade. Tentar de novo não repõe a cota de bytes. O limite separado na entrada retorna 429 JSON **{\"ok\":false,\"error\":\"Too many requests\"}**, com Retry-After, após esgotar 600 requisições por minuto por usuário ou 1.200 por minuto por IP. Aguarde esse intervalo e escalone tarefas com muitas requisições. Políticas de armazenamento e arquivos do espaço de trabalho e saída diária de dados continuam sendo limites separados.",
+      "scopedGlossaryEntries": [
+        {
+          "en": "concurrency (desktop transfer)",
+          "pt-BR": "transferências simultâneas",
+          "pos": "plural noun phrase",
+          "where": "Number of desktop sync transfers allowed to overlap, reflecting actual max concurrent transfers UI; not conflict or workplace competition.",
+          "rejected": []
+        }
+      ],
+      "noteApplied": true
+    }
+  ],
+  "canonicalExitCode": 0,
+  "canonicalSummary": "40 strings, 0 errors, 0 warnings",
+  "remainingWarnings": [],
+  "independentReviewProofsModified": false,
+  "nativeApproval": false
+}

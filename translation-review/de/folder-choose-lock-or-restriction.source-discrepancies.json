@@ -1,0 +1,38 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Source access semantics; German preserves English pending coordinated correction.",
+  "entries": [
+    {
+      "keys": [
+        "body6"
+      ],
+      "sourceClaim": "Members cannot browse its contents, add items inside it, or use existing share links until the folder is unlocked. A successful viewer unlock lasts one hour for that user.",
+      "currentImplementation": "The clause groups existing public shares with actions restored by an individual password unlock. Public share gates never honor member unlock tokens and keep a full_lock ancestor blocked while its stored mode remains. Temporary viewer unlock can satisfy member read/write gates but cannot revive those public links. Later source body18 correctly states that share access does not reuse the viewer token.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/share/lock-gate.ts",
+          "lines": [
+            251,
+            273
+          ]
+        },
+        {
+          "file": "apps/api/src/lib/workspace-do/repo/gates.ts",
+          "lines": [
+            820,
+            851
+          ]
+        },
+        {
+          "file": "apps/api/src/pages/api/folders/[id]/unlock.ts",
+          "lines": [
+            126,
+            148
+          ]
+        }
+      ],
+      "resolution": "Qualify English body6 and affected locales together: separate personal member access after password entry from public-link access, which requires the applicable full lock to be removed. Preserve the later correct body18 distinction. No German-only source correction or AI-native approval."
+    }
+  ]
+}

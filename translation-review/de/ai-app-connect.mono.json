@@ -1,0 +1,117 @@
+{
+  "title": {
+    "text": "Eine KI-App mit dosya verbinden",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Verbinden Sie einen KI-Client mit einem Workspace, den er lesen darf. Prüfen Sie Ziel und Berechtigungen und danach die gespeicherte Freigabe, bevor Sie private Dateien verwenden.",
+    "changed": true,
+    "why": "Ersetzt die unübliche Bezeichnung eines lesbaren Workspaces durch eine klare Berechtigungsbeschreibung."
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/connect/ai.tsx, apps/web/src/pages/profile/ai-apps.tsx, apps/api/src/pages/authorize.ts, apps/api/src/pages/api/oauth/consent.ts, apps/api/src/pages/api/oauth/consent.unit.test.ts, apps/api/src/lib/oauth/consent.ts, apps/api/src/lib/oauth/consent.unit.test.ts, apps/api/src/lib/oauth/server.ts, apps/api/src/mcp-principal.ts, apps/api/src/mcp-gateway.ts, apps/api/src/lib/plans.ts und apps/api/src/lib/oauth/connections.ts im Quellcode geprüft. UI-, OAuth- und Berechtigungsverträge im Repository geprüft, ohne Produktionsautorisierung anzufragen oder echte Zugangsdaten zu nutzen.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "KI-App verbinden",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "ChatGPT-Verbindung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "Claude-Verbindung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "KI-App-Verbindung: von der Clientanfrage über die Zustimmung zu Workspace und Berechtigungen zur gespeicherten dosya-Freigabe.",
+    "changed": true,
+    "why": "Löst die schwer lesbare Zusammensetzung zur Zustimmung auf."
+  },
+  "alt8": {
+    "text": "dosya-API-Schlüsselbeschränkungen als separates Zugangssystem neben per OAuth verbundenen KI-Apps.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein KI-Client verbindet sich über OAuth unter `https://mcp.dosya.dev/mcp` mit dosya. Die Zustimmung erlaubt Lesezugriff auf einen Workspace. Die App erhält weder Ihr Passwort noch einen API-Schlüssel.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/ai-app-connect-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/ai-app-connect-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/ai-app-connect-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/ai-app-connect-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/ai-app-connect-workflow-map-2026-10-14.webp\" alt=\"KI-App-Verbindung: von der Clientanfrage über die Zustimmung zu Workspace und Berechtigungen zur gespeicherten dosya-Freigabe.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Starten Sie im KI-Client, erteilen Sie in dosya die Freigabe für einen zulässigen Workspace und prüfen Sie den Eintrag unter Verbundene KI-Apps. <a class=\"workflow-map-full\" href=\"/screenshots/ai-app-connect-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/ai-app-connect-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/ai-app-connect-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Formuliert die Freigabe natürlich und übernimmt den überarbeiteten Alternativtext."
+  },
+  "body4": {
+    "text": "## Vor dem Verbinden",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Starten Sie im gewünschten Client und geben Sie dort die dosya-MCP-Server-URL ein. Ein bloßer Browseraufruf ist keine Verbindungsanfrage.\n- Melden Sie sich beim dosya-Konto des Ziel-Workspaces an. Die Zustimmung gilt **10 Minuten**. Starten Sie abgelaufene Anfragen im KI-Client neu.\n- Ausgestellte Zugriffstoken gelten **1 Stunde**. Durch Token-Erneuerung bleibt eine Verbindung nur erhalten, wenn sie mindestens einmal alle **30 Tage** genutzt wird. Jede Freigabe verlangt spätestens nach **180 Tagen** erneutes Verbinden.\n- Lesen Sie zuerst eine unkritische Datei. Das Trennen der Verbindung löscht keine Kopien, die eine externe App bereits gelesen hat.\n- Ein normaler Workspace steht Mitgliedern zur Auswahl. Ende-zu-Ende-verschlüsselte Bereiche fehlen, weil der Server ihre Dateien nicht lesen kann. Die Zustimmung erfordert keinen bezahlten Tarif und umgeht keine Mitgliedschaft.\n- Laut Quellkatalog hat jede Free-Verbindung pro UTC-Tag **100 Textdatei-Lesezugriffe** und **25 Bildkonvertierungen**. Für bezahlte Tarife sind beide Zähler derzeit standardmäßig unbegrenzt. Tarifänderungen greifen beim nächsten Aufruf.",
+    "changed": true,
+    "why": "Korrigiert den Genitiv und ergänzt eindeutige Bezüge für Erneuerung, Trennung und Zustimmung."
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Fügen Sie in Claude, ChatGPT oder einem anderen MCP-Client `https://mcp.dosya.dev/mcp` als Server hinzu und starten Sie die Verbindung.\n2. Melden Sie sich bei Aufforderung bei dosya an. Bei **Dieser Link ist ungültig.** starten Sie im Client neu. Verwenden oder bearbeiten Sie die URL nicht erneut.\n3. Lesen Sie die Identitätsmarkierung. Claude und ChatGPT gelten nur als verifiziert, wenn der Autorisierungscode an einen bekannten Claude- oder ChatGPT-Hostnamen zurückgeht. Andere entfernte Clients zeigen **Nicht verifiziert · sendet an _Host_**. Bei Loopback-Zielen erscheint **Damit erhält eine App auf Ihrem Computer Zugriff.**\n4. Wählen Sie unter **Für die App lesbarer Workspace** den gewünschten Workspace. Gibt es nur einen zulässigen Workspace, wählt dosya ihn automatisch. Bei mehreren bleibt **Zulassen** bis zur Wahl deaktiviert. Ohne zulässigen Workspace erscheint **Sie haben keinen Workspace, den diese App lesen kann. Ende-zu-Ende-verschlüsselte Bereiche lassen sich nicht verbinden.**\n5. Prüfen Sie die Berechtigungen. **Dateien in _Workspace_ finden und lesen** ist Pflicht und nicht abwählbar. Bei angefragtem `account.read` erscheint **Tarif und Speichernutzung ansehen** optional und vorausgewählt. Sie können diese Berechtigung abwählen.\n6. Prüfen Sie die Ausschlüsse: Die Freigabe darf nichts ändern, teilen oder löschen und weder andere Workspaces noch Ihren Vault öffnen.\n7. Wählen Sie **_App-Name_ zulassen**. Mit **Ablehnen** beenden Sie die Anfrage ohne Freigabe. dosya sendet das Autorisierungsergebnis an den angezeigten Callback-Host.",
+    "changed": true,
+    "why": "Ergänzt das ausgelassene Substantiv und benennt die abwählbare Berechtigung eindeutig."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"dosya-API-Schlüsselbeschränkungen als separates Zugangssystem neben per OAuth verbundenen KI-Apps.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Für die Zustimmung zur KI-App-Verbindung wird dieses API-Schlüsselformular nicht verwendet. Verwalten Sie die OAuth-Freigabe unter Verbundene KI-Apps, ohne ein wiederverwendbares API-Geheimnis zu erstellen oder offenzulegen. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Ersetzt die sperrige Zusammensetzung durch einen vollständigen, natürlichen Satz."
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Der Client fährt nach der Autorisierung fort und kann nur im gewählten Workspace Dateien finden und lesen. Öffnen Sie das Kontomenü und **Profil** → **Verbundene KI-Apps**. Der Eintrag zeigt Clientname, Workspace, Verbindungszeit und Berechtigungen wie **Lesezugriff auf Dateien** und, falls gewährt, **Tarif und Speicher**.",
+    "changed": true,
+    "why": "Ergänzt den im deutschen Fließtext üblichen Artikel."
+  },
+  "body18": {
+    "text": "Lesen Sie probeweise ein nicht vertrauliches Element. Dateien anderer Workspaces, E2EE-Bereiche und Vault bleiben unzugänglich. Der Connector darf weder schreiben noch teilen oder löschen.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Wenn die Verbindung scheitert",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- **Diese Anfrage ist nicht mehr gültig. Kehren Sie zu Ihrer KI-App zurück und verbinden Sie sie erneut.** bedeutet, dass die zehnminütige Zustimmungskennung nicht mehr verwendbar ist.\n- **Die App ließ sich nicht verbinden. Versuchen Sie es erneut.** bezeichnet einen unerwarteten Client- oder Netzwerkfehler. Starten Sie im Client neu, wenn Wiederholen dieselbe Anfrage nicht fortsetzt.\n- **Der Server hat ein unerwartetes Ziel zurückgegeben.** bedeutet, dass der zurückgegebene Host von dem vor der Zustimmung gezeigten Host abweicht. Stoppen Sie und starten Sie neu. Folgen Sie keiner Ersatzadresse manuell.\n- `401` führt während des Vorgangs zur dosya-Anmeldung. Zustimmen muss weiterhin dasselbe angemeldete Konto, das die Anfrage geöffnet hat.\n- **Connected apps could not be loaded. Try again in a moment.** meldet einen Ladefehler der Liste. Daraus folgt nicht, dass keine Freigabe besteht.",
+    "changed": true,
+    "why": "Ergänzt den Bezugsbegriff Host und formuliert den Vorgang ohne den mehrdeutigen Ausdruck Ablauf."
+  },
+  "body24": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "- [KI-App-Berechtigungen prüfen](/integrations/ai-app-permissions)\n- [KI-App trennen](/integrations/disconnect-ai-app)\n- [Auf verdächtige Aktivitäten reagieren](/account/suspicious-activity)\n",
+    "changed": false,
+    "why": ""
+  }
+}

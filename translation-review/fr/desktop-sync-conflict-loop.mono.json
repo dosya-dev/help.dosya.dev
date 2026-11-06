@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Mettre fin aux conflits de synchronisation répétés sur ordinateur",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Suspendez les modifications, comparez les copies en conflit, choisissez la version de référence et vérifiez que la synchronisation reste stable.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Vérification locale à partir de apps/desktop/src/renderer/pages/SyncPage.tsx, apps/desktop/src/main/sync/index.ts, apps/desktop/src/main/sync/deletion-guard.ts, apps/desktop/src/main/sync/conflict-name.ts, apps/desktop/src/main/sync/conflict-name.test.ts et apps/desktop/src/main/sync/upload-metadata.ts. Aucun fichier de production n’a fait l’objet d’une résolution de conflit ni été supprimé.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "conflits de synchronisation en boucle sur ordinateur",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "détails des problèmes de synchronisation sur ordinateur",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "aide dosya",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "stockage cloud sur ordinateur",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Quatre volets : arrêt des écritures concurrentes, comparaison des versions, acceptation de Keep remote (corbeille d’abord, suppression définitive si refus), puis reprise sans nouveau conflit.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Vue Sync Issues sur ordinateur : avis de copies en conflit et fiches de conflits non résolus avec leurs actions disponibles.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Un conflit peut revenir si un autre éditeur ou appareil modifie encore le même chemin. Arrêtez d’abord toute écriture, puis choisissez entre la version distante d’origine et la copie locale en conflit horodatée.",
+    "changed": true,
+    "why": "Emploi du terme imposé « copie en conflit »."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" alt=\"Quatre volets : arrêt des écritures concurrentes, comparaison des versions, acceptation de Keep remote (corbeille d’abord, suppression définitive si refus), puis reprise sans nouveau conflit.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Arrêtez toute source d’écriture avant de choisir le contenu. Considérez Keep remote comme potentiellement irréversible si la corbeille du système refuse le fichier. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "**Avant de commencer**",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Repérez chaque appareil ou éditeur qui modifie le chemin et enregistrez tout travail non sauvegardé.\n- Résoudre un conflit peut écraser la version distante par importation, supprimer un fichier local ou créer une copie. **Conserver la version du cloud** essaie d’abord la corbeille du système, puis supprime définitivement le fichier local si elle le refuse.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Étapes",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Ouvrez **Sync > Overview**, repérez la paire concernée et choisissez **Pause**. Avant toute résolution, cessez de modifier ce chemin sur les autres appareils.\n2. Ouvrez **Problèmes**. Avec la stratégie par défaut **Conserver les deux copies**, dosya résout souvent le conflit automatiquement et affiche un avis de copie en conflit avec **Afficher les deux versions**.\n3. Choisissez **Afficher les deux versions** et comparez le chemin d’origine à `name (conflict copy YYYY-MM-DD HH-MM-SS from Device).ext`. Des suffixes numérotés empêchent les copies créées la même seconde de s’écraser.\n4. Sur une fiche non résolue, utilisez **Conserver la version locale** uniquement si les octets locaux doivent remplacer la version distante. Ce choix explicite importe le fichier sans le contrôle de version obsolète à l’origine du conflit.\n5. Choisissez **Conserver la version du cloud** uniquement si la copie cloud sert de référence. dosya tente de mettre le fichier local suivi à la corbeille du système, le supprime définitivement si elle le refuse, retire sa ligne de l’index local et interroge aussitôt le serveur. Choisissez **Conserver les deux** pour renommer et importer la variante locale.\n6. Ne supprimez un doublon indésirable qu’une fois le contenu voulu sauvegardé. Relancez ensuite la paire avec une seule source d’écriture. Vérifiez qu’aucun nouvel avis de copie en conflit ni aucune fiche non résolue ne revient au cycle suivant.",
+    "changed": true,
+    "why": "Ajout du complément manquant d’« importe », correction de « fait référence » en « sert de référence » et remplacement de la tournure peu naturelle « contenu voulu en sécurité »."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\" alt=\"Vue Sync Issues sur ordinateur : avis de copies en conflit et fiches de conflits non résolus avec leurs actions disponibles.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Utilisez Problèmes pour distinguer deux fichiers conservés automatiquement d’un conflit qui attend encore votre choix. <a href=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Résultat attendu",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Le contenu choisi est synchronisé, ou les deux versions nommées restent volontairement côte à côte. Si **Conserver la version du cloud** réussit, la version locale écartée peut rester dans la corbeille du système ou être supprimée définitivement si celle-ci est indisponible. Si la résolution échoue, la fiche du conflit réapparaît.",
+    "changed": true,
+    "why": "Remplacement de « Le chemin converge vers le contenu choisi », formulation peu naturelle, par une description directe du résultat."
+  },
+  "body18": {
+    "text": "Si des copies continuent d’apparaître, suspendez à nouveau la paire et repérez la source d’écriture restante. Elles signalent une divergence persistante, et non la nécessité de supprimer sans cesse le fichier qui semble le plus récent.",
+    "changed": true,
+    "why": "Correction du défaut de parallélisme entre « une divergence persistante » et « qu’il faut supprimer »."
+  },
+  "body20": {
+    "text": "## Guides associés",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Diagnostic des problèmes de synchronisation](/desktop/sync-issues)\n- [Résoudre les conflits](/desktop/sync-conflicts)\n",
+    "changed": false,
+    "why": ""
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-mobile-backup-battery-restrictions",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Review battery restrictions that pause backup",
   "summary": "Diagnose mobile backup under battery restrictions by separating Dosya start gates from operating-system scheduling, active-run holds, and manual overrides.",
   "category": "files",
   "articleSlug": "mobile-backup-battery-restrictions",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/src/backup/policy.ts, apps/mobile/src/backup/background.ts, apps/mobile/app/(tabs)/backup.tsx, and apps/mobile/app/backup-settings.tsx. Production behavior was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/src/backup/policy.ts, apps/mobile/src/backup/background.ts, apps/mobile/app/(tabs)/backup.tsx, and apps/mobile/app/backup-settings.tsx. Production behavior was not exercised; this revision is awaiting publication. Narrow label check on 2026-10-23: apps/mobile/src/backup/ui/CoverageRing.tsx uses common.action.startBackup (Start backup) for the manual start action; behavior unchanged.",
   "related": [
     "hc-mobile-backup-retry-failed",
     "hc-mobile-background"
@@ -35,7 +35,7 @@ An automatic run will not start while unplugged below the built-in 20% battery f
 1. Open the **Backup** tab and read the current state before changing system settings. Confirm the active workspace and whether the app says it is waiting for a charger, Wi-Fi, or connectivity.
 2. In mobile **Backup settings**, review **Automatic backup**, **Wi-Fi only**, **Only while charging**, and **Upload while locked**. Record their original values.
 3. Check the operating system’s background and battery settings for Dosya. Control names vary by OS and device vendor, so use the installed system’s own labels rather than assuming one universal menu path.
-4. For a controlled test, keep Dosya open, connect power, and back up one non-sensitive item. **Back up now** is a manual run: it bypasses the charging-only gate for that run, and a cellular confirmation can temporarily bypass Wi-Fi-only without changing saved preferences.
+4. For a controlled test, keep Dosya open, connect power, and back up one non-sensitive item. **Start backup** is a manual run: it bypasses the charging-only gate for that run, and a cellular confirmation can temporarily bypass Wi-Fi-only without changing saved preferences.
 5. Verify the cloud copy in **Files** before deleting anything from the phone. Re-enable the desired restrictions after the test.
 
 

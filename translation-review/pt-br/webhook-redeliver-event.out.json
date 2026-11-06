@@ -1,0 +1,56 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Reenvie um evento de webhook que falhou",
+    "summary": "Ponha na fila outra entrega de um evento de webhook salvo. Distinga o novo ID de entrega do ID do evento mantido e verifique o resultado no receptor.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em {keep00000}, {keep00001}, {keep00002} e {keep00003}. O comportamento em produção de “Reenvie um evento de webhook que falhou” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "reenviar evento de webhook",
+    "keyword1": "gerenciamento de endpoints de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: escolher uma entrega que falhou, agendar o reenvio, distinguir o ID do evento mantido do novo ID de entrega e verificar a nova linha.",
+    "alt8": "Referência para reenviar um evento de webhook que falhou: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "O reenvio manual cria outro registro de tentativa para o evento salvo. Copia os dados exatos e o ID do evento, atribui outro ID de entrega e inicia um novo ciclo normal de tentativas.",
+    "body2": "{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}Quatro painéis: escolher uma entrega que falhou, agendar o reenvio, distinguir o ID do evento mantido do novo ID de entrega e verificar a nova linha. {keep00014}Abrir captura de tela em tamanho original{keep00015}.{keep00016}{keep00017}",
+    "body4": "## Etapas",
+    "body6": "1. Corrija o receptor e confirme a idempotência por ID de evento antes de reenviar. Um reenvio manual pode repetir um efeito posterior se o receptor deduplicar só pelo ID de entrega.\n2. Abra {keep00029}, escolha o endpoint e expanda {keep00030}. Identifique a linha {keep00031} desejada por tipo de evento, data de criação, resposta ou erro e contagem de tentativas.\n3. Confira se o evento já mudou o estado posterior, apesar da confirmação que falhou. Se sim, preserve esse estado e deixe o registro de idempotência absorver o reenvio.\n4. Selecione {keep00032} nessa linha. A interface oferece a ação em todos os estados, mas só reenvie uma linha {keep00033} se uma segunda entrega deliberada for segura.\n5. Trate **Reenvio na fila — Uma nova tentativa de entrega foi agendada.** como comprovante de agendamento. A rota cria uma entrega {keep00004} com zero tentativas e mantém o ID {keep00005} original e o corpo.\n6. Atualize a página 1 de {keep00034} e acompanhe a nova linha até mostrar {keep00035} ou uma tentativa agendada. Correlacione o novo ID de entrega no receptor e confirme que o ID do evento não causou efeito duplicado.",
+    "body8": "Cada reenvio manual pode receber seis tentativas nos intervalos padrão. O dosya limita essa ação a 20 requisições por usuário em cinco minutos para impedir que o endpoint vire origem de uma enxurrada de requisições.",
+    "body10": "{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Referência para reenviar um evento de webhook que falhou: visão geral da API REST do dosya com links Get API Key e View SDKs. {keep00023}Abrir captura de tela em tamanho original{keep00024}.{keep00025}{keep00026}",
+    "body12": "## Resultado esperado",
+    "body14": "Um novo registro de entrega leva o evento original ao receptor corrigido. O ID de entrega muda para rastreamento. O ID do evento fica estável para idempotência, e o resultado posterior existe uma única vez.",
+    "body16": "{keep00036} indica que não foi retornado um comprovante confiável do reenvio. Recarregue a lista antes de clicar de novo para que uma requisição atrasada não crie uma duplicata desnecessária na fila.",
+    "body18": "**A nova linha continua Pendente.** Leia {keep00037}. Após uma resposta fora de 2xx ou um tempo limite de dez segundos, a entrega segue os intervalos normais, sem sucesso imediato.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Crie um webhook]({keep00027})\n- [Confira entregas]({keep00028})\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "catalog": "Get API Key and View SDKs are exact English screenshot controls, not a claim of localized screenshot text.",
+      "term": "Get API Key is the actual English screenshot link, retained exactly rather than presented as localized."
+    },
+    "body10": {
+      "catalog": "English reference screenshot links remain exact.",
+      "term": "Get API Key is the actual English screenshot link, retained exactly rather than presented as localized."
+    },
+    "body6": {
+      "catalog": "Complete real title/body copied from integrations-webhooks.feedback.redeliveryQueued and .aNewDeliveryAttemptHasBeenScheduled, same caller webhooks.tsx:368. Visible period is part of BR catalog.",
+      "term": "Status means the delivery state (estados). Receipt is a scheduling comprovante, distinct checkout recibo."
+    },
+    "body16": {
+      "term": "Receipt means a trustworthy acknowledgement/comprovante of replay scheduling, not checkout recibo."
+    },
+    "body18": {
+      "term": "New describes another delivery row, not the Files Novo menu."
+    },
+    "summary": {
+      "term": "This occurrence 'Queue a new delivery for one stored webhook event, distinguish its new delivery ID from the retained event ID, and verify the receiver ' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    },
+    "body0": {
+      "term": "This occurrence 'redelivery creates a new attempt record for the stored event. It copies the exact payload and event ID, assigns a new delivery ID, and starts another norm' describes saved/persisted data or configuration, retained in the final target as saved/recorded/cloud content in context. It does not name an entry compression method. The scoped stored→sem compressão ZIP method0 entry therefore does not apply."
+    },
+    "body8": {
+      "term": "Intervalos padrão names webhook delivery retries. The glossary intervalo entre tentativas is scoped to cloud-import job backoff and its provider rules."
+    }
+  }
+}

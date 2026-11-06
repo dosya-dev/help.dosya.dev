@@ -1,0 +1,59 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Rechercher des audios dosya depuis la voiture",
+    "summary": "Utilisez la recherche audio dosya en voiture, réservée à Siri. Comprenez ses règles exactes et les silences en cas de résultats ambigus ou absents, ou de session manquante.",
+    "verification": "Vérifié localement dans ⟦A⟧, voice.ts, ⟦B⟧, controller.ts, ⟦C⟧, ⟦D⟧ et ⟦E⟧ le 2026-10-14. Siri et CarPlay n’ont pas été invoqués en production.",
+    "keyword0": "recherche CarPlay",
+    "keyword1": "audio en voiture",
+    "keyword2": "Aide dosya",
+    "keyword3": "stockage cloud",
+    "keyword4": "gestion de fichiers",
+    "alt8": "Recherche audio Siri : espace de travail actif, filtre audio, résultat unique lu et silence en cas d’ambiguïté.",
+    "alt9": "Aperçu sur téléphone pour vérifier le nom exact d’un fichier audio avant une requête Siri unique.",
+    "body0": "dosya n’a ni commande ⟦AI⟧ avec saisie ni vue de recherche CarPlay. La recherche Siri en voiture n’existe que dans une version iOS autorisée compilée avec ⟦F⟧. Les versions standard omettent les modules Siri et CarPlay tant que l’autorisation restreinte CarPlay Audio d’Apple reste indisponible. Quand elle est activée, l’intention Siri cherche dans l’espace de travail actif et ne lit qu’un résultat audio sans ambiguïté.",
+    "body2": "⟦L⟧⟦M⟧⟦N⟧⟦O⟧⟦P⟧⟦Q⟧⟦R⟧⟦S⟧Utilisez une requête distinctive : la recherche dans l’espace de travail doit trouver exactement un fichier audio et aucun dossier correspondant pour lancer la lecture. ⟦T⟧Ouvrir la capture en taille réelle⟦U⟧.⟦V⟧⟦W⟧",
+    "body4": "## Règles de recherche",
+    "body6": "Le module Siri natif accepte une requête pendant l’exécution ou au lancement à froid. dosya restaure la session enregistrée avant de lire l’espace de travail actif.",
+    "body8": "La recherche dans l’espace de travail exige le droit ⟦G⟧ du rôle et renvoie au plus 50 fichiers et 50 dossiers sur sa première page par défaut. dosya garde les dossiers correspondants mais ne garde que les fichiers reconnus comme audio. La résolution vocale ne tente la lecture qu’avec exactement un audio et aucun dossier, dans une file à une piste nommée ⟦AJ⟧.",
+    "body10": "Plusieurs audios, un audio avec un dossier, ou des dossiers sans audio sont ambigus. Aucun dossier ni audio signifie aucun résultat. Aucun choix de secours ni annonce n’est fourni : la lecture reste inchangée dans les deux cas. Siri ne demande pas de seconde page. Les résultats au-delà des 50 premiers fichiers ou 50 premiers dossiers n’influencent donc pas la décision.",
+    "body12": "L’unique audio doit aussi être déverrouillé. La recherche peut trouver un fichier dont ⟦H⟧ est défini. Le résolveur vocal rapporte alors encore ⟦I⟧ en interne. Le lecteur écarte ensuite la piste verrouillée, laisse la lecture intacte et affiche ⟦AK⟧ sur le téléphone.",
+    "body14": "## Étapes",
+    "body16": "1. Connectez-vous sur l’iPhone, choisissez l’espace de travail voulu et un rôle disposant de ⟦J⟧.\n2. Choisissez un fragment distinctif du nom d’un audio déverrouillé, qui ne soit pas aussi un nom de dossier.\n3. À l’arrêt, invoquez l’intention audio dosya de Siri et prononcez-le.\n4. Attendez le démarrage de l’unique résultat.\n5. Comparez le titre affiché dans Now Playing au nom de fichier attendu.\n6. En cas de silence, précisez la phrase plus tard ou parcourez les dossiers plutôt que de manipuler l’appareil en conduisant.",
+    "body18": "⟦X⟧⟦Y⟧⟦Z⟧⟦AA⟧⟦AB⟧Vérifiez le nom et le dossier sur le téléphone pour que les mots prononcés ne correspondent pas à un autre résultat cloud. ⟦AC⟧Ouvrir la capture en taille réelle⟦AD⟧.⟦AE⟧⟦AF⟧",
+    "body20": "## Résultat attendu",
+    "body22": "Un seul audio déverrouillé, sans dossier correspondant, démarre seul dans la file. La recherche ne modifie aucun élément.",
+    "body24": "Sans session, requête, espace de travail ou résultat, comme en cas d’échec API ou d’ambiguïté, la lecture reste inchangée. Les erreurs sont journalisées sur le téléphone, sans alerte CarPlay.",
+    "body26": "## Dépannage",
+    "body28": "- **Aucun bouton Recherche.** Utilisez Siri : la saisie de recherche en voiture n’existe pas.\n- **Un titre précis ne lance rien.** Cherchez un dossier correspondant, un second nom audio ou un résultat au-delà des 50 premiers.\n- **Le téléphone indique Impossible de lire ce fichier.** L’unique audio trouvé est verrouillé. Déverrouillez-le dans Fichiers avant de relancer Siri.\n- **Aucun résultat pour ce rôle.** Demandez ⟦K⟧ à un administrateur de l’espace de travail ou passez à un rôle qui le possède.\n- **La recherche vise le mauvais espace.** Changez d’abord l’espace de travail actif du téléphone.\n- **Le lancement à froid reste silencieux.** Reconnectez-vous au compte et réessayez à l’arrêt.\n- **Un PDF correspond aux mots.** Les fichiers non audio sont exclus.",
+    "body30": "## Guides associés",
+    "body32": "- [Commandes d’aperçu multimédia](⟦AG⟧)\n- [Parcourir les fichiers sur mobile](⟦AH⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Exact-match decision means audio/folder lookup resolution, not text-editor search occurrences."
+    },
+    "body2": {
+      "term": "Matching folder means a folder returned by workspace lookup, not an editor occurrence."
+    },
+    "body8": {
+      "term": "Matching folders/audio are search results deciding playback eligibility, not editor occurrence terminology."
+    },
+    "body10": {
+      "term": "Match means a workspace lookup result, not an editor occurrence."
+    },
+    "body12": {
+      "term": "The lookup hit is the returned audio file, not an editor occurrence."
+    },
+    "body16": {
+      "term": "Unique match refers to the single eligible audio result, not an editor occurrence."
+    },
+    "body24": {
+      "term": "No match means no lookup result, not editor search terminology."
+    },
+    "body28": {
+      "term": "Match means a file/folder satisfying the spoken query, not an editor occurrence."
+    }
+  }
+}

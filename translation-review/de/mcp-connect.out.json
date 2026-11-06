@@ -1,0 +1,69 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Einen MCP-Client mit dosya verbinden",
+    "summary": "Verbinden Sie einen MCP-Client per OAuth mit einem dosya-Workspace und prüfen Sie seine Leseaktionen, Berechtigungen, Limits, Tokenlaufzeiten und die Möglichkeit, die Verbindung zu trennen.",
+    "verification": "Am 2026-10-14 quellengeprüft. Kein Produktionskonto verwendet und keinen nativen Client installiert. Produktaussagen anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}; {keep00022}; {keep00023}; {keep00024}; {keep00025}; {keep00026} geprüft. Externes Clientverfahren anhand von https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization und https://modelcontextprotocol.io/specification/2025-06-18/basic/transports geprüft. Helle und dunkle Prozessdiagramme zeigen dokumentierte Bedienelemente und Ergebnisse, keine aufgenommenen Oberflächen.",
+    "keyword0": "MCP-Client mit Cloud-Speicher verbinden",
+    "keyword1": "Streamable-HTTP-Verbindung",
+    "keyword2": "dosya MCP OAuth",
+    "keyword3": "list_workspaces prüfen",
+    "keyword4": "Verbundene KI-Apps",
+    "keyword5": "MCP nur lesende Werkzeuge",
+    "alt9": "dosya-MCP-OAuth: entfernten HTTPS-Server eintragen, Callback prüfen, einen Workspace freigeben und list_workspaces ohne Dateilesung testen.",
+    "body0": "Verbinden Sie den entfernten **Model Context Protocol (MCP)**-Client Ihrer KI-App mit **{keep00068} dosya nutzt **Streamable HTTP mit OAuth-Autorisierung**. Die Verbindung nutzt keinen API-Schlüssel. Der Konnektor kann erlaubte Dateien finden und lesen sowie Download-Links liefern. Hochladen, Ändern, Freigeben und Löschen sind nicht möglich.",
+    "body2": "## Clientunterstützung und Zugriff prüfen",
+    "body4": "Ihr Client muss Streamable HTTP über HTTPS, OAuth-Erkennung, Autorisierungscode mit PKCE und dynamische Clientregistrierung unterstützen. Nur lokale Befehle/stdio-Server oder feste API-Schlüssel-Header reichen nicht aus. Client-Tarif und Admins können entfernte Konnektoren begrenzen. Prüfen Sie die aktuellen offiziellen Anleitungen Ihrer App. dosya erkennt Claude- und ChatGPT-Callback-Domains. Das bestätigt weder jede Clientversion noch die Identität eines Clients allein anhand seines selbst gewählten Namens.",
+    "body6": "Verwenden Sie ein dosya-Konto mit Mitgliedschaft im gewünschten Workspace. Ende-zu-Ende-verschlüsselte **Bereiche** und **Vault** werden nicht verbunden. Jede Freigabe ist an einen Workspace gebunden. Bei jedem Werkzeugaufruf gelten weiterhin Mitgliedschaft, Ordnerbeschränkung, verborgene oder gesperrte Inhalte und Rolle. Eine KI-Verbindung kann keine Datei zeigen, die Ihr Konto nicht lesen darf.",
+    "body8": "{keep00054}{keep00055}{keep00056}{keep00057}{keep00058}{keep00059}{keep00060}{keep00061}OAuth legt den Workspace bei Zustimmung fest. list_workspaces prüft die Freigabe ohne API-Schlüssel und ohne Dateiänderung. {keep00062}Screenshot in voller Größe öffnen{keep00063}.{keep00064}{keep00065}",
+    "body10": "## Schritte: entfernten Server autorisieren",
+    "body12": "1. Geben Sie der Verbindung in der Server-/Konnektoreinrichtung des Clients einen erkennbaren Namen. Tragen Sie die vollständige URL {keep00028} ein. Wählen Sie, falls angeboten, HTTP/Streamable HTTP. Richten Sie keinen Shellbefehl ein und ersetzen Sie {keep00029} nicht durch {keep00030}.\n2. Starten Sie Verbinden/Autorisieren im Client. Er erkennt die geschützte Ressource beim MCP-Host und den Autorisierungsserver unter {keep00031}. Registrierung, Tokenaustausch und Erneuerung übernimmt der Client. Fügen Sie weder {keep00032}-API-Schlüssel noch Mobile-Token oder Ihr Kontopasswort in ein Bearer-Header-Feld ein.\n3. Prüfen Sie auf der Browser-Zustimmungsseite von dosya Konto und Callback-Ziel. Bekannte gehostete Clients zeigen {keep00079}, lokale oder unbekannte Ziele {keep00080}. Lokale Loopback-Clients sind nicht automatisch verifiziert. Stimmen Sie nur zu, wenn Sie die App gerade selbst gestartet haben. Der registrierte Name ist eine Eigenangabe.\n4. Wählen Sie unter {keep00069} das gewünschte Ziel. {keep00070} ({keep00033}) ist Pflicht. {keep00071} ({keep00034}) ist bei Anfrage optional. Lassen Sie es abgewählt, wenn der Client keine Kontonutzung braucht. Ausgeschlossen sind Ändern, Freigeben, Löschen sowie andere Workspaces und Vault.\n5. Wählen Sie {keep00072}, bei bekannten Clients {keep00081}. Kehren Sie zum Ausgangsclient zurück und lassen Sie ihn abschließen. {keep00073} verwirft die Freigabe. Zustimmungstransaktionen enden nach {keep00074}. Starten Sie eine alte Anfrage im Client neu.",
+    "body14": "Dies sind Verbindungswerte, kein allgemeingültiges JSON-Schema für jeden Client:\n{keep00027}",
+    "body16": "## Ergebnis mit einem Leseaufruf prüfen",
+    "body18": "Lassen Sie den Client **list_workspaces** mit dem leeren Argumentobjekt {keep00035} aufrufen. Die Antwort muss Workspace-ID und Namen enthalten. {keep00036} darf nur den autorisierten Workspace nennen. Damit prüfen Sie die Verbindung, ohne Dateiinhalte auszulesen. Ist der Workspace falsch, trennen und autorisieren Sie erneut. Eine andere Workspace-ID als Argument erweitert die Freigabe nicht.",
+    "body20": "Rufen Sie danach bei Bedarf **list_folder** mit {keep00037} auf. Ohne Ordner beginnt die Liste am zugänglichen Stammordner, bei beschränkter Mitgliedschaft am erlaubten Anker. Vergleichen Sie die Namen mit der Dateiansicht von dosya. Standard sind **25 Einträge**, erlaubt sind **1–100** je Seite. Lassen Sie das Modell keine vertraulichen Inhalte lesen, nur um die Anmeldung zu prüfen.",
+    "body22": "## Welche Daten der Client erhalten kann",
+    "body24": "| Werkzeug | Ergebnis oder Fähigkeit |\n| --- | --- |\n| {keep00038} | Kennungen und Namen autorisierter Workspaces. |\n| {keep00039}, {keep00040} | Erlaubte Ordner- und Dateieinträge mit Seiten. Suche nach Name/Anfrage, kein uneingeschränktes Durchsuchen aller Konten. |\n| {keep00041} | Name, Bytegröße, Typ, aktuelle Version, Ordner/Workspace und Web-URL ohne Inhaltslesung. |\n| {keep00042} | Text oder Bildbeschreibung mit Quellen-/Versionsdaten und bei Kürzung einer Seitenmarke. |\n| {keep00043} | URL für **300 Sekunden** samt {keep00044} zum Originaldownload. Alle mit dieser URL können sie bis Fristende nutzen. |\n| {keep00045} | Kontotarif und Speichernutzung, nur mit optionalem account.read. |\n| {keep00046}, {keep00047} | Recherchekompatible Namenssuche und Dokumenttext mit Quellenlinks. |",
+    "body26": "Es gibt **9 Werkzeuge**, keines zum Schreiben, Hochladen oder Löschen. Download-Link-Ausgabe und Textkonvertierung erzeugen trotzdem Zugriffs-/Nutzungsaktivität. Gespeicherte Dateien bleiben unverändert. Freigegebener lesbarer Inhalt kann gemäß den Einstellungen der KI-App in deren Chat oder Verlauf gelangen. Späteres Trennen holt empfangene Bytes oder Gesprächsprotokolle nicht zurück. Halten Sie signierte Download-URLs aus öffentlichen Chats und Protokollen heraus.",
+    "body28": "## Limits, Laufzeiten und erneute Autorisierung",
+    "body30": "Free erlaubt **100 Dateilesungen** und **25 Bildkonvertierungen pro Verbindung und UTC-Tag**. Bezahlte Tarife haben keine tägliche MCP-Zählgrenze für Lesen/Bilder. Anfragefrequenz, ausgehende Download-Daten und andere API-Tariflimits gelten weiter. Listen und Dateimetadaten führen keine Textlesung aus. Jeder angeforderte Textausschnitt kann als Lesung zählen, auch aus dem Cache. Die Zähler beginnen um **00:00 UTC** neu. Warten Sie bis zum in der Limitantwort genannten Neustart, statt wiederholt anzufragen.",
+    "body32": "Der Standardtextausschnitt umfasst **100.000 Zeichen**. Konvertierung nimmt normalerweise Quellen bis **26.214.400 Bytes (25 MiB)** an und hat **45 Sekunden** Zeit. Bereitstellungseinstellungen können die Grenzen ändern. Bei zu großen oder nicht unterstützten Typen bleibt get_download_link möglich, sofern erlaubt. {keep00048} liefert {keep00049}, {keep00050}, {keep00051}, {keep00052}, {keep00053} und Quellenangaben. Setzen Sie mit der gelieferten Seitenmarke fort. Beginnen Sie ohne Marke neu, wenn sich die Dateiversion ändert. Ausschnitte verschiedener Versionen lassen sich nicht mischen.",
+    "body34": "OAuth-Zugriffstoken gelten {keep00075}. Der Client erneuert sie. Nach **30 Tagen ohne Nutzung**, spätestens nach insgesamt **180 Tagen**, muss erneut autorisiert werden. Es gibt keine dauerhafte MCP-Sitzung als Ersatz für die OAuth-Freigabe. Aufrufe prüfen Kontosperre, Kontolöschung und Tarifänderungen. Der Verlust der Workspace-Mitgliedschaft sperrt weitere Zugriffe.",
+    "body36": "## Autorisierungs- und Werkzeugfehler beheben",
+    "body38": "| Meldung oder Zustand | Nächster Schritt |\n| --- | --- |\n| Browserzustimmung öffnet nicht | Entferntes HTTP/OAuth/DCR und Netzzugriff auf MCP- und API-Host prüfen. Ein API-Schlüssel ist kein Ersatz. |\n| {keep00076} | Erlaubten gewöhnlichen Workspace mit Mitgliedschaft nutzen, keinen verschlüsselten Bereich. |\n| {keep00082} | Gültigkeit/Widerruf prüfen, dann im Client neu autorisieren. |\n| {keep00083} | Warten und wiederholen. Infrastrukturausfall bedeutet keinen Widerruf. |\n| account.read fehlt | Für get_account_info die optionale Berechtigung bei erneuter Autorisierung gewähren. Andere Dateiwerkzeuge nutzen files.read. |\n| {keep00084} | Workspace, Ordnerbeschränkung, Rolle und Dateizustand in dosya prüfen. Keine fremde Konto-ID versuchen. |\n| {keep00085} | Parallelität senken und mindestens die genannte Minute warten. |\n| Konvertierung, Typ oder Größe verweigert | Bei Bedarf Originaldownload nutzen oder kleineres unterstütztes Dokument wählen. |\n| Fortsetzungsmarke ungültig oder alt | read_file ohne alte Marke mit aktueller Dateiversion neu beginnen. |",
+    "body40": "## Verbindung trennen und Workspace wechseln",
+    "body42": "Öffnen Sie in dosya {keep00077}. Ordnen Sie die genaue Client-/Workspace-Zeile zu und wählen Sie {keep00078}. Entfernen Sie auch den Konnektor im KI-Client, wenn er dort nicht mehr angeboten werden soll. Widerruf sperrt neue Autorisierungsprüfungen. Ein bereits validiertes Token kann wegen des Caches noch bis zu **60 Sekunden** funktionieren. Bereits geladene Bytes, gelesener Text und ausgegebene Download-URLs werden nicht gelöscht.",
+    "body44": "Um den Workspace zu wechseln, widerrufen Sie die alte Freigabe und verbinden mit neuer Auswahl erneut. Zustimmen, Ablehnen und Trennen der KI-App ändern gespeicherte Dateien nicht.",
+    "body46": "## Erwartetes Ergebnis",
+    "body48": "Der Client erkennt die nur lesenden Werkzeuge von dosya. list_workspaces nennt die gewünschte Freigabe, erlaubte Listen stimmen mit der Web-App überein. Unter Verbundene KI-Apps können Sie genau diese Verbindung prüfen und widerrufen, ohne API-Schlüssel zu verwalten.",
+    "body50": "## Weitere Anleitungen",
+    "body52": "- [KI-App-Berechtigungen prüfen]({keep00066})\n- [Eine nur lesende MCP-Aktion testen]({keep00067})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body26": {
+      "source-accuracy": "The source still counts nine MCP tools. Current code registers ten including search_content. Preserve source fidelity in this unpublished draft; coordinate English/locales/diagrams before publication. See mcp-list-tools-resources.source-discrepancies.json."
+    },
+    "body42": {
+      "source-accuracy": "The source and consent footer use Settings, while current account navigation uses Profile → Connected AI apps at /profile/ai-apps. Preserve cited source/catalog wording pending coordinated correction. See mcp-disconnect-rotate-credential.source-discrepancies.json."
+    },
+    "body4": {
+      "term": "The same MCP client connection is identified through its authenticated client, grant or token in established context. No protocol or scope boundary is changed."
+    },
+    "body6": {
+      "term": "This is end-to-end encryption, not the unrelated support-chat beenden command. The encrypted-area exclusion remains explicit."
+    },
+    "body12": {
+      "term": "This retains blank API-key fields, an unselected optional scope or a stopped client. It is not the unrelated Workspace verlassen command."
+    },
+    "body24": {
+      "term": "The download URL remains usable only for its stated 300-second lifetime. Fristende is the same boundary, not a changed expiry setting."
+    },
+    "body32": {
+      "decimal": "German thousands points preserve exactly 100,000 characters and, where cited, 26,214,400 bytes. These are grouped integers, not decimal fractions. The 25 MiB and 45-second limits are unchanged."
+    },
+    "body34": {
+      "term": "No persistent MCP session replaces management of the OAuth grant. This is not a missing Verwalten control. The same MCP client connection is identified through its authenticated client, grant or token in established context. No protocol or scope boundary is changed."
+    }
+  }
+}

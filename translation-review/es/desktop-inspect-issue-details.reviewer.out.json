@@ -1,0 +1,41 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Inspecciona un problema de sincronización de escritorio con seguridad",
+    "summary": "Lee errores de emparejamientos de sincronización, pérdida de permisos de macOS, conflictos y registros de errores por archivo sin exponer contenido ni credenciales.",
+    "verification": "Revisado localmente frente a apps/desktop/src/renderer/pages/SyncPage.tsx, apps/desktop/src/main/sync/status-assembly.ts, apps/desktop/src/main/sync/status-assembly.test.ts y apps/desktop/src/renderer/lib/report-problem-store.ts. No se reintentó ni borró ningún emparejamiento de producción.",
+    "keyword0": "inspeccionar detalles de problemas de escritorio",
+    "keyword1": "diagnóstico y recuperación de escritorio",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube de escritorio",
+    "alt7": "Cuatro paneles: lee la tarjeta de Problemas, vuelve a elegir una carpeta de macOS, despliega archivos sin sincronizar y reintenta solo tras corregir la causa indicada.",
+    "alt8": "Área de estado y Actividad de Sincronización de escritorio, junto a Problemas, para relacionar un error con la hora en que ocurrió.",
+    "body0": "Puedes revisar los errores de sincronización de escritorio en dos lugares. **Problemas** muestra errores del emparejamiento, permisos perdidos, avisos y conflictos pendientes. **Resumen** despliega el registro por archivo desde `N archivos sin sincronizar`.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" alt=\"Cuatro paneles: lee la tarjeta de Problemas, vuelve a elegir una carpeta de macOS, despliega archivos sin sincronizar y reintenta solo tras corregir la causa indicada.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Usa la vista exacta del error y su botón de reintento: tarjetas, recuperación de permisos y registro de archivos tienen distintos controles. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-inspect-issue-details-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "**Antes de empezar**",
+    "body6": "- Elige el espacio de trabajo del emparejamiento de sincronización y abre **Sincronización**.\n- No copies contenido de archivos ni credenciales. Rutas y nombres también pueden ser privados: comparte solo lo que necesite soporte.",
+    "body8": "## Pasos",
+    "body10": "1. Abre **Problemas** y busca la carpeta remota afectada. La tarjeta muestra nombre de carpeta, error exacto, ruta local, **Reintentar** y **Informar**. No hay un panel de detalles aparte.\n2. Ante `macOS necesita permiso para acceder de nuevo a esta carpeta.`, elige **Elegir otra carpeta**. Este estado de Mac App Store necesita renovar el permiso del entorno aislado y no ofrece **Reintentar** a propósito.\n3. Lee los avisos no fatales antes de actuar. El de copia por conflicto ofrece **Mostrar ambas versiones**. La vigilancia degradada, archivos omitidos o eliminaciones retenidas describen condiciones que un reintento normal no repara.\n4. Vuelve a **Resumen** si la fila muestra `N archivos sin sincronizar` y despliega esa etiqueta. El recuento real sigue visible aunque solo se listen los 200 intentos más recientes.\n5. Anota ruta, mensaje, hora del texto emergente y etiqueta **Se reintentará** o **Sin reintento** de cada archivo. Distinguen intentos transitorios de entradas que el motor dejó de reintentar automáticamente.\n6. Tras corregir la causa, usa **Reintentar** para restablecer todos los archivos con error del emparejamiento, incluidos los permanentes y los no mostrados. **Borrar** solo descarta el registro: análisis posteriores pueden probarlos otra vez.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\" alt=\"Área de estado y Actividad de Sincronización de escritorio, junto a Problemas, para relacionar un error con la hora en que ocurrió.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Relaciona el error exacto del emparejamiento con la actividad de sincronización cercana, sin incluir datos privados de archivos en el informe. <a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body14": "## Resultado esperado",
+    "body16": "Las pruebas identifican si el fallo afecta al emparejamiento completo, un permiso perdido de macOS, un conflicto/aviso o archivos concretos. **Informar** abre el formulario con el error del emparejamiento ya escrito.",
+    "body18": "Tras un reintento correcto, las filas siguen listadas hasta sincronizarse sus archivos. Si el emparejamiento sigue en **Error**, conserva el mensaje exacto y envía un informe, sin deducir causas genéricas de permisos o almacenamiento.",
+    "body20": "## Guías relacionadas",
+    "body22": "- [Resuelve problemas de sincronización](/desktop/sync-issues)\n- [Crea un informe de problema](/desktop/desktop-problem-report)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "term": "Locations are UI evidence surfaces, not workspace storage-region ubicación."
+    },
+    "body10": {
+      "term": "Sandbox grant is macOS permission, not Vault concesión de acceso. Remote folder is cloud folder remota, not named rclone conexión remota."
+    },
+    "body16": {
+      "term": "macOS grant is OS permission, not Vault concesión de acceso."
+    },
+    "verification": {
+      "term": "Sync pair is shortened emparejamiento in explicit desktop sync provenance, as the glossary permits."
+    }
+  }
+}

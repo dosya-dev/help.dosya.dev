@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "dosya-MCP-Werkzeuge und -Ressourcen auflisten",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Prüfen Sie die neun lesenden MCP-Werkzeuge von dosya, ihre Eingabeschemata und Berechtigungen. Erfahren Sie, warum der Server derzeit keine MCP-Ressourcenobjekte veröffentlicht.",
+    "changed": true,
+    "why": "„Die neun lesenden MCP-Werkzeuge“ ist grammatisch korrekt; „MCP-Ressourcenobjekte“ hält die festgelegte Unterscheidung zu OAuth-Ressourcen-URLs ein."
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/mcp/src/server.ts, apps/mcp/src/tools/index.ts, apps/mcp/src/tools/simple-tools.ts, apps/mcp/src/tools/list-folder.ts, apps/mcp/src/tools/search-files.ts, apps/mcp/src/tools/read-file.ts, apps/mcp/src/tools/research.ts, apps/mcp/src/tools/paging.ts, apps/mcp/src/index.ts, apps/api/src/mcp-gateway.ts quellengeprüft. Der beschriebene MCP-Vorgang wurde nicht in Produktion ausgeführt. Diese Fassung wartet auf Veröffentlichung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "MCP-Werkzeuge und Ressourcen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "MCP-Client verwenden",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: MCP-Fähigkeiten neu laden, alle neun Werkzeugnamen prüfen, Lesehinweise ansehen und feststellen, dass keine MCP-Ressourcen veröffentlicht sind.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu MCP-Werkzeugen und Ressourcen: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya veröffentlicht derzeit MCP-Werkzeuge, keine MCP-Ressourcenobjekte. Die geschützte Ressourcen-URL `https://mcp.dosya.dev/mcp` bezeichnet den OAuth-Empfänger. Daraus folgt nicht, dass `resources/list` Dateien enthält.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: MCP-Fähigkeiten neu laden, alle neun Werkzeugnamen prüfen, Lesehinweise ansehen und feststellen, dass keine MCP-Ressourcen veröffentlicht sind.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: MCP-Fähigkeiten neu laden, alle neun Werkzeugnamen prüfen, Lesehinweise ansehen und feststellen, dass keine MCP-Ressourcen veröffentlicht sind. <a class=\"workflow-map-full\" href=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-list-tools-resources-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Öffnen Sie im MCP-Client den verbundenen dosya-Server und laden Sie seine Fähigkeiten neu. Der Server muss sich als **dosya** melden. Die Verbindung muss mit dem nötigen `files.read`-Zugriff authentifiziert sein.\n2. Prüfen Sie die Navigationswerkzeuge `list_workspaces`, `list_folder`, `search_files` und `get_file_info`. Bei `list_folder` kann `folder_id` für die oberste Ebene entfallen. Optional akzeptiert es die von `list_workspaces` gelieferte `workspace_id`.\n3. Prüfen Sie `read_file` und `get_download_link`. `read_file` liefert begrenzten Text mit einer Seitenmarke zum Fortsetzen. `get_download_link` erzeugt eine neue fünfminütige Zugangs-URL. Es ist daher nur lesend, aber nicht idempotent.\n4. Prüfen Sie `get_account_info`. Nur dieses aktuelle Werkzeug benötigt das optionale `account.read`. Wurde die Berechtigung zunächst nicht erteilt, kann der Client eine OAuth-Abfrage zur Erweiterung öffnen.\n5. Prüfen Sie die Rechercheadapter `search` und `fetch`. Sie liefern Namenssuche und Dokumenttext im Format von Rechercheclients. Sie ergänzen `search_files` und `read_file` nicht um Schreibzugriff.\n6. Prüfen Sie die Hinweise und Ressourcenansicht. Alle neun Werkzeuge geben `readOnlyHint: true` und `destructiveHint: false` an. Eine leere oder nicht unterstützte MCP-Ressourcenansicht ist zu erwarten: Der Server registriert keine Ressourcen.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Listen haben begrenzte Standardgrößen. `list_folder` liefert standardmäßig 25 Einträge insgesamt und nimmt höchstens 100 an. `search_files` blättert Ordner und Dateien getrennt: standardmäßig bis zu 25 Ordner plus 25 Dateien, höchstens 100 Ordner plus 100 Dateien.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referenz zu MCP-Werkzeugen und Ressourcen: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu MCP-Werkzeugen und Ressourcen: dosya-REST-API-Übersicht mit Links zum Anfordern eines API-Schlüssels und zu SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Der Client zeigt neun MCP-Werkzeuge von dosya mit Eingabeschemata und Hinweisen auf Lesezugriff. Kein Werkzeug verändert Daten. Dass keine MCP-Ressourcenobjekte vorhanden sind, entspricht dem aktuellen Serveraufbau und ist kein Verbindungsfehler.",
+    "changed": true,
+    "why": "Die Formulierung „MCP-Ressourcenobjekte“ folgt dem festgelegten Begriff für registrierte Ressourcen."
+  },
+  "body16": {
+    "text": "**Ein Werkzeug fehlt.** Laden Sie die Serverdefinition neu oder verbinden Sie den Client erneut. Scheitert nur `get_account_info`, gewähren Sie **Tarif und Speichernutzung ansehen**, statt die gesamte Verbindung ungeprüft zu ersetzen.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "**Unter Resources erscheinen keine Dateien.** Nutzen Sie `list_folder` oder `search_files`. dosya liefert Dateien in dieser Fassung über Werkzeuge.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Einen MCP-Client verbinden](/developers/mcp-connect)\n- [MCP-Fehler beheben](/troubleshooting/mcp)\n",
+    "changed": false,
+    "why": ""
+  }
+}

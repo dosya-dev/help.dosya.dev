@@ -1,0 +1,32 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Résoudre un conflit de nom lors d’une restauration",
+    "summary": "Résolvez le refus de restauration d’un fichier homonyme, comprenez la numérotation automatique des dossiers racines et vérifiez la destination sans écraser un autre élément.",
+    "verification": "Vérification avec ⟦A⟧, ⟦B⟧, ⟦C⟧ et ⟦D⟧ le 2026-10-14. Le comportement en production n’a pas été interrogé ; révision en attente de publication. Contrôle ciblé du code le 2026-10-23 : vérification préalable du fichier et repli sur contrainte d’unicité dans ⟦E⟧, refus transactionnel d’arborescence et nom racine de dossier dans ⟦F⟧, tests de conflits à la restauration depuis la corbeille ; ancienne affirmation de coexistence de noms identiques corrigée. Date de revue de l’article complet conservée ; aucune action en production. Contrôle ciblé du code le 2026-10-23 : choix du nom racine disponible dans ⟦G⟧, ⟦H⟧ et folder-trash.unit.test.ts : les suffixes commencent à (2), pas (1) ; deux exemples corrigés. Date de revue de l’article complet conservée ; aucune action en production.",
+    "keyword0": "conflit de nom à la restauration depuis la corbeille",
+    "keyword1": "conservation et nettoyage des éléments supprimés",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Schéma adapté au thème en quatre étapes : identifier le fichier ou dossier supprimé, vérifier la destination, restaurer et lire le nom obtenu.",
+    "body0": "La restauration dépend du type. Un fichier actif homonyme à destination provoque ⟦I⟧ : aucun des deux fichiers n’est remplacé ou renommé en silence. Une racine de dossier reçoit un nom disponible comme ⟦J⟧, mais un conflit de fichier dans son arborescence peut encore faire refuser toute la restauration.",
+    "body2": "⟦M⟧⟦N⟧⟦O⟧⟦P⟧⟦Q⟧⟦R⟧⟦S⟧⟦T⟧Le schéma distingue le renommage automatique des dossiers du parcours de restauration des fichiers. ⟦U⟧Ouvrir la capture en taille réelle⟦V⟧.⟦W⟧⟦X⟧",
+    "body4": "## Étapes",
+    "body6": "1. Dans ⟦AA⟧, déterminez si la cible est un fichier ou un dossier. Comparez les horodatages et les détails avant d’agir sur un nom identique.\n2. Vérifiez la destination d’origine si vous la connaissez. Si un dossier de ce nom y existe, le dossier restauré recevra le prochain nom numéroté disponible.\n3. Choisissez ⟦AB⟧ sur une seule ligne. Il faut le droit applicable de supprimer ses propres fichiers ou n’importe quel fichier : l’API de restauration réutilise ces contrôles de rôle.\n4. Pour un dossier, lisez le nom renvoyé dans la notification. dosya utilise ce nom final choisi par le serveur, pas l’ancien nom de corbeille.\n5. Si la restauration d’un fichier signale un nom existant, laissez-le dans la corbeille et examinez le fichier actif à destination. Ne renommez ou déplacez le fichier en conflit qu’après vérification de son identité, puis réessayez Restaurer. Un dossier peut aussi signaler un conflit de fichier interne : ce refus laisse toute l’arborescence dans la corbeille.\n6. Ne renommez ou déplacez un élément restauré qu’après avoir distingué les fiches. Les noms de fichiers acceptent jusqu’à 255 caractères ; ceux des dossiers jusqu’à 100 et doivent rester un seul segment de chemin.",
+    "body8": "**Autres obstacles.** Un fichier dont le dossier est encore dans la corbeille renvoie ⟦K⟧. Un dossier supprimé avec un autre dossier doit être restauré par cette racine parente de corbeille.",
+    "body10": "## Résultat attendu",
+    "body12": "Une racine de dossier peut revenir sous un nom disponible comme ⟦L⟧. Un conflit de fichier actif homonyme est signalé, sans créer de noms en double ni écraser d’octets. Résolvez le conflit concernant le bon fichier actif avant de réessayer et vérifiez la destination finale restaurée.",
+    "body14": "## Guides associés",
+    "body16": "- [Examiner les éléments supprimés avant restauration](⟦Y⟧)\n- [Restaurer les fichiers et dossiers supprimés](⟦Z⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "date": "Dates de provenance exactes.",
+      "term": "Source check signifie contrôle du code local, pas source d’importation distante."
+    },
+    "body12": {
+      "term": "Duplicate names signifie noms en double, pas doublons de fichiers. Bytes désigne le contenu au pluriel octets, sans unité abrégée."
+    }
+  }
+}

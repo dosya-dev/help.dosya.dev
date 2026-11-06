@@ -2,14 +2,14 @@
 {
   "articleId": "hc-vault-transfer-stalled",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Diagnose a stalled Vault transfer",
   "summary": "Diagnose Vault uploads and downloads that appear stalled, account for in-memory processing and sequential files, and retry without duplicating success.",
   "category": "files",
   "articleSlug": "vault-transfer-stalled",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Reviewed against apps/web/src/stores/e2ee.ts, apps/web/src/components/e2ee/unlock-gate.tsx, apps/web/src/components/e2ee/encrypted-browser.tsx, and packages/e2ee-client/src/file.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication.",
+  "verification": "Reviewed against apps/web/src/stores/e2ee.ts, apps/web/src/components/e2ee/unlock-gate.tsx, apps/web/src/components/e2ee/encrypted-browser.tsx, and packages/e2ee-client/src/file.ts on 2026-10-14. Production behavior was not queried; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified apps/web/src/stores/e2ee.ts fileDeps captures session/Space references for each async upload/download, while lock clears the active engine/store references without an abort signal; distinguished locking from guaranteed transfer cancellation. Original full-article review date retained; no production Vault action.",
   "related": [
     "hc-vault-recovery",
     "hc-vault-unlock-troubleshooting"
@@ -28,7 +28,7 @@ The current Vault UI exposes one shared busy state rather than per-file progress
 
 ## Steps
 
-1. Keep the Vault tab open while the busy skeleton is visible. Locking, reloading, or clearing site data drops the in-memory operation and provides no resume queue.
+1. Keep the Vault tab open while the busy skeleton is visible. Reloading or clearing site data can interrupt the operation and provides no resume queue. Locking clears the active UI session but is not a transfer-cancel guarantee: work already holding its encryption state or a request already in flight can still complete. Unlock and refresh the destination before retrying.
 2. For a multi-file upload, allow earlier files to finish before assuming the last one is stuck. `uploadFiles` processes the selected list one file at a time and reports success only after a folder refresh.
 3. Check browser connectivity, active workspace storage, upload policy, and that the Space is associated with a live workspace. On a scope-required refusal, the web store attaches the Space to the active workspace and retries once.
 4. Read the red Vault error and toast. Upload failures use **Upload failed** with a **Report** action; download failures use **Download failed**. The fallback messages are `Could not upload file.` and `Could not download file.`

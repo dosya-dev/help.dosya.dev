@@ -1,0 +1,61 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Importer un fichier avec l’API REST",
+    "summary": "Initialisez une importation REST, envoyez les octets en une fois ou en multipart avec reprise, vérifiez le fichier stocké et gérez les limites, conflits et réponses perdues.",
+    "verification": "Code source examiné le 14/10/2026. Éléments vérifiés : ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧ ; ⟦M⟧ ; ⟦N⟧ ; ⟦O⟧ ; ⟦P⟧ ; ⟦Q⟧ ; ⟦R⟧ ; ⟦S⟧ ; ⟦T⟧ ; ⟦U⟧ ; ⟦V⟧ ; ⟦W⟧ ; ⟦X⟧ ; ⟦Y⟧ ; ⟦Z⟧ ; ⟦AA⟧ ; ⟦AB⟧ ; ⟦AC⟧ ; ⟦AD⟧ ; ⟦AE⟧. Contrats du dépôt et tests vérifiés localement, sans requête ni identifiant de production.",
+    "keyword0": "API REST",
+    "keyword1": "importation de fichier",
+    "keyword2": "stockage cloud",
+    "keyword3": "importation multipart",
+    "keyword4": "authentification API",
+    "alt8": "Processus « Importer un fichier avec l’API REST » : créer l’importation, transférer les octets et la terminer, puis vérifier que le fichier renvoyé apparaît dans le dossier cible.",
+    "body0": "Importez un fichier avec l’API REST : ouvrez une session, envoyez les octets du fichier et lisez la réponse finale le concernant. L’initialisation réserve un transfert : elle ne signifie **pas** que le fichier stocké est prêt. L’importation d’un petit fichier se termine par un PUT ; une importation multipart exige un appel de finalisation distinct.",
+    "body2": "## Identifiant et destination",
+    "body4": "Ouvrez [Profil → Clés API](⟦DX⟧), sélectionnez ⟦EA⟧, puis ⟦EB⟧. Ouvrez ⟦EC⟧, choisissez ⟦ED⟧ et cochez ⟦EE⟧. Enregistrez en lieu sûr le jeton affiché une seule fois par ⟦EF⟧. La restriction à un espace de travail est prise en charge ; l’ancrage de dossier d’une clé ordinaire ne l’est pas via REST.",
+    "body6": "Il vous faut le ⟦AJ⟧ de destination et, pour un sous-dossier, ⟦AK⟧. Une clé d’importation seule peut ouvrir et consulter les sessions, mais pas lister les fichiers ordinaires ou espaces de travail. Obtenez les ID avec un identifiant de lecture autorisé séparément ou les requêtes de l’application connectée. N’élargissez pas temporairement une clé d’importation de production pour trouver sa destination.",
+    "body8": "Pour trouver les ID avec une clé de lecture autorisée, fournissez-la en privé via ⟦AL⟧ et demandez la liste des espaces de travail :\n⟦AF⟧",
+    "body10": "Copiez l’⟦AM⟧ de l’espace de travail voulu dans ⟦AN⟧. Appelez ensuite ⟦AO⟧ avec la même autorisation de lecture pour lister sa racine. Copiez l’ID du dossier de destination parmi les dossiers renvoyés. Pour consulter un dossier imbriqué, ajoutez ⟦AP⟧. Utilisez ces ID avec l’identifiant d’importation : les noms lisibles ne sont pas des ID d’API.",
+    "body12": "Vos droits de membre doivent autoriser **upload_files** et l’accès à la page d’importation. La destination doit être dans le périmètre imposé au membre, visible pour lui et ouverte aux nouveaux contenus. Un verrou de dossier ou de fichier, une règle d’extension, le quota de stockage du propriétaire, le plafond du membre ou le nombre de transferts simultanés de l’espace de travail peuvent bloquer le transfert.",
+    "body14": "⟦DL⟧⟦DM⟧⟦DN⟧⟦DO⟧⟦DP⟧⟦DQ⟧⟦DR⟧⟦DS⟧Processus « Importer un fichier avec l’API REST » : créez l’importation, transférez les octets et terminez-la. Vérifiez que le fichier renvoyé apparaît dans le dossier cible. ⟦DT⟧Ouvrir la capture en taille réelle⟦DU⟧.⟦DV⟧⟦DW⟧",
+    "body16": "## Étapes : importer un petit fichier test avec curl",
+    "body18": "Fournissez ⟦AQ⟧ en privé et remplacez la valeur d’exemple de l’espace de travail par un ID réel autorisé. Cet exemple nécessite curl et Python 3. Il crée un fichier de **12 octets** et l’importe à la racine de l’espace de travail :\n⟦AG⟧",
+    "body20": "Arrêtez si l’initialisation échoue. N’exécutez pas le PUT avec un ancien chemin. Ajoutez ⟦AR⟧ au JSON d’initialisation pour un dossier de destination connu. Les noms sont nettoyés des séparateurs de chemin, éléments de traversée et caractères de contrôle, puis soumis à la limite de **255 caractères**. Dans ⟦AS⟧, envoyez la taille réelle en octets entiers, pas en Mo ni sous forme de chaîne formatée.",
+    "body22": "L’initialisation renvoie **201** avec ⟦AT⟧, ⟦AU⟧, ⟦AV⟧, ⟦AW⟧, ⟦AX⟧, ⟦AY⟧, ⟦AZ⟧, ⟦BA⟧ et ⟦BB⟧. Jusqu’à **52 428 800 octets (50 Mio)**, ⟦BC⟧ vaut null sauf si ⟦BD⟧ est demandé. La région vient de l’espace de travail : celle fournie par le client ne déplace pas le fichier.",
+    "body24": "La réponse **201** du PUT contient ⟦BE⟧ et ⟦BF⟧, dont ⟦BG⟧, ⟦BH⟧, ⟦BI⟧, ⟦BJ⟧, ⟦BK⟧, ⟦BL⟧, ⟦BM⟧ et ⟦BN⟧. Comparez ⟦BO⟧ à la taille du fichier local et gardez l’ID. Une clé d’importation seule peut vérifier la fin via l’état de session. Consultez la liste des fichiers après connexion ou utilisez une clé de lecture pour vérifier le résultat séparément. L’importation seule ne crée aucun lien public et n’envoie aucun e-mail au destinataire.",
+    "body26": "## Transfert multipart et reprise",
+    "body28": "Au-delà de 50 Mio, utilisez les valeurs ⟦BP⟧ renvoyées. Les parties font **10 485 760 octets (10 Mio)**, sauf la dernière, plus courte. ⟦BQ⟧ est la taille déclarée divisée par celle d’une partie, arrondie à l’entier supérieur. Pour un fichier non vide, ⟦BR⟧ peut être demandé ; le multipart forcé à zéro octet est refusé.",
+    "body30": "Pour un fichier local plus volumineux, créez un corps d’initialisation à partir de sa taille réelle, sans garder les valeurs du test de 12 octets. Cette commande Python remplace ⟦BS⟧ avec l’espace de travail choisi : changez ⟦BT⟧ et ajoutez un ⟦BU⟧ connu au besoin :\n⟦AH⟧",
+    "body32": "Exécutez le ⟦BV⟧ précédent avec ce corps et enregistrez sa réponse dans ⟦BW⟧. Utilisez le même fichier local inchangé dans le programme ci-dessous. Gardez le JSON d’initialisation réussi pour reprendre la même session après interruption. Ce programme Python 3 envoie les parties manquantes dans l’ordre, puis finalise l’importation. Enregistrez-le sous ⟦BX⟧, définissez la variable privée ⟦BY⟧ et lancez ⟦BZ⟧. Il exige une initialisation dont ⟦CA⟧ n’est pas null :\n⟦AI⟧",
+    "body34": "Gardez le fichier local inchangé : une taille égale ne garantit pas un contenu identique. Les parties sont numérotées à partir de un, sans dépasser ⟦CB⟧. Renvoyer une partie déjà enregistrée retourne son ETag avec ⟦CC⟧, sans remplacer ses octets. HTTP **413** avec ⟦CD⟧ indique une partie trop grande. Les parties vides sont refusées avec ⟦CE⟧.",
+    "body36": "Finalisez par ⟦CF⟧ vers ⟦CG⟧. Le serveur suit déjà les parties : aucun tableau d’ETag client n’est requis. S’il manque des parties, la réponse indique ⟦CH⟧ Consultez l’état, envoyez les parties manquantes et finalisez à nouveau. Ne répétez pas l’initialisation comme une opération idempotente : elle ouvre une autre session et aucun en-tête ⟦CI⟧ ne protège cette route.",
+    "body38": "## Délais dépassés, conflits et reprise sûre",
+    "body40": "⟦CJ⟧ renvoie ⟦CK⟧, ⟦CL⟧, ⟦CM⟧, ⟦CN⟧, ⟦CO⟧, ⟦CP⟧ et ⟦CQ⟧. ⟦CR⟧ vaut null jusqu’à la fin. Si la réponse finale est perdue, consultez d’abord cette route : une session ⟦CS⟧ et son ID permettent de récupérer le résultat sans importer une autre version.",
+    "body42": "Une session en attente jamais démarrée peut être retirée après ⟦EG⟧ d’inactivité. Une session multipart démarrée peut l’être après ⟦EH⟧ sans écriture aboutie : ce délai n’est pas une expiration exacte. Après retrait, réinitialisez et renvoyez toutes les parties. Un créneau simultané d’identifiant abandonné expire après ⟦EI⟧ sans renouvellement ; les requêtes de parties renouvellent le créneau d’une importation active.",
+    "body44": "| Erreur | Reprise |\n| --- | --- |\n| **403**, ⟦CT⟧ | Demandez à l’administrateur d’autoriser l’action requise ou choisissez une destination autorisée. |\n| **403**, ⟦CU⟧ | Le rôle doit autoriser l’accès à la page et l’importation pour importer via REST. |\n| **404**, ⟦CV⟧ | Vérifiez que l’ID appartient à cet espace de travail et est visible. Ne le remplacez pas par un nom de dossier. |\n| **403**, ⟦CW⟧ | Faites résoudre le verrou de destination par un administrateur autorisé avant de réessayer. |\n| **400**, ⟦CX⟧ | Utilisez un fichier plus petit ou faites modifier cette règle par l’administrateur. |\n| **413** pour la taille de fichier de l’identifiant | Ne remplacez la clé que si un plafond supérieur est autorisé. Le serveur vérifie aussi les octets réellement reçus. |\n| **400** avec ⟦CY⟧ | Terminez ou annulez les autres transferts. Consultez ⟦CZ⟧ dans la réponse. |\n| **409**, ⟦DA⟧ | Consultez l’état et récupérez l’ID du fichier stocké. |\n| **429** ou **503** réessayable | Respectez ⟦DB⟧, gardez l’état multipart et renvoyez les parties manquantes sans ouvrir de sessions de remplacement parallèles. |",
+    "body46": "Les contrôles de stockage, taille/extension, plafond par membre et importations simultanées précèdent ceux de destination/version. La finalisation revérifie les limites applicables sur les octets reçus : réussir l’initialisation ne garantit pas la réussite finale.",
+    "body48": "Une importation de même nom peut créer une version d’un fichier existant si vos droits le permettent : elle ne crée pas toujours un fichier. Pour un remplacement voulu, envoyez ⟦DC⟧ et la dernière valeur connue de ⟦DD⟧ à l’initialisation. Une version périmée produit **409** ⟦DE⟧ : actualisez et décidez si vous remplacez les données plus récentes. Utilisez un nom de test unique pour éviter un changement de version accidentel. La règle max_versions de l’espace de travail peut supprimer définitivement les objets des anciennes versions après un remplacement réussi. Sans ce réglage, **10 entrées de version sont conservées** par défaut. Sauvegardez les anciennes révisions nécessaires avant de remplacer un fichier : chaque importation ne conserve pas un historique illimité.",
+    "body50": "Pour abandonner une session inachevée, envoyez ⟦DF⟧ avec la même autorisation. Cela interrompt le stockage partiel et retire la session. Une session absente ou en échec renvoie ⟦DG⟧ avec ⟦DH⟧. Une session terminée renvoie **409** et n’est pas supprimée par cette route d’annulation. L’annulation fait perdre la progression non enregistrée du transfert, sans annuler un fichier ou une version déjà finalisés.",
+    "body52": "Pour un PUT unique, vous pouvez envoyer ⟦DI⟧ avec exactement 64 caractères hexadécimaux du SHA-256 attendu. Si le condensat correspond, ⟦DJ⟧ est défini. Sinon, **400** ⟦DK⟧ renvoie les hachages attendu et reçu. Sans cet en-tête, false indique l’absence de condensat client, pas une vérification ratée. La finalisation multipart n’offre pas cette garantie de hachage en un appel : vérifiez séparément les octets téléchargés si l’intégrité est essentielle.",
+    "body54": "Excluez les jetons des traces de débogage et gardez privées les métadonnées de session. Un jeton perdu ne se récupère pas depuis sa ligne masquée. Révoquez les identifiants compromis ; n’envoyez pas les en-têtes d’autorisation d’importation à l’assistance.",
+    "body56": "## Résultat attendu",
+    "body58": "Une session terminée désigne un fichier durable dans l’espace de travail et le dossier choisis. Le nombre d’octets renvoyé reflète le corps reçu. Une cible existante de même nom peut plutôt recevoir une nouvelle version. Vérifiez l’ID, la taille et la version avant de déclarer le transfert réussi.",
+    "body60": "## Guides associés",
+    "body62": "- [Créer un identifiant API à portée limitée](⟦DY⟧)\n- [Vérifier les octets du fichier en le téléchargeant](⟦DZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body18": {
+      "term": "Byte désigne ici une quantité de données. « Octets » est la forme française en prose, sans le symbole parenthétique réservé aux libellés d’unité."
+    },
+    "body28": {
+      "term": "Byte désigne ici une quantité de données. « Octets » est la forme française en prose, sans le symbole parenthétique réservé aux libellés d’unité."
+    },
+    "body30": {
+      "term": "Byte désigne ici une quantité de données. « Octets » est la forme française en prose, sans le symbole parenthétique réservé aux libellés d’unité."
+    },
+    "body58": {
+      "term": "Byte désigne ici une quantité de données. « Octets » est la forme française en prose, sans le symbole parenthétique réservé aux libellés d’unité."
+    }
+  }
+}

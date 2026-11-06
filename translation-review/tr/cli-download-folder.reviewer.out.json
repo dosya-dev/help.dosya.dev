@@ -1,0 +1,98 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "dosya.dev CLI ile klasör indirin",
+    "summary": "Uzak klasörü çözümleyip ağacını boş yerel klasöre indirin. Kısmi hataları inceleyin. Oluşan ad ve boyutları güvenle karşılaştırın.",
+    "verification": "2026-10-14 tarihinde kaynak incelemesi yapıldı. apps/cli/src/commands/download.ts; apps/cli/src/resolver.ts; apps/cli/src/sync/remote.ts; apps/cli/src/sync/safe-path.ts; apps/api/src/pages/api/sync/download-manifest.ts; apps/cli/tests/unit/sync-safe-path.test.ts; apps/cli/tests/unit/sync-safe-path-symlink.test.ts; ve apps/cli/README.md üzerinden özyinelemeli komut sözdizimi, klasör çözümleme, anlık görüntüler, göreli yol sınırı, 500 dosyalık indirme listesi grupları, geçici dosyalar, çıktı ve hata davranışı doğrulandı. Yalnız yerel kaynak kanıtları kullanıldı. Üretim isteği gönderilmedi.",
+    "keyword0": "dosya.dev CLI klasör indirme",
+    "keyword1": "özyinelemeli klasör indirme",
+    "keyword2": "bulut klasörü indirme",
+    "keyword3": "dosya download recursive komutu",
+    "keyword4": "klasör yedeği CLI",
+    "alt8": "Doğrulanmış uzak yoldan boş hedefe özyinelemeli dosya.dev CLI indirmesi, ardından ağaç ve boyut karşılaştırması.",
+    "alt9": "Terminal kullanıcıları için özyinelemeli klasör indirme komutunu belgeleyen dosya.dev CLI genel bakışı.",
+    "body0": "Bir dosya.dev klasörü altındaki tüm görünür dosyaları göreli ağacı koruyarak yerele kopyalamak için `dosya download --recursive` kullanın. Boş hedefle başlayın. Özyinelemeli mod her dosya yoluna ayrı üstüne yazma onayı istemeden yazar.",
+    "body2": "## Kaynağı ve hedefi hazırlayın",
+    "body4": "Anahtar çalışma alanını okuyabilmelidir. Rol dosya erişimi ve indirme izni vermelidir. Klasör sınırı, gizli içerik ve kilitler anlık görüntünün döndürdüklerini daraltabilir.",
+    "body6": "Önce üst klasörü listeleyin. Kimliği kopyalayın veya tam yolu doğrulayın:\n\n```bash\nDOSYA_WORKSPACE_ID='ws_REPLACE_ME'\ndosya ls --workspace \"$DOSYA_WORKSPACE_ID\"\n```",
+    "body8": "Yeni yerel hedef oluşturup boş olduğunu doğrulayın:\n\n```bash\nDEST='./dosya-folder-check'\nmkdir -p \"$DEST\"\nfind \"$DEST\" -mindepth 1 -print -quit\n```",
+    "body10": "Son komut bir şey yazdırırsa başka klasör seçin. Özyinelemeli indirme tek dosyanın etkileşimli üstüne yazma istemini, `--force` denetimini, bölümlü sürdürme kayıt dosyasını veya ETag bütünlük doğrulamasını uygulamaz.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\" alt=\"Doğrulanmış uzak yoldan boş hedefe özyinelemeli dosya.dev CLI indirmesi, ardından ağaç ve boyut karşılaştırması.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Önce uzak klasörü çözümleyin. Yerel hedef boş olsun. Komut çıkınca tamamlanan ağacı kaynakla karşılaştırın. <a href=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body14": "## Adımlar",
+    "body16": "Çalışma alanına göre yol kullanın:\n\n```bash\ndosya download --recursive reports/2026 \\\n  --workspace \"$DOSYA_WORKSPACE_ID\" \\\n  --output \"$DEST\"\n```",
+    "body18": "Klasör kimliği kullanabilir veya çalışma alanını yola ekleyebilirsiniz:\n\n```bash\ndosya download -r fld_REPLACE_ME -w \"$DOSYA_WORKSPACE_ID\" -o \"$DEST\"\ndosya download -r \"${DOSYA_WORKSPACE_ID}:reports/2026\" -o \"$DEST\"\n```",
+    "body20": "`ws_ID:path`, `--workspace` değerinden önceliklidir. `--workspace` kayıtlı varsayılandan önceliklidir. Çözülemeyen yol `No such folder: …` veya `No such file or folder: …` bildirir. Özyinelemeli moda dosya vermek çalışmaz. Çözümleyici açıkça klasör bekler.",
+    "body22": "Komut tek uzak anlık görüntü alır. Seçilen klasörün altında yollar kurar. Geçici indirme URL adreslerini en fazla **500 dosya kimliği** gruplarıyla ister. Nesne önce `.dosya-partial` yoluna yazılır. Yalnız yanıt bitince adı değiştirilir. Hedef dışına çıkan, üst dizine geçiş veya güvensiz sembolik bağlantı içeren sunucu yolları reddedilir.",
+    "body24": "Boş uzak klasör `No files to download.` yazdırıp başarıyla çıkar. Klasörler indirilen dosya yollarıyla temsil edilir. Boş alt klasör yerel klasör oluşturmayabilir.",
+    "body26": "## Tamamlama sonucunu okuyun",
+    "body28": "Etkileşimli çıktı `Downloaded N file(s) to DEST/` ile biter. Tek dosya çalışmazsa `Failed: relative/path: HTTP STATUS` gibi satır yazar. Kalanlara devam eder. Bitmişleri özetleyip sıfır olmayan kodla çıkar.",
+    "body30": "Otomasyonda yapılandırılmış çıktı isteyin:\n\n```bash\ndosya download --recursive reports/2026 \\\n  --workspace \"$DOSYA_WORKSPACE_ID\" \\\n  --output \"$DEST\" \\\n  --json > recursive-download-result.json\npython3 -m json.tool recursive-download-result.json\n```",
+    "body32": "JSON `ok`, `downloaded` ve `failures` içerir. `ok: false` veya herhangi bir hata öğesini eksik yerel kopya sayın. Bitmiş dosyalar hedefte kalır. Yeni boş klasöre tekrar indirmeye veya kısmi ağaçtaki eksikleri ve farkları bilinçli olarak gidermeye karar verin. İkinci çalıştırmayı bölünmez değiştirme varsaymayın.",
+    "body34": "## Uzak ve yerel içeriği karşılaştırın",
+    "body36": "Yerel ağacı ve boyutları değiştirmeden kaydedin:\n\n```bash\nfind \"$DEST\" -type f -print0 \\\n  | sort -z \\\n  | xargs -0 -n1 sh -c 'wc -c < \"$1\" | tr -d \"\\n\"; printf \"  %s\\n\" \"$1\"' sh\n```",
+    "body38": "Sayı, göreli adlar ve bayt boyutlarını dosya.dev klasörüyle karşılaştırın. Güçlü yedek doğrulamasında önemli dosyaları `dosya download FILE -o NEW_PATH` ile tek tek indirin. CLI desteklenen ETag kontrolünü yapar. Ya da güvendiğiniz uygulama sağlama toplamını hesaplayıp karşılaştırın. Özyinelemeli mod HTTP tamamlanmasını ve hataları doğrular. Her dosyanın özetini hesaplamaz.",
+    "body40": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Terminal kullanıcıları için özyinelemeli klasör indirme komutunu belgeleyen dosya.dev CLI genel bakışı.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Kurulu sürümde özyineleme bayrakları yoksa güncel CLI derlemesi ve `dosya download --help` kullanın. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "body42": "## Yaygın hatalardan kurtulun",
+    "body44": "**`Folder required.`** Uzak klasörü `--recursive` sonrasına koyun. Örnek: `dosya download -r reports -o ./backup`.",
+    "body46": "**`No workspace for \"…\".`** Yola `ws_ID:` ekleyin, `--workspace` verin veya varsayılan çalışma alanı ayarlayın.",
+    "body48": "**Bazı yollar yok ama HTTP hatası görünmüyor.** Anahtar/üye klasör sınırını, gizli içeriği ve mevcut rolün indirme erişimini kontrol edin.",
+    "body50": "**Yerel dosya zaten vardı.** Mod hazırlanmış hedef içindir. Her yolda onay istemez. Üstüne yazıldıysa eski yerel kopyayı yedeğinden geri yükleyin. Sonra boş klasöre tekrarlayın.",
+    "body52": "**İş yarıda durdu.** Hata dizisini veya stderr çıktısını inceleyip tanılama için saklayın. Temiz doğrulama için yeni hedef kullanın. Tek dosya `.dosya-download` sürdürmesi klasör özyinelemesinde yoktur.",
+    "body54": "## Beklenen sonuç",
+    "body56": "Komut sıfır hatayla başarılı çıkar. Hedef seçilen uzak alt ağaçla aynı görünür dosya yollarını ve bayt boyutlarını içerir. Önceden var olan yerel klasör bu kontrollü indirmeye kadar boş kalmıştır.",
+    "body58": "## İlgili rehberler",
+    "body60": "- [Tek dosya yükleme ve indirme](/developers/cli-transfer)\n- [CLI çalışma alanını doğrulama](/developers/cli-workspace)\n- [Web uygulamasından klasör indirme](/uploading/download-folder-archive)\n"
+  },
+  "terms": [
+    {
+      "en": "sidecar (transfer resume)",
+      "tr": "sürdürme kayıt dosyası",
+      "pos": "noun",
+      "where": "local .dosya-upload/.dosya-download metadata beside a transfer file",
+      "rejected": []
+    },
+    {
+      "en": "symlink",
+      "tr": "sembolik bağlantı",
+      "pos": "noun",
+      "where": "filesystem path pointing to another file or directory",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Remote uzak dosya klasörüdür, bulut UI etiketi değildir."
+    },
+    "verification": {
+      "term": "Manifest indirme listesi anlamındadır, yükleme listesi veya sürüm bildirimi değildir."
+    },
+    "keyword3": {
+      "term": "dosya download recursive değişmez arama komut dizisidir."
+    },
+    "alt8": {
+      "term": "Uzak yol CLI klasör indirme bağlamındadır."
+    },
+    "body12": {
+      "term": "Remote uzak dosya klasörüdür."
+    },
+    "body22": {
+      "term": "Remote uzak anlık görüntüdür."
+    },
+    "body24": {
+      "term": "Remote uzak dosya klasörüdür."
+    },
+    "body32": {
+      "term": "Tekrar indirme retry anlamını korur.",
+      "free": "Reconcile includes correcting missing/different files, not only comparing the partial tree."
+    },
+    "body34": {
+      "term": "Remote uzak dosya içeriğidir."
+    },
+    "body44": {
+      "term": "Remote uzak klasördür. Place komut argümanı koymaktır, kontenjan değildir."
+    },
+    "body56": {
+      "term": "Remote uzak alt ağaçtır."
+    }
+  }
+}

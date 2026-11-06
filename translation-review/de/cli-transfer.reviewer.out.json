@@ -1,0 +1,71 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Dateien mit der dosya-CLI hoch- und herunterladen",
+    "summary": "Übertragen Sie eine Testdatei mit ausdrücklichem Workspace und getrennten Pfaden. Prüfen Sie Fortsetzen, Parallelität, Überschreiben und die heruntergeladenen Bytes.",
+    "verification": "Am 2026-10-14 quellengeprüft. Flags, Pfadauflösung, Upload-Prüfung, Wiederholungen, Multipart-Schwellen, Fortsetzungsdateien, Download-Segmente, URL-Erneuerung, Überschreibabfragen, ETag-Prüfung, JSON und Exit-Verhalten geprüft: apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/commands/download.ts; apps/cli/src/resolver.ts; apps/cli/tests/integration/upload.test.ts; apps/cli/tests/integration/download.test.ts; apps/cli/tests/unit/multipart.test.ts; apps/cli/README.md. Nur lokale Repository-Belege, keine Produktionsanfrage. Einheitenkorrektur am 2026-10-22 lokal anhand von apps/api/src/pages/api/upload/init.ts und apps/api/src/lib/upload/body-pipeline.ts geprüft: Multipart-Schwelle ist 50 × 1024 × 1024 Bytes, daher steht im Text MiB. Keine Produktionsanfrage.",
+    "keyword0": "dosya-CLI hochladen",
+    "keyword1": "dosya-CLI herunterladen",
+    "keyword2": "Datei-Upload fortsetzen",
+    "keyword3": "Dateiübertragung per Befehlszeile",
+    "keyword4": "Dateien hochladen",
+    "alt8": "CLI-Dateitest mit ausdrücklichem Workspace, Upload-Ergebnis, getrenntem Downloadpfad und Größen- oder Integritätsvergleich.",
+    "alt9": "dosya-Zapier-Einrichtungsseite, getrennt von Terminalbefehlen und API-Schlüssel der dosya-CLI.",
+    "body0": "Beginnen Sie mit einer nicht vertraulichen Datei, einem ausdrücklich gewählten Workspace und getrennten lokalen Quell- und Downloadpfaden. Ein Upload speichert Inhalte in dosya. Ein Download mit `--force` kann eine lokale Datei ersetzen. Prüfen Sie Hin- und Rückübertragung, bevor Sie den Befehl automatisieren.",
+    "body2": "## Schritte",
+    "body4": "Wählen Sie einen Workspace und bei Bedarf eine Zielordner-ID:\n\n```bash\nDOSYA_WORKSPACE_ID='ws_REPLACE_ME'\nDOSYA_FOLDER_ID='fld_REPLACE_ME'\n\nprintf 'Dosya CLI transfer check\\n' > cli-transfer-check.txt\ndosya upload ./cli-transfer-check.txt \\\n  --workspace \"$DOSYA_WORKSPACE_ID\" \\\n  --folder \"$DOSYA_FOLDER_ID\"\n```",
+    "body6": "Ohne `--folder` wird in den Workspace-Stammordner hochgeladen. Fehlen `--workspace` und gespeicherter Standard, stoppt der Befehl mit `Workspace ID required. Use -w <id> or set default: dosya workspace use <id>`. Ein fehlender lokaler Pfad meldet `File not found: …`. Ordner ohne `--recursive` werden abgelehnt, statt unerwartet flach übertragen zu werden.",
+    "body8": "Wenn der Endpunkt erreichbar ist, liest die CLI vor der Übertragung aktuelle Workspace-Upload-Regeln. Gesperrte Endungen und zu große Dateien werden lokal nach der Serverregel abgelehnt. Übersteigt die Gesamtgröße den freien Speicher, folgt eine Warnung. Über das Kontingent entscheidet abschließend der Server. Rolle und API-Schlüssel müssen Uploads erlauben.",
+    "body10": "Dateien über **50 MiB** nutzen Multipart-Uploads. Einzelne Teile werden wiederholt. Eine Fortsetzungsdatei `<filename>.dosya-upload` speichert die Sitzung. Führen Sie nach Unterbrechung denselben Befehl erneut aus. Die Datei wird nur bei gleicher Größe und Änderungszeit genutzt und nach Erfolg entfernt. Kleinere Dateien nutzen eine gestreamte Anfrage. Wiederholbare Fehler werden nach 1, 3 und 8 Sekunden erneut versucht.",
+    "body12": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" alt=\"CLI-Dateitest mit ausdrücklichem Workspace, Upload-Ergebnis, getrenntem Downloadpfad und Größen- oder Integritätsvergleich.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Behalten Sie das Original. Laden Sie es einmal hoch und unter neuem Namen herunter. Vergleichen Sie das Ergebnis, bevor Sie den Befehl in größerem Umfang nutzen. <a class=\"workflow-map-full\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## ID der hochgeladenen Datei erfassen",
+    "body16": "Nutzen Sie in Skripten JSON statt Auswertung des Fortschrittstexts:\n\n```bash\ndosya upload ./cli-transfer-check.txt \\\n  --workspace \"$DOSYA_WORKSPACE_ID\" \\\n  --folder \"$DOSYA_FOLDER_ID\" \\\n  --json > upload-result.json\n\nDOSYA_FILE_ID=$(python3 -c 'import json; print(json.load(open(\"upload-result.json\"))[\"file\"][\"id\"])')\nprintf '%s\\n' \"$DOSYA_FILE_ID\"\n```",
+    "body18": "Die Einzeldateiantwort enthält `file.id` und `file.name`. Behalten Sie `upload-result.json` nur, wenn Sie die Metadaten brauchen. Der API-Schlüssel steht nicht darin. Für einen bewussten Ersatz als neue Version nutzen Sie `--version-of` mit bestehender Datei-ID oder Pfad:\n\n```bash\ndosya upload ./report-v2.pdf --workspace \"$DOSYA_WORKSPACE_ID\" --version-of reports/report.pdf\n```",
+    "body20": "Ein Versionsupload ändert die aktuelle gespeicherte Version. Behalten Sie die lokale Quelle, bis die neue Version in dosya erscheint. Nutzen Sie `--version-of` nicht für eine separate Datei.",
+    "body22": "## Unter neuem lokalen Pfad herunterladen",
+    "body24": "Adressieren Sie die Datei über die gelieferte ID oder einen Workspace-relativen Pfad:\n\n```bash\nmkdir -p ./dosya-transfer-check\ndosya download \"$DOSYA_FILE_ID\" --output ./dosya-transfer-check/received.txt\ncmp ./cli-transfer-check.txt ./dosya-transfer-check/received.txt\n```",
+    "body26": "Nennt `--output` einen Ordner, wird darin der Serverdateiname genutzt. Ohne Ausgabeflag gilt der aktuelle Ordner. Vorhandene Ziele lösen am interaktiven Terminal eine Überschreibabfrage aus. JSON- oder nicht interaktive Aufrufe stoppen mit `already exists. Use --force to overwrite.` `--force` ersetzt diesen lokalen Pfad ohne weitere Bestätigung.",
+    "body28": "Downloads nutzen für kleine Dateien eine Verbindung, für größere standardmäßig bis zu **8 parallele Verbindungen**. `--connections` erlaubt 1–16. Unterbrochene segmentierte Downloads speichern die Fortsetzungsdatei `<output>.dosya-download`. Führen Sie denselben Befehl für dieselbe Datei und denselben Pfad erneut aus, um mit gespeicherten Bereichen fortzufahren. Ungültige temporäre URLs werden bis zu dreimal erneuert.",
+    "body30": "Nach der Übertragung prüft die CLI gespeicherte Inhalte gegen einen erkannten Ursprungs-ETag: normale MD5 oder dosyas zusammengesetzte Multipart-Form. Unbekannte ETag-Formate werden übersprungen, nicht erraten. `--no-verify` schaltet die Integritätsprüfung aus und sollte nur bei geklärten Kompatibilitätsfehlern genutzt werden. Größe allein erkennt nicht jede Beschädigung.",
+    "body32": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"dosya-Zapier-Einrichtungsseite, getrennt von Terminalbefehlen und API-Schlüssel der dosya-CLI.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die CLI nutzt einen eigenen API-Schlüssel mit REST-Zugriff. Zapier-Einladung und -Einrichtung steuern keine Terminalübertragungen. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body34": "## Ordner und mehrere Dateien übertragen",
+    "body36": "Laden Sie einen Ordner mit `--recursive` hoch. dosya erstellt standardmäßig einen obersten Ordner mit dem lokalen Ordnernamen. Mit `--contents` wird nur dessen Inhalt direkt ins gewählte Ziel übertragen:\n\n```bash\ndosya upload ./project --recursive --workspace \"$DOSYA_WORKSPACE_ID\" --parallel 3\ndosya upload ./project --recursive --contents --workspace \"$DOSYA_WORKSPACE_ID\"\n```",
+    "body38": "Upload-Parallelität ist standardmäßig 3, höchstens 16. Ein niedrigeres Workspace-Limit senkt sie weiter. Für entfernte Ordner nutzen Sie die eigene rekursive Downloadanleitung. Mehrere bestimmte Dateien in einem Archiv erhalten Sie mit `dosya download --zip FILE... -o bundle.zip`.",
+    "body40": "## Erwartetes Ergebnis",
+    "body42": "Der Upload liefert eine konkrete Datei-ID im gewählten Workspace und Ordner. Der Download dieser ID unter neuem Pfad vermeidet unklare Überschreibungen. `cmp` oder die CLI-Integritätsprüfung bestätigt, dass die Bytes der Quelle entsprechen.",
+    "body44": "## Weitere Anleitungen",
+    "body46": "- [Den richtigen CLI-Workspace wählen](/developers/cli-workspace)\n- [Einen ganzen Ordnerbaum herunterladen](/developers/cli-download-folder)\n- [Dateien in der Web-App hochladen](/uploading/files-and-folders)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body6": {
+      "sourceAccuracy": "Source claim retained faithfully in unpublished German draft. Publication prerequisite: cli-transfer.source-discrepancies.json. Coordinate source/locales and CLI behavior before release.",
+      "term": "The German coordinated form hoch- und herunterladen or inflected hochgeladen preserves the same upload action. It is not a renamed UI control."
+    },
+    "body28": {
+      "sourceAccuracy": "Source claim retained faithfully in unpublished German draft. Publication prerequisite: cli-transfer.source-discrepancies.json. Coordinate source/locales and CLI behavior before release."
+    },
+    "body30": {
+      "sourceAccuracy": "Source claim retained faithfully in unpublished German draft. Publication prerequisite: cli-transfer.source-discrepancies.json. Coordinate source/locales and CLI behavior before release.",
+      "term": "This is the source object ETag for content verification, not a browser security origin field or storage region. The MD5/composite/unknown-format and opt-out conditions are preserved."
+    },
+    "title": {
+      "term": "The German coordinated form hoch- und herunterladen or inflected hochgeladen preserves the same upload action. It is not a renamed UI control."
+    },
+    "body10": {
+      "term": "Gleich/entsprechen and the integrity comparison describe equality of file size, modification time or bytes, not a text-search Treffer."
+    },
+    "body12": {
+      "term": "Das Original refers to the original local file in the complete upload/download test flow. No file identity or preservation instruction changes. The German coordinated form hoch- und herunterladen or inflected hochgeladen preserves the same upload action. It is not a renamed UI control. The German separable verb laden … herunter and inflected heruntergeladen preserve the same download action."
+    },
+    "body18": {
+      "term": "The German coordinated form hoch- und herunterladen or inflected hochgeladen preserves the same upload action. It is not a renamed UI control."
+    },
+    "body36": {
+      "term": "The German coordinated form hoch- und herunterladen or inflected hochgeladen preserves the same upload action. It is not a renamed UI control."
+    },
+    "body42": {
+      "term": "Gleich/entsprechen and the integrity comparison describe equality of file size, modification time or bytes, not a text-search Treffer."
+    }
+  }
+}

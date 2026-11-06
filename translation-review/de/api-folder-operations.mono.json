@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "Ordner über die REST-API erstellen und verschieben",
+    "changed": true,
+    "why": "Der Bindestrich in REST-API entspricht der üblichen deutschen Zusammenschreibung."
+  },
+  "summary": {
+    "text": "Erstellen, benennen und verschieben Sie Ordner über die jeweiligen REST-Endpunkte. Prüfen Sie den endgültigen Elternordner, behalten Sie die Namen bei und vermeiden Sie Konflikte im Ordnerbaum.",
+    "changed": true,
+    "why": "„Behalten Sie die Namen bei“ ist die natürliche Formulierung für das Erhalten der Namen."
+  },
+  "verification": {
+    "text": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/folders/index.ts; apps/api/src/pages/api/folders/[id]/rename.ts; apps/api/src/pages/api/folders/[id]/move.ts; apps/api/src/lib/entity-name.ts; apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts geprüft. Die überarbeiteten Erstellungs-, Umbenennungs- und Verschiebeschritte warten auf Live-Prüfung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "API-Ordneraktionen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "REST-API-Dateiabläufe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Schritte: Quellordner erstellen und umbenennen, ihn atomar verschieben und dabei umbenennen, dann dieselbe ID unter dem endgültigen Elternordner bestätigen.",
+    "changed": true,
+    "why": "Die Formulierung löst die doppelte und missverständliche Wiederholung von „umbenennen“ auf."
+  },
+  "alt8": {
+    "text": "Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Für Erstellung, Umbenennung und Verschiebung stellt dosya getrennte Ordnerrouten bereit. Beim Verschieben lässt sich der endgültige Name atomar setzen, um zwischenzeitliche Namenskonflikte im Ziel zu vermeiden.",
+    "changed": true,
+    "why": "Die Umstellung macht die getrennten Routen zum klaren Satzgegenstand und glättet den zweiten Satz."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-folder-operations-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-folder-operations-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-folder-operations-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-folder-operations-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-folder-operations-workflow-map-2026-10-14.webp\" alt=\"Vier Schritte: Quellordner erstellen und umbenennen, ihn atomar verschieben und dabei umbenennen, dann dieselbe ID unter dem endgültigen Elternordner bestätigen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: Quellordner erstellen und umbenennen, ihn atomar verschieben und dabei umbenennen, dann dieselbe ID unter dem endgültigen Elternordner bestätigen. <a class=\"workflow-map-full\" href=\"/screenshots/api-folder-operations-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-folder-operations-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-folder-operations-workflow-map-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Die eingebettete Bildbeschreibung und Bildunterschrift entsprechen dem eigenständigen Alternativtext."
+  },
+  "body4": {
+    "text": "## Berechtigungen und Namen",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Nutzen Sie Zugangsdaten mit **Vollzugriff** und aktiviertem REST. Die Rolle braucht zum Erstellen die Berechtigung `create_folders`, zum Umbenennen/Verschieben `rename_folders` und zum Prüfen per Liste `access_files`. Workspace-Bindung ist erlaubt. API-Schlüssel mit Ordneranker funktionieren über REST nicht.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Ein Erstellungspfad darf über mehrere Segmente 500 Zeichen haben. Namen beim Umbenennen oder Verschieben sind einzelne Segmente mit höchstens 100 Zeichen.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Erstellen Sie mit `POST /api/folders` einen entbehrlichen Quellordner. Behalten Sie die Endordner-ID und ursprüngliche `parent_id`.\n2. Benennen Sie ihn mit `PUT /api/folders/:id/rename` und `{ \"name\":\"Quarterly archive\" }` um. Verlangen Sie `{ \"ok\":true,\"name\":\"Quarterly archive\" }`.\n3. Wählen Sie einen sichtbaren Zielordner außerhalb des Quellteilbaums, der den endgültigen Namen noch nicht enthält.\n4. Verschieben Sie mit `PUT /api/folders/:id/move` und `{ \"parent_id\":\"fld_destination\",\"name\":\"Published archive\" }`. Nutzen Sie null für den Workspace-Stamm.\n5. Prüfen Sie, dass die Verschiebeantwort den endgültigen `name` mit optionaler atomarer Umbenennung statt alter Quellbeschriftung liefert.\n6. Listen Sie direkte Unterordner des Ziels auf. Die Ordner-ID muss dort genau einmal vorkommen und in der alten Elternliste fehlen.",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Ablehnungen behandeln",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Ein Ziel im Ordner selbst meldet `Cannot move a folder into itself`, ein Ziel in dessen Teilbaum `Cannot move a folder into its own subfolder`. dosya meldet `Destination folder not found` bei fehlendem oder verborgenem Ziel und `You don't have permission to move folders`, wenn die Rolle die Aktion nicht erlaubt.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Eine Verschiebung ohne Änderung liefert `Folder is already here`. Ein Zielnamenskonflikt liefert HTTP 409 mit `A folder with this name already exists in the target folder`. Gesperrte Sicherungsteilbäume können nicht umbenannt oder verschoben werden. Erstellen Sie keine automatischen Ersatznamen, sofern der Anfragende dies nicht ausdrücklich erlaubt.",
+    "changed": true,
+    "why": "Die neue Formulierung macht klar, dass gesperrte Teilbäume die Umbenennungs- und Verschiebeaktion verhindern."
+  },
+  "body20": {
+    "text": "Die gemeinsame Verschiebe- und Umbenennungsänderung ändert den geteilten Baum und macht betroffene Listen ungültig. Eine weitere berechtigte Aktion kann sie rückgängig machen. Clients können den neuen Pfad aber sofort sehen.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "Die Ordner-ID bleibt gleich. Die Verschiebeantwort nennt den endgültigen Namen. Die Zielliste weist den neuen Elternordner aus; in der Quellliste erscheint der Ordner nicht mehr.",
+    "changed": true,
+    "why": "„Weist ... aus“ und der vollständige zweite Teilsatz beschreiben die beiden Listenprüfungen idiomatisch."
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- [REST-API-Schnellstart](/developers/rest-api-quickstart)\n- [API-Schlüsselberechtigungen](/developers/api-key-scopes)\n",
+    "changed": false,
+    "why": ""
+  }
+}

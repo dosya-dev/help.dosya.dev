@@ -1,0 +1,271 @@
+{
+  "title": {
+    "text": "Crie e gerencie uma chave de API",
+    "changed": false
+  },
+  "summary": {
+    "text": "Gere uma chave no Perfil, escolha permissões e restrições, guarde-a enquanto estiver visível e depois substitua ou revogue.",
+    "changed": true,
+    "why": "Torna natural a orientação de guardar a chave durante sua exibição."
+  },
+  "verification": {
+    "text": "Código-fonte revisado em 2026-10-14. Evidências: apps/web/src/pages/profile/api.tsx, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/lib/api-keys.test.ts, apps/web/src/lib/usage-units.ts, apps/api/src/pages/api/me/api-keys/index.ts, apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts, apps/api/src/lib/api-key-limits.ts, apps/api/src/lib/api-key-limits.unit.test.ts, apps/api/src/lib/access/write-validation.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/conditions.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/middleware.ts, apps/api/src/lib/auth-guards.ts, apps/api/src/pages/api/workspaces/index.ts, apps/api/src/lib/files/download-grant-core.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/usage/durable-object.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/lib/access/write-validation.unit.test.ts, apps/api/src/lib/usage/plan-limits.unit.test.ts, apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Contratos e testes do repositório verificados localmente. Nenhuma requisição ou credencial de produção foi usada.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "chave de API",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "token de API",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "desenvolvedor",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "escopo",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "WebDAV",
+    "changed": false
+  },
+  "keyword5": {
+    "text": "S3",
+    "changed": false
+  },
+  "keyword6": {
+    "text": "revogar",
+    "changed": false
+  },
+  "keyword7": {
+    "text": "integração",
+    "changed": false
+  },
+  "alt11": {
+    "text": "Formulário Criar chave de API com nome de exemplo. O destaque 1 identifica a permissão Somente leitura selecionada.",
+    "changed": false
+  },
+  "alt12": {
+    "text": "Restrições com Somente os que eu escolher selecionado. O destaque 1 indica API REST marcado e o 2 indica Expira em 30 dias.",
+    "changed": false
+  },
+  "alt13": {
+    "text": "Lista após gerar a chave. O destaque 1 identifica a linha de exemplo com identificador parcial, permissão Somente leitura, protocolo API REST e validade.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Abra **Perfil → Chaves de API**, selecione **Criar chave de API**, dê um nome e escolha o que ela pode fazer. Confira **Restrições e validade** antes de selecionar **Gerar chave** e copie a chave com o diálogo de resultado aberto. A chave completa só aparece uma vez.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Antes de começar",
+    "changed": false
+  },
+  "body4": {
+    "text": "- Entre na conta que a integração deve usar. As chaves de API são gerenciadas no perfil da conta e podem ser restritas a um espaço de trabalho.\n- Confira o protocolo e as permissões necessários à ferramenta. Crie uma chave separada por ferramenta para identificar e revogar cada uma.\n- Prepare armazenamento privado para a credencial. Não coloque a chave em repositório público, captura de tela compartilhada ou mensagem de suporte.\n- Se quiser restringir a um espaço de trabalho ou a uma pasta, confirme que participa desse espaço e saiba qual pasta a integração deve alcançar.",
+    "changed": true,
+    "why": "Melhora os artigos e o paralelismo nas instruções de preparação."
+  },
+  "body6": {
+    "text": "## Etapas: gere e salve uma chave",
+    "changed": false
+  },
+  "body8": {
+    "text": "1. **Encontre as chaves de API.** Abra **Menu da conta** na foto de perfil, selecione **Perfil** e depois **Chaves API** na navegação do perfil. Também pode abrir [Chaves de API](https://app.dosya.dev/profile/api) diretamente.\n2. **Abra o formulário.** Selecione **Criar chave de API** acima da lista de chaves.\n3. **Nomeie a finalidade.** Em **Para que serve?**, informe um nome reconhecível, como ferramenta e finalidade. O nome identifica a chave, mas não é a credencial. O limite é **64 caracteres**.\n4. **Escolha a permissão.** Em **O que ela pode fazer?**, selecione **Somente leitura**, **Somente envio** ou **Acesso total**. **Somente leitura** permite listar e baixar. **Somente envio** permite transações de envio e criação de pastas, mas não listar, baixar nem excluir arquivos existentes. Não garante apenas criação: um envio REST com o mesmo nome pode adicionar uma versão a um arquivo existente se seu acesso permitir. **Acesso total** é a opção mais permissiva. O formulário começa com **Acesso total**, então escolha explicitamente.\n5. **Confira as restrições.** Abra **Restrições e validade**. Use as opções abaixo para limitar protocolos, espaço de trabalho, endereços, horários e uso. Um formulário novo sem restrições também começa com **Conta inteira**, **Todos os protocolos** e **Nunca expira**.\n6. **Leia o resumo.** Compare a descrição ao fim do formulário com a finalidade da ferramenta. Confirme o alcance, a permissão e a validade.\n7. **Gere a credencial.** Selecione **Gerar chave**. Se funcionar, um diálogo com o nome da chave e **is ready** mostra a chave completa.\n8. **Salve antes de fechar.** Use **Copiar** ao lado da chave, guarde a chave de forma privada e informe-a nas configurações de credenciais da ferramenta. Só selecione **Fechar** após salvar. Fechar o diálogo encerra a oportunidade de ver a chave completa.",
+    "changed": true,
+    "why": "Melhora os artigos e explicita a chave que deve ser guardada e configurada."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">\n    <img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"Formulário Criar chave de API com nome de exemplo. O destaque 1 identifica a permissão Somente leitura selecionada.\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption><strong>1.</strong> Escolha Somente leitura se a ferramenta só precisar listar e baixar arquivos. Confira o resumo antes de adicionar restrições. <a href=\"/screenshots/api-key-permission-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Escolha restrições adequadas à ferramenta",
+    "changed": false
+  },
+  "body14": {
+    "text": "O formulário expandido agrupa opções por pergunta:",
+    "changed": false
+  },
+  "body16": {
+    "text": "- **Até onde ela alcança?** Em **Protocolos**, escolha **Todos os protocolos** ou **Somente os que eu escolher**. Na segunda opção, marque pelo menos um: **API REST**, **WebDAV**, **SFTP** ou **Gateway S3**. Se não marcar nenhum protocolo, o formulário omite a restrição e a chave continua permitida em todos. Selecione o protocolo realmente necessário antes de gerar. Escolha um **Espaço de trabalho** para trocar **Conta inteira** por um espaço específico. Após selecionar, **Escolher pasta…** pode restringir o alcance a uma pasta e seus descendentes. O seletor confirma com **Selecionar pasta**.\n- **De onde ela pode ser usada?** Adicione endereços ou faixas CIDR separados por vírgulas em **Faixas de IP permitidas**, ou ative **Somente em um período semanal** e escolha o fuso horário, os dias e os horários **De** e **Até**.\n- **Quanto ela pode usar?** Se quiser, informe **Requisições por minuto**, **Download por dia (GB)**, **Tamanho máximo de arquivo (MB)** ou **Transferências simultâneas**. Campos vazios não adicionam limite de uso específico da chave, mas não ignoram seu plano nem outros limites do serviço.\n- **Quando ela deve parar de funcionar?** Escolha **Nunca expira**, **Expira em 30 dias** ou **Expira em 90 dias**.",
+    "changed": true,
+    "why": "Torna clara a seleção vazia e melhora a enumeração das condições de horário."
+  },
+  "body18": {
+    "text": "Duas restrições de protocolo importam antes de salvar: chaves restritas a uma pasta só funcionam por WebDAV ou gateway S3, e adicionar uma lista de IPs permitidos impede SFTP nessa chave. Leia as explicações do formulário ao combinar opções.",
+    "changed": true,
+    "why": "Melhora os artigos na descrição das combinações de restrições."
+  },
+  "body20": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">\n    <img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"Restrições com Somente os que eu escolher selecionado. O destaque 1 indica API REST marcado e o 2 indica Expira em 30 dias.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption><strong>1.</strong> Este exemplo permite só API REST. <strong>2.</strong> A validade é de 30 dias. Confira antes de selecionar Gerar chave. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body22": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body24": {
+    "text": "A chave nova aparece na lista **Chaves API**. A linha mostra **Permissão**, **Protocolos**, **Alcance** e **Último uso**, com validade quando aplicável. A lista mostra um identificador parcial, não a credencial completa.",
+    "changed": false
+  },
+  "body26": {
+    "text": "Configure a ferramenta para usar o protocolo escolhido e teste a operação desejada. Uma chave com permissão, alcance ou condições de acesso incorretos pode ser criada com sucesso e ainda ser recusada nessa operação.",
+    "changed": false
+  },
+  "body28": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">\n    <img src=\"/screenshots/api-key-listed-2026-10-10.webp\" alt=\"Lista após gerar a chave. O destaque 1 identifica a linha de exemplo com identificador parcial, permissão Somente leitura, protocolo API REST e validade.\" width=\"1160\" height=\"750\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption><strong>1.</strong> A chave salva aparece com permissão, protocolo e validade. O segredo completo não aparece aqui. <a href=\"/screenshots/api-key-listed-2026-10-10.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body30": {
+    "text": "## Confira, substitua ou revogue uma chave",
+    "changed": false
+  },
+  "body32": {
+    "text": "Use **Buscar nome ou prefixo** e o filtro de permissão para encontrar a chave. Expanda a linha pelo controle no fim da linha para ver **Configuração**, **Proteções** e **Ações**.",
+    "changed": true,
+    "why": "Explicita o elemento da lista que deve ser expandido."
+  },
+  "body34": {
+    "text": "Não é possível editar chaves após criá-las. **Duplicar configurações** abre um formulário de chave nova com várias configurações preenchidas. Confira com cuidado: a validade vem definida como **Nunca expira** e os limites de uso ficam vazios. Defina a validade e os limites de novo antes de gerar. Gere e salve a substituta, atualize a ferramenta e revogue a antiga quando apropriado.",
+    "changed": true,
+    "why": "Torna natural a configuração inicial de validade e melhora os artigos."
+  },
+  "body36": {
+    "text": "Para revogar, expanda a linha, selecione **Revogar**, confira a confirmação e selecione **Revogar** de novo. É irreversível. Ferramentas que ainda usam a chave serão recusadas. Marcar as caixas de várias linhas também disponibiliza **Revogar** para as chaves selecionadas.",
+    "changed": true,
+    "why": "Torna natural a descrição da seleção de várias chaves."
+  },
+  "body38": {
+    "text": "## Credenciais S3",
+    "changed": false
+  },
+  "body40": {
+    "text": "Um token de API e um par de credenciais S3 são configurações diferentes. Se a chave permitir **Gateway S3**, expanda a linha e selecione **Ativar** ao lado de **Credenciais S3**. O diálogo fornece **ID da chave de acesso**, **Chave de acesso secreta**, **Endpoint** e **Região** para um cliente compatível com S3.",
+    "changed": true,
+    "why": "Melhora os artigos e a construção condicional das credenciais S3."
+  },
+  "body42": {
+    "text": "Salve o segredo antes de selecionar **Fechar**. **Ativa · mostrar** reabre os outros dados S3 depois, mas não recupera o segredo. Uma chave vencida não pode ativar acesso S3, e uma chave que exclui S3 mostra **Não permitido**.",
+    "changed": false
+  },
+  "body44": {
+    "text": "## Limites da conta e mensagens exatas de falha",
+    "changed": false
+  },
+  "body46": {
+    "text": "O plano gratuito permite **3 chaves de API por usuário** em toda a conta. Outros planos têm limite de **20 no total**. Chaves vencidas contam até serem revogadas. Restringir a um espaço muda o alcance, não a contagem. É possível gerar chaves no plano gratuito, e indicar um espaço de trabalho exige ser membro dele.",
+    "changed": false
+  },
+  "body48": {
+    "text": "| Resposta de criação | Recuperação |\n| --- | --- |\n| `Name is required` | Preencha **Para que serve?** com um nome não vazio. |\n| `Name must be 64 characters or less` | Encurte o nome. Mudar o nome não altera a segurança do token. |\n| `Maximum of 20 API keys reached` | Revogue uma credencial sem uso antes de gerar outra. |\n| `The free plan allows 3 API keys. Delete one or upgrade for more.` | Confira a lista inteira, incluindo chaves vencidas. |\n| `Not a member of that workspace` | Escolha um espaço de trabalho de que participa. Criar uma chave não adiciona participação. |\n| `Folder not found in that workspace` | Reabra o seletor no espaço escolhido e selecione uma pasta ativa. |\n| `Invalid IP/CIDR entry: \"…\"` | Corrija o endereço ou a sub-rede indicados, sem excluir a restrição de acesso pretendida. |",
+    "changed": true,
+    "why": "Melhora os artigos das instruções sem alterar as respostas literais."
+  },
+  "body50": {
+    "text": "O limite de 20 chaves é verificado antes do limite gratuito. Uma chave criada pode ser recusada no uso: protocolo, endereço/horário, pasta de acesso restrito, escopo de operações e espaço de trabalho fixado são verificados antes de contabilizar requisições. A função continua sendo um limite adicional, mesmo com **Acesso total**.",
+    "changed": false
+  },
+  "body52": {
+    "text": "## Unidades e validade que afetam a integração",
+    "changed": false
+  },
+  "body54": {
+    "text": "**Download por dia (GB)** e **Tamanho máximo de arquivo (MB)** usam unidades de base 1024: 1 GB equivale a **1.073.741.824 bytes** e 1 MB a **1.048.576 bytes**. Requisições e transferências simultâneas são contagens. Os limites de uso salvos exigem inteiros positivos. Zero não solicita uso ilimitado. Deixe o campo opcional vazio para não aplicar limite específico da chave. Restrições de plano e espaço de trabalho continuam valendo.",
+    "changed": false
+  },
+  "body56": {
+    "text": "**Expira em 30 dias** e **Expira em 90 dias** contam da criação, não do primeiro uso. **Nunca expira** não agenda vencimento. A credencial funciona assim que é criada, então salve e configure antes de ativar uma tarefa. Trate a validade exibida como o fim do acesso. Não dependa de cache de autenticação ativo para prolongá-lo.",
+    "changed": false
+  },
+  "body58": {
+    "text": "Em REST, vale o menor valor entre os limites explícitos da chave e os limites aplicáveis do plano para requisições, transferências simultâneas e bytes de download. WebDAV, S3 e SFTP não aplicam limites do plano a requisições ou transferências simultâneas, mas limites explícitos da credencial continuam valendo, e limites de bytes baixados importam em todo protocolo. Pedir uma URL assinada de download contabiliza o tamanho do arquivo ao autorizar a URL, mesmo sem baixar o arquivo. Contadores diários de download reiniciam à **meia-noite UTC**. O período semanal de atividade usa o fuso escolhido.",
+    "changed": true,
+    "why": "Esclarece a comparação entre limites e a contabilização sem download do arquivo."
+  },
+  "body60": {
+    "text": "## Use e verifique o token",
+    "changed": false
+  },
+  "body62": {
+    "text": "Para REST, envie `Authorization: Bearer` seguido do token `dos_` completo. Uma credencial **Somente leitura** pode fazer esta requisição inofensiva. Uma **Somente envio** não pode listar espaços de trabalho:",
+    "changed": false
+  },
+  "body66": {
+    "text": "Confira HTTP 200 e se o array `workspaces` corresponde à conta desejada. Fixar um espaço de trabalho limita o array a ele. Para uma credencial de envio, verifique com um envio pequeno e o ID retornado. Consultar o status da sessão é permitido, mas listar arquivos comuns não.",
+    "changed": true,
+    "why": "Esclarece a conferência do resultado e melhora o artigo da credencial."
+  },
+  "body68": {
+    "text": "**401** com `Invalid or expired API key` significa token inválido, vencido ou revogado. **403** citando `api surface` significa API REST excluída. Uma mensagem com escopo, método de requisição e caminho indica que a operação precisa de outra permissão. Ampliar o acesso a espaços de trabalho não resolve. **429** fornece `Retry-After` em segundos. Um **503** temporário na autenticação pede nova tentativa após cinco segundos e não significa chave perdida.",
+    "changed": false
+  },
+  "body70": {
+    "text": "Administrar chaves de API exige a sessão autenticada da conta: um token Bearer não pode criar, listar nem revogar outras chaves pelos endpoints do perfil. Isso protege as demais credenciais mesmo com **Acesso total**.",
+    "changed": true,
+    "why": "Usa uma formulação natural para a sessão exigida na administração das chaves."
+  },
+  "body72": {
+    "text": "## Limitações e solução de problemas",
+    "changed": false
+  },
+  "body74": {
+    "text": "A chave de API completa e o segredo S3 não podem ser recuperados depois. Se perder um deles, crie credenciais substitutas e revogue a chave antiga conforme necessário. Copiar o identificador parcial da lista não autentica a ferramenta.",
+    "changed": false
+  },
+  "body76": {
+    "text": "Se **Gerar chave** falhar, confira o nome e a mensagem de erro. Se atingiu o limite de chaves, remova uma sem uso ou confira o plano antes de criar outra. Chaves vencidas ainda aparecem na lista. Confira ao verificar o total.",
+    "changed": true,
+    "why": "Melhora os artigos na orientação de diagnóstico."
+  },
+  "body78": {
+    "text": "Se a ferramenta for recusada, confira **Permissão**, **Protocolos**, **Alcance**, validade, lista de IPs permitidos e horários ativos. Uma chave restrita a uma pasta não funciona por API REST nem SFTP. Um cliente SFTP não funciona com chave restrita por IP. Não conceda acesso mais amplo antes de conferir o requisito real.",
+    "changed": true,
+    "why": "Torna naturais as referências às chaves e aos clientes nas restrições de protocolo."
+  },
+  "body80": {
+    "text": "Use o [suporte privado](https://app.dosya.dev/support) se o problema persistir. Informe o nome da chave, o protocolo e o erro. Omita a chave completa, os cabeçalhos de autorização, o segredo S3 e comandos gerados a partir de credenciais.",
+    "changed": true,
+    "why": "Melhora os artigos e a relação entre comandos e credenciais na orientação de privacidade."
+  },
+  "body82": {
+    "text": "## Perguntas frequentes",
+    "changed": false
+  },
+  "body84": {
+    "text": "### Posso ver a chave completa depois de selecionar Fechar?",
+    "changed": false
+  },
+  "body86": {
+    "text": "Não. O token completo só aparece na criação. Se não salvou, crie uma substituta, atualize a integração e revogue a antiga sem uso.",
+    "changed": false
+  },
+  "body88": {
+    "text": "### Duplicar configurações mantém todas as restrições?",
+    "changed": false
+  },
+  "body90": {
+    "text": "Não. Confira o formulário da substituta: os limites de uso começam vazios e a validade vem definida como **Nunca expira**. Defina essas opções antes de gerar.",
+    "changed": true,
+    "why": "Melhora os artigos e descreve naturalmente o valor inicial de validade."
+  },
+  "body92": {
+    "text": "### Revogar sessões também revoga chaves de API?",
+    "changed": false
+  },
+  "body94": {
+    "text": "As chaves de API são gerenciadas separadamente. Revogue a chave nesta página quando a integração deve parar de autenticar. Use **Perfil → Sessões** para conferir navegadores e apps conectados.",
+    "changed": false
+  },
+  "body96": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body98": {
+    "text": "- [Confira sessões ativas](/account/sessions)\n- [Assista ao tutorial existente de chaves de API](https://dosya.dev/tutorials/create-an-api-key/)\n- [Assista ao tutorial existente de WebDAV](https://dosya.dev/tutorials/mount-your-storage-with-webdav/)\n",
+    "changed": false
+  }
+}

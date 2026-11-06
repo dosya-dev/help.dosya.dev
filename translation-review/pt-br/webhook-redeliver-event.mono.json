@@ -1,0 +1,88 @@
+{
+  "title": {
+    "text": "Reenvie um evento de webhook que falhou",
+    "changed": false
+  },
+  "summary": {
+    "text": "Ponha na fila outra entrega de um evento de webhook salvo. Distinga o novo ID de entrega do ID do evento mantido e verifique o resultado no receptor.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Fontes revisadas localmente em 2026-10-14 com base em apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/web/src/pages/integrations/webhooks.tsx, apps/api/src/lib/webhooks/deliver.ts e apps/api/src/lib/webhooks/retry.ts. O comportamento em produção de “Reenvie um evento de webhook que falhou” não foi exercitado. Esta revisão aguarda publicação.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "reenviar evento de webhook",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "gerenciamento de endpoints de webhook",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "ajuda do dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "API de armazenamento na nuvem",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Quatro painéis: escolher uma entrega que falhou, agendar o reenvio, distinguir o ID do evento mantido do novo ID de entrega e verificar a nova linha.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Referência para reenviar um evento de webhook que falhou: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "changed": false
+  },
+  "body0": {
+    "text": "O reenvio manual cria outro registro de tentativa para o evento salvo. Copia os dados exatos e o ID do evento, atribui outro ID de entrega e inicia um novo ciclo normal de tentativas.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: escolher uma entrega que falhou, agendar o reenvio, distinguir o ID do evento mantido do novo ID de entrega e verificar a nova linha.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: escolher uma entrega que falhou, agendar o reenvio, distinguir o ID do evento mantido do novo ID de entrega e verificar a nova linha. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. Corrija o receptor e confirme a idempotência por ID de evento antes de reenviar. Um reenvio manual pode repetir um efeito posterior se o receptor deduplicar só pelo ID de entrega.\n2. Abra **Integrações → Webhooks**, escolha o endpoint e expanda **Ver entregas**. Identifique a linha **Erro** desejada por tipo de evento, data de criação, resposta ou erro e contagem de tentativas.\n3. Confira se o evento já mudou o estado posterior, apesar da confirmação que falhou. Se sim, preserve esse estado e deixe o registro de idempotência absorver o reenvio.\n4. Selecione **Reenviar** nessa linha. A interface oferece a ação em todos os estados, mas só reenvie uma linha **Sucesso** se uma segunda entrega deliberada for segura.\n5. Trate **Reenvio na fila — Uma nova tentativa de entrega foi agendada.** como comprovante de agendamento. A rota cria uma entrega `whd_…` com zero tentativas e mantém o ID `evt_…` original e o corpo.\n6. Atualize a página 1 de **Entregas recentes** e acompanhe a nova linha até mostrar **Sucesso** ou uma tentativa agendada. Correlacione o novo ID de entrega no receptor e confirme que o ID do evento não causou efeito duplicado.",
+    "changed": false
+  },
+  "body8": {
+    "text": "Cada reenvio manual pode receber seis tentativas nos intervalos padrão. O dosya limita essa ação a 20 requisições por usuário em cinco minutos para impedir que o endpoint vire origem de uma enxurrada de requisições.",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para reenviar um evento de webhook que falhou: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para reenviar um evento de webhook que falhou: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body14": {
+    "text": "Um novo registro de entrega leva o evento original ao receptor corrigido. O ID de entrega muda para rastreamento. O ID do evento fica estável para idempotência, e o resultado posterior existe uma única vez.",
+    "changed": false
+  },
+  "body16": {
+    "text": "**Não foi possível reenviar** indica que não foi retornado um comprovante confiável do reenvio. Recarregue a lista antes de clicar de novo para que uma requisição atrasada não crie uma duplicata desnecessária na fila.",
+    "changed": true,
+    "why": "Inclui o artigo para tornar a descrição do erro mais natural."
+  },
+  "body18": {
+    "text": "**A nova linha continua Pendente.** Leia **Próxima tentativa**. Após uma resposta fora de 2xx ou um tempo limite de dez segundos, a entrega segue os intervalos normais, sem sucesso imediato.",
+    "changed": true,
+    "why": "Faz o agendamento se referir à entrega após a resposta ou o tempo limite."
+  },
+  "body20": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body22": {
+    "text": "- [Crie um webhook](/developers/webhook-create)\n- [Confira entregas](/developers/webhook-deliveries)\n",
+    "changed": false
+  }
+}

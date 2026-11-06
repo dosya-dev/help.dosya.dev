@@ -1,0 +1,61 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Restringe las credenciales S3 y verifica el acceso",
+    "summary": "Limita una credencial S3 por permiso, protocolo, espacio de trabajo, carpeta, dirección, horario y uso. Comprueba operaciones con objetos permitidas y rechazadas.",
+    "verification": "Código revisado el 14/10/2026. Se verificaron los controles de claves de API, creación de credenciales S3, controles de rol, carpetas de referencia, errores de ámbito, ajustes del punto de conexión y límites de solicitudes en {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}. Solo evidencias del repositorio local. Sin solicitudes a producción. Corrección específica comprobada el 22/10/2026 con {keep00013}, {keep00014}, {keep00015} y {keep00016}: distinguir rechazos de uso XML de límites de solicitudes JSON separados, corregir el orden de controles de la pasarela y adaptar los reintentos al motivo del rechazo. Se conserva el alcance original de la fecha de revisión completa y capturas. No se hicieron solicitudes remotas.",
+    "keyword0": "permisos S3",
+    "keyword1": "error S3 AccessDenied",
+    "keyword2": "clave S3 restringida a una carpeta",
+    "keyword3": "clave S3 de solo lectura",
+    "keyword4": "credenciales S3 con mínimo privilegio",
+    "alt8": "Mínimo privilegio S3: permiso de clave de API y alcance de carpeta, prueba de objeto permitida y prueba rechazada fuera del límite.",
+    "alt9": "Crear clave API de dosya: protocolos, espacio de trabajo, alcance de carpeta y caducidad.",
+    "body0": "Cada solicitud S3 debe superar todos los límites de la credencial y el espacio de trabajo. El permiso de la clave de API limita la operación. {keep00076} debe admitir la pasarela S3. Los ajustes de espacio de trabajo y carpeta restringen la ubicación y el rol actual puede reducir más el acceso. Crear la credencial correctamente no anula cambios posteriores de rol o pertenencia.",
+    "body2": "## Pasos",
+    "body4": "dosya ofrece tres permisos de clave de API para S3:",
+    "body6": "| Permiso | Uso previsto de S3 | Operaciones rechazadas expresamente |\n| --- | --- | --- |\n| {keep00101} | Listar contenedores y objetos, revisar metadatos y descargar objetos. | Subir devuelve {keep00019}. Eliminar y copiar también exigen acceso completo. |\n| {keep00077} | Añadir objetos nuevos sin exponer contenido guardado. | Listar devuelve {keep00020}. Leer devuelve {keep00021}. |\n| {keep00078} | Leer, subir, copiar, mover mediante operaciones admitidas del cliente y eliminar si el rol lo permite. | Se aplican permisos de rol, bloqueos, carpetas de referencia, límites de uso y política del espacio de trabajo. |",
+    "body8": "Eliminar un objeto S3 mueve el archivo a la papelera y devuelve 204. No libera almacenamiento de inmediato. La clave necesita {keep00079} y el rol, {keep00022} o {keep00023} para ese objeto. Trata {keep00024} como acción destructiva aunque aún pueda recuperarse de la papelera.",
+    "body10": "## Crea una clave con acceso limitado",
+    "body12": "1. Inicia sesión en [Perfil → Claves API]({keep00072}) y selecciona {keep00080}.\n2. En {keep00081}, pon una etiqueta para ese cliente. Elige {keep00102}, {keep00082} o {keep00083} en {keep00084}\n3. Expande {keep00085} y abre {keep00086}\n4. En {keep00087}, elige {keep00088} y marca {keep00089}. Si no marcas S3, la activación muestra {keep00090} y la pasarela devuelve {keep00025}.\n5. Selecciona el {keep00091} exacto. Elige {keep00092} si el cliente solo debe ver esa carpeta y sus descendientes. Con una credencial fijada a una carpeta, esta pasa a ser la raíz S3.\n6. Añade {keep00093}, {keep00094} o límites en {keep00095} si las necesidades son estables. Dejar el uso vacío no fija límites explícitos de clave. Aún se aplican los límites del plan y del rol.\n7. Elige caducidad, revisa la frase que describe la clave y selecciona {keep00096}. Guarda el valor {keep00026} que se muestra una vez.\n8. Expande la nueva clave. Junto a {keep00097}, selecciona {keep00098} y guarda {keep00027} y {keep00028} cuando se revelen. La clave secreta no se recupera después.",
+    "body14": "Las credenciales S3 heredan el ámbito, el alcance, las condiciones de origen, la caducidad y los límites de uso de la clave. Si ya existen, la activación devuelve {keep00029} No puedes editar claves de API creadas. Usa {keep00099}, crea el reemplazo corregido, pruébalo y revoca después la clave antigua.",
+    "body16": "{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}{keep00057}{keep00058}Comprueba una operación S3 necesaria y una solicitud sin cambios fuera del límite declarado de la clave antes de mover datos de producción. {keep00059}Abrir captura a tamaño completo{keep00060}.{keep00061}{keep00062}",
+    "body18": "{keep00063}{keep00064}{keep00065}{keep00066}{keep00067}Elige la pasarela S3 expresamente y fija la credencial al menor espacio de trabajo o carpeta que necesite el cliente. {keep00068}Abrir captura a tamaño completo{keep00069}.{keep00070}{keep00071}",
+    "body20": "## Configura el cliente",
+    "body22": "Usa el punto de conexión {keep00030}, región {keep00031} e ID del espacio de trabajo como nombre del contenedor. El nombre visible no identifica un contenedor.\n{keep00017}",
+    "body24": "Con una clave fijada a una carpeta, las rutas empiezan ahí. No antepongas su ruta de la web: buscarías un descendiente con ese nombre dentro de la carpeta de referencia.",
+    "body26": "## Prueba ambos lados del límite",
+    "body28": "Usa un archivo no confidencial y comandos adecuados al ámbito elegido:\n{keep00018}",
+    "body30": "Después, haz una solicitud sin cambios que deba fallar: listar con clave de solo subidas, subir con clave de solo lectura, usar otro ID con clave fijada a un espacio de trabajo o pedir una ruta hermana fuera de la carpeta de referencia. Espera un error XML S3 con HTTP 403 y {keep00032}. Otro espacio de trabajo devuelve {keep00033}.",
+    "body32": "El rol del espacio de trabajo debe incluir {keep00100}. Listar objetos exige también acceso a la página de archivos. Descargar necesita {keep00034}. Subir, {keep00035}. Crear automáticamente carpetas de ruta ausentes necesita {keep00036}. Los rechazos incluyen {keep00037}, {keep00038}, {keep00039}, {keep00040} y {keep00041}.",
+    "body34": "Hay límites separados de 600 solicitudes/minuto por usuario y 1.200 por IP. Antes, la pasarela comprueba los límites explícitos de uso de solicitudes de clave y rol. Un rechazo de uso devuelve HTTP {keep00042}, XML {keep00043} y {keep00044}. Los límites separados devuelven HTTP {keep00045}, JSON {keep00046} y {keep00047}. Lee el motivo y respeta {keep00048}. Reduce la concurrencia si ese es el motivo. Esperar o sustituir una credencial válida no repone una cuota de bytes agotada.",
+    "body36": "## Caducidad, carpetas de referencia y revocación",
+    "body38": "Una clave de API caducada no autentica ni genera credenciales S3. Si se elimina o envía a la papelera la carpeta de referencia, las solicitudes fallan con {keep00049}. Un miembro restringido después a otra carpeta no puede usar una carpeta de referencia de credencial fuera de la rama permitida.",
+    "body40": "Revocar la clave de API impide autenticar su token Bearer y la clave de acceso S3 asociada. No se puede deshacer. Actualiza el cliente S3 con un reemplazo probado antes de quitar la credencial de una copia de seguridad o automatización. Los archivos ya subidos siguen en dosya. Revocar no los elimina ni retira.",
+    "body42": "## Resultado esperado",
+    "body44": "La operación necesaria funciona dentro del contenedor y la carpeta elegidos. La solicitud prevista fuera de ellos o con ámbito incorrecto devuelve {keep00050}. La fila muestra permiso, protocolo S3, alcance, caducidad y último uso para auditar y revocar la credencial por separado.",
+    "body46": "## Guías relacionadas",
+    "body48": "- [Conecta un cliente compatible con S3]({keep00073})\n- [Elige permiso de lectura, subida o acceso completo]({keep00074})\n- [Fija una clave a una carpeta]({keep00075})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed/source correction is local code provenance, not remote-import origen. All original paths, dates, XML-vs-JSON/order/retry corrections, capture scope and no-remote-call claim preserved."
+    },
+    "body18": {
+      "term": "Pin means restrict credential reach to a workspace/folder, not a personal group-item acceso."
+    },
+    "body40": {
+      "term": "Bearer token is token Bearer. This is server credential revocation, not restoring already uploaded files or a Vault access-key grant."
+    },
+    "body30": {
+      "term": "Issue is the verb make/send a request, not a support-rating problema. All four negative tests, 403 and raw AccessDenied responses remain explicit."
+    },
+    "body34": {
+      "decimal": "1.200 is the Spanish thousands grouping of unchanged 1200 requests per minute per IP, alongside 600 per user. It is not a decimal fraction."
+    },
+    "body48": {
+      "term": "Anchor is the verb fixing an API key to a folder, not the newly scoped file-comment referencia. The related guide remains Fija una clave a una carpeta."
+    }
+  }
+}

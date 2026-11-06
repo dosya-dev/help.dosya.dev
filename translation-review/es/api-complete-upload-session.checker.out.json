@@ -1,0 +1,50 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Completa y verifica una subida por API",
+    "summary": "Sube todas las partes, completa la sesión de subida una vez, recupera una respuesta perdida mediante el estado y confirma con seguridad el registro de archivo devuelto.",
+    "verification": "Revisión local del 15/10/2026 frente a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧ y ⟦KEEPTOKENE⟧. Estado en producción: aún no se ha vuelto a probar el flujo de finalización revisado.",
+    "keyword0": "completar sesión de subida por API",
+    "keyword1": "sesiones de subida por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: comprueba números de partes, envía la finalización multiparte, recupera un comprobante perdido mediante el estado y valida ID y bytes del archivo.",
+    "alt8": "Referencia para completar y verificar una subida por API: página de API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "La finalización multiparte convierte las partes subidas en un registro de archivo. Solo se aplica si al crear la sesión se devolvió un objeto ⟦KEEPTOKENF⟧ no nulo. Una subida pequeña con un solo PUT finaliza en su propia URL de subida.",
+    "body2": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧Cuatro paneles: comprueba números de partes, envía la finalización multiparte, recupera un comprobante perdido mediante el estado y valida ID y bytes del archivo. ⟦KEEPTOKENAV⟧Abrir captura a tamaño completo⟦KEEPTOKENAW⟧.⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧",
+    "body4": "## Antes de completar",
+    "body6": "Sube partes a ⟦KEEPTOKENG⟧. Los números empiezan en 1 y no pueden superar ⟦KEEPTOKENH⟧. El cuerpo de cada parte no final debe tener exactamente el ⟦KEEPTOKENI⟧ devuelto. El último debe tener contenido y puede ser menor. El tamaño actual es 10 MiB y ningún cuerpo puede superarlo. Repetir un número ya aceptado devuelve ⟦KEEPTOKENJ⟧ con el ETag guardado, sin enviar los bytes de nuevo.",
+    "body8": "⟦KEEPTOKENK⟧ informa de ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧, el array numérico ⟦KEEPTOKENQ⟧ y ⟦KEEPTOKENR⟧. Su ⟦KEEPTOKENS⟧ sigue nulo hasta que se completa con éxito.",
+    "body10": "## Pasos",
+    "body12": "1. Obtén el estado de la sesión y compara ⟦KEEPTOKENT⟧ con todos los números de 1 a ⟦KEEPTOKENU⟧.\n2. Reenvía solo las partes ausentes, conserva el ⟦KEEPTOKENV⟧ exacto en las no finales y acepta ⟦KEEPTOKENW⟧ como éxito de un reintento previo.\n3. Llama a ⟦KEEPTOKENX⟧ sin cuerpo JSON cuando estén todas las partes necesarias.\n4. Guarda ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧ real, ⟦KEEPTOKENAA⟧, ⟦KEEPTOKENAB⟧, nombre, extensión, tipo MIME, región y fecha de creación de la respuesta HTTP 201.\n5. Si pierdes la respuesta, consulta el punto de conexión de estado antes de reintentar. ⟦KEEPTOKENAC⟧ y su ⟦KEEPTOKENAD⟧ no nulo recuperan el resultado.\n6. Obtén ⟦KEEPTOKENAE⟧ con una credencial que permita leer o confírmalo en dosya. Compara destino, nombre de archivo y bytes reales.",
+    "body14": "## Respuestas de finalización",
+    "body16": "Una finalización multiparte correcta devuelve ⟦KEEPTOKENAF⟧ y ⟦KEEPTOKENAG⟧. Ese booleano indica que las partes ensambladas no se contrastaron con un resumen del cliente. No indica una discrepancia de suma de comprobación.",
+    "body18": "dosya rechaza una sesión desconocida con ⟦KEEPTOKENAH⟧. Devuelve ⟦KEEPTOKENAI⟧ si no existe una subida multiparte en el almacenamiento y ⟦KEEPTOKENAJ⟧ si faltan partes. Repetir la finalización devuelve 409 ⟦KEEPTOKENAK⟧. Si la reserva quedó obsoleta, puede devolver ⟦KEEPTOKENAL⟧.",
+    "body20": "Una sesión multiparte pendiente, en subida o fallida queda sujeta a depuración tras 24 horas sin actividad. No se garantiza cuándo se ejecuta. Iniciar otra subida puede programarla. La tarea horaria de facturación recorre un lote limitado de sesiones en D1. Las alojadas en Durable Objects dependen de actividad posterior de miembros. Como respaldo, el ciclo de vida del almacenamiento aborta subidas multiparte sin acabar siete días después de iniciarlas.",
+    "body22": "En espacios de trabajo alojados en D1, la tarea de facturación quita filas de sesiones de subida completadas y fallidas tras siete días. Recuperar por estado una respuesta perdida queda limitado a ese periodo de conservación. La ruta de depuración citada no establece el mismo plazo para sesiones en Durable Objects. Recupera pronto el comprobante mientras la ruta de estado siga devolviendo el resultado. En las rutas de depuración, las filas pendientes se consideran obsoletas tras 600 segundos. Una reserva de transferencia de la credencial se libera por sí sola tras 15 minutos si no se renueva. Completar la sesión la libera. La escritura final en almacenamiento y base de datos no se puede revertir mediante la sesión. Quitar el archivo después sigue el flujo normal de papelera y purgado.",
+    "body24": "Un archivo activo del mismo nombre puede recibir una versión nueva. Usa un nombre de destino único si necesitas un archivo independiente.",
+    "body26": "## Resultado esperado",
+    "body28": "Una respuesta HTTP 201 identifica el archivo completado e informa de los bytes contados de sus partes. Una consulta posterior de estado devuelve ⟦KEEPTOKENAM⟧ y el mismo ID de archivo.",
+    "body30": "⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧Referencia para completar y verificar una subida por API: página de API REST de dosya con enlaces Get API Key y View SDKs. ⟦KEEPTOKENBE⟧Abrir captura a tamaño completo⟦KEEPTOKENBF⟧.⟦KEEPTOKENBG⟧⟦KEEPTOKENBH⟧",
+    "body32": "## Guías relacionadas",
+    "body34": "- [Sube mediante la API](⟦KEEPTOKENBI⟧)\n- [Empieza con la API REST](⟦KEEPTOKENBJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key and View SDKs are exact English historical screenshot link labels, not translatable current Spanish controls or API-key nouns."
+    },
+    "body30": {
+      "term": "Get API Key and View SDKs are exact English historical screenshot link labels, not translatable current Spanish controls or API-key nouns."
+    },
+    "body34": {
+      "term": "Sube is the tú imperative of fixed verb subir, used for the required action in a Help link."
+    },
+    "body6": {
+      "term": "Sube is the required tú imperative of fixed verb subir. «Sube partes» preserves the upload action without forcing an infinitive into Help instructions."
+    },
+    "body22": {
+      "meaning": "Restored the precise action, actor, cleanup condition or rate-limit category identified in independent whole-article review."
+    }
+  }
+}

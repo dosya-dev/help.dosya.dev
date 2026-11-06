@@ -1,0 +1,50 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Examiner les dossiers de l’arborescence d’une archive",
+    "summary": "Dépliez l’arbre d’une archive, comprenez ses dossiers déduits et ses chemins nettoyés, puis utilisez le filtre en tenant compte des limites de liste avant d’ouvrir une entrée imbriquée.",
+    "verification": "Vérifié localement dans apps/web/src/components/archive-viewer/archive-viewer.tsx, apps/web/src/lib/archive-tree.ts, apps/api/src/lib/zip/central-directory.ts et apps/api/src/lib/container/iso/directory.ts. L’indexation d’archives en production n’a pas été testée à nouveau.",
+    "keyword0": "archive examiner arborescence dossiers",
+    "keyword1": "Examen et extraction des archives",
+    "keyword2": "Aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Processus d’examen de l’arbre : ouvrir le conteneur, déplier un niveau de dossiers à la fois, filtrer les entrées reçues et vérifier le chemin complet nettoyé avant d’ouvrir un élément.",
+    "body0": "La visionneuse d’archives construit un arbre sûr à partir des enregistrements du répertoire, avec des dossiers initialement repliés. Elle affiche les dossiers explicites et les parents déduits des chemins d’entrées imbriqués.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14.webp\" alt=\"Processus d’examen de l’arbre : ouvrir le conteneur, déplier un niveau de dossiers à la fois, filtrer les entrées reçues et vérifier le chemin complet nettoyé avant d’ouvrir un élément.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Processus d’examen de l’arbre : ouvrez le conteneur, dépliez un niveau de dossiers à la fois, filtrez les entrées reçues et vérifiez le chemin complet nettoyé avant d’ouvrir un élément. <a class=\"workflow-map-full\" href=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-inspect-folder-tree-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "### Avant de commencer",
+    "body6": "- La visionneuse web reconnaît ZIP et les contenus ISO 9660 stockés en `.iso` ou `.img`. EPUB et CBZ ont leurs lecteurs distincts.\n- Pour afficher la liste, dosya lit des plages du répertoire de l’archive sans extraire le contenu des entrées. L’examen est en lecture seule.\n- Vérifiez la version du fichier choisie. Les réponses d’index sont conservables en cache privé 3 600 secondes. La requête inclut le numéro de version.",
+    "body8": "## Étapes",
+    "body10": "1. Ouvrez le conteneur depuis **Fichiers**. Attendez l’affichage du nombre d’entrées, de la taille de l’archive et de son type au-dessus de **Contenu de l’archive**.\n2. Dépliez le premier dossier. Continuez un niveau à la fois. Utilisez Entrée ou Espace si une ligne de dossier a le focus clavier.\n3. Comparez chaque segment parent avant de choisir un fichier terminal. L’arbre place les dossiers avant les fichiers, puis trie les noms naturellement sans distinction de casse. Une suite comme `2` et `10` reste donc lisible.\n4. Utilisez **Filtrer les entrées** pour un long arbre. Le filtre ouvre les parents nécessaires aux résultats, mais ne cherche que dans les entrées reçues du serveur.\n5. Choisissez l’entrée terminale voulue. Vérifiez sa position complète, sa taille et son indicateur de disponibilité avant de la prévisualiser, de la télécharger ou de l’enregistrer.",
+    "body12": "### Présentation des chemins",
+    "body14": "Les barres obliques inverses deviennent `/`. Les segments vides, `.` et `..` sont retirés, comme les caractères de contrôle et de formatage bidirectionnel dans les noms affichés. Un dossier peut donc être déduit sans enregistrement de répertoire distinct dans l’archive. Les opérations utilisent l’index numérique fourni par le serveur : le chemin affiché décrit l’entrée, pas une destination d’extraction locale.",
+    "body16": "Le traitement des répertoires ZIP et ISO s’arrête à 20 000 entrées et 16 Mio de données chacun. Les noms décodés partagent un budget de 2 Mio. Le parcours ISO autorise au plus 400 lectures de répertoire. **Affichage des X premières entrées sur Y** signale un arbre incomplet. **Archive trop volumineuse à afficher** impose de télécharger l’original et d’utiliser un outil local de confiance.",
+    "body18": "## Résultat attendu",
+    "body20": "Les lignes dépliées identifient l’entrée voulue dans toute sa hiérarchie nettoyée. Déplier, filtrer et sélectionner les nœuds ne crée aucun fichier extrait et ne modifie pas l’objet source.",
+    "body22": "## Guides associés",
+    "body24": "- [Examiner une archive avant d’extraire des fichiers](/files/archive-preview)\n- [Vérifier les chemins imbriqués d’une archive](/files/archive-review-nested-paths)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Member means archive entry, not workspace member."
+    },
+    "alt7": {
+      "term": "Member means archive entry, not workspace member."
+    },
+    "body0": {
+      "term": "Member paths are archive-entry paths, not workspace members."
+    },
+    "body2": {
+      "term": "Member means archive entry, not workspace member."
+    },
+    "body6": {
+      "term": "Member bodies are archive-entry contents, not workspace members."
+    },
+    "body10": {
+      "term": "Availability marker is an indicator, not a map marker; matches are filter results, not editor occurrences."
+    },
+    "body20": {
+      "term": "Member means archive entry, not workspace member."
+    }
+  }
+}

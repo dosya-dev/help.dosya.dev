@@ -1,0 +1,54 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Executar uma verificação de duplicatas exatas",
+    "summary": "Entenda quando a verificação de duplicatas exatas do dosya pode funcionar, a limitação ao armazenamento D1, o teto de 256 MiB, o progresso, a visibilidade e o sentido de resultados vazios.",
+    "verification": "Revisado no código-fonte em 2026-10-14 em {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007} e {keep00008}. Verificados ativação, limitação do scanner ao D1 para data_home=do, execução automática a cada dois minutos, consultas da página a cada 15 segundos, limites de 100 candidatos e 384 MiB por execução, teto de 256 MiB por arquivo, três tentativas, alcance de acesso e visibilidade, limite de grupos e rótulos exatos de erro e estado vazio. Apenas código e testes locais. O agendamento em produção e a leitura de objetos não foram exercitados.",
+    "keyword0": "executar verificação de duplicatas",
+    "keyword1": "limpeza de arquivos duplicados",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "armazenamento na nuvem",
+    "alt7": "Mapa em quatro etapas da verificação de duplicatas: ativação por espaço de trabalho, cálculo de hash agendado, contador e grupos de conteúdo exato no dosya.",
+    "alt8": "Página Duplicates do dosya com grupos de cópias exatas, marcadores newest, locais de pastas, tamanhos por grupo e totais de bytes recuperáveis.",
+    "body0": "O dosya encontra duplicatas exatas em uma rotina em segundo plano. Abrir {keep00035} não inicia uma verificação sob demanda. A página web atual não tem botão **Run scan**. A opção precisa ser ativada pela API de configurações do espaço de trabalho por uma sessão cuja função tenha {keep00036} e {keep00037}, ou por um operador. Os clientes disponíveis não exibem essa opção.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Após ativar a verificação de duplicatas, o dosya enfileira arquivos elegíveis, calcula o hash de candidatos de conteúdo exato em lotes agendados e atualiza Duplicatas enquanto há trabalho pendente. {keep00020}Abrir captura de tela em tamanho real{keep00021}.{keep00022}{keep00023}",
+    "body4": "## Passos",
+    "body6": "1. Confirme com o administrador que a verificação de duplicatas está ativada e abra {keep00038} no espaço de trabalho desejado. Sua função precisa de {keep00039}. Caso contrário, a API retorna {keep00009}. A página atual não exibe a resposta {keep00010} e pode mostrar {keep00040} com a verificação desativada. Uma tela vazia, sozinha, não confirma a ativação.\n2. Peça a um operador ou ao suporte que confirme onde o conteúdo do espaço de trabalho fica armazenado. O scanner agendado ainda lê registros de arquivo diretamente do D1. Quando {keep00011} é {keep00012}, ativar a opção reativa a fila no objeto, mas o scanner exclusivo do D1 não a consome. O cálculo automático de hash ainda não está disponível para esses arquivos.\n3. Procure o indicador de progresso, como **24 arquivos ainda em verificação**. Enquanto a contagem pendente informada for maior que zero, a página web busca resultados novos a cada 15 segundos. Você pode sair da página: o scanner segue sua agenda de forma independente quando o espaço de trabalho usa armazenamento D1.\n4. Com o agendamento funcionando, aguarde o processamento da fila. O cron de produção está configurado para cada dois minutos e pede no máximo 100 candidatos por execução. Cada execução lê até 384 MiB de conteúdo elegível. Muitos itens pendentes podem exigir vários ciclos.\n5. Confira os grupos conforme aparecem. O dosya primeiro compara tamanhos e só lê todos os bytes de um arquivo se houver outro do mesmo tamanho. Hashes de conteúdo iguais formam um grupo exato. Nomes, extensões e pastas podem diferir.\n6. Use o controle de pasta de cada linha para examinar o local do arquivo. Os arquivos são ordenados pela criação, do mais recente ao mais antigo, e a primeira cópia tem o rótulo {keep00041}.\n7. Leia o total da página antes da limpeza. A resposta contém no máximo os 100 grupos com maior total recuperável. Se houver mais, a página informa **Exibindo os 100 maiores grupos de um total de _N_. Ao limpar esses grupos, os demais aparecem na lista.** Os totais do cabeçalho ainda abrangem todos os grupos.",
+    "body8": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Cada resultado agrupa arquivos iguais byte a byte e mantém o local da pasta e a ordem de criação visíveis para você escolher com cuidado a cópia que ficará. {keep00029}Abrir captura de tela em tamanho real{keep00030}.{keep00031}{keep00032}",
+    "body10": "Arquivos maiores que 268.435.456 bytes (256 MiB) são marcados como grandes demais e não têm hash calculado por esta versão do scanner. Em caso de erro, o cálculo de hash é tentado no máximo três vezes. Assim, {keep00042} significa que não há grupos exatos conhecidos entre os arquivos elegíveis e visíveis. Não prova que arquivos grandes demais ou com erros repetidos sejam diferentes.",
+    "body12": "Em um espaço de trabalho {keep00013}, um contador pendente que não cai é compatível com a limitação conhecida do scanner. Hashes existentes ainda podem gerar grupos, mas esperar mais ciclos do cron não calcula o hash dos registros na fila do objeto. Contate o suporte enquanto o produto não tiver um scanner que use o repositório adequado.",
+    "body14": "O resultado também respeita os limites de quem visualiza. Um membro restrito a uma pasta só vê essa subárvore. Arquivos ocultos para ele são removidos antes do agrupamento. Uma cópia oculta não aparece nem deixa um grupo enganoso de um arquivo só. Membros com **Hide files** veem conteúdo oculto conforme a regra de visibilidade privilegiada do produto.",
+    "body16": "Se o carregamento der erro, a página mostra {keep00043} com {keep00044}. {keep00045} indica que ainda há trabalho elegível. Quando o valor pendente chega a zero, o estado vazio final informa {keep00046} e {keep00047}",
+    "body18": "## Resultado esperado",
+    "body20": "Em um espaço de trabalho com D1 e verificação ativada, arquivos elegíveis são processados automaticamente, o contador pendente cai em execuções agendadas sucessivas e grupos de conteúdo exato ficam disponíveis sem alterar o conteúdo dos arquivos. Um espaço de trabalho {keep00014} não chega a esse resultado pelo scanner atual. O cálculo de hash só faz leitura. A exclusão só acontece se você escolher cópias separadamente e confirmar movê-las à lixeira.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Conferir duplicatas exatas]({keep00033})\n- [Restaurar arquivos excluídos]({keep00034})\n"
+  },
+  "terms": [
+    {
+      "en": "hashing",
+      "pt-BR": "cálculo de hash",
+      "pos": "noun m",
+      "where": "duplicate-file scanner reading stored bytes to produce a cryptographic fingerprint; hash itself remains the approved established noun",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Scope here refers to access and visibility reach, not API/OAuth action scope. Alcance de acesso e visibilidade preserves that meaning."
+    },
+    "body6": {
+      "term": "Move up belongs to the complete canonical display-cap label duplicates.description.showingTheGroupscountLargestGroupsOfDatatotalGroupsCleanTheseUpAnd, copied exactly after count substitution. Its BR text says aparecem na lista, not a file move command."
+    },
+    "body10": {
+      "decimal": "268.435.456 is the exact integer byte ceiling 268,435,456 with Brazilian thousands separators, not a decimal. The 256 MiB value is unchanged."
+    },
+    "body20": {
+      "term": "Reach means achieving the stated scan result, not accessible-folder reach. Não chega a esse resultado preserves this ordinary verb sense."
+    },
+    "summary": {
+      "term": "duplicados denotes duplicate files already established by the page, rather than repeating arquivo; full file scan scope remains unchanged."
+    }
+  }
+}

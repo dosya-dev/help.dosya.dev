@@ -1,0 +1,83 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Définir la taille maximale d’importation d’un espace de travail",
+    "summary": "Fixez la taille maximale d’un fichier importé, comprenez l’application en Gio selon les méthodes d’importation et testez la limite sans risquer les données de production.",
+    "verification": "Vérifié localement le 14/10/2026 : {keep00000}, {keep00001}, upload-limits.ts, lib/upload/extension-policy.ts, init-gates.ts, measured-quota.ts et leurs tests de limites. Aucun réglage ni importation tenté en production.",
+    "keyword0": "politique de taille d’importation d’espace de travail",
+    "keyword1": "application des politiques d’espace de travail",
+    "keyword2": "taille maximale d’un fichier à importer",
+    "keyword3": "stockage cloud en équipe",
+    "alt7": "Politique de taille d’importation : saisie d’un maximum entier en Go pour l’espace de travail, puis tests de fichiers en dessous et au-dessus.",
+    "alt8": "Paramètres Plafonds : ligne Taille maximale d’un fichier à importer et commande Enregistrer propre au champ.",
+    "body0": "{keep00025} est le plafond d’un fichier pour tout l’espace de travail. Il s’applique indépendamment du stockage du compte, du plafond total de l’espace, du stockage par membre, des importations simultanées et des limites d’un identifiant API.",
+    "body2": "La valeur affichée en GB (Go) est appliquée en octets binaires : un GB saisi vaut 1 073 741 824 octets. Cette règle accepte un fichier exactement au plafond et refuse un octet de plus.",
+    "body4": "{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}Enregistrez {keep00026}, puis vérifiez la limite avec des fichiers jetables dont vous connaissez la taille exacte en octets. {keep00010}Voir la capture en taille réelle{keep00011}.{keep00012}{keep00013}",
+    "body6": "## Droits et règles de valeur",
+    "body8": "Les rôles intégrés Propriétaire et Admin peuvent modifier ce champ. Un rôle personnalisé exige {keep00027} et {keep00028}. Les membres sans droit de modification peuvent néanmoins lire la limite d’importation applicable avant d’envoyer des fichiers.",
+    "body10": "Pour une politique pratique, utilisez un entier d’au moins 1 Go. L’API arrondit les paramètres de stockage en Go entiers, accepte un champ vide pour lever ce plafond et refuse une valeur dépassant le stockage effectif auquel le propriétaire a droit. Les valeurs négatives ou non numériques sont rejetées. Saisir {keep00002} crée une limite de zéro octet et bloque tout fichier non vide. Videz plutôt le champ pour ne pas fixer de plafond par fichier dans l’espace de travail.",
+    "body12": "Le serveur contrôle la taille déclarée avant d’ouvrir une importation reprenable, puis les octets réellement reçus à la fin. Sous-déclarer un fichier ne contourne pas la règle. Ce contrôle commun couvre les sessions d’importation ordinaires et les réceptions dont les octets sont mesurés, dont les lots, la synchronisation et l’importation distante. Un client ou protocole peut imposer une limite moindre.",
+    "body14": "## Étapes",
+    "body16": "1. Passez dans l’espace de travail concerné, puis ouvrez {keep00029}.\n2. Repérez {keep00030}. Vérifiez le suffixe **GB** (Go) et que vous ne modifiez ni {keep00031} ni {keep00032}.\n3. Saisissez la valeur approuvée en Go entiers. Ne dépassez pas la capacité du forfait affichée pour le droit de stockage effectif du propriétaire.\n4. Sélectionnez l’icône Enregistrer près de la ligne. La confirmation indique {keep00033} et {keep00034}\n5. Actualisez {keep00035} et vérifiez que le nombre est conservé.\n6. Importez un fichier jetable nettement sous la limite. Vérifiez la fin de l’importation et sa taille exacte en octets.\n7. Essayez un second fichier jetable plus grand que {keep00003}. Le serveur doit le refuser avec le message de limite de taille de l’espace, sans publier de fichier terminé.\n8. Supprimez le fichier de test accepté et videz la corbeille pour libérer ses octets du stockage comptabilisé si nécessaire.",
+    "body18": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}Le maximum par fichier a son propre droit et sa commande Enregistrer. Le modifier n’augmente ni la capacité du compte ni le total de l’espace de travail. {keep00019}Voir la capture en taille réelle{keep00020}.{keep00021}{keep00022}",
+    "body20": "## Ce que reçoivent les utilisateurs et les clients",
+    "body22": "- Les réponses préalables exposent {keep00004} aux membres authentifiés de l’espace de travail pour avertir avant l’envoi.\n- Un fichier dépassant la limite est refusé avec le message **Le fichier dépasse la taille maximale de … Go pour cet espace de travail.**\n- Une limite d’octets plus stricte liée à un identifiant peut d’abord entraîner son propre refus HTTP 413. Les deux règles doivent être respectées.\n- Le corps multipart doit aussi correspondre à la taille déclarée à l’initialisation. S’il est trop grand, le serveur peut renvoyer **Upload body is larger than the file_size declared at init**.\n- La route dédiée aux petits lots a un plafond de transport indépendant de 5 Mio par fichier et peut indiquer **File too large for batch**, même si le réglage de l’espace est supérieur.",
+    "body24": "Baisser cette valeur ne redimensionne ni ne supprime les fichiers existants et versions terminées. La nouvelle limite régit les ajouts d’octets suivants, dont une nouvelle version importée sous un nom de fichier existant.",
+    "body26": "## Dépannage",
+    "body28": "{keep00036} Demandez à un propriétaire d’accorder ce droit précis et l’accès à la page Paramètres, ou faites enregistrer la règle par un administrateur autorisé.",
+    "body30": "**max_file_size_gb must be a positive number or empty.** Retirez texte et valeurs négatives. Saisissez un entier en Go ou laissez vide pour ne fixer aucun maximum par fichier propre à l’espace de travail.",
+    "body32": "**max file size gb cannot exceed your plan's … GB storage limit. Upgrade your plan for more.** Réduisez la valeur au plafond du forfait indiqué en Go. Aucun fichier ne peut dépasser tout le droit de stockage effectif.",
+    "body34": "**Un fichier apparemment sous la limite est refusé.** Vérifiez ses octets réels, pas la taille arrondie du système, puis les limites de l’identifiant, du forfait, du stockage total de l’espace, du membre, des extensions et de la route par lots.",
+    "body36": "**La confirmation d’enregistrement n’apparaît pas.** L’interface indique **Couldn't save** et conserve la valeur serveur précédente. Rechargez Paramètres avant de vous fier au nombre modifié.",
+    "body38": "## Résultat attendu",
+    "body40": "Le maximum enregistré en Go entiers persiste après actualisation. Un fichier de test sous le plafond d’octets ou exactement à celui-ci peut passer cette règle. Un fichier trop gros est refusé avant de devenir un élément terminé de l’espace de travail. Aucun fichier existant n’est supprimé par le changement de paramètres.",
+    "body42": "## Guides connexes",
+    "body44": "- [Définir les politiques d’espace de travail]({keep00023})\n- [Choisir les rôles]({keep00024})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body2": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o).",
+      "free": "GB est conservé pour décrire le suffixe d’interface source, avec son équivalent français Go. Un GB saisi reste explicitement égal à 1 073 741 824 octets."
+    },
+    "body4": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o)."
+    },
+    "body10": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o)."
+    },
+    "body12": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o)."
+    },
+    "body16": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o).",
+      "free": "Le suffixe d’interface source GB reste cité exactement ; Go explicite l’unité française en prose."
+    },
+    "body22": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o). Match exprime la correspondance entre taille reçue et déclarée, pas une occurrence de recherche. Upload ne figure que dans l’erreur anglaise exacte absente du catalogue.",
+      "free": "Erreur de plafond issue de common.error.fileExceedsTheLimitGBSizeLimitForThis, avec ellipse à la place du paramètre et Go selon le catalogue. Les deux autres erreurs sont absentes du catalogue et conservées exactement."
+    },
+    "body24": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o)."
+    },
+    "body34": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o)."
+    },
+    "body40": {
+      "term": "Byte désigne ici une quantité en octets en prose, sans exiger le symbole de libellé octet (o)."
+    },
+    "body30": {
+      "free": "Message exact absent du catalogue, conservé en anglais."
+    },
+    "body32": {
+      "free": "Message exact absent du catalogue, conservé en anglais.",
+      "term": "Upgrade ne figure que dans l’erreur anglaise exacte absente du catalogue."
+    },
+    "body36": {
+      "free": "Message exact absent du catalogue, conservé en anglais."
+    },
+    "body28": {
+      "free": "Erreur de permission protégée, absente du catalogue et conservée exactement."
+    }
+  }
+}

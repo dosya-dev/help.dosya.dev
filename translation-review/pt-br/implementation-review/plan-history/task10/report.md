@@ -1,0 +1,5 @@
+# Task10 completion report
+
+Narrow boolean-select occurrence annotation renders the actual hide-dialog users/roles validation, instead of borrowing unrelated standalone labels. Same supplied argument and exact boolean value required; only complete prefix+true/other-select+suffix with canonical structural spaces accepted. Both alternatives in both languages must be nonempty trimmed plain text; apostrophe quoting, extra/nested ICU, extra/reordered/duplicate selectors, controls/Cf, markup/code/path and nonexact occurrence source rejected. Existing actual-file/catalog/provenance, duplicate/conflict, atomic output and UTF16budget gates remain.
+
+Genuine realCLI RED2unsupportedmodefailures (red.log), focusedGREEN2/2, complete invalidshape/value/provenance/atomicbudgetmatrix3/3 in matrix.log. Fresh pt_br_task10_review clean. FullHelp328/32822files77.87sec exit0 in full-help.log, onlyNodeSQLiteExperimentalWarning. nodecheck/diffcheck0. No source/catalog/content protections modified, no production request/nativeapproval/publication.

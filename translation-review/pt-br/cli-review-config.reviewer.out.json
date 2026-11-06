@@ -1,0 +1,62 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Revise a configuração da CLI do dosya",
+    "summary": "Localize a configuração ativa, confira o endpoint de API e o espaço de trabalho sem expor a chave salva e identifique prioridades do ambiente ou das opções antes do comando.",
+    "verification": "Fontes revisadas em 2026-10-14. Chaves de configuração compatíveis, ocultação, local do arquivo, prioridade da base da API, prioridade do espaço de trabalho, ajustes de sincronização e avisos de permissão verificados em apps/cli/src/commands/config-cmd.ts, apps/cli/src/config.ts, apps/cli/src/resolver.ts, apps/cli/src/commands/auth.ts, apps/cli/tests/integration/config.test.ts, apps/cli/tests/unit/resolver.test.ts e apps/cli/README.md. Só evidências locais do repositório. Nenhuma requisição em produção.",
+    "keyword0": "comando dosya config get",
+    "keyword1": "caminho de configuração da CLI do dosya",
+    "keyword2": "variável DOSYA_API_BASE",
+    "keyword3": "espaço de trabalho padrão default_workspace",
+    "keyword4": "configuração da CLI",
+    "alt8": "Revisão da configuração da CLI do dosya com caminho, valores ocultos, opções do ambiente que têm prioridade e verificação de identidade sem alterações.",
+    "alt9": "Página de visão geral da CLI do dosya para confirmar a instalação de produção e a documentação de comandos após revisar a configuração local.",
+    "body0": "Revise a configuração da CLI antes de investigar conta, espaço de trabalho ou servidor inesperados. Os comandos seguros ocultam a chave de API salva e mostram a base da API, o espaço de trabalho padrão e as opções de sincronização que afetam operações futuras.",
+    "body2": "## Etapas",
+    "body6": "`config path` mostra `~/.dosya/config.json`, salvo se `XDG_CONFIG_HOME` redirecionar para `$XDG_CONFIG_HOME/dosya/config.json`. `config get` mostra estes valores compatíveis:",
+    "body8": "- `api_base`: servidor das requisições REST.\n- `default_workspace`: espaço de trabalho herdado por comandos sem contexto explícito.\n- `sync_delta`: `true` ativa envios de diferenças em blocos, por escolha, para alterações de sincronização elegíveis.\n- `sync_parallel`: transferências simultâneas de sincronização, com padrão de 8 e máximo de 16.",
+    "body10": "As formas sem argumento e em JSON nunca mostram o token. Retornam `api_key: \"<redacted>\"` quando existe uma chave salva. Um nome desconhecido falha com `Unknown config key: NAME. Available keys: api_base, default_workspace, sync_delta, sync_parallel`.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\" alt=\"Revisão da configuração da CLI do dosya com caminho, valores ocultos, opções do ambiente que têm prioridade e verificação de identidade sem alterações.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Confira valores compatíveis pelos comandos da CLI. Considere as opções do ambiente e da linha de comando que têm prioridade antes de testar o contexto em uso. <a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body14": "## Determine o endpoint e a credencial em uso",
+    "body16": "A base padrão da API é `https://api.dosya.dev`. A prioridade do endpoint em uso é:",
+    "body18": "1. `DOSYA_API_BASE` no ambiente do processo.\n2. O valor `api_base` salvo.\n3. O padrão de produção incorporado.",
+    "body20": "A prioridade das credenciais é diferente:",
+    "body22": "1. `--key` ou `-k` no comando.\n2. `DOSYA_API_KEY` no ambiente.\n3. `api_key` no arquivo de configuração.",
+    "body24": "Confira se as variáveis do shell têm prioridade sobre os valores salvos, sem mostrar o conteúdo:",
+    "body28": "`dosya whoami` testa a credencial em uso. Mostra a identidade da conta alcançada pela chave e pelo endpoint que prevalecem. Um login salvo bem-sucedido não prova que outro shell, sem o mesmo diretório pessoal ou `XDG_CONFIG_HOME`, lerá esse arquivo.",
+    "body30": "## Revise como o espaço de trabalho é escolhido",
+    "body34": "Em referências normais de caminho, `ws_ID:path` tem prioridade sobre `--workspace`, que tem prioridade sobre `default_workspace`. O padrão afeta só comandos futuros da CLI, sem mudar o espaço de trabalho ativo no navegador. Se a lista for desconhecida, compare `workspace_id` em `dosya ls --json` com o ID retornado por `dosya workspace list`.",
+    "body36": "## Mude só valores compatíveis",
+    "body40": "`config set` exige uma configuração existente. Caso contrário, retorna `Not authenticated. Run: dosya auth login`. Os valores são gravados como strings. Execute `config get KEY` e um comando que não altere dados após mudar o contexto. Use `--workspace` explícito em scripts de implantação se o destino deve ficar fixo mesmo com mudança do padrão da máquina.",
+    "body42": "Não edite `api_key` manualmente por `config set`. A chave está excluída das opções permitidas de propósito. Use `dosya auth login` para autenticação salva ou `DOSYA_API_KEY` para segredo injetado.",
+    "body44": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Página de visão geral da CLI do dosya para confirmar a instalação de produção e a documentação de comandos após revisar a configuração local.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Compare a CLI instalada com a visão geral atual da CLI se a configuração local parecer usar um endpoint ou comando obsoleto. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body46": "## Proteja o arquivo de configuração",
+    "body48": "O arquivo contém a chave de API salva em texto em claro. Em sistemas Unix, o login o cria com modo `0600` num diretório `0700`. Se um backup, cópia ou arquivo compactado ampliar as permissões, a CLI avisa com o caminho e a correção `chmod 600` recomendada. O Windows não usa essa verificação de modo.",
+    "body50": "Não anexe o arquivo bruto a um chamado de suporte. Prefira `dosya config get --json`, `dosya whoami --json`, linha de comando sem a chave, código de saída e erro sem dados sensíveis. Registros de depuração nunca devem conter `DOSYA_API_KEY` nem o valor literal de `--key`.",
+    "body52": "## Resolva divergências",
+    "body54": "**`config get` informa que não há configuração.** Confira o diretório pessoal atual e `XDG_CONFIG_HOME`. Execute `dosya auth login` para esse ambiente.",
+    "body56": "**`api_base` mostra produção, mas as requisições chegam a outro servidor.** Confira `DOSYA_API_BASE`, que tem prioridade sobre o arquivo.",
+    "body58": "**`whoami` mostra outra conta.** Remova a chave passada na linha de comando ou confira qual `DOSYA_API_KEY` o processo herdou.",
+    "body60": "**A conta certa lista o espaço de trabalho errado.** Confira o prefixo de caminho `ws_ID:` e `--workspace` antes de mudar o padrão salvo.",
+    "body62": "**Mudar `api_base` impede autenticar.** Chaves de API pertencem ao serviço emissor. Restaure `https://api.dosya.dev`, salvo se um ambiente confiável do dosya forneceu explicitamente outro endpoint.",
+    "body64": "## Resultado esperado",
+    "body66": "O caminho da configuração é conhecido e a chave continua oculta. `dosya whoami` e uma listagem só de leitura confirmam endpoint, conta e espaço de trabalho em uso. As opções do ambiente e da linha de comando que prevalecem são deliberadas ou removidas antes dos comandos de produção.",
+    "body68": "## Guias relacionados",
+    "body70": "- [Autentique sem expor um token](/developers/cli-authenticate)\n- [Escolha e verifique um espaço de trabalho](/developers/cli-workspace)\n- [Envie e baixe com a CLI](/developers/cli-transfer)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "term": "Redact applies narrowly to the stored key (ocultam a chave), retaining all nonsecret configuration fields; not an instruction to suppress every field."
+    },
+    "body50": {
+      "term": "Support request is a chamado de suporte, not a protocol requisição."
+    },
+    "body56": {
+      "term": "Reach is requisições chegam a outro servidor, not a credential alcance noun."
+    },
+    "body48": {
+      "term": "Plain text is unencrypted credential storage: scoped plaintext (cryptographic)→texto em claro, distinct unformatted text-file viewer texto simples."
+    }
+  }
+}

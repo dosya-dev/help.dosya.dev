@@ -1,0 +1,176 @@
+[
+  {
+    "key": "title",
+    "context": "Titre du guide, en texte brut sans mise en forme.",
+    "max": 80,
+    "text": "Premiers pas avec l’API REST de stockage cloud"
+  },
+  {
+    "key": "summary",
+    "context": "Résumé du guide, en texte brut sans mise en forme.",
+    "max": 197,
+    "text": "Créez une clé REST en lecture seule, listez espaces de travail et fichiers avec curl, puis diagnostiquez authentification, accès et reprises sans modifier les données stockées."
+  },
+  {
+    "key": "verification",
+    "context": "Note interne de vérification. Conservez exactement les chemins, les noms des tests et les dates.",
+    "max": 1094,
+    "text": "Sources vérifiées le 14/10/2026. Éléments examinés : src/pages/developer/api.astro ; apps/api/src/middleware.ts ; apps/api/src/lib/api-key-auth.ts ; apps/api/src/lib/api-key-auth.unit.test.ts ; apps/api/src/lib/api-key-limits.ts ; apps/api/src/pages/api/me/api-keys/index.ts ; apps/api/src/lib/auth-guards.ts ; apps/api/src/lib/access/rest-scope.ts ; apps/api/src/lib/access/conditions.ts ; apps/api/src/pages/api/workspaces/index.ts ; apps/api/src/pages/api/files/index.ts ; apps/api/src/lib/paging.ts ; apps/web/src/components/api-keys/create-key-dialog.tsx ; apps/api/src/pages/api/files/[id]/download-url.ts ; apps/api/src/lib/listing/folder-listing-core.ts ; apps/api/src/lib/access/rest-scope.unit.test.ts ; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts. Contrats et tests du dépôt vérifiés localement. Aucune requête ni aucun identifiant de production utilisés."
+  },
+  {
+    "key": "keyword0",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "API REST"
+  },
+  {
+    "key": "keyword1",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "premiers pas API"
+  },
+  {
+    "key": "keyword2",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "jeton au porteur"
+  },
+  {
+    "key": "keyword3",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "intégration API"
+  },
+  {
+    "key": "keyword4",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "requête HTTP"
+  },
+  {
+    "key": "keyword5",
+    "context": "Mot-clé de recherche du guide, sans mise en forme.",
+    "max": 80,
+    "text": "stockage cloud"
+  },
+  {
+    "key": "alt9",
+    "context": "Texte alternatif de la capture d’écran. Décrivez l’écran anglais en français sans laisser entendre que ses commandes sont traduites.",
+    "max": 244,
+    "text": "Processus « Connecter une petite intégration à l’API REST » : stockez le secret dans une variable d’environnement ou un gestionnaire de secrets. Testez une opération connue comme interdite, puis révoquez la clé jetable."
+  },
+  {
+    "key": "body0",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 333,
+    "text": "Utilisez l’API REST de stockage cloud à `https://api.dosya.dev/api` pour lister vos espaces de travail, choisir une destination et lire ses fichiers. Ce guide envoie des requêtes de lecture authentifiées sans modifier les fichiers stockés. L’API utilise `/api` : n’ajoutez ni `/v1` ni `/v2`."
+  },
+  {
+    "key": "body2",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Créez l’identifiant de test"
+  },
+  {
+    "key": "body4",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Créer une clé API**\",\"**À quoi sert-elle ?**\",\"**Que peut-elle faire ?**\",\"**Restrictions et expiration**\",\"**Protocoles**\",\"**Uniquement les protocoles choisis**\",\"**API REST**\",\"**Espace**\",\"**Dossier**\",\"**Expire dans 30 jours**\",\"**Générer la clé**\",\"**Terminer**\"]",
+    "max": 895,
+    "text": "1. Connectez-vous sur [Profil → Clés API](https://app.dosya.dev/profile/api) et choisissez **Créer une clé API**.\n2. Saisissez un nom reconnaissable dans **À quoi sert-elle ?** et choisissez **Read only** sous **Que peut-elle faire ?**\n3. Dépliez **Restrictions et expiration**. Sous **Protocoles**, choisissez **Uniquement les protocoles choisis** et cochez **API REST**. Sélectionnez l’**Espace** voulu si l’intégration doit se limiter à un espace de travail. Laissez **Dossier** vide : les clés ordinaires avec ancrage de dossier sont refusées via REST.\n4. Choisissez **Expire dans 30 jours**, vérifiez le résumé, puis sélectionnez **Générer la clé**. Copiez le jeton `dos_` complet dans la boîte **La clé … est prête** avant de choisir **Terminer**. La liste des clés ne pourra plus le révéler."
+  },
+  {
+    "key": "body6",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 327,
+    "text": "Un compte gratuit accepte trois clés API, et les autres forfaits au plus 20 pour tout le compte. Les clés expirées comptent aussi. Les droits d’une clé restreignent l’accès de votre compte, sans vous accorder d’appartenance à un espace de travail ni de droit de rôle manquant."
+  },
+  {
+    "key": "body8",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Les textes alternatifs des images sont revus dans leurs entrées dédiées : [\"alt9\"]. Recopiez ici le balisage des images et leurs attributs alt à l’identique, même si une entrée dédiée est réécrite. Révisez le texte et les légendes qui entourent les images.",
+    "max": 1722,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" alt=\"Processus « Connecter une petite intégration à l’API REST » : stockez le secret dans une variable d’environnement ou un gestionnaire de secrets. Testez une opération connue comme interdite, puis révoquez la clé jetable.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Processus « Connecter une petite intégration à l’API REST » : stockez le secret dans une variable d’environnement ou un gestionnaire de secrets. Testez une opération connue comme interdite, puis révoquez la clé jetable. <a class=\"workflow-map-full\" href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body10",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Étapes : envoyez la première requête"
+  },
+  {
+    "key": "body12",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 770,
+    "text": "Les exemples exigent un shell, curl et Python 3. Définissez `DOSYA_API_KEY` via un gestionnaire de secrets ou une invite interactive. Ne remplacez jamais la variable par un vrai jeton dans une commande enregistrée. Voici une option interactive pour Bash :\n\n```bash\nread -r -s -p 'API key: ' DOSYA_API_KEY\nprintf '\\n'\nexport DOSYA_API_KEY\ncurl --fail-with-body --silent --show-error \\\n  'https://api.dosya.dev/api/workspaces' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  -o workspaces.json\npython3 -c 'import json; d=json.load(open(\"workspaces.json\")); print([(w[\"id\"],w[\"name\"]) for w in d[\"workspaces\"]])'\n```"
+  },
+  {
+    "key": "body14",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 407,
+    "text": "Une requête réussie renvoie HTTP **200**, avec `ok: true` et un tableau `workspaces`. Utilisez un ID d’espace de travail renvoyé, pas son nom d’affichage. Une clé limitée à un espace de travail ne voit que celui-ci. Un tableau vide ne prouve pas que le compte n’a aucun espace de travail : vérifiez le périmètre de la clé et votre appartenance actuelle."
+  },
+  {
+    "key": "body16",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 540,
+    "text": "Listez les fichiers du dossier racine d’un espace de travail :\n\n```bash\nDOSYA_WORKSPACE_ID='REPLACE_WITH_RETURNED_WORKSPACE_ID'\ncurl --fail-with-body --silent --show-error --get \\\n  'https://api.dosya.dev/api/files' \\\n  -H \"Authorization: Bearer $DOSYA_API_KEY\" \\\n  --data-urlencode \"workspace_id=$DOSYA_WORKSPACE_ID\" \\\n  --data-urlencode 'page=1' --data-urlencode 'per_page=100' \\\n  -o files.json\npython3 -m json.tool files.json\n```"
+  },
+  {
+    "key": "body18",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 413,
+    "text": "La liste contient 100 éléments par page par défaut et accepte `per_page` de 10 à 500. Fournissez `folder_id` pour un sous-dossier connu. Les ID de fichiers renvoyés servent aux routes de métadonnées et de téléchargement. Votre rôle dans l’espace de travail doit autoriser l’accès à la page des fichiers. Les contenus masqués et restrictions de dossiers peuvent limiter la liste."
+  },
+  {
+    "key": "body20",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Vérifiez les erreurs avant d’ajouter l’écriture"
+  },
+  {
+    "key": "body22",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 1390,
+    "text": "| Réponse | Action |\n| --- | --- |\n| **401**, `Invalid or expired API key` | Utilisez le jeton complet, vérifiez expiration et révocation, et gardez l’en-tête exact `Authorization: Bearer …`. |\n| **403**, `This API key is not permitted to use the api surface` | Incluez API REST dans les protocoles de l’identifiant. |\n| **403**, `This API key is anchored at a folder and can only be used over WebDAV or the S3 gateway` | Générez une clé REST limitée à un espace de travail, sans ancrage de dossier. |\n| **403**, `This API key is restricted to specific source addresses` | Envoyez depuis une adresse autorisée, sans falsifier les en-têtes de transfert. |\n| **403**, `This API key is being used outside its allowed hours` | Vérifiez le fuseau horaire, les jours et la plage hebdomadaire choisis. |\n| **429** avec `Retry-After` | Attendez le nombre de secondes indiqué. Ralentissez les requêtes simultanées plutôt que de réessayer en boucle. |\n| **503**, `Service temporarily unavailable` | Gardez l’identifiant et réessayez après les cinq secondes indiquées. Cette erreur de recherche d’authentification ne justifie pas de remplacer la clé. |"
+  },
+  {
+    "key": "body24",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 448,
+    "text": "Après l’authentification, les protocoles, l’adresse et l’horaire, l’ancrage de dossier, les droits et la restriction d’espace de travail sont vérifiés avant de débiter le compteur de requêtes. Une clé **Read only** peut lister et télécharger. Toute écriture est refusée par un message indiquant les droits, la méthode et le chemin. Ne testez pas cette limite sur des données précieuses avec une clé à accès total."
+  },
+  {
+    "key": "body26",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 470,
+    "text": "Le statut HTTP et le champ JSON `error` identifient l’erreur. Beaucoup de réponses JSON ont `ok`, mais la route d’URL de téléchargement renvoie `url`, `size`, `name` et `region` sans champ `ok`. Validez la réponse propre à la route, sans supposer un format universel. Conservez le statut, l’erreur et tout identifiant de requête fourni, en masquant l’en-tête d’autorisation."
+  },
+  {
+    "key": "body28",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Résultat attendu et nettoyage du test"
+  },
+  {
+    "key": "body30",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 292,
+    "text": "Comparez les ID d’espaces de travail et noms de fichiers à ceux affichés dans l’application connectée. La consultation de la liste n’importe ni ne supprime de fichier, ne crée aucun lien de partage et n’envoie aucun fichier à un destinataire. Ne conservez que les métadonnées autorisées."
+  },
+  {
+    "key": "body32",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences. Passages immuables à recopier à l’identique, même si leur formulation paraît maladroite (libellés exacts de l’interface) : [\"**Profil → Clés API**\",\"**Révoquer**\"]",
+    "max": 632,
+    "text": "À la fin du test, revenez à **Profil → Clés API**, dépliez la clé de test, choisissez **Révoquer**, puis confirmez avec **Révoquer**. La révocation est irréversible : les intégrations utilisant cet identifiant ne peuvent plus s’authentifier. Créer, lister et supprimer les clés par ID exige une session connectée : un jeton au porteur ne peut créer ni administrer d’autres clés. En production, séparez les identifiants de lecture, d’importation et de gestion. Vérifiez le résultat d’une écriture incertaine avant de renvoyer la requête."
+  },
+  {
+    "key": "body34",
+    "context": "Titre de section. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 80,
+    "text": "## Guides associés"
+  },
+  {
+    "key": "body36",
+    "context": "Paragraphe ou instructions du guide. Quand le texte donne une instruction, employez l’impératif avec vous. Préservez la forme déclarative des faits, limites et conséquences. Conservez la structure Markdown, les commandes, les liens et le code. Les libellés de l’application en gras proviennent du catalogue français et doivent rester inchangés. Ceux absents du catalogue restent en anglais. Conservez toutes les limites, conditions, autorisations et conséquences.",
+    "max": 364,
+    "text": "- [Créer et gérer les clés API](/developers/api-key)\n- [Importer les octets d’un fichier et reprendre les transferts multipart](/developers/api-upload-file)\n- [Télécharger via une URL signée temporaire](/developers/api-download-file)\n- [Enregistrer et vérifier un récepteur de webhook](/developers/webhook-create)\n"
+  }
+]

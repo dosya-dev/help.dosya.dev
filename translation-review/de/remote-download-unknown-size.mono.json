@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Einen Download per URL mit unbekannter Größe beheben",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Nutzen Sie eine Quelle mit positivem Content-Length oder Gesamtwert in Content-Range. Laden Sie lokal herunter, wenn dosya keine unbekannte Bytezahl reservieren kann.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/chunks.ts, apps/api/src/lib/remote-download/types.ts, apps/web/src/router.tsx mit der veröffentlichten Implementierung abgeglichen. Route und API bleiben unverändert. Keine Produktionsanfrage gesendet.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Download per URL unbekannte Dateigröße",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Download per URL Fehlerdetails",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Prüfen Sie nach den Weiterleitungen Status und Größen-Header der endgültigen Antwort. Bei 206 muss Content-Range eine positive Gesamtgröße statt eines Sterns melden. Bei 200 braucht es einen positiven Content-Length. Senden Sie einmal ab und prüfen Sie die echte Gesamtbytezahl der eingereihten Zeile.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Referenz zu unbekannten Dateigrößen beim Download: Übersichtsseite der dosya-Downloads per URL.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya benötigt die vollständige Bytezahl, um die Übertragungsart zu wählen und das Kontingent zu prüfen. Die Prüfung fordert `bytes=0-0` an. Bei `206` muss `Content-Range` eine numerische Gesamtgröße enthalten. Ohne Teilantwort braucht es einen numerischen `Content-Length`.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" alt=\"Prüfen Sie nach den Weiterleitungen Status und Größen-Header der endgültigen Antwort. Bei 206 muss Content-Range eine positive Gesamtgröße statt eines Sterns melden. Bei 200 braucht es einen positiven Content-Length. Senden Sie einmal ab und prüfen Sie die echte Gesamtbytezahl der eingereihten Zeile.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Prüfen Sie nach den Weiterleitungen Status und Größen-Header der endgültigen Antwort. Bei 206 muss Content-Range eine positive Gesamtgröße statt eines Sterns melden. Bei 200 braucht es einen positiven Content-Length. Senden Sie einmal ab und prüfen Sie die echte Gesamtbytezahl der eingereihten Zeile. <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-unknown-size-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Vor dem Start",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "Die Startmeldung lautet **The server didn’t report a file size, so this link can’t be fetched**. Die Prüfung scheitert, bevor ein Datensatz angelegt wird. Es gibt daher keine gescheiterte Zeile, und der Versuch verbraucht keinen täglichen Downloadplatz.",
+    "changed": true,
+    "why": "„Vor dem Anlegen des Datensatzes“ war verkürzt; die Überarbeitung formuliert den Zeitpunkt flüssiger."
+  },
+  "body8": {
+    "text": "Null, negative, fehlende, ungültige oder in JavaScript nicht sicher darstellbare Gesamtwerte werden abgelehnt. `Transfer-Encoding: chunked` allein liefert nicht die Größe, die dosya für die Reservierung braucht.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. Testen Sie den direkten HTTPS-Link ohne Ihre angemeldete Browsersitzung. Bestimmen Sie die endgültige Antwort nach allen Weiterleitungen.\n2. Prüfen Sie die Antwort auf die Teilabfrage. Akzeptieren Sie `206` nur, wenn `Content-Range` mit einer positiven Gesamtgröße wie `/1048576` endet.\n3. Bei `200` ist ein positiver dezimaler `Content-Length` erforderlich. Eine geschätzte Größe im Seitentext zählt nicht.\n4. Erzeugen Sie beim Speicherdienst einen anderen Export- oder Download-Endpunkt, der einen dieser exakten Header meldet und Dateidaten statt HTML liefert.\n5. Fügen Sie die Ersatz-URL im Downloadformular ein, wählen Sie den Zielordner und wählen Sie einmal **Datei abrufen**.\n6. Bestätigen Sie **Download gestartet**. Prüfen Sie vor dem Abruf, ob die eingereihte Zeile eine echte Gesamtgröße statt `-` zeigt.",
+    "changed": true,
+    "why": "Die Schlussanweisung war unidiomatisch; die Überarbeitung formuliert die Prüfung vor dem Abruf natürlich."
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referenz zu unbekannten Dateigrößen beim Download: Übersichtsseite der dosya-Downloads per URL.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu unbekannten Dateigrößen beim Download: Übersichtsseite der dosya-Downloads per URL. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "Die Prüfung ermittelt eine positive bekannte Größe. dosya prüft Richtlinien und Kontingent und legt den Download an. Mit Teilabrufen sind bis zu 1 TB möglich, wenn zusätzlich ein starker ETag vorliegt. Der alternative Datenstrom ist auf 10 GiB begrenzt.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "Kann die Quelle keine stabile Länge melden, laden Sie die Datei lokal herunter und anschließend normal zu dosya hoch. Die veröffentlichte API unterstützt keinen Download-Datenstrom mit unbekannter Länge.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [Fehler bei Downloads per URL beheben](/integrations/remote-download-errors)\n- [Einen Download per URL starten](/integrations/remote-download-start)\n",
+    "changed": false,
+    "why": ""
+  }
+}

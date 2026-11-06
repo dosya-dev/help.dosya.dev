@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Betikte dosya.dev CLI JSON çıktısını ayrıştırın",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "dosya.dev CLI çıkış durumunu koruyun. Kısmi hatalarda bile geçerli, komuta özgü JSON çıktısını ayrıştırın. Bağımlı işleri yalnız başarı doğrulandıktan sonra başlatın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-15 tarihinde apps/cli/src/output.ts, apps/cli/src/commands/whoami.ts, apps/cli/src/commands/ls.ts, apps/cli/src/commands/rm.ts, apps/cli/src/commands/mv.ts, apps/cli/src/commands/download.ts ve apps/cli/src/commands/sync.ts üzerinden yerel inceleme yapıldı. Üretim komutları çalıştırılmadı.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "CLI json çıktısı ayrıştırma",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "dosya.dev CLI otomasyon ayrıntıları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardım",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama API",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Çıktıyı ayırmayı, CLI çıkış sınıfını korumayı, komuta özgü JSON doğrulamasını ve toplu işlem hata kayıtlarını incelemeyi gösteren dört akış paneli.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Betikte dosya.dev CLI JSON ayrıştırma için kurulum ve komut başvurularını içeren CLI genel görünümü.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Sağlam kabuk sarmalayıcısı, `jq` çalıştırmadan önce dosya.dev işlem durumunu korur. JSON çıktısı komuta özgüdür. Toplu komutlarda herhangi bir öğe tamamlanamazsa normalde kullanılabilir başarı ve hata kayıtları verilir, ardından 1 koduyla çıkılır.",
+    "changed": true,
+    "why": "Anlatım doğal Türkçe söz dizimine uygun hâle getirildi."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" alt=\"Çıktıyı ayırmayı, CLI çıkış sınıfını korumayı, komuta özgü JSON doğrulamasını ve toplu işlem hata kayıtlarını incelemeyi gösteren dört akış paneli.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Şema, çıktıyı ayırmayı, CLI çıkış sınıfını korumayı, komuta özgü JSON doğrulamasını ve bağımlı işten önce toplu işlem hata kayıtlarını incelemeyi kapsar. <a class=\"workflow-map-full\" href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Ad veya kimlik içerebilecek çıktılar için kısıtlı izinli geçici dosyalar kullanın.\n- Komut zincirinde `set -o pipefail` kullanın veya zincir kurmayın. Ayrıştırıcı CLI durumunu gizleyemesin.\n- Komutun belgelenen yanıtı için kesin bir `jq -e` doğrulaması seçin.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Ayrı stdout ve stderr dosyaları oluşturun. Ardından komutu `--json` ile çalıştırın. Örneğin `dosya whoami --json >result.json 2>result.err`.\n2. `status=$?` değerini hemen yakalayıp sınıflandırın. `jq` durumuyla değiştirmeyin. stderr akışını bu özgün sayısal sonuçla birlikte saklayın.\n3. stdout boş değilse çıkış kodu sıfır olmasa bile `jq -e . result.json` çalıştırın. Geçerli komut çıktısını koruyun. Ayrıştırma sonuçlanmazsa dosya.dev durumunu kaybetmeden bunu ayrı bildirin.\n4. `whoami` içinden gerekli kullanıcı kimliği veya `ls` içinden beklenen öğe kümesi gibi komuta özgü seçici uygulayın. Ortak yanıt zarfı yoktur.\n5. `mv`, `rm`, özyinelemeli indirme, çöpe taşıma, yıldızlama veya senkronizasyon toplu işlemlerinde komutun `failures` kayıtlarını ve başarı sayılarını inceleyin. Kısmi işlem normalde geçerli JSON üretir ve 1 koduyla çıkar.\n6. Bağımlı işi yalnız dosya.dev durumu 0 olduğunda ve komuta özgü beklenen son durum doğrulandığında başlatın. Kurtarma için hassas bilgilerden arındırılmış kısmi sonuç kaydını saklayın. Sonra hassas geçici dosyaları kaldırın.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Betikte dosya.dev CLI JSON ayrıştırma için kurulum ve komut başvurularını içeren CLI genel görünümü.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>CLI genel görünümü, “Betikte dosya.dev CLI JSON çıktısını ayrıştırın” için gereken kurulum ve komut başvurularını sunar. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Sarmalayıcı CLI hata sınıfını korur. Sıfırdan farklı kodla biten geçerli çıktıdan yararlı sonuç kayıtları çıkarır. Bağımlı işi yalnız hem çıkış 0 olduğunda hem komuta özgü beklenen son durum doğrulandığında başlatır.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "## Sorun giderme",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "**JSON dosyası boş.** stderr akışını ve saklanan işlem durumunu okuyun. Bildirilen hatanın `jq` hatasına dönüşmesine izin vermeyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "**Toplu işlem geçerli JSON ile 1 koduyla çıkıyor.** Başarı sayılarını ve hata kayıtlarını koruyun. Tamamlanamayan her öğeyi düzeltin veya bildirin. Genel görevi başarısız durumda tutun.",
+    "changed": true,
+    "why": "Anlatım doğal Türkçe söz dizimine uygun hâle getirildi."
+  },
+  "body24": {
+    "text": "**Uyarılar ayrıştırmayı bozuyor.** Bunlar stderr üzerinde olmalıdır. Akışları birleştirmeyin. Sarmalayıcının güncel CLI dosyasını çağırdığını doğrulayın.",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "- [dosya.dev CLI kimliğini doğrulayın](/developers/cli-authenticate)\n- [CLI JSON çıktısını kullanın](/developers/cli-json-output)",
+    "changed": false,
+    "why": ""
+  }
+}

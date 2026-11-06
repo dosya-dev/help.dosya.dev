@@ -1,0 +1,90 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Depolama ve aktarım sırasında şifrelemeyi anlayın",
+    "summary": "Normal dosya.dev dosyalarında depolamada AES-256 korumasını, aktarım bağlantılarını ve ⟦LITERALC⟧ istemci tarafı şifrelemesinin ne zaman uygun olduğunu öğrenin.",
+    "verification": "Yayımlanmış Gizlilik Politikası, ⟦A⟧, ⟦B⟧, güncel ⟦LITERALC⟧ API kaynak kodu ve protokol belgeleriyle 2026-10-15 tarihinde incelendi. Bu bir mimari açıklamadır. Üretim şifreleme anahtarlarına veya müşteri verilerine erişilmedi.",
+    "keyword0": "bulut depolama şifreleme",
+    "keyword1": "depolamada AES-256 şifreleme",
+    "keyword2": "şifreli dosya depolama",
+    "keyword3": "TLS dosya yükleme",
+    "keyword4": "dosya.dev güvenlik",
+    "keyword5": "istemci tarafı şifreleme",
+    "alt9": "HTTPS veya ⟦LITERALD⟧ aktarımını, normal şifreli depolamayı ve istemci tarafı ⟦LITERALC⟧ korumasını karşılaştıran şifreleme sınırları şeması.",
+    "body0": "Normal dosya.dev dosyalarında depolama hizmeti ⟦U⟧ uygular. Ağ bağlantıları aktarım sırasında veriyi korur. HTTPS hizmetleri **TLS 1.2 veya üstü** gerektirir. Güncel desteklenen istemciler **⟦LITERALB⟧** anlaşması yapar. SFTP oturumları TLS yerine **⟦LITERALD⟧** kullanır.",
+    "body2": "Depolama şifrelemesi ve istemci tarafı şifreleme farklı sorunları çözer. Normal dosyalar şifreli bağlantıyla dosya.dev hizmetine ulaşır. Sonra sunucu tarafı depolama şifrelemesiyle korunur. **⟦LITERALC⟧** istemci tarafı şifreleme ekler. Cihaz yüklemeden önce ⟦LITERALC⟧ içeriğini şifreler. Hizmet şifrelenmiş veri saklar.",
+    "body6": "## Adımlar: doğru korumayı seçin",
+    "body8": "1. Dosyayı hassasiyetine, ortak çalışma ve kurtarma gereksinimlerine, kuruluşunuzun uyması gereken kurallara göre sınıflandırın.\n2. Normal Dosyalar arayüzü, önizleme, entegrasyon, paylaşım ve hesap kurtarma gerekiyorsa normal depolama kullanın.\n3. Web ve API uç noktalarının ⟦C⟧ kullandığını doğrulayın. SFTP istemcisinde ⟦LITERALD⟧ üzerinden ⟦D⟧ kullanın.\n4. İçeriğin dosya.dev hizmetine ulaşmadan önce cihazda şifrelenmesi gerekiyorsa ve ayrı ⟦LITERALC⟧ parolası ile kurtarma anahtarını yönetebiliyorsanız **⟦LITERALC⟧** kullanın.\n5. Yerine koyamayacağınız içeriği şifreli alana koymadan önce ⟦LITERALC⟧ kurtarma anahtarını oturum açık tarayıcıdan bağımsız yerde saklayın.\n6. Yolu hassas olmayan dosyayla test edin. Beklenen istemciden indirin. Akışı benimsemeden önce oluşan dosyayı doğrulayın.",
+    "body10": "## Her katman neyi korur?",
+    "body12": "**Aktarım şifrelemesi** istemci ile dosya.dev arasındaki bağlantıyı korur. HTTPS, TLS kullanır. SFTP, ⟦LITERALD⟧ kullanır. Bu katman ağdaki açığa çıkma riskini azaltır. İsteği alan hizmette sona erer.",
+    "body14": "**Depolama şifrelemesi**, kayıtlı normal dosya nesnelerini AES-256 ile korur. Sunucu tarafı depolama korumasıdır. Normal dosyanın uçtan uca şifreli olduğunu göstermez. Hesabınız, çalışma alanı rolü, entegrasyon, API anahtarı veya paylaşım bağlantısıyla verilen erişimi engellemez.",
+    "body16": "**⟦LITERALC⟧ istemci tarafı şifrelemesi** dosyayı aktarımdan önce korur. ⟦LITERALC⟧ parolası veya kurtarma anahtarı yerel şifreleme kimliğinin kilidini açar. İkisini kaybetmek içeriği kalıcı olarak okunamaz yapabilir. dosya.dev, hesap parolasındaki gibi ⟦LITERALC⟧ parolasını sıfırlayamaz.",
+    "body18": "## Uygulamada güvenlik sınırları",
+    "body20": "- Parolalı paylaşım bağlantısı normal kayıtlı dosyaya alıcı erişimini kontrol eder. Dosyayı ⟦LITERALC⟧ şifrelenmiş verisine dönüştürmez.\n- API anahtarı, WebDAV bağlantısı, S3 ağ geçidi veya SFTP oturumu yalnızca hesabın, rolün, çalışma alanının ve anahtar kısıtlarının izin verdiği normal içeriğe erişir. ⟦LITERALC⟧ dosyaları bu bağlantı yollarından dışlanır.\n- Şifreleme, cihazı denetleyen kişiye karşı kilidi açık oturumu koruyamaz. ⟦LITERALC⟧ kilidini kapatın, ortak cihazda çıkış yapın, iki adımlı doğrulamayı açın ve tanımadığınız oturumları sonlandırın.\n- ⟦LITERALC⟧ dosyasını indirmek seçtiğiniz hedefte şifresi çözülmüş yerel kopya oluşturur. Düz metin kopyayı cihaz ilkenize göre koruyun veya silin.",
+    "body22": "## Beklenen sonuç",
+    "body24": "Her aşamanın korumasını adlandırabilir, seçili depolama yolunun kilidini kimin açabildiğini açıklayabilir ve sunucu tarafı ile istemci tarafı şifrelemeyi karıştırmadan normal depolama veya ⟦LITERALC⟧ seçebilirsiniz.",
+    "body26": "## Sık sorulan sorular",
+    "body28": "### Yüklenen tüm dosyalar şifreli mi?",
+    "body30": "Normal dosyalar aktarımda ve depolamada şifrelenir. ⟦LITERALC⟧ dosyaları yükleme öncesi istemci tarafı şifreleme ekler.",
+    "body32": "### Depolamada AES-256, uçtan uca şifrelemeyle aynı mı?",
+    "body34": "Hayır. AES-256 normal kayıtlı dosyalarda kullanılan depolama şifreleme algoritmasını tanımlar. Uçtan uca koruma şifrelemenin nerede yapıldığına ve anahtarların kimde olduğuna bağlıdır. ⟦LITERALC⟧, dosya.dev üzerinde bu daha güçlü sınır için tasarlanmıştır.",
+    "body36": "### SFTP trafiğini hangi protokol korur?",
+    "body38": "SFTP, ⟦LITERALD⟧ üzerinde çalışır. Bu oturumda HTTPS veya TLS kullanmaz.",
+    "body40": "## İlgili kılavuzlar",
+    "body42": "- [dosya.dev ⟦LITERALC⟧ işleyişini anlayın](⟦Q⟧)\n- [⟦LITERALC⟧ kimliğinizi oluşturun ve kilidini açın](⟦R⟧)\n- [SFTP istemcisi bağlayın](⟦S⟧)\n- [Güvenlik bildirimlerini inceleyin](⟦T⟧)\n",
+    "body4": "⟦E⟧⟦F⟧⟦G⟧⟦H⟧⟦I⟧⟦J⟧⟦K⟧⟦L⟧Aktarım ve sunucu koruması yeterli mi, yoksa dosya önce cihazınızda mı şifrelenmeli belirleyerek depolama yolunu seçin. ⟦M⟧Tam boy ekran görüntüsünü aç⟦N⟧.⟦O⟧⟦P⟧"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "decimal": "TLS 1.2 ve TLS 1.3 protokol sürüm tanımlarıdır; ondalık sayılar değildir.",
+      "term": "Storage mimari depolama hizmetidir, kota kapasitesi değildir."
+    },
+    "title": {
+      "term": "Rest burada depolama durumudur, REST API protokolü değildir."
+    },
+    "summary": {
+      "term": "At rest depolama durumudur, REST protokolü değildir."
+    },
+    "keyword1": {
+      "term": "At rest depolama durumudur, REST protokolü değildir."
+    },
+    "keyword2": {
+      "term": "Storage dosya depolamadır, kota kapasitesi alanı değildir."
+    },
+    "alt9": {
+      "term": "Storage mimari depolamadır. Map coğrafi harita değil şifreleme sınır şemasıdır."
+    },
+    "body2": {
+      "term": "Storage mimari depolamadır. At rest REST API protokolü değildir."
+    },
+    "body4": {
+      "term": "Storage path depolama yoludur, kota kapasitesi değildir."
+    },
+    "body8": {
+      "term": "Vault parolası approved terimi kullanılır; parola cümlesi değildir."
+    },
+    "body14": {
+      "term": "At rest REST protokolü değil depolama şifrelemesidir."
+    },
+    "body16": {
+      "term": "Vault parolası approved terimdir. Identity kriptografik Vault kimliğidir, profil bilgileri değildir."
+    },
+    "body24": {
+      "term": "Storage ordinary/Vault mimari yollarını belirtir, kota kapasitesi değildir."
+    },
+    "body30": {
+      "term": "At rest REST protokolü değil depolama durumudur."
+    },
+    "body32": {
+      "term": "At rest REST protokolü değil depolama durumudur."
+    },
+    "body34": {
+      "term": "At rest REST protokolü değil depolama şifrelemesidir."
+    },
+    "body42": {
+      "term": "Identity kriptografik Vault kimliğidir, profil bilgileri değildir."
+    }
+  },
+  "generator": "native-agent"
+}

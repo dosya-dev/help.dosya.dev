@@ -2,14 +2,14 @@
 {
   "articleId": "hc-billing-intervals",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Compare monthly and annual billing",
   "summary": "Compare Monthly and Annual carts by exact total, plan availability, add-ons, promotion rules and the existing subscription's proration preview.",
   "category": "account",
   "articleSlug": "billing-intervals",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Reviewed apps/web/src/components/billing/plan-chooser.tsx, apps/web/src/components/billing/plan-selector.tsx, apps/web/src/lib/billing/cart-math.ts, and apps/api/src/lib/billing/cart.ts. The comparison used repository data only and sent nothing to production or Stripe.",
+  "lastReviewed": "2026-11-02",
+  "verification": "Reviewed apps/web/src/components/billing/plan-chooser.tsx, apps/web/src/components/billing/plan-selector.tsx, apps/web/src/lib/billing/cart-math.ts, and apps/api/src/lib/billing/cart.ts. The comparison used repository data only and sent nothing to production or Stripe. The yearly hint was source-checked on 2026-11-02 against apps/web/src/components/billing/plan-chooser.tsx and apps/api/migrations/0495_pricing_2026_11.sql.",
   "related": [
     "hc-billing-invoices",
     "hc-plan-choose"
@@ -22,7 +22,7 @@
   ]
 }
 ---
-The **Monthly** and **Annual** buttons control the entire plan-change cart: the base plan, storage add-ons, promotion eligibility, and total. Annual plans display a general **save ~17%** hint when annual prices exist, but the exact cart total is the figure to compare.
+The **Monthly** and **Annual** buttons control the entire plan-change cart: the base plan, add-ons, promotion eligibility, and total. When annual prices exist, the **Annual** button shows how much less a year costs for the selected size, as a percentage: 16% on most sizes, 22% on Business. The exact cart total is still the figure to compare.
 
 A plan or add-on may be sold on only one interval. Switching periods can remove unavailable add-ons, invalidate an interval-restricted promo code, or make the selected plan unavailable. Review every message before submitting.
 

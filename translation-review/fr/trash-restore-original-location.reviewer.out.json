@@ -1,0 +1,36 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Restaurer un élément à son emplacement d’origine",
+    "summary": "Restaurez fichiers et dossiers sous leur parent enregistré, comprenez le repli à la racine de l’espace et résolvez le cas précis du fichier dont le dossier reste supprimé.",
+    "verification": "Vérification avec apps/web/src/pages/files.tsx, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/folders/[id]/index.ts et apps/api/src/lib/files/purge.ts le 2026-10-14. Le comportement en production n’a pas été interrogé ; cette révision attend sa publication.",
+    "keyword0": "restaurer depuis la corbeille à l’emplacement d’origine",
+    "keyword1": "conservation et nettoyage des éléments supprimés",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud",
+    "alt7": "Schéma adapté au thème en quatre étapes : sélectionner un élément supprimé, restaurer, lire le message de repli à la racine et vérifier sa destination active.",
+    "alt8": "Vue Supprimé listant fichiers et dossiers récupérables sous l’avertissement de stockage conservé.",
+    "body0": "La restauration réactive normalement l’élément sous son parent enregistré. Un dossier peut revenir à la racine de l’espace si son ancien parent n’est plus actif ; un fichier individuel n’utilise pas ce repli.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14.webp\" alt=\"Schéma adapté au thème en quatre étapes : sélectionner un élément supprimé, restaurer, lire le message de repli à la racine et vérifier sa destination active.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Le processus de restauration montre les règles de destination différentes pour les fichiers et dossiers. <a class=\"workflow-map-full\" href=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/trash-restore-original-location-workflow-map-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Étapes",
+    "body6": "1. Ouvrez **Supprimé** et identifiez la bonne racine de corbeille. Un enfant inclus dans un dossier supprimé se restaure par ce parent, pas comme racine distincte.\n2. Choisissez **Restaurer** sur une ligne, ou sélectionnez plusieurs racines et utilisez **Restaurer** dans la barre groupée.\n3. Pour un fichier, attendez **Restauration terminée — « [name] » a été restauré.** Si son dossier parent reste supprimé, restaurez d’abord ce dossier : l’API du fichier renvoie 409 plutôt que de créer une ligne active invisible.\n4. Pour un dossier, lisez attentivement le résultat. Si son parent d’origine n’est plus actif, dosya le restaure dans **Dossier racine** et indique explicitement que le dossier d’origine est aussi dans la corbeille.\n5. Accédez à la destination indiquée. Un conflit de nom de dossier peut produire un nom numéroté disponible : utilisez celui de la notification.\n6. Actualisez une fois si la liste en cache n’a pas changé, puis vérifiez que l’élément s’ouvre et ne figure plus comme entrée racine de Supprimé.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/deleted-items-2026-10-12.webp\"><img src=\"/screenshots/deleted-items-2026-10-12.webp\" alt=\"Vue Supprimé listant fichiers et dossiers récupérables sous l’avertissement de stockage conservé.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La restauration part de la ligne Supprimé, mais le résultat peut nommer la racine de l’espace ou un dossier renommé pour éviter un conflit. <a href=\"/screenshots/deleted-items-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body10": "**Stockage et délai.** Restaurer n’ajoute pas d’octets comptabilisés : la suppression réversible ne les avait pas libérés. L’interface désactive la restauration d’une ligne pendant sa requête pour éviter des tentatives simultanées faussant les comptes.",
+    "body12": "## Résultat attendu",
+    "body14": "L’élément redevient actif sous son parent enregistré si possible. Un dossier dont le parent est indisponible apparaît à la racine de l’espace avec un message explicite ; un fichier attend la restauration de son parent supprimé.",
+    "body16": "## Guides associés",
+    "body18": "- [Examiner les entrées récupérables de Supprimé](/files/review-deleted-items)\n- [Utiliser le processus de restauration habituel](/files/restore-deleted)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "date": "Date de provenance exacte."
+    },
+    "body6": {
+      "catalog": "Notification réelle common.feedback.restored et files.feedback.fnameRestored, avec exemple [name] conservé."
+    },
+    "body10": {
+      "term": "Bytes désigne les octets conservés, sans unité abrégée."
+    }
+  }
+}

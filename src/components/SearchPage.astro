@@ -1,0 +1,23 @@
+---
+import {localeFromPath,localePath} from '../lib/locales';
+import {translator} from '../lib/i18n';
+const locale=localeFromPath(Astro.url.pathname);
+const t=translator(locale);
+const l=(path:string)=>localePath(path,locale);
+
+import HelpLayout from '../layouts/HelpLayout.astro';
+---
+<HelpLayout title={t("Search the help center")} description={t("Search English Dosya task guides.")} canonicalPath="/search" noindex>
+  <div class="page-wrap"><nav class="breadcrumbs" aria-label={t("Breadcrumb")}><a href={l("/")}>{t("Help home")}</a><span aria-hidden="true">/</span><span aria-current="page">{t("Search")}</span></nav><h1>{t("Search the help center")}</h1>
+    <form id="search-form" action={l("/search")} role="search" class="search-form"><label for="query">{t("What do you want to do?")}</label><div class="search-controls"><input id="query" name="q" type="search" maxlength="200" placeholder={t("Search English guides")} /><button class="button" type="submit">{t("Search")}</button></div></form>
+    <p id="search-status" role="status" aria-live="polite">{t("Enter a task or keyword to find a guide.")}</p><ul id="search-results" class="article-list" role="list"></ul>
+    <aside id="search-fallback" class="search-fallback" hidden>
+      <h2>{t("Still need help?")}</h2>
+      <p>{t("Check the spelling or try fewer words. You can also paste the exact error message into search.")}</p>
+      <p><a href={l("/")}>{t("Browse all help topics")}</a> {t("or")} <a href={l("/troubleshooting/contact-support")}>{t("contact support")}</a>.</p>
+    </aside>
+    <div id="search-pagination" class="listing-footer" hidden></div>
+    <noscript><p>{t("Search needs JavaScript. You can")} <a href={l("/")}>{t("browse the guides by category")}</a>.</p></noscript>
+  </div>
+  <script>import '../scripts/search';</script>
+</HelpLayout>

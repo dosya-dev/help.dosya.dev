@@ -1,0 +1,56 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Desktop-Wiederherstellung nach Neustart prüfen",
+    "summary": "Lassen Sie Dosyas gespeicherte Warteschlange nach einem Neustart weiterlaufen. Prüfen Sie Aktivität und Probleme und dann ein Cloud-Ergebnis oder erfassen Sie den wiederkehrenden Fehler.",
+    "verification": "Quellcode am 2026-10-15 lokal anhand von apps/desktop/src/main/sync/index.ts, apps/desktop/src/main/sync/index-db.ts, apps/desktop/src/main/sync/ops-queue.test.ts, apps/desktop/src/main/sync/restart-policy.ts, apps/desktop/src/main/sync/remote-client.ts und apps/desktop/src/renderer/pages/SyncPage.tsx geprüft. Keine Wiederherstellung in Produktion erzwungen.",
+    "keyword0": "Desktop-Wiederherstellung nach Neustart prüfen",
+    "keyword1": "Desktop-Diagnose und Wiederherstellung",
+    "keyword2": "Dosya-Hilfe",
+    "keyword3": "Desktop-Cloud-Speicher",
+    "alt7": "Vier Schritte zur Wiederherstellung: ausstehende Arbeit notieren, Dosya neu starten, gespeicherte Vorgänge fortsetzen lassen und ein Ergebnis oder den wiederkehrenden Fehler prüfen.",
+    "alt8": "Referenz zu „Desktop-Wiederherstellung nach Neustart prüfen“: geprüfte Dosya-Desktop-Synchronisierungsaktivität mit Übertragungsstatus.",
+    "body0": "Dosya speichert offene Synchronisierungsvorgänge in SQLite. Beim Neustart werden als laufend markierte Vorgänge als ausstehend eingereiht und können weiterlaufen. Warten Sie die Warteschlange ab, bevor Sie einen Dateivorgang manuell wiederholen.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte zur Wiederherstellung: ausstehende Arbeit notieren, Dosya neu starten, gespeicherte Vorgänge fortsetzen lassen und ein Ergebnis oder den wiederkehrenden Fehler prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Unterscheiden Sie anhand von Activity, Issues und einem konkreten Cloud-Nachweis eine erfolgreiche Wiederherstellung nach dem Neustart von einem dauerhaft reproduzierbaren Fehler. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-verify-recovery-restart-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "Notieren Sie betroffenes Paar, Pfad, Status, Zeitstempel und Fehler ohne vertrauliche Angaben. Bearbeiten Sie dieselbe lokale Datei nicht während des Neustarts. Eine zusätzliche manuelle Änderung kann verdecken, ob der gespeicherte Vorgang wiederhergestellt wurde.",
+    "body8": "## Schritte",
+    "body10": "1. Erfassen Sie vor dem Schließen Dosyas unter **Synchronisierung** den aktuellen **Aktivität**-Eintrag und alle Zeilen unter **N Dateien nicht synchron**.\n2. Starten Sie die App einmal neu. Öffnen Sie Synchronisierung erneut und achten Sie vor weiteren Aktionen auf **Vorgänge werden fortgesetzt: N…**.\n3. Lassen Sie Warteschlange und Statusprüfungen mehrteiliger Uploads laufen. Erzeugen Sie keinen doppelten Upload für denselben Pfad.\n4. Bleiben Einträge bestehen, lesen Sie jeden Status **Neuer Versuch folgt** oder **Kein neuer Versuch**. Beheben Sie die Ursachen. Nutzen Sie dann die Aktion **Wiederholen** des jeweiligen Paars für alle gelisteten Fehler.\n5. Nutzen Sie **Jetzt synchronisieren**, wenn das Paar einen neuen Scan statt der Wiederholung eines erfassten Fehlers benötigt.\n6. Prüfen Sie Cloud-Pfad, Version und Dateigröße oder erfassen Sie denselben wiederkehrenden Fehler mit neuem Zeitstempel.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\" alt=\"Referenz zu „Desktop-Wiederherstellung nach Neustart prüfen“: geprüfte Dosya-Desktop-Synchronisierungsaktivität mit Übertragungsstatus.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu „Desktop-Wiederherstellung nach Neustart prüfen“: geprüfte Dosya-Desktop-Synchronisierungsaktivität mit Übertragungsstatus. <a href=\"/screenshots/desktop-sync-activity-verified-2026-10-11.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "Erledigte Vorgangsdatensätze bleiben sieben Tage erhalten. Diese Bereinigung erledigter Datensätze entfernt keine gescheiterte oder ausstehende Arbeit. Mehrteilige Uploads können den Remote-Status abfragen und fehlende Teile weiterübertragen, statt die Übertragung der gesamten Datei ungeprüft neu zu starten.",
+    "body16": "Erreicht der Renderer das Modul nicht, zeigt er **Synchronisierungsstatus unlesbar.** und **Die App konnte das Synchronisierungsmodul nicht erreichen. Starten Sie dosya neu.** mit **Wiederholen**. Nach dem ersten Absturz startet das Modul sofort neu, nach einem zweiten binnen 60 Sekunden wartet es eine Sekunde. Nach einem dritten bleibt es gestoppt. 60 Sekunden fehlerfreier Betrieb setzen diese Staffelung zurück.",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Der gespeicherte Vorgang endet und das überprüfte Cloud-Ergebnis entspricht der beabsichtigten Datei. Oder derselbe konkrete Fehler kehrt mit genügend Belegen zur Diagnose zurück. Ein fehlender Fehlereintrag ohne passendes Cloud-Ergebnis beweist keinen Erfolg.",
+    "body22": "Bleibt das Modul nach wiederholten Abstürzen gestoppt, starten Sie die App neu. Bewahren Sie die erfassten Belege für einen Fehlerbericht auf, statt ständig Wiederholen zu betätigen.",
+    "body24": "## Verwandte Anleitungen",
+    "body26": "- [Desktop-Synchronisierung: Fehler beheben](/desktop/sync-issues)\n- [Desktop-Problembericht erstellen](/desktop/desktop-problem-report)\n\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "free": "Free bold failed-count sample uses sync.error.fileNotSynced exact plural branch. Resuming N operations... is NOT raw untranslated engine text: SyncPage.tsx274/1230 translateExternal, external-keys.ts200 allowlists sync.status.resumingPendingOperations = Vorgänge werden fortgesetzt: {pending}…; source sample N substituted.",
+      "term": "Duplicate upload means doppelter Upload for the same path, not the Duplikat file-cleanup feature."
+    },
+    "body22": {
+      "free": "Free Retry reference follows the same pair control common.retry = Wiederholen represented by keep00033, rather than borrowing another surface retry label."
+    },
+    "summary": {
+      "term": "Resume the persisted queue is expressed as weiterlaufen lassen; this is automatic recovery, not a Fortsetzen control."
+    },
+    "alt7": {
+      "term": "Four-step map means a procedural illustration (vier Schritte), not photo Karte."
+    },
+    "body0": {
+      "term": "Fortgesetzt is the passive inflection of fortsetzen; automatic queue resumption is retained."
+    },
+    "body2": {
+      "term": "Cloud receipt is evidence of an actual cloud result (Cloud-Nachweis), not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body6": {
+      "term": "Duplicate change means an additional manual file change (zusätzliche Änderung), not a duplicate-file cleanup Duplikat."
+    },
+    "body20": {
+      "term": "Issue is a specific error entry (Fehlereintrag), not a support-chat rating Anliegen. Cloud receipt is proof of a cloud result (Cloud-Nachweis), not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    }
+  }
+}

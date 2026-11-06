@@ -1,0 +1,51 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Relancer un Zap sans créer de doublons",
+    "summary": "Vérifiez dosya après un échec Zapier ambigu, repérez les reprises d’importation idempotentes et évitez de répéter les actions pouvant créer des liens en double.",
+    "verification": "Sources examinées localement le 23/10/2026, dont le plafond d’importation directe de 50 Mio (52 428 800 octets), dans {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}. Le comportement en production de « Relancer un Zap sans créer de doublons » n’a pas été testé. Cette révision attend sa publication.",
+    "keyword0": "réessayer sans doublons dans Zapier",
+    "keyword1": "détails de fiabilité des processus Zapier",
+    "keyword2": "aide dosya",
+    "keyword3": "intégration de stockage cloud",
+    "alt7": "Quatre volets : consigner l’exécution en échec, chercher un résultat existant, relancer la même exécution d’importation idempotente et éviter les liens de partage en double.",
+    "alt8": "Référence pour « Relancer un Zap sans créer de doublons » : présentation de l’intégration Zapier de dosya.",
+    "body0": "Une tâche Zapier en échec ne signifie pas toujours que dosya a refusé l’écriture. Si la connexion a été coupée après acceptation, relancer peut doubler une action non idempotente. La décision sûre dépend de l’opération dosya précise.",
+    "body2": "{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}Quatre volets : consigner l’exécution en échec, chercher un résultat existant, relancer la même exécution d’importation idempotente et éviter les liens de partage en double. {keep00014}Ouvrir la capture en taille réelle{keep00015}.{keep00016}{keep00017}",
+    "body4": "## Étapes",
+    "body6": "1. Ouvrez l’exécution en échec et relevez son ID, l’étape dosya, le fichier entrant ou l’ID cible, l’heure, le statut et l’erreur expurgée. Ne relancez pas encore tout le Zap.\n2. Cherchez dans l’espace de travail de destination le résultat attendu pour la période de l’exécution en échec. Comparez l’ID stable du fichier, le nom, le dossier cible ou l’URL de partage renvoyée, sans vous fier au nom seul.\n3. Pour **Upload File**, relancer la même exécution de Zap est protégé par un UUID déterministe {keep00005}. La route d’importation en un appel récupère le même résultat sans créer une autre version.\n4. N’étendez pas cette garantie à une nouvelle exécution ou à **Create Share Link**. Le partage n’a pas de protection d’idempotence équivalente liée à l’exécution : la première requête ambiguë peut déjà avoir créé un lien actif.\n5. Si le résultat existe, poursuivez avec son ID ou son URL enregistrés sans le recréer. S’il est absent et que l’erreur prouve le refus, relancez seulement l’étape en échec.\n6. Après reprise, vérifiez le résultat prévu et cherchez des éléments supplémentaires. Révoquez les liens de partage indésirables. Ne supprimez pas un fichier en doublon sans confirmer qu’aucune étape suivante ne référence son ID.",
+    "body8": "L’action directe **Upload File** est limitée à 50 Mio (52 428 800 octets). Au-delà, elle échoue en indiquant **Upload File From URL**. Un refus de taille est certain et peut être corrigé sans risque. Un délai dépassé après écriture reste ambigu.",
+    "body10": "{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Référence pour « Relancer un Zap sans créer de doublons » : présentation de l’intégration Zapier de dosya. {keep00023}Ouvrir la capture en taille réelle{keep00024}.{keep00025}{keep00026}",
+    "body12": "## Résultat attendu",
+    "body14": "Le processus rétabli produit l’effet voulu une seule fois. Les reprises Upload File d’une même exécution réutilisent leur clé d’idempotence. Les partages ambigus et les écritures de nouvelles exécutions sont vérifiés dans dosya avant toute relance manuelle.",
+    "body16": "## Guides associés",
+    "body18": "- [Connecter dosya à Zapier]({keep00027})\n- [Résoudre les problèmes Zapier]({keep00028})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Byte est rendu par octets en prose, sans symbole."
+    },
+    "summary": {
+      "term": "Duplicate links décrit des liens en double, pas des fichiers en doublon."
+    },
+    "alt7": {
+      "term": "Duplicate share links décrit des liens de partage en double, pas des fichiers en doublon."
+    },
+    "body2": {
+      "term": "Duplicate share links décrit des liens de partage en double, pas des fichiers en doublon."
+    },
+    "body0": {
+      "term": "Duplicate action signifie doubler une action, pas un fichier en doublon."
+    },
+    "body6": {
+      "term": "Match décrit la comparaison avec le résultat attendu, pas une occurrence de recherche."
+    },
+    "body8": {
+      "term": "Upload File et Upload File From URL sont les noms externes exacts. Bytes est rendu par octets en prose."
+    },
+    "body14": {
+      "term": "Upload File est le nom réel de l’action Zapier, pas une instruction française."
+    }
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-share-revoke-after-delivery",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Revoke a sharing link after delivery",
   "summary": "Review a delivered link's access history, revoke it from Shared, and understand the permanent recipient cutoff plus the retained audit record afterward.",
   "category": "sharing",
   "articleSlug": "share-revoke-after-delivery",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-verified locally on 2026-10-14 against apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/mobile/app/shares/[id].tsx, and apps/api/src/pages/api/shares/[id]/revoke.ts. Production status: no URL was revoked.",
+  "verification": "Source-verified locally on 2026-10-14 against apps/web/src/pages/shared.tsx, apps/web/src/pages/share-analytics.tsx, apps/mobile/app/shares/[id].tsx, and apps/api/src/pages/api/shares/[id]/revoke.ts. Production status: no URL was revoked. Narrow source check on 2026-10-23 against apps/api/src/pages/api/shares/[id]/revoke.ts and apps/web/src/pages/share-analytics.tsx: the repository revocation commits before the success response, while the client can report a request failure without proving the write was absent. Distinguished explicit refusal from an uncertain response and required fresh exact-URL/status verification. Original full-article review date retained; no live URL was revoked.",
   "related": [
     "hc-create-link",
     "hc-password-link"
@@ -48,7 +48,7 @@ Revocation is available on the web **Shared** list, on the web link analytics pa
 
 The recipient loses previews and downloads at once, even if the link had time or downloads remaining. The analytics record stays visible, the chart can mark the revoke date, and the access log survives. This retained record is why revocation should be used instead of deleting evidence after delivery.
 
-**Already revoked** with status 409 means another session completed the action first. **You don't have permission to revoke this share link** means the role lacks the necessary own-link or all-link access. **Associated resource not found** indicates that the target needed for authorization has been removed. A failed request does not change the link.
+**Already revoked** with status 409 means another session completed the action first. **You don't have permission to revoke this share link** means the role lacks the necessary own-link or all-link access. **Associated resource not found** indicates that the target needed for authorization has been removed. An explicit server refusal leaves the link unchanged by that request. If the response is lost or uncertain, revocation may already have succeeded: reopen the exact URL in a fresh signed-out window and refresh its status in Shared before retrying.
 
 ## Expected result
 

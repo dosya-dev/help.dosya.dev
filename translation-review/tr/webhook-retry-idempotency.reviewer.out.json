@@ -1,0 +1,45 @@
+{
+  "target": "tr",
+  "results": {
+    "title": "Web kancası teslimatlarını güvenle yeniden deneyin",
+    "summary": "dosya.dev altı denemelik takviminde tekrarlanan istekler durumu yalnızca bir kez değiştirsin diye olay kimliğiyle işlem içinde tekrar engeli kurun.",
+    "verification": "2026-10-14 tarihinde apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/retry.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/lib/webhooks/health.ts kaynaklarıyla yerel olarak incelendi. “Web kancası teslimatlarını güvenle yeniden deneyin” üretimde denenmedi; bu revizyon yayımlanmayı bekliyor.",
+    "keyword0": "web kancası yeniden deneme tekrar engeli",
+    "keyword1": "Geliştirici işlemleri",
+    "keyword2": "dosya.dev yardım",
+    "keyword3": "bulut depolama API",
+    "alt7": "Dört panel: işlem içinde olay kimliğini ayırma, tek iş etkisi uygulama, kayıt tamamlanınca onaylama ve altı denemelik takvimi güvenle karşılama.",
+    "alt8": "Güvenli yeniden deneme için Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası.",
+    "body0": "Yeniden deneme normal teslimat davranışıdır. Alıcı aynı olayı birden çok kez işlemeyi güvenli kılmalıdır. Sabit iş tanımlayıcısı olay kimliğidir. Teslimat kimliği bir deneme kaydını tanımlar ve elle tekrarda değişebilir.",
+    "body4": "## Adımlar",
+    "body6": "1. İş veritabanı işlemine girmeden ham gövdede `X-Dosya-Signature` doğrulayın. `X-Dosya-Event-Id` ve gövdedeki `id` eşleşmelidir.\n2. Olay kimliğini sonraki veri değişikliğini uygulayan aynı işlemde, benzersizlik kısıtı olan tekrar önleme tablosuna ekleyin. İşleme durumunu ve kurtarma için güvenli sonuç referansını saklayın.\n3. Benzersiz anahtar çakışırsa tamamlanmış sonucu okuyup değişikliği yinelemeden 2xx dönün. Tek anahtar olarak `X-Dosya-Delivery-Id` kullanmayın; **Yeniden teslim et** yenisini atar.\n4. Kalıcı işi tamamlayıp sonra onaylayın. Önce çökme güvenli yeniden denemeye yol açar. Etkiyle işaretini ayrı kaydetmek, sonraki denemenin durumu tekrar oluşturabileceği aralık yaratır.\n5. Hata yolunu bir kez deneyin. dosya.dev ilk denemeyi gönderir. Hata sürdükçe 30 saniye, 2 dakika, 10 dakika, 1 saat ve 6 saat sonra beş deneme daha planlar. Tarama bu zamanlardan sonra çalışabilir.\n6. Yeniden denemenin başarılı olmasını sağlayıp **Teslimatlar** bölümünü inceleyin. Tek iş sonucunu, ortak olay kimliğini, deneme sayısını ve sonraki denemesi olmayan **Başarılı** durumunu doğrulayın.",
+    "body8": "Her 2xx yeniden denemeyi bitirir. 2xx dışı yanıt, ağ hatası, yasak yönlendirme veya on saniyelik zaman aşımı ardışık hata sayacını artırır. Bu tür 15 deneme uç noktayı otomatik kapatır.",
+    "body12": "## Beklenen sonuç",
+    "body14": "Aynı olayın tekrarlı istekleri ya istenen tek sonucu oluşturur ya tamamlanmış sonucu döndürür. Teslimat denemeleri işi yeniden başlatmadan gözlenebilir kalır.",
+    "body16": "**Etki iki kez oluştu.** Tekrar önleme kaydıyla veri değişikliğini aynı atomik sınıra taşıyın. Olayı yinelemeden mevcut tekrarları düzeltin.",
+    "body18": "**Sürekli hata üreten olay tekrar tekrar deneniyor.** Doğrulanmış yükünü kalıcı depolamadaki karantina alanına alıp bilinçli onay ilkesi seçin. Hata döndürmek altı denemeyi tüketir ve otomatik kapatmaya katkıda bulunur.",
+    "body20": "## İlgili rehberler",
+    "body22": "- [REST API hızlı başlangıç](/developers/rest-api-quickstart)\n- [Web kancası teslimatlarını inceleyin](/developers/webhook-deliveries)\n",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" alt=\"Dört panel: işlem içinde olay kimliğini ayırma, tek iş etkisi uygulama, kayıt tamamlanınca onaylama ve altı denemelik takvimi güvenle karşılama.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Dört panel: olay kimliğini işlem içinde ayırın, tek etki uygulayın, kayıt tamamlanınca onaylayıp altı denemelik takvimi güvenle karşılayın. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-retry-idempotency-help-workflow-2026-10-14-dark.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Güvenli yeniden deneme için Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>“Web kancası teslimatlarını güvenle yeniden deneyin” başvurusu: Get API Key ve View SDKs bağlantılı dosya.dev REST API genel bakış sayfası. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Altı denemelik takvim denotes the retry schedule; kurun means establish transactional protection, not compile a derleme."
+    },
+    "alt7": {
+      "term": "Altı denemelik takvim denotes the retry schedule, not a literal Retry control."
+    },
+    "alt8": {
+      "term": "Get API Key and View SDKs remain literal public reference links; the topic is safe webhook retry."
+    },
+    "body2": {
+      "term": "Altı denemelik takvim denotes the full retry schedule, not a button."
+    },
+    "body10": {
+      "term": "Get API Key remains the public reference label."
+    }
+  },
+  "generator": "native-agent"
+}

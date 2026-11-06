@@ -1,0 +1,43 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "Older workspace-activity source categories and conditional identifier field differ from current browser UI.",
+  "entries": [
+    {
+      "keys": [
+        "body10"
+      ],
+      "sourceClaim": "Choose categories such as files, sharing, team or authentication.",
+      "currentImplementation": "ACTIVITY_CATEGORIES offers only files, folders, sharing, members, workspace and comments. No authentication category is offered.",
+      "evidence": [
+        {
+          "file": "packages/shared/src/activity/catalog.ts",
+          "symbol": "ACTIVITY_CATEGORIES"
+        },
+        {
+          "file": "apps/web/src/pages/activity.tsx",
+          "symbol": "localizedCategories"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "body16",
+        "body18"
+      ],
+      "sourceClaim": "Inspect Request identifiers when shown in the browser event details.",
+      "currentImplementation": "ActivityRow renders When, Where, Device, Source, Outcome, Resource and Session; request_id exists in the response type but is not rendered. The newer activity-open-log source explicitly documents this absence.",
+      "evidence": [
+        {
+          "file": "apps/web/src/pages/activity.tsx",
+          "symbol": "ActivityRow expanded dl"
+        },
+        {
+          "file": "apps/help/src/content/articles/activity-open-log.md",
+          "section": "What a row can show"
+        }
+      ]
+    }
+  ],
+  "resolution": "Qualify older English and affected locales with current category names and distinguish returned API request_id from browser fields. German retains source meaning and the cited untranslated Request field, remaining unpublished pending coordinated correction."
+}

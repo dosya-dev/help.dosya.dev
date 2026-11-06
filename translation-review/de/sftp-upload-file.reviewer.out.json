@@ -1,0 +1,44 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine Datei über SFTP hochladen",
+    "summary": "Laden Sie über dosya SFTP hoch. Warten Sie auf Speicherung bei CLOSE, prüfen Sie entfernte Bytes und vermeiden Sie nicht unterstütztes Fortsetzen oder leere Dateien.",
+    "verification": "Am 2026-10-14 lokal anhand von apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/config.ts, apps/ftp-server/src/memory-limit.ts, apps/ftp-server/dosya-sftp.service und packages/test-harness/tests/sftp.int.test.ts geprüft. Es wurde keine Produktionsdatei hochgeladen.",
+    "keyword0": "SFTP Datei hochladen",
+    "keyword1": "SFTP-Clients und zuverlässige Verbindungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: beschreibbaren dosya-Ordner wählen, aktive Dateigrenze prüfen, eindeutigen Namen ab Byte null hochladen und abschließendes CLOSE-Ergebnis abwarten.",
+    "alt8": "dosya-SFTP-Übersicht: Transfer zeigt put zum Senden einer lokalen Datei.",
+    "body0": "SFTP empfängt beim Transfer Schreibblöcke. Der dosya-Cloud-Upload beginnt erst beim Schließen des Dateizugriffs. Entscheidend sind erfolgreiches CLOSE und erwarteter entfernter Name samt Größe. 100 % vor dieser Antwort sind keine abschließende Bestätigung.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: beschreibbaren dosya-Ordner wählen, aktive Dateigrenze prüfen, eindeutigen Namen ab Byte null hochladen und abschließendes CLOSE-Ergebnis abwarten.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: beschreibbaren dosya-Ordner wählen, aktive Dateigrenze prüfen, eindeutigen Namen ab Byte null hochladen und abschließendes CLOSE-Ergebnis abwarten. <a class=\"workflow-map-full\" href=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/sftp-upload-file-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "Für reguläre Clientnutzung mit Verzeichnislisten und Uploads verwenden Sie **Vollzugriff**. **Nur Upload** kann Bytes senden, aber nicht herunterladen und oft keine vom grafischen Client benötigten Verzeichnislisten abfragen. Die Workspace-Rolle muss SFTP und Uploads separat erlauben.",
+    "body6": "## Schritte",
+    "body8": "1. Verbinden Sie `sftp.dosya.dev:2222`. Öffnen Sie den gewünschten Workspace und einen bestehenden beschreibbaren Ordner. Prüfen Sie den Zielpfad vor Auswahl der lokalen Datei.\n2. Nutzen Sie eine nicht leere Quelle innerhalb der aktiven SFTP-Dateigrenze. Bereitgestellt sind 352 MiB. Workspace-Dateigröße, API-Schlüssel-/Rollengrenzen, Kontingent und Endungsregeln können sie senken.\n3. Laden Sie unter eindeutigem Namen mit `put` oder **Upload** im Client hoch. Nutzen Sie weder Anhängen noch Fortsetzen. Schreibzugriffe beginnen ohne alte Anfangsdaten. Nicht unterstützte Lese-/Schreib- und Anhängemodi werden abgelehnt.\n4. Lassen Sie die Sitzung nach Ende des Bytezählers offen. Warten Sie auf CLOSE. Es kann noch **Permission denied**, `close failed: API 429`, Richtlinien-/Kontingentdetails oder **access to this workspace was revoked while the upload was in flight** liefern.\n5. Listen Sie neu und vergleichen Sie entfernte Größe und lokale Quelle. Prüfen Sie in dosya-**Dateien** desselben Workspace Name und Speicherort. Erfolgreiche Speicherung invalidiert den Ordnercache.\n6. Laden Sie bei Integritätsbedarf an einen anderen lokalen Pfad zurück und vergleichen Sie SHA-256. Entfernen Sie die Testdatei erst danach über einen genehmigten Löschweg.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-sftp-overview-2026-10-13.webp\" alt=\"dosya-SFTP-Übersicht: Transfer zeigt put zum Senden einer lokalen Datei.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>dosya-SFTP-Übersicht: Transfer zeigt put zum Senden einer lokalen Datei. <a href=\"/screenshots/developer-sftp-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body12": "Upload unter bestehendem Dateinamen übergibt dessen Datei-ID an den Versionspfad. Er ändert aktuelle Bytes und ergänzt eine Version statt einer unabhängigen Kopie. Bewahren Sie das Original oder nutzen Sie vor Ersatz einen neuen Namen. Ein CLOSE mit null Bytes erstellt derzeit keine Datei.",
+    "body14": "Das Gateway wiederholt sichere Anfragelimitantworten und ausgewählte Multipart-Teile. Es bietet aber kein sitzungsübergreifend gespeichertes Upload-Fortsetzen. Prüfen Sie bei unklarem CLOSE Ziel und Versionszustand vor erneutem Schreiben.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Das letzte CLOSE gelingt. Entfernte Liste und dosya-Dateien zeigen gewünschten Namen, Ordner und Bytezahl. Die heruntergeladene Prüfreferenz stimmt mit der lokalen Quelle überein. Überschreiben ist als neue aktuelle Version erkennbar.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Einen SFTP-Client verbinden](/integrations/sftp-connect)\n- [SFTP mit beschränktem API-Schlüssel verbinden](/integrations/sftp-restricted-key)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body8": {
+      "term": "Upload and Permission denied are literal English external-client/protocol values, not German dosya-web controls. The exact commit-time revocation refusal stays English."
+    },
+    "summary": {
+      "term": " The separated German imperative laden … hoch retains the same upload operation."
+    },
+    "body0": {
+      "term": " Receipt is a final CLOSE commit response or actual API-key revocation toast, not a file-request Empfangsbeleg or billing Zahlungsbeleg."
+    },
+    "body4": {
+      "term": " The same established upload/download or source object remains explicit, without replacing its identity or scope."
+    },
+    "verification": {
+      "term": " The historical review date, file paths and exact verification scope are retained without repeating the title as a product label."
+    }
+  }
+}

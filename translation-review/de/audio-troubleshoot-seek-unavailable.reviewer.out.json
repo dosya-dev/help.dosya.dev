@@ -1,0 +1,41 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Nicht verfügbares Spulen bei Audio prüfen",
+    "summary": "Nutzen Sie den einfachen Spulregler, wenn die Wellenformanalyse fehlt. Prüfen Sie die 80-MiB-Analysegrenze, die bekannte Dauer und Dekodierung.",
+    "verification": "Lokal anhand von apps/web/src/components/audio/use-peaks.ts, apps/web/src/components/audio/waveform.tsx, apps/web/src/components/audio/audio-player.tsx und packages/audio-player/src/peaks/extract.ts geprüft. Produktives Spulen nicht erneut getestet.",
+    "keyword0": "Audio lässt sich nicht spulen",
+    "keyword1": "Fehlerbehebung bei Audiowiedergabe",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "alt7": "Spulen wiederherstellen: Wellenform und einfachen Seek-Regler unterscheiden, Dauer und kleine Testdatei prüfen sowie 80-MiB-/Dekodierungsgrenze erkennen.",
+    "body0": "Wellenform und Spulen sind getrennt. Ohne Amplitudenanalyse zeigt dosya einen einfachen **Spulen**-Regler, sofern der Player eine nutzbare Dauer ermitteln kann.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14.webp\" alt=\"Spulen wiederherstellen: Wellenform und einfachen Seek-Regler unterscheiden, Dauer und kleine Testdatei prüfen sowie 80-MiB-/Dekodierungsgrenze erkennen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Spulen wiederherstellen: Wellenform und einfachen Seek-Regler unterscheiden, Dauer und kleine Testdatei prüfen sowie 80-MiB-/Dekodierungsgrenze erkennen. <a class=\"workflow-map-full\" href=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-seek-unavailable-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "### Warum die Wellenform fehlen kann",
+    "body6": "Der Browser lädt die ganze Rohdatei zur Analyse nur bei gespeicherter Größe bis 80 MiB. Er dekodiert mit 8 kHz, reduziert auf 900 Spitzenwerte und speichert sie nach Datei-ID und Version im Cache. Zu große Dateien sowie Abruf- oder Dekodierungsfehler führen zum einfachen Regler.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie die Datei und warten Sie die Medienmetadaten ab. Prüfen Sie Wellenform oder einfachen Regler **Spulen**.\n2. Ziehen Sie den Regler nach der Anzeige der Dauer. Pfeil links/rechts springt je 5 Sekunden, wenn der Player die Taste verarbeitet.\n3. Prüfen Sie die verstrichene Zeit. Ziele bleiben zwischen null und der bekannten Dauer. Ein Stream mit der Dauer `0` kann nicht weiter springen.\n4. Testen Sie eine kleine korrekte Audiodatei. Erscheint dort eine Wellenform, ist die Analyse verfügbar. Das Original war vermutlich über 80 MiB groß oder nicht dekodierbar.\n5. Bei **Dieser Browser kann dieses Audioformat nicht dekodieren. Laden Sie die Datei herunter, um sie in einer anderen App abzuspielen.** nutzen Sie einen lokalen Player oder laden eine separat umgewandelte Testkopie hoch.",
+    "body12": "### Was erneutes Versuchen ändert",
+    "body14": "Die Analyse läuft im Browser, ohne serverseitige Warteschlange. Erneutes Öffnen derselben Version kann einen vorübergehenden Abruffehler beheben. Erfolgreich gespeicherte Werte sollten für dieselbe Datei und Version erneut verfügbar sein. Neu hochgeladene Bytes ergeben ein anderes Analyseziel.",
+    "body16": "Der Ersatzregler kann ohne Wellenform existieren. Bleibt er bei null, prüfen Sie Browser und Quelldauer. Warten Sie nicht auf einen nicht existierenden Hintergrundauftrag. Wiedergabesteuerung und Analyse ändern keine Cloud-Bytes.",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Die Wellenform aus 900 Werten oder der einfache **Spulen**-Regler setzt die Wiedergabe an eine gültige Position. Dokumentierte Größen- oder Dekodierungsgrenzen erklären fehlende Darstellung oder nicht verfügbares Spulen.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Mit der Wellenform spulen](/files/audio-waveform-seek)\n- [Audiowiedergabe prüfen](/files/audio-troubleshoot-no-playback)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Seek remains the actual English workflow illustration label; procedural control uses catalog Spulen."
+    },
+    "body2": {
+      "term": "Seek remains the actual English workflow illustration label; procedural control uses catalog Spulen."
+    },
+    "body10": {
+      "term": "Laden … hoch is separated hochladen; source conditional local-player alternative remains."
+    },
+    "body16": {
+      "term": "Ändern keine Cloud-Bytes describes no file editing, not the roles-table Bearbeiten label."
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "title": {
+    "text": "Vollständige und inkrementelle WordPress-Sicherungen verstehen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Unterscheiden Sie vollständige und inkrementelle WordPress-Sicherungen. Verstehen Sie ihre Abhängigkeiten und warum ein späterer Lauf wieder vollständig sein kann.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "Am 2026-10-14 lokal anhand von apps/wordpress/src/Jobs/BackupJob.php, apps/wordpress/src/Remote/RemoteStore.php, apps/wordpress/src/Wp/Admin/ViewModel/BackupRow.php, apps/wordpress/src/Wp/Admin/ListPayload.php und apps/api/src/pages/api/wp/backups/[id]/complete.ts im Quellcode geprüft. Produktivverhalten für „Vollständige und inkrementelle WordPress-Sicherungen verstehen“ nicht getestet. Diese Fassung wartet auf Veröffentlichung.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Vollständige und inkrementelle WordPress-Sicherungen",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "WordPress-Sicherungsdetails",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher-Integration",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Felder zeigen Zeilen abgeschlossener Sicherungen, neue Bytes im Vergleich zu den Wiederherstellungsdaten, den Erhalt der referenzierten Kette und die Löschsperre bei abhängigen Sicherungen.",
+    "changed": true,
+    "why": "Abgeschlossen sind Sicherungen; der Größenvergleich wird mit einer natürlichen Präposition ausgedrückt."
+  },
+  "alt8": {
+    "text": "Referenz zu vollständigen und inkrementellen WordPress-Sicherungen: Übersicht des dosya-WordPress-Plugins.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Eine vollständige Sicherung schreibt alle gewählten Datenbank- und Dateiinhalte. Eine inkrementelle Sicherung kann unveränderte Einträge früherer gespeicherter Archivvolumes nutzen und schreibt nur geänderte Daten. Sie hängt von den referenzierten Sicherungen ab.",
+    "changed": true,
+    "why": "Die physischen Sicherungsvolumes werden mit dem festen Begriff Archivvolume benannt."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" alt=\"Vier Felder zeigen Zeilen abgeschlossener Sicherungen, neue Bytes im Vergleich zu den Wiederherstellungsdaten, den Erhalt der referenzierten Kette und die Löschsperre bei abhängigen Sicherungen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Felder zeigen Zeilen abgeschlossener Sicherungen, neue Bytes im Vergleich zu den Wiederherstellungsdaten, den Erhalt der referenzierten Kette und die Löschsperre bei abhängigen Sicherungen. <a class=\"workflow-map-full\" href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-full-vs-incremental-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Die Abbildungsbeschreibung ordnet den Abschluss den Sicherungen zu und formuliert den Größenvergleich natürlich."
+  },
+  "body4": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. Öffnen Sie **dosya Backup → Backups**. Vergleichen Sie **Type**, **Contents**, **Size** und **Stored** zweier abgeschlossener Läufe.\n2. Lesen Sie den Inhaltshinweis einer inkrementellen Zeile, etwa **incremental, 38 MB new**. Die Hauptgröße umfasst die Wiederherstellungsdaten, der Hinweis nur den neu geschriebenen Anteil.\n3. Die erste verbundene Sicherung ist vollständig. Reine Datenbanksicherungen, rein lokale Sicherungen und Läufe ohne nutzbares vorheriges Cloud-Manifest bleiben ebenfalls vollständig.\n4. Für eine inkrementelle Sicherung müssen die vorige und alle referenzierten Sicherungen weiter als hochgeladen oder verifiziert vorliegen. Das Plugin braucht ihre lokalen Archivvolumes. Die vollständige Basis muss jünger als 30 Tage sein.\n5. Kann dosya frühere Sicherungen nicht auflisten, enthält die neue Zeile **dosya could not be reached to check the earlier backups, so this backup is a full one.** Auch beim Überschreiten der Referenzobergrenze startet die Kette vollständig neu.\n6. Prüfen Sie vor dem Löschen einer Basis, weshalb die Aktion abgelehnt wird. Die Liste sperrt das Löschen und nennt die Anzahl abhängiger neuerer Sicherungen. Löschen Sie diese zuerst nur, wenn Sie die Kette entfernen möchten.",
+    "changed": true,
+    "why": "Der feste Volumebegriff bleibt konsistent; die Löschprüfung wird verständlich auf den Ablehnungsgrund bezogen."
+  },
+  "body8": {
+    "text": "Sicherungsumfang und Sicherungsart sind verschieden. **Database**, **Files** und **Database + files** beschreiben Inhalte. Vollständig oder inkrementell beschreibt, ob gespeicherte Archivvolumes frühere Daten wiederverwenden.",
+    "changed": true,
+    "why": "Der Glossarbegriff Archivvolume benennt die gespeicherten Sicherungsdateien konsistent."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\" alt=\"Referenz zu vollständigen und inkrementellen WordPress-Sicherungen: Übersicht des dosya-WordPress-Plugins.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referenz zu vollständigen und inkrementellen WordPress-Sicherungen: Übersicht des dosya-WordPress-Plugins. <a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "Jede Zeile nennt die tatsächliche Sicherungsart und die neu gespeicherten Bytes. Eine ersatzweise vollständige Sicherung bleibt unabhängig nutzbar. Eine inkrementelle Sicherung bleibt nur wiederherstellbar, solange ihre referenzierte lokale und Cloud-Kette erhalten bleibt.",
+    "changed": true,
+    "why": "Die Aufzählung erhält die grammatisch natürlichen Artikel."
+  },
+  "body16": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "- [WordPress-Sicherungen verwalten](/integrations/wordpress-backups)\n- [Sicherungsstatus prüfen](/integrations/wordpress-review-backup-status)\n",
+    "changed": false,
+    "why": ""
+  }
+}

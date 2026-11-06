@@ -1,0 +1,38 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "The probe-time 200-character sanitizer limit is not a final stored-name limit after collision suffixing.",
+  "entries": [
+    {
+      "keys": [
+        "body18"
+      ],
+      "sourceClaim": "The stored name is sanitized and limited to 200 characters.",
+      "currentImplementation": "probeUrl sanitizes the source filename to 200 characters before job creation. registerIngestedFile subsequently uses suffixedName on a collision, inserting a numeric marker without reapplying that 200-character cap. Executing the actual pure TypeScript helper with a 200-character .pdf name produced 204 characters with suffix (2) before .pdf. Thus the source claim needs qualification for collisions.",
+      "evidence": [
+        {
+          "file": "apps/api/src/lib/remote-download/probe.ts",
+          "symbol": "sanitizeFilename"
+        },
+        {
+          "file": "apps/api/src/lib/ingest/register.ts",
+          "symbols": [
+            "insertMarker",
+            "suffixedName",
+            "registerIngestedFile"
+          ],
+          "demonstration": {
+            "helper": "suffixedName",
+            "input": "196 a characters followed by .pdf",
+            "inputLength": 200,
+            "collisionNumber": 2,
+            "resultLength": 204,
+            "extensionPreserved": true,
+            "method": "Transpile only the actual pure helper definitions from current source with TypeScript.transpileModule and invoke suffixedName; no API calls or mutations."
+          }
+        }
+      ],
+      "resolution": "Qualify English body18 and affected locales to state that the source name is sanitized to 200 characters before registration and may receive a collision suffix. Keep the German draft faithful to the current English until the coordinated correction, and keep publication pending."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine unterbrochene SFTP-Übertragung wiederholen",
+    "summary": "Setzen Sie nur unveränderte SFTP-Downloads fort. Starten Sie unterbrochene Uploads ab Byte null neu und prüfen Sie die vollständigen Bytes.",
+    "verification": "Am 2026-10-14 lokal anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} und {keep00005} geprüft. Es wurde keine Produktionsübertragung unterbrochen. Die begrenzte Quellkorrektur wurde am 2026-10-23 anhand von {keep00006}, {keep00007}, {keep00008}, {keep00009} und {keep00010} geprüft. SFTP-Cache-TTLs wurden von der separaten Ausbreitung der API-Autorisierung getrennt; einstellbare Listenverzögerung und möglicher Versionsersatz wurden präzisiert. Das Prüfdatum des Gesamtartikels und die Aufnahmen behalten ihren ursprünglichen Prüfumfang. Keine Produktionsaktion ausgeführt.",
+    "keyword0": "Unterbrochenen SFTP-Transfer wiederholen",
+    "keyword1": "SFTP-Clients und zuverlässige Verbindungen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "Vier Schritte: unterbrochene Richtung bestimmen, nur unveränderten Download fortsetzen, unvollständigen Upload neu beginnen und CLOSE-Ergebnis samt Bytes prüfen.",
+    "alt8": "dosya-SFTP-Übersicht mit {keep00038}-Karte und put/get als den vor der Wiederherstellung zu unterscheidenden Richtungen.",
+    "body0": "Auf dem aktuellen SFTP-Gateway unterscheiden sich Download- und Upload-Wiederherstellung. Lesezugriffe erlauben Offsets und damit Fortsetzen unveränderter entfernter Downloads. Schreibzugriffe beginnen leer und speichern erst bei CLOSE. Der Server lädt keine bisherigen Anfangsdaten. Upload-Resume, Append, {keep00011} und {keep00012} können Daten ohne Anfang erzeugen und dürfen nicht genutzt werden.",
+    "body2": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}Vier Schritte: unterbrochene Richtung bestimmen, nur unveränderten Download fortsetzen, unvollständigen Upload neu beginnen und CLOSE-Ergebnis samt Bytes prüfen. {keep00021}Screenshot in voller Größe öffnen{keep00022}.{keep00023}{keep00024}",
+    "body4": "Ein unterbrochener Upload ohne erfolgreiches CLOSE hinterlässt normalerweise keine gespeicherte entfernte Datei. Geht die Antwort nach Speicherung verloren, können vollständige Datei oder neue Version schon existieren. Prüfen Sie dosya vor Wiederholung, um unnötigen Ersatz zu vermeiden.",
+    "body6": "## Schritte",
+    "body8": "1. Notieren Sie Upload oder Download, Quell- und Zielpfade, letzte Clientmeldung und beidseitig sichtbare Größen. Nutzen Sie noch keine allgemeine Schaltfläche {keep00036}.\n2. Prüfen Sie vor Download-Fortsetzung unveränderten entfernten Namen, Bytezahl und Version seit Beginn der lokalen Teilkopie. Bei Änderung löschen oder isolieren Sie diese und beginnen bei Byte null.\n3. Setzen Sie nur unveränderte Downloads per Offset-Lesezugriff fort. Vergleichen Sie Endgröße und lokale Prüfsumme mit einer vertrauenswürdigen Quelle. Ab 64 MiB liest dosya aus einem begrenzten Bereichscache.\n4. Prüfen Sie Uploadziele in dosya-{keep00037} und per neuer SFTP-Liste. Behalten Sie bereits vollständige Ziele. Sonst senden Sie die ganze lokale Datei ab Offset null mit eindeutigem temporärem Namen.\n5. Warten Sie auf die letzte CLOSE-Antwort. Vergleichen Sie entfernten Namen und Größe. Laden Sie zur Prüfsummenkontrolle zurück. Ersetzen oder entfernen Sie andere Kopien erst nach Prüfung.\n6. Beachten Sie bei API 429 die gemeldete Wartezeit. Bei unklarem CLOSE nach Netzwerk- oder 5xx-Fehler prüfen Sie das Ziel vor erneutem Schreiben. Behalten Sie bei Inhaltsabweichung beide Dateien.",
+    "body10": "{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}dosya-SFTP-Übersicht mit {keep00038}-Karte und put/get als den vor der Wiederherstellung zu unterscheidenden Richtungen. {keep00030}Screenshot in voller Größe öffnen{keep00031}.{keep00032}{keep00033}",
+    "body12": "Vollständiger Upload unter bestehendem Dateinamen nutzt dosyas Versionspfad. Er kann aktuelle Bytes ersetzen und eine frühere Version innerhalb der Aufbewahrungsregeln erhalten. Ein neuer Name lässt bestehende aktuelle Bytes bis zur Prüfung unverändert. Leere Uploads werden derzeit nicht gespeichert.",
+    "body14": "Die bereitgestellte Uploadobergrenze ist 352 MiB. Die Workspace-Richtlinie, freier Speicher und Rollen-/Zugangsdatenlimits können kleinere Dateien ablehnen. Oberhalb der aktiven Grenze ist ein anderer unterstützter Uploadweg nötig, kein Offset-Trick.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Ein unveränderter Download wird vollständig und lokal geprüft fortgesetzt. Oder ein Upload beginnt bei Byte null und speichert genau eine geprüfte entfernte Kopie. Unvollständige Anfangsdaten gelten nicht als gültiger dosya-Upload.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [Einen SFTP-Client verbinden]({keep00034})\n- [SFTP-Fehler beheben]({keep00035})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body8": {
+      "term": "Resume is an English control in an unspecified external SFTP client, not the dosya-web Fortsetzen action."
+    },
+    "body0": {
+      "term": " This is downloading a remote SFTP file, not the separate Download per URL feature. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body14": {
+      "term": " Path here names a network route, in-memory read method or recovery route; the same actual file path or endpoint remains explicit."
+    },
+    "body18": {
+      "term": " Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    }
+  }
+}

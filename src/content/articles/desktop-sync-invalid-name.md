@@ -2,7 +2,7 @@
 {
   "articleId": "hc-desktop-sync-invalid-name",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Fix a desktop sync invalid-name error",
   "summary": "Use the exact desktop sync error to decide whether a name needs changing, retry that item, and confirm the corrected path reaches the cloud.",
   "category": "desktop",
@@ -30,7 +30,7 @@ An unusual name is not automatically invalid. Use the exact message in **Issues*
 
 Open **Sync** and expand the **N files not synced** pill. The expanded list is titled **N files could not be synced** and shows the path, the server or operating-system error, and either **will retry** or **won’t retry**. Keep a copy before renaming a path used by another application.
 
-Dosya’s direct upload endpoint trims whitespace, replaces `/` and `\` with `_`, strips control characters, and changes a whole `.` or `..` name to `_`. It rejects a blank result and a name over 255 characters with **Name too long (max 255)**. Characters such as `<`, `>`, double quotes, and apostrophes are not universally rejected by that server policy.
+Dosya’s direct upload endpoint trims whitespace, replaces `/` and `\` with `_`, strips control characters, and changes a whole `.` or `..` name to `_`. If sanitizing leaves the name blank, it returns **file_name is required**. A name over 255 characters returns **Name too long (max 255)**. Characters such as `<`, `>`, double quotes, and apostrophes are not universally rejected by that server policy.
 
 ## Steps
 

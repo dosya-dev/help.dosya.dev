@@ -1,0 +1,47 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Enregistrer un téléchargement API sur disque en continu",
+    "summary": "Suivez la redirection de téléchargement contrôlée de dosya sans transmettre la clé API, écrivez le flux du stockage sur disque et validez le fichier avec ses métadonnées.",
+    "verification": "Vérifié localement le 15/10/2026 avec apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/files/[id]/download.ts, apps/api/src/pages/api/files/[id]/download-url.ts, apps/api/src/pages/api/files/[id]/raw.ts et apps/api/src/lib/download-ttl.ts. Aucun téléchargement depuis la production n’a été effectué.",
+    "keyword0": "télécharger en continu via l’API",
+    "keyword1": "processus de lecture de l’API REST",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Processus en quatre panneaux : noter les métadonnées du fichier, capturer l’URL contrôlée de la réponse 302, recevoir le flux sans identifiant dosya et vérifier le nombre d’octets.",
+    "alt8": "Présentation développeur dosya : accès API et SDK pour enregistrer un téléchargement API en continu sur disque.",
+    "body0": "La route de téléchargement standard autorise la requête, puis renvoie HTTP 302 vers une URL de stockage présignée valable cinq minutes. La route brute reste sur dosya et accepte les plages d’octets. Ces contrats sont distincts : une réponse 302 n’est pas un flux de fichier.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" alt=\"Processus en quatre panneaux : noter les métadonnées du fichier, capturer l’URL contrôlée de la réponse 302, recevoir le flux sans identifiant dosya et vérifier le nombre d’octets.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Le schéma couvre la consignation des métadonnées du fichier, la capture de l’URL contrôlée de la réponse 302, la réception du flux sans identifiant dosya et la validation du nombre d’octets. <a class=\"workflow-map-full\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "## Avant de commencer",
+    "body6": "- Une clé API autorisant la lecture suffit, mais le rôle dans l’espace de travail doit donner accès à la page **Fichiers** et inclure `download_files`.\n- Relevez l’identifiant du fichier. Ajoutez `version=N` pour une version précédente ou `ut=token` uniquement si votre processus a reçu un jeton de déverrouillage.\n- Écrivez dans un chemin local temporaire pour qu’une réponse interrompue ne remplace jamais un fichier vérifié.",
+    "body8": "## Étapes",
+    "body10": "1. Récupérez d’abord les métadonnées et notez le nom et la taille attendus. Refusez la tâche si la version ou le contexte de déverrouillage choisi diffère de celui prévu par l’appelant.\n2. Demandez `GET /api/files/file_id/download` sans suivi automatique des redirections. Exigez 302 et lisez `Location`. L’URL signée expire normalement après 300 secondes.\n3. Ouvrez `Location` dans une requête distincte, sans `Authorization` ni clé API dosya. Écrivez les blocs de réponse dans le fichier temporaire au fil de leur arrivée, sans mettre l’objet entier en mémoire tampon.\n4. Vous pouvez aussi appeler `GET /api/files/file_id/download-url`. Son JSON contient `url`, `size`, `name` et `region`. La durée de validité demandée vaut 300 secondes par défaut et ne peut dépasser 3 600 secondes.\n5. Pour télécharger des octets avec reprise, utilisez `GET /api/files/file_id/raw` avec `Range: bytes=start-`. Attendez 206 et `Accept-Ranges`. Une plage hors de l’objet renvoie 416.\n6. À la fermeture du flux, comparez le nombre d’octets écrits à celui indiqué dans les métadonnées ou à `size` de download-url. Ne renommez le fichier temporaire vers sa destination finale qu’après validation.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Présentation développeur dosya : accès API et SDK pour enregistrer un téléchargement API en continu sur disque.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La présentation développeur fournit les accès API et SDK cités dans « Enregistrer un téléchargement API sur disque en continu ». <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body14": "## Résultat attendu",
+    "body16": "Le client enregistre l’objet complet sans exposer son identifiant API à l’hôte de stockage. Un téléchargement complet contient le nombre d’octets attendu ; une requête brute reprise renvoie la plage restante correcte.",
+    "body18": "## Dépannage",
+    "body20": "**La première réponse est 302.** C’est la réponse de réussite prévue par la route standard. Suivez `Location` dans une requête sans identifiant.",
+    "body22": "**L’URL signée a expiré.** Demandez une nouvelle URL après réautorisation, sans modifier sa chaîne de requête.",
+    "body24": "**La requête brute renvoie 416.** Comparez la taille locale partielle à la taille distante actuelle. Recommencez si le fichier partiel la dépasse ou correspond à une autre version.",
+    "body26": "## Guides associés",
+    "body28": "- [Lister les fichiers avec l’API](/developers/api-list-files)\n- [Traiter les erreurs de l’API](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Octets est le pluriel français de byte. La notation d’unité parenthétique « (o) » n’est pas requise dans cette prose."
+    },
+    "body0": {
+      "term": "Octets est le pluriel français de byte. La notation d’unité parenthétique « (o) » n’est pas requise dans cette prose."
+    },
+    "body2": {
+      "term": "Octets est le pluriel français de byte. La notation d’unité parenthétique « (o) » n’est pas requise dans cette prose."
+    },
+    "body10": {
+      "term": "Octets est le pluriel français de byte. La notation d’unité parenthétique « (o) » n’est pas requise dans cette prose."
+    },
+    "body16": {
+      "term": "Octets est le pluriel français de byte. La notation d’unité parenthétique « (o) » n’est pas requise dans cette prose. Match signifie correspondre à la taille attendue, pas une occurrence de recherche."
+    }
+  }
+}

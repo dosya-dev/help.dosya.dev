@@ -1,0 +1,51 @@
+---
+import {languageNames,languageTags,type Locale} from '../lib/locales';
+interface Props {locale:Locale;links:{locale:Locale;href:string}[];label:string}
+const {locale,links,label}=Astro.props;
+// Inline SVG flags: emoji flags render as letter pairs on Windows. English uses
+// the UK flag. Every flag is drawn into a 3:2 box (slice crops wider ratios).
+const flags:Record<string,{viewBox:string;body:string}>={
+  en:{viewBox:'0 0 60 30',body:'<rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>'},
+  tr:{viewBox:'0 0 30 20',body:'<rect width="30" height="20" fill="#E30A17"/><circle cx="10" cy="10" r="5" fill="#fff"/><circle cx="11.25" cy="10" r="4" fill="#E30A17"/><path d="M13.5 10l1.727-.561V7.622l1.068 1.47 1.728-.562L16.955 10l1.068 1.47-1.728-.562-1.068 1.47v-1.817z" fill="#fff"/>'},
+  de:{viewBox:'0 0 5 3',body:'<rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/>'},
+  fr:{viewBox:'0 0 3 2',body:'<rect width="3" height="2" fill="#CE1126"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002654"/>'},
+  'pt-br':{viewBox:'0 0 30 20',body:'<rect width="30" height="20" fill="#009739"/><path d="M15 2L28 10 15 18 2 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="5" fill="#002776"/><path d="M10.3 8.2q5-.9 9 3" fill="none" stroke="#fff" stroke-width=".7"/>'},
+  es:{viewBox:'0 0 3 2',body:'<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'},
+};
+const flag=(code:string)=>flags[code];
+---
+<details class="language-menu">
+  <summary aria-label={`${label}: ${languageNames[locale]}`}>
+    {flag(locale)&&<svg class="flag" viewBox={flag(locale).viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={flag(locale).body} />}
+    <span class="language-current">{languageNames[locale]}</span>
+    <svg class="language-chevron" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 011.06 0L10 11.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 9.28a.75.75 0 010-1.06z" clip-rule="evenodd" /></svg>
+  </summary>
+  <ul class="language-options">
+    {links.map(link=><li><a href={link.href} hreflang={languageTags[link.locale]} lang={languageTags[link.locale]} aria-current={link.locale===locale?'true':undefined}>
+      {flag(link.locale)&&<svg class="flag" viewBox={flag(link.locale).viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={flag(link.locale).body} />}
+      <span>{languageNames[link.locale]}</span>
+      {link.locale===locale&&<svg class="language-check" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>}
+    </a></li>)}
+  </ul>
+</details>
+
+<script>
+  const menu=document.querySelector<HTMLDetailsElement>('.language-menu');
+  if(menu){
+    // Search results follow the reader into the other language.
+    menu.addEventListener('click',event=>{
+      const link=(event.target as Element).closest<HTMLAnchorElement>('a[hreflang]');
+      if(!link||!location.pathname.endsWith('/search')||!location.search)return;
+      event.preventDefault();
+      const url=new URL(link.href);
+      url.search=location.search;
+      location.assign(url.href);
+    });
+    document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target as Node))menu.open=false;});
+    menu.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||!menu.open)return;
+      menu.open=false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>

@@ -1,0 +1,61 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Sube un archivo cifrado de Vault desde el escritorio",
+    "summary": "Sube archivos a un espacio de Vault desbloqueado, conoce el cifrado local y los límites de almacenamiento y resuelve errores de carpeta o cuota en escritorio.",
+    "verification": "Verificación local con {keep00000}, {keep00001}, {keep00002} y {keep00003}. No se probó el comportamiento en producción ni se realizó ninguna acción en producción.",
+    "keyword0": "subir a Vault desde escritorio",
+    "keyword1": "Vault en la aplicación de escritorio",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "almacenamiento en la nube desde escritorio",
+    "alt7": "Flujo de subida de Vault en escritorio: elige un espacio desbloqueado y espera la confirmación Subido.",
+    "alt8": "Cifrado de Vault: el texto sin cifrar permanece en el dispositivo y los fragmentos cifrados llegan al almacenamiento en la nube.",
+    "body0": "Vault cifra cada archivo elegido en el ordenador antes de subir el texto cifrado. El cliente actual de escritorio lee un archivo entero en memoria y lo divide según su contenido: tamaño mínimo objetivo de 256 KiB, media aproximada de 1 MiB y máximo de 4 MiB sin cifrar por fragmento. El último puede ser menor de 256 KiB.",
+    "body2": "{keep00004}{keep00005}{keep00006}{keep00007}{keep00008}Elige archivos dentro del espacio previsto y espera la confirmación de subida con su nombre. {keep00009}Abrir captura a tamaño completo{keep00010}.{keep00011}{keep00012}",
+    "body4": "## Antes de empezar",
+    "body6": "- Desbloquea **Vault**, abre un espacio y navega a la carpeta de destino que muestra la ruta de navegación.\n- Comprueba el almacenamiento libre del espacio de trabajo vinculado a ese espacio. Los bytes de Vault cuentan para el plan activo del propietario y cualquier límite del espacio de trabajo en GB enteros; el rechazo por cuota pide vaciar la papelera o ampliar la capacidad.\n- Elige archivos que quepan en la memoria del dispositivo. El proceso de interfaz almacena cada archivo antes de cifrarlo: los muy grandes pueden fallar localmente aunque quede cuota en la nube.\n- Debes seguir siendo miembro del espacio cifrado. La subida no exige un plan aparte de Vault, pero el espacio de trabajo de destino debe existir y tener cuota disponible.",
+    "body8": "## Pasos",
+    "body10": "1. En **Vault**, elige el espacio correcto y abre la carpeta de destino.\n2. Pulsa {keep00024}, elige uno o más archivos y confirma el selector del sistema. La cuadrícula indica actividad mientras se procesan en secuencia.\n3. También puedes arrastrar archivos sueltos al área discontinua de Vault. Si sueltas un directorio, muestra {keep00025}. Solo se suben archivos sueltos del nivel superior; no se importa el contenido de subcarpetas.\n4. Mantén abierta la aplicación hasta que el aviso diga {keep00026} e indique el nombre o número de archivos.\n5. Confirma que cada tarjeta nueva de archivo cifrado aparece en la misma carpeta. Su etiqueta de extensión deriva del nombre; no es una vista previa descifrada.",
+    "body12": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}La subida envía fragmentos y metadatos cifrados en lugar del contenido original del archivo. {keep00018}Abrir captura a tamaño completo{keep00019}.{keep00020}{keep00021}",
+    "body14": "## Almacenamiento, cifrado y recuperación",
+    "body16": "Cada fragmento admite hasta 4.194.304 bytes sin cifrar; el cifrado autenticado añade 16 bytes al enviarlo. Un manifiesto de archivo cifrado registra la secuencia y la raíz de integridad; otro manifiesto raíz firmado vincula la raíz Merkle del índice de carpetas. El límite por fragmento no limita el archivo a 4 MiB.",
+    "body18": "Si un espacio antiguo no está vinculado a un espacio de trabajo de almacenamiento vigente, la primera subida puede recibir HTTP 412. La aplicación lo vincula al espacio de trabajo activo y reintenta una vez. Esto decide qué espacio de trabajo paga los bytes: confirma el activo antes de subir.",
+    "body20": "## Resolución de problemas",
+    "body22": "- {keep00027} seguido de un mensaje de cuota: vacía la papelera del espacio de trabajo, aumenta su límite administrativo o usa un plan con almacenamiento suficiente para toda la cuenta.\n- **This Space is not attached to a storage workspace yet - attach it to one of your workspaces before adding files** indica que no hay un espacio de trabajo válido al que cargar el uso. Elige uno activo válido y reintenta.\n- {keep00028} Reintenta un archivo pequeño para distinguir un problema de memoria o conexión de uno propio de ese archivo. Los anteriores que se subieron bien se conservan; no es un lote que se complete o revierta entero.\n- No des por hecho que soltar una carpeta conservó su árbol. Crea antes la estructura en un cliente compatible o sube sus archivos a la carpeta actual de Vault.",
+    "body24": "## Resultado esperado",
+    "body26": "dosya muestra {keep00029}, actualiza la carpeta elegida y muestra los elementos confirmados correctamente. El contenido se cifró localmente; el almacenamiento recibe fragmentos de texto cifrado, un manifiesto de archivo cifrado y el índice de carpetas cifrado. Otro manifiesto raíz firmado vincula la raíz Merkle del índice. El fallo de un archivo posterior no revierte los ya completados.",
+    "body28": "## Guías relacionadas",
+    "body30": "- [Conoce Vault]({keep00022})\n- [Recupera Vault]({keep00023})\n"
+  },
+  "terms": [
+    {
+      "en": "chunk",
+      "es": "fragmento",
+      "pos": "noun m",
+      "where": "Vault and desktop content-defined binary pieces of a file; exact protocol identifiers stay unchanged.",
+      "rejected": []
+    },
+    {
+      "en": "manifest",
+      "es": "manifiesto",
+      "pos": "noun m",
+      "where": "Vault encrypted file manifest and signed root manifest cryptographic records; exact protocol fields remain unchanged.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body16": {
+      "decimal": "4.194.304 is Spanish thousands grouping of exact plaintext byte maximum, not decimal notation.",
+      "term": "Bytes sin cifrar uses adjective form of plaintext for byte count, preserving maximum and authenticated-encryption overhead; texto sin cifrar is noun phrase."
+    },
+    "body22": {
+      "term": "Import is importing directory contents, not a remote-import job noun importación."
+    },
+    "title": {
+      "term": "Sube is tú imperative of subir, appropriate Help instruction."
+    },
+    "summary": {
+      "term": "Sube is tú imperative of subir, appropriate Help instruction."
+    }
+  }
+}

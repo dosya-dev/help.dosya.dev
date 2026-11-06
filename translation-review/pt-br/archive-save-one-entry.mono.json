@@ -1,0 +1,94 @@
+{
+  "title": {
+    "text": "Salve uma entrada de um arquivo compactado no dosya",
+    "changed": true,
+    "why": "Inclui o artigo para tornar o título mais natural."
+  },
+  "summary": {
+    "text": "Salve uma entrada elegível de um arquivo compactado como arquivo independente no dosya. Entenda destino, cota, limite de 4 GiB, permissões e verificações de efeitos parciais.",
+    "changed": true,
+    "why": "Inclui o artigo para deixar a frase mais natural, mantendo a referência às verificações de efeitos parciais."
+  },
+  "verification": {
+    "text": "Verificado localmente com apps/web/src/components/archive-viewer/archive-viewer.tsx, apps/api/src/pages/api/files/[id]/archive/save.ts, apps/api/src/lib/container/refusals.ts, apps/web/src/components/folder-picker-dialog.tsx e apps/api/src/lib/ingest/register.ts. O salvamento em produção não foi testado novamente.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "salvar uma entrada de arquivo compactado",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "detalhes de inspeção e extração de arquivos compactados",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "ajuda do dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "armazenamento na nuvem",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Fluxo de trabalho para salvar do arquivo compactado: selecione uma entrada elegível, escolha o destino, confirme Save here e confira o arquivo independente e o sufixo de conflito, se houver.",
+    "changed": false
+  },
+  "body0": {
+    "text": "**Salvar no dosya** copia uma entrada de arquivo compactado para um novo arquivo independente na nuvem. O contêiner de origem permanece intacto, e o novo objeto consome cota de armazenamento.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14.webp\" alt=\"Fluxo de trabalho para salvar do arquivo compactado: selecione uma entrada elegível, escolha o destino, confirme Save here e confira o arquivo independente e o sufixo de conflito, se houver.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Fluxo de trabalho para salvar do arquivo compactado: selecione uma entrada elegível, escolha o destino, confirme Save here e confira o arquivo independente e o sufixo de conflito, se houver. <a class=\"workflow-map-full\" href=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-save-one-entry-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho real</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "### Antes de começar",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Você precisa de acesso de visualização ao arquivo compactado de origem e permissão de envio na pasta de destino.\n- A entrada deve ser um arquivo, não um diretório. Entradas ZIP criptografadas e métodos de compressão diferentes de Store ou Deflate são recusados.\n- Uma entrada salva não pode exceder 4 GiB. O espaço de trabalho também precisa de cota restante suficiente, e o arquivo deve atender às regras de nome e de tamanho por arquivo.",
+    "changed": true,
+    "why": "Esclarece que as regras de nome e tamanho se aplicam ao arquivo."
+  },
+  "body8": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Abra o arquivo compactado em **Arquivos** e selecione a linha elegível exata em **Conteúdo do arquivo**.\n2. Confira o nome normalizado, a posição completa nas pastas e o tamanho descompactado. Veja a prévia primeiro, se houver um visualizador.\n3. Escolha **Salvar no dosya**. Em **Salvar na pasta**, acesse o destino desejado e acessível.\n4. Selecione a pasta e pressione **Salvar aqui**. Só selecionar não inicia a cópia.\n5. Aguarde a resposta de criação, abra o destino em **Arquivos** e compare o nome retornado, o tamanho em bytes e a prévia com a entrada de origem. Um conflito gera `name (2).ext`, depois `name (3).ext`, em vez de uma nova versão do arquivo existente.",
+    "changed": false
+  },
+  "body12": {
+    "text": "### Recusas e recuperação",
+    "changed": false
+  },
+  "body14": {
+    "text": "**This entry is password-protected.** é uma recusa 409. Compressão incompatível retorna 415, e um arquivo compactado malformado pode retornar 422. Uma entrada maior que 4 GiB retorna 413. Falhas no destino também podem decorrer de problemas de permissão de envio, caminhos bloqueados ou ocultos, regras de nomes, limites de tamanho por arquivo ou cota insuficiente no espaço de trabalho.",
+    "changed": true,
+    "why": "Melhora o paralelismo da lista de possíveis causas de falha."
+  },
+  "body16": {
+    "text": "Se a requisição falhar antes do registro, nenhum novo arquivo deve aparecer. O registro mantém a pasta de destino selecionada, mas resolve conflitos com nomes ativos usando um sufixo numérico antes da extensão. Após 50 conflitos, usa um marcador curto com o ID do arquivo. Se a resposta ficar incerta após a conexão cair, atualize o destino escolhido e busque o nome desejado antes de tentar novamente. Repetir uma requisição concluída pode criar outro arquivo independente. Excluir depois uma cópia salva com sucesso é uma ação separada que a envia à lixeira.",
+    "changed": false
+  },
+  "body18": {
+    "text": "Ao contrário de **Salvar tudo no dosya**, salvar uma entrada não tem o limite de 500 arquivos por pasta, pois processa um índice numérico. A cópia salva deixa de depender do arquivo compactado para o acesso normal.",
+    "changed": false
+  },
+  "body20": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body22": {
+    "text": "O destino selecionado contém um arquivo independente com o mesmo conteúdo e tamanho da entrada. O nome pode ter um sufixo de conflito. O ZIP, ISO ou IMG original permanece no lugar, sem ser reduzido, renomeado ou marcado como extraído.",
+    "changed": false
+  },
+  "body24": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body26": {
+    "text": "- [Salve arquivos de um arquivo compactado](/files/archive-save-entry)\n- [Inspecione um arquivo compactado antes de extrair arquivos](/files/archive-preview)\n",
+    "changed": false
+  }
+}

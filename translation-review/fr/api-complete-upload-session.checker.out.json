@@ -1,0 +1,50 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Finaliser et vérifier une importation avec l’API",
+    "summary": "Importez chaque segment multipart, finalisez la session une seule fois, récupérez une réponse perdue à l’aide du statut, puis vérifiez le fichier renvoyé en toute sécurité.",
+    "verification": "Vérifié localement le 15/10/2026 avec ⟦A⟧, ⟦B⟧, ⟦C⟧, ⟦D⟧ et ⟦E⟧. État de production : le processus de finalisation révisé n’a pas encore été revérifié en direct.",
+    "keyword0": "finaliser une session d’importation avec l’API",
+    "keyword1": "sessions d’importation de l’API REST",
+    "keyword2": "aide dosya",
+    "keyword3": "API de stockage cloud",
+    "alt7": "Quatre panneaux : vérifier les numéros de parties importées, demander la finalisation multipart, récupérer un reçu perdu via le statut et valider l’identifiant du fichier renvoyé et le nombre d’octets.",
+    "alt8": "Référence pour « Finaliser et vérifier une importation via l’API » : présentation de l’API REST dosya avec les liens Get API Key (clé API) et View SDKs.",
+    "body0": "La finalisation multipart transforme les parties importées en enregistrement de fichier. Elle s’applique uniquement si la création de session a renvoyé un objet ⟦F⟧ non nul ; une importation en un seul PUT s’achève à l’aide de son URL d’importation.",
+    "body2": "⟦AN⟧⟦AO⟧⟦AP⟧⟦AQ⟧⟦AR⟧⟦AS⟧⟦AT⟧⟦AU⟧Quatre panneaux montrent la vérification des numéros de parties importées, la demande de finalisation multipart, la récupération d’un reçu perdu à l’aide du statut, puis la validation de l’identifiant du fichier renvoyé et du nombre d’octets. ⟦AV⟧Ouvrir la capture en taille réelle⟦AW⟧.⟦AX⟧⟦AY⟧",
+    "body4": "## Avant la finalisation",
+    "body6": "Importez les parties vers ⟦G⟧. Les numéros de parties commencent à 1 et ne peuvent pas dépasser ⟦H⟧. Donnez à chaque corps, sauf au dernier, exactement la taille renvoyée par ⟦I⟧ ; le corps final doit être non vide et peut être plus court. La taille actuelle d’une partie est de 10 Mio, et aucun corps ne peut dépasser cette limite. La réutilisation d’un numéro de partie déjà accepté renvoie ⟦J⟧ avec l’ETag enregistré au lieu d’envoyer à nouveau les octets.",
+    "body8": "⟦K⟧ renvoie ⟦L⟧, ⟦M⟧, ⟦N⟧, ⟦O⟧, ⟦P⟧, le tableau numérique ⟦Q⟧ et ⟦R⟧. La valeur de ⟦S⟧ reste nulle jusqu’à la réussite de la finalisation.",
+    "body10": "## Étapes",
+    "body12": "1. Récupérez le statut de la session et comparez ⟦T⟧ avec chaque numéro de 1 à ⟦U⟧.\n2. Renvoyez uniquement les parties manquantes, en conservant exactement ⟦V⟧ pour les parties non finales et en acceptant ⟦W⟧ comme réussite d’une tentative précédente.\n3. Appelez ⟦X⟧ sans corps JSON une fois chaque partie requise présente.\n4. Enregistrez la réponse HTTP 201 : ⟦Y⟧, la valeur réelle de ⟦Z⟧, ⟦AA⟧, ⟦AB⟧, le nom, l’extension, le type MIME, la région et l’heure de création.\n5. Si la réponse de finalisation est perdue, demandez le point de terminaison de statut avant de réessayer ; ⟦AC⟧ et sa valeur ⟦AD⟧ non nulle permettent de récupérer le résultat.\n6. Récupérez ⟦AE⟧ avec un identifiant disposant des droits de lecture ou confirmez le résultat dans dosya, puis comparez la destination, le nom de fichier et le nombre réel d’octets.",
+    "body14": "## Réponses de finalisation",
+    "body16": "Une finalisation multipart réussie renvoie ⟦AF⟧ et ⟦AG⟧. Ce booléen signifie que les parties assemblées n’ont pas été comparées à une empreinte fournie par le client ; il ne signifie pas qu’une différence d’empreinte s’est produite.",
+    "body18": "dosya refuse une session inconnue avec ⟦AH⟧. Il renvoie ⟦AI⟧ lorsqu’aucune importation multipart vers le stockage n’est en cours, et ⟦AJ⟧ lorsqu’il manque des parties. Une finalisation répétée renvoie 409 ⟦AK⟧. Une demande obsolète peut renvoyer ⟦AL⟧.",
+    "body20": "Une session multipart en attente, en cours d’importation ou en échec peut être nettoyée après 24 heures sans activité ; ce délai ne garantit pas l’heure du nettoyage. Une initialisation d’importation ultérieure peut planifier le nettoyage, et la tâche de facturation horaire effectue un passage limité pour D1. Les sessions hébergées par un Durable Object dépendent d’une activité ultérieure d’un membre, tandis que le cycle de vie du stockage abandonne les états multipart inachevés sept jours après leur initialisation, par mesure de secours.",
+    "body22": "Pour les espaces de travail hébergés sur D1, la tâche de facturation supprime les lignes de sessions terminées ou échouées après sept jours : ce délai borne la récupération via le statut d’une réponse de finalisation perdue. Le nettoyage cité n’établit pas cette même durée de conservation pour les sessions hébergées par un Durable Object. Récupérez vite un reçu perdu tant que la route de statut répond. Les lignes en attente ont un seuil d’obsolescence distinct de 600 secondes dans les chemins de nettoyage. Un emplacement de transfert lié à un identifiant, non renouvelé, se rétablit automatiquement après 15 minutes. La finalisation le libère. L’écriture finale dans le stockage et la base de données ne peut pas être annulée via la session d’importation. Toute suppression ultérieure suit le processus normal de mise à la corbeille et de purge des fichiers.",
+    "body24": "Un fichier actif portant le même nom peut être adopté comme nouvelle version. Utilisez un nom de destination unique si vous avez besoin d’un fichier distinct.",
+    "body26": "## Résultat attendu",
+    "body28": "Une réponse HTTP 201 identifie le fichier finalisé et indique le nombre d’octets calculé à partir des parties importées. Une demande de statut ultérieure renvoie ⟦AM⟧ et le même identifiant de fichier.",
+    "body30": "⟦AZ⟧⟦BA⟧⟦BB⟧⟦BC⟧⟦BD⟧Référence pour « Finaliser et vérifier une importation via l’API » : page de présentation de l’API REST dosya avec les liens Get API Key (clé API) et View SDKs. ⟦BE⟧Ouvrir la capture en taille réelle⟦BF⟧.⟦BG⟧⟦BH⟧",
+    "body32": "## Guides associés",
+    "body34": "- [Importer via l’API](⟦BI⟧)\n- [Démarrage rapide de l’API REST](⟦BJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "« octets » est la forme grammaticale française du terme fixe « octet (o) » dans cette phrase."
+    },
+    "alt8": {},
+    "body2": {
+      "term": "« octets » est la forme grammaticale française du terme fixe « octet (o) » dans cette phrase."
+    },
+    "body12": {
+      "term": "« octets » est la forme grammaticale française du terme fixe « octet (o) » dans cette phrase."
+    },
+    "body22": {},
+    "body30": {},
+    "body0": {}
+  },
+  "generator": "codex4everyone/gpt-6.1-sol#medium",
+  "translationReviewedAt": "2026-10-28"
+}

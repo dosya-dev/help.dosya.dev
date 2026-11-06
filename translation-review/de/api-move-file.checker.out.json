@@ -1,0 +1,31 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine Datei über die REST-API sicher verschieben",
+    "summary": "Verschieben Sie Dateien atomar per REST API. Klären Sie Berechtigungs-, Sperr- und Namenskonflikte und prüfen Sie stabile ID und Elternordner durch passende Leseanfragen.",
+    "verification": "Am 2026-10-15 lokal anhand von ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧ geprüft. Produktion weder geändert noch angesprochen.",
+    "keyword0": "Datei per API verschieben",
+    "keyword1": "REST-API-Änderungen absichern",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Datei- und Ziel-IDs erfassen, die Verschiebeanfrage erstellen, HTTP 200 oder Ablehnung auswerten und den gelieferten Elternordner prüfen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zum sicheren Verschieben einer Datei über die REST-API.",
+    "body0": "⟦KEEPTOKENG⟧ ändert den Elternordner einer Datei, während ihre ID und Versionen unverändert bleiben. Senden Sie ⟦KEEPTOKENH⟧ als Zielordner-ID oder ⟦KEEPTOKENI⟧ für den Workspace-Stamm. Ergänzen Sie ⟦KEEPTOKENJ⟧ nur, wenn Sie die Datei in derselben atomaren Anfrage zugleich umbenennen möchten.",
+    "body2": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧Erfassen Sie Datei- und Ziel-IDs, erstellen Sie die Verschiebeanfrage, prüfen Sie die Antwort (HTTP 200 oder Ablehnung) und bestätigen Sie dieselbe Datei-ID unter dem gelieferten Elternordner. ⟦KEEPTOKENAJ⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAK⟧.⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧",
+    "body4": "## Vor dem Start",
+    "body6": "- Nutzen Sie einen REST-API-Schlüssel mit Vollzugriff. Nur-Lese- und Nur-Upload-API-Schlüssel können keine Dateien verschieben.\n- Ihre Workspace-Rolle braucht ⟦KEEPTOKENK⟧. Liefert die Anfrage auch ⟦KEEPTOKENL⟧, braucht sie ⟦KEEPTOKENM⟧.\n- Notieren Sie Datei-ID, aktuellen Ordner und Zielordner. Testen Sie Automatisierung mit einer entbehrlichen Datei.\n- Das Ziel muss zum selben Workspace gehören und für den Anfragenden sichtbar sein.",
+    "body8": "## Schritte",
+    "body10": "1. Lesen Sie Datei und Ziel zuerst. Notieren Sie Datei-ID, aktuellen Elternordner und genaue Ziel-ID vor der Änderung.\n2. Erstellen Sie das Ziel-JSON: ⟦KEEPTOKENN⟧. Nutzen Sie ⟦KEEPTOKENO⟧ für den Stamm oder ergänzen Sie ⟦KEEPTOKENP⟧, wenn Sie die Datei zugleich verschieben und umbenennen.\n3. Senden Sie ⟦KEEPTOKENQ⟧ mit ⟦KEEPTOKENR⟧ und ⟦KEEPTOKENS⟧. Wiederholen Sie den Aufruf nach einer verlorenen Antwort nicht blind.\n4. Verlangen Sie HTTP 200 und lesen Sie ⟦KEEPTOKENT⟧. Status 400 kann bedeuten, dass die Datei bereits im Zielordner liegt. Status 403 weist auf eine Berechtigungs- oder Sperrablehnung hin, Status 404 auf eine nicht verfügbare Ressource und Status 409 auf denselben Namen im Zielordner.\n5. Rufen Sie ⟦KEEPTOKENU⟧ auf. Prüfen Sie, ob dieselbe ID die gewünschte ⟦KEEPTOKENV⟧ und gegebenenfalls den neuen Namen hat. Geben Sie das gelieferte ⟦KEEPTOKENW⟧ weiter. Es ordnet nur D1-Leseanfragen; Dateimetadaten können aus dem Workspace-Repository kommen.\n6. Listen Sie alten und Ziel-Elternordner auf, wenn Folgearbeit von der Zugehörigkeit abhängt. Fahren Sie erst fort, wenn die ID in der alten Liste fehlt und in der Zielliste erscheint.",
+    "body12": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧Die Entwicklerübersicht liefert die API- und SDK-Einstiege aus „Eine Datei über die REST-API sicher verschieben“. ⟦KEEPTOKENAS⟧Screenshot in voller Größe öffnen⟦KEEPTOKENAT⟧.⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Bei Erfolg liefert die API HTTP 200 mit ⟦KEEPTOKENX⟧. Eine passende Metadatenanfrage zeigt dieselbe Datei-ID unter dem gewählten Elternordner. Bei kombinierter Umbenennung zeigt das geprüfte Ergebnis den gelieferten Namen.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Anfrage liefert 409.** Wählen Sie einen anderen ⟦KEEPTOKENY⟧ oder klären Sie das bestehende Zielelement vor Wiederholung.",
+    "body22": "**Anfrage liefert 403.** Prüfen Sie ⟦KEEPTOKENZ⟧, ergänzen Sie für Umbenennen ⟦KEEPTOKENAA⟧ und prüfen Sie Sperren. Geänderte API-Schlüsselberechtigung umgeht weder Workspace-Rolle noch Sperre.",
+    "body24": "**Antwort verloren.** Lesen Sie die Datei vor einer weiteren Änderung. Die Verschieberoute hat keinen Idempotenzschlüssel. Ein geprüftes Ziel bedeutet, dass die erste Anfrage schon geschrieben hat.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Ordneraktionen verwenden](⟦KEEPTOKENAW⟧)\n- [REST-API-Schnellstart](⟦KEEPTOKENAX⟧)\n"
+  },
+  "terms": [],
+  "notes": {}
+}

@@ -1,0 +1,54 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine dosya-MCP-Clientkonfiguration wählen",
+    "summary": "Wählen Sie einen entfernten MCP-Client mit OAuth, tragen Sie die dosya-URL ein und geben Sie einen Workspace frei. Prüfen Sie lesende Dateiwerkzeuge ohne API-Schlüssel.",
+    "verification": "Am 2026-10-15 lokal anhand von src/lib/mcp-integration.ts, src/lib/mcp-integration.unit.test.ts, apps/web/src/pages/profile/ai-apps.tsx, apps/mcp/src/index.ts, apps/mcp/src/server.ts, apps/mcp/src/tools/index.ts, apps/api/src/mcp-gateway.ts, apps/api/src/middleware.ts, apps/api/src/lib/oauth/token-shape.ts geprüft. Produktions-OAuth wurde nicht autorisiert.",
+    "keyword0": "MCP-Clientkonfiguration wählen",
+    "keyword1": "MCP-Client verwenden",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: entfernten OAuth-Client wählen, genau eine MCP-URL eingeben, einen Workspace freigeben und eine nur lesende Suche testen.",
+    "alt8": "dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Wahl einer MCP-Clientkonfiguration.",
+    "body0": "dosya MCP ist ein gehosteter entfernter OAuth-Konnektor unter `https://mcp.dosya.dev/mcp`. Er ist kein lokaler stdio-Server. API-Schlüssel für die dosya-REST-API, Clientgeheimnisse und Shellbefehle gehören nicht in seine Clientkonfiguration.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" alt=\"Vier Schritte: entfernten OAuth-Client wählen, genau eine MCP-URL eingeben, einen Workspace freigeben und eine nur lesende Suche testen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Vier Schritte: entfernten OAuth-Client wählen, genau eine MCP-URL eingeben, einen Workspace freigeben und eine nur lesende Suche testen. <a class=\"workflow-map-full\" href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/mcp-choose-client-config-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Vor dem Start",
+    "body6": "- Wählen Sie einen Client mit Unterstützung für entfernte HTTP-MCP-Server und OAuth. Claude bietet **Settings → Connectors → Add custom connector**. ChatGPT nutzt eigene Konnektoren oder Apps nach Aktivierung des Entwicklermodus, abhängig vom Tarif.\n- Die Autorisierung bindet die Verbindung an einen dosya-Workspace.\n- Der Konnektor stellt neun nur lesende Werkzeuge bereit. Grundlegende Dateiaktionen nutzen `files.read`. Kontoangaben erfordern die gesonderte erweiterte Freigabe `account.read`.",
+    "body8": "## Schritte",
+    "body10": "1. Öffnen Sie die Konnektoreinstellungen des Clients. Nimmt er nur einen lokalen Befehl, ein stdio-Programm oder ein festes Bearer-Token an, wählen Sie einen entfernten Client mit OAuth.\n2. Fügen Sie einen eigenen Konnektor mit genau `https://mcp.dosya.dev/mcp` als Server-URL hinzu. Lassen Sie Felder für API-Schlüssel, Clientgeheimnis, Befehl und Umgebung leer.\n3. Starten Sie OAuth, melden Sie sich bei dosya an, prüfen Sie die angefragten Berechtigungsumfänge und wählen Sie den gewünschten Workspace. Prüfen Sie seinen Namen, statt nur den bequem erreichbaren freizugeben.\n4. Kehren Sie zum Client zurück. Er muss den Konnektor als verbunden melden. Zeigt er verfügbare Werkzeuge, prüfen Sie den erwarteten nur lesenden Satz, bevor Sie einem Modell Kontext geben.\n5. Listen oder suchen Sie probeweise Dateien mit geringer Auswirkung. Die Ergebnisse müssen zum gebundenen Workspace gehören. Es darf kein Werkzeug zum Erstellen, Umbenennen, Verschieben, Hochladen, Freigeben oder Löschen angeboten werden.\n6. Fordern Sie Kontoangaben nur bei Bedarf an und bestätigen Sie die Erweiterung `account.read` bewusst. Entfernen und verbinden Sie den Konnektor neu, um seinen gebundenen Workspace zu wechseln.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"dosya-Entwicklerübersicht mit API- und SDK-Einstiegen zur Wahl einer MCP-Clientkonfiguration.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Entwicklerübersicht liefert die in dieser Anleitung zur MCP-Clientkonfiguration genannten API- und SDK-Einstiege. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body14": "## Erwartetes Ergebnis",
+    "body16": "Der Client schließt OAuth am entfernten Server ab und listet die nur lesenden MCP-Werkzeuge von dosya auf. Er erhält nur Daten aus dem beim Verbinden freigegebenen Workspace. Die Konfiguration enthält keinen REST-API-Schlüssel.",
+    "body18": "## Fehlerbehebung",
+    "body20": "**Der Client verlangt einen Befehl oder ein stdio-Paket.** Dieses Format unterstützt den entfernten dosya-Konnektor nicht. Nutzen Sie einen Client mit entferntem HTTP-MCP und OAuth.",
+    "body22": "**REST-API-Anmeldung scheitert an der MCP-URL.** Entfernen Sie den API-Schlüssel. MCP-Token sind an `mcp.dosya.dev` als Empfänger gebunden. Umgekehrt lehnt die REST-API-Middleware diese Token ab.",
+    "body24": "**Der falsche Workspace erscheint.** Trennen und autorisieren Sie erneut. Wählen Sie bei OAuth den richtigen Workspace. Werkzeugargumente können die gebundene Freigabe nicht verlassen.",
+    "body26": "## Weitere Anleitungen",
+    "body28": "- [Einen MCP-Client verbinden](/developers/mcp-connect)\n- [MCP-Fehler beheben](/troubleshooting/mcp)\n"
+  },
+  "terms": [
+    {
+      "en": "MCP tool",
+      "de": "MCP-Werkzeug",
+      "pos": "noun n",
+      "where": "Help: a Model Context Protocol operation registered by the remote dosya server. Short Werkzeug is allowed within an established MCP context; machine tool names stay exact.",
+      "rejected": []
+    },
+    {
+      "en": "MCP resource",
+      "de": "MCP-Ressource",
+      "pos": "noun f",
+      "where": "Help: a registered MCP resource object, distinct from the protected OAuth resource/audience URL and ordinary stored files.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body6": {
+      "source-accuracy": "The source still counts nine MCP tools. Current code registers ten including search_content. Preserve source fidelity in this unpublished draft; coordinate English/locales/diagrams before publication. See mcp-list-tools-resources.source-discrepancies.json.",
+      "term": "The English Settings → Connectors → Add custom connector path belongs to the external Claude client and remains exact. The dosya German Einstellungen catalog does not localize that external surface."
+    },
+    "body10": {
+      "term": "Melden Sie sich … an is the separable German imperative for the same browser account sign-in, not API-key authentication. This retains blank API-key fields, an unselected optional scope or a stopped client. It is not the unrelated Workspace verlassen command."
+    }
+  }
+}

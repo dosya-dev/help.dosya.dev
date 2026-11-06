@@ -1,0 +1,58 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Cancelar um download por URL ativo",
+    "summary": "Cancele um download por URL na fila ou em transferência, entenda a disputa com a conclusão e remova a linha encerrada sem excluir um arquivo cujo download já terminou.",
+    "verification": "Revisão local de “Cancelar um download por URL ativo” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+    "keyword0": "cancelar download por URL",
+    "keyword1": "operações de download por URL",
+    "keyword2": "ajuda dosya",
+    "keyword3": "integração com armazenamento na nuvem",
+    "alt7": "Mapa de quatro etapas para cancelar um download por URL ativo: identifique a linha ativa pelo nome do arquivo e horário de início, confirme o espaço de trabalho atual. Escolha o X da linha enquanto a dica de ferramenta diz Cancel download, clique só uma vez. Em Cancelled, confira o destino e exija que nenhum arquivo parcial tenha sido registrado. Em Done, mantenha ou exclua o arquivo de destino. Remover da lista só remove o histórico.",
+    "alt8": "Referência para cancelar um download por URL ativo: visão geral de Remote Downloads do dosya.",
+    "body0": "O controle X tem dois sentidos na tabela atual de **Download remoto**: uma linha ativa usa **Cancelar download**, enquanto uma linha concluída, com falha ou cancelada usa **Remover da lista**. Não há janela de confirmação.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14.webp\" alt=\"Mapa de quatro etapas para cancelar um download por URL ativo: identifique a linha ativa pelo nome do arquivo e horário de início, confirme o espaço de trabalho atual. Escolha o X da linha enquanto a dica de ferramenta diz Cancel download, clique só uma vez. Em Cancelled, confira o destino e exija que nenhum arquivo parcial tenha sido registrado. Em Done, mantenha ou exclua o arquivo de destino. Remover da lista só remove o histórico.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Este mapa mostra como cancelar um download por URL ativo: de “Identifique a linha ativa pelo nome do arquivo e horário de início, confirme o espaço de trabalho atual.”, passa por “Escolha o X da linha enquanto a dica de ferramenta diz Cancel download, clique só uma vez.” e “Em Cancelled, confira o destino e exija que nenhum arquivo parcial tenha sido registrado.” e termina em “Em Done, mantenha ou exclua o arquivo de destino. Remover da lista só remove o histórico.”. <a class=\"workflow-map-full\" href=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-cancel-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Antes de começar",
+    "body6": "Use a mesma conta no dosya que iniciou a tarefa. Outro membro recebe **Only the person who started this download can remove it**, mesmo que possa ver o espaço de trabalho.",
+    "body8": "Tarefas na fila, em transferência ou em finalização estão ativas. O cancelamento é uma tentativa, verificada em um ponto de confirmação definido. Se a requisição de cancelamento perder a disputa com a conclusão, a linha exibe **Concluído** e o arquivo registrado é preservado.",
+    "body10": "## Etapas",
+    "body12": "1. Abra **Integrações → Download remoto** no espaço de trabalho exibido ao enviar a tarefa. Confira o nome do arquivo e o horário de início.\n2. Confirme que o indicador mostra **Queued**, **Downloading** ou **Finalizing** e que a dica de ferramenta do X diz **Cancelar download**.\n3. Escolha o X uma vez. A página envia a requisição de cancelamento imediatamente, sem pedir outra confirmação.\n4. Aguarde a próxima atualização, que ocorre a cada três segundos enquanto houver uma tarefa ativa na página. Leia o indicador resultante em vez de presumir que o cancelamento ocorreu primeiro.\n5. Se o indicador mudar para **Cancelado**, confira se nenhum arquivo com o resultado dessa tarefa foi registrado na pasta selecionada. O armazenamento parcial do download por URL é limpo.\n6. Se a linha exibir **Concluído**, mantenha ou exclua o arquivo concluído separadamente. Escolha o X da linha encerrada só quando quiser que **Remover da lista** oculte a tarefa.",
+    "body14": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"Referência para cancelar um download por URL ativo: visão geral de Remote Downloads do dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para cancelar um download por URL ativo: visão geral de Remote Downloads do dosya. <a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body16": "## Resultado esperado",
+    "body18": "Se ocorrer primeiro, o cancelamento interrompe a transferência, remove o armazenamento parcial e deixa a linha com **Cancelado**. Se a conclusão ocorrer primeiro, a linha exibe **Concluído** com o arquivo intacto. Remover qualquer uma dessas linhas só oculta o histórico. Não exclui um arquivo concluído nem reduz a contagem de tarefas no limite de 20 por janela móvel de 24 horas.",
+    "body20": "Se o X informar **Não foi possível remover o download**, recarregue o espaço de trabalho e confira se entrou com a conta que iniciou a tarefa. Não clique repetidamente enquanto a disputa com a finalização se resolve.",
+    "body22": "## Guias relacionados",
+    "body24": "- [Baixar um arquivo por URL](/integrations/remote-download)\n- [Entender os limites de armazenamento](/uploading/storage-usage)\n"
+  },
+  "terms": [
+    {
+      "en": "commit boundary (remote download)",
+      "pt-BR": "ponto de confirmação",
+      "pos": "noun m",
+      "where": "Defined cancellation check boundary before multipart completion or file registration; not a user confirmation dialog",
+      "rejected": []
+    },
+    {
+      "en": "completion race (remote download)",
+      "pt-BR": "disputa com a conclusão",
+      "pos": "noun f",
+      "where": "Cancellation and completion competing at server commit boundaries; neither success outcome is guaranteed",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "alt7": {
+      "term": "Mapa de quatro etapas describes a workflow diagram, not an n8n automation workflow. Identifique corresponds to matching filename/start time, not a search resultado."
+    },
+    "body0": {
+      "term": "Download remoto is the actual routed catalog page title, distinct generic feature prose download por URL."
+    },
+    "body2": {
+      "term": "Identifique corresponds to matching the active row by filename/start time, not a search resultado."
+    },
+    "body24": {
+      "term": "Remote URL means a source URL for download, not a named rclone conexão remota."
+    }
+  }
+}

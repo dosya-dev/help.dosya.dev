@@ -1,0 +1,30 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import SearchPage from '../../components/SearchPage.astro';
+import ArticlePage from '../../components/ArticlePage.astro';
+import CategoryListing from '../../components/CategoryListing.astro';
+import {locales} from '../../lib/locales';
+import {getArticles} from '../../lib/localized-content';
+import {categoryPages} from '../../lib/pagination';
+import {mobileGuidePages} from '../../lib/mobile-guides';
+export async function getStaticPaths(){
+  const includeDrafts=import.meta.env.DEV;
+  const routes=[];
+  for(const locale of locales.filter(locale=>locale!=='en')){
+  const articles=await getArticles(locale);
+  if(!articles.length)continue;
+  routes.push(...[
+    {params:{locale,path:undefined},props:{kind:'home'}},
+    {params:{locale,path:'search'},props:{kind:'search'}},
+    ...articles.map(article=>({params:{locale,path:`${article.data.category}/${article.data.articleSlug}`},props:{kind:'article',article}})),
+    ...[...categoryPages(articles,includeDrafts),...mobileGuidePages(articles,includeDrafts)].filter(listing=>listing.pagination.total>0).map(listing=>({params:{locale,path:`${listing.categoryId}${listing.pagination.current===1?'':`/page/${listing.pagination.current}`}`},props:{kind:'category',listing}})),
+  ]);
+  }
+  return routes;
+}
+const {kind,article,listing}=Astro.props;
+---
+{kind==='home'&&<HomePage />}
+{kind==='search'&&<SearchPage />}
+{kind==='article'&&article&&<ArticlePage article={article} />}
+{kind==='category'&&listing&&<CategoryListing listing={listing} />}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cancel-account-deletion",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Cancel a scheduled account deletion",
   "summary": "Cancel during the 30-day recovery window, preserve the account and stored files, and understand why a previously canceled subscription stays canceled.",
   "category": "account",
   "articleSlug": "cancel-account-deletion",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified in apps/web/src/pages/profile/delete.tsx, apps/web/src/components/deletion-banner.tsx, apps/api/src/pages/api/me/delete-cancel.ts, apps/api/src/pages/api/me.ts, and apps/api/src/lib/account/preview.ts. No production account, email, or billing-provider action was performed.",
+  "verification": "Verified in apps/web/src/pages/profile/delete.tsx, apps/web/src/components/deletion-banner.tsx, apps/api/src/pages/api/me/delete-cancel.ts, apps/api/src/pages/api/me.ts, and apps/api/src/lib/account/preview.ts. No production account, email, or billing-provider action was performed. Narrow source correction checked 2026-10-22 against apps/api/src/pages/api/me.ts, apps/api/src/lib/auth/credential-revocation.ts, apps/api/src/pages/api/me/delete.password.unit.test.ts, apps/web/src/pages/profile/delete.tsx, apps/api/src/lib/account/preview.ts and apps/api/src/lib/account/purge.ts: scheduling preserves the caller credential and linked same-device credentials while revoking other credentials; destructive workspace scope means owned workspaces with no other members. Existing full-article review date and captures retain their original scope. No account or billing action was performed.",
   "related": [
     "hc-profile-settings",
     "hc-sessions"
@@ -30,7 +30,7 @@ Use **Cancel deletion** before the scheduled date. The cancel action clears the 
 
 ## Steps
 
-1. Sign in to the scheduled account. Scheduling revoked every previous browser session, mobile token, and linked extension credential, so a fresh login is expected.
+1. Use the account scheduled for deletion. The session or token used to schedule deletion and its linked credentials remain active; other browser sessions, mobile tokens, and linked extension credentials are revoked. In the browser session that scheduled deletion, continue without signing in again. If you are using another device, sign in to that account.
 2. Read the banner: **Your account is scheduled for deletion on [date] — [n] days left.** Select its **Cancel deletion** link.
 3. On **Profile → Delete account**, confirm the page says **Deletion scheduled** and shows the same date. It also states **Nothing has been deleted yet.**
 4. Select **Cancel deletion**. No email code or password confirmation is required to stop destruction.
@@ -46,7 +46,7 @@ The deletion preview counts files, including trashed files, in workspaces that w
 
 Scheduling account deletion also attempts to cancel the Stripe subscription immediately so the user is not charged during the recovery window. **Cancel deletion does not resume that subscription.** After recovering the account, open Billing and check whether a new subscription or other paid capacity is needed.
 
-At the due date, an hourly sweeper can begin permanent purge. After the account and sole-owned workspace data have been removed, support cannot use this cancel action to reconstruct them. Treat the displayed scheduled date as the deadline rather than waiting for the final hour.
+At the due date, an hourly sweeper can begin permanent purge. After the account and data in its owned workspaces with no other members have been removed, support cannot use this cancel action to reconstruct them. Treat the displayed scheduled date as the deadline rather than waiting for the final hour.
 
 ## Troubleshooting
 

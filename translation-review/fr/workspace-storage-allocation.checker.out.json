@@ -1,0 +1,73 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Examiner le stockage attribué à l’espace de travail",
+    "summary": "Comparez le droit de stockage du compte, l’usage des espaces de travail possédés et leurs plafonds explicites pour repérer la limite qui bloquera la prochaine importation.",
+    "verification": "Vérifié localement le 14/10/2026 : ⟦A⟧, plans.ts, pages/api/workspaces/[id]/index.ts, settings.ts, ⟦B⟧ et create-workspace.tsx. Aucune action de production.",
+    "keyword0": "stockage de l’espace de travail",
+    "keyword1": "attribution du stockage",
+    "keyword2": "plafond d’espace de travail",
+    "keyword3": "stockage cloud",
+    "alt7": "Contrôle du stockage attribué : droits et usage du compte comparés au plafond total facultatif d’un espace de travail.",
+    "alt8": "Plafonds de l’espace de travail : stockage total, stockage par membre et Go restant à attribuer.",
+    "body0": "dosya applique deux plafonds aux ajouts d’octets : le droit de stockage du compte propriétaire et le ⟦AC⟧ facultatif de l’espace actif. Une importation doit respecter les deux.",
+    "body2": "Un plafond explicite d’espace de travail limite l’importation sans réserver de capacité. Un autre espace sans plafond peut consommer la réserve partagée du propriétaire. La somme des plafonds explicites ne peut dépasser son droit de stockage effectif.",
+    "body4": "⟦E⟧⟦F⟧⟦G⟧⟦H⟧⟦I⟧⟦J⟧⟦K⟧⟦L⟧Avant de modifier une limite ou de prévoir un gros transfert, repérez ce qui laisse le moins de capacité : la réserve du compte ou le plafond de l’espace de travail. ⟦M⟧Voir la capture en taille réelle⟦N⟧.⟦O⟧⟦P⟧",
+    "body6": "## Valeurs à comparer",
+    "body8": "| Valeur affichée | Signification |\n| --- | --- |\n| ⟦AD⟧ sur le Tableau de bord de l’espace | Limite du compte, octets utilisés dans tous les espaces de travail possédés et droit restant. Les espaces partagés ne consomment pas votre réserve. |\n| ⟦AE⟧ | Forfait de base actuel, offres admissibles, stockage personnalisé, droits de licence actifs et stockage par parrainage. Leur somme donne la limite du compte appliquée. |\n| ⟦AF⟧ de l’espace de travail | Octets actuellement imputés à l’espace, y compris le contenu encore dans la corbeille. |\n| ⟦AG⟧ | Plafond strict facultatif de cet espace. Vide : aucun plafond propre à l’espace, mais la limite du compte reste applicable. |\n| **Reste à attribuer : … Go** | Capacité en Go entiers encore attribuable aux plafonds explicites. Elle diffère de l’espace libre pour importer. |\n| ⟦AH⟧ | Plafond supplémentaire des octets attribués à une personne qui importe, indépendant du plafond total de l’espace. |",
+    "body10": "Les paramètres affichent **GB** (Go), mais appliquent 1 Go = 1 073 741 824 octets. Les plafonds sont stockés en Go entiers. Une importation est refusée si l’ajout de ses octets fait dépasser un plafond. L’égalité est autorisée.",
+    "body12": "## Étapes",
+    "body14": "1. Ouvrez le sélecteur d’espace de travail et choisissez ⟦AI⟧.\n2. Notez ⟦AJ⟧, **libres sur** et les sources sous ⟦AK⟧. Seuls vos espaces possédés sont mesurés : ⟦AL⟧ utilise le stockage de chaque propriétaire.\n3. Choisissez l’espace possédé voulu, puis ouvrez ⟦AM⟧.\n4. Lisez ⟦AN⟧, ⟦AO⟧ et l’indicateur **Reste à attribuer : … Go**. Distinguez les limites vides des valeurs nulles.\n5. Calculez la capacité restante du plafond de l’espace : ⟦C⟧. Pour le compte : ⟦D⟧.\n6. La plus petite valeur non négative donne la capacité disponible pour cet espace. Une importation simultanée ailleurs peut réduire celle du compte avant votre prochain transfert.\n7. Pour changer un plafond, saisissez des Go entiers et sélectionnez son bouton Enregistrer. Propriétaire et Admin ont le droit requis. Un rôle personnalisé exige ⟦AP⟧ et ⟦AQ⟧.",
+    "body16": "⟦Q⟧⟦R⟧⟦S⟧⟦T⟧⟦U⟧Les plafonds de l’espace de travail actif sont distincts du droit de stockage du propriétaire affiché sur le Tableau de bord de l’espace. ⟦V⟧Voir la capture en taille réelle⟦W⟧.⟦X⟧⟦Y⟧",
+    "body18": "## Effets d’un changement de plafond",
+    "body20": "- Un plafond abaissé régit les nouveaux ajouts d’octets après invalidation du cache des paramètres. Aucun fichier existant n’est supprimé.\n- Si l’usage dépasse déjà le nouveau plafond, Paramètres avertit : **Cet espace de travail utilise …, au-delà du plafond de … Go. Les nouvelles importations sont bloquées jusqu’à ce que le stockage utilisé repasse sous ce plafond. Videz la corbeille pour libérer de l’espace.**\n- Baisser un plafond peut révoquer une réservation temporaire de stockage en cours qui ne tient plus. La révocation est enregistrée avec le changement de plafond.\n- Effacer ⟦AR⟧ lève seulement cette limite propre à l’espace. Cela n’augmente pas le forfait du propriétaire et ne contourne pas un plafond par membre.\n- Les autres administrateurs de l’espace reçoivent une notification de changement de paramètres sans doublon. L’action figure aussi dans l’activité de l’espace de travail.",
+    "body22": "## Résolvez les erreurs d’attribution",
+    "body24": "**All … GB of your plan is already allocated to workspace limits. Lower another workspace's limit or upgrade your plan.** Les plafonds explicites utilisent tout le droit en Go. Baissez celui d’un autre espace de travail possédé ou ajoutez du stockage.",
+    "body26": "**You can allocate at most … GB more (… of … GB already allocated to workspace limits).** Saisissez au plus ce reste en Go. Lors d’une modification, la capacité du plafond actuel est réintégrée au calcul de la capacité disponible avant le contrôle du remplacement.",
+    "body28": "**This workspace has a … GB storage limit and this doesn't fit. Empty the trash here or raise the limit in workspace settings.** Supprimez définitivement assez de contenu de la corbeille, réduisez le transfert entrant ou relevez le plafond de stockage en Go.",
+    "body30": "**You've used … of … across all your workspaces.** La limite du compte est atteinte en premier. Retirer du contenu de l’espace actif n’aide qu’après sa suppression définitive. Le déplacer vers un autre espace de travail possédé ne réduit pas l’usage du compte.",
+    "body32": "## Résultat attendu",
+    "body34": "Avant la prochaine importation, vous identifiez la limite contraignante : droit du propriétaire, plafond total de l’espace de travail ou plafond par membre. Le plafond enregistré réapparaît après actualisation. Une petite importation contrôlée augmente l’usage du bon espace sans dépasser les deux plafonds de stockage.",
+    "body36": "## Guides connexes",
+    "body38": "- [Définir les politiques d’espace de travail](⟦Z⟧)\n- [Comprendre le stockage utilisé](⟦AA⟧)\n- [Ajouter du stockage](⟦AB⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Workspace et settings figurent dans les chemins et noms de fichiers source exacts, pas dans de la prose à traduire."
+    },
+    "body8": {
+      "term": "Byte désigne des octets en prose, sans symbole octet (o).",
+      "free": "Reste à attribuer suit settings.status.capremainingGbLeftToAllocate, avec ellipse illustrative."
+    },
+    "body10": {
+      "term": "Byte désigne des octets en prose, sans symbole octet (o).",
+      "free": "Le suffixe GB cité dans la source reste exact, explicité en Go pour le français."
+    },
+    "body14": {
+      "free": "Libres sur est la partie fixe du modèle common.action.formattedvalueFreeOfStoragetotal. Reste à attribuer suit settings.status.capremainingGbLeftToAllocate."
+    },
+    "body20": {
+      "term": "Allowance désigne ici la réservation temporaire de stockage, terme dédié du glossaire, pas le quota mensuel d’importation distante. Byte désigne les octets en prose, sans symbole octet (o).",
+      "free": "Avertissement composé du modèle exact settings.description.thisWorkspaceUsesUsedbytesAboveItsSavedcapGbLimitNewUploads, avec ellipses pour les valeurs source."
+    },
+    "body24": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais.",
+      "term": "Upgrade ne figure que dans la citation anglaise exacte."
+    },
+    "body26": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais.",
+      "term": "Workspace ne figure que dans l’erreur anglaise exacte."
+    },
+    "body28": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais.",
+      "term": "Workspace et settings ne figurent que dans la citation anglaise exacte."
+    },
+    "body30": {
+      "free": "Erreur exacte absente du catalogue, conservée en anglais."
+    },
+    "body0": {
+      "term": "Byte désigne des octets en prose, sans symbole octet (o)."
+    }
+  }
+}

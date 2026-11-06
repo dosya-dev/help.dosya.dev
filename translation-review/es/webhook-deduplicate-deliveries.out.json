@@ -1,0 +1,38 @@
+{
+  "target": "es",
+  "results": {
+    "keyword1": "fiabilidad del receptor de webhooks",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "body4": "## Pasos",
+    "body12": "## Resultado esperado",
+    "body20": "## Guías relacionadas",
+    "title": "Evita procesar envíos duplicados de webhooks",
+    "summary": "Usa el ID de evento de dosya como clave de idempotencia en una transacción para evitar efectos duplicados por reintentos automáticos o reenvíos manuales.",
+    "keyword0": "evitar envíos duplicados de webhooks",
+    "alt7": "Cuatro paneles: leer los IDs de evento y envío, registrar el ID de evento en una transacción, omitir el evento repetido y seguir cada intento de envío por separado.",
+    "alt8": "Referencia de «Evita procesar envíos duplicados de webhooks»: página de la API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "Usa el ID de evento para la idempotencia de las operaciones. Los reintentos automáticos conservan ambos IDs. El reenvío manual crea otro ID de envío, pero mantiene el ID de evento y los datos exactos del evento.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Cuatro paneles: leer los IDs de evento y envío, registrar el ID de evento en una transacción, omitir el evento repetido y seguir cada intento de envío por separado. {keep00018}Abrir captura a tamaño completo{keep00019}.{keep00020}{keep00021}",
+    "body6": "1. Verifica {keep00004} con el cuerpo original. Lee {keep00005} y confirma que coincide con {keep00006} en el nivel superior del cuerpo. Si falta o no coincide, trata la entrada como incorrecta.\n2. Inicia una transacción en la base de datos e inserta el ID de evento en una tabla que impida duplicarlo. Guarda el tipo de evento, el primer ID de envío, la hora de recepción y el estado del procesamiento. No expongas los datos del evento en registros normales.\n3. Si la inserción entra en conflicto, confirma que el registro existente ya se ha guardado y devuelve un 2xx. No repitas el cambio posterior solo porque {keep00007} sea distinto.\n4. Si se inserta, aplica el cambio de estado y confirma el registro de idempotencia en la misma transacción o flujo atómico. Así evitas el intervalo en el que un fallo entre el efecto y su marca permitiría duplicarlo.\n5. Guarda cada ID de envío en un registro de intentos para el diagnóstico. El reintento automático conserva el ID de envío original. {keep00033} crea otro valor {keep00008}, pero copia el ID de evento {keep00009} original.\n6. Provoca un fallo controlado del receptor, deja que se reintente y usa {keep00034} en esa fila. Verifica que puedes seguir todas las solicitudes, pero la tabla de la aplicación cambia una sola vez para ese ID de evento.",
+    "body8": "dosya genera un ID por cada evento emitido. Un evento puede enviarse a varios puntos de conexión suscritos. Evitar duplicados por evento también protege al receptor registrado más de una vez por error.",
+    "body10": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Referencia de «Evita procesar envíos duplicados de webhooks»: página de la API REST de dosya con enlaces Get API Key y View SDKs. {keep00027}Abrir captura a tamaño completo{keep00028}.{keep00029}{keep00030}",
+    "body14": "El primer evento verificado produce un único efecto posterior. Los intentos automáticos y reenvíos manuales reciben confirmaciones 2xx sin duplicarlo. Los IDs de envío siguen disponibles para el seguimiento operativo.",
+    "body16": "**Siguen apareciendo duplicados.** Comprueba que registrar el ID único de evento y modificar los datos comparten una transacción. Guardar «procesado» después, por separado, puede fallar tras modificar los datos.",
+    "body18": "**Se ha ignorado un reenvío manual.** Es lo correcto si el evento ya se completó. Crea una nueva orden para la operación si la persona responsable quiere producir un segundo efecto.",
+    "body22": "- [Verifica firmas de webhooks]({keep00031})\n- [Inspecciona los envíos]({keep00032})\n",
+    "verification": "Código revisado localmente el 14/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003}. No se probó en producción «Evita procesar envíos duplicados de webhooks». Esta revisión está pendiente de publicación."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed is local implementation review, not a remote-import source. Historical review date and pending-publication/no-production-exercise scope preserved."
+    },
+    "alt8": {
+      "term": "Get API Key and View SDKs are literal links in the English developer screenshot/reference. No Spanish catalog exists for that surface; source labels are retained rather than borrowing Profile labels. Descriptive prose and guide titles are localized."
+    },
+    "body10": {
+      "term": "Get API Key and View SDKs are literal links in the English developer screenshot/reference. No Spanish catalog exists for that surface; source labels are retained rather than borrowing Profile labels. Descriptive prose and guide titles are localized."
+    }
+  }
+}

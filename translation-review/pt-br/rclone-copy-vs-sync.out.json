@@ -1,0 +1,119 @@
+{
+  "target": "pt-BR",
+  "generator": "agent:/root/pt_br_ui_author; direct English to Brazilian Portuguese; whole-article draft",
+  "results": {
+    "title": "Escolher entre copy e sync no rclone",
+    "summary": "Compare copy e sync no rclone, simule exclusões no destino, entenda versões e retenção na lixeira do dosya e confira a operação concluída.",
+    "verification": "Código revisado em 2026-10-14: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012} e {keep00013}. Referências oficiais: https://rclone.org/commands/rclone_copy/, https://rclone.org/commands/rclone_sync/, https://rclone.org/commands/rclone_check/, https://rclone.org/webdav/ e https://rclone.org/{keep00014}. O histórico atual de rclone-copy de 2026-10-11 verifica só a preservação por copy, não a exclusão remota por sync. Mantida a ilustração correta de copy versus sync e removida a imagem de visão geral de marketing. Exemplos conferidos com segurança em arquivos locais. Nenhuma sincronização em produção. Revisão local do repositório, com comandos conferidos sem credenciais de produção.",
+    "keyword0": "rclone copy versus sync",
+    "keyword1": "simulação com rclone",
+    "keyword2": "exclusão no destino",
+    "keyword3": "sincronização WebDAV",
+    "keyword4": "versões de arquivos",
+    "keyword5": "retenção na lixeira",
+    "keyword6": "armazenamento na nuvem",
+    "alt10": "Fluxo de “Escolher entre copy e sync no rclone”: compare comandos e escolha copy para preservar arquivos extras no destino ou sync para espelhamento exato. O comando selecionado tem o efeito de exclusão desejado.",
+    "body0": "Escolha {keep00020} se os arquivos exclusivos do destino devem permanecer. Use {keep00021} só para espelhar uma origem completa e confiável. Ambos podem substituir um arquivo alterado no mesmo caminho relativo. Só sync também remove do destino os arquivos ausentes na origem.",
+    "body2": "| Operação | Do computador para o dosya | Do dosya para o computador |\n| --- | --- | --- |\n| {keep00022} | Adiciona ou atualiza arquivos selecionados na nuvem. Mantém os exclusivos da nuvem | Adiciona ou atualiza arquivos locais. Mantém os exclusivos locais |\n| {keep00023} | Iguala o destino selecionado na nuvem à origem, incluindo exclusões | Iguala o destino local selecionado à origem na nuvem, incluindo exclusões |",
+    "body4": "A origem é o {keep00061} caminho, e o destino é o **segundo**. São operações de mão única, não uma vinculação de sincronização bidirecional. Consulte as referências oficiais de [copy]({keep00051}) e [sync]({keep00052}).",
+    "body6": "{keep00042}{keep00043}{keep00044}{keep00045}{keep00046}Fluxo de “Escolher entre copy e sync no rclone”: compare comandos e escolha copy para preservar arquivos extras no destino ou sync para espelhamento exato. O comando selecionado tem o efeito de exclusão desejado. {keep00047}Abrir captura de tela em tamanho real{keep00048}.{keep00049}{keep00050}",
+    "body8": "## Configure uma conexão remota funcional antes de escolher a operação",
+    "body10": "Execute {keep00024} após instalar a partir de [downloads do rclone]({keep00053}). Para WebDAV do dosya, crie uma chave em [Perfil → Chaves de API]({keep00054}) e permita **WebDAV** nas restrições de protocolo. Escolha {keep00062} para um destino remoto que pretenda espelhar: excluir exige esse escopo. Sua participação como membro ainda precisa permitir envio, criação de pastas e as exclusões pertinentes. Uma chave só de leitura basta para baixar uma origem da nuvem para o computador.",
+    "body12": "Copie o endereço em **Integrações → WebDAV → Endpoint e credenciais** do espaço de trabalho desejado. Em {keep00025}, crie {keep00026} com Storage {keep00027}, Vendor {keep00028}, a URL HTTPS completa, o e-mail do proprietário da chave em User e a chave de API completa no prompt oculto de Password. Deixe o token Bearer vazio e salve a conexão remota. A [referência WebDAV]({keep00055}) documenta as opções. Não inclua a configuração privada em diagnósticos compartilhados.",
+    "body16": "Montagens comuns expõem seis coleções. Use {keep00063} para a árvore real com gravação. Uma chave restrita a uma pasta mostra diretamente os itens da pasta permitida: remova o prefixo {keep00029} e use o caminho relativo do item. Restrinja o espelhamento a uma subpasta dedicada, não à raiz da conexão, a uma visualização inteligente ou a um espaço de trabalho com arquivos de outras pessoas. Arquivos ocultos ou inacessíveis podem tornar a listagem da origem incompleta. Confirme que ela contém tudo que o destino deve manter.",
+    "body18": "## Etapas: simule com uma amostra inofensiva",
+    "body20": "Use uma pasta local {keep00030} com conteúdo selecionado e um destino de teste separado {keep00031}. O conteúdo da pasta de origem vai para o destino sem criar um nível extra com a pasta de origem.",
+    "body24": "Confira os caminhos informados e cada exclusão planejada. A simulação pode mostrar totais previstos, mas nenhuma cópia ou exclusão permanente ocorreu. Se um arquivo exclusivo remoto deve permanecer, o segundo plano é inadequado para essa pasta. Coloque entre aspas os caminhos com espaços e confira o diretório atual do terminal antes de usar caminhos relativos.",
+    "body26": "Uma origem local vazia ou errada é especialmente perigosa no espelhamento: pode fazer arquivos do destino parecerem indesejados. Filtros mudam o conjunto selecionado, e {keep00032} permite que sync remova também os itens excluídos pelos filtros no destino. Não adicione essa opção para resolver uma divergência sem explicação. O rclone normalmente evita exclusões no destino após erros. {keep00033} muda essa proteção. Esses efeitos estão documentados em [rclone sync]({keep00056}).",
+    "body28": "## Execute copy ou aprove deliberadamente o espelhamento",
+    "body30": "Para o teste de adição:",
+    "body34": "Após conferir a simulação exata de sync e permitir a remoção de cada item exclusivo do destino, execute:",
+    "body38": "O segundo comando faz exclusões reais. Este guia não o executa por você. As capturas do dosya já verificadas comprovam uma amostra bem-sucedida de {keep00064} e a preservação de um arquivo exclusivo remoto. Não demonstram exclusão concluída por sync. Os exemplos de sync seguem o contrato oficial do comando e o comportamento de exclusão do dosya verificado no código.",
+    "body40": "Inverter os caminhos torna a pasta local o destino. Por exemplo, {keep00034} pode excluir arquivos exclusivos locais em {keep00035}. A lixeira do dosya não restaura arquivos removidos só do computador. Mantenha um backup local independente antes de sincronizar nessa direção.",
+    "body42": "## O que substituição e exclusão significam no dosya",
+    "body44": "Quando o rclone envia conteúdo diferente para um nome ativo correspondente na mesma pasta real da nuvem, o WebDAV grava uma **nova versão do arquivo existente**, preservando a identidade. Portanto, {keep00036} não significa “nunca substituir”. Com Vendor {keep00037}, as comparações de metadados/hash do rclone são limitadas. Arquivos que ele decide reenviar podem gerar versões adicionais.",
+    "body46": "O histórico do espaço de trabalho tem teto padrão de **10 versões**. Um teto configurado em zero ou menos desativa o limite de quantidade. Versões antigas de proprietários no plano grátis podem ser removidas após {keep00065}, sempre mantendo a mais recente. O limite de quantidade também vale para espaços de trabalho pagos. O histórico não promete restauração ilimitada. Bytes originais e de versões retidas usam armazenamento.",
+    "body48": "Um DELETE WebDAV move o arquivo da nuvem para a lixeira e revoga seus links. Excluir uma pasta move sua subárvore para a lixeira. As permissões de exclusão dependem de cada item afetado ser seu ou de outra pessoa. Um bloqueio de arquivo, pasta ancestral ou backup pode impedir a operação mesmo com chave de acesso total. Arquivos na lixeira consomem armazenamento até a exclusão permanente.",
+    "body50": "Restaure conteúdo excluído elegível da nuvem pela {keep00066} antes de vencer a retenção. O prazo de exclusão automática é {keep00067} para proprietários efetivamente no plano grátis e {keep00068} para os demais. Vale o plano efetivo do proprietário do espaço de trabalho, não a assinatura de quem opera o rclone. A exclusão permanente remove irreversivelmente os dados e versões retidas. Não presuma que restaurar conteúdo reativa links revogados.",
+    "body52": "## Confira a conclusão em vez de confiar na barra de progresso",
+    "body56": "Capture o status de saída do comando de transferência antes de listar: {keep00038} em um shell POSIX ou {keep00039} no PowerShell. A saída **0** indica ausência de erros restantes, mas não necessariamente uma transferência. Confira saídas diferentes de zero e erros na [lista de códigos de saída do rclone]({keep00057}).",
+    "body58": "{keep00040} compara o conteúdo da origem com os bytes baixados do destino sem alterar arquivos e permite extras exclusivos do destino após copy. Após sync, omita {keep00041} se também precisar relatar diferenças dos dois lados. Consulte [rclone check]({keep00058}). Confira a pasta do dosya em {keep00069}. Se pretendia excluir, confira também a {keep00070} e a lista dos itens ativos restantes.",
+    "body60": "Essas verificações releem bytes da nuvem e consomem saída de dados. Armazenamento do espaço de trabalho, restrições de envio, limites de simultaneidade da chave/função e cotas diárias de saída ainda limitam a execução. Se receber HTTP **429**, use a orientação de nova tentativa do servidor, quando fornecida, e investigue o limite aplicável em vez de repetir imediatamente.",
+    "body62": "## Recupere um espelhamento recusado ou parcial",
+    "body64": "- **API key scope must be 'full' to delete** indica escopo insuficiente da chave. **Delete not allowed** indica recusa por função/propriedade. Enviar com sucesso não prova que você pode excluir cada item do destino.\n- {keep00071} (423) exige resolver o bloqueio do arquivo ou da pasta ancestral pertinente. Repetir comandos não o contorna.\n- Algumas transferências podem ser concluídas antes de uma falha posterior. Confira o destino ativo, a lixeira e as versões antes de tentar de novo. Uma saída diferente de zero não desfaz envios bem-sucedidos.\n- Se os arquivos errados foram para a lixeira, pare a tarefa, restaure logo os itens elegíveis da nuvem e confira separadamente as versões geradas pelas substituições. Se o destino local foi danificado, recupere pelo backup local.",
+    "body66": "Mantenha copy como padrão se o destino contém arquivos criados de forma independente. Use uma pasta dedicada ao espelhamento e confira uma nova simulação sempre que mudar a seleção da origem ou o destino.",
+    "body68": "## Resultado esperado",
+    "body70": "O comando copy mantém itens exclusivos do destino. Uma execução de sync deliberadamente aprovada os remove do destino selecionado. Confira substituições e exclusões separadamente, sem presumir que um resumo de transferência bem-sucedida comprova a possibilidade de recuperação completa.",
+    "body72": "## Guias relacionados",
+    "body74": "- [Configurar e testar o rclone]({keep00059})\n- [Baixar arquivos com rclone]({keep00060})\n"
+  },
+  "terms": [
+    {
+      "en": "dry run (rclone)",
+      "pt-BR": "simulação",
+      "pos": "noun f",
+      "where": "rclone --dry-run operation preview without committed file copying or deletion",
+      "rejected": []
+    },
+    {
+      "en": "mirror (rclone)",
+      "pt-BR": "espelhamento",
+      "pos": "noun m",
+      "where": "One-way rclone sync destination matching the selected complete source, potentially deleting destination-only files; verb espelhar",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "summary": {
+      "term": "Preview is the verb simule for planned deletions, not the editor tab Prévia."
+    },
+    "verification": {
+      "term": "Remote modifies sync deletion, rendered remota, not named rclone conexão remota. Source-reviewed describes code inspection, rendered código revisado, not import origem."
+    },
+    "alt10": {
+      "term": "Workflow is the pictured command-choice procedure rendered fluxo, not an n8n automation."
+    },
+    "body0": {
+      "term": "Mirror is the verb espelhar, the verb form explicitly allowed by scoped mirror (rclone) glossary entry, not the noun espelhamento."
+    },
+    "body2": {
+      "term": "Match means destination equality with source, rendered iguala, not an editor result resultado."
+    },
+    "body6": {
+      "term": "Workflow is the pictured command-choice procedure rendered fluxo, not an n8n automation."
+    },
+    "body10": {
+      "term": "Remote modifies destination, rendered remoto, not named conexão remota. Mirror is verb espelhar, explicitly allowed by the scoped glossary noun entry."
+    },
+    "body12": {
+      "term": "Copy is imperative copie for the complete mount URL, not the file-name suffix noun cópia."
+    },
+    "body16": {
+      "term": "Scope is the instruction to confine an operation to a subfolder, rendered restrinja, not an authorization scope noun."
+    },
+    "body18": {
+      "term": "Preview is the instruction to simulate a harmless sample, rendered simule, not the editor tab Prévia."
+    },
+    "body24": {
+      "term": "Remote-only modifies a file, rendered exclusivo remoto, not named rclone conexão remota."
+    },
+    "body34": {
+      "term": "Preview is the reviewed command dry-run plan, rendered simulação, not the editor tab Prévia."
+    },
+    "body38": {
+      "term": "Sync and copy name exact rclone commands, retained English with literal provenance. Remote modifies file, rendered remoto, not named conexão remota. Source-verified deletion is code verification rendered verificado no código, not import origem."
+    },
+    "body44": {
+      "term": "New modifies file version, rendered nova versão, not create-menu Novo."
+    },
+    "body70": {
+      "term": "Copy names the literal rclone command, retained English, not the file-name suffix cópia."
+    },
+    "body46": {
+      "term": "Rollback means recovering retained file versions, rendered restauração, not reversing an application package update. The unlimited-recovery disclaimer remains explicit."
+    },
+    "body60": {
+      "term": "Key/role concurrency is protocol request simultaneidade, not the desktop transfer-setting label; daily egress and Retry-After boundaries remain explicit."
+    }
+  }
+}

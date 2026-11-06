@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Registre diagnósticos de webhook sem segredos"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 184,
+    "text": "Registre IDs de evento e entrega, tipo, horários e status do webhook. Exclua dados de assinatura, dados privados do evento e segredos do receptor."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 563,
+    "text": "Fontes revisadas localmente em 2026-10-14 com base em apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/sign.ts, apps/web/src/pages/integrations/webhooks.tsx, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts e apps/api/src/pages/api/share/[token]/download-all.ts. O comportamento em produção de “Registre diagnósticos de webhook sem segredos” não foi exercitado. Esta revisão aguarda publicação."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "diagnóstico seguro de webhook"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "confiabilidade do receptor de webhook"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ajuda do dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API de armazenamento na nuvem"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 210,
+    "text": "Quatro painéis: escolher identificadores seguros de webhook, ocultar dados e material de assinatura, retornar resposta sem dados sensíveis e rastrear a entrega no dosya."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 160,
+    "text": "Referência para registrar diagnósticos de webhook sem segredos: visão geral da API REST do dosya com links Get API Key e View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 251,
+    "text": "Os diagnósticos de webhook devem explicar a tentativa sem copiar credenciais nem dados privados. Isso é essencial em `share.accessed`, cujos dados atuais incluem o token de compartilhamento ativo."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1758,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: escolher identificadores seguros de webhook, ocultar dados e material de assinatura, retornar resposta sem dados sensíveis e rastrear a entrega no dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: escolher identificadores seguros de webhook, ocultar dados e material de assinatura, retornar resposta sem dados sensíveis e rastrear a entrega no dosya. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Etapas"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1729,
+    "text": "1. Após verificar a assinatura, crie um registro estruturado com `X-Dosya-Event-Id`, `X-Dosya-Delivery-Id`, `X-Dosya-Event-Type`, horário no receptor, resultado da verificação e ID interno de correlação ou fila.\n2. Exclua o segredo de assinatura do endpoint, `X-Dosya-Signature` bruto, dados de autorização e corpo completo da requisição. Dados de envio e exclusão contêm IDs e nomes de arquivos. Dados de acesso a compartilhamento incluem `share_id` e `token`, que dá acesso a quem o possui.\n3. Quando a operação precisar de contexto dos dados, permita só campos não secretos por tipo de evento e oculte dados sensíveis antes de registrar. Não dependa de um serializador JSON amplo que possa registrar novos campos automaticamente.\n4. Após receber e gravar de forma durável, envie uma resposta 2xx vazia ou sem dados sensíveis. O dosya guarda os primeiros 500 caracteres da resposta. O corpo pode expor dados em **Entregas recentes** mesmo se os registros do app estiverem limpos.\n5. Em caso de falha, registre a classe de exceção local e o ID interno de rastreamento, sem os dados do evento. O dosya registra à parte o status HTTP, um trecho limitado da resposta ou o erro de transporte se não houver resposta.\n6. Abra **Integrações → Webhooks → Ver entregas** e correlacione um teste controlado por tipo de evento, hora de criação, status, tentativas e próxima tentativa. Confirme que nem o registro do receptor nem a dica de ferramenta da resposta no dosya revelam segredos."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 225,
+    "text": "Toda requisição enviada também contém `Content-Type: application/json` e `User-Agent: dosya-webhooks/1`. São informações úteis de transporte, mas não autenticam a entrega."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 782,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para registrar diagnósticos de webhook sem segredos: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para registrar diagnósticos de webhook sem segredos: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Resultado esperado"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 294,
+    "text": "A equipe de operação rastreia o webhook do dosya ao receptor por identificadores de evento, entrega e tarefa interna. Registros e trechos salvos de resposta omitem segredos de assinatura, tokens de compartilhamento, dados de arquivos e outro conteúdo confidencial."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 212,
+    "text": "**Texto privado aparece em Resposta.** Remova esse texto do corpo da resposta do receptor, implante a mudança e evite copiar o trecho existente em chamados ou conversas."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 198,
+    "text": "**Uma falha não tem status HTTP.** Trate o erro salvo como falha de DNS, TLS, rede ou tempo limite. Correlacione com o ID de rastreamento da plataforma do receptor."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guias relacionados"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 153,
+    "text": "- [Verifique assinaturas de webhook](/developers/webhook-signatures)\n- [Confira entregas](/developers/webhook-deliveries)\n"
+  }
+]

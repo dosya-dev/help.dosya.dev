@@ -2,14 +2,14 @@
 {
   "articleId": "hc-s3-rotate-access-key-safely",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Rotate an S3 access key without interruption",
   "summary": "Create and enable a separate S3-capable API key, save its one-time secret, migrate and test every client, then revoke the retired key safely.",
   "category": "integrations",
   "articleSlug": "s3-rotate-access-key-safely",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed for “Rotate an S3 access key without interruption” against the released implementation on 2026-10-14: `apps/web/src/components/api-keys/api-keys-section.tsx`, `apps/api/src/pages/api/me/api-keys/s3-credentials.ts`, `apps/api/src/pages/api/me/api-keys/[id].ts`, `apps/web/src/lib/api-keys.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described.",
+  "verification": "Locally reviewed for “Rotate an S3 access key without interruption” against the released implementation on 2026-10-14: `apps/web/src/components/api-keys/api-keys-section.tsx`, `apps/api/src/pages/api/me/api-keys/s3-credentials.ts`, `apps/api/src/pages/api/me/api-keys/[id].ts`, `apps/web/src/lib/api-keys.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described. Narrow revocation-cache correction source-checked on 2026-10-22 against apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/kv-cache.ts and focused API-key/cache tests. The full-article lastReviewed date is unchanged; no production credential was used.",
   "related": [
     "hc-s3-connect",
     "hc-s3-troubleshoot"
@@ -39,13 +39,13 @@ The new 40-character S3 secret is shown only once. Store it in the client’s se
 3. Expand the new row, select **Enable**, and save the new **Access key ID**, **Secret access key**, endpoint, and region from **S3 credentials**.
 4. Configure one test client with the new pair and verify an operation allowed by its scope against the intended workspace or prefix.
 5. Replace the old pair in every production client, restart or reload each client as needed, and confirm successful requests use the new key.
-6. On the retired API-key row choose **Revoke** and confirm the irreversible dialog, then prove the old S3 ID now returns **InvalidAccessKeyId**.
+6. On the retired API-key row choose **Revoke** and confirm the irreversible dialog, then verify with harmless requests that the old S3 ID is refused with **InvalidAccessKeyId**, allowing for the cache window described below.
 
 <figure class="help-screenshot"><a href="/screenshots/developer-s3-overview-2026-10-13.webp"><img src="/screenshots/developer-s3-overview-2026-10-13.webp" alt="Reference for “Rotate an S3 access key without interruption”: Dosya S3-compatible access overview page." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Reference for “Rotate an S3 access key without interruption”: Dosya S3-compatible access overview page. <a href="/screenshots/developer-s3-overview-2026-10-13.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## Expected result
 
-New requests authenticate with the replacement pair, and deleting the old API key immediately invalidates both its normal API secret and linked S3 credential cache. There is no downtime when the overlap is kept until testing finishes.
+New requests authenticate with the replacement pair. Deleting the old API key initiates invalidation of both its normal API-key cache and linked S3 credential cache, but another worker isolate or edge cache can briefly retain authorization beyond the UI confirmation. The API-key cache TTL is five minutes. Keep using the tested replacement and send harmless requests with the retired pair until it is refused. There is no downtime when the overlap is kept until testing finishes.
 
 If a new S3 pair cannot be enabled, verify that the replacement includes S3, has not expired, and is pinned to a workspace where the user’s role allows S3. **S3 credentials already exist for this API key. Delete and recreate to regenerate.** confirms that in-place secret rotation is unsupported.
 

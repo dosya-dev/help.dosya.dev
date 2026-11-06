@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Wiederkehrende Konflikte der Desktop-Synchronisierung stoppen",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Stoppen Sie wiederkehrende Synchronisierungskonflikte. Pausieren Sie Änderungen, vergleichen Sie Konfliktkopien, wählen Sie den maßgeblichen Inhalt und prüfen Sie einen stabilen Abgleich.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "verification": {
+    "text": "Lokal anhand von apps/desktop/src/renderer/pages/SyncPage.tsx, apps/desktop/src/main/sync/index.ts, apps/desktop/src/main/sync/deletion-guard.ts, apps/desktop/src/main/sync/conflict-name.ts, apps/desktop/src/main/sync/conflict-name.test.ts und apps/desktop/src/main/sync/upload-metadata.ts geprüft. Produktivdateien wurden weder zur Konfliktlösung verwendet noch gelöscht.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Konfliktschleife der Desktop-Synchronisierung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "Fehlerdetails der Desktop-Synchronisierung",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya-Hilfe",
+    "changed": true,
+    "why": "Markenschreibweise vereinheitlicht."
+  },
+  "keyword3": {
+    "text": "Cloud-Speicher der Desktop-App",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "Vier Ansichten zeigen das Pausieren konkurrierender Änderungen, den Versionsvergleich, Papierkorb und endgültiges Löschen bei Keep remote sowie das Fortsetzen ohne neuen Konflikt.",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "Die Desktop-Ansicht Sync Issues zeigt Aktionen für Hinweise auf Konfliktkopien und noch ungelöste Konfliktkarten.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Ein Konflikt kann wiederkehren, wenn ein anderes Gerät oder Programm denselben Pfad weiter ändert. Stoppen Sie zuerst neue Schreibzugriffe. Entscheiden Sie dann zwischen der entfernten Originalversion und der lokalen Konfliktkopie mit Zeitstempel.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" alt=\"Vier Ansichten zeigen das Pausieren konkurrierender Änderungen, den Versionsvergleich, Papierkorb und endgültiges Löschen bei Keep remote sowie das Fortsetzen ohne neuen Konflikt.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Stoppen Sie vor der Inhaltswahl alle Schreibzugriffe. Keep remote kann endgültig löschen, wenn der Betriebssystem-Papierkorb die Datei nicht annimmt. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-conflict-loop-help-workflow-2026-10-14-dark.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "**Bevor Sie beginnen**",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "- Ermitteln Sie alle Geräte oder Programme, die den Pfad ändern. Speichern Sie ungesicherte Arbeit.\n- Eine Konfliktlösung kann die entfernte Version überschreiben, eine lokale Datei entfernen oder eine Kopie erzeugen. **Cloud wählen** versucht erst den Betriebssystem-Papierkorb und löscht bei dessen Ablehnung die lokale Datei endgültig.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## Schritte",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "1. Öffnen Sie **Synchronisierung → Übersicht**, suchen Sie das betroffene Paar und wählen Sie **Pause**. Stoppen Sie Änderungen desselben Pfads auf anderen Geräten, bevor Sie Konflikte lösen.\n2. Öffnen Sie **Probleme**. Bei der Standardstrategie **Beide Kopien behalten** löst dosya Konflikte oft automatisch. Ein Hinweis auf die Konfliktkopie bietet **Beide Versionen anzeigen**.\n3. Wählen Sie **Beide Versionen anzeigen**. Vergleichen Sie den Originalpfad mit `name (conflict copy YYYY-MM-DD HH-MM-SS from Device).ext`. Nummerierte Zusätze verhindern, dass Kopien aus derselben Sekunde einander überschreiben.\n4. Wählen Sie bei einer ungelösten Karte **Lokal behalten** nur, wenn der lokale Inhalt die entfernte Version ersetzen soll. Diese ausdrückliche Wahl lädt ohne den Schutz vor veralteten Versionen hoch, der den Konflikt ausgelöst hat.\n5. Wählen Sie **Cloud wählen** nur, wenn die Cloud-Kopie maßgeblich ist. dosya versucht, die erfasste lokale Datei in den Betriebssystem-Papierkorb zu verschieben. Nimmt dieser sie nicht an, wird sie endgültig gelöscht. dosya entfernt ihren lokalen Indexeintrag und fragt sofort neu ab. **Beide behalten** benennt die lokale Variante um und lädt sie hoch.\n6. Löschen Sie unerwünschte Duplikate erst, wenn der gewünschte Inhalt sicher vorliegt. Setzen Sie das Paar mit nur einem schreibenden Gerät oder Programm fort. Prüfen Sie im nächsten Durchlauf, ob weder ein neuer Hinweis auf eine Konfliktkopie noch eine ungelöste Karte erscheint.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\"><img src=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\" alt=\"Die Desktop-Ansicht Sync Issues zeigt Aktionen für Hinweise auf Konfliktkopien und noch ungelöste Konfliktkarten.\" width=\"1100\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Unterscheiden Sie unter Issues automatisch aufbewahrte Dateipaare von Konflikten, die noch eine Entscheidung erfordern. <a href=\"/screenshots/desktop-sync-issues-verified-2026-10-11.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "Der Pfad enthält schließlich den gewählten Inhalt, oder beide benannten Versionen bleiben bewusst nebeneinander. Nach **Cloud wählen** liegt die verworfene lokale Version im Betriebssystem-Papierkorb oder ist endgültig gelöscht, falls dieser sie nicht angenommen hat. Bei erfolgloser Lösung erscheint die Konfliktkarte erneut.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body18": {
+    "text": "Erscheinen weiter Kopien, pausieren Sie erneut und ermitteln Sie, welches Gerät oder Programm noch Änderungen schreibt. Wiederholte Konfliktkopien belegen fortlaufend abweichende Inhalte. Löschen Sie daher nicht immer die vermeintlich neueste Datei.",
+    "changed": true,
+    "why": "Umständliche Formulierungen durch natürliches, verständliches Deutsch ersetzt."
+  },
+  "body20": {
+    "text": "## Weitere Anleitungen",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [Synchronisierungsfehler prüfen](/desktop/sync-issues)\n- [Konflikte lösen](/desktop/sync-conflicts)\n\n",
+    "changed": false,
+    "why": ""
+  }
+}

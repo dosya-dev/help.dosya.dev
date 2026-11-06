@@ -1,0 +1,40 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Crea una carpeta por API y verifica su carpeta superior",
+    "summary": "Crea una carpeta por API REST, interpreta los segmentos de ruta reutilizados y verifica que la subcarpeta devuelta esté bajo la carpeta superior prevista.",
+    "verification": "Revisión local del 15/10/2026 frente a apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/children.ts, apps/api/src/lib/listing/folder-children-core.ts y apps/api/src/pages/api/folders/index.create-gated.unit.test.ts. Estado en producción: aún no se ha probado en producción el flujo reescrito de verificación de carpeta superior.",
+    "keyword0": "crear carpeta por API y verificar su carpeta superior",
+    "keyword1": "precauciones al cambiar datos por API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: elige un ID superior, envía un nombre único, lee la carpeta final del 201 y created_count y busca ese ID en la respuesta de subcarpetas.",
+    "alt8": "Referencia para crear una carpeta por API y verificar su carpeta superior: página de API REST de dosya con enlaces Get API Key y View SDKs.",
+    "body0": "La creación de carpetas acepta un nombre o una ruta anidada. La respuesta distingue la carpeta final que ya existe de los segmentos de ruta que esta solicitud ha insertado.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14.webp\" alt=\"Cuatro paneles: elige un ID superior, envía un nombre único, lee la carpeta final del 201 y created_count y busca ese ID en la respuesta de subcarpetas.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Cuatro paneles: elige un ID superior, envía un nombre único, lee la carpeta final del 201 y created_count y busca ese ID en la respuesta de subcarpetas. <a class=\"workflow-map-full\" href=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-create-folder-verify-parent-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body4": "## Requisitos de acceso",
+    "body6": "Usa una clave **Acceso completo** con **API REST** para crear y leer con la misma credencial. **Solo subidas** permite crear, pero no hacer el GET de verificación. Puedes fijar la clave al espacio de trabajo de destino. Añadir una carpeta de referencia impide usar REST.",
+    "body8": "El rol del miembro necesita `create_folders` para el cambio y `access_files` para listar subcarpetas.",
+    "body10": "## Pasos",
+    "body12": "1. Elige una carpeta superior visible y copia su ID `fld_…`, o decide omitir `parent_id` para crear en la raíz del espacio de trabajo.\n2. Elige un nombre de prueba único, de un solo segmento y de 100 caracteres como máximo, para que `created_count` sea inequívoco.\n3. Envía `POST /api/folders` con `{ \"workspace_id\":\"wks_…\", \"parent_id\":\"fld_…\", \"name\":\"API verification\" }`.\n4. Exige HTTP 201 y registra `folder.id`, `folder.parent_id`, `created_count` y el array `created_folders` de la respuesta.\n5. Llama a `GET /api/folders/children?workspace_id=wks_…&parent_id=fld_…`. Omite `parent_id` solo si la carpeta superior elegida es la raíz del espacio de trabajo.\n6. Busca una única carpeta devuelta cuyo ID sea `folder.id`. Compara nombre y carpeta superior antes de conservar la carpeta de prueba o enviarla a la papelera.",
+    "body14": "## Comportamiento de las rutas",
+    "body16": "La creación separa los segmentos por `/` y `\\`. Así, `Reports/2026/October` puede crear varios niveles con una solicitud. La ruta completa admite máximo 500 caracteres y cada segmento 100. Reutiliza segmentos existentes: un reintento correcto puede devolver `created_count:0` y una ruta mixta crear menos carpetas que segmentos.",
+    "body18": "El cuerpo 201 contiene la carpeta final como `folder:{id,name,parent_id,workspace_id}`. `created_folders` solo contiene filas insertadas por esa solicitud. Crear cambia el árbol del espacio de trabajo de inmediato. Quitar la prueba después es otro cambio.",
+    "body20": "## Resultado esperado",
+    "body22": "El ID de la carpeta final de la respuesta de creación aparece como hijo directo de la carpeta superior solicitada. Una prueba única de un segmento devuelve `created_count:1` y una entrada en `created_folders`.",
+    "body24": "## Problemas",
+    "body26": "`workspace_id is required` o `Folder name is required` indican un cuerpo incompleto. Los fallos de pertenencia y rol dicen `Not a member of this workspace` o `You don't have permission to create folders`. Destinos ausentes o bloqueados devuelven `Parent folder not found` o un `folder_locked` estructurado. Una condición de carrera puede causar 409 `A folder named \"<part>\" already exists here`. Lista la carpeta superior antes de decidir si reintentas.",
+    "body28": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referencia para crear una carpeta por API y verificar su carpeta superior: página de API REST de dosya con enlaces Get API Key y View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referencia para crear una carpeta por API y verificar su carpeta superior: página de API REST de dosya con enlaces Get API Key y View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+    "body30": "## Guías relacionadas",
+    "body32": "- [Usa operaciones de carpeta](/developers/api-folder-operations)\n- [Empieza con la API REST](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Get API Key and View SDKs are exact historical English screenshot links, not current Spanish app controls or instructional API-key nouns."
+    },
+    "body28": {
+      "term": "Get API Key and View SDKs are exact historical English screenshot links, not current Spanish app controls or instructional API-key nouns."
+    }
+  }
+}

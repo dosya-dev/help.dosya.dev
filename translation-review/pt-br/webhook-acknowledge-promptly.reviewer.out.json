@@ -1,0 +1,45 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "title": "Confirme uma entrega de webhook rapidamente",
+    "summary": "Verifique a assinatura do webhook do dosya sobre o corpo bruto, salve o evento de forma durável e responda 2xx antes do tempo limite de dez segundos.",
+    "verification": "Fontes revisadas localmente em 2026-10-14 com base em apps/api/src/lib/webhooks/sign.ts, apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/deliver.unit.test.ts, apps/api/src/lib/webhooks/retry.ts, apps/cron/src/index.ts, apps/help/src/content/articles/webhook-signature.md, apps/help/src/content/articles/webhook-create.md e apps/web/src/pages/integrations/webhooks.tsx. O comportamento em produção de “Confirme uma entrega de webhook rapidamente” não foi exercitado. Esta revisão aguarda publicação.",
+    "keyword0": "confirmar webhook rapidamente",
+    "keyword1": "confiabilidade do receptor de webhook",
+    "keyword2": "ajuda do dosya",
+    "keyword3": "API de armazenamento na nuvem",
+    "alt7": "Quatro painéis: conferir a janela de 300 segundos da data e hora e assinatura do corpo bruto, salvar trabalho de forma durável, responder 2xx em dez segundos e confirmar Success.",
+    "alt8": "Referência para confirmar uma entrega de webhook rapidamente: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "body0": "O dosya considera toda resposta HTTP 2xx bem-sucedida. O receptor tem dez segundos para verificar e confirmar a requisição. Por isso, aceite o evento de forma durável na própria requisição e deixe as tarefas de negócio demoradas para depois.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: conferir a janela de 300 segundos da data e hora e assinatura do corpo bruto, salvar trabalho de forma durável, responder 2xx em dez segundos e confirmar Success.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: conferir a janela de 300 segundos da data e hora e assinatura do corpo bruto, salvar trabalho de forma durável, responder 2xx em dez segundos e confirmar Success. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body4": "## Etapas",
+    "body6": "1. Leia os bytes intactos e o cabeçalho `X-Dosya-Signature` antes de interpretar JSON. Separe os valores `t=<unix-seconds>,v1=<hex>` e calcule HMAC-SHA256 sobre `${t}.${rawBody}` com o segredo de assinatura do endpoint.\n2. Interprete `t` como inteiro seguro e recuse se estiver a mais de 300 segundos do relógio do receptor. Compare o hash calculado com `v1` em tempo constante. Assinatura antiga, malformada ou divergente não pode colocar os dados na fila.\n3. Capture `X-Dosya-Event-Id`, `X-Dosya-Delivery-Id` e `X-Dosya-Event-Type`. Efetive a gravação do evento bruto verificado e de seu registro de idempotência por ID em armazenamento durável.\n4. Envie uma resposta 2xx vazia ou sem dados sensíveis assim que a transação for efetivada. Termine chamadas de API, tarefas de mídia, notificações e outros efeitos lentos num worker após confirmar.\n5. Mantenha a requisição completa abaixo de dez segundos. Tempo limite excedido, erro de rede, 3xx que resta após um redirecionamento permitido ou qualquer status fora de 2xx é registrado como tentativa falha.\n6. Em **Integrações → Webhooks**, abra **Ver entregas** e verifique **Sucesso**, status de resposta e uma tentativa. O dosya guarda até 500 caracteres da resposta. Nunca repita segredo nem dados privados no corpo da confirmação.",
+    "body8": "Após a primeira tentativa falhar, ela pode ser repetida em 30 segundos, depois em 2 minutos, 10 minutos, 1 hora e 6 horas. A rotina de repetição roda a cada dez minutos. A tentativa pode ocorrer depois do primeiro horário previsto.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para confirmar uma entrega de webhook rapidamente: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para confirmar uma entrega de webhook rapidamente: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "body12": "## Resultado esperado",
+    "body14": "Uma entrega válida é aceita uma vez de forma durável e recebe 2xx antes dos dez segundos. **Entregas recentes** mostra **Sucesso**. O processamento lento continua de forma independente, sem provocar repetições.",
+    "body16": "**Requisições válidas esgotam o tempo.** Deixe o trabalho para depois de efetivar a fila durável e confira tempos limite do proxy ou plataforma. Aumentar o trabalho no receptor não muda o limite de dez segundos do dosya.",
+    "body18": "**A assinatura difere.** Calcule o hash dos bytes exatos recebidos, com os espaços, não do JSON serializado de novo. Verifique com o segredo atual do endpoint.",
+    "body20": "## Guias relacionados",
+    "body22": "- [Verifique assinaturas de webhook](/developers/webhook-signatures)\n- [Confira entregas](/developers/webhook-deliveries)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "catalog": "Named English workflow-map controls remain English; actual prose controls use complete BR values."
+    },
+    "alt8": {
+      "catalog": "Get API Key/View SDKs are English screenshot labels and remain unchanged.",
+      "term": "Get API Key is an English screenshot control retained exact."
+    },
+    "body6": {
+      "term": "Separe means parsing the signature fields, not editor Dividir view."
+    },
+    "body10": {
+      "term": "Get API Key is an English screenshot control retained exact."
+    },
+    "body16": {
+      "term": "Deixe o trabalho para depois is deferring processing after durable queue commit, not file mover."
+    }
+  }
+}

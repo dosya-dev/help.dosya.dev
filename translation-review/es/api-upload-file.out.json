@@ -1,0 +1,82 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Sube un archivo con la API REST",
+    "summary": "Inicia una subida REST, envía bytes en un PUT o en partes reanudables, verifica el archivo guardado y recupérate con seguridad de límites, conflictos y respuestas perdidas.",
+    "verification": "Código revisado el 14/10/2026. Evidencias: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}; {keep00022}; {keep00023}; {keep00024}; {keep00025}; {keep00026}; {keep00027}; {keep00028}; {keep00029}; {keep00030}. Contratos y pruebas del repositorio verificados en local. No se usaron solicitudes ni credenciales de producción.",
+    "keyword0": "API REST",
+    "keyword1": "subida de archivos",
+    "keyword2": "almacenamiento en la nube",
+    "keyword3": "subida multiparte",
+    "keyword4": "autenticación de API",
+    "alt8": "Flujo para subir un archivo por API REST: crea la subida, transfiere bytes y complétala. Verifica que el archivo devuelto aparezca en la carpeta de destino.",
+    "body0": "Sube un archivo por API REST abriendo una sesión, enviando sus bytes y leyendo la respuesta final con los datos del archivo. El inicio reserva una transferencia. **No** significa que el archivo guardado esté listo. Los archivos pequeños se completan con un PUT. Las subidas multiparte necesitan otra llamada para completar.",
+    "body2": "## Credencial y destino",
+    "body4": "Abre [Perfil → Claves API]({keep00127}), elige {keep00130} y {keep00131}. Abre {keep00132}, elige {keep00133} y marca {keep00134}. Guarda en privado el token que se muestra una sola vez en {keep00135}. Se admite fijar el espacio de trabajo. No se admite una carpeta de referencia en una clave normal por REST.",
+    "body6": "Necesitas {keep00035} del destino y {keep00036} para una subcarpeta. Una clave de solo subida abre y consulta sesiones de subida, pero no lista archivos ni espacios de trabajo normales. Obtén IDs con una credencial de lectura autorizada aparte o de solicitudes de la aplicación con sesión iniciada. No amplíes temporalmente una clave de subida de producción solo para localizar su destino.",
+    "body8": "Para obtener IDs con una clave de lectura autorizada, define {keep00037} en privado y solicita la lista de espacios de trabajo:\n{keep00031}",
+    "body10": "Copia el {keep00038} del espacio de trabajo previsto de {keep00039}. Solicita {keep00040} con la misma autorización de lectura para inspeccionar la raíz. Copia el ID de una carpeta de destino de las carpetas devueltas. Para una carpeta anidada, añade {keep00041}. Usa esos IDs con la credencial de subida. Los nombres visibles no son IDs de API.",
+    "body12": "Tus permisos de miembro del espacio de trabajo deben incluir **upload_files** y acceso a la página de subida. El destino debe estar dentro de cualquier restricción de carpeta del miembro, ser visible para él y permitir contenido nuevo. Un bloqueo de carpeta o archivo, regla de extensión, cuota de almacenamiento del propietario, máximo por miembro o ajuste de transferencias simultáneas puede detenerla.",
+    "body14": "{keep00115}{keep00116}{keep00117}{keep00118}{keep00119}{keep00120}{keep00121}{keep00122}Flujo para subir un archivo por API REST: crea la subida, transfiere bytes y complétala. Verifica que el archivo devuelto aparezca en la carpeta de destino. {keep00123}Abrir captura a tamaño completo{keep00124}.{keep00125}{keep00126}",
+    "body16": "## Pasos: sube un archivo pequeño de prueba con curl",
+    "body18": "Define {keep00042} en privado y sustituye el ID de ejemplo por uno real autorizado. El ejemplo necesita curl y Python 3. Crea un archivo de **12 bytes** y lo sube a la raíz del espacio de trabajo:\n{keep00032}",
+    "body20": "Detente si falla el inicio. No ejecutes el PUT con una ruta anterior. Añade {keep00043} al JSON para una carpeta de destino conocida. Los nombres se normalizan para quitar separadores de ruta, recorridos de directorio y controles. Después se comprueba el máximo de **255 caracteres**. Envía en {keep00044} el tamaño real en bytes como número entero, no MB ni texto con formato.",
+    "body22": "El inicio devuelve **201** con {keep00045}, {keep00046}, {keep00047}, {keep00048}, {keep00049}, {keep00050}, {keep00051}, {keep00052} y {keep00053}. Hasta **52.428.800 bytes (50 MiB)** inclusive, {keep00054} es nulo salvo si se pidió {keep00055}. La región viene del espacio de trabajo. La indicada por el cliente no mueve el archivo.",
+    "body24": "La respuesta **201** del PUT contiene {keep00056} y {keep00057}, con {keep00058}, {keep00059}, {keep00060}, {keep00061}, {keep00062}, {keep00063}, {keep00064} y {keep00065}. Contrasta {keep00066} con el archivo local y guarda el ID. Una clave de solo subida verifica la finalización por estado de sesión. Usa la lista con sesión iniciada o una clave de lectura para inspeccionar el archivo aparte. Subir por sí solo no crea un enlace público ni envía correo a un destinatario.",
+    "body26": "## Transferencia multiparte y reanudación",
+    "body28": "Por encima de 50 MiB, usa los valores {keep00067} devueltos. Las partes son de **10.485.760 bytes (10 MiB)**, salvo la final más corta. {keep00068} es tamaño declarado dividido por tamaño de parte, redondeado hacia arriba. Un archivo de tamaño positivo puede pedir {keep00069}. Se rechaza forzar una subida multiparte de cero bytes.",
+    "body30": "Para un archivo local mayor, crea un JSON de inicio nuevo con su tamaño real. No conserves los valores de prueba de 12 bytes. Este comando Python sustituye {keep00070} usando el espacio de trabajo elegido. Cambia {keep00071} y añade un {keep00072} conocido si hace falta:\n{keep00033}",
+    "body32": "Ejecuta el {keep00073} anterior con ese cuerpo y guarda la respuesta en {keep00074}. Usa el mismo archivo local sin cambios en el programa siguiente. Conserva el JSON de inicio correcto para reanudar la misma sesión tras un corte. Este programa Python 3 envía partes ausentes en orden y completa la subida. Guárdalo como {keep00075}, define en privado la variable {keep00076} y ejecuta {keep00077}. Necesita un inicio con {keep00078} no nulo:\n{keep00034}",
+    "body34": "Mantén el archivo local sin cambios. Igual tamaño no garantiza igual contenido. Los números de parte empiezan por uno y no deben superar {keep00079}. Reintentar una registrada devuelve su ETag guardado con {keep00080}. No sustituye sus bytes. HTTP **413** con {keep00081} indica una parte excesiva. Las vacías se rechazan con {keep00082}.",
+    "body36": "Para completar, envía {keep00083} a {keep00084}. El servidor ya registra las partes, así que no hace falta un array de ETags del cliente. Si faltan partes, dice {keep00085} Consulta el estado, envía las partes que faltan y completa otra vez. No repitas el inicio como operación idempotente: abre otra sesión y ninguna cabecera {keep00086} protege este punto de conexión.",
+    "body38": "## Esperas agotadas, conflictos y recuperación segura",
+    "body40": "{keep00087} devuelve {keep00088}, {keep00089}, {keep00090}, {keep00091}, {keep00092}, {keep00093} y {keep00094}. {keep00095} es nulo hasta completar. Si pierdes una respuesta final, consulta primero este punto de conexión. Una sesión {keep00096} y su ID permiten recuperarla sin subir otra versión.",
+    "body42": "Una sesión pendiente nunca iniciada puede retirarse tras {keep00136} sin actividad. Las subidas multiparte iniciadas quedan sujetas a retirada tras {keep00137} sin una escritura completada. La depuración no promete una caducidad exacta. Reinicia una retirada con otro inicio y reenvía todas las partes. Una reserva de transferencia simultánea de la credencial caduca tras {keep00138} sin renovar. Las solicitudes de partes renuevan la reserva de una subida activa.",
+    "body44": "| Error | Solución |\n| --- | --- |\n| **403**, {keep00097} | Pide la acción necesaria al administrador del espacio de trabajo o elige un destino permitido. |\n| **403**, {keep00098} | El rol necesita acceso a la página y permiso de subida para REST. |\n| **404**, {keep00099} | Confirma que el ID está en este espacio de trabajo y es visible. No lo sustituyas por un nombre de carpeta. |\n| **403**, {keep00100} | Resuelve el bloqueo con un administrador autorizado antes de reintentar. |\n| **400**, {keep00101} | Usa un archivo menor o pide al administrador cambiar esa regla del espacio de trabajo. |\n| **413** por tamaño de archivo de la credencial | Sustituye la clave solo si se autoriza un máximo mayor. El servidor también comprueba bytes recibidos. |\n| **400** con {keep00102} | Completa o cancela otras transferencias. Inspecciona {keep00103} en la respuesta. |\n| **409**, {keep00104} | Consulta el estado y recupera el ID de archivo guardado. |\n| **429** o **503** recuperable | Respeta {keep00105}. Conserva el estado multiparte y reintenta partes ausentes en vez de abrir sesiones de sustitución paralelas. |",
+    "body46": "Los controles de almacenamiento, tamaño y extensión, máximo por miembro y subidas simultáneas se aplican antes de validar el destino y la versión. Al completar, se comprueban de nuevo los límites aplicables con los bytes recibidos. Superar el inicio no garantiza que se complete.",
+    "body48": "Una subida con el mismo nombre puede ser otra versión de un archivo existente si tus permisos lo permiten. Subir no siempre crea uno nuevo. Para sustituirlo deliberadamente, envía {keep00106} y el último {keep00107} visto al iniciar. Una versión obsoleta causa **409** {keep00108}. Actualiza los datos y decide si quieres sustituir los datos nuevos. Usa un nombre de prueba único para evitar cambiar versiones por error. La regla de conservación max_versions del espacio de trabajo puede depurar definitivamente objetos de versiones antiguas tras sustituir. Si no hay ajuste, se conservan **10 entradas de versión** por defecto. Guarda cualquier revisión anterior necesaria antes de sustituir. No supongas un historial ilimitado.",
+    "body50": "Para abandonar una sesión sin acabar, envía {keep00109} con la misma autorización. Aborta el almacenamiento parcial y retira la sesión. Si no existe o falló, devuelve {keep00110} con {keep00111}. Las completadas devuelven **409** y este punto de conexión no las elimina. Cancelar descarta progreso sin guardar. No deshace un archivo o versión completados.",
+    "body52": "Para un solo PUT, puedes enviar {keep00112} con exactamente 64 caracteres hexadecimales del SHA-256 esperado. Un resumen coincidente fija {keep00113}. Una discrepancia es **400** {keep00114}, con hashes esperado y recibido. Sin cabecera, false significa que no se indicó resumen, no que fallara la verificación. Completar una subida multiparte no ofrece la misma garantía del resumen que un PUT. Verifica los bytes descargados aparte si la integridad es esencial.",
+    "body54": "No incluyas tokens en trazas y guarda los metadatos de sesión en privado. Un token perdido no se recupera de su fila enmascarada. Revoca credenciales comprometidas. No envíes cabeceras de autorización de subida a soporte.",
+    "body56": "## Resultado esperado",
+    "body58": "Una sesión completada identifica un archivo persistente en el espacio de trabajo y carpeta elegidos. Los bytes devueltos reflejan el cuerpo recibido. Un destino existente del mismo nombre puede tener una versión nueva. Confirma ID, tamaño y versión antes de marcar la transferencia como correcta.",
+    "body60": "## Guías relacionadas",
+    "body62": "- [Crea una credencial de API con ámbito limitado]({keep00128})\n- [Verifica los bytes del archivo descargándolos]({keep00129})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed means reviewed implementation code, not a remote import source. Original historical review date and no-production-requests statement are preserved."
+    },
+    "body22": {
+      "decimal": "52.428.800 is integer52428800 bytes with Spain thousands separators, not a decimal fraction."
+    },
+    "body28": {
+      "decimal": "10.485.760 is integer10485760 bytes with Spain thousands separators, not a decimal fraction."
+    },
+    "title": {
+      "term": "Sube is the tú imperative of the fixed verb subir in a Help instruction/title, preserving the required action and register."
+    },
+    "body16": {
+      "term": "Sube is the tú imperative of the fixed verb subir in a Help instruction/title, preserving the required action and register."
+    },
+    "body4": {
+      "term": "pin is fixing the API key to a workspace, not the personal group-item pointer covered by acceso. «fijar el espacio de trabajo» preserves the credential restriction."
+    },
+    "body12": {
+      "term": "membership permission is expressed naturally as «permisos de miembro del espacio de trabajo», keeping both membership and required upload/page permissions without an unnatural abstract noun."
+    },
+    "body18": {
+      "term": "replace means substituting an example identifier, stored part bytes, or a file version in this context, not the text-editor find-bar button Reemplazar. «sustituir» preserves the operation."
+    },
+    "body34": {
+      "term": "replace means substituting an example identifier, stored part bytes, or a file version in this context, not the text-editor find-bar button Reemplazar. «sustituir» preserves the operation."
+    },
+    "body48": {
+      "term": "replace means substituting an example identifier, stored part bytes, or a file version in this context, not the text-editor find-bar button Reemplazar. «sustituir» preserves the operation."
+    },
+    "body44": {
+      "term": "replace refers to substituting an API credential, not the find-bar button. grant refers to a workspace role action, not a sealed Vault access grant covered by concesión de acceso. «Pide la acción necesaria» preserves administrator authority."
+    }
+  }
+}

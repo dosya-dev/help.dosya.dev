@@ -1,0 +1,55 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Gewählte Duplikatkopien löschen",
+    "summary": "Wählen Sie exakte Kopien und behalten Sie die richtige Cloud-Datei. Verstehen Sie freigebbare Bytes und verschieben Sie nur zulässige Duplikate in den wiederherstellbaren Workspace-Papierkorb.",
+    "verification": "Quellcode am 2026-10-14 anhand von apps/web/src/pages/duplicates.tsx, apps/web/src/lib/duplicates.ts, apps/api/src/pages/api/duplicates.ts, apps/api/src/lib/duplicates/group.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/lib/repo/file-trash-many.ts und apps/web/src/pages/files.tsx geprüft. Geprüft: genaue Beschriftungen, Erstellungsreihenfolge, 100 angezeigte Gruppen, 500 Dateien je Anfrage, Berechtigungs-/Sperrablehnungen, Teilergebnisse, wiederherstellbares Löschen, Linkwiderruf und weiter belegter Speicher. Nur lokale Repository-Nachweise. Keine Produktionsdateien gelöscht.",
+    "keyword0": "Gewählte Duplikate löschen",
+    "keyword1": "Bereinigung von Dateiduplikaten",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher",
+    "alt7": "Duplikatbereinigung: zu behaltende Kopie prüfen, andere auswählen, Warnung bei allen Kopien lesen und Papierkorbergebnis prüfen.",
+    "alt8": "Exakte Duplikatgruppe in dosya mit Kontrollkästchen, newest-Markierung, Ordnerlinks und Erstellungszeiten zur Wahl der bleibenden Kopie.",
+    "body0": "Die Seite Duplikate gruppiert exakte Inhalte, entscheidet aber nicht, welche Kopie wichtig ist. Prüfen Sie Namen, Ordner, hochladendes Mitglied und Erstellungszeiten vor dem Verschieben. **neueste** beschreibt den jüngsten `created_at`-Wert, nicht den besten Namen, Wunschordner oder zuletzt bearbeiteten Inhalt.",
+    "body2": "<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicates-delete-selected-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/duplicates-delete-selected-help-workflow-2026-10-14.webp\" alt=\"Duplikatbereinigung: zu behaltende Kopie prüfen, andere auswählen, Warnung bei allen Kopien lesen und Papierkorbergebnis prüfen.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Wählen Sie in jeder exakten Gruppe eine zu behaltende Kopie. Prüfen Sie die Warnung bei vollständig gewählten Gruppen und ob die gewünschten Kopien aus der aktiven Liste verschwinden. <a href=\"/screenshots/duplicates-delete-selected-help-workflow-2026-10-14.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body4": "## Schritte",
+    "body6": "1. Öffnen Sie **Duplikate** im richtigen Workspace. Öffnen Sie über die Ordneraktion jeder Kandidatenzeile deren übergeordneten Ordner. Bei Elementen im Stamm öffnet sie **Dateien**.\n2. Wählen Sie die Kopien manuell, wenn Ordner oder Name die zu behaltende Kopie bestimmen. Wählen Sie in einer Gruppe **Alle außer der neuesten wählen**, um die zuletzt erstellte Kopie zu behalten. Die Seitenaktion gilt für alle angezeigten Gruppen.\n3. Prüfen Sie erneut. **Zurücksetzen** hebt die Auswahl auf. Auch **neueste** darf markiert werden. Die automatische Wahl schützt daher nicht vor falschem Löschen.\n4. Wählen Sie **_N_ in den Papierkorb verschieben**. Der Titel wiederholt die Anzahl gewählter Dateien. Die Bestätigung zeigt die freigebbaren Bytes der gewählten Gruppen.\n5. Stoppen Sie bei **In _N_ Gruppen haben Sie alle Kopien ausgewählt. Keine dieser Dateien bleibt außerhalb des Papierkorbs.** Entfernen Sie je betroffener Gruppe mindestens eine Markierung, außer Sie wollen alle aktiven Kopien entfernen.\n6. Wählen Sie **In Papierkorb legen**. Der Browser sendet bis zu 500 Datei-IDs je Anfrage. Größere Auswahlen werden in mehreren aufeinanderfolgenden Anfragen verarbeitet. Warten Sie vor dem Verlassen auf das Ergebnis.\n7. Prüfen Sie unter **Duplikate** und **Dateien → Gelöscht**, was verschoben wurde. Die Web-Erfolgsmeldung lautet **In den Papierkorb verschoben** und nennt die gewählte Anzahl.",
+    "body8": "<figure class=\"help-screenshot\"><a href=\"/screenshots/duplicate-groups-2026-10-12.webp\"><img src=\"/screenshots/duplicate-groups-2026-10-12.webp\" alt=\"Exakte Duplikatgruppe in dosya mit Kontrollkästchen, newest-Markierung, Ordnerlinks und Erstellungszeiten zur Wahl der bleibenden Kopie.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Die Gruppenansicht liefert Hinweise für die richtige Kopiewahl. Gleiche Bytes allein bestimmen weder den nützlichen Ordner noch den Dateinamen. <a href=\"/screenshots/duplicate-groups-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption></figure>",
+    "body10": "Dies ist wiederherstellbares Löschen. Gewählte Zeilen verlassen normale Ordner, direkte Freigabelinks werden widerrufen und Dateien bleiben unter **Gelöscht** bis zur manuellen oder geplanten endgültigen Entfernung wiederherstellbar. Im Papierkorb belegen sie weiter Speicher. **Dadurch werden _X_ frei.** bezeichnet erst nach endgültigem Löschen freigebbare Duplikatbytes. Das Verschieben in den Papierkorb senkt die Workspace-Nutzung nicht sofort.",
+    "body12": "Der Server prüft die Rolle je Datei. **Beliebige Datei löschen** umfasst jede sichtbare Kopie, **Eigene Dateien löschen** nur Uploads des aktuellen Mitglieds. Die Seite lässt Mitglieder mit nur eigener Löschberechtigung trotzdem fremde Zeilen wählen. Ihre Erfolgsmeldung zählt die angefragten Dateien statt der laut API tatsächlich verschobenen. Prüfen Sie nach Bereinigung gemischter Uploads daher immer die Liste.",
+    "body14": "Die ganze Anfrage wird bei einer sichtbaren aktiven Datei mit eigener Sperre abgelehnt: `This file is locked and cannot be deleted`. Ein nicht entsperrter übergeordneter Ordner mit Passwortsperre meldet `This file is inside a locked folder. Unlock the folder to delete it.` Bei Ordnerbeschränkung dürfen keine IDs außerhalb des zugewiesenen Unterbaums gesendet werden. Für das Mitglied unsichtbare ausgeblendete Elemente werden ohne Meldung ausgeschlossen.",
+    "body16": "Scheitert eine spätere Anfrage mit 500 Dateien, können zuvor verarbeitete Dateien bereits im Papierkorb liegen. Die Seite zeigt **Löschen nicht möglich.** und lädt neu. Vergleichen Sie **Gelöscht** mit verbliebenen Gruppen, statt alles erneut auszuwählen. Das Wiederherstellen bringt Dateien zurück, erstellt aber widerrufene Freigabelinks nicht neu.",
+    "body18": "## Erwartetes Ergebnis",
+    "body20": "Nur durch Berechtigungs- und Schutzprüfung zugelassene Dateien landen unter **Gelöscht**. Jede gewünschte Gruppe behält mindestens eine geprüfte Kopie. Die Seite Duplikate berechnet die Summen neu. Workspace-Speicher sinkt erst nach endgültiger Entfernung.",
+    "body22": "## Weitere Anleitungen",
+    "body24": "- [Exakte Duplikate prüfen](/files/review-duplicates)\n- [Gelöschte Dateien wiederherstellen](/files/restore-deleted)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": " File request here is a request carrying file IDs for batch deletion, not the qualified Dateianfrage upload-collection feature."
+    },
+    "alt7": {
+      "term": " Map means a workflow Übersicht, not a geographic Karte."
+    },
+    "body0": {
+      "term": " Last edited document is expressed as zuletzt bearbeiteter Inhalt in this creation-order contrast; no separate document-kind control is named. Locations here are containing folders/targets, not the Finder Orte section."
+    },
+    "body2": {
+      "term": " File is explicit elsewhere in this contextual paragraph; the local clause uses a copy or search/size term without naming a different control. Leave means remain selected/unselected or let a scan run, not leave a Workspace."
+    },
+    "body6": {
+      "term": " Navigating away is Verlassen der Seite, not support availability Abwesend.",
+      "source-accuracy": "See duplicates-delete-selected.source-discrepancies.json. German preserves English source fidelity pending coordinated source and affected-locale correction; not authorized for publication."
+    },
+    "body8": {
+      "term": " Location means a containing folder or recovery target (Ordner/Ziel), not a region Speicherort or session geography. View means the interface/list Ansicht rather than permission Ansehen or share Aufruf."
+    },
+    "body12": {
+      "term": " Mixed-owner cleanup refers to uploader-specific authorization, not the Workspace Inhaber role."
+    },
+    "body14": {
+      "term": " The exact raw English API locked-file refusal is preserved; German surrounding text uses Sperre/entsperrt."
+    }
+  }
+}

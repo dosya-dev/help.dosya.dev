@@ -1,0 +1,39 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Webhook-Zustellungen sicher wiederholen",
+    "summary": "Sichern Sie dosyas sechs Zustellungsversuche durch transaktionale Idempotenz nach Ereignis-ID ab. Wiederholte Anfragen dürfen den Folgezustand nur einmal ändern.",
+    "verification": "Am 2026-10-14 lokal anhand von {keep00000}; {keep00001}; {keep00002}; {keep00003} quellengeprüft. Das Produktionsverhalten dieser Anleitung wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
+    "keyword0": "Webhook-Wiederholung und Idempotenz",
+    "keyword1": "Entwicklerbetrieb",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-API",
+    "alt7": "Vier Schritte: Ereignis-ID in einer Transaktion beanspruchen, eine Folgeaktion ausführen, nach Festschreiben bestätigen und dosyas sechs Versuche ohne Duplikat verarbeiten.",
+    "alt8": "Referenz zu sicheren Webhook-Wiederholungen: dosya-REST-API-Übersicht mit {keep00034} und {keep00035}.",
+    "body0": "Wiederholungen gehören zur Zustellung. Der Empfänger muss daher dasselbe Ereignis mehrfach sicher ausführen können. Die Ereignis-ID ist dosyas stabile fachliche Kennung. Die Zustellungs-ID benennt einen Versuchsdatensatz und kann sich bei manueller Neuzustellung ändern.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Vier Schritte: Ereignis-ID in einer Transaktion beanspruchen, eine Folgeaktion ausführen, nach Festschreiben bestätigen und dosyas sechs Versuche ohne Duplikat verarbeiten. {keep00016}Screenshot in voller Größe öffnen{keep00017}.{keep00018}{keep00019}",
+    "body4": "## Schritte",
+    "body6": "1. Prüfen Sie {keep00004} anhand der Originalbytes. Verlangen Sie gleiche {keep00005} und äußere {keep00006}, bevor die fachliche Transaktion beginnt.\n2. Tragen Sie die Ereignis-ID in eine Idempotenz-Tabelle mit Eindeutigkeitsbedingung ein, innerhalb derselben Transaktion wie die Folgeänderung. Speichern Sie Verarbeitungsstatus und unkritische Ergebnisreferenz zur Wiederherstellung.\n3. Lesen Sie bei Eindeutigkeitskonflikt das festgeschriebene Ergebnis. Senden Sie ohne erneute Änderung 2xx. Nutzen Sie {keep00007} nicht allein als Kennung, da {keep00031} eine neue vergibt.\n4. Schreiben Sie Arbeit vor Bestätigung zuverlässig fest. Ein Absturz davor erlaubt sichere Wiederholung. Getrenntes Speichern von Wirkung und Markierung schafft ein Fenster für doppelte Änderungen beim nächsten Versuch.\n5. Testen Sie den Fehlerfall einmal. dosya sendet zuerst einen Versuch und plant bei weiteren Fehlern fünf nach 30 Sekunden, 2 Minuten, 10 Minuten, 1 Stunde und 6 Stunden. Die Prüfung kann später als fällig laufen.\n6. Lassen Sie die Wiederholung gelingen. Prüfen Sie unter {keep00032} genau ein fachliches Ergebnis, gemeinsame Ereignis-ID, Versuchszahl und {keep00033} ohne nächste Wiederholung.",
+    "body8": "Jedes 2xx beendet Wiederholungen. Nicht-2xx, Netzwerkfehler, unzulässige Weiterleitung oder zehn Sekunden Zeitüberschreitung erhöhen die Endpunktfehlerfolge. Nach 15 solchen Fehlversuchen wird er automatisch deaktiviert.",
+    "body10": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Referenz zu sicheren Webhook-Wiederholungen: dosya-REST-API-Übersicht mit {keep00034} und {keep00035}. {keep00025}Screenshot in voller Größe öffnen{keep00026}.{keep00027}{keep00028}",
+    "body12": "## Erwartetes Ergebnis",
+    "body14": "Wiederholte Anfragen erzeugen für dasselbe Ereignis genau das eine beabsichtigte Folgeergebnis oder liefern das festgeschriebene Ergebnis zurück. Zustellungsversuche bleiben sichtbar, lösen aber keine zusätzlichen fachlichen Aktionen aus.",
+    "body16": "**Die Wirkung trat zweimal ein.** Legen Sie Idempotenzbeanspruchung und Änderung in dieselbe atomare Verarbeitung. Bereinigen Sie bestehende Duplikate vor erneuter Zustellung.",
+    "body18": "**Ein nicht verarbeitbares Ereignis wird ständig wiederholt.** Speichern Sie seine geprüften Nutzdaten zuverlässig getrennt und wählen Sie bewusst eine Bestätigungsregel. Ablehnung verbraucht die sechs Versuche und trägt zur Abschaltung bei.",
+    "body20": "## Weitere Anleitungen",
+    "body22": "- [REST-API-Schnellstart]({keep00029})\n- [Webhook-Zustellungen prüfen]({keep00030})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "The complete webhook guide title is implicit in its article-specific verification provenance."
+    },
+    "body6": {
+      "term": "Shared means one common event ID, not Freigaben navigation. Failure path is a test branch, not filesystem Pfad. Duplicate means repeated downstream state, not file Duplikat.",
+      "sourceAccuracy": "The documented immediate first attempt excludes bulk enqueueWebhooks, which inserts attempts0 pending rows for the ten-minute cron. See webhook-create.source-discrepancies.json; supplied source meaning retained."
+    },
+    "body8": {
+      "sourceAccuracy": "The general timeout claim is broader than current response-body handling: 2xx may remain success after a swallowed res.text() error. Source fidelity retained; see webhook-deliveries.source-discrepancies.json."
+    }
+  }
+}

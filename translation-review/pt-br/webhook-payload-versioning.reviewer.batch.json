@@ -1,0 +1,133 @@
+{
+  "target": "pt-BR",
+  "mode": "help",
+  "screen": "Complete help article flow: Handle webhook payload versions. Validate the current unversioned webhook envelope by event type, distinguish file version from schema version, and tolerate additive fields safely.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Handle webhook payload versions",
+      "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Handle webhook payload versions. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Validate the current unversioned webhook envelope by event type, distinguish file version from schema version, and tolerate additive fields safely.",
+      "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Handle webhook payload versions. Preserve every limit, condition, permission and consequence.",
+      "max": 192
+    },
+    {
+      "key": "verification",
+      "source": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webhooks/emit.ts, apps/api/src/lib/webhooks/events.ts, apps/api/src/lib/webhooks/is-new-version-contract.unit.test.ts, apps/api/src/lib/webhooks/share-accessed-timestamp-contract.unit.test.ts, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts, apps/api/src/pages/api/share/[token]/download-all.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/folders/[id]/index.ts, apps/api/src/lib/s3/operations/delete-object.ts. Production behavior for “Handle webhook payload versions” was not exercised; this revision is awaiting publication.",
+      "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 852
+    },
+    {
+      "key": "keyword0",
+      "source": "webhook payload versioning",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle webhook payload versions.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "Developer operations",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle webhook payload versions.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "Dosya help",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle webhook payload versions.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "cloud storage API",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Handle webhook payload versions.",
+      "max": 80
+    },
+    {
+      "key": "alt7",
+      "source": "Four panels show validating the current unversioned envelope, branching on the event type, distinguishing file version from schema version, and accepting additive fields.",
+      "context": "HELP MODE: Screenshot alternative text for Handle webhook payload versions. Describe the shown English screen in Brazilian Portuguese; do not claim its controls are localized.",
+      "max": 221
+    },
+    {
+      "key": "alt8",
+      "source": "Reference for “Handle webhook payload versions”: Dosya REST API overview page with Get API Key and View SDKs links.",
+      "context": "HELP MODE: Screenshot alternative text for Handle webhook payload versions. Describe the shown English screen in Brazilian Portuguese; do not claim its controls are localized.",
+      "max": 150
+    },
+    {
+      "key": "body0",
+      "source": "The current Dosya webhook envelope has no schema-version field. Its stable outer shape is `id`, `type`, `created`, `workspace_id`, and `data`; `data.version` on an upload is the file version, not a payload schema version.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 288
+    },
+    {
+      "key": "body2",
+      "source": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14.webp\" alt=\"Four panels show validating the current unversioned envelope, branching on the event type, distinguishing file version from schema version, and accepting additive fields.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four panels show validating the current unversioned envelope, branching on the event type, distinguishing file version from schema version, and accepting additive fields. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-payload-versioning-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1761
+    },
+    {
+      "key": "body4",
+      "source": "## Steps",
+      "context": "HELP MODE: Section heading in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body6",
+      "source": "1. Verify the signature over the raw request body, parse JSON, and require top-level string `id`, supported `type`, numeric `created`, string `workspace_id`, and object `data`.\n2. Accept only the current event types `file.uploaded`, `file.deleted`, and `share.accessed`. Route malformed or unsupported input to a durable quarantine rather than guessing at a schema. Attach the event ID only when the top-level `id` passed validation; otherwise record a receiver-generated trace ID.\n3. For `file.uploaded`, validate `file_id`, `name`, byte `size`, nullable `folder_id`, integer `version`, and boolean `is_new_version`. Use that version only for ordering revisions of the named file.\n4. For `file.deleted`, validate `file_id`, `name`, and boolean `permanent`. A move to trash sends `false`, while a permanent file or folder purge sends `true` for each erased file.\n5. For `share.accessed`, require `share_id`, sensitive `token`, `accessed_at`, and an `access_type` of `view`, `download`, or `download_all`. A bundle `view` can have both `file_id` and `folder_id` set to `null`; validate the identifiers allowed by that access type instead of requiring one globally. Do not write the token to diagnostics.\n6. Ignore additional fields your consumer does not need, then test with one extra property and one missing required property. The additive sample should process, while malformed input should be quarantined visibly without a partial side effect.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1882
+    },
+    {
+      "key": "body8",
+      "source": "Because there is no schema version to route today, code that requires `payload.version` will reject every valid Dosya event. Branch by `type` and keep event-specific validation isolated so a future contract can be added deliberately.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 303
+    },
+    {
+      "key": "body10",
+      "source": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Reference for “Handle webhook payload versions”: Dosya REST API overview page with Get API Key and View SDKs links.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Reference for “Handle webhook payload versions”: Dosya REST API overview page with Get API Key and View SDKs links. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 761
+    },
+    {
+      "key": "body12",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body14",
+      "source": "Current payloads pass type-specific validation, additive properties do not break processing, and `data.version` remains a file revision number. Malformed events fail visibly without leaking the share token or applying partial work.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 301
+    },
+    {
+      "key": "body16",
+      "source": "**Every payload reports an unknown version.** Remove the top-level schema-version requirement; no such field is emitted in the current implementation.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 195
+    },
+    {
+      "key": "body18",
+      "source": "**A new field causes rejection.** Change strict object equality to required-field validation while retaining type checks for the fields your consumer uses.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 202
+    },
+    {
+      "key": "body20",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body22",
+      "source": "- [REST API quickstart](/developers/rest-api-quickstart)\n- [Inspect webhook deliveries](/developers/webhook-deliveries)\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Handle webhook payload versions. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use você with third-person verb forms. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 156
+    }
+  ]
+}

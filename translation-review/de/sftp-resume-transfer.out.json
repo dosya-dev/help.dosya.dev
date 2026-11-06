@@ -1,0 +1,94 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Eine unterbrochene SFTP-Übertragung fortsetzen",
+    "summary": "Setzen Sie nur unveränderte SFTP-Downloads per Offset fort. Starten Sie Uploads bei Byte null, um fehlende Anfangsdaten zu vermeiden. Prüfen Sie vollständige Bytes.",
+    "verification": "Am 2026-10-14 anhand von {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010}, {keep00011}, {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}, {keep00017}, {keep00018}, {keep00019}, {keep00020}, {keep00021}, {keep00022}, {keep00023}, {keep00024}, {keep00025}, {keep00026}, {keep00027} geprüft. Egress-Anrechnung der vollständigen Quelldateigröße beim Erteilen einer Download-Freigabe anhand von getFileDownloadUrl/openRangeReader in {keep00028} geprüft. Offset-Download aus READ abgeleitet, fehlende Upload-Fortsetzung aus leerem Schreib-OPEN und CLOSE-Zusammensetzung. Ablaufdiagramm ersetzt irreführende frühere Abbildung. Kein Live-Produktionstransfer. Offizielle Referenzen: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Die begrenzte Quellkorrektur wurde am 2026-10-23 anhand von {keep00029}, {keep00030}, {keep00031}, {keep00032}, {keep00033} geprüft. SFTP-Cache-TTLs von separater API-Autorisierungsausbreitung getrennt, einstellbare Listenverzögerung und Versionsersatz gegebenenfalls präzisiert. Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Prüfumfang. Keine Produktionsaktion ausgeführt. Die begrenzte Befehlssemantikkorrektur wurde am 2026-10-23 mit lokalen entbehrlichen Dateien geprüft: shasum -a 256 gab unterschiedliche Hashwerte für unterschiedliche Eingaben und exit0 aus, ohne Gleichheit zu vergleichen. macOS- und PowerShell-Anweisungen verlangen jetzt ausdrücklich den Vergleich der ausgegebenen Hashwerte. Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Prüfumfang. Kein Produktionstransfer ausgeführt.",
+    "keyword0": "SFTP-Übertragung fortsetzen",
+    "keyword1": "SFTP-Clientaktionen",
+    "keyword2": "dosya-Hilfe",
+    "keyword3": "Cloud-Speicher-Integration",
+    "alt7": "SFTP-Entscheidungshilfe nach Unterbrechung: Richtung unterscheiden, unveränderten Downloadanfang prüfen, lokale Teilkopie mit reget fortsetzen und vollständige Bytes vergleichen.",
+    "body0": "**Setzen Sie einen Download nur fort, wenn die lokale Teilkopie dem unveränderten Anfang der aktuellen entfernten Datei entspricht. Starten Sie unterbrochene Uploads bei Byte null neu.** Der dosya-SFTP-Server unterstützt Offset-Lesezugriffe. Jeder Schreib-OPEN beginnt jedoch mit einer leeren Datei. Eine Upload-Resume-Option stellt die bisherigen Anfangsdaten nicht sicher wieder her.",
+    "body2": "Das gilt auch, wenn der Client {keep00065} und {keep00066} anbietet. Allgemeine SFTP-Clientfähigkeiten beweisen keine Unterstützung durch den verbundenen Speicherserver.",
+    "body4": "{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}{keep00057}Download-Fortsetzung braucht unveränderte Quellbytes. Upload-Wiederherstellung sendet das ganze Original ab Offset null. {keep00058}Screenshot in voller Größe öffnen{keep00059}.{keep00060}{keep00061}",
+    "body6": "## Über das Fortsetzen entscheiden",
+    "body8": "| Unterbrochene Richtung | Sichere Wiederherstellung |\n| --- | --- |\n| Download von dosya zum Computer | Offset-fähigen Client wie OpenSSH {keep00036} nur bei unveränderter entfernter Datei und unveränderten lokalen Anfangsdaten nutzen. |\n| Upload vom Computer zu dosya | Resume/Append abschalten. Ganzes Original erneut senden, möglichst mit eindeutigem Test-/Wiederherstellungsnamen. |\n| Richtung oder Teilkopie unklar | Lokale Teilkopie sichern. Neue vollständige Übertragung an anderen Pfad starten. |",
+    "body10": "Fortgesetzte Downloads lesen normalerweise ab der Länge der lokalen Teilkopie weiter. Der Server akzeptiert READ mit Byteoffset und liefert EOF ab der entfernten Dateigröße. Er vergleicht die lokalen Anfangsdaten nicht mit der Quelle. Über getrennte Sitzungen hinweg erstellt er kein gesperrtes Abbild der Datei. Gleiche Namen oder Größen allein beweisen nicht, dass Inhalte unverändert sind.",
+    "body12": "## Schritte: unveränderten Download mit OpenSSH fortsetzen",
+    "body14": "1. Lassen Sie die unterbrochene Datei am lokalen Pfad. Prüfen Sie den ursprünglichen Workspace, den entfernten Ordner und den Dateinamen. Benennen Sie keine andere Datei in diese Teilkopie um.\n2. Stellen Sie die Verbindung mit E-Mail/API-Schlüssel und vertrauenswürdigem SSH-Hostschlüssel erneut her:\n{keep00034}",
+    "body16": "3. Öffnen Sie denselben entfernten Workspace und Ordner. Vergleichen Sie {keep00037} mit dem ursprünglichen Transfer. Eine kleinere Quelle, eine geänderte Version oder eine andere Datei erfordert einen neuen Download. Könnten Mitglieder oder Integrationen die Datei ersetzt haben, laden Sie sie mit {keep00038} an einen neuen lokalen Pfad herunter.\n4. Bei unveränderter Quelle und echter Teilkopie führen Sie Folgendes aus:\n{keep00035}",
+    "body18": "Ersetzen Sie beide Dateinamen durch Ihre Pfade. Das [OpenSSH-Handbuch]({keep00062}) beschreibt {keep00039} als Download-Fortsetzung und warnt vor beschädigten Ergebnissen bei geänderten Inhalten. Prüfen Sie die Unterstützung im Handbuch Ihres installierten Clients. Ersetzen Sie `reget` nicht durch {keep00040}, denn damit wird ein Upload fortgesetzt.\n5. Vergleichen Sie nach Abschluss die vollständige Bytezahl und SHA-256 mit einem vertrauenswürdigen Original oder einer unabhängig heruntergeladenen Referenz. Die erwartete Endgröße schließt falsche Anfangsdaten nicht aus.",
+    "body20": "Nutzen Sie unter macOS {keep00041}, um beide Hashwerte auszugeben. Vergleichen Sie die Hexwerte selbst. Der Befehl prüft die Gleichheit nicht automatisch. Führen Sie unter Windows PowerShell {keep00042} für jede lokale Kopie aus und vergleichen Sie die ausgegebenen Werte. Gleiche SHA-256-Werte bestätigen, dass die Bytes vollständig übereinstimmen. Gleiche Dateinamen reichen nicht.",
+    "body22": "## Erwartetes Ergebnis",
+    "body24": "Der fortgesetzte Download hat die vollständige Originalgröße in Bytes und denselben SHA-256-Hash. Ein neu gestarteter Upload erscheint nach erfolgreichem letztem CLOSE als vollständige Cloud-Datei, ohne dass eine frühere serverseitige Teilkopie nötig ist.",
+    "body26": "## Harmloser Download-Fortsetzungstest",
+    "body28": "Nutzen Sie eine entbehrliche entfernte Testdatei mit lokal vorhandenen Originalbytes, neuem Namen und ohne gleichzeitige Bearbeitung. Verwenden Sie keine vertraulichen oder unersetzlichen Dateien. Laden Sie sie nach {keep00043} herunter. Unterbrechen Sie den Download nach den ersten Bytes und behalten Sie die lokale Teilkopie. Verbinden Sie sich erneut mit derselben Quelle und nutzen Sie {keep00044} für genau diesen Teilpfad.",
+    "body30": "Vergleichen Sie die entfernte Quellgröße, die lokale Endgröße und SHA-256 mit dem Original. Hat der Client die Teilkopie entfernt oder den Download vorher abgeschlossen, gibt es nichts fortzusetzen. Wiederholen Sie den Test nur mit einer ausreichend großen, harmlosen Testdatei. Damit wird der Client-Downloadweg geprüft, nicht eine Produktions-Uploadfortsetzung. Beim Schreiben dieser Anleitung erfolgte kein Live-Protokolltest.",
+    "body32": "## Einen unterbrochenen Upload wiederherstellen",
+    "body34": "Das Gateway sammelt Schreibblöcke je Verbindung und speichert sie erst bei {keep00067} in dosya. Vorher gibt es keine beständige entfernte Teilkopie. Ein Verbindungsverlust vor CLOSE hinterlässt daher keine fortsetzbaren Anfangsdaten. Während oder nach CLOSE kann der Backendvorgang die Datei bereits gespeichert haben. Prüfen Sie {keep00068}, Größe und heruntergeladene Bytes, bevor Sie von einem Fehlschlag ausgehen.",
+    "body36": "Jeder neue Schreib-OPEN beginnt mit leeren Blöcken, auch bei einem bestehenden Namen. Flags für Append, Truncate und exklusive Erstellung garantieren hier weder alte Bytes noch Kollisionsschutz. Bei kleinen Uploads können ungesendete Lücken zu Nullbytes werden. Große Multipart-Zusammensetzungen lehnen Lücken ab. Ein Upload, der erst ab einem Offset beginnt, kann daher scheitern oder bestehende Dateien beschädigt ersetzen. Vermeiden Sie {keep00069}, {keep00070}, {keep00045}, {keep00046} und automatische Upload-Fortsetzung.",
+    "body38": "Behalten Sie das vollständige lokale Original. Wählen Sie einen neuen Zielnamen und verbinden Sie sich erneut. Senden Sie mit normalem {keep00047} die ganze Datei ab Offset null. Warten Sie auf die Schließantwort. Laden Sie die Cloud-Kopie an einen anderen lokalen Pfad herunter und vergleichen Sie die vollständigen Bytes oder den Hash. Ordnen oder ersetzen Sie bestehende Ziele erst nach der Prüfung.",
+    "body40": "Ein vollständiger Upload unter bestehendem Namen nutzt dosyas Ersatz- und Versionspfad. Frühere Versionen werden begrenzt aufbewahrt: Standardmäßig sind es 10. Bei kostenlosen Inhabern werden ältere Versionen nach sieben Tagen bereinigt. Überschreiben ist keine unbegrenzte Sicherungszusage. {keep00048}/{keep00049} löschen bei entsprechender Berechtigung Cloud-Inhalte in den Papierkorb und widerrufen zugehörige Freigabelinks. Entfernen Sie kein bekannt gutes Original, um das Fortsetzen zu erleichtern. Eine endgültige Bereinigung lässt sich nicht rückgängig machen und vernichtet Inhalte.",
+    "body42": "## Grenzen, Wartezeiten und Fehler",
+    "body44": "Das ausgelieferte SFTP-Gateway erlaubt Uploads bis **352 MiB**. Freier Speicher, Workspace-Größen- und Dateitypregeln sowie ausdrückliche API-Schlüssel- und Rollengrenzen können eine niedrigere Grenze setzen. Nur den Rest zu senden umgeht die Grenze nicht. Der höchste Schreiboffset zählt mit. Downloads unterstützen Offsets. Ab 64 MiB werden begrenzte Bereiche statt der ganzen Datei gelesen. Beim Fortsetzen werden möglicherweise weniger Bytes zum Client übertragen. Jede neue oder erneuerte Download-Freigabe zählt jedoch die volle Quelldateigröße. Erneutes Öffnen fordert eine neue Freigabe an. Auch das Erneuern einer abgelaufenen Bereichsdownload-URL kann eine neue anfordern. Daher wird beim Fortsetzen nicht garantiert nur der Rest auf Ihr Egress-Kontingent angerechnet.",
+    "body46": "Beim abschließenden Schließen ist eine Verzögerung normal, weil dann die Cloud-Übertragung beginnt. Eine gespeicherte SFTP-Teilkopie, die fortgesetzt werden könnte, gibt es nicht. Warten Sie auf Erfolg oder eine ausdrückliche Fehlermeldung und prüfen Sie danach das Ziel. Eine garantierte Abschlussdauer gibt es nicht.",
+    "body48": "| Fehler oder verdächtiges Ergebnis | Nächster Schritt |\n| --- | --- |\n| {keep00071} / {keep00072} | Workspace und Pfad prüfen. Wurde die Quelle verschoben oder entfernt? |\n| {keep00073} oder {keep00074} | Neu mit frischem Lesezugriff verbinden. Getrennter Dateizugriff ist nicht wiederverwendbar. |\n| {keep00075} | Ganze Datei über passenden anderen Uploadweg senden. Offset-Wiederholungen erhöhen die Grenze nicht. |\n| {keep00076} | Upload ab Offset null neu starten. Es fehlt ein Bereich. |\n| {keep00077} | API-Status/Richtliniendetails und **Dateien** prüfen. Prozentfortschritt ist kein Speicherbeleg. |\n| Größe stimmt, Hash nicht | Verdächtige Kopie behalten. Neu aus bestätigter Quelle vollständig an einen neuen Pfad herunterladen. |",
+    "body50": "SFTP-Anmelde- oder Rollen-Caches können eine Entscheidung bis zu 60 Sekunden zwischenspeichern. Die API-Autorisierung verwendet eigene Caches. Daher ist der Widerruf nicht garantiert innerhalb von insgesamt 60 Sekunden wirksam. Prüfen Sie geänderte Grenzen nach wirksamer Invalidierung. Beim Upload-Schließen wird erneut geprüft. Wird der Zugriff auf das Ziel widerrufen, kann die endgültige Speicherung auch dann abgelehnt werden, wenn die Bytes bereits angenommen wurden. Beheben Sie Zugriffsprobleme oder Drosselungen vor dem Neustart. Nutzen Sie eigene SFTP-Zugangsdaten ohne Ordneranker und IP-Beschränkung.",
+    "body52": "## Weitere Anleitungen",
+    "body54": "- [SFTP-Verbindung, Vertrauen und Zugangsdaten]({keep00063})\n- [Dateiversionen und Wiederherstellung]({keep00064})\n"
+  },
+  "terms": [
+    {
+      "en": "download grant",
+      "de": "Download-Freigabe",
+      "pos": "noun f",
+      "where": "Server-issued file-download access grant; creation or renewal is an egress-accounting event. Not a public share link, personal unlock grant or user-approval UI.",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "All historical source review, local disposable hash-command checks, official references and narrow corrections retain their original scope. No new SFTP/production or hash-command test is claimed."
+    },
+    "body44": {
+      "term": "Download-Freigabe means the server-issued file download grant used for egress accounting, not a public share link or user-approval control. Full source size is charged at each grant/renewal."
+    },
+    "body48": {
+      "term": "Raw protocol errors remain English; the final CLOSE is a storage commit response, not a file-request or billing receipt."
+    },
+    "summary": {
+      "term": " The same continuation or offset-read operation remains explicit; raw external Resume controls stay English. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "alt7": {
+      "term": " The separated German imperative laden … hoch retains the same upload operation. This is a process/decision diagram, not the geographic Karte view. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body0": {
+      "term": " The same continuation or offset-read operation remains explicit; raw external Resume controls stay English. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body8": {
+      "term": " The same continuation or offset-read operation remains explicit; raw external Resume controls stay English. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body10": {
+      "term": " Snapshot means a locked consistent file-content copy across disconnected sessions, not the backup-widget Statusabbild. The source says such a snapshot is not negotiated. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body18": {
+      "term": " Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body28": {
+      "term": " The separated German imperative laden … herunter retains the same download operation. Leave means retaining a state or leaving a configuration field unset, not leaving a Workspace."
+    },
+    "body30": {
+      "term": " Path here names a network route, in-memory read method or recovery route; the same actual file path or endpoint remains explicit."
+    },
+    "body34": {
+      "term": " The separated German imperative laden … hoch retains the same upload operation. Prefix is the beginning bytes of an interrupted transfer, not an S3 object-key Präfix. Missing Anfangsdaten retains that exact corruption risk."
+    },
+    "body38": {
+      "term": " The separated German imperative laden … herunter retains the same download operation."
+    },
+    "body46": {
+      "term": " The same cloud-storage upload commit starts at CLOSE; cloud capacity and file-size constraints remain distinct. The same continuation or offset-read operation remains explicit; raw external Resume controls stay English."
+    }
+  }
+}

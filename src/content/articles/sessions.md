@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sessions",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Reviewing active sessions",
   "summary": "Find signed-in devices in Profile, identify your current session, and revoke other sessions when you no longer need them.",
   "category": "account",
   "articleSlug": "sessions",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Verified with the isolated local current web app and API on 2026-10-10: another real login was revoked and returned 401 while the current session remained authenticated. Real before-and-after screenshots reviewed. Other session types were checked against source; production was not verified. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed.",
+  "verification": "Verified with the isolated local current web app and API on 2026-10-10: another real login was revoked and returned 401 while the current session remained authenticated. Real before-and-after screenshots reviewed. Other session types were checked against source; production was not verified. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/me/sessions/index.ts, apps/api/src/pages/api/me/sessions/[id].ts, apps/api/src/pages/api/me/password.ts, apps/api/src/lib/auth/credential-revocation.ts and apps/api/src/lib/kv-cache.ts. Clarified cache propagation and fresh-request verification while retaining caller-linked credentials. Existing full-article review date and captures retain their original scope. No production account action was performed.",
   "related": [
     "hc-two-factor",
     "hc-api-key"
@@ -53,7 +53,7 @@ Open **Profile → Sessions** to review the devices signed in to your account. T
 1. **Stay on the device you want to keep.** Confirm that you can see **Current** beside its row.
 2. **Select Revoke all other sessions.** The button appears beneath the list when more than one session is listed. In the current web interface, selecting it starts revocation directly; there is no additional confirmation dialog.
 3. **Wait for the result.** A successful request displays **Sessions revoked** and **You are now signed out everywhere else.** The list reloads.
-4. **Check the remaining access.** Your current session remains available. Other revoked devices need to authenticate again to make authenticated requests. A linked system extension belonging to the current device can also be preserved.
+4. **Check the remaining access.** Your current session remains available. After cache invalidation settles, other revoked devices need to authenticate again on a fresh request. A linked system extension belonging to the current device can also be preserved.
 
 To sign out the current browser instead, open **Account menu** and select **Log out**.
 
@@ -74,6 +74,7 @@ You have reviewed the active-session list and, if requested, ended the other sig
 - Device labels are inferred from client information. A row may say **Unknown device** or **Mobile app** when the available information does not identify it more precisely.
 - The list is not a complete historical login or activity log. For browser rows, the relative time for a non-current session is based on when that session was created; do not read it as proof of the device's most recent action.
 - The action preserves the current session and may preserve its linked extensions. It should not be interpreted as a requirement that exactly one row will remain.
+- Cache invalidation starts with revocation, but another warm worker isolate or edge cache can briefly retain authorization. Verify refusal with a fresh authenticated request on a controlled device being revoked.
 - Revoking a session does not erase files already downloaded onto that device. API keys and share links have their own access controls.
 
 ## Troubleshooting

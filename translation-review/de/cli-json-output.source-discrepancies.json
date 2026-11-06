@@ -1,0 +1,74 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "CLI warning streams and maintenance exit mapping are broader in the source than current command implementations guarantee.",
+  "entries": [
+    {
+      "articles": [
+        "cli-json-output",
+        "cli-handle-exit-codes",
+        "cli-parse-json-output",
+        "cli-upload-directory"
+      ],
+      "keys": [
+        "cli-json-output:body6",
+        "cli-json-output:body16",
+        "cli-handle-exit-codes:body6",
+        "cli-parse-json-output:body24",
+        "cli-upload-directory:body30",
+        "cli-upload-directory:body34"
+      ],
+      "sourceClaim": "Warnings remain on stderr in JSON mode and successful commands write one valid JSON document to stdout; troubleshooting suggests separating streams/current binary suffices.",
+      "currentImplementation": "Recursive upload calls log(Warning: this upload is about ... larger than the space left ...) when screened.quotaOver>0 without a !isJson guard. output.log writes stdout. The estimate is only a warning, so eventual success can append result JSON after non-JSON warning text. Separating stderr cannot remove this stdout warning.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/commands/upload.ts",
+          "symbol": "recursive screened.quotaOver warning before folder creation and final printJson"
+        },
+        {
+          "file": "apps/cli/src/output.ts",
+          "symbol": "log versus warn"
+        }
+      ]
+    },
+    {
+      "articles": [
+        "cli-handle-exit-codes",
+        "cli-verify-scheduled-job",
+        "cli-upload-directory"
+      ],
+      "keys": [
+        "cli-handle-exit-codes:body0",
+        "cli-handle-exit-codes:body6",
+        "cli-handle-exit-codes:body10",
+        "cli-verify-scheduled-job:body10",
+        "cli-upload-directory:body36"
+      ],
+      "sourceClaim": "A503 surface_disabled maps directly to exit75 and the global maintenance class can be relied on by scheduled workflows.",
+      "currentImplementation": "The client throws MaintenanceError for surface_disabled and index handles an uncaught MaintenanceError as75. Commands such as ls catch it and call fatalError; output.exitCodeFor only recognizes AuthError and NetworkError and falls back to1. Batch commands can also reduce it to per-item failure strings and exit1. The mapping is not universal.",
+      "evidence": [
+        {
+          "file": "apps/cli/src/client.ts",
+          "symbol": "surface_disabled MaintenanceError"
+        },
+        {
+          "file": "apps/cli/src/index.ts",
+          "symbol": "top-level MaintenanceError catch"
+        },
+        {
+          "file": "apps/cli/src/commands/ls.ts",
+          "symbol": "catch fatalError"
+        },
+        {
+          "file": "apps/cli/src/output.ts",
+          "symbol": "exitCodeFor and fatalError"
+        },
+        {
+          "file": "apps/cli/src/commands/upload.ts",
+          "symbol": "folder/per-file catches"
+        }
+      ]
+    }
+  ],
+  "resolution": "Coordinate source and locales with command behavior: route JSON-mode warnings to stderr and propagate maintenance class or document exact exceptions. German preserves supplied English output/status claims in unpublished drafts pending correction."
+}

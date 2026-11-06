@@ -1,0 +1,63 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Résoudre un problème de lien profond dans l’application de bureau",
+    "summary": "Diagnostiquez les liens d’authentification et de dossier de synchronisation de dosya sous macOS, Windows et Linux, en rejetant les destinations non prises en charge, expirées ou dangereuses.",
+    "verification": "Vérification locale effectuée avec apps/desktop/src/main/deep-link.ts, apps/desktop/src/main/deep-link-path.ts, apps/desktop/src/main/index.ts, apps/desktop/build/installer.nsh et apps/desktop/tests/e2e/deep-link-protocol.spec.ts. Les rappels OAuth de production et l’enregistrement des protocoles du système d’exploitation n’ont pas été testés.",
+    "keyword0": "résoudre un problème de lien profond sur ordinateur",
+    "keyword1": "navigation et notifications de l’application de bureau",
+    "keyword2": "aide dosya",
+    "keyword3": "stockage cloud sur ordinateur",
+    "alt7": "Quatre vues montrent le type de lien profond, un réessai système en version empaquetée, la relance après expiration d’un rappel et la validation d’un chemin de synchronisation absolu et sûr.",
+    "alt8": "Vue de dosya sur ordinateur après un rappel d’authentification valide ou avant l’ouverture d’un lien de dossier de synchronisation pris en charge.",
+    "body0": "Utilisez le lien canonique `dosya://auth/callback` pour l’authentification et `dosya://sync?path=…` pour un dossier de synchronisation local. Aucun repli vers le navigateur n’est prévu pour une destination non prise en charge : identifiez le lien en cause.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" alt=\"Quatre vues montrent le type de lien profond, un réessai système en version empaquetée, la relance après expiration d’un rappel et la validation d’un chemin de synchronisation absolu et sûr.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Distinguez l’acheminement des liens de l’état d’authentification à usage unique et de la validation stricte du chemin de synchronisation. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-deep-link-troubleshoot-help-workflow-2026-10-14-dark.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body4": "**Avant de commencer**",
+    "body6": "- Ne divulguez pas le lien complet, car un rappel d’authentification peut contenir un jeton.\n- Vérifiez que dosya est installé. La connexion est requise pour les activités de synchronisation, tandis que le rappel d’authentification fait lui-même partie de la connexion.",
+    "body8": "## Étapes",
+    "body10": "1. Comparez le lien aux formes canoniques `dosya://auth/callback?token=…&state=…` et `dosya://sync?path=…`. Le client gère l’authentification et les destinations de synchronisation ; utilisez ces formes documentées lorsque vous créez ou réessayez un lien.\n2. Si rien ne se lance, démarrez dosya une fois, puis réessayez. Les versions distribuées sous forme de paquets enregistrent le schéma ; sous Windows, elles réparent également l’enregistrement du client de protocole au démarrage, tandis que macOS utilise `open-url` et que Windows/Linux reçoivent des arguments d’URL.\n3. Pour un rappel d’authentification, redémarrez le processus de connexion au lieu de rejouer une ancienne URL. Le rappel nécessite le `state` à usage unique en attente ; un état manquant ou différent est refusé.\n4. Après un rappel valide, vérifiez que le client affiche le tableau de bord après la connexion. Le cookie de session obtenu est valable 30 jours ; ne collez pas le jeton du rappel dans un rapport.\n5. Pour un lien de synchronisation, vérifiez que `path` désigne un répertoire absolu existant. La valeur décodée doit rester dans la limite de 1 000 caractères et ne contenir aucun caractère de contrôle, caractère NUL ou segment de chemin `..`.\n6. Réessayez le lien de synchronisation validé et vérifiez que dosya ouvre `/sync?localPath=…`. Au démarrage à froid, les liens ne sont traités qu’une fois le moteur de rendu prêt. Si une destination n’est pas prise en charge ou est mal formée, aucune redirection de repli vers le navigateur n’est effectuée.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"Vue de dosya sur ordinateur après un rappel d’authentification valide ou avant l’ouverture d’un lien de dossier de synchronisation pris en charge.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Pour vérifier un lien personnalisé pris en charge, contrôlez l’état de connexion dans l’application, et non l’onglet du navigateur. <a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">Ouvrir la capture en taille réelle</a>.</figcaption></figure>",
+    "body14": "## Résultat attendu",
+    "body16": "Un rappel valide termine la connexion en attente, tandis qu’un lien de synchronisation valide ouvre la page Sync avec le répertoire local vérifié. Un chemin encodé plusieurs fois est décodé au maximum cinq fois avant d’être refusé.",
+    "body18": "Si le système d’exploitation lance un autre programme ou ne fait rien après le premier lancement de dosya, réparez ou réinstallez le client distribué sous forme de paquet pour ce système ; l’application ne propose pas d’option « ouvrir dans le navigateur ».",
+    "body20": "## Guides associés",
+    "body22": "- [Utiliser la zone de notification](/desktop/desktop-system-tray)\n- [Rechercher les mises à jour](/desktop/desktop-check-updates)\n"
+  },
+  "terms": [
+    {
+      "en": "deep link",
+      "fr": "lien profond",
+      "pos": "noun m",
+      "where": "titres, résumés et guides de dépannage des liens d’application",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "title": {
+      "term": "« deep link » est rendu par « lien profond », terme retenu pour désigner un lien qui ouvre directement une destination dans l’application."
+    },
+    "body2": {
+      "nbsp": "L’espace insécable étroit avant le deux-points et la ponctuation française suit le guide typographique."
+    },
+    "body10": {
+      "term": "« callback » est rendu par « rappel » dans ce guide, conformément au terme du glossaire, même si son contexte principal y est l’authentification OAuth mobile.",
+      "nbsp": "Les espaces insécables françaises et l’espace fine dans « 1 000 » suivent le guide typographique."
+    },
+    "body16": {
+      "catalog": "« Sync page » reste en anglais, car aucun libellé français de catalogue n’est fourni pour cette interface."
+    },
+    "body18": {
+      "nbsp": "Les guillemets anglais de la source sont adaptés en guillemets français avec espaces insécables étroites.",
+      "correction": "L’absence de repli « ouvrir dans le navigateur » est limitée à l’application, sans exclure d’autres possibilités de récupération.",
+      "length": "« fourni sous forme de paquet » est raccourci en « distribué en paquet » pour respecter la limite de 257 caractères sans modifier le sens."
+    },
+    "alt7": {
+      "correction": "La mention de la version empaquetée précise le contexte du nouvel essai d’acheminement par le système. Formulation raccourcie pour respecter la limite de 193 caractères."
+    },
+    "alt8": {},
+    "body0": {},
+    "body22": {}
+  },
+  "generator": "codex4everyone/gpt-6.1-sol#medium",
+  "translationReviewedAt": "2026-10-28"
+}

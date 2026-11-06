@@ -1,0 +1,42 @@
+{
+  "target": "es",
+  "results": {
+    "title": "Guarda una descarga de la API directamente en disco",
+    "summary": "Sigue la redirección de descarga de dosya sin reenviar la clave de API, escribe los bytes en disco a medida que llegan y valida el archivo guardado con sus metadatos.",
+    "verification": "Revisado localmente el 15/10/2026 con {keep00000}, {keep00001}, {keep00002}, {keep00003} y {keep00004}. No se descargó ningún archivo de producción.",
+    "keyword0": "descarga de API por fragmentos",
+    "keyword1": "lectura con la API REST",
+    "keyword2": "ayuda de dosya",
+    "keyword3": "API de almacenamiento en la nube",
+    "alt7": "Cuatro paneles: registrar metadatos del archivo, obtener la URL de la respuesta 302 tras autorizar, transferir sin la credencial de dosya y verificar los bytes.",
+    "alt8": "Página para desarrolladores de dosya con accesos a API y SDK para descargar directamente en disco.",
+    "body0": "La ruta de descarga normal autoriza la solicitud y devuelve HTTP 302 a una URL firmada de almacenamiento válida durante cinco minutos. La ruta raw permanece en dosya y admite rangos de bytes. Son contratos distintos: la respuesta 302 no contiene por sí sola los bytes del archivo.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}El diagrama muestra cómo registrar metadatos del archivo, obtener la URL de la respuesta 302 tras autorizar, transferir sin la credencial de dosya y verificar los bytes. {keep00030}Abrir captura a tamaño completo{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Antes de empezar",
+    "body6": "- Basta una clave de API con ámbito de lectura, pero el rol del espacio de trabajo debe dar acceso a la página de archivos e incluir {keep00005}.\n- Debes conocer el ID del archivo. Añade {keep00006} para una versión anterior o {keep00007} solo si el flujo recibió un token de desbloqueo.\n- Escribe en una ruta local temporal para que un corte no sustituya un archivo que ya sabes que está bien.",
+    "body8": "## Pasos",
+    "body10": "1. Obtén primero los metadatos y anota el nombre y tamaño esperados. Rechaza la tarea si la versión o el contexto de desbloqueo no son los previstos por quien hace la llamada.\n2. Solicita {keep00008} sin seguir redirecciones automáticamente. Exige 302 y lee {keep00009}. La URL firmada de descarga suele caducar tras 300 segundos.\n3. Abre {keep00010} en otra solicitud, sin {keep00011} ni la clave de API de dosya. Escribe cada fragmento recibido en el archivo temporal sin guardar el objeto entero en memoria.\n4. También puedes llamar a {keep00012}. Su JSON contiene {keep00013}, {keep00014}, {keep00015} y {keep00016}. El TTL solicitado es de 300 segundos por defecto, con un máximo de 3.600.\n5. Para reanudar la transferencia de bytes, usa {keep00017} con {keep00018}. Espera 206 y {keep00019}. Un rango fuera del objeto devuelve 416.\n6. Al finalizar la transferencia, compara los bytes escritos con los metadatos o con {keep00020} de download-url. Renombra el archivo temporal para ponerlo en su destino final solo tras validarlo.",
+    "body12": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}La página para desarrolladores ofrece los accesos a API y SDK citados en «Guarda una descarga de la API directamente en disco». {keep00039}Abrir captura a tamaño completo{keep00040}.{keep00041}{keep00042}",
+    "body14": "## Resultado esperado",
+    "body16": "El cliente guarda el objeto completo sin exponer su credencial de API al servidor de almacenamiento. La descarga completa tiene los bytes esperados. Una solicitud raw reanudada devuelve el rango restante correcto.",
+    "body18": "## Resolución de problemas",
+    "body20": "**La primera respuesta es 302.** Indica éxito en la ruta normal. Sigue {keep00021} con otra solicitud sin credenciales de dosya.",
+    "body22": "**La URL firmada ha caducado.** Vuelve a autorizar y pide otra URL. No edites los parámetros de la URL.",
+    "body24": "**La solicitud raw devuelve 416.** Compara el tamaño parcial local con el remoto actual. Empieza de nuevo si el archivo parcial es mayor o pertenece a otra versión.",
+    "body26": "## Guías relacionadas",
+    "body28": "- [Lista archivos con la API]({keep00043})\n- [Resuelve errores de la API]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "decimal": "3.600 is the integer3600-second TTL cap using Spain thousands punctuation, not a decimal fraction.",
+      "term": "Place refers to the final local filesystem destination, not a family-plan plaza. «Ponerlo en su destino final» retains renaming into place after validation."
+    },
+    "summary": {
+      "term": "Storage bytes means the response bytes from the storage host, not the glossary quota/usage noun almacenamiento. Target retains writing bytes to disk and the separate credential boundary."
+    },
+    "body24": {
+      "term": "Remote size is the size at the server, not a named rclone conexión remota. «Tamaño remoto actual» preserves the comparison."
+    }
+  }
+}

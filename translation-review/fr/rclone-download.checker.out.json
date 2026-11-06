@@ -1,0 +1,87 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Téléchargez des fichiers avec rclone",
+    "summary": "Téléchargez des fichiers cloud avec une connexion rclone WebDAV en lecture seule, simulez les chemins, gérez les conflits de noms locaux et vérifiez les contenus obtenus.",
+    "verification": "Sources vérifiées le 14/10/2026 : ⟦A⟧ ; ⟦B⟧ ; ⟦C⟧ ; ⟦D⟧ ; ⟦E⟧ ; ⟦F⟧ ; ⟦G⟧ ; ⟦H⟧ ; ⟦I⟧ ; ⟦J⟧ ; ⟦K⟧ ; ⟦L⟧. Références officielles vérifiées : https://rclone.org/webdav/ ; https://rclone.org/commands/rclone_copy/ ; https://rclone.org/commands/rclone_check/ ; https://rclone.org/local/ ; https://rclone.org/docs/ ; https://rclone.org/commands/rclone_obscure/. Image Cyberduck sans rapport retirée. Réutilisation de la capture réelle rclone-download-complete du 11/10/2026 et des vérifications d’octets source de l’historique hc-rclone-copy. Schéma du processus conservé. Nouvelle vérification et options documentées, testées sans risque sur des environnements locaux, pas en production. Relecture du dépôt local, commandes vérifiées sans identifiants de production. Correction après relecture : acquisition d’une place de transfert par GET vérifiée dans ⟦M⟧. Parallélisme des fichiers et flux de plages par fichier vérifiés avec https://rclone.org/docs/#multi-thread-streams-int et #multi-thread-cutoff-sizesuffix. Analyse des options de téléchargement séquentiel et contenu vérifiés sur un environnement local temporaire, pas une connexion rclone de production.",
+    "keyword0": "rclone télécharger fichiers du stockage cloud",
+    "keyword1": "téléchargement rclone WebDAV",
+    "keyword2": "copie distante vers locale",
+    "keyword3": "vérification rclone",
+    "keyword4": "clé API en lecture seule",
+    "keyword5": "téléchargement de fichier",
+    "alt9": "Processus pour télécharger avec rclone : copier la sélection distante vers un dossier local vide, puis vérifier que les fichiers locaux lui correspondent.",
+    "alt10": "Capture Terminal du téléchargement de l’échantillon rclone-checks : deux transferts terminés vers sample-download et commande réussie.",
+    "body0": "Pour télécharger depuis le stockage cloud dosya avec rclone, placez le chemin distant en premier et le répertoire local en second. Cet exemple récupère le contenu de ⟦R⟧ dans ⟦S⟧, sans toucher aux originaux cloud :\n⟦N⟧",
+    "body2": "Partez d’une nouvelle destination locale. Vérifiez la configuration et la simulation ci-dessous avant de viser vos fichiers.",
+    "body4": "⟦AY⟧⟦AZ⟧⟦BA⟧⟦BB⟧⟦BC⟧⟦BD⟧⟦BE⟧⟦BF⟧Processus pour télécharger avec rclone : copier la sélection distante vers un dossier local vide, puis vérifier que les fichiers locaux lui correspondent. ⟦BG⟧Ouvrir la capture en taille réelle⟦BH⟧.⟦BI⟧⟦BJ⟧",
+    "body6": "## Préparez une connexion rclone WebDAV en lecture seule",
+    "body8": "Installez rclone depuis les [téléchargements officiels](⟦BX⟧) et exécutez ⟦T⟧. Connectez-vous au compte dosya du propriétaire de la clé et choisissez l’espace de travail des fichiers. Le compte doit avoir les droits d’accès aux fichiers et de téléchargement, et son rôle autoriser WebDAV.",
+    "body10": "Dans [Profil → Clés API](⟦BY⟧), sélectionnez ⟦CL⟧, choisissez **Read only** pour ce téléchargement et autorisez **WebDAV** dans ⟦CM⟧. Vérifiez le périmètre d’espace de travail et de dossier, puis enregistrez la clé complète après ⟦CN⟧. Un identifiant ⟦CO⟧ est refusé en lecture. Dans **Intégrations → WebDAV** de l’espace de travail choisi, copiez l’adresse HTTPS entière sous ⟦CP⟧, avec le chemin de montage et le / final.",
+    "body12": "Exécutez ⟦U⟧, créez la connexion rclone ⟦V⟧, puis saisissez :",
+    "body14": "| Paramètre | Valeur |\n| --- | --- |\n| ⟦CW⟧ | ⟦W⟧ |\n| ⟦CX⟧ | Adresse WebDAV de montage de l’espace de travail copiée |\n| ⟦CY⟧ | ⟦X⟧ |\n| ⟦CZ⟧ | Adresse e-mail du propriétaire de la clé API |\n| ⟦DA⟧ | Clé API complète aux invites de mot de passe masqué |\n| ⟦DB⟧ | Vide |\n| ⟦DC⟧ | Non pour cette configuration |\n| ⟦DD⟧ | Oui |",
+    "body16": "La [référence officielle du module WebDAV](⟦BZ⟧) documente ces paramètres. Protégez le fichier de configuration et n’exposez pas l’identifiant dans les arguments du processus. Le masquage du mot de passe est réversible : voir [rclone obscure](⟦CA⟧).",
+    "body18": "## Étapes : trouvez la bonne source et simulez\n⟦O⟧",
+    "body20": "Choisissez un dossier cloud existant que vous pouvez lire. Une connexion ordinaire liste ⟦CQ⟧, ⟦CR⟧, ⟦CS⟧, ⟦CT⟧, ⟦CU⟧ et ⟦CV⟧. ⟦Y⟧ atteint l’arborescence active de l’espace de travail. Une clé ancrée expose directement les enfants du dossier autorisé : ⟦Z⟧ peut donc être la bonne source. Si la clé est ancrée à ⟦AA⟧ même, utilisez ⟦AB⟧. Vérifiez le listage racine sans ajouter ⟦AC⟧ à toute adresse.",
+    "body22": "La simulation ne transfère rien de façon permanente. Vérifiez les noms et le sens distant vers local, puis recopiez sans ⟦AD⟧. Mettez un chemin local avec espaces entre guillemets. Un chemin relatif part du répertoire courant du terminal. La destination est créée si elle manque et reçoit le contenu du dossier source sans niveau ⟦AE⟧ supplémentaire. Ces règles sont décrites dans [rclone copy](⟦CB⟧).",
+    "body24": "⟦BK⟧\n  ⟦BL⟧⟦BM⟧⟦BN⟧\n  ⟦BO⟧Vérification dans Terminal natif : rclone télécharge les deux fichiers de ⟦BP⟧All/rclone-checks⟦BQ⟧ dans le répertoire distinct ⟦BR⟧sample-download⟦BS⟧ et se termine avec le code zéro. ⟦BT⟧Ouvrir la capture en taille réelle⟦BU⟧.⟦BV⟧\n⟦BW⟧",
+    "body26": "Cette capture réelle utilise rclone **1.75.2 sur macOS** avec un espace de travail dosya d’essai isolé. Les deux fichiers téléchargés ont été comparés aux octets source. Votre adresse et vos noms de fichiers différeront. La capture ne prouve pas un transfert de production ni une vérification de tous les systèmes.",
+    "body28": "## Fichiers locaux existants et téléchargements interrompus",
+    "body30": "⟦AF⟧ garde les fichiers uniquement locaux à destination, mais peut remplacer un fichier différent au même chemin relatif. Choisissez un dossier vide pour éviter ce conflit. Pour compléter volontairement un dossier existant par téléchargement, ⟦AG⟧ ignore les chemins déjà présents, même si leurs fichiers sont périmés ou incomplets. Ce n’est donc pas un contrôle d’intégrité. Voir les [options de copie rclone](⟦CC⟧).",
+    "body32": "Par défaut, rclone télécharge dans un fichier temporaire et le renomme à la fin. ⟦AH⟧ modifie ce comportement et peut laisser la destination partiellement écrite. Après interruption, gardez les fichiers locaux téléchargés avec succès et relancez la copie vérifiée. rclone peut ignorer les éléments jugés inchangés, sans garantir de reprendre un fichier partiel au même octet entre deux exécutions. Vérifiez le résultat après reprise, surtout si les métadonnées de comparaison sont limitées. Voir le [module local rclone](⟦CD⟧) et [l’option de transfert sur place](⟦CE⟧).",
+    "body34": "WebDAV dosya annonce la prise en charge des plages d’octets et sert **une plage d’octets par requête**. Une plage valide renvoie **206** avec ⟦AI⟧, une plage impossible **416**. Chaque GET en flux, y compris par plage, occupe sa propre place d’usage. Cela ne garantit pas que le client reprendra un fichier partiel.",
+    "body36": "rclone transfère normalement **4 fichiers à la fois**. Indépendamment, un fichier téléchargé vers la machine locale et dépassant le seuil par défaut de **256 Mio** peut utiliser **4 flux de plages simultanés**. ⟦AJ⟧ seul limite les fichiers parallèles, mais un gros fichier peut dépasser un quota d’une place. Retestez le téléchargement vérifié avec les deux contrôles de simultanéité :\n⟦P⟧",
+    "body38": "⟦AK⟧ désactive les flux multiples par fichier. Le [contrôle des fichiers parallèles](⟦CF⟧) et les [contrôles multithread](⟦CG⟧) règlent deux types de simultanéité distincts. Aucun ne retire les restrictions de trafic sortant quotidien ni de fréquence des requêtes. Respectez tout délai HTTP **429** avant de retenter.",
+    "body40": "## Vérifiez les octets téléchargés",
+    "body42": "Juste après la copie, examinez le bilan et le code de sortie : ⟦AL⟧ sur macOS/Linux, ⟦AM⟧ dans PowerShell. rclone renvoie **0** si aucune erreur ne reste, même sans transfert nécessaire. Un autre code exige d’examiner les erreurs précédentes. La [référence des codes de sortie](⟦CH⟧) détaille les catégories.",
+    "body44": "Listez le dossier téléchargé, comparez les noms et les tailles à la sélection distante et ouvrez des fichiers représentatifs. Pour une vérification approfondie sans dépendre d’un hachage compatible exposé par le module :\n⟦Q⟧",
+    "body46": "Cette commande relit les données distantes et les compare aux données locales, sans modifier les données de part et d’autre. ⟦AN⟧ ignore les fichiers supplémentaires uniquement locaux. La [référence rclone check](⟦CI⟧) explique les différences et fichiers manquants signalés. Pour récupérer tout un dossier, vérifiez les fichiers attendus, pas seulement un nombre de réussites.",
+    "body48": "Avec le fournisseur ⟦AO⟧, le WebDAV simple ne donne pas à rclone toutes ses possibilités de comparaison par hachage et date de modification. dosya renvoie les dates des fichiers, les ETag et les propriétés SHA-256 stockées si disponibles, sans garantir que le client générique les utilise pour comparer octet par octet. Le propriétaire Unix, les droits, les attributs étendus et les métadonnées originales complètes ne sont pas garantis.",
+    "body50": "## Trafic sortant, droits refusés et données gardées dans le cloud",
+    "body52": "Le téléchargement conserve le fichier source dosya, ses partages et son historique de versions. Il crée une copie locale indépendante qui reste sur l’ordinateur même si l’accès cloud est ensuite révoqué. Révoquer le compte n’efface pas un fichier téléchargé.",
+    "body54": "Chaque GET WebDAV décompte la taille demandée du quota de trafic sortant applicable avant l’envoi. Une plage est facturée pour sa longueur demandée. Les requêtes HEAD et les réponses conditionnelles inchangées ne décomptent aucun octet de corps. Les téléchargements répétés et ⟦AP⟧ consomment du quota supplémentaire. Ne supposez pas qu’une interruption le rembourse. La valeur de repli intégrée au forfait gratuit est **100 Gio par jour**. Le catalogue actif et les restrictions plus strictes de clé ou de rôle fixent le plafond réel. Le trafic du protocole évite les plafonds de requêtes et de simultanéité du forfait, mais les limites explicites de clé ou de rôle s’appliquent.",
+    "body56": "| Réponse du serveur | À résoudre avant de réessayer |\n| --- | --- |\n| ⟦AQ⟧ (401) | Vérifiez l’adresse e-mail du propriétaire, la clé complète, son expiration et sa révocation. |\n| ⟦AR⟧ (403) | Remplacez l’identifiant d’importation seule par un identifiant autorisant la lecture. |\n| ⟦AS⟧ (403) | Demandez à l’administrateur de l’espace de travail de vérifier le droit de téléchargement. |\n| ⟦AT⟧ (404) | Vérifiez la racine de connexion rclone, le chemin, le périmètre de dossiers et la visibilité de l’élément pour ce membre. |\n| ⟦AU⟧ (423) | Résolvez le verrou du fichier ou d’un dossier parent via le processus dosya autorisé. |\n| Refus d’usage (429) | Respectez ⟦AV⟧, si présent, et vérifiez les restrictions de trafic sortant, de requêtes ou de transferts. |",
+    "body58": "Gardez le dossier téléchargé et le listage cloud initial jusqu’à la fin de la vérification. Ne remplacez pas la commande par ⟦AW⟧ ou ⟦AX⟧ pour résoudre un échec de lecture : leurs effets de suppression diffèrent.",
+    "body60": "## Résultat attendu",
+    "body62": "Les fichiers distants téléchargés sont lisibles dans sample-download et correspondent au contenu attendu. Le dossier d’espace de travail original reste présent. La copie n’a supprimé ni fichiers cloud ni éléments uniquement locaux.",
+    "body64": "## Guides associés",
+    "body66": "- [Configurez rclone WebDAV](⟦CJ⟧)\n- [Choisissez copie ou synchronisation](⟦CK⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "byte désigne des octets en prose, sans libellé d’unité."
+    },
+    "body26": {
+      "decimal": "1.75.2 est un numéro de version, pas un nombre décimal.",
+      "term": "byte désigne des octets en prose."
+    },
+    "body34": {
+      "term": "support désigne la prise en charge des plages, pas l’assistance. byte est rendu par octets en prose."
+    },
+    "body36": {
+      "term": "allowance désigne le quota de transferts simultanés, pas le quota mensuel d’importation distante."
+    },
+    "body54": {
+      "term": "allowance désigne le quota de trafic sortant, pas le quota mensuel d’importation distante."
+    },
+    "alt9": {
+      "term": "match décrit l’égalité de contenus, pas une occurrence de recherche."
+    },
+    "body4": {
+      "term": "match décrit l’égalité de contenus, pas une occurrence de recherche."
+    },
+    "body62": {
+      "term": "match décrit l’égalité de contenus, pas une occurrence de recherche."
+    },
+    "body32": {
+      "term": "byte désigne un octet ou des octets dans la prose, sans libellé d’unité."
+    },
+    "body40": {
+      "term": "byte désigne un octet ou des octets dans la prose, sans libellé d’unité."
+    },
+    "body48": {
+      "term": "byte désigne un octet ou des octets dans la prose, sans libellé d’unité."
+    }
+  }
+}

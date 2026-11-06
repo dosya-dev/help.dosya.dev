@@ -2,14 +2,14 @@
 {
   "articleId": "hc-cloud-import-disconnect",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Disconnect a cloud import account",
   "summary": "Remove a linked cloud account without mistaking token removal for rollback, and protect active transfer jobs by completing or cancelling them first.",
   "category": "integrations",
   "articleSlug": "disconnect-cloud-account",
   "status": "published",
   "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/profile/integrations.tsx, apps/web/src/components/cloud-import/connected-accounts-card.tsx, apps/api/src/pages/api/cloud/accounts/[id].ts, apps/api/migrations/0148_control_plane_fks_to_object_tables.sql. Production behavior for “Disconnect a cloud import account” was not exercised; this revision is awaiting publication.",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/profile/integrations.tsx, apps/web/src/components/cloud-import/connected-accounts-card.tsx, apps/api/src/pages/api/cloud/accounts/[id].ts, apps/api/migrations/0148_control_plane_fks_to_object_tables.sql. Production behavior for “Disconnect a cloud import account” was not exercised; this revision is awaiting publication. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/cloud/accounts/[id].ts and apps/api/migrations/0148_control_plane_fks_to_object_tables.sql. Explicitly qualified linked-account and cascading job/item removal as the successful-disconnect end state. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-cloud-import-connect",
     "hc-cloud-import-progress",
@@ -40,7 +40,7 @@ The **Disconnect** action removes one linked provider identity immediately and h
 5. Require the success toast **Account disconnected** with **The account has been removed.** and confirm the row disappears.
 6. Open an already imported file, then visit the provider’s security settings separately if you also want to revoke Dosya’s app grant there.
 
-If deletion fails, Dosya shows **Disconnect failed** and either the API message or **The account could not be disconnected.** The server returns **Account not found** for a stale or non-owned ID. Completed files are normal Dosya objects and remain; the linked account, its import job rows, and unfinished item records do not.
+If deletion fails, Dosya shows **Disconnect failed** and either the API message or **The account could not be disconnected.** The server returns **Account not found** for a stale or non-owned ID. After a successful disconnect, completed files remain as normal Dosya objects; the linked account, its import job rows, and unfinished item records are removed.
 
 ## Expected result
 

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-desktop-one-off-upload",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Uploading from desktop without creating a sync pair",
   "summary": "Choose a workspace folder on the desktop Upload page, drop or browse for files, and verify completion without creating an ongoing local-folder relationship.",
   "category": "desktop",
@@ -74,7 +74,7 @@ A sync pair creates an ongoing relationship between a local folder and a cloud f
 
 ## What happens during transfer
 
-Files larger than 50 MB use the desktop app's resumable multipart path; smaller files use a single upload request. The service still enforces its current upload and workspace limits.
+Files larger than 50 MiB (50 × 1024 × 1024 bytes) use the desktop app's resumable multipart path; smaller files use a single upload request. The service still enforces its current upload and workspace limits.
 
 The destination is captured when a file enters the queue. Changing the folder selector afterward does not retarget items already queued. Choose the new destination before adding the next files.
 

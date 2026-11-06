@@ -1,0 +1,102 @@
+{
+  "title": {
+    "text": "S3 istemcisinde uç nokta ve bölge ayarlama",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "S3 istemcisini dosya.dev’in tam uç noktası, us-east-1 imzalama bölgesi, yol tabanlı adresleme, çalışma alanı kovası ve tek gösterimlik erişim bilgileriyle ayarlayın.",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "“S3 istemcisinde uç nokta ve bölge ayarlama”, 2026-10-14 tarihinde yayımlanmış uygulamayla yerelde incelendi: `apps/web/src/components/api-keys/api-keys-section.tsx`, `apps/api/src/pages/api/me/api-keys/s3-credentials.ts`, `apps/web/src/lib/integrations.ts`, `packages/prod-smoke/src/lanes/s3.ts`. Üretim arayüzü `apps/web/src/router.tsx` ve ilgili API işleyicileriyle yönlendirilir. Yayımlanmamış davranış anlatılmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "S3 uç noktası ve bölge",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "protokol istemcisi akışları",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya.dev yardımı",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "bulut depolama",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "S3 uç noktası ve bölge akışı: API anahtarı ayarlarında S3 ağ geçidini açın. Erişim kimliğini ve bir kez gösterilen sırrı kutuyu kapatmadan kopyalayıp saklayın. /s3 uç noktası, us-east-1 ve yol tabanlı adreslemeyi ayarlayın. Hem API kapsamı hem üye rolünün izin verdiği anahtar önekini listeleyin.",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Mevcut dosya.dev API anahtarından S3 erişim bilgileri oluşturun. Yayımlanan iletişim kutusunun döndürdüğü tam ağ geçidi değerlerini ayarlayın. Kutu kapandıktan sonra S3 sırrı alınamaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" alt=\"S3 uç noktası ve bölge akışı: API anahtarı ayarlarında S3 ağ geçidini açın. Erişim kimliğini ve bir kez gösterilen sırrı kutuyu kapatmadan kopyalayıp saklayın. /s3 uç noktası, us-east-1 ve yol tabanlı adreslemeyi ayarlayın. Hem API kapsamı hem üye rolünün izin verdiği anahtar önekini listeleyin.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>S3 istemcisinde uç nokta ve bölge ayarlama akışı: API anahtarı ayarlarında S3 ağ geçidini açın. Erişim kimliğiyle tek gösterimlik sırrı kutuyu kapatmadan kopyalayıp saklayın. /s3 uç noktası, us-east-1 ve yol tabanlı adreslemeyi ayarlayın. Hem API kapsamı hem üyelik rolünün izin verdiği anahtar önekini listeleyin. <a class=\"workflow-map-full\" href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14-dark.webp\">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## Başlamadan önce",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**Profil → API anahtarları** bölümünde protokolleri sınırsız olan veya açıkça **S3 ağ geçidi** içeren anahtar kullanın. Çalışma alanına bağlı anahtar, güncel üyelik ve S3’e izin veren rol de gerektirir. Süresi dolan anahtar etkinleştirilemez.",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "İşe göre **Salt okunur**, **Yalnızca yükleme** veya **Tam erişim** seçin. Mümkünse çalışma alanı veya klasörü daraltın. Bağlı kök klasör, o erişim bilgisine görünen S3 kökü olur.",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## Adımlar",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. İlgili API anahtarı satırını genişletip S3 bölümünde **Etkinleştir** seçin. Anahtar yoksa oluşturup protokol kısıtlarına **S3 ağ geçidi** ekleyin.\n2. **S3 kimlik bilgileri** kutusundaki **Erişim anahtarı kimliği** ve **Gizli erişim anahtarı** değerlerini kutuyu kapatmadan güvenli istemci profiline kopyalayın.\n3. Göründüğü gibi **Uç nokta** değerini `https://api.dosya.dev/s3`, **Bölge** değerini `us-east-1` yapın.\n4. Yol tabanlı adreslemeyi açın. Kova adı olarak tam çalışma alanı kimliğini kullanın.\n5. Anahtar kapsamı ve rolün izin verdiği, veri değiştirmeyen kova veya önek listelemesi yapın. Yalnızca yükleme anahtarı mevcut dosyaları listeleyemez.\n6. Beklenen çalışma alanının göründüğünü ve bilinen izinli bir anahtarın döndüğünü doğrulayın. Sonra erişim bilgilerini komut geçmişinden veya geçici dosyalardan kaldırın.",
+    "changed": true,
+    "why": "Anlatım doğal Türkçe söz dizimine uygun hâle getirildi."
+  },
+  "body14": {
+    "text": "## Beklenen sonuç",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "İstemci AWS Signature V4 ile `/s3/{workspace-id}/…` üzerinden dosya.dev’e ulaşır. Erişim anahtarı satırda görünür kalır. **S3 kimlik bilgileri** yeniden açılınca sır alınamaz ve yenilemek için yeni API anahtarı gerektiği gösterilir.",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "**Etkinleştir** yoksa protokol kısıtını ve geçerlilik süresini inceleyin. Sunucu S3’ü dışlayan, süresi dolmuş, çalışma alanı üyeliğini kaybetmiş veya rolü S3’e erişemeyen anahtarlara S3 erişim bilgisi oluşturmaz.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## İlgili kılavuzlar",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [WebDAV ile bağlanma](/integrations/webdav)\n- [Protokol erişimini kısıtlama](/developers/api-key-protocols)",
+    "changed": false,
+    "why": ""
+  }
+}

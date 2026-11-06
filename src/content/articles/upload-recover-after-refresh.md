@@ -1,9 +1,32 @@
 ---
-{"articleId":"hc-upload-recover-after-refresh","locale":"en","revision":3,"title":"Recover an upload after refreshing the browser","summary":"Resume an interrupted browser upload by reselecting the same source file, then verify the completed cloud copy without creating a duplicate.","category":"uploading","articleSlug":"upload-recover-after-refresh","status":"published","lastReviewed":"2026-10-14","verification":"Source-reviewed on 2026-10-14 against apps/web/src/lib/upload-persistence.ts, apps/web/src/lib/upload-runner.ts, apps/web/src/stores/uploads.ts, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-persistence.test.ts, apps/web/src/lib/upload-runner.test.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, and focused local tests. Screenshots retain isolated sample files and match the current Interrupted and Done controls.","related":["hc-failed-upload","hc-upload-states","hc-cancel-upload"],"keywords":["resume upload after refresh","interrupted browser upload","reselect upload file","cloud file upload recovery","Dosya upload queue"]}
+{
+  "articleId": "hc-upload-recover-after-refresh",
+  "locale": "en",
+  "revision": 4,
+  "title": "Recover an upload after refreshing the browser",
+  "summary": "Resume an interrupted browser upload by reselecting the same source file, then verify the completed cloud copy without creating a duplicate.",
+  "category": "uploading",
+  "articleSlug": "upload-recover-after-refresh",
+  "status": "published",
+  "lastReviewed": "2026-10-14",
+  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/lib/upload-persistence.ts, apps/web/src/lib/upload-runner.ts, apps/web/src/stores/uploads.ts, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-persistence.test.ts, apps/web/src/lib/upload-runner.test.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, and focused local tests. Screenshots retain isolated sample files and match the current Interrupted and Done controls. Narrow source correction checked 2026-10-23 against apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/web/src/lib/upload-types.ts, apps/web/src/lib/upload-runner.ts and apps/web/src/pages/uploads.tsx. Corrected binary multipart units and distinguished a retained row’s original destination from current options for new rows where applicable. Existing full-article review date and captures retain their original scope. No production upload was performed.",
+  "related": [
+    "hc-failed-upload",
+    "hc-upload-states",
+    "hc-cancel-upload"
+  ],
+  "keywords": [
+    "resume upload after refresh",
+    "interrupted browser upload",
+    "reselect upload file",
+    "cloud file upload recovery",
+    "Dosya upload queue"
+  ]
+}
 ---
 A browser refresh keeps recent queue metadata in local storage, but the refreshed page cannot regain permission to read your source automatically. Dosya changes rows that were **Uploading** or **Queued** to **Interrupted** and requires you to pick the source again. Completed, failed and canceled rows keep their terminal state.
 
-Recovery depends on how the file was sent. Files larger than **50 MB** use multipart upload, so Dosya can ask the server which **10 MB** parts arrived and send only missing parts. A smaller single-request upload restarts from byte zero after reselection.
+Recovery depends on how the file was sent. Files larger than **50 MiB** use multipart upload, so Dosya can ask the server which **10 MiB** parts arrived and send only missing parts. A smaller single-request upload restarts from byte zero after reselection.
 
 ## Before you start
 

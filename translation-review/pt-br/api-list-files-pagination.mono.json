@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "Percorra as páginas de arquivos da API REST",
+    "changed": false
+  },
+  "summary": {
+    "text": "Percorra páginas numéricas de arquivos REST da página 1 até total_pages, respeite o limite de 10–500 itens por página e evite processar duplicatas durante alterações.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Revisado localmente em 2026-10-15 com base em apps/api/src/pages/api/files/index.ts, apps/api/src/lib/paging.ts, apps/api/src/lib/listing/folder-listing-core.ts e src/pages/developer/api.astro. Status em produção: a paginação numérica ao vivo ainda não foi observada após esta reescrita.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "paginação da listagem de arquivos da API",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "fluxos de trabalho de leitura da API REST",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "ajuda do dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "API de armazenamento na nuvem",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Quatro painéis: fixar a consulta de listagem, ler metadados de paginação numérica, percorrer páginas até total_pages e conferir os IDs únicos dos arquivos após a execução.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Referência para percorrer páginas de arquivos da API REST: visão geral da API REST do dosya com links Get API Key e View SDKs.",
+    "changed": false
+  },
+  "body0": {
+    "text": "A listagem de arquivos usa páginas numéricas por deslocamento. `GET /api/files` não fornece token de continuação, cursor nem valor de próxima página para salvar.",
+    "changed": true,
+    "why": "Torna natural a descrição dos valores que o endpoint não fornece."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" alt=\"Quatro painéis: fixar a consulta de listagem, ler metadados de paginação numérica, percorrer páginas até total_pages e conferir os IDs únicos dos arquivos após a execução.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quatro painéis: fixar a consulta de listagem, ler metadados de paginação numérica, percorrer páginas até total_pages e conferir os IDs únicos dos arquivos após a execução. <a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-pagination-help-workflow-2026-10-14-dark.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Requisição e resposta",
+    "changed": false
+  },
+  "body6": {
+    "text": "Chame `GET /api/files?workspace_id=wks_…&folder_id=fld_…&page=1&per_page=100`. Omita `folder_id` para a raiz do espaço de trabalho. `page` começa em 1 por padrão. `per_page` tem o valor padrão 100 e é limitado a 10–500. O número da página é limitado a 10.000.000, frações são arredondadas para baixo e valores malformados são substituídos por um padrão seguro.",
+    "changed": true,
+    "why": "Melhora a descrição do valor padrão e do tratamento de parâmetros malformados."
+  },
+  "body8": {
+    "text": "A resposta contém `folders`, `files` paginado, `breadcrumbs`, `workspace_id` e `folder_id` resolvidos, `can_lock`, `can_hide`, `folder_view_only` e `pagination`.",
+    "changed": false
+  },
+  "body10": {
+    "text": "## Etapas",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. Mantenha fixos o espaço de trabalho, a pasta, o filtro, a busca e a ordenação durante o percurso. Escolha um valor de `per_page` entre 10 e 500.\n2. Faça a requisição com `page=1`, confirme `ok:true` e registre `pagination.page`, `per_page`, `total_files` e `total_pages`.\n3. Processe cada elemento de `files` pelo `id` estável. Trate o array `folders` como contexto de diretório, não como parte da contagem da página de arquivos.\n4. Incremente o número da página e repita a consulta idêntica até a página retornada ser igual a `pagination.total_pages`.\n5. Elimine IDs de arquivos duplicados e evite envios, movimentações ou exclusões simultâneos quando a execução precisar representar uma exportação estável.\n6. Confira o total de IDs únicos processados com o conjunto visível de resultados. Guarde qualquer falha de página 403, 404, 429 ou 503 para recuperação.",
+    "changed": true,
+    "why": "Melhora os artigos e torna diretas as instruções da primeira requisição."
+  },
+  "body14": {
+    "text": "## Detalhes da paginação",
+    "changed": false
+  },
+  "body16": {
+    "text": "`pagination.total_files` conta arquivos, não pastas. `total_pages` é pelo menos 1, mesmo sem resultados correspondentes. Como a paginação usa limite e deslocamento, alterações durante a execução podem mover linhas entre páginas. Eliminar duplicatas pelo ID evita processar o mesmo arquivo duas vezes, mas não recria uma cópia instantânea histórica.",
+    "changed": true,
+    "why": "Explicita qual item deixa de ser processado em duplicidade."
+  },
+  "body18": {
+    "text": "O endpoint aceita ETags de resposta. Uma requisição condicional pode retornar HTTP 304 se a listagem serializada não mudou.",
+    "changed": false
+  },
+  "body20": {
+    "text": "Use uma chave **Somente leitura** ou **Acesso total**, com REST ativado e uma função que tenha `access_files`. Somente envio é recusado com `This credential's scope is 'upload' and cannot perform GET /api/files`. Chaves restritas a uma pasta não podem usar esta rota REST.",
+    "changed": true,
+    "why": "Acrescenta os artigos para uma leitura natural dos requisitos e das restrições."
+  },
+  "body22": {
+    "text": "## Resultado esperado",
+    "changed": false
+  },
+  "body24": {
+    "text": "O cliente percorre as páginas de 1 a `total_pages`, processa cada ID de arquivo visível uma vez para a consulta escolhida e não espera um campo de continuação que a API não retorna.",
+    "changed": false
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Referência para percorrer páginas de arquivos da API REST: visão geral da API REST do dosya com links Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Referência para percorrer páginas de arquivos da API REST: visão geral da API REST do dosya com links Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Abrir captura de tela em tamanho original</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Guias relacionados",
+    "changed": false
+  },
+  "body30": {
+    "text": "- [Liste arquivos com a API](/developers/api-list-files)\n- [Trate erros da API](/developers/api-errors-pagination)\n",
+    "changed": false
+  }
+}

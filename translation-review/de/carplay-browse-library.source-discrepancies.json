@@ -1,0 +1,37 @@
+{
+  "status": "open",
+  "publicationBlocker": true,
+  "scope": "CarPlay browse limits apply to returned file rows, not the combined direct-folder and file count.",
+  "entries": [
+    {
+      "keys": [
+        "summary",
+        "body10"
+      ],
+      "sourceClaim": "The request retrieves one page of at most 100 items / 100-item folder pages.",
+      "currentImplementation": "listBrowseLevel requests perPage100 and returns page.folders plus eligible page.files. folderListingCore passes limit perPage/offset only to the file query. Direct folders are fetched separately without that file-page limit. Therefore one level can show more than100 combined folder/audio rows; it uses at most the first100 file rows before the audio filter and does not paginate additional audio candidates.",
+      "evidence": [
+        {
+          "file": "apps/mobile/src/incar/browse.ts",
+          "symbols": [
+            "listBrowseLevel",
+            "perPage:100",
+            "folders:page.folders"
+          ]
+        },
+        {
+          "file": "apps/api/src/lib/listing/folder-listing-core.ts",
+          "lines": [
+            183,
+            202,
+            440,
+            451,
+            625,
+            629
+          ]
+        }
+      ],
+      "resolution": "Clarify English and affected locales: file page capped100, direct folder rows separate, only eligible audio from returned file page enters that level. German preserves source fidelity and remains unpublished pending coordinated correction."
+    }
+  ]
+}
