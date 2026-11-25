@@ -2,8 +2,8 @@
 {
   "articleId": "hc-request-failed-submission",
   "locale": "tr",
-  "revision": 1,
-  "title": "Hatalı dosya isteği gönderimini izleyin",
+  "revision": 3,
+  "title": "Dosya isteğine yapılan başarısız yüklemenin nedenini araştırın",
   "summary": "Reddedilen veya kesilen dosya isteği yüklemesini tam mesajıyla inceleyin. Alınmış dosyaları tekrar göndermeden güvenle yeniden deneyin.",
   "category": "sharing",
   "articleSlug": "request-failed-submission",
@@ -31,11 +31,11 @@ Hatalı öğe istek sahibinin güncel yükleme listesine ulaşmamıştır. Dosya
 ## Adımlar
 
 1. Yükleme sayfası açık kalsın. Hatalı dosyanın adını, bayt boyutunu ve tam hata metnini kaydedin.
-2. Tamamlanan öğelere dokunmayın. Sayfa önceki başarıları tutar. Tüm seçimi tekrarlamak ad çakışması ekiyle ikinci alan dosyası oluşturabilir.
+2. Tamamlanan öğelere dokunmayın. Sayfa önceki başarıları tutar. Tüm seçimi tekrarlamak ad çakışması ekiyle çalışma alanında ikinci bir dosya oluşturabilir.
 3. Aşağıdaki nedeni düzeltin. Sahibin politikayı değiştirmesi gerekiyorsa yeniden denemeden etkin isteği güncellemesini isteyin.
 4. Hatalı satırda **Retry** seçin. Büyük çok parçalı deneme aynı etkin oturumu sürdürür, yalnızca eksik parçaları gönderir.
-5. Takılan öğe gerekmiyorsa **Discard** seçin. dosya.dev eksik çok parçalı oturumu iptal edip ayrılan dosya yuvasını bırakır. Tamamlanmış başka dosyayı kaldırmaz.
-6. Tamamlanan gönderimin alındısını bekleyin. İsteyenin dosyaları aldığını, toplam baytı, zamanı ve referansı gösterir. Karşılaştırma gerekirse referansı sahibine gönderin.
+5. Takılan öğe gerekmiyorsa **Discard** seçin. dosya.dev eksik çok parçalı oturumu iptal edip ayrılan dosya yuvasını serbest bırakır. Tamamlanmış başka dosyayı kaldırmaz.
+6. Tamamlanan gönderimin alındısını bekleyin. İstekte bulunanın dosyaları aldığını, toplam baytı, zamanı ve referansı gösterir. Karşılaştırma gerekirse referansı sahibine gönderin.
 
 ## Tam ret mesajını okuyun
 
@@ -49,9 +49,9 @@ Tarayıcı bayt aktarmadan önce bazı kuralları kontrol eder:
 
 Sunucu gelen veriyi yeniden kontrol eder. **File type .ext is not allowed. Accepted: ...**, **File is too large. Maximum size is X.Y MB** veya **This request has reached its file limit.** döndürebilir. Gerçek alınan bayt uzunluğu esastır. 50 MiB üstü doğrudan tek parça denemesi **File exceeds the 50 MB limit for a single upload; use the multipart flow** ile reddedilir.
 
-50 MiB üstü dosya 10 MiB parçalarla çok parçalı yüklenir. dosya.dev en fazla üç dosyayı paralel aktarır, her dosya en fazla üç parçayı aynı anda gönderebilir. Tamamlanma her beklenen parçayı bekler. **Only X of Y parts uploaded. Upload remaining parts before completing.** oturumun sürdürülebilir olduğunu belirtir.
+50 MiB üzerindeki dosyalar, 10 MiB'lik parçalar halinde çok parçalı yüklemeyle aktarılır. dosya.dev en fazla üç dosyayı paralel olarak aktarır; her dosya için en fazla üç parça aynı anda gönderilebilir. Yüklemenin tamamlanması için beklenen tüm parçaların ulaşması gerekir. **Only X of Y parts uploaded. Upload remaining parts before completing.** mesajı, yüklemeye aynı oturumdan devam edilebileceğini belirtir.
 
-<figure class="help-screenshot"><a href="/screenshots/request-recipient-management-2026-10-12.webp"><img src="/screenshots/request-recipient-management-2026-10-12.webp" alt="Hatalı gönderimden sonra ilgili kişisel adresin bekleyip beklemediğini kontrol eden sahip alıcı paneli." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Sahip, alındıyı bu durum paneliyle karşılaştırabilir. Hatalı aktarım bekleyen alıcıyı **Yüklendi** yapmaz. <a href="/screenshots/request-recipient-management-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/request-recipient-management-2026-10-12.webp"><img src="/screenshots/request-recipient-management-2026-10-12.webp" alt="Hatalı gönderimden sonra ilgili kişisel adresin bekleme durumunu kontrol eden istek sahibinin alıcı paneli." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Sahip, alındıyı bu durum paneliyle karşılaştırabilir. Hatalı aktarım bekleyen alıcıyı **Yüklendi** yapmaz. <a href="/screenshots/request-recipient-management-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Erişim, depolama ve bağlantı hataları
 
@@ -67,13 +67,13 @@ Aktarımda parola erişimi biterse sayfa kalan işi duraklatır, **Your access t
 
 ## Platform ve politika notları
 
-Yükleyen masaüstü veya telefonda genel tarayıcı sayfasını kullanır. İşaretçi cihazları **Browse files**, **Choose a folder**; dokunmatik cihazlar **Photo library**, **Take a photo**, **Browse files** gösterir. Sahip sınırları ve hedefi dosya.dev web uygulamasında yönetir. Masaüstü ve mobil hedef değişimi sunmaz.
+Yükleyen masaüstü veya telefonda genel tarayıcı sayfasını kullanır. Fare veya benzeri işaretleme aygıtı kullanılan cihazlarda **Browse files**, **Choose a folder**; dokunmatik cihazlarda **Photo library**, **Take a photo**, **Browse files** gösterilir. Sahip sınırları ve hedefi dosya.dev web uygulamasında yönetir. Masaüstü ve mobil uygulamalar hedef değiştirme seçeneği sunmaz.
 
-Yükleme erişiminde ayrı alıcı rolü veya ücretli plan şartı yoktur. Alan sahibi depolama kotası, istek süresi, parola, uzantı, bayt boyutu, dosya sayısı ve hedef kilidi kurallarına tabidir. Reddedilen/iptal edilen deneme ayrılmış istek yuvasını bilerek bırakır. Tamamlanan yükleme bir yuva kullanır.
+Yükleme erişiminde ayrı alıcı rolü veya ücretli plan şartı yoktur. Yükleme, alan sahibinin depolama kotası ile istek süresi, parola, uzantı, bayt boyutu, dosya sayısı ve hedef kilidi kurallarına tabidir. Reddedilen/iptal edilen deneme ayrılmış istek yuvasını serbest bırakır. Tamamlanan yükleme bir yuva kullanır.
 
 ## Beklenen sonuç
 
-Yalnızca başarısız öğe tekrarlanır, ilerlemesi tamamlanır. Son alındı kabul edilen baytı ve zamanı tanımlar. Sahip yeni mevcut dosyayı bir kez görür, önceki başarılı yüklemeler değişmez.
+Yalnızca başarısız öğe tekrarlanır, ilerlemesi tamamlanır. Son alındı kabul edilen baytı ve zamanı tanımlar. Sahip yeni dosyayı bir kez görür, önceki başarılı yüklemeler değişmez.
 
 ## Sorun giderme
 

@@ -2,9 +2,9 @@
 {
   "articleId": "hc-lock-folder",
   "locale": "fr",
-  "revision": 1,
+  "revision": 3,
   "title": "Verrouiller un dossier par mot de passe",
-  "summary": "Définissez un mot de passe de dossier de huit caractères, comprenez les blocages hérités et testez le déverrouillage personnel d’une heure sans partager le secret.",
+  "summary": "Définissez un mot de passe de dossier d’au moins huit caractères, découvrez comment fonctionnent les blocages hérités et testez le déverrouillage personnel d’une heure sans partager le secret.",
   "category": "files",
   "articleSlug": "lock-folder",
   "status": "published",
@@ -45,13 +45,13 @@ Un verrouillage complet se propage à tous les sous-dossiers. Avant déverrouill
 
 Un membre ayant **Verrouiller des fichiers et dossiers** n’a pas besoin du secret pour changer la protection dans le dialogue. Choisir à nouveau **Mot de passe** sur un verrou existant exige **Nouveau mot de passe** et **Modifier le mot de passe** ; la nouvelle valeur remplace l’ancienne. **Supprimer le verrou** définit le mode stocké sur **Déverrouillé**, contrairement à la saisie du mot de passe pour un accès temporaire.
 
-L’API de déverrouillage applique d’abord une limite par isolate : cinq requêtes pour le même dossier et la même IP sur 900 secondes. Cette couche peu coûteuse peut renvoyer `Too many requests`, HTTP 429 et l’en-tête `Retry-After`. Ses compteurs ne sont pas partagés entre isolates Worker : elle est distincte du verrou persistant suivant.
+L’API de déverrouillage applique d’abord une limite par instance de traitement isolée : cinq requêtes pour le même dossier et la même IP sur 900 secondes. Cette couche peu coûteuse peut renvoyer `Too many requests`, HTTP 429 et l’en-tête `Retry-After`. Ses compteurs ne sont pas partagés entre instances de traitement isolées Worker : elle est distincte du verrou persistant suivant.
 
 Chaque mauvais mot de passe augmente aussi le compteur stocké du dossier, quels que soient le délai entre essais et l’IP. Le cinquième crée un blocage de 900 secondes, mais renvoie encore `Incorrect password` ; les demandes suivantes atteignant le contrôle stocké renvoient `Too many attempts, try again later.` Un bon secret, son remplacement ou le retrait du verrou réinitialise ce compteur persistant. `Folder not found` peut plutôt indiquer un dossier hors de votre sous-arborescence ou masqué pour vous.
 
 ## Résultat attendu
 
-Le dossier conserve le mode **Mot de passe**. Les membres non vérifiés ne peuvent entrer dans son arborescence ; un bon identifiant l’ouvre uniquement au membre demandeur pour une heure. Retirer ou remplacer le verrou reste une action explicite distincte.
+Le dossier conserve le mode **Mot de passe**. Les membres non vérifiés ne peuvent entrer dans son arborescence ; un mot de passe correct l’ouvre uniquement au membre demandeur pour une heure. Retirer ou remplacer le verrou reste une action explicite distincte.
 
 ## Guides associés
 

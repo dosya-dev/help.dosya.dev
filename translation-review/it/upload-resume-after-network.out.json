@@ -1,0 +1,57 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Riprendere un caricamento dopo un’interruzione di rete",
+    "summary": "Recupera un caricamento cloud interrotto dalla rete riprovando nella stessa scheda o scegliendo di nuovo il file originale dopo l’aggiornamento del browser.",
+    "verification": "Codice locale esaminato il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} e {keep00007}. Verificati la gestione di Network error, la conservazione dello stato finale Error dopo l’aggiornamento, il ripristino da Queued/Uploading a Interrupted, la sospensione tramite Retry all failed senza oggetto File conservato, la verifica esatta di nome e dimensione in Resume, la soglia multipart di 50 MiB, il riuso delle parti da 10 MiB, la ripartenza delle richieste singole, le righe di sessioni completate senza collegamenti al file e la gestione degli elementi annullati. Lo screenshot esistente della riga non riuscita è stato esaminato; nessuna risorsa visiva è stata modificata.",
+    "keyword0": "riprendere caricamento dopo interruzione rete",
+    "keyword1": "riprovare caricamento cloud non riuscito",
+    "keyword2": "caricamento file interrotto dalla rete",
+    "keyword3": "coda dei caricamenti dosya",
+    "alt7": "Pagina Upload files di dosya con recovery-example.txt in stato Error dopo Network error e l’azione Retry disponibile sulla riga.",
+    "body0": "Un trasferimento non riuscito può mostrare {keep00024} sotto una riga {keep00025}. Se la stessa scheda conserva il file originale, {keep00026} rimette in coda quella riga. L’aggiornamento conserva la riga {keep00027} non riuscita, ma rimuove i dati del file. Scegli {keep00028} per cambiarla in {keep00029}, poi usa {keep00030} per scegliere di nuovo il file. Una riga che era {keep00031} o {keep00032} all’aggiornamento diventa subito {keep00033}.",
+    "body2": "## Prima di iniziare",
+    "body4": "- Mantieni il file originale con lo stesso nome e la stessa dimensione. Riprendi rifiuta una scelta diversa con {keep00034}\n- Verifica lo spazio di lavoro e la destinazione della riga prima di continuare. Riprova non sposta il caricamento nella cartella attualmente aperta.\n- Ripristina una connessione stabile prima di scegliere un’azione. Tentativi ripetuti non possono riparare una rete non disponibile.",
+    "body6": "## Passaggi: riprendi dopo un’interruzione di rete",
+    "body8": "1. Apri {keep00035} o espandi l’elenco dei caricamenti in basso a destra.\n2. Individua la riga non riuscita tramite nome, dimensione, spazio di lavoro e destinazione. Annota l’errore prima di cambiare qualcosa.\n3. Ripristina la connessione e verifica con una normale richiesta di pagina che la condizione {keep00036} sia terminata.\n4. Se la scheda è rimasta aperta e {keep00037} è attivo sulla riga {keep00038}, sceglilo. dosya cancella il vecchio errore e riporta lo stesso elemento in {keep00039}.\n5. Dopo un aggiornamento, la riga non riuscita resta {keep00040} con Riprova disattivato. Controlla tutte le righe non riuscite, poi scegli {keep00041}. Le righe senza file originali conservati passano a {keep00042} e mantengono l’errore precedente come riferimento.\n6. Scegli {keep00043} sulla riga {keep00044} interessata, scegli il file originale invariato e conferma nel selettore. Una riga che era In coda o Caricamento durante l’aggiornamento può iniziare da qui, perché è già stata contrassegnata come Interrotto.\n7. Controlla che la riga torni a {keep00045} o {keep00046}. Attendi {keep00047}, poi usa {keep00048} o {keep00049} per verificare il risultato salvato.",
+    "body10": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}Network error{keep00014} appare sotto il file interessato. Ripristina la connessione, poi scegli {keep00015}Retry{keep00016} su quella riga. {keep00017}Apri lo screenshot a dimensione intera{keep00018}.{keep00019}{keep00020}",
+    "body12": "Riprova prima un elemento interessato. {keep00050} rimette in coda solo le righe i cui file sono ancora disponibili alla scheda; le righe aggiornate passano a {keep00051} per scegliere di nuovo i file.",
+    "body14": "## Risultato previsto",
+    "body16": "La riga originale della coda raggiunge {keep00052} e un file compare nella destinazione originale. Un file più grande di 50 MiB usa il trasferimento multipart con parti da 10 MiB e può riutilizzare quelle che il server segnala ancora come caricate. Un file di 50 MiB o meno ricomincia da zero la singola richiesta dopo che lo hai scelto di nuovo.",
+    "body18": "Se il server segnala che una sessione ripresa è già completa, la riga passa a {keep00053} senza un nuovo caricamento. La riga recuperata può non offrire collegamenti diretti {keep00054} o {keep00055}; apri {keep00056} e verifica manualmente la destinazione annotata.",
+    "body20": "## Limiti e dettagli importanti",
+    "body22": "- Riprova prosegue lo stesso elemento della coda. Trascinare il file nell’area principale di caricamento ne crea un altro e può produrre un duplicato o un conflitto di nomi.\n- I file più grandi di 50 MiB usano parti multipart da 10 MiB e possono riprendere dalle parti ancora segnalate dal server. Riprendi legge lo stato del server anziché affidarsi alla percentuale salvata nel browser.\n- I file di 50 MiB o meno usano una sola richiesta, senza parti riutilizzabili: la ripresa riavvia la richiesta da zero.\n- Riprendi verifica solo nome e dimensione al momento della scelta. Mantieni invariato il file originale, perché un altro file può avere entrambi i valori uguali.\n- L’aggiornamento conserva al massimo le ultime 50 righe della coda nel browser. Conserva i metadati, non il contenuto del file locale.\n- dosya avvisa prima della chiusura o dell’aggiornamento mentre le righe sono {keep00057} o {keep00058}. La chiusura del browser o lo spegnimento del dispositivo possono comunque interromperle.\n- Una riga {keep00059} volontariamente non può riprendere. Controlla File, poi avvia un nuovo caricamento se non esiste una copia completata.",
+    "body24": "## Risoluzione dei problemi",
+    "body26": "**Riprova è disattivato dopo l’aggiornamento.** La riga non riuscita resta correttamente {keep00060}, ma il browser non ha più i dati originali. Scegli {keep00061} per spostarla in {keep00062}, poi scegli {keep00063} e scegli di nuovo il file originale con lo stesso nome e la stessa dimensione.",
+    "body28": "**La riga è già Interrotto dopo l’aggiornamento.** Era In coda o Caricamento quando la pagina si è aggiornata. Scegli direttamente {keep00064}; {keep00065} serve solo per spostare le righe in Errore conservate.",
+    "body30": "**Riprendi indica che il file non corrisponde.** Scegli il file originale con lo stesso nome e la dimensione esatta in byte. Se è stato modificato o sostituito, conserva la riga interrotta come riferimento e avvia intenzionalmente un nuovo caricamento.",
+    "body32": "**La riga non riesce subito di nuovo.** Copia il nuovo messaggio. Per gli errori di spazio, estensione, permessi, blocco della destinazione o limite dello spazio di lavoro devi correggere la causa indicata prima di riprovare il caricamento.",
+    "body34": "**Vedi due righe per lo stesso file.** Non continuare a riprovare entrambe. Verifica se una delle copie è arrivata in File, annulla il tentativo attivo non necessario e conserva la riga con la destinazione corretta.",
+    "body36": "## Guide correlate",
+    "body38": "- [Risolvere un caricamento non riuscito]({keep00021})\n- [Recuperare un caricamento dopo l’aggiornamento del browser]({keep00022})\n- [Annullare un caricamento]({keep00023})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Codice locale rende source."
+    },
+    "alt7": {
+      "term": "Upload files è il titolo inglese dello screenshot."
+    },
+    "body6": {
+      "term": "Il caricamento è implicito nel titolo."
+    },
+    "body8": {
+      "term": "Passano a rende move; scegli riguarda un file o controllo, non il telecomando."
+    },
+    "body26": {
+      "term": "Scegli riguarda un controllo, non il telecomando."
+    },
+    "body28": {
+      "term": "Scegli riguarda un controllo, non il telecomando."
+    },
+    "body30": {
+      "term": "Corrisponde è un verbo; scegli riguarda un file."
+    }
+  }
+}

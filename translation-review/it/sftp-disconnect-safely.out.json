@@ -1,0 +1,56 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Disconnettere un client SFTP in sicurezza",
+    "summary": "Completa ogni trasferimento SFTP in coda, attendi la risposta finale di chiusura, disconnetti la sessione e rimuovi o revoca in sicurezza la chiave API salvata.",
+    "verification": "Codice verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Nessuna sessione SFTP di produzione è stata disconnessa e nessuna credenziale revocata. Correzione circoscritta verificata sul codice il 2026-10-23 rispetto a {keep00005}, {keep00006}, {keep00007}, {keep00008} e {keep00009}. Distinti i TTL della cache SFTP dalla propagazione separata della cache di autorizzazione API; precisate, dove applicabile, la latenza configurabile degli elenchi e la sostituzione delle versioni. La data di revisione dell’intero articolo e le immagini mantengono l’ambito originale. Nessuna azione di produzione è stata eseguita.",
+    "keyword0": "disconnettere sftp in sicurezza",
+    "keyword1": "dettagli affidabilità connessione SFTP",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Procedura in quattro passaggi: attendere la chiusura dei trasferimenti in coda, disconnettere gli handle SFTP aperti, rimuovere la credenziale salvata sul dispositivo e revocare la chiave dedicata.",
+    "alt8": "Panoramica SFTP di dosya con le fasi Get API Key, Connect sulla porta 2222 e Transfer visibili prima di terminare la sessione del client.",
+    "body0": "Un trasferimento non è concluso in sicurezza quando l’indicatore raggiunge per la prima volta il 100%. dosya mantiene i caricamenti SFTP nel buffer finché il client non chiude l’handle del file; solo una risposta CLOSE riuscita conferma il completamento del caricamento nel cloud. Chiudere prima la connessione può lasciare il file remoto assente, mentre un download interrotto può lasciare una copia locale incompleta.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Procedura in quattro passaggi: attendere la chiusura dei trasferimenti in coda, disconnettere gli handle SFTP aperti, rimuovere la credenziale salvata sul dispositivo e revocare la chiave dedicata. {keep00023}Apri lo screenshot a dimensione intera{keep00024}.{keep00025}{keep00026}",
+    "body4": "Prima di disconnetterti, verifica se la coda contiene caricamenti, download o solo elementi completati. Un caricamento può ancora fallire al CLOSE se l’accesso allo spazio di lavoro è cambiato, lo spazio di archiviazione o un criterio hanno rifiutato il file oppure il servizio ha restituito un errore API. Un download è completo solo quando il client locale ha scritto il numero di byte previsto.",
+    "body6": "## Passaggi",
+    "body8": "1. Smetti di aggiungere operazioni alla coda SFTP e attendi che ogni trasferimento necessario non sia più attivo o in ripetizione. Conserva eventuali messaggi di errore che indicano {keep00010}, {keep00011}, {keep00012}, stato 2, 3 o 4.\n2. Per un caricamento, aggiorna o elenca di nuovo la destinazione e confronta nome e dimensione remoti con l’origine locale. Per un download, confronta la dimensione locale o calcola un checksum locale rispetto a una copia attendibile.\n3. Chiudi gli editor remoti e gli handle dei file aperti prima di terminare la sessione. Nel prompt OpenSSH usa {keep00013}; in un client grafico scegli il normale comando di disconnessione invece di terminare il processo.\n4. Verifica che il client non mostri trasferimenti in coda né sessioni dosya attive. Se si riconnette automaticamente, disattiva la sincronizzazione in background del sito salvato o rimuovilo dall’elenco di avvio del client.\n5. Rimuovi la password {keep00014} dall’archivio privato delle credenziali del client se questo computer non deve più connettersi. Eliminare una password salvata non invalida copie della stessa chiave API conservate altrove.\n6. Per interrompere l’accesso, apri {keep00038}, scegli la chiave dedicata e seleziona {keep00039}. La conferma è {keep00040}; SFTP conserva nella cache gli accessi riusciti fino a 60 secondi, mentre l’autorizzazione API ha cache separate. Dopo il completamento dell’invalidazione, riconnettiti e prova un’operazione innocua per verificare il rifiuto; 60 secondi non sono un limite totale della revoca.",
+    "body10": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Panoramica SFTP di dosya con le fasi Get API Key, Connect sulla porta 2222 e Transfer visibili prima di terminare la sessione del client. {keep00032}Apri lo screenshot a dimensione intera{keep00033}.{keep00034}{keep00035}",
+    "body12": "Revocare la chiave impedisce le operazioni successive ma non elimina i file già trasferiti. Terminare una sessione non annulla neppure una modifica nel cloud che ha già ricevuto una risposta CLOSE riuscita; verifica la destinazione prima di decidere se serve pulizia.",
+    "body14": "Se la coda è bloccata, conserva il nome dell’operazione e il messaggio limitato del server. dosya associa API 403 a {keep00041}, API 404 a **No such file** e gli altri errori allo stato 4; il testo simile a una chiave viene oscurato e i messaggi sono limitati a 180 caratteri.",
+    "body16": "## Risultato previsto",
+    "body18": "Il client non ha handle dei file attivi né trasferimenti in coda, i byte finali dei file necessari sono stati verificati e la sessione è chiusa. Una credenziale rimossa localmente è assente dal dispositivo, mentre una chiave revocata viene rifiutata a una nuova connessione o operazione autenticata dopo il completamento dell’invalidazione della cache.",
+    "body20": "## Guide correlate",
+    "body22": "- [Connettere un client SFTP]({keep00036})\n- [Risolvere problemi SFTP]({keep00037})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "alt7": {
+      "term": "Procedura rende workflow."
+    },
+    "alt8": {
+      "term": "Transfer è il testo dello screenshot inglese."
+    },
+    "body0": {
+      "term": "Download è sostantivo; handle è il termine tecnico SFTP."
+    },
+    "body2": {
+      "term": "Procedura rende workflow."
+    },
+    "body4": {
+      "term": "Download è sostantivo."
+    },
+    "body8": {
+      "term": "Download è sostantivo, conferma rende receipt e seleziona riguarda la chiave, non il telecomando."
+    },
+    "body10": {
+      "term": "Transfer è il testo dello screenshot inglese."
+    },
+    "body18": {
+      "term": "Handle è il termine tecnico SFTP."
+    }
+  }
+}

@@ -2,9 +2,9 @@
 {
   "articleId": "hc-api-key-folder",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "API anahtarını çalışma alanındaki bir klasörle sınırlayın",
-  "summary": "WebDAV veya S3 erişimini tek klasöre bağlayıp görünen alt ağacı doğrulayın. Kök klasörü çöpe taşımanın veya kalıcı silmenin etkisini öğrenin.",
+  "summary": "WebDAV veya S3 erişimini tek klasöre bağlayıp görünen alt ağacı doğrulayın. Kök klasörü çöpe taşımanın veya kalıcı olarak silmenin etkisini öğrenin.",
   "category": "developers",
   "articleSlug": "api-key-folder-access",
   "status": "published",
@@ -49,18 +49,18 @@ Protokoller altında **WebDAV** veya **S3 ağ geçidi** seçin. Çalışma alan�
 
 Kapsam, protokol, mevcut üye rolü, kilitler ve diğer anahtar koşulları uygulanmaya devam eder. WebDAV `This API key is not permitted to use WebDAV` veya `This role is not permitted to use WebDAV` gibi metin döndürür. S3 eşdeğer ağ geçidi veya rol mesajını içeren XML `AccessDenied` döndürür. Üyenin kendi klasör sınırı erişim bilgisini daha da daraltabilir. Uyumsuz birleşim `This API key is anchored outside your permitted folder` döndürür.
 
-Kök klasör çöpe taşındığında WebDAV ve S3, `This API key's anchor folder is no longer available` yanıtını verir. Klasörü geri yüklemek kimliğini yeniden kullanılabilir yapabilir. Kök klasörü veya onu içeren alt ağacı kalıcı silmek oraya bağlı tüm anahtarları siler. REST/S3 kimlik doğrulama önbelleklerini temizler. Anahtarların kaldırılması geri alınamaz.
+Kök klasör çöpe taşındığında WebDAV ve S3, `This API key's anchor folder is no longer available` yanıtını verir. Klasörü geri yüklemek kimliğini yeniden kullanılabilir yapabilir. Kök klasörü veya onu içeren alt ağacı kalıcı olarak silmek oraya bağlı tüm anahtarları siler. REST/S3 kimlik doğrulama önbelleklerini temizler. Anahtarların kaldırılması geri alınamaz.
 
 Mevcut kök klasörü taşımak veya yeniden adlandırmak saklanan klasör kimliğini korur. İstemciler yeni kapsamlı anahtar almak yerine aynı alt ağacı yeni yerinde veya adıyla görür.
 
 ## Beklenen sonuç
 
-Protokol kökü seçilen klasörü ve alt öğelerini gösterir. Kardeş klasör verisine erişilemez. Çöpe taşınan veya kalıcı silinen kök klasör erişimi genişletmek yerine reddeder.
+Protokol kökü seçilen klasörü ve alt öğelerini gösterir. Kardeş klasör verisine erişilemez. Kök klasör çöpe taşındığında veya kalıcı olarak silindiğinde erişim genişlemez; erişim isteği reddedilir.
 
 <figure class="help-screenshot"><a href="/screenshots/api-key-restrictions-2026-10-10.webp"><img src="/screenshots/api-key-restrictions-2026-10-10.webp" alt="Çalışma alanı, klasör ve protokol sınırları için dosya.dev API anahtarı kısıtlamaları." width="582" height="867" loading="lazy" decoding="async" /></a><figcaption>Kök klasörü uygun işlem izniyle birlikte kullanın. <a href="/screenshots/api-key-restrictions-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## İlgili rehberler
 
-- [API anahtarı oluşturma ve yönetme](/developers/api-key)
+- [API anahtarı oluşturun ve yönetin](/developers/api-key)
 - [Anahtar izni seçme](/developers/api-key-scopes)
 - [Üyeyi bir klasörle sınırlama](/workspaces/folder-access)

@@ -1,0 +1,50 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Provare un’operazione MCP dosya di sola lettura",
+    "summary": "Esegui list_workspaces e list_folder sullo spazio di lavoro vincolato, esamina i campi di paginazione strutturati e verifica che i contenuti non cambino.",
+    "verification": "Verifica locale del codice il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}. Il comportamento in produzione di “Test a read-only Dosya MCP operation” non è stato provato; revisione in attesa di pubblicazione. Controllo mirato il 2026-10-23: verificati listFolder in {keep00008} e le chiamate folderListingCore/folderChildrenCore: omettere folder_id risolve un membro confinato all’ancoraggio consentito. Precisati passaggi di elenco e confronto e risultato previsto per quella radice accessibile. Data originale di revisione completa conservata; nessuna chiamata a client esterno o produzione.",
+    "keyword0": "prova operazione MCP sola lettura",
+    "keyword1": "dettagli operazioni client MCP",
+    "keyword2": "guida di dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano list_workspaces, elenco della radice dello spazio scelto, campi di paginazione e verifica che i file restino invariati.",
+    "alt8": "Riferimento per la prova MCP in sola lettura: panoramica API REST dosya con link Get API Key e View SDKs.",
+    "body0": "Usa una chiamata di elenco per la prima prova MCP. Dimostra autenticazione, confinamento allo spazio di lavoro, output strutturato e sola lettura senza scaricare byte dei file o consumare la quota giornaliera di lettura dei contenuti.",
+    "body2": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Quattro pannelli mostrano list_workspaces, elenco della radice dello spazio scelto, campi di paginazione e verifica che i file restino invariati. {keep00037}Apri lo screenshot a dimensione intera{keep00038}.{keep00039}{keep00040}",
+    "body4": "## Passaggi",
+    "body6": "1. Nel client MCP collegato chiama {keep00009} senza argomenti. Annota {keep00010} restituito; un’autorizzazione valida elenca solo lo spazio scelto nel consenso OAuth.\n2. Chiama {keep00011} con quel {keep00012} e ometti {keep00013} per richiedere la radice accessibile. Per un membro confinato a una cartella è l’ancoraggio consentito, non l’intera radice dello spazio di lavoro. Ometti anche i valori di paginazione per pagina 1 e 25 voci predefinite.\n3. Esamina {keep00014}. Le righe di cartelle e file includono {keep00015}, {keep00016}, {keep00017}, {keep00018} e un URL dell’app; i file riportano anche dimensione in byte, tipo MIME e ora di modifica quando disponibili.\n4. Leggi {keep00019} e {keep00020}. Se {keep00021} è un numero, chiama lo stesso strumento con quella pagina; fermati quando è {keep00022}. Un client può richiedere da 1 a 100 voci per pagina.\n5. Apri dosya separatamente con lo stesso account e confronta i nomi restituiti con la radice accessibile nello spazio scelto. Per un membro confinato confronta l’ancoraggio consentito. Contenuti nascosti ed eliminati sono esclusi e la connessione non deve rivelare altri spazi o uno Space crittografato da un capo all’altro.\n6. Aggiorna l’elenco web e verifica che nessun file, cartella, condivisione o versione sia cambiato. Il server MCP non espone strumenti di modifica e ogni operazione registrata si dichiara di sola lettura e non distruttiva.",
+    "body8": "{keep00023} usa capacità di richieste API ma non conta come lettura di contenuto. Se provi poi {keep00024}, i valori predefiniti attuali sono una finestra di 100.000 caratteri, limite di conversione di 25 MiB e termine di 45 secondi. Il piano gratuito prevede 100 letture di file e 25 conversioni di immagini per giorno UTC; i valori predefiniti a pagamento sono illimitati.",
+    "body10": "{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}Riferimento per la prova MCP in sola lettura: panoramica API REST dosya con link Get API Key e View SDKs. {keep00046}Apri lo screenshot a dimensione intera{keep00047}.{keep00048}{keep00049}",
+    "body12": "## Risultato previsto",
+    "body14": "{keep00025} restituisce lo spazio vincolato e {keep00026} un’istantanea strutturata e paginata della radice accessibile al membro, incluso l’ancoraggio consentito per chi è confinato a una cartella. Un controllo in dosya mostra che l’operazione non ha creato, modificato, condiviso o eliminato nulla.",
+    "body16": "**Il risultato indica {keep00027}** Verifica che l’identificativo appartenga allo spazio scelto nel consenso OAuth e che il membro autenticato abbia ancora accesso.",
+    "body18": "**Il servizio risulta indisponibile.** Riprova tra poco senza ricollegarti; errori temporanei del gateway producono intenzionalmente {keep00028} invece di invalidare la credenziale.",
+    "body20": "## Guide correlate",
+    "body22": "- [Collegare un client MCP]({keep00050})\n- [Risolvere problemi MCP]({keep00051})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "list_folder è il nome tecnico dello strumento."
+    },
+    "verification": {
+      "term": "folder_id e folderListingCore sono nomi tecnici esatti."
+    },
+    "alt7": {
+      "term": "Spazio scelto indica lo spazio di lavoro."
+    },
+    "body2": {
+      "term": "Spazio scelto indica lo spazio di lavoro."
+    },
+    "body8": {
+      "decimal": "100.000 usa il separatore italiano delle migliaia."
+    },
+    "body14": {
+      "term": "Spazio vincolato indica lo spazio di lavoro autorizzato."
+    },
+    "body16": {
+      "term": "Spazio scelto indica lo spazio di lavoro autorizzato."
+    }
+  }
+}

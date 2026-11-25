@@ -1,0 +1,68 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Risolvere i problemi di una connessione MCP a dosya",
+    "summary": "Distingui i problemi di trasporto MCP, OAuth, ambito, visibilità dello spazio di lavoro, limiti di frequenza e conversione dei file, poi verifica con una chiamata in sola lettura.",
+    "verification": "Fonti verificate il 2026-10-14 rispetto a ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧. Non è stato collegato alcun client MCP esterno. Solo evidenze del repository locale; non è stata effettuata alcuna richiesta in produzione.",
+    "keyword0": "Errore MCP dosya",
+    "keyword1": "OAuth MCP non autorizzato",
+    "keyword2": "Strumenti MCP mancanti",
+    "keyword3": "File MCP non visibile",
+    "alt7": "Percorso di risoluzione dei problemi MCP dal rilevamento del server remoto alla verifica con list_workspaces, passando per OAuth, elenco degli strumenti e visibilità dello spazio di lavoro.",
+    "alt8": "Finestra di restrizione della chiave API di dosya, per distinguere le credenziali API dall’autorizzazione OAuth richiesta da MCP.",
+    "body0": "Parti dall’errore esatto e dal primo punto in cui si verifica il problema. Se un client non riesce a rilevare il server, il problema riguarda il trasporto; se elenca gli strumenti ma non riesce a chiamarne uno, può riguardare autorizzazione, ambito, spazio di lavoro, visibilità, utilizzo o conversione. Riconnettersi per ogni errore può eliminare informazioni utili e non risolve un guasto temporaneo del servizio.",
+    "body2": "⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧Usa una chiamata list_workspaces innocua per distinguere un’autorizzazione funzionante da un rifiuto relativo a un file specifico, prima di chiedere al client di leggere il contenuto. ⟦KEEPTOKENAN⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAO⟧.⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧",
+    "body4": "## Passaggi",
+    "body6": "L’URL del server è ⟦KEEPTOKENM⟧ e usa **Streamable HTTP** remoto su HTTPS e OAuth tramite browser. Non configurare ⟦KEEPTOKENN⟧, un comando stdio locale, una chiave API ⟦KEEPTOKENO⟧, un token mobile o la password di dosya.",
+    "body8": "Il client deve supportare il rilevamento OAuth, il codice di autorizzazione con PKCE, la registrazione dinamica del client e il trasporto remoto. Se la configurazione accetta solo un comando da eseguire localmente o un’intestazione bearer statica, quella modalità non può completare l’autorizzazione a dosya. Verifica che il piano del client o l’amministratore dell’organizzazione consenta i connettori remoti.",
+    "body10": "Quando si apre la schermata di consenso, controlla l’account, la destinazione del callback e ⟦KEEPTOKENBD⟧. ⟦KEEPTOKENBE⟧ (⟦KEEPTOKENP⟧) è obbligatorio. ⟦KEEPTOKENBF⟧ (⟦KEEPTOKENQ⟧) è facoltativo e serve solo a ⟦KEEPTOKENR⟧. La procedura di consenso scade dopo 10 minuti; riavviala dal client se la pagina del browser è rimasta aperta più a lungo.",
+    "body12": "## Usa il messaggio restituito per scegliere come risolvere",
+    "body14": "| Messaggio o sintomo | Significato e azione successiva |\n| --- | --- |\n| La pagina di consenso nel browser non si apre | Ricontrolla l’URL esatto del server, il supporto HTTP/OAuth remoto e l’accesso di rete sia a ⟦KEEPTOKENS⟧ sia a ⟦KEEPTOKENT⟧. Una chiave API non è un trasporto alternativo. |\n| ⟦KEEPTOKENBG⟧ | Accedi a uno spazio di lavoro ordinario leggibile o selezionalo. Vault e Space crittografati sono esclusi intenzionalmente da questo connettore. |\n| **This connection is not authenticated. Sign in to dosya again to reconnect.** | Il token di accesso o l’autorizzazione non è valido, è scaduto o è stato revocato. Avvia una nuova autorizzazione nel client. |\n| **dosya could not be reached just now. This is temporary: try again in a moment. Do not reconnect.** | Mantieni l’autorizzazione e riprova quando il servizio è di nuovo disponibile. Autorizzare di nuovo non risolve il problema della dipendenza. |\n| Il client elenca gli strumenti ma ⟦KEEPTOKENU⟧ viene rifiutato | Rinnova l’autorizzazione con ⟦KEEPTOKENV⟧ solo se servono informazioni sul piano o sullo spazio di archiviazione. Gli strumenti per i file continuano a usare ⟦KEEPTOKENW⟧. |\n| **Not visible to this connection.** | Verifica lo spazio di lavoro selezionato, l’appartenenza attuale, la limitazione alla cartella, il ruolo, l’eventuale stato nascosto o bloccato e l’ID attuale del file in dosya. Un altro ID di spazio di lavoro in un argomento dello strumento non può ampliare l’autorizzazione. |\n| **dosya is rate limiting this connection right now. Wait a minute, then try again.** | Interrompi le chiamate parallele e attendi almeno il minuto indicato prima di riprovare. Riconnettersi non aumenta il limite. |\n| La quota giornaliera di letture o conversioni di immagini è esaurita | Le connessioni gratuite consentono 100 letture di file e 25 conversioni di immagini al giorno UTC. Attendi le 00:00 UTC o usa un piano a pagamento idoneo; le chiamate per metadati ed elenchi sono conteggiate separatamente. |\n| Un cursore di continuazione non è valido o è obsoleto | Riavvia ⟦KEEPTOKENX⟧ senza il cursore e usa la versione attuale del file. Non puoi combinare finestre di versioni diverse del file. |",
+    "body16": "## Risultato previsto",
+    "body18": "Chiedi al client di eseguire ⟦KEEPTOKENY⟧ con ⟦KEEPTOKENZ⟧. Una risposta corretta identifica esattamente lo spazio di lavoro fissato durante il consenso. Se mostra quello sbagliato, apri ⟦KEEPTOKENBH⟧ in dosya, disconnetti la riga corrispondente a quel client e a quello spazio di lavoro, poi autorizza di nuovo selezionando quello desiderato.",
+    "body20": "Poi esegui ⟦KEEPTOKENAA⟧ con ⟦KEEPTOKENAB⟧ e senza ID cartella. La dimensione predefinita della pagina è 25 e l’intervallo consentito è 1–100. Un’appartenenza limitata parte dal punto di accesso consentito. Confronta i nomi restituiti con la vista File di dosya per lo stesso account, senza chiedere al modello di leggere un file riservato.",
+    "body22": "dosya espone nove strumenti in sola lettura. Non ha strumenti MCP per caricare, modificare, condividere o eliminare. Se dopo OAuth il client non mostra strumenti, rimuovi e aggiungi di nuovo il connettore o aggiorna il rilevamento; permessi più ampi sui file non possono far comparire strumenti di scrittura inesistenti.",
+    "body24": "## Diagnostica i problemi di lettura dei file e dei link di download",
+    "body26": "⟦KEEPTOKENAC⟧ può restituire finestre di testo fino a 100.000 caratteri per impostazione predefinita. La conversione normalmente accetta file di origine supportati fino a 26.214.400 byte (25 MiB) e ha un limite di 45 secondi; le impostazioni di distribuzione possono ridurre questi valori. Per un tipo non supportato o un file troppo grande, usa i metadati o ⟦KEEPTOKENAD⟧ quando l’accesso è consentito.",
+    "body28": "Un URL generato per il file originale dura 300 secondi. Chiunque lo possieda può scaricare il file fino alla scadenza, quindi non incollarlo in log pubblici o messaggi all’assistenza. La generazione di un link o la conversione di contenuti può registrare attività di accesso o utilizzo anche se il connettore non può modificare i file archiviati.",
+    "body30": "I token di accesso OAuth durano un’ora e devono essere aggiornati dal client. Una connessione deve essere autorizzata di nuovo dopo 30 giorni di inutilizzo o dopo 180 giorni complessivi. A ogni chiamata vengono ricontrollati perdita dell’appartenenza, stato dell’account e modifiche al piano. La disconnessione può richiedere fino a 60 secondi per raggiungere un token già accettato dalla cache di convalida e non può richiamare contenuti, trascrizioni o URL di download già ricevuti dall’applicazione esterna.",
+    "body32": "⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧MCP non usa il modulo per la chiave API mostrato qui; rimuovi dal client eventuali chiavi API incollate e riavvia la procedura di connessione OAuth. ⟦KEEPTOKENAW⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAX⟧.⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧",
+    "body34": "## Contatta l’assistenza con informazioni sicure",
+    "body36": "Se ⟦KEEPTOKENAE⟧ continua a non funzionare, annota nome e versione del client, URL del server, ora approssimativa e fuso orario, fase raggiunta, messaggio esatto privo di dati segreti e presenza o meno del consenso in ⟦KEEPTOKENBI⟧. Non includere nel ticket token bearer, codici di autorizzazione, URL di download firmati o contenuti dei file.",
+    "body38": "## Guide correlate",
+    "body40": "- [Connettere MCP](⟦KEEPTOKENBA⟧)\n- [Disconnettere un’app di IA](⟦KEEPTOKENBB⟧)\n- [Contattare l’assistenza](⟦KEEPTOKENBC⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Fonti verificate rende source-reviewed; origine qui sarebbe innaturale."
+    },
+    "alt7": {
+      "term": "Remoto descrive il server, non una connessione."
+    },
+    "body6": {
+      "term": "Remoto qualifica il trasporto HTTP, non una connessione."
+    },
+    "body8": {
+      "term": "Support indica compatibilità tecnica; remoto qualifica trasporto e connettori."
+    },
+    "body14": {
+      "term": "Support è compatibilità, select è selezionare ed extra significa ulteriore in questo contesto."
+    },
+    "body20": {
+      "term": "Punto di accesso consentito rende il significato di anchor per il lettore."
+    },
+    "body24": {
+      "term": "Download è usato come sostantivo nel nome dei link."
+    },
+    "body26": {
+      "decimal": "I punti separano le migliaia nel numero intero di byte."
+    },
+    "body30": {
+      "term": "Download è un sostantivo; reach significa raggiungere il token, non ambito di accesso."
+    },
+    "body36": {
+      "term": "Download è usato come sostantivo nel nome degli URL."
+    }
+  }
+}

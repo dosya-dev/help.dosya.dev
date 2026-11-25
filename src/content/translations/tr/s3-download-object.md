@@ -2,8 +2,8 @@
 {
   "articleId": "hc-s3-download-object",
   "locale": "tr",
-  "revision": 1,
-  "title": "S3 istemcisiyle nesne indirme",
+  "revision": 3,
+  "title": "S3 istemcisiyle nesne indirin",
   "summary": "AWS CLI ile S3 ağ geçidinden dosya.dev nesnesi indirin. Belgelenmiş uç noktayı, bölgeyi, çalışma alanı kovasını ve okuma izinlerini kullanın.",
   "category": "integrations",
   "articleSlug": "s3-download-object",
@@ -34,17 +34,17 @@ dosya.dev her çalışma alanını S3 uyumlu kova olarak sunar. Uç nokta `https
 
 **Profil → API anahtarları** bölümünde **Salt okunur** anahtar oluşturun. Yalnızca indirme içinse protokollerini **S3 ağ geçidi** ile sınırlayın. API anahtarına S3 erişim bilgilerini ekleyin. dosya.dev gizli erişim anahtarını bir kez gösterir. Oluştururken güvenli erişim deposuna kopyalayın.
 
-Anahtarı çalışma alanına bağlamak erişimi beklenen kovayla sınırlayabilir. Kök klasör de desteklenir. Klasör S3 görünümünde `/` olur. Nesne anahtarları ona görelidir; üstüne veya yanına erişilemez.
+Anahtarı çalışma alanına bağlamak erişimi beklenen kovayla sınırlayabilir. Kök klasör de desteklenir. Klasör S3 görünümünde `/` olur. Nesne anahtarları ona görelidir; üstündeki veya aynı düzeydeki diğer klasörlere erişilemez.
 
 Bu indirme için yeni, ayrı bir AWS CLI profili seçin. Önce `aws configure list-profiles` komutunu çalıştırın. `dosya-download-test` zaten varsa aşağıdaki tüm komutlarda başka bir kullanılmayan adı tutarlı biçimde kullanın.
 
-Gösterilen S3 erişim kimliğini ve sırrını etkileşimli olarak girin:
+Gösterilen S3 erişim kimliğini ve gizli anahtarını etkileşimli olarak girin:
 
 ```sh
 aws configure --profile dosya-download-test
 ```
 
-İstemlerde S3 erişim kimliğini, sırrını, `us-east-1` ve `json` değerlerini girin. Sırrı komut argümanına yazmayın, kaydedilen terminal oturumu kullanmayın: bu istem sırların kabuk komut geçmişine girmesini önler ancak yazılan erişim bilgilerinin maskelendiğini garanti etmez. AWS CLI varsayılan olarak erişim bilgilerini `~/.aws/credentials`, ayarları `~/.aws/config` içinde saklar. Bunlar şifreli parola kasası değil, yerel dosyalardır. Gizli tutun, ortak kayıtlara veya kod depolarına eklemeyin.
+İstemlerde S3 erişim kimliğini, gizli anahtarını, `us-east-1` ve `json` değerlerini girin. Gizli anahtarı komut argümanına yazmayın, kaydedilen terminal oturumu kullanmayın: bu istem gizli anahtarların kabuk komut geçmişine girmesini önler ancak yazılan erişim bilgilerinin maskelendiğini garanti etmez. AWS CLI varsayılan olarak erişim bilgilerini `~/.aws/credentials`, ayarları `~/.aws/config` içinde saklar. Bunlar şifreli parola kasası değil, yerel dosyalardır. Gizli tutun, ortak kayıtlara veya kod depolarına eklemeyin.
 
 Yalnızca bu profil için yol tabanlı adreslemeyi ayarlayın:
 
@@ -89,7 +89,7 @@ Bu rehberde varsayılan profili kullanmamak veya değiştirmemek için her uzak 
 - `NoSuchBucket` genelde çalışma alanı kimliğinin yanlış, anahtarın başka alana bağlı veya kullanıcının artık üye olmadığı anlamındadır.
 - `NoSuchKey`, göreli yolun görünür mevcut dosyaya çözülmediğini belirtir. Gizli içerik de yok sayılır. Kök klasörlü anahtar, kökün üzerindeki tüm yol bölümlerini atlamalıdır.
 - `AccessDenied: Object is locked`, dosya veya üst klasörlerinden birinin tam kilitli olduğunu belirtir. Web uygulamasında kişisel kilit açma, S3 isteğine indirme izni vermez.
-- `SignatureDoesNotMatch` için erişim anahtarı çiftini, uç noktayı ve `us-east-1` imzalama bölgesini kontrol edin. Sır bir kez gösterildiği için tek başına yeniden oluşturulamaz. Kaybolursa yeni S3 çifti ekleyin.
+- `SignatureDoesNotMatch` için erişim anahtarı çiftini, uç noktayı ve `us-east-1` imzalama bölgesini kontrol edin. Gizli anahtar bir kez gösterildiği için tek başına yeniden oluşturulamaz. Kaybolursa yeni S3 çifti ekleyin.
 - Karşılanamayan bayt aralığı, HTTP `416` ve `Content-Range: bytes */SIZE` döndürür. Güncel nesne boyutunu kontrol edip eski aralığı kullanmadan yeniden deneyin.
 
 İndirme dosya.dev için salt okunurdur. Bulut nesnesini kaldırmaz, taşımaz veya değiştirmez. Mevcut yerel hedefin üzerine yazılması yerel etkidir. Başka yerel kopya yoksa dosya.dev’den kurtarılamaz.

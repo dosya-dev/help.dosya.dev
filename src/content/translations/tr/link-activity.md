@@ -2,8 +2,8 @@
 {
   "articleId": "hc-link-activity",
   "locale": "tr",
-  "revision": 1,
-  "title": "Bağlantı erişim ve indirme etkinliğini okuyun",
+  "revision": 3,
+  "title": "Bağlantıya erişim ve indirme etkinliğini inceleyin",
   "summary": "Paylaşım bağlantısı analizinde ilk açılma, indirme, cihaz, ülke ve alıcı doğrulamasını inceleyin. Veriyi kesin kimlik kanıtı saymayın.",
   "category": "sharing",
   "articleSlug": "link-activity",
@@ -127,4 +127,4 @@ Evet. Herkese açık URL geçersiz kılınma yanıtı verirken yetkili çalışm
 - [Paylaşım bağlantısı oluşturma](/sharing/create-link)
 - [Belirtilen e-posta alıcılarıyla paylaşma](/sharing/named-recipients)
 - [Bağlantı süresi ve gerçek son tarihi kontrol etme](/sharing/link-expiry)
-- [Paylaşım bağlantısını geçersiz kılma](/sharing/revoke-link)
+- [Paylaşım bağlantısını geçersiz kılın](/sharing/revoke-link)

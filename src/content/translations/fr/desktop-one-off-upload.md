@@ -2,14 +2,14 @@
 {
   "articleId": "hc-desktop-one-off-upload",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Importer depuis un ordinateur sans créer de paire de synchronisation",
-  "summary": "Choisissez un dossier de l’espace de travail sur la page d’importation de l’application de bureau, déposez ou sélectionnez des fichiers, vérifiez le résultat sans liaison durable avec un dossier local.",
+  "summary": "Choisissez un dossier de l’espace de travail sur la page d’importation de l’application de bureau, déposez ou sélectionnez des fichiers ou des dossiers, puis vérifiez le résultat. Aucune liaison durable avec un dossier local n’est créée.",
   "category": "desktop",
   "articleSlug": "upload-without-sync",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Page d’importation native macOS vérifiée le 2026-10-12 avec un environnement local API/D1/R2 isolé. Un fichier texte de 31 octets a été importé à la racine de l’espace de travail choisi et a atteint l’état Terminé. Sélection du dossier, relance, pause, annulation, seuil multipartie et annulation au changement d’espace de travail vérifiés dans le code source. Windows/Linux et la production non testés. Le visuel et les textes récurrents ont été revus selon les consignes existantes de ce guide et le sujet de la capture. Migration : apps/help/scripts/rewrite-task-copy.mjs. Aucun comportement de l’application ni aucune image n’ont été modifiés.",
+  "lastReviewed": "2026-11-10",
+  "verification": "Page d’importation native macOS vérifiée le 12/10/2026 avec un environnement local API/D1/R2 isolé. Un fichier texte de 31 octets a été importé à la racine de l’espace de travail choisi et a atteint l’état Terminé. Sélection de la destination, relance, pause, annulation, seuil multipart et annulation au changement d’espace de travail vérifiés dans le code source ; importation de dossiers vérifiée dans le code source le 10/11/2026 avec apps/desktop/src/renderer/pages/UploadPage.tsx et apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux et la production non testés. Les captures datent du 12/10/2026, avant le libellé actuel de la zone de dépôt et ses boutons Sélectionner des fichiers et Sélectionner un dossier.",
   "related": [
     "hc-upload-files",
     "hc-desktop-sync-folder",
@@ -24,15 +24,15 @@
     "application de bureau",
     "choisir un dossier"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "1f9ba51fcbab7cd55902f3e65d8ef2019fc8e70645701b348d2df6273d7af555"
+  "sourceRevision": 4,
+  "sourceHash": "ed7ab8e793010cff1e7c818e5c2875608d2d087276686cf6e5e9543cda42115e"
 }
 ---
-Ouvrez **Importer** dans la barre latérale de l’application de bureau pour envoyer des fichiers une seule fois, sans associer de dossier local. Choisissez la destination avant l’ajout, attendez l’état **Terminé** pour chaque ligne et vérifiez la copie cloud dans **Fichiers**.
+Ouvrez **Importer** dans la barre latérale de l’application de bureau pour envoyer des fichiers ou des dossiers une seule fois, sans associer de dossier local. Choisissez la destination avant de les ajouter, attendez l’état **Terminé** pour chaque ligne et vérifiez la copie cloud dans Fichiers.
 
 ## Importation ponctuelle ou synchronisation
 
-Une importation ponctuelle envoie le fichier dans le dossier choisi dans l’espace de travail. Les modifications ultérieures de l’original local ne sont ni suivies ni importées automatiquement.
+Une importation ponctuelle envoie les fichiers ou dossiers sélectionnés dans le dossier choisi de l’espace de travail. Les modifications ultérieures des originaux locaux ne sont ni suivies ni importées automatiquement.
 
 Une paire de synchronisation lie durablement un dossier local et un dossier cloud. Selon son mode, elle répercute les modifications ultérieures et parfois les suppressions. Utilisez l’importation ponctuelle pour un envoi occasionnel, ou **Sync** si vous souhaitez un suivi continu.
 
@@ -55,12 +55,12 @@ Une paire de synchronisation lie durablement un dossier local et un dossier clou
   <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">
     <img src="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp" alt="Page Upload de l’application de bureau : zone de dépôt et Root (top level) sélectionné dans Upload options." width="1100" height="800" loading="lazy" decoding="async" />
   </a>
-  <figcaption>Choisissez d’abord la destination dans <strong>Options d’importation</strong>. Cet exemple utilise <strong>Dossier racine</strong>. Glissez-déposez les fichiers dans la zone de dépôt ou utilisez le sélecteur de fichiers. <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
+  <figcaption>Choisissez d’abord la destination dans <strong>Options d’importation</strong>. Cet exemple utilise <strong>Dossier racine</strong>. Vous pouvez glisser-déposer ou utiliser les sélecteurs de fichiers et de dossiers. Les versions actuelles de l’application affichent dans la zone de dépôt un bouton <strong>Sélectionner des fichiers</strong> et un bouton <strong>Sélectionner un dossier</strong>. <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
 </figure>
 
 ## Importer les fichiers
 
-1. Glissez les fichiers depuis votre gestionnaire de fichiers sur **Drop files here to upload**, ou sélectionnez la zone de dépôt et parcourez votre ordinateur.
+1. Glissez des fichiers ou des dossiers depuis votre gestionnaire de fichiers sur **Déposez des fichiers ou des dossiers ici pour les importer**, ou utilisez **Sélectionner des fichiers** ou **Sélectionner un dossier** pour parcourir votre ordinateur.
 2. Suivez chaque élément de la file d’importation. Jusqu’à trois transferts peuvent avoir lieu en parallèle.
 3. Utilisez la commande de pause pour suspendre le démarrage des tâches en attente. L’annulation remet les éléments actifs en attente et met la file en pause.
 4. En cas d’erreur, corrigez la cause, puis utilisez **Réessayer** pour l’élément ou **Tout réessayer**.
@@ -78,17 +78,19 @@ Une paire de synchronisation lie durablement un dossier local et un dossier clou
 
 Au-delà de 50 Mio (50 × 1024 × 1024 octets), l’application de bureau utilise un transfert multipartie avec reprise. Les fichiers plus petits utilisent une seule requête. Le service applique les limites actuelles d’importation et de l’espace de travail.
 
+Lorsque vous ajoutez un dossier, l’application le recrée d’abord avec ses sous-dossiers dans la destination choisie, en réutilisant tout dossier portant déjà le même nom, puis place chaque fichier dans la file à destination du dossier correspondant. Vous pouvez ajouter jusqu’à 2 000 fichiers à la fois ; l’application indique combien elle en a laissé de côté.
+
 La destination est enregistrée à l’ajout du fichier à la file. Changer ensuite le dossier ne modifie pas la destination des éléments déjà en attente. Choisissez la nouvelle destination avant d’ajouter les fichiers suivants.
 
 Changer d’espace de travail alors que la file contient des éléments annule la file, au lieu de les envoyer à l’ancien espace sans vous prévenir. Sélectionnez le nouvel espace, vérifiez sa destination, puis ajoutez à nouveau les fichiers.
 
 ## Résultat attendu
 
-Chaque ligne concernée atteint l’état **Terminé** et le fichier apparaît dans le dossier choisi de l’espace de travail. Aucune paire de synchronisation n’est créée. Les modifications de l’original local ne mettent pas automatiquement à jour la copie cloud importée.
+Chaque ligne concernée atteint l’état **Terminé** et les fichiers apparaissent dans le dossier choisi de l’espace de travail, à l’intérieur des dossiers que vous avez ajoutés, le cas échéant. Aucune paire de synchronisation n’est créée. Les modifications des originaux locaux ne mettent pas automatiquement à jour les copies cloud importées.
 
 ## Limites et précautions
 
-- La page importe des fichiers sans créer de liaison durable ni reproduire une arborescence de dossiers.
+- La page copie une seule fois les fichiers et leur structure de dossiers. Elle ne crée pas de liaison durable et ne reproduit pas les modifications ultérieures d’une arborescence de dossiers.
 - Quitter la page interrompt les requêtes actives. Attendez la fin des transferts avant de partir.
 - La pause concerne cette file d’importation, indépendamment des commandes de pause de **Sync**.
 - Retirer une ligne en attente ou en erreur la supprime de la file actuelle, sans supprimer un fichier cloud déjà importé.
@@ -101,7 +103,9 @@ Chaque ligne concernée atteint l’état **Terminé** et le fichier apparaît d
 
 **La file est en pause.** Sélectionnez Resume. Si l’application ou l’ordinateur était hors ligne, rétablissez d’abord la connexion.
 
-**Un élément est en erreur.** Lisez l’erreur, vérifiez la connexion, le stockage et les droits, puis utilisez Retry. Si le problème persiste, testez un petit fichier sans risque à la racine de l’espace de travail.
+**Un élément est en erreur.** Lisez l’erreur, vérifiez la connexion, le stockage et les droits, puis utilisez Réessayer. Si le problème persiste, testez un petit fichier sans risque à la racine de l’espace de travail.
+
+**Certains dossiers n’ont pas pu être créés.** Les fichiers restés sans dossier de destination sont ignorés, et l’application indique leur nombre. Vérifiez vos droits et les noms des dossiers, puis ajoutez à nouveau le dossier.
 
 **La file s’est vidée au changement d’espace de travail.** C’est volontaire : les fichiers en attente ne doivent pas être importés dans un espace qui n’est plus actif. Ajoutez-les à nouveau dans le nouvel espace de travail.
 

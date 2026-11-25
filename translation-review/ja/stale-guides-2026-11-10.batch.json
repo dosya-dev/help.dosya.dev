@@ -1,0 +1,211 @@
+{
+  "target": "ja",
+  "mode": "help",
+  "screen": "Corrections to three help guides so they match the current product: bulk delete, file comments and desktop one-off upload.",
+  "strings": [
+    {
+      "key": "batch-delete-files.verification",
+      "source": "Reviewed locally on 2026-11-10 against apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts and its unit tests, and apps/desktop/src/renderer/pages/FileBrowserPage.tsx. The daily trash sweep uses the workspace owner’s effective plan for 7-day Free/30-day other retention; production behavior was not tested during this documentation update.",
+      "context": "Reviewer verification note in the guide frontmatter. Keep file paths exact. Help article: deleting several files and folders together in the Dosya web Files page, what the progress and failure messages mean, and how to confirm items in Deleted.",
+      "max": 972
+    },
+    {
+      "key": "batch-delete-files.01",
+      "source": "- A locked selected file, or a live file below a locked ancestor, refuses its whole group of up to 20 files, so the other files in that group also stay live. Hidden rows are omitted from processing.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - A locked selected file, or a live file below a locked ancestor, refuses the whole API chunk. Hidden rows are omitted from processing.",
+      "max": 337
+    },
+    {
+      "key": "batch-delete-files.02",
+      "source": "- A live WordPress backup lock is a separate preflight guard. A file group or folder that touches the protected tree returns HTTP 423 with `error: backup_locked` and is refused whole. The desktop app sends selected files and folders in one request, so there a single protected item refuses the entire mixed request before writing either half. After that guard passes, a folder in such a mixed request that fails ownership, its own or an ancestor lock, or subtree authorization is skipped while eligible folders continue.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - A live WordPress backup lock is a separate preflight guard. If any selected file or folder touches the protected tree, the API returns HTTP 423 with `error: backup_locked` and refuses the entire mixed request before writing either half. A",
+      "max": 884
+    },
+    {
+      "key": "batch-delete-files.03",
+      "source": "- The API accepts at most 500 file IDs per request. Web sends selected files in sequential groups of 20 file IDs, then moves each selected folder separately in bounded passes, so progress keeps advancing on a large selection.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - The API accepts at most 500 file IDs per request. Web divides the overall selection into sequential chunks of 20 combined file and folder IDs so progress can advance.",
+      "max": 383
+    },
+    {
+      "key": "batch-delete-files.04",
+      "source": "4. Press **Delete**. Soft-delete progress cannot be cancelled after it begins; wait until every file group and folder has finished.",
+      "context": "Numbered step of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: 4. Press **Delete**. Soft-delete progress cannot be cancelled after it begins; wait for all chunks to settle.",
+      "max": 223
+    },
+    {
+      "key": "batch-delete-files.05",
+      "source": "5. Read **Deleted** for complete success or **Some items could not be deleted** with the deleted and failed counts. That message reports counts only; it does not say why an individual item failed.",
+      "context": "Numbered step of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: 5. Read **Deleted** for complete success or **Some items could not be deleted** with the chunk-level deleted and failed counts.",
+      "max": 334
+    },
+    {
+      "key": "batch-delete-files.06",
+      "source": "- **Some files stayed live after a partial failure.** One visible file with `view_only` or `full_lock`, or a file inside a locked folder, refuses every file in its group of up to 20. Remove the locked file from the selection, have the owner change the lock or unlock the ancestor, then select the remaining rows again. API clients receive the reason directly: “This file is locked and cannot be deleted” or “This file is inside a locked folder. Unlock the folder to delete it.”",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - **“This file is locked and cannot be deleted.”** One visible file in that chunk has `view_only` or `full_lock`. Remove it from the selection or have the owner change the lock.",
+      "max": 811
+    },
+    {
+      "key": "batch-delete-files.07",
+      "source": "- **The response is HTTP 423 with `error: backup_locked`.** At least one requested file or folder touches a live protected WordPress backup. Nothing in that group or request was deleted; wait until its returned `locked_until` time before selecting those items again.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - **The response is HTTP 423 with `error: backup_locked`.** At least one requested file or folder touches a live protected WordPress backup. Nothing in that mixed request was deleted; wait until its returned `locked_until` time before selec",
+      "max": 453
+    },
+    {
+      "key": "batch-delete-files.08",
+      "source": "- **A folder stayed live.** Web counts that folder as failed when the role lacks rights to a required descendant, the tree is locked, or the folder is hidden. Delete that folder separately to receive its specific refusal. A request that lists folders in `folder_ids`, as the desktop app does, is best effort and skips such a root without failing the others.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - **A folder stayed live although the request completed.** Batch folder deletion is best effort. It skips a root when the role lacks rights to any required descendant, the tree is locked, or the folder is hidden. Delete that folder separate",
+      "max": 607
+    },
+    {
+      "key": "batch-delete-files.09",
+      "source": "- **Part of a large folder is still live.** The failure message says how many files had already been removed. Those files are in **Deleted**; delete the folder again to continue with the rest.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - **A folder stayed live although the request completed.** Batch folder deletion is best effort. It skips a root when the role lacks rights to any required descendant, the tree is locked, or the folder is hidden. Delete that folder separate",
+      "max": 327
+    },
+    {
+      "key": "batch-delete-files.10",
+      "source": "- **The success count looks larger than Deleted.** Web counts a successful file request as the full size of its group, while the endpoint can omit hidden, missing, already-deleted, or unauthorized rows. Verify actual trash roots and retry only visible survivors.",
+      "context": "Bullet of the guide (batch-delete-files). Keep Markdown markers. It replaces the passage whose English was: - **The success count looks larger than Deleted.** Web counts a successful 20-item request as the chunk size, while the endpoint can omit hidden, missing, already-deleted, or unauthorized rows. Verify actual trash roots and retry only visib",
+      "max": 446
+    },
+    {
+      "key": "comments-and-replies.verification",
+      "source": "Verified the current English file conversation page, web/API source and focused comment tests on 2026-10-12, then rechecked the send keys, reply controls and comment permissions on 2026-11-10 against apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx and apps/api/src/pages/api/comments/[id].ts. Screenshots use an isolated local owner workspace with controlled current-API fixtures and fictional people and comments. The review confirmed chronological threads, replies, 5,000-character validation, author-only editing, author/admin/owner deletion through the API, edited labels, target visibility and folder-lock gates for reading and posting, and plain-text rendering. Production notifications and multi-user timing were not exercised.",
+      "context": "Reviewer verification note in the guide frontmatter. Keep file paths exact. Help article: file comments, posting and replying, who can edit or delete a comment, on the comments page and in the file preview panel.",
+      "max": 1322
+    },
+    {
+      "key": "comments-and-replies.01",
+      "source": "2. Select the send button or press **Enter**. Press **Shift+Enter** to start a new line. While an input method is composing text, or the mention list is open, **Enter** confirms that choice instead of sending.",
+      "context": "Numbered step of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: 2. Select the send button, or press **Ctrl+Enter** on Windows and Linux or **Command+Enter** on macOS.",
+      "max": 356
+    },
+    {
+      "key": "comments-and-replies.02",
+      "source": "3. To answer a particular comment, point to its message and choose **Reply**. In the file preview's comment panel, **Reply** appears only on top-level comments.",
+      "context": "Numbered step of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: 3. To answer a particular comment, point to its message and choose **Reply**.",
+      "max": 272
+    },
+    {
+      "key": "comments-and-replies.03",
+      "source": "4. Check the **Replying to** bar above the composer. On the comments page it shows the author and a preview of the comment you selected. The preview panel shows the author's name only.",
+      "context": "Numbered step of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: 4. Check the **Replying to** bar above the composer. It shows the author and a preview of the comment you selected.",
+      "max": 313
+    },
+    {
+      "key": "comments-and-replies.04",
+      "source": "5. Write and send the response. Use the close control in the reply bar, or **Cancel** in the preview panel, if you want to return to an ordinary top-level comment.",
+      "context": "Numbered step of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: 5. Write and send the response. Use the close control in the reply bar if you want to return to an ordinary top-level comment.",
+      "max": 278
+    },
+    {
+      "key": "comments-and-replies.05",
+      "source": "4. The comments page and the preview panel show **Edit** and **Delete** only on your own comments. Workspace owners and admins can also delete another person's comment through a direct `DELETE /api/comments/{id}` API request, but neither screen offers a control for it. Other members cannot edit or delete someone else's text.",
+      "context": "Numbered step of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: 4. Workspace owners and admins can also delete another person's comment when moderation is needed. Other members cannot edit someone else's text and cannot delete it unless their workspace role has that administrative authority.",
+      "max": 555
+    },
+    {
+      "key": "comments-and-replies.06",
+      "source": "  <figcaption>On the comments page, every visible comment can be replied to. Edit and Delete appear only on your own messages. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Open full-size screenshot</a>.</figcaption>",
+      "context": "Screenshot caption, keep the html and url exact of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was:   <figcaption>Every visible comment can be replied to. Edit and Delete appear on your own messages; owners and admins can delete other comments through the API's moderation rule. <a href=\"/screenshots/file-comment-author-controls-2026-10-12",
+      "max": 405
+    },
+    {
+      "key": "comments-and-replies.07",
+      "source": "Reading and posting comments follow the underlying file or folder's workspace access. A member must still belong to the workspace, have access to Files, remain within any folder confinement and pass the item's hidden and parent-folder lock checks.",
+      "context": "Body paragraph of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: Comments follow the underlying file or folder's workspace access. A member must still belong to the workspace, have access to Files, remain within any folder confinement and pass the item's hidden and parent-folder lock checks.",
+      "max": 420
+    },
+    {
+      "key": "comments-and-replies.08",
+      "source": "Changing a comment you already wrote uses its own rule: you must be its author and still a member of the workspace. A member who was later confined or locked out can still correct or delete their own words, but adding a new mention repeats the full access checks. An owner or admin deleting another person's comment needs only that workspace role.",
+      "context": "Body paragraph of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: Comments follow the underlying file or folder's workspace access. A member must still belong to the workspace, have access to Files, remain within any folder confinement and pass the item's hidden and parent-folder lock checks.",
+      "max": 590
+    },
+    {
+      "key": "comments-and-replies.09",
+      "source": "The new message appears in the selected file's conversation. Replies identify their parent, edits carry an **edited** label, and **Edit** and **Delete** appear only on your own messages. Other permitted members see the same thread after it refreshes.",
+      "context": "Body paragraph of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: The new message appears in the selected file's conversation. Replies identify their parent, edits carry an **edited** label, and only supported author or moderator controls are available. Other permitted members see the same thread after it",
+      "max": 425
+    },
+    {
+      "key": "comments-and-replies.10",
+      "source": "**Edit or Delete is absent.** Both controls appear only on your own comments. Deleting another person's message requires owner or admin authority and a direct API request.",
+      "context": "Body paragraph of the guide (comments-and-replies). Keep Markdown markers. It replaces the passage whose English was: **Edit or Delete is absent.** You can edit only your own comment. You can delete your own comment; deleting another person's message requires owner or admin authority.",
+      "max": 291
+    },
+    {
+      "key": "desktop-one-off-upload.summary",
+      "source": "Choose a workspace folder on the desktop Upload page, drop or browse for files or folders, and verify completion without creating an ongoing local-folder relationship.",
+      "context": "Search and page summary of the guide. Help article: uploading files or folders once from the desktop app Upload page, without creating a sync pair.",
+      "max": 268
+    },
+    {
+      "key": "desktop-one-off-upload.verification",
+      "source": "Verified the current native macOS desktop Upload page against an isolated local API/D1/R2 environment on 2026-10-12. A 31-byte text sample uploaded to the selected workspace root and reached the Complete queue state. Destination selection, retry, pause, cancel, multipart threshold and workspace-switch cancellation were source reviewed; folder upload was source reviewed on 2026-11-10 against apps/desktop/src/renderer/pages/UploadPage.tsx and apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux and production were not exercised. The screenshots date from 2026-10-12 and predate the current drop-zone label and its Select files and Select folder buttons.",
+      "context": "Reviewer verification note in the guide frontmatter. Keep file paths exact. Help article: uploading files or folders once from the desktop app Upload page, without creating a sync pair.",
+      "max": 1069
+    },
+    {
+      "key": "desktop-one-off-upload.01",
+      "source": "Open **Upload** in the desktop sidebar when you want to send files or folders once without pairing a local folder. Choose the destination before adding them, then wait for every queue row to reach **Complete** and verify the cloud copy in Files.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: Open **Upload** in the desktop sidebar when you want to send selected files once without pairing a local folder. Choose the destination before adding files, then wait for every queue row to reach **Complete** and verify the cloud copy in Fi",
+      "max": 417
+    },
+    {
+      "key": "desktop-one-off-upload.02",
+      "source": "A one-off upload sends the selected files or folders to the chosen workspace folder. Later edits to the local originals are not watched or uploaded automatically.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: A one-off upload sends the selected file to the chosen workspace folder. Later edits to the local original are not watched or uploaded automatically.",
+      "max": 276
+    },
+    {
+      "key": "desktop-one-off-upload.03",
+      "source": "  <figcaption>Choose the destination in <strong>Upload options</strong> first. This example uses <strong>Root (top level)</strong>; you can drag and drop or use the file and folder pickers. Current versions of the app show a <strong>Select files</strong> and a <strong>Select folder</strong> button in the drop zone. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Open full-size screenshot</a>.</figcaption>",
+      "context": "Screenshot caption, keep the html and url exact of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was:   <figcaption>Choose the destination in <strong>Upload options</strong> first. This example uses <strong>Root (top level)</strong>; the drop zone accepts drag-and-drop or a file picker. <a href=\"/screenshots/desktop-one-off-upload-empty-202",
+      "max": 728
+    },
+    {
+      "key": "desktop-one-off-upload.04",
+      "source": "1. Drag files or folders from your file manager onto **Drop files or folders here to upload**, or use **Select files** or **Select folder** to browse your computer.",
+      "context": "Numbered step of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: 1. Drag files from your file manager onto **Drop files here to upload**, or select the drop zone and browse your computer.",
+      "max": 279
+    },
+    {
+      "key": "desktop-one-off-upload.05",
+      "source": "When you add a folder, the app first recreates it and its subfolders under the chosen destination, reusing a folder that already has the same name, then queues each file into its matching folder. You can add up to 2,000 files at one time; the app tells you how many it left out.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: The destination is captured when a file enters the queue. Changing the folder selector afterward does not retarget items already queued. Choose the new destination before adding the next files.",
+      "max": 473
+    },
+    {
+      "key": "desktop-one-off-upload.06",
+      "source": "The destination is captured when a file enters the queue. Changing the folder selector afterward does not retarget items already queued. Choose the new destination before adding the next files.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: The destination is captured when a file enters the queue. Changing the folder selector afterward does not retarget items already queued. Choose the new destination before adding the next files.",
+      "max": 329
+    },
+    {
+      "key": "desktop-one-off-upload.07",
+      "source": "Every intended row reaches **Complete**, and the files appear in the chosen workspace folder, inside any folders you added. No sync pair is created, and later changes to the local originals do not update the uploaded cloud copies automatically.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: Every intended row reaches **Complete**, and the file appears in the chosen workspace folder. No sync pair is created, and later changes to the local original do not update the uploaded cloud copy automatically.",
+      "max": 415
+    },
+    {
+      "key": "desktop-one-off-upload.08",
+      "source": "- The page copies files and their folder structure once. It does not create an ongoing relationship or mirror later changes to a folder tree.",
+      "context": "Bullet of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: - The page uploads files, rather than creating an ongoing relationship or mirroring a folder tree.",
+      "max": 240
+    },
+    {
+      "key": "desktop-one-off-upload.09",
+      "source": "**An item failed.** Read its error, check the connection, storage and permission, then use Retry. For repeated failure, test a small harmless file in the workspace root.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: **An item failed.** Read its error, check the connection, storage and permission, then use Retry. For repeated failure, test a small harmless file in the workspace root.",
+      "max": 288
+    },
+    {
+      "key": "desktop-one-off-upload.10",
+      "source": "**Some folders could not be created.** Files that had no folder to go in are skipped, and the app says how many. Check your permission and the folder names, then add the folder again.",
+      "context": "Body paragraph of the guide (desktop-one-off-upload). Keep Markdown markers. It replaces the passage whose English was: **An item failed.** Read its error, check the connection, storage and permission, then use Retry. For repeated failure, test a small harmless file in the workspace root.",
+      "max": 312
+    }
+  ]
+}

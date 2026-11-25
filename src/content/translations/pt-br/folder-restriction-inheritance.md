@@ -2,7 +2,7 @@
 {
   "articleId": "hc-folder-restriction-inheritance",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Entender restrições herdadas de pastas",
   "summary": "Siga as regras de senha, só visualização, ocultação e alcance de pastas dos ancestrais aos descendentes para explicar o acesso efetivo sem enfraquecê-lo.",
   "category": "files",
@@ -31,12 +31,12 @@ O rótulo do próprio descendente só mostra parte do acesso efetivo. O dosya av
 ## Passos
 
 1. Registre o membro afetado, o espaço de trabalho e o caminho completo da pasta. Teste com a conta dele: tokens de desbloqueio e regras de ocultação por usuário são específicos de cada identidade.
-2. Confira a pasta raiz atribuída ao membro. Um membro restrito a uma pasta só pode usar essa pasta de acesso restrito e os descendentes. A senha não autoriza caminhos acima ou ao lado dessa subárvore.
+2. Confira a pasta raiz atribuída ao membro. Um membro restrito a uma pasta só pode usar essa pasta de acesso restrito e seus descendentes. A senha não autoriza caminhos acima ou ao lado dessa subárvore.
 3. Inspecione cada pasta da raiz do espaço de trabalho até o descendente. O diálogo de bloqueio mostra **Desbloqueado**, **Só leitura** e **Senha** para cada pasta selecionada.
 4. Para um ancestral em **Senha**, abra-o e digite a senha da pasta. O valor correto dá acesso àquele membro por uma hora. O token de um colega não vale, e um compartilhamento público nunca usa o token do membro.
-5. Em **Só leitura**, confirme se pode navegar e visualizar o descendente, mas não baixar o anexo. Clientes de sincronização deixam de fora as subárvores só para visualização e com senha, embora a prévia web permita de propósito conteúdo só para visualização.
-6. Inspecione o estado oculto com uma conta que tenha **Hide files**. A opção **Visível** do próprio item não anula uma pasta superior oculta. Regras para todos, usuários e funções selecionados valem por toda a sequência de descendentes.
-7. Teste de novo a ação real: listar, visualizar, baixar, enviar, mover, excluir, compartilhar ou sincronizar. Essas áreas usam verificações diferentes de propósito. Uma prévia bem-sucedida não prova que o download ou a alteração deva funcionar.
+5. Em **Só leitura**, confirme se pode navegar e visualizar o descendente, mas não baixar o anexo. Clientes de sincronização deixam de fora as subárvores só para visualização e com senha, embora a prévia web permita intencionalmente visualizar esse conteúdo.
+6. Inspecione o estado oculto com uma conta que tenha **Ocultar arquivos e pastas**. A opção **Visível** do próprio item não anula uma pasta superior oculta. Regras para todos, usuários e funções selecionados valem por toda a sequência de descendentes.
+7. Teste de novo a ação real: listar, visualizar, baixar, enviar, mover, excluir, compartilhar ou sincronizar. Essas áreas usam verificações diferentes de propósito. Uma prévia bem-sucedida não prova que o download ou a alteração devam funcionar.
 
 <figure class="help-screenshot"><a href="/screenshots/file-lock-modes-2026-10-12.webp"><img src="/screenshots/file-lock-modes-2026-10-12.webp" alt="Opções de bloqueio do dosya para conferir se a pasta superior está Unlocked, View only ou protegida por Password." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>O modo da pasta superior pode ser mais restrito que o da própria linha descendente. Use a hierarquia do caminho para localizar o limite que controla o acesso. <a href="/screenshots/file-lock-modes-2026-10-12.webp">Abrir captura de tela em tamanho real</a>.</figcaption></figure>
 
@@ -44,7 +44,7 @@ Um ancestral com senha impede novos arquivos e subpastas na subárvore até aque
 
 A herança de só visualização é mais limitada. Bloqueia o download dos bytes, mas mantém navegação e prévias compatíveis. Não usa um endpoint de senha. Mudar um descendente para **Desbloqueado** não restaura downloads enquanto um ancestral estiver em **Só leitura**.
 
-Regras de ocultação são filtros de visibilidade, não desafios de senha. Membros sem **Hide files** recebem respostas de item não encontrado quando a regra por usuário, função ou para todos se aplica ao item ou a um ancestral. Quem tem **Hide files** pode ver e configurar conteúdo oculto. Use uma conta de teste sem esse privilégio para conferir a experiência do público. Cada configuração por usuários ou funções aceita até 200 alvos armazenados.
+Regras de ocultação são filtros de visibilidade, não solicitações de senha. Membros sem **Ocultar arquivos e pastas** recebem respostas de item não encontrado quando a regra por usuário, função ou para todos se aplica ao item ou a um ancestral. Quem tem **Ocultar arquivos e pastas** pode ver e configurar conteúdo oculto. Use uma conta de teste sem esse privilégio para conferir a experiência do público. Cada configuração por usuário ou função aceita até 200 alvos armazenados.
 
 Remover ou mudar um bloqueio invalida os caches de estados de sincronização para a próxima reavaliação da subárvore pelos clientes. O cliente ainda pode precisar do ciclo normal de atualização. Remover uma regra de ocultação invalida o estado de visibilidade do espaço de trabalho, mas uma regra ancestral restante continua ocultando o descendente.
 

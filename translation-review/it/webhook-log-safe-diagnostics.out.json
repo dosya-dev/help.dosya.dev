@@ -1,0 +1,35 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Registrare la diagnostica webhook senza segreti",
+    "summary": "Registra evento, invio, tipo, tempi e stato del webhook escludendo materiale di firma, dati privati del payload e segreti del ricevitore.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}. Il comportamento in produzione per “Registrare la diagnostica webhook senza segreti” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "registrare diagnostica webhook sicura",
+    "keyword1": "affidabilità del ricevitore webhook",
+    "keyword2": "guida dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la scelta di identificativi webhook sicuri, l’oscuramento di payload e firma, una risposta senza dati sensibili e la ricerca dell’invio in dosya.",
+    "alt8": "Riferimento per registrare la diagnostica webhook senza segreti: pagina panoramica REST API di dosya con link Get API Key e View SDKs.",
+    "body0": "La diagnostica webhook deve spiegare un tentativo senza copiarne credenziali o dati privati. Questo conta soprattutto per {keep00006}, il cui payload attuale contiene il token di condivisione valido.",
+    "body2": "{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Quattro pannelli mostrano la scelta di identificativi webhook sicuri, l’oscuramento di payload e firma, una risposta senza dati sensibili e la ricerca dell’invio in dosya. {keep00023}Apri lo screenshot a dimensione intera{keep00024}.{keep00025}{keep00026}",
+    "body4": "## Passaggi",
+    "body6": "1. Dopo aver verificato la firma, crea un record di log strutturato con {keep00007}, {keep00008}, {keep00009}, ora del ricevitore, esito della verifica e ID interno di correlazione o coda.\n2. Escludi la chiave segreta di firma dell’endpoint, {keep00010} originale, materiale di autorizzazione e corpo completo della richiesta. I dati di caricamento ed eliminazione contengono ID e nomi di file; quelli di accesso alla condivisione includono {keep00011} e un {keep00012} utilizzabile da chi lo possiede.\n3. Se un operatore ha bisogno del contesto del payload, consenti esplicitamente i campi non segreti per tipo di evento e oscura i valori prima di registrarli. Non affidarti a un serializzatore JSON generico che potrebbe inserire automaticamente nei log campi futuri.\n4. Dopo la ricezione persistente, restituisci una conferma 2xx vuota o priva di dati sensibili. dosya conserva i primi 500 caratteri della risposta del ricevitore: il corpo può esporre dati in {keep00038} anche se i log dell’applicazione sono puliti.\n5. In caso di errore, registra la classe dell’eccezione locale e l’ID di tracciamento interno invece del payload. dosya registra separatamente lo stato HTTP, un estratto limitato della risposta o l’errore di trasporto se non arriva risposta.\n6. Apri {keep00039} e correla un test controllato per tipo di evento, ora di creazione, stato, tentativi e prossimo tentativo. Verifica che né il log del ricevitore né l’anteprima della risposta in dosya rivelino segreti.",
+    "body8": "Ogni richiesta in uscita contiene anche {keep00013} e {keep00014}. Sono informazioni utili sul trasporto, ma non autenticano un invio.",
+    "body10": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Riferimento per registrare la diagnostica webhook senza segreti: pagina panoramica REST API di dosya con link Get API Key e View SDKs. {keep00032}Apri lo screenshot a dimensione intera{keep00033}.{keep00034}{keep00035}",
+    "body12": "## Risultato previsto",
+    "body14": "Gli operatori possono seguire un webhook da dosya al ricevitore usando gli identificativi di evento, invio e attività interna. I log e gli estratti delle risposte salvati omettono segreti di firma, token di condivisione, payload di file e altri contenuti riservati.",
+    "body16": "**Compare testo privato in Risposta.** Rimuovilo dal corpo della risposta del ricevitore, distribuisci la modifica ed evita di copiare l’estratto esistente in richieste di assistenza o chat.",
+    "body18": "**Un errore non ha stato HTTP.** Considera l’errore salvato come un problema DNS, TLS, di rete o di timeout e correlalo all’ID di tracciamento della piattaforma del ricevitore.",
+    "body20": "## Guide correlate",
+    "body22": "- [Verificare le firme webhook]({keep00036})\n- [Controllare gli invii]({keep00037})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Codice sorgente rende source."
+    },
+    "body6": {
+      "term": "Endpoint è un termine tecnico."
+    }
+  }
+}

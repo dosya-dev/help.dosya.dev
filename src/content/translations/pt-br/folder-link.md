@@ -2,7 +2,7 @@
 {
   "articleId": "hc-folder-link",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Compartilhe uma pasta na nuvem com um link",
   "summary": "Crie e teste uma URL de pasta na nuvem, com subpastas dinâmicas, exclusões de itens ocultos ou bloqueados, acesso só para visualizar e limites de ZIP.",
   "category": "sharing",
@@ -54,7 +54,7 @@ Um link de pasta dá aos destinatários um endereço para acessar arquivos e sub
    - Em **Por link**, selecione **Gerar link**, aguarde **Link criado**, salve o endereço pelo ícone de cópia e selecione **Fechar**.
    - Em **Por e-mail**, adicione até 50 endereços, decida se **Só essas pessoas podem abrir.** fica marcado e selecione **Enviar**. Leia a contagem de enviados e a lista de endereços com falha no aviso de sucesso. O diálogo se redefine e fecha sem mostrar a URL gerada.
 7. Abra **Compartilhado → Meus** e selecione a linha salva da pasta. Use as configurações e a URL registradas na conferência pelo proprietário. Os convites já foram enviados aos destinatários por e-mail.
-8. Abra o endereço em uma janela privativa, percorra cada subpasta desejada, confirme a ausência dos ramos protegidos e conclua a senha ou o código por e-mail, se configurado.
+8. Abra o endereço em uma janela privativa, percorra cada subpasta desejada, confirme a ausência dos ramos protegidos e conclua a verificação por senha ou por código de e-mail, se configurada.
 9. Se downloads forem permitidos, baixe um arquivo representativo. Use **Download all** só se puder consumir uma vaga configurada e o tamanho compactado for aceitável. Se houver só uma vaga, não abra uma pré-visualização nem um ZIP no teste do proprietário. Aumente o limite para testar ou deixe a única sessão de leitura de bytes para o destinatário.
 10. Em **Por link**, entregue o endereço verificado manualmente e envie a senha à parte, se possível. Em **Por e-mail**, corrija endereços com falha e repita, em vez de esperar o resultado de copiar e fechar.
 
@@ -75,12 +75,12 @@ A página pública lista descendentes permitidos sem adicionar o visitante como 
 
 Estes itens normalmente não são entregues:
 
-- Pastas e arquivos ocultos, além do ramo sob uma pasta oculta excluída.
-- Itens com **Full lock**, incluindo descendentes protegidos por um ancestral com bloqueio completo.
+- Pastas e arquivos ocultos, além de todo o ramo sob uma pasta oculta que tenha sido excluída do compartilhamento.
+- Itens com **bloqueio completo**, incluindo descendentes protegidos por um ancestral com bloqueio completo.
 - Itens excluídos da árvore ativa do espaço de trabalho.
 - Downloads normais de descendentes com **Só leitura**. Os arquivos podem continuar disponíveis para pré-visualização, mas ficam fora do ZIP.
 
-Se a própria raiz ficar oculta para o criador do link ou receber **Full lock** após a criação, toda a URL fica indisponível. Remover esse estado pode restaurar um link não revogado nem expirado. O desbloqueio pessoal de um membro, válido por uma hora, não restaura o acesso público, pois autorizações pessoais não acompanham a URL.
+Se a própria raiz ficar oculta para o criador do link ou receber **bloqueio completo** após a criação, toda a URL fica indisponível. Remover esse estado pode restaurar um link não revogado nem expirado. O desbloqueio pessoal de um membro, válido por uma hora, não restaura o acesso público, pois autorizações pessoais não acompanham a URL.
 
 ## Limites de ZIP de pastas
 
@@ -123,7 +123,7 @@ Mover a pasta compartilhada para fora do alvo que o link consegue resolver ou ex
 
 **O ZIP falha, mas arquivos individuais abrem.** Compare o erro exato com os limites acima: 10.000 entradas, 5 GiB, tentativas por hora, contagem de downloads ou cota de transferência Free. Não insista em uma recusa por tamanho. Divida a entrega.
 
-**Um arquivo novo apareceu sem ser esperado.** Links de pasta consultam o conteúdo dinamicamente. Mova o material alheio para fora da raiz ou revogue a URL e crie uma pasta exclusiva para a entrega.
+**Um arquivo novo apareceu sem ser esperado.** Links de pasta consultam o conteúdo dinamicamente. Mova o material que não faz parte da entrega para fora da raiz ou revogue a URL e crie uma pasta exclusiva para a entrega.
 
 ## Perguntas frequentes
 

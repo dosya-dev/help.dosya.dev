@@ -2,19 +2,20 @@
 {
   "articleId": "hc-rclone-copy",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "WebDAV üzerinden rclone ile dosya kopyalayın",
-  "summary": "Çalışma alanı API anahtarıyla rclone WebDAV kurun, örnek kopyalamayı önizleyip yüklemeleri doğrulayın. Kök yollarını ve değiştirme sınırlarını öğrenin.",
+  "summary": "Çalışma alanı API anahtarıyla rclone WebDAV kurun, örnek kopyayı önizleyip yüklemeyi doğrulayın ve kök yol ile değiştirme sınırlarını öğrenin.",
   "category": "integrations",
   "articleSlug": "rclone",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 kaynak incelemesi: src/pages/developer/rclone.astro; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/lib/webdav/auth.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/views.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/mkcol.ts; apps/api/src/lib/webdav/xml.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/internal/files/trim-versions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/plans.ts. Resmî dış kaynaklar: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/docs/. 2026-10-11 doğrulaması korundu: resmî rclone 1.75.2 macOS ARM64 sağlama toplamı ve yerel kurulum, HTTPS ile yalıtılmış güncel kaynak test ortamı, altı kök koleksiyon, gerçek 56 baytlık yükleme ve yalnızca buluttaki dosyanın korunması, kaynak baytlarıyla eşleşen ayrı indirme, önizlemede sıfır çıkış/değişiklik yok. Görseller bu örneği korur. Kaynaktan incelenen sınır/değiştirme kuralları eklendi. Sync silmesi ve üretim doğrulanmadı. İnceleme düzeltmesi: GET başına kullanım yuvası edinimi apps/api/src/lib/webdav/methods/get.ts içinde, paralel dosyalar ve dosya başına aralık akışları https://rclone.org/docs/#multi-thread-streams-int ve #multi-thread-cutoff-sizesuffix ile kontrol edildi. Seri indirme komutunun bayrak ayrıştırması ve içeriği üretim bağlantısında değil, geçici yerel test ortamında doğrulandı.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 4. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key",
     "hc-upload-files",
-    "hc-desktop-sync-folder"
+    "hc-desktop-sync-folder",
+    "hc-remote-import"
   ],
   "keywords": [
     "rclone WebDAV kurulumu",
@@ -25,10 +26,12 @@
     "önizleme",
     "bulut depolamaya yükleme"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "75a2be2ac5ecb64612cc96a46c5f8eeaea7e349693d7625a7ebf6f08724ee9fa"
+  "sourceRevision": 4,
+  "sourceHash": "188ab6fdc47edb487adddce0572cfe1c636427289fa81d62eec91e319a12988e"
 }
 ---
+Bu rehber rclone uygulamasını bilgisayarınızda çalıştırır. Kopyalama sırasında bilgisayarınız açık ve kullanılabilir kalmalıdır. Başka bir buluttan dosya.dev sunucularında kopyalamak için [Başka bir buluttan içe aktar](/integrations/remote-import) kullanın.
+
 **WebDAV**, alanınızdan kopyalanan HTTPS adresi, hesap e-postanız ve API anahtarıyla rclone bağlantısı oluşturun. Normal alan bağlantısında ilk örneği **All** veya alt klasörüne gönderin. `--dry-run` ile önizleyin, `copy` çalıştırın. Sonra hedefi ve ayrı indirilen kopyayı kontrol edin.
 
 ## Başlamadan önce

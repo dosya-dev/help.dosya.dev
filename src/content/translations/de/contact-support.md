@@ -2,19 +2,20 @@
 {
   "articleId": "hc-contact-support",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Den Support mit hilfreichen Angaben kontaktieren",
   "summary": "Erstellen Sie ein vertrauliches Support-Ticket mit nachvollziehbaren Schritten, unbedenklichen Diagnosedaten und geschwärzten Screenshots, damit das Team ohne geheime Zugangsdaten nachforschen kann.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Die aktuelle englische Seite Get help am 2026-10-12 lokal mit isoliertem Beispielkonto und Workspace geprüft. Die Aufnahme bestätigt New ticket, technische Kategorie, Betreff- und Beschreibungsfelder, Bildanhang und die Ticket-Tabs Open und Closed. Aktueller Web- und API-Quelltext bestätigt Längenprüfung für Betreff und Nachricht, bis zu drei PNG-, JPEG-, WebP- oder GIF-Bilder je Nachricht mit jeweils bis zu 5 MiB (5.242.880 Bytes) und die separate Diagnose über Report a bug. Bewusst kein Ticket abgesendet und keinen Support-Datensatz in der Produktivumgebung erstellt. Bild und wiederholte Texte anhand der bestehenden Aufgabenanweisungen und des Screenshot-Motivs geprüft; Migration: apps/help/scripts/rewrite-task-copy.mjs. Produktverhalten und Bilddateien unverändert. Die genaue Anhangsgrenze ist MAX_BYTES = 5 * 1024 * 1024 (5.242.880 Bytes); die Fehlermeldung des Formulars lautet „under 5 MB“.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 4, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein zusätzlicher Test mit einem echten Konto oder Dienst.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
     "hc-navigate-web-app",
-    "hc-two-factor"
+    "hc-two-factor",
+    "hc-live-chat-support"
   ],
   "keywords": [
     "Support kontaktieren",
@@ -25,13 +26,15 @@
     "technische Störung",
     "unbedenkliche Support-Angaben"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "e45b8cd978121b701aaadc84f0af2775828f54c1d7094eb8fb3a7ff20c9e6fb2"
+  "sourceRevision": 4,
+  "sourceHash": "d06abc1c60a6657b0874431524801ac87201a75b9f452785170326e7979fb234"
 }
 ---
 Nutzen Sie nach der Anmeldung **Hilfe erhalten** in Dosya für vertrauliche Konto-, Abrechnungs- oder technische Fragen. Ein hilfreiches Ticket nennt Aufgabe, erwartetes Ergebnis, tatsächliches Verhalten und Zeitpunkt. Beschreiben Sie die Umstände so, dass sich der Fehler nachstellen lässt. Lassen Sie Passwörter, Bestätigungscodes, Zugriffsschlüssel und private Links weg.
 
 Prüfen Sie zuerst [status.dosya.dev](https://status.dosya.dev/), wenn mehrere Seiten gleichzeitig ausfallen. Ein bekannter Vorfall kann das Verhalten bereits erklären und Ihnen die Wiederholung einer riskanten Aktion ersparen.
+
+Für bezahlte Konten mit freigeschaltetem Chat ist [Live-Chat](/troubleshooting/live-chat-support) auch in Web-, Desktop- und Mobil-App verfügbar. Nutzen Sie ein Ticket, wenn Chat nicht verfügbar ist oder das Anliegen eine längere Untersuchung braucht.
 
 ## Bevor Sie beginnen
 
@@ -61,7 +64,7 @@ Prüfen Sie zuerst [status.dosya.dev](https://status.dosya.dev/), wenn mehrere S
 Kopieren Sie die passenden Überschriften und ersetzen Sie die Beispiele:
 
 ```text
-Task: Upload a 2 GB sample file to Onboarding samples.
+Task: Upload a 2 GB sample file to Onboarding samples.
 Steps: Open Uploads, choose the file, disconnect Wi-Fi, then reconnect.
 Expected: The upload resumes.
 Actual: The item remains paused.

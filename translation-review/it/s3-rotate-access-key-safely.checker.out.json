@@ -1,0 +1,51 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Ruotare una chiave di accesso S3 senza interruzioni",
+    "summary": "Crea e abilita una chiave API distinta con accesso S3, salva il segreto mostrato una sola volta, migra e verifica ogni client, poi revoca in sicurezza la vecchia chiave.",
+    "verification": "Revisione locale di “Ruotare una chiave di accesso S3 senza interruzioni” rispetto all’implementazione rilasciata il 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`, `⟦KEEPTOKEND⟧`. L’interfaccia di produzione è instradata da `⟦KEEPTOKENE⟧` e dai relativi gestori API; non sono descritti comportamenti non rilasciati. Correzione circoscritta alla cache di revoca verificata sul codice il 2026-10-22 rispetto a ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧ e ai test mirati delle chiavi API e della cache. La data lastReviewed dell’intero articolo è invariata; non sono state usate credenziali di produzione.",
+    "keyword0": "ruotare chiave accesso s3 in sicurezza",
+    "keyword1": "dettagli affidabilità connessione compatibile S3",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Mappa S3 in quattro passaggi: duplica le restrizioni della vecchia chiave API, mantenendo ambito dello spazio di lavoro o della cartella e limiti. Abilita S3 sulla sostituta, genera le credenziali e salva ID di accesso e segreto mostrato una sola volta. Migra tutti i client S3 e verifica una richiesta consentita. Revoca la vecchia chiave dopo la migrazione e accerta che il suo ID di accesso sia rifiutato.",
+    "alt8": "Riferimento per ruotare una chiave di accesso S3 senza interruzioni: pagina panoramica dell’accesso compatibile con S3 di dosya.",
+    "body0": "Una credenziale S3 appartiene a una sola chiave API dosya e non può essere rigenerata direttamente. La rotazione sicura crea un’altra chiave API, abilita una nuova coppia S3, la verifica, migra i client e solo allora revoca la vecchia riga.",
+    "body2": "⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧La mappa mostra come ruotare una chiave di accesso S3 senza interruzioni: duplica le restrizioni della vecchia chiave API mantenendo ambito dello spazio di lavoro o della cartella e limiti; abilita S3 sulla sostituta, genera le credenziali e salva ID di accesso e segreto mostrato una sola volta; migra tutti i client S3 e verifica una richiesta consentita; infine revoca la vecchia chiave dopo la migrazione e accerta che il suo ID di accesso sia rifiutato. ⟦KEEPTOKENQ⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENR⟧.⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "Elenca ogni uso del vecchio ID della chiave di accesso. Annota i permessi della chiave principale, l’accesso S3, lo spazio di lavoro o la cartella di ancoraggio, gli intervalli IP, gli orari attivi, la scadenza e i limiti d’uso. ⟦KEEPTOKENAF⟧ copia le restrizioni visibili, ma i limiti d’uso partono vuoti e la scadenza torna a ⟦KEEPTOKENAG⟧.",
+    "body8": "Il nuovo segreto S3 di 40 caratteri viene mostrato una sola volta. Salvalo nel gestore dei segreti del client, non in una riga di comando, uno screenshot o un ticket.",
+    "body10": "## Passaggi",
+    "body12": "1. Apri **Profilo → Chiavi API**, espandi la vecchia chiave e scegli ⟦KEEPTOKENAH⟧.\n2. Dai alla nuova chiave un nome specifico per la rotazione, ripristina eventuali limiti d’uso e scadenza necessari, mantieni abilitato ⟦KEEPTOKENAI⟧ e scegli ⟦KEEPTOKENAJ⟧.\n3. Espandi la nuova riga, scegli ⟦KEEPTOKENAK⟧ e salva i nuovi ⟦KEEPTOKENAL⟧, ⟦KEEPTOKENAM⟧, endpoint e regione da ⟦KEEPTOKENAN⟧.\n4. Configura un client di prova con la nuova coppia e verifica un’operazione consentita dai suoi permessi nello spazio di lavoro o prefisso previsto.\n5. Sostituisci la vecchia coppia in tutti i client di produzione, riavvia o ricarica ogni client secondo necessità e verifica che le richieste riuscite usino la nuova chiave.\n6. Nella riga della vecchia chiave API scegli ⟦KEEPTOKENAO⟧ e conferma la finestra che segnala l’irreversibilità; poi verifica con richieste innocue che il vecchio ID S3 sia rifiutato con **InvalidAccessKeyId**, tenendo conto della durata della cache descritta sotto.",
+    "body14": "⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧Riferimento per ruotare una chiave di accesso S3 senza interruzioni: pagina panoramica dell’accesso compatibile con S3 di dosya. ⟦KEEPTOKENZ⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAA⟧.⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧",
+    "body16": "## Risultato previsto",
+    "body18": "Le nuove richieste si autenticano con la coppia sostitutiva. L’eliminazione della vecchia chiave API avvia l’invalidazione sia della normale cache delle chiavi API sia della cache delle credenziali S3 associate, ma un altro ambiente isolato del worker o una cache periferica può conservare brevemente l’autorizzazione dopo la conferma nell’interfaccia. Il TTL della cache delle chiavi API è di cinque minuti. Continua a usare la sostituta verificata e invia richieste innocue con la vecchia coppia finché non viene rifiutata. Non c’è interruzione se mantieni la sovrapposizione fino al termine delle verifiche.",
+    "body20": "Se non riesci ad abilitare una nuova coppia S3, verifica che la sostituta includa S3, non sia scaduta e sia vincolata a uno spazio di lavoro in cui il ruolo dell’utente consente S3. **S3 credentials already exist for this API key. Delete and recreate to regenerate.** conferma che la rotazione diretta del segreto non è supportata.",
+    "body22": "## Guide correlate",
+    "body24": "- [Connettersi con strumenti compatibili con S3](⟦KEEPTOKENAD⟧)\n- [Risolvere i problemi di accesso S3](⟦KEEPTOKENAE⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Codice rende source, non origine."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "alt7": {
+      "term": "Mappa rende workflow e sostituta indica la nuova chiave."
+    },
+    "body2": {
+      "term": "Sostituta indica la nuova chiave."
+    },
+    "body6": {
+      "term": "Permessi rende scope della chiave."
+    },
+    "body12": {
+      "term": "Permessi rende scope, endpoint è tecnico e scegli rende select, non il tasto del telecomando."
+    },
+    "body18": {
+      "term": "Cache periferica rende edge cache."
+    }
+  }
+}

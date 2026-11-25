@@ -1,0 +1,56 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Crea una sessione di caricamento API REST",
+    "summary": "Avvia un caricamento tramite API REST con destinazione, dimensione, ambito e impostazioni multipart corretti, poi controlla la sessione restituita prima di inviare i byte.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Stato produzione: le nuove istruzioni per la sessione attendono ancora la verifica sul servizio attivo.",
+    "keyword0": "API crea sessione caricamento",
+    "keyword1": "sessioni di caricamento API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la scelta di spazio di lavoro e cartella, l'invio dei campi di inizializzazione, il controllo della sessione 201 e la scelta tra PUT singola e multipart da 10 MiB.",
+    "alt8": "Riferimento per “Crea una sessione di caricamento API REST”: pagina REST API dosya con link Get API Key e View SDKs.",
+    "body0": "Crea una sessione di caricamento solo dopo aver individuato destinazione e limiti della credenziale. La base REST è {keep00005} e le richieste si autenticano con {keep00006}.",
+    "body2": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}Quattro pannelli mostrano la scelta di spazio di lavoro e cartella, l'invio dei campi di inizializzazione, il controllo della sessione 201 e la scelta tra PUT singola e multipart da 10 MiB. {keep00054}Apri lo screenshot a dimensione intera{keep00055}.{keep00056}{keep00057}",
+    "body4": "## Requisiti",
+    "body6": "Usa una chiave {keep00069} o {keep00070} abilitata per {keep00071}. Una chiave vincolata a uno spazio di lavoro è compatibile con REST, una vincolata a una cartella no. Le chiavi vincolate a cartelle sono rifiutate prima della route di caricamento.",
+    "body8": "Un normale caricamento REST richiede sia {keep00007} sia {keep00008} nel ruolo dello spazio di lavoro corrente. Solo il gateway SFTP aggira il controllo sulla pagina di caricamento perché la superficie è regolata dal permesso separato {keep00009}. dosya può rispondere con {keep00010} o {keep00011} se uno dei due controlli del ruolo REST non passa.",
+    "body10": "## Passaggi",
+    "body12": "1. Scegli lo spazio di lavoro di destinazione e, se il file va in una cartella, registra il suo identificatore {keep00012}.\n2. Invia {keep00013} con JSON contenente {keep00014}, {keep00015} e il valore in byte {keep00016}; aggiungi {keep00017} solo per una destinazione diversa dalla radice.\n3. Aggiungi {keep00018} se noto. Il valore predefinito è {keep00019}; {keep00020} e {keep00021} servono per la sostituzione intenzionale di una versione, mentre {keep00022} deve essere booleano.\n4. Controlla nella risposta 201 lo stesso spazio di lavoro, il nome file ripulito, dimensione dichiarata, tipo MIME, estensione, regione e un nuovo {keep00023}.\n5. Leggi {keep00024}: {keep00025} indica di inviare una PUT a {keep00026}; un oggetto indica di usare i suoi valori {keep00027}, {keep00028} e {keep00029}.\n6. Conserva i dettagli della sessione con lo stato locale del trasferimento e inizia a inviare byte solo dopo aver verificato che destinazione e modalità restituite corrispondano al caricamento previsto.",
+    "body14": "## Regole e limiti della richiesta",
+    "body16": "Il nome file viene ripulito prima della validazione e può contenere al massimo 255 caratteri. Fornisci un valore numerico accurato per {keep00030}; se lo ometti, viene trattato come zero, mentre un valore negativo viene rifiutato. {keep00031}, se presente, deve essere un intero non negativo. {keep00032} richiede un file più grande di zero byte.",
+    "body18": "I file oltre 50 MiB usano automaticamente multipart. Per un file più piccolo puoi attivarlo con {keep00033}. Le sessioni multipart usano parti da 10 MiB e riportano {keep00034}; le normali sessioni più piccole restituiscono {keep00035}.",
+    "body20": "L'inizializzazione controlla anche quota di spazio di archiviazione, dimensione massima del file della credenziale, regole dello spazio di lavoro su estensione e dimensione, spazio per membro, cartella di destinazione, blocchi e concorrenza. Per questo endpoint non esiste un'intestazione {keep00036} separata.",
+    "body22": "## Risultato previsto",
+    "body24": "L'API restituisce HTTP 201 con {keep00037}, un {keep00038} univoco, {keep00039}, i dettagli normalizzati del file e un oggetto con le istruzioni multipart oppure {keep00040}. La sola creazione della sessione non completa il caricamento del file.",
+    "body26": "## Risoluzione dei problemi",
+    "body28": "{keep00041}, {keep00042} e {keep00043} indicano dati non validi. {keep00044} e {keep00045} indicano errori di configurazione multipart. Un 403 che menziona un vincolo alla cartella indica che devi ricreare la chiave senza questa restrizione, incompatibile con REST.",
+    "body30": "{keep00058}{keep00059}{keep00060}{keep00061}{keep00062}Riferimento per “Crea una sessione di caricamento API REST”: pagina REST API dosya con link Get API Key e View SDKs. {keep00063}Apri lo screenshot a dimensione intera{keep00064}.{keep00065}{keep00066}",
+    "body32": "## Guide correlate",
+    "body34": "- [Carica tramite API]({keep00067})\n- [Guida rapida all'API REST]({keep00068})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "Il contesto è la sessione di caricamento; PUT e multipart indicano il trasferimento."
+    },
+    "body2": {
+      "term": "Il contesto è la sessione di caricamento; PUT e multipart indicano il trasferimento."
+    },
+    "body6": {
+      "term": "Anchor e pin indicano vincoli, non ancoraggio media o PIN."
+    },
+    "body12": {
+      "term": "Match significa corrispondere, non risultato di ricerca."
+    },
+    "body20": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body28": {
+      "term": "Anchor indica il vincolo a una cartella."
+    }
+  }
+}

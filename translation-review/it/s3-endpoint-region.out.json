@@ -1,0 +1,37 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Impostare indirizzo del servizio e regione in un client S3",
+    "summary": "Configura un client S3 con indirizzo del servizio dosya esatto, regione di firma us-east-1, indirizzamento per percorso, contenitore dello spazio di lavoro e credenziali monouso.",
+    "verification": "Verificato localmente per “Set the endpoint and region in an S3 client” rispetto all’implementazione rilasciata il 2026-10-14: `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. L’interfaccia di produzione resta instradata da `{keep00004}` e dai corrispondenti gestori API; non è descritto comportamento non rilasciato.",
+    "keyword0": "s3 indirizzo del servizio regione",
+    "keyword1": "flussi client protocolli",
+    "keyword2": "Guida di dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Schema in quattro passaggi per indirizzo del servizio e regione di un client S3: abilita S3 nelle impostazioni della chiave API, richiedendo la restrizione al gateway S3. Copia ID di accesso e segreto mostrato una sola volta prima di uscire dalla finestra. Configura indirizzo del servizio /s3 e us-east-1 e scegli l’indirizzamento basato sul percorso. Elenca un prefisso di chiave consentito, richiedendo sia l’ambito API sia il ruolo del membro.",
+    "body0": "Crea credenziali S3 da una chiave API dosya esistente, poi configura i valori esatti del gateway mostrati dalla finestra rilasciata. Il segreto S3 non può essere recuperato dopo l’uscita dalla finestra.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Lo schema segue la configurazione di indirizzo del servizio e regione S3: abilita S3 nelle impostazioni della chiave API con la restrizione al gateway; copia ID e segreto monouso prima di uscire dalla finestra; configura indirizzo del servizio /s3, us-east-1 e indirizzamento basato sul percorso; elenca un prefisso consentito rispettando ambito API e ruolo del membro. {keep00016}Apri lo screenshot a dimensioni originali{keep00017}.{keep00018}{keep00019}",
+    "body4": "## Prima di iniziare",
+    "body6": "In **Profilo → Chiavi API**, usa una chiave senza restrizioni sui protocolli o che includa esplicitamente {keep00022}. Una chiave vincolata a uno spazio di lavoro richiede anche l’appartenenza attuale e un ruolo autorizzato a usare S3. Le chiavi scadute non possono essere abilitate.",
+    "body8": "Scegli **Solo lettura**, {keep00023} o {keep00024} in base all’attività e limita lo spazio di lavoro o la cartella quando possibile. Una cartella di ancoraggio diventa la radice S3 visibile a quella credenziale.",
+    "body10": "## Passaggi",
+    "body12": "1. Espandi la riga della chiave API desiderata e scegli {keep00025} nella sezione S3; se non esiste una chiave, creane una e includi {keep00026} nelle restrizioni dei protocolli.\n2. In {keep00027}, copia {keep00028} e {keep00029} in un profilo client protetto prima di uscire dalla finestra.\n3. Imposta {keep00030} su {keep00005} e {keep00031} su {keep00006}, esattamente come mostrato.\n4. Abilita l’indirizzamento basato sul percorso e usa l’ID esatto dello spazio di lavoro come nome del contenitore.\n5. Esegui un elenco non distruttivo del contenitore o del prefisso consentito dall’ambito della chiave e dal ruolo; una chiave di solo caricamento non può elencare i file esistenti.\n6. Verifica che compaia lo spazio di lavoro previsto e che sia restituita una chiave nota e consentita, poi rimuovi le credenziali dalla cronologia del terminale o dai file temporanei.",
+    "body14": "## Risultato previsto",
+    "body16": "Il client raggiunge dosya tramite AWS Signature V4 a {keep00007}. La chiave di accesso resta visibile nella riga della chiave API; riaprendo {keep00032} si vede che il segreto non è recuperabile e che la rotazione richiede una nuova chiave API.",
+    "body18": "Se {keep00033} manca, controlla la restrizione dei protocolli e la scadenza della chiave. Il server rifiuta di creare credenziali S3 per chiavi che escludono S3, chiavi scadute, appartenenze allo spazio di lavoro perse e ruoli senza accesso S3.",
+    "body20": "## Guide correlate",
+    "body22": "- [Collegarsi con WebDAV]({keep00020})\n- [Limitare l’accesso ai protocolli]({keep00021})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Endpoint è nel titolo inglese citato."
+    },
+    "alt7": {
+      "term": "Schema descrive il flusso; select significa scegliere, non il tasto centrale."
+    },
+    "body2": {
+      "term": "Client è implicito nel contesto S3; select significa scegliere."
+    }
+  }
+}

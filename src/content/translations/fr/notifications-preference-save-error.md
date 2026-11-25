@@ -2,9 +2,9 @@
 {
   "articleId": "hc-notifications-preference-save-error",
   "locale": "fr",
-  "revision": 1,
+  "revision": 3,
   "title": "Résoudre un problème d’enregistrement des préférences de notification",
-  "summary": "Après « Couldn't save », réessayez de modifier un seul réglage de notification, vérifiez que la session est active, puis confirmez la valeur en la rechargeant depuis le serveur.",
+  "summary": "Après « Impossible d’enregistrer », réessayez de modifier un seul réglage de notification, vérifiez que la session est active, puis confirmez la valeur en la rechargeant depuis le serveur.",
   "category": "account",
   "articleSlug": "notifications-preference-save-error",
   "status": "published",
@@ -24,9 +24,9 @@
   "sourceHash": "77a62530a5016bb41ca937a9c0a8b3674a6e2ee3c2a77aa54edc65008c557cb3"
 }
 ---
-Une préférence de notification n’est enregistrée qu’après la réussite du PUT authentifié. Le message générique exact sur mobile est **Impossible d’enregistrer. Réessayez.** Sur le web, le titre de l’alerte est **Couldn't save**.
+Une préférence de notification n’est enregistrée qu’après la réussite du PUT authentifié. Le message générique exact sur mobile est **Impossible d’enregistrer. Réessayez.** Sur le web, le titre de l’alerte est **Impossible d’enregistrer**.
 
-<figure class="help-screenshot"><a href="/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp"><img src="/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp" alt="Processus d’erreur : chargement initial, mise à jour partielle authentifiée, rétablissement de l’état précédent, relecture et inscription aux notifications push." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>La valeur confirmée par le serveur est celle qui reste après avoir rouvert la page. <a href="/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp">Ouvrez la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp"><img src="/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp" alt="Processus d’erreur : chargement initial, mise à jour partielle authentifiée, rétablissement de l’état précédent, relecture et inscription aux notifications push." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>La valeur confirmée par le serveur est celle qui reste après avoir rouvert la page. <a href="/screenshots/notifications-preference-save-error-help-workflow-2026-10-14.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Étapes
 
@@ -36,7 +36,7 @@ Une préférence de notification n’est enregistrée qu’après la réussite d
 4. Quittez l’écran et rouvrez-le. GET renvoie l’état effectif du serveur pour les 14 groupes, les consentements imbriqués et les trois canaux.
 5. En cas d’échec de Push, vérifiez séparément l’autorisation du système et la prise en charge sur un appareil physique. L’inscription native peut échouer alors que le canal du compte est déjà enregistré.
 
-<figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Paramètres de notification du profil dosya pour vérifier la préférence confirmée par le serveur après un nouvel essai." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Après avoir résolu le problème d’enregistrement, rouvrez le paramètre du compte connecté. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Ouvrez la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Paramètres de notification du profil dosya pour vérifier la préférence confirmée par le serveur après un nouvel essai." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Après avoir résolu le problème d’enregistrement, rouvrez le paramètre du compte connecté. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 Le point de terminaison ignore les clés inconnues, regroupe les lignes de préférences et de canaux valides et consigne la mise à jour du profil dans le journal d’audit. Sans ligne stockée, les valeurs par défaut documentées s’appliquent. Une valeur rechargée peut donc être une valeur par défaut plutôt qu’une valeur stockée en base, mais régit bien l’envoi.
 

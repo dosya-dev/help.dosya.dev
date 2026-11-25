@@ -2,9 +2,9 @@
 {
   "articleId": "hc-plan-review-pending-downgrade",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Bekleyen plan düşürme işlemini inceleyin",
-  "summary": "Onaylı alt plan değişikliğini, anlık depolama alanı sonucunu ve oranlı ücretlendirmeyi inceleyin. Kota yeni yüklemeleri engellemeden yanlış değişikliği düzeltin.",
+  "summary": "Onaylanan alt plana geçişi, bunun depolama alanına anında etkisini ve orantılı ücretlendirmeyi inceleyin. Kota yeni yüklemeleri engellemeden önce yanlış değişikliği düzeltin.",
   "category": "account",
   "articleSlug": "plan-review-pending-downgrade",
   "status": "published",
@@ -27,17 +27,17 @@
 dosya.dev ertelenmiş plan düşürme kuyruğu sunmaz. **Planı değiştir** ile gönderilen alt plan, mevcut aboneliğin güncellenmesidir. Dönem sonu zamanlaması tam iptale aittir.
 
 
-<figure class="help-screenshot"><a href="/screenshots/plan-review-pending-downgrade-help-workflow-2026-10-14.webp"><img src="/screenshots/plan-review-pending-downgrade-help-workflow-2026-10-14.webp" alt="Uygulanmış Planı değiştir işlemini İptal ediliyor aboneliği ve bitiş tarihiyle karşılaştıran Faturalandırma durumları." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Plan düşürme Plan güncellendi sonucunu verir. Aboneliğin tümünü iptal etmek İptal ediliyor, Bitiş ve Aboneliği sürdür gösterir. <a href="/screenshots/plan-review-pending-downgrade-help-workflow-2026-10-14.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/plan-review-pending-downgrade-help-workflow-2026-10-14.webp"><img src="/screenshots/plan-review-pending-downgrade-help-workflow-2026-10-14.webp" alt="Uygulanmış Planı değiştir işlemini İptal ediliyor aboneliği ve bitiş tarihiyle karşılaştıran Faturalandırma durumları." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Plan düşürme Plan güncellendi sonucunu verir. Aboneliğin tümünü iptal ettiğinizde İptal ediliyor, Bitiş ve Aboneliği sürdür görünür. <a href="/screenshots/plan-review-pending-downgrade-help-workflow-2026-10-14.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Adımlar
 
-1. Faturalandırmayı açın. Yeni planı mı kehribar renkli iptal durumunu mu gösterdiğine bakın.
-2. Plan düşürmede zorunlu uyarıyı inceleyin: **This replaces your [current] plan ([capacity]) with [new] ([capacity]).** Yalnızca bu açık onaydan sonra gönderin.
-3. İşlem tamamlanınca **Plan güncellendi** iletisini, yeni planı/dönemi, **Sonraki fatura** ve **Toplam sınır** değerlerini inceleyin. Stripe öğe değişikliği için oranlı ücretlendirme ayarlamaları oluşturur.
-4. İptalde **İptal ediliyor**, **Bitiş: [date]** ve **Aboneliği sürdür** arayın. Ücretli depolama bitiş tarihine ve 14 günlük ek süreye kadar korunur.
-5. Mevcut kullanımı değişim sonrası geçerli sınırla karşılaştırın. Hesap kota üstündeyse planı hemen düzeltin.
+1. Faturalandırmayı açın. Yeni planın mı yoksa kehribar renkli iptal durumunun mu gösterildiğine bakın.
+2. Alt plana geçerken gösterilen zorunlu uyarıyı inceleyin: **This replaces your [current] plan ([capacity]) with [new] ([capacity]).** Değişikliği yalnızca bu açık onayı verdikten sonra gönderin.
+3. İşlem tamamlanınca **Plan güncellendi** iletisini, yeni planı ve dönemi, **Sonraki fatura** ve **Toplam sınır** değerlerini inceleyin. Stripe, öğe değişikliği için orantılı ücretlendirme ayarlamaları oluşturur.
+4. İptal durumunda **İptal ediliyor** ve **Bitiş: [date]** ifadelerini, ayrıca **Aboneliği sürdür** seçeneğini arayın. Ücretli depolama alanı bitiş tarihine kadar ve ardından 14 günlük ek süre boyunca korunur.
+5. Mevcut kullanımı, değişiklikten sonra geçerli olacak sınırla karşılaştırın. Hesap kotayı aşmışsa planı hemen düzeltin.
 
-Yöneticinin özel verdiği abonelik öğeleri, kullanıcının yaptığı plan değişimlerinde korunur. Ek miktarları gönderilen sepetten gelir ve temel plandan bağımsız değişebilir.
+Yöneticinin özel olarak tanımladığı abonelik öğeleri, kullanıcının yaptığı plan değişimlerinde korunur. Ek ürünlerin miktarları gönderilen sepetten gelir ve temel plandan bağımsız değişebilir.
 
 
 <figure class="help-screenshot"><a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="Alt plan uygulanınca yeni temel plan satırını ve Toplam sınır değerini gösteren depolama alanı dökümü." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Kullanımı değişim sonrası geçerli sınırla karşılaştırın. Hesap kota üstüne çıktıysa kapasiteyi hızla geri sağlayın. <a href="/screenshots/storage-breakdown-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
@@ -46,7 +46,7 @@ Yöneticinin özel verdiği abonelik öğeleri, kullanıcının yaptığı plan 
 
 Arayüz, uygulanmış plan değişimini veya aboneliğin tamamının zamanlanmış iptalini açıkça ayırt eder. Belirsiz “bekleyen plan düşürme” durumu yoktur.
 
-Yanlış plan etkinleştiyse **Planı değiştir** yeniden açıp istediğiniz planı geri getirin. Bu düzeltme ikinci oranlı ücretlendirme ayarlaması oluşturabilir. Mutabakat için iki işlemin makbuz durumunu da saklayın.
+Yanlış plan etkinleştiyse **Planı değiştir** seçeneğini yeniden açıp istediğiniz planı geri getirin. Bu düzeltme ikinci bir orantılı ücretlendirme ayarlaması oluşturabilir. Mutabakat için iki işleme ait makbuzların durumunu da kaydedin.
 
 ## İlgili rehberler
 

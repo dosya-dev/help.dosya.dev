@@ -2,9 +2,9 @@
 {
   "articleId": "hc-mobile-switch-workspace-before-browse",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Göz atmadan önce mobil çalışma alanını değiştirin",
-  "summary": "Göz atmadan mobil Dosyalar kapsamını değiştirin, yedek hedeflerini ve sınırlı rolleri tanıyın. Anahtarlı sorguların seçili alanı nasıl yüklediğini anlayın.",
+  "summary": "Dosyalara göz atmadan önce mobil uygulamada çalışma alanını değiştirin. Yedekleme hedeflerini ve sınırlı rolleri kontrol edin. Her çalışma alanı için ayrı yürütülen sorguların seçili çalışma alanını nasıl yüklediğini öğrenin.",
   "category": "files",
   "articleSlug": "mobile-switch-workspace-before-browse",
   "status": "published",
@@ -24,7 +24,7 @@
   "sourceHash": "f25a7d0de798cc454d8877a5868bdc3459cb0758c1535e825b806c61dfb334fa"
 }
 ---
-dosya.dev üstündeki çalışma alanı adı Dosyalar, Ara, Yedek ve Ayarlar kapsamını belirler. Sonraki dosya işlemleri ve aramalar doğru alanda olsun diye göz atmadan değiştirin.
+dosya.dev ekranının üstündeki çalışma alanı adı Dosyalar, Ara, Yedek ve Ayarlar kapsamını belirler. Sonraki dosya işlemleri ve aramalar doğru alanda olsun diye göz atmadan değiştirin.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14.webp" data-light-href="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14.webp" alt="Mobilde Çalışma alanlarınız menüsünü açın, hedefi seçin. Adını ve kök Dosyalar listesini doğrulayın. Dosya işleminden önce başlığı yeniden kontrol edin." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Mobilde Çalışma alanlarınız menüsünü açıp hedefi seçin. Adını ve kök Dosyalar listesini doğrulayın. Dosya işleminden önce başlığı yeniden kontrol edin. <a class="workflow-map-full" href="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14.webp" data-light-href="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/mobile-switch-workspace-before-browse-help-workflow-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 

@@ -1,0 +1,49 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Riprendere un caricamento di archivio Lightroom interrotto",
+    "summary": "Riprendi l’archiviazione di originali Lightroom interrotta entro la finestra di 23 ore, salta le parti completate e verifica dimensione archiviata e conteggi.",
+    "verification": "Verifica locale del codice il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003}. Il comportamento in produzione di “Resume an interrupted Lightroom archive upload” non è stato provato; revisione in attesa di pubblicazione. Controllo mirato il 2026-10-23: {keep00004} chiama il servizio dosya Archive (originals) e {keep00005} chiama il campo radice Folder in dosya. Corretti solo questi comandi citati; comportamento della sessione invariato. Nessun caricamento in produzione.",
+    "keyword0": "riprendere caricamento archivio Lightroom",
+    "keyword1": "esportazione e archivio Lightroom",
+    "keyword2": "guida di dosya",
+    "keyword3": "integrazione spazio di archiviazione cloud",
+    "alt7": "Flusso in quattro passaggi: conserva la sorgente interrotta, riparti entro 23 ore, leggi il riepilogo e verifica nome e dimensione.",
+    "alt8": "Riferimento per “Riprendere un caricamento Lightroom interrotto”: scheda dell’integrazione Lightroom Classic con illustrazione del diaframma.",
+    "body0": "L’esportazione **dosya Archive (originals)** legge direttamente i file originali senza elaborarli. Gli originali oltre il limite per richiesta singola usano una sessione multipart identificata da percorso sorgente, dimensione in byte e ora di modifica, così un’esportazione successiva identica può continuare con le parti mancanti.",
+    "body2": "{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}Flusso in quattro passaggi: conserva la sorgente interrotta, riparti entro 23 ore, leggi il riepilogo e verifica nome e dimensione. {keep00014}Apri lo screenshot a dimensione intera{keep00015}.{keep00016}{keep00017}",
+    "body4": "## Passaggi",
+    "body6": "1. Conserva l’originale interrotto nello stesso percorso con dimensione e ora di modifica identiche. Cambiare uno di questi valori avvia intenzionalmente un’identità di caricamento diversa.\n2. Riapri **Export** in Lightroom Classic, scegli il servizio **dosya Archive (originals)** e mantieni gli stessi **Folder in dosya** e scelta dei file XMP associati.\n3. Riavvia l’esportazione prima che la sessione salvata resti inattiva per 23 ore. Il plugin chiede a dosya lo stato e salta le parti già accettate.\n4. Lascia Lightroom attivo finché ogni originale segnala successo o un errore specifico. Se mancano byte locali, appare **Could not read the local file (…)** invece di un caricamento vuoto.\n5. Leggi il riepilogo **dosya archive**: **Archived _ files, skipped _ already in dosya, failed _.** Riporta separatamente copie virtuali e foto non tentate.\n6. In dosya verifica nome esatto e dimensione in byte dell’originale archiviato. La conclusione rifiuta il risultato con **Size check failed** se le dimensioni sul server e in locale differiscono.",
+    "body8": "I file fino a 50 MiB inclusi usano normalmente una sola richiesta; una sessione Lightroom con buffer può ridurre quel limite a 8 MiB. I file più grandi usano multipart. Un originale già presente con stesso nome e dimensione viene saltato; un file XMP associato solo se coincide anche lo SHA-256 archiviato, perché le modifiche possono lasciarne invariata la dimensione.",
+    "body10": "{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}Riferimento per “Riprendere un caricamento Lightroom interrotto”: scheda dell’integrazione Lightroom Classic con illustrazione del diaframma. {keep00023}Apri lo screenshot a dimensione intera{keep00024}.{keep00025}{keep00026}",
+    "body12": "## Risultato previsto",
+    "body14": "Un caricamento multipart interrotto compatibile continua senza reinviare le parti accettate e cancella la sessione salvata al completamento. Gli originali completati invariati vengono saltati, i file sorgente locali restano intatti e il riepilogo rende conto di ogni foto selezionata.",
+    "body16": "Una sessione scaduta, non riuscita, mancante o non corrispondente avvia un nuovo caricamento. Ripetere non aggira errori di quota, autenticazione o arresto del gruppo; risolvi la causa indicata prima di esportare di nuovo.",
+    "body18": "## Guide correlate",
+    "body20": "- [Configurare la pubblicazione Lightroom]({keep00027})\n- [Riprendere un caricamento interrotto]({keep00028})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Folder in dosya è il nome inglese esatto del campo."
+    },
+    "alt7": {
+      "term": "Il riepilogo è quello dell’archivio; sorgente rende source."
+    },
+    "alt8": {
+      "term": "Il titolo è abbreviato nel riferimento all’archivio."
+    },
+    "body2": {
+      "term": "Il riepilogo è quello dell’archivio; sorgente rende source."
+    },
+    "body6": {
+      "term": "Folder in dosya è il nome inglese esatto del campo."
+    },
+    "body8": {
+      "term": "Una richiesta è il caricamento one-shot descritto."
+    },
+    "body10": {
+      "term": "Il titolo è abbreviato nel riferimento all’archivio."
+    }
+  }
+}

@@ -2,19 +2,20 @@
 {
   "articleId": "hc-contact-support",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Contacting support with useful information",
   "summary": "Open a private support ticket with reproducible steps, safe diagnostics and redacted screenshots so the team can investigate without receiving account secrets.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-10-23",
-  "verification": "Verified the current English Get help page locally on 2026-10-12 with an isolated sample account and workspace. The capture confirmed the New ticket action, technical category, subject and description fields, image attachment control and Open and Closed ticket tabs. Current web and API source confirmed subject and message length validation, up to three PNG, JPEG, WebP or GIF images per message up to 5 MiB (5,242,880 bytes) each, and separate Report a bug diagnostics. A ticket was deliberately not submitted and no production support record was created. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed. The exact attachment cap is MAX_BYTES = 5 * 1024 * 1024 (5,242,880 bytes), with the form error label phrased as “under 5 MB”.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Verified the current English Get help page locally on 2026-10-12 with an isolated sample account and workspace. The capture confirmed the New ticket action, technical category, subject and description fields, image attachment control and Open and Closed ticket tabs. Current web and API source confirmed subject and message length validation, up to three PNG, JPEG, WebP or GIF images per message up to 5 MiB (5,242,880 bytes) each, and separate Report a bug diagnostics. A ticket was deliberately not submitted and no production support record was created. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed. The exact attachment cap is MAX_BYTES = 5 * 1024 * 1024 (5,242,880 bytes), with the form error label phrased as “under 5 MB”. Live chat cross-link source-reviewed on 2026-11-08 against apps/web/src/pages/support.tsx and apps/api/src/lib/support-chat/gate.ts. No support message was sent.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
     "hc-navigate-web-app",
-    "hc-two-factor"
+    "hc-two-factor",
+    "hc-live-chat-support"
   ],
   "keywords": [
     "contact support",
@@ -30,6 +31,8 @@
 Use Dosya's signed-in **Get help** page for a private account, billing or technical question. A useful ticket explains the task, the expected result, what happened instead and when it happened. Include enough context to reproduce the problem while keeping passwords, verification codes, keys and private links out of the message.
 
 Check [status.dosya.dev](https://status.dosya.dev/) first when several pages fail at once. A known incident may already explain the behavior and can save you from repeating a risky action.
+
+For paid accounts with chat enabled, [live chat](/troubleshooting/live-chat-support) is also available on web, desktop and mobile. Use a ticket when chat is unavailable or the issue needs a longer investigation.
 
 ## Before you start
 

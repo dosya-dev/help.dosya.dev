@@ -1,0 +1,185 @@
+{
+  "title": {
+    "text": "Controllare la configurazione della CLI dosya",
+    "changed": false
+  },
+  "summary": {
+    "text": "Individua la configurazione attiva, controlla indirizzo API e spazio di lavoro senza esporre la chiave salvata e verifica le variabili d’ambiente o le opzioni che prevalgono prima di eseguire un comando.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "verification": {
+    "text": "Fonti esaminate il 2026-10-14. Verificati chiavi di configurazione supportate, oscuramento, posizione del file, precedenza dell’indirizzo API e dello spazio di lavoro, impostazioni di sincronizzazione e avvisi sui permessi in apps/cli/src/commands/config-cmd.ts; apps/cli/src/config.ts; apps/cli/src/resolver.ts; apps/cli/src/commands/auth.ts; apps/cli/tests/integration/config.test.ts; apps/cli/tests/unit/resolver.test.ts; e apps/cli/README.md. Solo prove dal repository locale; nessuna richiesta in produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "comando dosya config get",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "percorso configurazione CLI dosya",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "variabile DOSYA_API_BASE",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "impostazione default_workspace",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "configurazione CLI",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Controllo della configurazione CLI dosya: percorso, valori oscurati, variabili d’ambiente che prevalgono e verifica dell’identità senza modifiche.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "alt9": {
+    "text": "Pagina panoramica della CLI dosya per verificare installazione e documentazione dei comandi in produzione dopo il controllo della configurazione locale.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body0": {
+    "text": "Controlla la configurazione della CLI prima di indagare su un account, uno spazio di lavoro o un server inatteso. I comandi sicuri oscurano la chiave API salvata e mostrano indirizzo API, spazio di lavoro predefinito e opzioni di sincronizzazione che influenzano le operazioni successive.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body2": {
+    "text": "## Procedura",
+    "changed": false
+  },
+  "body6": {
+    "text": "`config path` mostra `~/.dosya/config.json`, a meno che `XDG_CONFIG_HOME` non lo reindirizzi a `$XDG_CONFIG_HOME/dosya/config.json`. `config get` mostra questi valori supportati:",
+    "changed": false
+  },
+  "body8": {
+    "text": "- `api_base`: server usato per le richieste REST.\n- `default_workspace`: spazio di lavoro usato dai comandi senza contesto esplicito.\n- `sync_delta`: `true` abilita il caricamento differenziale facoltativo a livello di blocco per le modifiche di sincronizzazione idonee.\n- `sync_parallel`: trasferimenti di sincronizzazione simultanei, 8 per impostazione predefinita e 16 al massimo.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body10": {
+    "text": "Senza argomenti e in formato JSON, il comando non stampa mai il token; restituisce `api_key: \"<redacted>\"` se esiste una chiave salvata. Un nome sconosciuto produce `Unknown config key: NAME. Available keys: api_base, default_workspace, sync_delta, sync_parallel`.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\" alt=\"Controllo della configurazione CLI dosya: percorso, valori oscurati, variabili d’ambiente che prevalgono e verifica dell’identità senza modifiche.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Esamina i valori supportati tramite i comandi CLI, poi considera le variabili d’ambiente e le opzioni da riga di comando che prevalgono prima di verificare il contesto effettivo. <a href=\"/screenshots/cli-review-config-help-workflow-2026-10-14.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body14": {
+    "text": "## Determina indirizzo e credenziale effettivi",
+    "changed": false
+  },
+  "body16": {
+    "text": "L’indirizzo API predefinito è `https://api.dosya.dev`. La precedenza dell’indirizzo effettivo è:",
+    "changed": false
+  },
+  "body18": {
+    "text": "1. `DOSYA_API_BASE` nell’ambiente del processo.\n2. Il valore `api_base` salvato.\n3. Il valore predefinito di produzione incorporato.",
+    "changed": false
+  },
+  "body20": {
+    "text": "La precedenza delle credenziali è diversa:",
+    "changed": false
+  },
+  "body22": {
+    "text": "1. `--key` o `-k` nel comando.\n2. `DOSYA_API_KEY` nell’ambiente.\n3. `api_key` nel file di configurazione.",
+    "changed": false
+  },
+  "body24": {
+    "text": "Verifica se la shell usa impostazioni che prevalgono sui valori salvati senza stamparne il contenuto:",
+    "changed": false
+  },
+  "body28": {
+    "text": "`dosya whoami` verifica la credenziale effettiva. Mostra l’identità dell’account raggiunto con la chiave e l’indirizzo che prevalgono. Un accesso salvato riuscito non garantisce che una shell successiva con una directory home o un valore `XDG_CONFIG_HOME` diversi legga quel file.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body30": {
+    "text": "## Controlla la risoluzione dello spazio di lavoro",
+    "changed": false
+  },
+  "body34": {
+    "text": "Per i normali riferimenti a percorsi, `ws_ID:path` prevale su `--workspace`, che prevale su `default_workspace`. Il valore predefinito riguarda solo i comandi CLI successivi; non cambia lo spazio di lavoro attivo nel browser. Se non riconosci l’elenco, confronta il suo `workspace_id` in `dosya ls --json` con l’ID restituito da `dosya workspace list`.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body36": {
+    "text": "## Modifica solo i valori supportati",
+    "changed": false
+  },
+  "body40": {
+    "text": "`config set` richiede una configurazione esistente; altrimenti restituisce `Not authenticated. Run: dosya auth login`. I valori vengono scritti come stringhe. Dopo aver cambiato contesto, esegui di nuovo `config get KEY` e un comando senza effetti. Negli script di distribuzione usa `--workspace` esplicito quando la destinazione deve restare fissa anche se cambia il valore predefinito della macchina.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body42": {
+    "text": "Non modificare `api_key` tramite `config set`: questa chiave è esclusa intenzionalmente da quelle consentite. Usa `dosya auth login` per salvare l’autenticazione o `DOSYA_API_KEY` per fornire un segreto tramite l’ambiente.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body44": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Pagina panoramica della CLI dosya per verificare installazione e documentazione dei comandi in produzione dopo il controllo della configurazione locale.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Confronta il comportamento della CLI installata con la panoramica CLI aggiornata quando una configurazione locale sembra usare un indirizzo o un comando obsoleto. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body46": {
+    "text": "## Proteggi il file di configurazione",
+    "changed": false
+  },
+  "body48": {
+    "text": "Il file contiene la chiave API salvata in chiaro. Su sistemi di tipo Unix, la procedura di accesso crea il file con modalità `0600` in una directory `0700`. Se una copia di sicurezza, una copia o un archivio rende meno restrittivi i permessi del file, la CLI mostra un avviso con il percorso e il comando `chmod 600` consigliato. Windows non esegue questo controllo dei permessi.",
+    "changed": false
+  },
+  "body50": {
+    "text": "Non allegare il file non oscurato a una richiesta di assistenza. Usa invece `dosya config get --json`, `dosya whoami --json`, la riga di comando senza chiave, il codice di uscita e l’output di errore depurato. I registri di debug non devono mai includere `DOSYA_API_KEY` o un valore letterale di `--key`.",
+    "changed": false
+  },
+  "body52": {
+    "text": "## Risolvi le discrepanze",
+    "changed": false
+  },
+  "body54": {
+    "text": "**`config get` indica che non esiste una configurazione.** Verifica la directory home corrente e `XDG_CONFIG_HOME`, poi esegui `dosya auth login` per questo ambiente.",
+    "changed": false
+  },
+  "body56": {
+    "text": "**Il valore `api_base` mostrato è di produzione ma le richieste raggiungono un altro server.** Controlla `DOSYA_API_BASE`, che prevale sul file.",
+    "changed": false
+  },
+  "body58": {
+    "text": "**`whoami` mostra un altro account.** Rimuovi la chiave specificata nella riga di comando oppure controlla quale `DOSYA_API_KEY` ha ereditato il processo.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body60": {
+    "text": "**L’account corretto mostra lo spazio di lavoro sbagliato.** Controlla il prefisso `ws_ID:` del percorso e `--workspace` prima di cambiare il valore predefinito salvato.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body62": {
+    "text": "**Cambiare `api_base` compromette l’autenticazione.** Le chiavi API appartengono al servizio che le ha emesse. Ripristina `https://api.dosya.dev`, salvo che un ambiente dosya attendibile ti abbia fornito esplicitamente un altro indirizzo.",
+    "changed": false
+  },
+  "body64": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body66": {
+    "text": "Il percorso di configurazione è noto, la chiave rimane oscurata e `dosya whoami` insieme a un elenco in sola lettura conferma indirizzo, account e spazio di lavoro effettivi. Le variabili d’ambiente e le opzioni da riga di comando che prevalgono sono intenzionali oppure vengono rimosse prima dei comandi in produzione.",
+    "changed": true,
+    "why": "Formula più naturale e chiara in italiano."
+  },
+  "body68": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body70": {
+    "text": "- [Autenticarsi senza esporre un token](/developers/cli-authenticate)\n- [Scegliere e verificare uno spazio di lavoro](/developers/cli-workspace)\n- [Caricare e scaricare con la CLI](/developers/cli-transfer)\n",
+    "changed": false
+  }
+}

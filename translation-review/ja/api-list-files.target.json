@@ -1,0 +1,224 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "REST APIでフォルダーとファイルを一覧表示"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 189,
+    "text": "読み取り可能なキーでGET /api/filesを呼び出し、ワークスペースまたはフォルダー内のページを順に取得します。アクセス、ロック、非表示コンテンツ、スコープに関する拒否への対処も説明します。"
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1125,
+    "text": "2026-10-14にコードを確認しました。apps/api/src/pages/api/files/index.ts、apps/api/src/lib/listing/folder-listing-core.ts、apps/api/src/lib/paging.ts、apps/api/src/lib/list-sort.ts、apps/api/src/lib/access/rest-scope.ts、apps/api/src/lib/access/rest-scope.unit.test.ts、apps/api/src/pages/api/files/index.homes.unit.test.ts、apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts、apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.tsで、クエリパラメーター、ページの範囲、応答フィールド、並べ替え、ワークスペースとフォルダーの制限、非表示およびロックされたフォルダーの動作、ロール権限、RESTスコープの強制を検証しました。ローカルリポジトリの証拠のみで、本番環境へのリクエストは行っていません。2026-10-22の例の修正：Pythonのページ分割例でDOSYA_WORKSPACE_IDをエクスポートし、APIリクエストなしで分離されたローカルシェル内での伝播を確認しました。"
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "GET /api/files 一覧"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "クラウドストレージ ファイル一覧 API"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "REST API ファイル一覧"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ファイル ページ分割 API"
+  },
+  {
+    "key": "keyword4",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "folder_id フォルダーID"
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 159,
+    "text": "ワークスペースIDと読み取り可能なキーから、ページ分割されたメタデータとアクセス範囲の確認までのRESTファイル一覧取得の流れ。"
+  },
+  {
+    "key": "alt9",
+    "context": "HELP MODE: Screenshot alternative text. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 141,
+    "text": "RESTでフォルダーとファイルのメタデータを一覧表示するのに適したRead onlyを選択できるdosyaのAPIキー権限選択画面。"
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 315,
+    "text": "`GET https://api.dosya.dev/api/files`を使って、ワークスペース内の1か所で表示可能なフォルダーとファイルを一覧表示します。リクエストはメタデータ、パンくずリスト、権限、ファイル一覧のページ情報を返します。ファイルの内容は返さず、共有リンクも作成しません。"
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 認証情報とアクセスの要件"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 406,
+    "text": "**プロトコル**で**REST API**を許可した**読み取り専用**または**フルアクセス**のAPIキーを作成してください。連携から他のワークスペースを列挙させない場合は、対象のワークスペースに固定してください。フォルダーアンカー付きの通常のAPIキーはRESTで拒否されるため、このエンドポイントではフォルダーアンカーを設定せずワークスペースを固定してください。"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 323,
+    "text": "キーは、そのキーを作成したアカウントのアクセス範囲を制限します。アカウントは引き続きワークスペースのメンバーである必要があり、そのロールには`access_files`が必要です。一覧を返す前に、フォルダーのアクセス制限、非表示フォルダーのルール、完全ロック、ワークスペースのメンバーシップが確認されます。"
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 215,
+    "text": "**アップロードのみ**キーでは、このGETエンドポイントを呼び出せません。拒否時には対象の操作が明示されます：`This credential's scope is 'upload' and cannot perform GET /api/files`。"
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1508,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" alt=\"ワークスペースIDと読み取り可能なキーから、ページ分割されたメタデータとアクセス範囲の確認までのRESTファイル一覧取得の流れ。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>既知のワークスペースのルートを一覧表示し、ページを順に取得してから、制限されたコンテンツや非表示のコンテンツが応答に含まれないことを確認してください。<a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 手順"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 107,
+    "text": "シークレットを非公開で設定し、`GET /api/workspaces`から返されたワークスペースIDを使用してください："
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 268,
+    "text": "`workspace_id`は必須です。省略すると`workspace_id is required`が返されます。`folder_id`を指定しない場合、このルートはワークスペースのルートを一覧表示します。メンバーのアカウントがフォルダーに制限されている場合は、その制限されたルートを一覧表示します。"
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "成功時のJSONには次が含まれます："
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 561,
+    "text": "- `folders`：現在の場所にある子フォルダーのメタデータ。\n- `files`：現在のページのファイルメタデータ。後続のファイルルートで使うIDを含みます。\n- `breadcrumbs`：サブフォルダーを一覧表示する場合の、ルートから現在のフォルダーまでの名前。\n- `workspace_id`と特定された`folder_id`。\n- 呼び出し元の現在のロールとフォルダーの状態を示す`can_lock`、`can_hide`、`folder_view_only`。\n- `pagination.page`、`per_page`、`total_files`、`total_pages`。"
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 166,
+    "text": "フォルダーとファイルは別々の配列です。`total_files`と`total_pages`はファイルのページを表し、子フォルダーの数ではありません。"
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 757,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"RESTでフォルダーとファイルのメタデータを一覧表示するのに適したRead onlyを選択できるdosyaのAPIキー権限選択画面。\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>一覧表示には**読み取り専用**キーで十分です。同じ認証情報によるコンテンツのアップロード、移動、共有、削除も防げます。<a href=\"/screenshots/api-key-permission-2026-10-10.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>"
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## サブフォルダーの一覧表示と名前による絞り込み"
+  },
+  {
+    "key": "body30",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "既知のフォルダーIDを渡して、そのフォルダーの直下の項目を一覧表示します："
+  },
+  {
+    "key": "body34",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 393,
+    "text": "`q`は前後の空白が取り除かれ、大文字と小文字を区別せず名前と照合されます。特殊なワイルドカード文字は、生のSQLパターンではなく検索テキストとして扱われます。フォルダーに制限されたメンバーが、許可されたサブツリーの外にあるフォルダーを明示的に指定すると、HTTP 403と`This folder is outside the folder you're confined to`が返されます。"
+  },
+  {
+    "key": "body36",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 457,
+    "text": "対応する並べ替えキーには`name`、`size`、`created`、`modified`、`taken`、`type`、`extension`、`version`、`uploader`、`region`、`origin`、`shares`、`comments`があります。キーを単独で指定し、`dir=asc`または`dir=desc`を併用してください。`newest`、`oldest`、`largest`、`smallest`などの従来の値も受け付けます。不明な並べ替え入力は新しい順にフォールバックします。"
+  },
+  {
+    "key": "body38",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## ファイルのすべてのページを取得"
+  },
+  {
+    "key": "body40",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 205,
+    "text": "標準の1ページあたりの件数は100です。`per_page`は**10–500**の範囲に収められ、`page`は1から始まります。返されたページが`pagination.total_pages`に達するまで続けてください："
+  },
+  {
+    "key": "body44",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 223,
+    "text": "オフセット方式では、ページを取得している間にファイルが変化する場合があります。安定したエクスポートのため、実行中は名前変更、アップロード、削除を同時に行わず、収集した行をファイルIDで重複排除してください。"
+  },
+  {
+    "key": "body46",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## アクセスとロックの応答を解釈"
+  },
+  {
+    "key": "body48",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1237,
+    "text": "| 応答 | 意味と次の操作 |\n| --- | --- |\n| **401**、`Not authenticated`または無効なキーを示すテキスト | 完全なBearerトークンを設定し直し、有効期限や取り消しを確認してください。 |\n| **403**、`This API key is not permitted to use the api surface` | プロトコルの選択にREST APIを含むキーを作成してください。 |\n| **403**、`Not a member of this workspace` | ワークスペースIDを確認し、メンバーシップを復元してください。キーでメンバーシップを付与することはできません。 |\n| **403**、`You don't have access to the files page` | 現在のロールに`access_files`がありません。ワークスペースの管理者に変更を依頼してください。 |\n| **403**と`error: \"folder_locked\"`、`lock_mode: \"full_lock\"` | 連携がロックされたフォルダーに対応している場合は、許可された手順でフォルダーのロックを解除し、現在の`ut`トークンを渡してください。 |\n| **404**、`Folder not found` | このリクエスト元にとってフォルダーは存在しません。非表示フォルダーや非表示の親の配下にあるフォルダーも含まれます。この応答から非表示コンテンツを推測しないでください。 |"
+  },
+  {
+    "key": "body50",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 323,
+    "text": "呼び出し元に非表示コンテンツを管理する権限がない場合、非表示のファイルとフォルダーは通常の結果から除外されます。`view_only`フォルダーは引き続き一覧表示でき、クライアントがダウンロード操作を抑制できるよう、応答に`folder_view_only: true`が設定されます。"
+  },
+  {
+    "key": "body52",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 期待される結果"
+  },
+  {
+    "key": "body54",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 309,
+    "text": "各リクエストはHTTP 200とともに、指定した場所で認証情報の持ち主が表示できるフォルダーとファイルだけを返します。`pagination.total_pages`に従ってページを取得すると、ファイルの内容をダウンロードしたりワークスペースを変更したりせずに、アクセス可能なファイル一式を取得できます。"
+  },
+  {
+    "key": "body56",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 関連ガイド"
+  },
+  {
+    "key": "body58",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 254,
+    "text": "- [REST APIを使い始める](/developers/rest-api-quickstart)\n- [読み取り可能なAPIキーを選択](/developers/api-key-scopes)\n- [APIエラーとページ分割への対応](/developers/api-errors-pagination)\n"
+  }
+]

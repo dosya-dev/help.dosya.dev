@@ -2,9 +2,9 @@
 {
   "articleId": "hc-plan-choose",
   "locale": "de",
-  "revision": 2,
+  "revision": 4,
   "title": "Tarif für Ihren Speicherbedarf wählen",
-  "summary": "Vergleichen Sie aktuelle Dosya-Tarife nach Kapazität, Preis und Nutzungsgrenzen. Wählen Sie vor dem Kauf das Abrechnungsintervall anhand des aktuellen Katalogs.",
+  "summary": "Vergleichen Sie aktuelle dosya-Tarife nach Kapazität, Preis und Nutzungsgrenzen. Wählen Sie vor dem Kauf das Abrechnungsintervall anhand des aktuellen Katalogs.",
   "category": "account",
   "articleSlug": "choose-plan",
   "status": "published",
@@ -25,10 +25,10 @@
     "Cloud-Speicher"
   ],
   "sourceRevision": 7,
-  "sourceHash": "2836559e07d09b06f7d4a382bcd7966d0510060b0a9e357664598e39129f1c6f"
+  "sourceHash": "e8874c33cafacf0f33ddd6f60e57b3b260b9594ddb5d28a10a244d6eea68885d"
 }
 ---
-Nutzen Sie die aktuelle Tarifauswahl: Dosya lädt aktive Tarife und Preise aus dem Abrechnungskatalog. Als statische Ersatzwerte für die Kapazität gelten Free 5 GB, Starter 100 GB, Plus 500 GB, Pro 1 TB, Business 2 TB sowie 4 TB, 6 TB, 8 TB, 10 TB und 20 TB.
+Nutzen Sie die aktuelle Tarifauswahl: dosya lädt aktive Tarife und Preise aus dem Abrechnungskatalog. Als statische Ersatzwerte für die Kapazität gelten Free 5 GB, Starter 100 GB, Plus 500 GB, Pro 1 TB, Business 2 TB sowie 4 TB, 6 TB, 8 TB, 10 TB und 20 TB.
 
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/choose-plan-workflow-map-2026-10-14.webp" data-light-href="/screenshots/choose-plan-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/choose-plan-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/choose-plan-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/choose-plan-workflow-map-2026-10-14.webp" alt="Tarifauswahl mit aktiven Tarifen, Monats-/Jahresintervall, enthaltenem Speicher und Warenkorbprüfung." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Vergleichen Sie aktuelle Tarife und Nutzungsgrenzen. Prüfen Sie vor der Stripe-Autorisierung das gewählte Intervall und den Betrag. <a class="workflow-map-full" href="/screenshots/choose-plan-workflow-map-2026-10-14.webp" data-light-href="/screenshots/choose-plan-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/choose-plan-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
@@ -50,7 +50,7 @@ Aktuelle Ersatzwerte für die Monatspreise: Starter 1,49 $, Plus 2,49 $, Pro 4
 
 Der gewählte Tarif deckt die aktuelle Nutzung und das erwartete Wachstum ab. Der Kaufabschluss nennt das Intervall und den Betrag klar vor der Zahlungsautorisierung.
 
-Ein Tarif mit weniger Kapazität als aktuell genutzt entfernt keine Daten. Ein Konto über der Obergrenze kann aber keine neuen Uploads annehmen. Speichererweiterungen werden an Neukunden nicht mehr verkauft. Wählen Sie für mehr Speicher eine größere Tarifgröße.
+Ein Tarif mit weniger Kapazität als aktuell genutzt entfernt keine Daten. Ein Konto über der Obergrenze kann aber keine neuen Uploads annehmen. Speichererweiterungen werden an Neukunden nicht mehr verkauft. Wählen Sie für mehr Speicher einen Tarif mit höherer Kapazität.
 
 ## Weitere Anleitungen
 

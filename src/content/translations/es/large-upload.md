@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Sube archivos grandes con el almacenamiento disponible",
   "summary": "Comprueba el almacenamiento y los límites del espacio de trabajo, mantén activa la transferencia y verifica el archivo completado antes de borrar el original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Código revisado el 2026-10-14 con apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts y sus pruebas específicas. Las capturas controladas usan datos locales ficticios; no se transfirió ningún archivo en producción. Comprobación puntual del código el 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 y PART_SIZE como 10 × 1024 × 1024 bytes. Se corrigieron las unidades a 50 MiB y 10 MiB; el navegador mantiene cuatro partes simultáneas por archivo. No se hizo ninguna transferencia en producción.",
+  "lastReviewed": "2026-11-22",
+  "verification": "Código revisado el 2026-10-14 con apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts y sus pruebas específicas. Las capturas controladas usan datos locales ficticios; no se transfirió ningún archivo en producción. Comprobación puntual del código el 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 y PART_SIZE como 10 × 1024 × 1024 bytes. Se corrigieron las unidades a 50 MiB y 10 MiB; el navegador mantiene cuatro partes simultáneas por archivo. No se hizo ninguna transferencia en producción. Revisión del código el 2026-11-22: apps/api/src/lib/upload/part-size.ts usa partes de 10 MiB hasta 10.000 partes y, a partir de ahí, las amplía en MiB enteros hasta un máximo de 32 MiB, así que un archivo puede ocupar como máximo 10.000 × 32 MiB = 312,5 GiB; apps/api/src/pages/api/upload/init.ts rechaza un archivo mayor con HTTP 413. El tope de 10.000 partes es el límite multiparte documentado del backend de almacenamiento.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,11 +25,11 @@
     "subida reanudable",
     "cuota de almacenamiento"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "3451aa4b0a7eae16000b5a4d2c586715fd9772a4d754d2a5393116a79af83319"
+  "sourceRevision": 4,
+  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
 }
 ---
-Los planes de dosya no establecen un máximo fijo por archivo. El límite efectivo es el menor de los aplicables: almacenamiento restante de la cuenta del propietario, asignación restante del espacio de trabajo, **Tamaño máximo de archivo al subir**, **Almacenamiento por miembro** o un límite de la credencial. Las reglas del tipo de archivo o del rol pueden rechazarlo aunque su tamaño encaje.
+El tamaño máximo por archivo no depende del plan: con una cuenta gratuita puedes subir archivos tan grandes como con una de pago. Un solo archivo puede ocupar hasta **312,5 GiB** (unos 335 GB). Por debajo de esa cifra, el límite real es el más bajo de estos: almacenamiento restante de la cuenta del propietario, asignación restante del espacio de trabajo, **Tamaño máximo de archivo al subir**, **Almacenamiento por miembro** o un límite de la credencial. Las reglas del tipo de archivo o del rol pueden rechazarlo aunque su tamaño encaje.
 
 En la aplicación web, un archivo de más de **50 MiB** usa una sesión multiparte reanudable. Se divide en partes de **10 MiB** y el navegador puede enviar hasta **cuatro partes de ese archivo a la vez**. Los archivos menores usan una solicitud y empiezan desde cero tras recargar. Conserva el original disponible y sin cambios hasta completar la verificación.
 
@@ -88,7 +88,8 @@ Si el archivo no llega a Hecho, conserva el original y analiza el estado mostrad
 
 ## Límites y expectativas de recuperación
 
-- El máximo efectivo es la restricción más baja aplicable: almacenamiento disponible, tamaño máximo de archivo del espacio de trabajo, almacenamiento por miembro y total del espacio de trabajo, reglas de tipos de archivo y tu permiso de subida.
+- Un solo archivo puede ocupar como máximo **312,5 GiB** en cualquier plan. Si lo supera, se rechaza antes de empezar la subida con el mensaje `File is too large. The maximum size for a single file is 312.5 GiB.`
+- Por debajo de esa cifra, el máximo real es el límite más bajo de los que se apliquen: almacenamiento disponible, tamaño máximo de archivo del espacio de trabajo, almacenamiento por miembro y total del espacio de trabajo, reglas de tipos de archivo y tu permiso de subida.
 - Una sesión multiparte conserva las partes confirmadas por el servidor. Reanudar consulta qué números de parte han llegado y envía los que faltan. Una subida de una solicitud no puede reutilizar bytes parciales.
 - Tras recargar, el navegador pierde el objeto de archivo original. Una fila **Interrumpido** puede pedir que lo elijas de nuevo. dosya comprueba el nombre y el tamaño, lo que no garantiza la integridad del contenido.
 - Este navegador conserva solo las **50** filas de transferencia más recientes. El registro duradero de una subida completada es el destino en **Archivos**, no el historial de la cola.
@@ -113,8 +114,7 @@ Si el archivo no llega a Hecho, conserva el original y analiza el estado mostrad
 
 ### ¿Cuál es el tamaño máximo de archivo?
 
-dosya no publica un límite por archivo a nivel del plan. El máximo práctico es el almacenamiento disponible para ese archivo, salvo que el espacio de trabajo fije un máximo menor o se aplique otra regla.
-
+Un solo archivo puede ocupar hasta **312,5 GiB** (unos 335 GB), tanto en los planes gratuitos como en los de pago. Dentro de ese margen, el máximo real es el almacenamiento que tengas disponible para ese archivo, salvo que el espacio de trabajo fije un máximo menor o se aplique otra regla.
 ### ¿Puede un propietario fijar un máximo menor en el espacio de trabajo?
 
 Sí. Un propietario o administrador puede configurar **Tamaño máximo de archivo al subir** en Límites máximos, junto con las reglas por miembro, almacenamiento, simultaneidad y tipos.

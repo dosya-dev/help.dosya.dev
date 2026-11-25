@@ -2,9 +2,9 @@
 {
   "articleId": "hc-cli-handle-exit-codes",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "dosya.dev CLI çıkış kodlarını yönetin",
-  "summary": "Betikleri CLI çıkış kodlarına göre dallandırın. stderr saklayın. Kullanım, kimlik doğrulama, ağ, izin ve bakım hatalarını ayırt edin.",
+  "summary": "Betiklerde sonraki adımı dosya.dev CLI çıkış koduna göre belirleyin. stderr çıktısını saklayın. Kullanım, kimlik doğrulama, ağ, izin ve bakım hatalarını ayırt edin.",
   "category": "developers",
   "articleSlug": "cli-handle-exit-codes",
   "status": "published",
@@ -26,7 +26,7 @@
 ---
 dosya.dev CLI otomasyonda sabit durum kodları kullanır: 0 başarı, 1 genel hata, 2 kullanım, 3 doğrulama, 4 ağ, 5 izin reddi, 75 bakım. Sinyal çıkışları SIGINT için 130, SIGTERM için 143 kalır.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" alt="Dört panelde akışlar ve durum yakalanır. --json ile üretilip çıkış 1 veren grup yanıtı ayrıştırılır. Kullanım/doğrulama hatası sınıflandırılır. Bakım yeniden zamanlanır." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Şema akış ve durumu yakalamayı, kısmi hatada 1 ile çıkan `--json` çalışmasının komuta özel grup JSON yanıtını ayrıştırmayı, kullanım/doğrulama hatalarını sınıflandırmayı ve bakımı yeniden zamanlamayı gösterir. <a class="workflow-map-full" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" alt="Dört panelde akışlar ve durum yakalanır. --json ile üretilip çıkış 1 veren grup yanıtı ayrıştırılır. Kullanım/doğrulama hatası sınıflandırılır. Bakım nedeniyle iş yeniden zamanlanır." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Şema akış ve durumu yakalamayı, kısmi hatada 1 ile çıkan `--json` çalışmasının komuta özel grup JSON yanıtını ayrıştırmayı, kullanım/doğrulama hatalarını sınıflandırmayı ve bakım nedeniyle işi yeniden zamanlamayı gösterir. <a class="workflow-map-full" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Başlamadan önce
 
@@ -39,7 +39,7 @@ dosya.dev CLI otomasyonda sabit durum kodları kullanır: 0 başarı, 1 genel ha
 1. stdout doğrudan başka işleme yönlendirilmeden komutu çalıştırın. Önce iki akışı ve ilk çıkış durumunu saklayın.
 2. 0 komut başarısıdır. Grup komutu `--json` ile çağrıldıysa bir veya daha fazla başarısız öğe genelde komuta özel JSON ve çıkış 1 üretir. Başarı sayıları ve hata ayrıntıları için yanıtı ayrıştırın.
 3. 2 geçersiz sözdizimi/argüman, 3 eksik veya reddedilen erişim bilgisi, 5 doğrulanmış kişinin izninin olmamasıdır.
-4. 4 aktarım veya bağlantı hatasıdır. Yalnız komutun tekrarı güvenliyse sınırlı deneyin.
+4. 4 aktarım veya bağlantı hatasıdır. Yalnız komutun tekrarı güvenliyse sınırlı sayıda yeniden deneyin.
 5. 75, `surface_disabled` dahil geçici bakımdır. Kalıcı ayar hatası saymak yerine sorumlu kişinin onayladığı gecikmeden sonra zamanlayın.
 6. stderr ve sayısal durumu kaydedin. 130/143 iptal olarak korunsun. Zamanlayıcı kesilen işi uygulama hatası sanmasın.
 

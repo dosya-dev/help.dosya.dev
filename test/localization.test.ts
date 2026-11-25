@@ -21,7 +21,7 @@ describe('localized content pipeline',()=>{
     expect(localePath('/','tr')).toBe('/tr');expect(localePath('/search?q=test','tr')).toBe('/tr/search?q=test');
     expect(localePath('/files/example','en')).toBe('/files/example');
     expect(articlePath(translation())).toBe('/tr/files/example');
-    expect(()=>localePath('/files/example','it')).toThrow(/locale/i);
+    expect(()=>localePath('/files/example','xx')).toThrow(/locale/i);
     expect(revisionSql({...translation(),contentHash:'abc'})).toContain("'/tr/files/example'");
   });
   it('allows shared IDs across languages, separates search and preserves independent history and publication dates',async()=>{

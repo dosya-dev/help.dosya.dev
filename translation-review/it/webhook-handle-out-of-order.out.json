@@ -1,0 +1,53 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Gestire eventi webhook ricevuti fuori ordine",
+    "summary": "Usa i campi di occorrenza degli eventi e i numeri di versione dei file per scartare operazioni webhook obsolete; riconcilia lo stato attuale quando manca un campo di ordinamento.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}. Il comportamento in produzione per “Gestire eventi webhook ricevuti fuori ordine” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "gestire eventi webhook fuori ordine",
+    "keyword1": "affidabilità del ricevitore webhook",
+    "keyword2": "guida dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano il confronto dei dati di occorrenza, il rifiuto di una versione precedente, la riconciliazione di un’eliminazione senza versione e il salvataggio dello stato più recente accettato.",
+    "alt8": "Riferimento per la gestione di eventi webhook fuori ordine: pagina panoramica REST API di dosya con link Get API Key e View SDKs.",
+    "body0": "L’ordine di arrivo dei webhook non garantisce l’ordine degli stati. I ritardi dei tentativi e il nuovo invio manuale possono far arrivare un payload precedente dopo un evento più recente; l’ora di creazione della riga di invio registra il tentativo, non la modifica originale.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Quattro pannelli mostrano il confronto dei dati di occorrenza, il rifiuto di una versione precedente, la riconciliazione di un’eliminazione senza versione e il salvataggio dello stato più recente accettato. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Passaggi",
+    "body6": "1. Verifica la firma, elimina i duplicati tramite {keep00006} dell’evento al livello principale e interpreta {keep00007}, {keep00008}, {keep00009} e {keep00010}. Gli ID evento sono valori opachi e non devono essere ordinati.\n2. Salva {keep00011} al livello principale come ora di occorrenza Unix in secondi, non come sequenza di ordinamento totale. Eventi distinti possono condividere lo stesso secondo e un nuovo invio mantiene il vecchio payload pur ricevendo una nuova riga di invio.\n3. Per {keep00012}, associa lo stato a {keep00013} e confronta l’intero {keep00014}. Applica una versione superiore, tratta lo stesso ID evento come duplicato e ignora una versione inferiore arrivata dopo una più recente.\n4. Per {keep00015}, usa {keep00016} per l’occorrenza dell’accesso e conserva ogni ID evento distinto. Due visualizzazioni di un link sono eventi separati anche se gli orari sono vicini.\n5. Per {keep00017}, nota che i payload attuali forniscono {keep00018}, {keep00019} e {keep00020}, ma nessuna versione della risorsa. Riconcilia lo stato attuale di dosya tramite una lettura API autorizzata separata prima di attivare un’eliminazione irreversibile a valle.\n6. Prova ritardando un evento di caricamento precedente, elaborando prima una versione superiore del file e poi rilasciando la vecchia richiesta. Verifica che la versione salvata non torni indietro e che entrambi i tentativi ricevano conferme deliberate.",
+    "body8": "Il mittente non garantisce un ordine tra eventi o endpoint. Mantieni uno stato monotono per risorsa dove esiste un campo affidabile e riconcilia lo stato attuale dove manca.",
+    "body10": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}Riferimento per la gestione di eventi webhook fuori ordine: pagina panoramica REST API di dosya con link Get API Key e View SDKs. {keep00039}Apri lo screenshot a dimensione intera{keep00040}.{keep00041}{keep00042}",
+    "body12": "## Risultato previsto",
+    "body14": "Il ricevitore converge sulla versione più recente nota del file, conserva gli accessi distinti alle condivisioni e non deduce l’ordine di eliminazione da ID casuali o orari di invio. I tentativi tardivi non possono riportare indietro lo stato a valle.",
+    "body16": "**Due eventi hanno lo stesso valore {keep00021}.** Usa il campo specifico della risorsa o riconcilia lo stato attuale; il timestamp dell’involucro ha precisione di un secondo.",
+    "body18": "**Un’eliminazione non può essere riconciliata.** Isola l’evento per la revisione di un operatore e rispondi secondo la regola di nuovi tentativi del ricevitore, senza indovinare una transizione irreversibile.",
+    "body20": "## Guide correlate",
+    "body22": "- [Verificare le firme webhook]({keep00043})\n- [Controllare gli invii]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Gestire rende handle come verbo."
+    },
+    "verification": {
+      "term": "Gestire rende handle; codice sorgente rende source."
+    },
+    "keyword0": {
+      "term": "Gestire rende handle come verbo."
+    },
+    "alt7": {
+      "term": "Occorrenza e versione riprendono evento e file nel contesto."
+    },
+    "alt8": {
+      "term": "Gestione rende handle come verbo."
+    },
+    "body2": {
+      "term": "Occorrenza e versione riprendono evento e file nel contesto."
+    },
+    "body6": {
+      "term": "Tornare indietro rende move backward."
+    },
+    "body10": {
+      "term": "Gestione rende handle come verbo."
+    }
+  }
+}

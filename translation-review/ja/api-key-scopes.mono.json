@@ -1,0 +1,111 @@
+{
+  "title": {
+    "text": "APIキーの読み取り、アップロード、フルアクセス権限を選ぶ",
+    "changed": false
+  },
+  "summary": {
+    "text": "クライアントに必要な操作に応じてRead only、Upload only、Full accessを選び、許可されるリクエストと拒否される境界の両方を検証します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-15にローカルで照合しました。対象： apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/middleware.ts. 本番環境の状況： 改訂した権限の例は実サービスでは未検証です。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "APIキーのスコープ",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "読み取りキー",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "アップロードキー",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "フルアクセス",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "最小権限",
+    "changed": false
+  },
+  "keyword5": {
+    "text": "クラウドストレージ",
+    "changed": false
+  },
+  "alt9": {
+    "text": "4つのパネルでRead only、Upload only、Full accessを比較し、クライアントのメソッドを1つの分類に対応させ、許可されたリクエストとスコープ外の操作の拒否を確認しています。",
+    "changed": false
+  },
+  "alt10": {
+    "text": "最小権限の認証情報を作成するため、読み取り、アップロード、フルアクセスを選ぶDosyaのAPIキー権限の画面。",
+    "changed": false
+  },
+  "body0": {
+    "text": "dosyaの権限は段階的な包含関係ではなく、別々の操作の分類です。**アップロードのみ**には読み取りが含まれません。有効にしたプロトコルによって不足する操作が追加されることもありません。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" alt=\"4つのパネルでRead only、Upload only、Full accessを比較し、クライアントのメソッドを1つの分類に対応させ、許可されたリクエストとスコープ外の操作の拒否を確認しています。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>4つのパネルでRead only、Upload only、Full accessを比較し、クライアントのメソッドを1つの分類に対応させ、許可されたリクエストとスコープ外の操作の拒否を確認しています。<a class=\"workflow-map-full\" href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-scopes-workflow-map-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 権限の仕組み",
+    "changed": false
+  },
+  "body6": {
+    "text": "**Read only**では一覧表示とダウンロードができます。**アップロードのみ**ではアップロード処理とアップロード先フォルダーの作成ができますが、既存データの一覧表示や削除はできません。**フルアクセス**では読み取り、アップロード、移動、削除、その他の管理操作ができますが、メンバーのロールと制限は引き続き適用されます。",
+    "changed": false
+  },
+  "body8": {
+    "text": "RESTでは通常、GET、HEAD、OPTIONSに読み取り権限が必要です。すべての`/api/upload/*`ルートと`POST /api/folders`には書き込み権限が必要です。分類されていない変更操作は、安全のためFull accessの操作として扱われます。",
+    "changed": true,
+    "why": "説明を読みやすくしました。"
+  },
+  "body10": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. 確認や後片付けのリクエストを含め、クライアントが呼び出す正確なエンドポイントとメソッドを書き出してください。\n2. 必要な作業がすべて一覧表示またはダウンロードの場合は**Read only**を、取り込みだけを行い別の方法で確認できる場合は**アップロードのみ**を選択してください。\n3. 名前の変更、移動、共有、削除、または読み取りと制限された書き込みの組み合わせが必要な場合にのみ**フルアクセス**を選択してください。\n4. プロトコル、ワークスペース、接続元、使用量、有効期限の制限を追加してください。これらが操作権限の代わりになるとは考えないでください。\n5. キーを生成し、ステータスと出力によって選択した操作が機能すると確認できる、目的のリクエストを1つ実行してください。\n6. その分類外の安全なリクエストを1つ実行し、`This credential's scope is '<scope>' and cannot perform METHOD /path`が返ることを確認してください。",
+    "changed": false
+  },
+  "body14": {
+    "text": "## アップロードに関する重要な詳細",
+    "changed": false
+  },
+  "body16": {
+    "text": "Upload onlyのカードには**新しいファイルを追加してください。既存のファイルは読み取りも削除もできません。**と記載されています。アップロードのエンドポイントでは、存在する同名のファイルに新しいバージョンとして追加される場合があります。既存ファイルのバージョン履歴を決して変更してはならない連携では、一意のファイル名を使用してください。",
+    "changed": false
+  },
+  "body18": {
+    "text": "キーの実効アクセス範囲は、権限、選択した接続先、ワークスペースまたはフォルダーの範囲、現在のロール、IPと時間の条件、使用量制限、プランのルール、コンテンツのロックをすべて満たす範囲です。Full accessでもこれらの制御を回避できません。",
+    "changed": false
+  },
+  "body20": {
+    "text": "キーは作成後に編集できません。本番環境の認証情報の権限を狭めたり広げたりするには、複製可能な設定を複製し、新しいシークレットを生成してクライアントを移行し、検証後に以前のキーを失効してください。",
+    "changed": false
+  },
+  "body22": {
+    "text": "## 結果の確認",
+    "changed": false
+  },
+  "body24": {
+    "text": "選択したキーで必要な1種類の操作が実行され、境界を試すリクエストには正確なスコープ拒否が返されます。制限を追加の権限と取り違えることはありません。",
+    "changed": false
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"最小権限の認証情報を作成するため、読み取り、アップロード、フルアクセスを選ぶDosyaのAPIキー権限の画面。\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>必要な最小限の権限を選び、その境界の両側を検証してください。<a href=\"/screenshots/api-key-permission-2026-10-10.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body28": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body30": {
+    "text": "- [APIキーの作成と管理](/developers/api-key)\n- [キーをフォルダーに制限する](/developers/api-key-folder-access)\n- [利用可能なプロトコルを制限する](/developers/api-key-protocols)\n",
+    "changed": false
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "title": {
+    "text": "グループからファイルを外す",
+    "changed": false
+  },
+  "summary": {
+    "text": "dosya Desktopで個人用グループからファイルのピン留めを1件外し、ショートカットだけが消え、元のファイルはフォルダーに残っていることを確認します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14にapps/desktop/src/renderer/pages/GroupsPage.tsx、apps/desktop/src/renderer/lib/groups-api.ts、apps/mobile/app/groups.tsx、apps/web/src/components/files-sidebar.tsx、apps/api/src/pages/api/groups/[id]/files/[fileId].tsとその単体テストの実装を確認しました。本番環境のグループデータは変更していません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "グループから外す",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "お気に入り グループ",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosya ヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "クラウドストレージ",
+    "changed": false
+  },
+  "alt7": {
+    "text": "dosya Desktopのグループカードにピン留めしたファイルの行とグループから外すX、元の場所に残るファイルを示した図。",
+    "changed": false
+  },
+  "alt8": {
+    "text": "個別のファイルのピン留め解除と、グループや元のファイルの削除を区別するための個人用グループの内容。",
+    "changed": false
+  },
+  "body0": {
+    "text": "グループには、既存の項目への個人用ピンが保存されます。ファイルのピン留めを1件外しても、そのファイル、フォルダー、バージョン、コメント、共有、使用中のストレージ容量は変わりません。",
+    "changed": false
+  },
+  "body2": {
+    "text": "確認した**グループから外す**操作はdosya Desktopの**グループ**画面で利用できます。ブラウザとモバイルのグループ画面には、現在、項目を外すボタンは表示されません。",
+    "changed": false
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remove-from-group-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/remove-from-group-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/remove-from-group-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remove-from-group-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remove-from-group-workflow-map-2026-10-14.webp\" alt=\"dosya Desktopのグループカードにピン留めしたファイルの行とグループから外すX、元の場所に残るファイルを示した図。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>グループカードからピン留めを外し、ファイル画面で元の項目が残っていることを確認します。<a class=\"workflow-map-full\" href=\"/screenshots/remove-from-group-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/remove-from-group-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/remove-from-group-workflow-map-2026-10-14-dark.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body6": {
+    "text": "## 始める前に",
+    "changed": false
+  },
+  "body8": {
+    "text": "- dosya Desktopを開き、個人用グループがあるワークスペースを選びます。\n- **グループ**を選び、グループカードを探して項目数を控えます。\n- ピン留めしたファイルの通常のフォルダーと容量を控えます。グループには異なるフォルダーにある同名の項目も含められます。\n- ピン留めを変更できるのはグループの作成者だけです。他のユーザーのグループは、ワークスペースの管理者に対しても「Group not found」と表示されます。",
+    "changed": false
+  },
+  "body10": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. 必要に応じて目的のグループカードを展開し、ファイル名と表示された容量で対象のファイル行を見つけます。\n2. その行のXボタンを選択します。ツールチップは**グループから外す**です。\n3. デスクトップアプリはピン留めを外す操作をすぐに送信します。確認ダイアログは表示されません。\n4. グループ一覧が更新されるのを待ち、行が消え、カードの項目数が1件減ったことを確認します。\n5. **ファイル**を開き、控えたフォルダーに移動して元のファイルを開きます。",
+    "changed": true,
+    "why": "元のファイルの削除と混同しないようにしました。"
+  },
+  "body14": {
+    "text": "対象のファイルのピン留めがすでになくてもサーバーは成功を返すため、安全に再試行できます。削除のアクティビティが記録されるのは、保存済みのピンが実際に見つかった場合だけです。不明なグループや他のユーザーが所有するグループには「Group not found」が返されます。ネットワークやAPIによる拒否はデスクトップアプリのエラー通知に表示されます。",
+    "changed": false
+  },
+  "body16": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/organize-create-group-2026-10-12.webp\"><img src=\"/screenshots/organize-create-group-2026-10-12.webp\" alt=\"個別のファイルのピン留め解除と、グループや元のファイルの削除を区別するための個人用グループの内容。\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>グループ項目の横のXは、そのグループへの登録だけに影響します。別のグループ削除操作ではすべてのピン留めが外れますが、元のデータは残ります。<a href=\"/screenshots/organize-create-group-2026-10-12.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body18": {
+    "text": "## 操作後の確認",
+    "changed": false
+  },
+  "body20": {
+    "text": "その個人用グループからファイルが消え、元のフォルダーでは引き続き開けます。他のグループからは引き続き参照でき、他のユーザーの整理画面も変わりません。",
+    "changed": false
+  },
+  "body22": {
+    "text": "外した操作を自動で取り消す機能はありませんが、元に戻せます。ファイルの操作メニューを開き、**グループに追加**を選んで元のグループをもう一度選択してください。",
+    "changed": false
+  },
+  "body24": {
+    "text": "## うまくいかないとき",
+    "changed": false
+  },
+  "body26": {
+    "text": "**項目の横にXがない場合：** dosya Desktopのグループ画面を使っているか確認してください。ブラウザのサイドバーでもグループを展開できますが、項目の行からは対象を開くことしかできません。",
+    "changed": false
+  },
+  "body28": {
+    "text": "**誤ったファイルを外した場合：** ファイルは削除されていません。ファイル画面で元の項目を探し、もう一度グループに追加してください。",
+    "changed": false
+  },
+  "body30": {
+    "text": "**エラー後も行が残る場合：** 更新処理が成功を受け取らなかったため、一覧は更新されていません。サインイン中のアカウントがそのグループのオーナーであることを確認し、接続を回復して再試行してください。",
+    "changed": false
+  },
+  "body32": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body34": {
+    "text": "- [ファイルを整理する](/files/organize-files)\n- [ファイルを検索する](/files/search-files)\n",
+    "changed": false
+  }
+}

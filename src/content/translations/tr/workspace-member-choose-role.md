@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-member-choose-role",
   "locale": "tr",
-  "revision": 1,
-  "title": "Davet etmeden önce çalışma alanı rolü seçme",
+  "revision": 2,
+  "title": "Davet etmeden önce çalışma alanı rolünü seçin",
   "summary": "Davet etmeden önce yerleşik veya özel rol seçin. Davet edenin verebileceği izinlerle sınırlı kalın ve işin gerektirdiği en dar erişimi sınayın.",
   "category": "workspaces",
   "articleSlug": "workspace-member-choose-role",

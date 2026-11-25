@@ -2,9 +2,9 @@
 {
   "articleId": "hc-workspace-region-routing",
   "locale": "de",
-  "revision": 1,
-  "title": "Speicherregion und Routing eines Workspace verstehen",
-  "summary": "Prüfen Sie den bei Erstellung gewählten Speicherort, regionale Platzierung und Routing. Migrieren Sie Daten geprüft, wenn ein anderer Speicherort nötig ist.",
+  "revision": 3,
+  "title": "Speicherregion und Routing eines Workspaces verstehen",
+  "summary": "Prüfen Sie den bei Erstellung gewählten Speicherort, regionale Platzierung und Routing. Prüfen Sie die Daten bei der Migration, wenn ein anderer Speicherort nötig ist.",
   "category": "workspaces",
   "articleSlug": "region-and-routing",
   "status": "published",
@@ -26,7 +26,7 @@
 ---
 Der **Speicherort** wird bei der Workspace-Erstellung gewählt. dosya nutzt ihn für den Workspace-Dienst und den freigegebenen regionalen Objekt-Bucket. Uploads können keinen anderen Speicherort je Datei angeben.
 
-Der Speicherort bleibt fest. Ein schnellerer Netzweg, naher Edge-Knoten, Protokollendpunkt oder Upload-Position ändert ihn nicht.
+Der Speicherort bleibt fest. Ein schnellerer Netzweg, ein naher Edge-Knoten, ein Protokollendpunkt oder die Upload-Position ändert ihn nicht.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/region-and-routing-workflow-map-2026-10-14.webp" data-light-href="/screenshots/region-and-routing-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/region-and-routing-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/region-and-routing-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/region-and-routing-workflow-map-2026-10-14.webp" alt="Workspace-Speicherort prüfen: feste Erstellungsauswahl, aktueller Einstellungswert und geprüfter Kopierplan für einen anderen Speicherort." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Lesen Sie den gespeicherten Speicherort unter Workspace-Info. Bei neuen Anforderungen erstellen Sie einen Ziel-Workspace. Prüfen Sie Kopien vor dem Entfernen der Quelldaten. <a class="workflow-map-full" href="/screenshots/region-and-routing-workflow-map-2026-10-14.webp" data-light-href="/screenshots/region-and-routing-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/region-and-routing-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
@@ -51,26 +51,26 @@ Der Speicherortkatalog bietet derzeit 46 Städte in Nordamerika, Südamerika, Eu
 
 ## Routing ändert den Speicherort nicht
 
-- Bei aktivierter Einstellung kann die ungefähre Position beim Hochladen als Upload-Herkunft erfasst werden. Sie bestimmt keine Objektplatzierung.
+- Bei aktivierter Einstellung kann die ungefähre Position beim Hochladen als Upload-Herkunft erfasst werden. Sie bestimmt nicht, wo die Objekte gespeichert werden.
 - Browser-Uploads und -Downloads nutzen kurz gültige signierte Objekt-URLs des zugewiesenen Buckets. Der Netzweg durch Cloudflare ändert den gespeicherten Workspace-Speicherort nicht.
-- S3-Clients nutzen dokumentierte Signaturregion und Gateway-Endpunkt. Diese Protokollwerte belegen keinen Workspace-Umzug.
-- Kopien innerhalb desselben Workspace behalten die Region in Dateimetadaten. Ein Ziel-Workspace schreibt neue Einträge unter seiner eigenen Platzierung.
+- S3-Clients nutzen die dokumentierte Signaturregion und den Gateway-Endpunkt. Diese Protokollwerte belegen keinen Workspace-Umzug.
+- Kopien innerhalb desselben Workspaces behalten die Region in den Dateimetadaten bei. Neue Einträge im Ziel-Workspace werden an dessen eigenem Speicherort gespeichert.
 
 ## Fehler und Wiederherstellung
 
-**Location is fixed when a workspace is created.** Speicherortänderungen an `default_region` liefern HTTP 409. Keine Rolle oder Berechtigung umgeht dies. Erstellen Sie den nötigen Ziel-Workspace und migrieren Sie geprüft.
+**Location is fixed when a workspace is created.** Speicherortänderungen an `default_region` liefern HTTP 409. Keine Rolle oder Berechtigung umgeht dies. Erstellen Sie den nötigen Ziel-Workspace und prüfen Sie die Daten bei der Migration.
 
-**Die Liste der Speicherregionen ließ sich nicht laden. Wiederholen** Wiederholen Sie die Kataloganfrage. Bleibt sie erfolglos, ist Erstellung ohne manuelle Wahl möglich. Der Server wählt seinen aktuellen geografischen Vorschlag.
+**Die Liste der Speicherregionen ließ sich nicht laden. Wiederholen** Wiederholen Sie die Kataloganfrage. Bleibt sie erfolglos, ist die Erstellung ohne manuelle Wahl möglich. Der Server wählt seinen aktuellen geografischen Vorschlag.
 
-**Wählen Sie einen Speicherort für diesen Workspace.** Die Auswahl wurde geladen, aber keine Option gewählt. Wählen Sie vor Senden die genehmigte Stadt.
+**Wählen Sie einen Speicherort für diesen Workspace.** Die Auswahl wurde geladen, aber keine Option gewählt. Wählen Sie vor dem Absenden die genehmigte Stadt.
 
-**Von Ihrem Tarif sind nur … GB noch nicht zugeteilt.** Die optionale Zielobergrenze übersteigt die freien ganzen GB. Senken Sie die gewünschte Obergrenze oder die Grenze eines anderen eigenen Workspace, oder ergänzen Sie Speicher.
+**Von Ihrem Tarif sind nur … GB noch nicht zugeteilt.** Die optionale Zielobergrenze übersteigt die noch verfügbaren ganzen GB. Senken Sie die gewünschte Obergrenze oder die Grenze eines anderen eigenen Workspaces, oder fügen Sie Speicher hinzu.
 
-**Free plan allows a maximum of 3 workspaces. Upgrade to create more.** Die Regionswahl selbst hat keine Tarifgrenze. Ein Free-Inhaber mit drei Workspaces muss für das Umzugsziel upgraden oder eigene Workspaces reduzieren.
+**Free plan allows a maximum of 3 workspaces. Upgrade to create more.** Die Regionswahl selbst hat keine Tarifgrenze. Ein Free-Inhaber mit drei Workspaces muss für das Umzugsziel auf einen höheren Tarif wechseln oder die Anzahl eigener Workspaces verringern.
 
 ## Erwartetes Ergebnis
 
-Workspace-Info zeigt nach Neuladen denselben festen Speicherort. War ein Wechsel nötig, zeigt der Ziel-Workspace seinen eigenen gewählten Speicherort. Geprüfte Kopien sind dort vor jeder endgültigen Quellbereinigung zugänglich.
+Workspace-Info zeigt nach dem Neuladen denselben festen Speicherort. War ein Wechsel nötig, zeigt der Ziel-Workspace seinen eigenen gewählten Speicherort. Geprüfte Kopien sind dort vor jeder endgültigen Quellbereinigung zugänglich.
 
 ## Weitere Anleitungen
 

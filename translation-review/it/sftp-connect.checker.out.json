@@ -1,0 +1,94 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Collegare un client SFTP",
+    "summary": "Configura host, porta e password SFTP, verifica la chiave host SSH e prova i trasferimenti entro i limiti del gateway.",
+    "verification": "Esaminato il 2026-10-14 rispetto a ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧; ⟦KEEPTOKENN⟧; ⟦KEEPTOKENO⟧; ⟦KEEPTOKENP⟧; ⟦KEEPTOKENQ⟧; ⟦KEEPTOKENR⟧; ⟦KEEPTOKENS⟧; ⟦KEEPTOKENT⟧; ⟦KEEPTOKENU⟧; ⟦KEEPTOKENV⟧. Mappa e connessione derivate dai sorgenti, senza impronta di produzione o certificazione con client reale. Esaminati OPEN/CLOSE: gli handle di scrittura iniziano vuoti, CLOSE a zero byte salta il caricamento e il gateway attuale non supporta riprese persistenti. Riferimenti ufficiali: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Correzione mirata verificata il 2026-10-23 rispetto a ⟦KEEPTOKENW⟧, ⟦KEEPTOKENX⟧, ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧ e ⟦KEEPTOKENAA⟧. Distinti tempi delle cache SFTP dalla propagazione separata dell’autorizzazione API; precisate latenza configurabile degli elenchi e sostituzione delle versioni. Revisione completa e acquisizioni mantengono data e ambito originali. Nessuna azione in produzione.",
+    "keyword0": "connessione SFTP",
+    "keyword1": "host SFTP",
+    "keyword2": "credenziale SFTP",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Connessione SFTP con host sftp.dosya.dev, porta 2222, verifica chiave host, scelta dello spazio di lavoro e confronto dei byte di prova.",
+    "body0": "Connettiti a **sftp.dosya.dev**, porta **2222**, con **SFTP su SSH**. Il nome utente è l’email dell’account dosya e la password è una chiave API completa. Il servizio offre solo operazioni sui file: non è FTP, FTPS né una shell SSH interattiva.",
+    "body2": "## Crea credenziali utilizzabili dal client",
+    "body4": "Nell’app web scegli lo spazio di lavoro e apri **Integrazioni → SFTP**. Se appare ⟦KEEPTOKENBS⟧, chiedi accesso al proprietario o amministratore prima di creare un profilo nel client. Accesso SFTP e permessi di caricamento, download ed eliminazione sono decisioni separate del ruolo.",
+    "body6": "Apri ⟦KEEPTOKENBT⟧. In ⟦KEEPTOKENBU⟧ dai alla chiave un nome per questo computer e scegli **Sola lettura** per elenchi e download o ⟦KEEPTOKENBV⟧ per caricamento e gestione. Scegli ⟦KEEPTOKENBW⟧, seleziona **SFTP** e il vincolo ⟦KEEPTOKENBX⟧ adatto. Generala e conserva il segreto mostrato una sola volta in privato.",
+    "body8": "Non scegliere ⟦KEEPTOKENBY⟧ per una credenziale SFTP: il protocollo rifiuta chiavi vincolate a cartelle. I vincoli a spazi di lavoro sono supportati. Una chiave ⟦KEEPTOKENBZ⟧ non può eseguire gli elenchi richiesti da questa guida. Evita anche restrizioni sugli IP consentiti: il gateway contatta l’API per tuo conto, quindi l’API non può verificare l’indirizzo originale e rifiuta la chiave limitata per IP. Restano valide scadenza, orari attivi e restrizioni d’uso applicabili.",
+    "body10": "## Configura la connessione",
+    "body12": "| Impostazione client | Valore dosya |\n| --- | --- |\n| Protocollo | SFTP / SSH File Transfer Protocol |\n| Host | ⟦KEEPTOKENAC⟧ |\n| Porta | ⟦KEEPTOKENAD⟧ |\n| Nome utente | Email dell’account proprietario della chiave, rispettando maiuscole e minuscole |\n| Autenticazione | Password |\n| Password | Chiave API ⟦KEEPTOKENAE⟧ completa |\n| Cartella iniziale | ⟦KEEPTOKENAF⟧ per l’elenco degli spazi di lavoro |",
+    "body14": "Il server supporta l’autenticazione con password, non con chiave pubblica SSH. L’email non è un nome di spazio di lavoro e qui non si accede con la password dell’account. Salva la chiave solo nell’archivio privato delle credenziali del client.",
+    "body16": "⟦KEEPTOKENBE⟧⟦KEEPTOKENBF⟧⟦KEEPTOKENBG⟧⟦KEEPTOKENBH⟧⟦KEEPTOKENBI⟧⟦KEEPTOKENBJ⟧⟦KEEPTOKENBK⟧⟦KEEPTOKENBL⟧Usa l’autenticazione con password per la chiave API, poi scegli lo spazio di lavoro prima di trasferire un campione. ⟦KEEPTOKENBM⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBN⟧.⟦KEEPTOKENBO⟧⟦KEEPTOKENBP⟧",
+    "body18": "Per OpenSSH tieni separata l’email dall’host usando l’opzione utente SSH:",
+    "body22": "Sostituisci l’email di esempio con la tua. Inserisci la chiave API solo alla richiesta di password; comandi, script salvati e cronologia della shell non devono contenere segreti. ⟦KEEPTOKENAG⟧ seleziona la porta SFTP; ⟦KEEPTOKENAH⟧ minuscola ha un altro significato. Il client deve essere installato sul computer.",
+    "body24": "## Controlla l’host prima dell’autenticazione",
+    "body26": "Alla prima connessione può apparire un’impronta della chiave host SSH con richiesta di fiducia. La chiave host identifica il server, mentre la chiave API identifica il tuo account. Prima di accettare, confronta nome host, porta, tipo di chiave e impronta con un valore attendibile ottenuto dall’assistenza dosya o dall’amministratore tramite un altro canale. Questa guida non contiene un’impronta di produzione certificata; ottenere una chiave solo con ⟦KEEPTOKENAI⟧ non prova l’identità.",
+    "body28": "Se appare **⟦LITERALB⟧**, fermati e conferma che la modifica sia legittima prima di cambiare le voci degli host noti. Non impostare ⟦KEEPTOKENAJ⟧ come soluzione abituale. La fiducia salvata è indipendente dalla password del client: sostituire la chiave API non risolve una chiave host diversa.",
+    "body30": "## Passaggi: naviga e verifica un trasferimento",
+    "body32": "1. Connettiti e usa ⟦KEEPTOKENAK⟧ e ⟦KEEPTOKENAL⟧. In ⟦KEEPTOKENAM⟧, SFTP elenca gli spazi disponibili alla chiave e al ruolo. Non espone le raccolte All o viste intelligenti di WebDAV.\n2. Usa ⟦KEEPTOKENAN⟧, sostituendo l’esempio con un nome elencato. Funziona anche lo slug dello spazio. Usa di nuovo ⟦KEEPTOKENAO⟧ per vedere cartelle e file effettivi.\n3. Entra in una cartella esistente o creane una di prova con ⟦KEEPTOKENAP⟧, se consentito. Non puoi creare spazi dalla radice SFTP.\n4. Carica un file locale di prova non vuoto con nome unico usando ⟦KEEPTOKENAQ⟧. Attendi il completamento e l’eventuale risposta finale di chiusura. Il gateway conferma al momento della chiusura: il 100% può precedere il completamento nel cloud.\n5. Verifica nome e dimensione in ⟦KEEPTOKENCA⟧ di dosya nello stesso spazio e cartella. Scarica con ⟦KEEPTOKENAR⟧ e confronta byte o SHA-256 con l’originale.\n6. Riconnettiti e ripeti l’elenco per confermare la posizione salvata. Le modifiche da un altro client possono apparire con ritardo; la cache delle cartelle è di 10 secondi per impostazione predefinita, mentre le assenze sono ricontrollate.",
+    "body34": "Chi ha sola lettura può verificare un campione remoto noto con ⟦KEEPTOKENAS⟧. I download ordinari possono leggere a offset; le letture grandi da 64 MiB in su usano intervalli limitati, quindi tempo al primo byte e velocità possono variare. Non è disponibile un comando hash sul server né una shell: calcola gli hash localmente sull’origine e sulla copia scaricata.",
+    "body36": "## Risultato previsto",
+    "body38": "Il percorso dello spazio elenca i file previsti e un campione scaricato completo corrisponde all’originale. Un campione caricato diventa un normale file in File di dosya solo dopo la conferma nel cloud; non è un link pubblico.",
+    "body40": "## Operazioni supportate e limiti",
+    "body42": "Il gateway gestisce elenco/stat, ⟦KEEPTOKENAT⟧, ⟦KEEPTOKENAU⟧, ⟦KEEPTOKENAV⟧, rinomina/spostamento, ⟦KEEPTOKENAW⟧ e ⟦KEEPTOKENAX⟧. Le richieste di attributi ⟦KEEPTOKENAY⟧/⟦KEEPTOKENAZ⟧ sono accettate senza cambiare i permessi dello spazio dosya. Link simbolici e shell/exec SSH non sono supportati. Un client che cerca una shell deve continuare in modalità solo SFTP.",
+    "body44": "La configurazione distribuita imposta un limite di caricamento di **352 MiB (369.098.752 byte)**. Una distribuzione può impostarne uno inferiore; l’errore indica il valore attivo in MB. Questo limite è indipendente dallo spazio totale del piano. Regole su dimensioni ed estensioni, spazio residuo e limiti espliciti di credenziale o ruolo possono rifiutare file più piccoli. Account gratuiti e a pagamento possono usare SFTP; i limiti del piano su richieste e simultaneità non si applicano al protocollo, ma restano validi traffico in uscita giornaliero e limiti espliciti. Inizia con un trasferimento e riduci la simultaneità se il servizio segnala limitazioni.",
+    "body46": "I caricamenti restano temporaneamente nella sessione SFTP fino a CLOSE; quelli vuoti attualmente non creano file. Un caricamento interrotto non è riprendibile in modo persistente. **Non usare Resume, Append, ⟦KEEPTOKENBA⟧ o ⟦KEEPTOKENBB⟧ per il caricamento**: il server attuale non ricarica la parte precedente quando apre una scrittura. Ricomincia dall’offset zero, preferibilmente con un nuovo nome.",
+    "body48": "Caricare un file completo con un nome esistente passa l’ID esistente al percorso di caricamento con versioni di dosya. Può sostituire i byte correnti e aggiungere una versione; la cronologia è predefinita a 10, salvo configurazione diversa, ed è soggetta a conservazione e rimozione. Conserva originali indipendenti prima di sostituire. ⟦KEEPTOKENBC⟧ e l’eliminazione di cartelle spostano i contenuti idonei nel cestino e revocano i link. Il cestino conserva sette giorni per proprietari gratuiti o 30 per gli altri; l’eliminazione definitiva è irreversibile. Ripristinare contenuti non riattiva un vecchio URL revocato.",
+    "body50": "## Diagnostica i rifiuti",
+    "body52": "| Messaggio o stato | Azione |\n| --- | --- |\n| Autenticazione con password fallita | Controlla maiuscole nell’email, chiave completa, protocollo SFTP, vincolo allo spazio, scadenza e restrizioni di cartella o IP. Tentativi ripetuti possono bloccare temporaneamente l’IP. |\n| ⟦KEEPTOKENCB⟧ | Chiedi accesso allo spazio di lavoro; cambiare client non aggira il controllo del ruolo. |\n| **access to that workspace is not permitted for this credential** (stato SFTP 3) | Verifica appartenenza e permesso SFTP del ruolo. |\n| **no such file or directory** (stato 2) | Controlla nome e percorso elencati; risorse non visibili possono risultare assenti. |\n| **the parent directory does not exist or is not writable by this credential** | Entra in uno spazio o cartella esistente e verifica i permessi di creazione e caricamento. |\n| **⟦LITERALC⟧** (o altro valore attivo) | Usa il caricamento web o un protocollo adatto per un file oltre il limite; non dividere gli offset per aggirarlo. |\n| **close failed: API 403 …** o **close failed: API 429 (rate limited - back off and retry) …** | Esamina il dettaglio di permesso o regola oppure attendi. WRITE riuscito non prova che CLOSE abbia confermato. |\n| **access to this workspace was revoked while the upload was in flight** | La conferma finale è rifiutata; contatta il proprietario senza riprendere la scrittura parziale. |",
+    "body54": "SFTP traduce API 403 in permesso negato, 404 in file inesistente e altri errori nello stato 4; un client può mostrare solo questi nomi generici. I dettagli del server sono limitati a 180 caratteri e oscurano segreti simili a chiavi. Annota operazione, errore e ora senza esporre credenziali.",
+    "body56": "## Disconnetti e revoca",
+    "body58": "Usa ⟦KEEPTOKENBD⟧ o disconnetti il client. Rimuovi separatamente le credenziali salvate e revoca la chiave dedicata in ⟦KEEPTOKENCC⟧ quando l’accesso deve terminare. Le cache degli accessi SFTP riusciti e dei permessi di ruolo durano ciascuna fino a 60 secondi, ma l’autorizzazione API ha cache separate: 60 secondi non garantiscono la revoca completa. Dopo la propagazione dell’invalidazione, riconnettiti e verifica che l’azione richiesta venga rifiutata. Una connessione già aperta non prova che una chiave revocata possa ancora confermare operazioni. Revocare credenziali non elimina i file esistenti.",
+    "body60": "## Guide correlate",
+    "body62": "- [Recuperare un trasferimento SFTP interrotto](⟦KEEPTOKENBQ⟧)\n- [Configurazione e restrizioni delle chiavi API](⟦KEEPTOKENBR⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "verification": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body4": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body6": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body8": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body12": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body28": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body32": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body34": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body38": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body42": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body44": {
+      "decimal": "Il punto separa le migliaia nei byte interi.",
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body46": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body52": {
+      "nbsp": "Messaggio tecnico riportato con le unità originali.",
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    },
+    "body58": {
+      "term": "Il contesto identifica lo spazio di lavoro; pin indica un vincolo, select significa scegliere e i messaggi del protocollo restano letterali."
+    }
+  }
+}

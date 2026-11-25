@@ -1,0 +1,115 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Scegliere tra rclone copy e sync",
+    "summary": "Confronta rclone copy e sync, controlla in anteprima le eliminazioni nella destinazione, comprendi versioni e conservazione nel cestino e verifica il risultato.",
+    "verification": "Fonti verificate il 2026-10-14: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}. Riferimenti ufficiali: https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_check/; https://rclone.org/webdav/; https://rclone.org/{keep00014}. La cronologia rclone-copy del 2026-10-11 verifica solo la conservazione con copy, non l’eliminazione remota con sync. Mantenuta l’illustrazione corretta di copy e sync, rimossa l’immagine promozionale. Esempi verificati in sicurezza su file locali; nessuna sincronizzazione in produzione eseguita. Revisione del repository locale; comandi controllati senza credenziali di produzione.",
+    "keyword0": "rclone confronto copy e sync",
+    "keyword1": "simulazione rclone",
+    "keyword2": "eliminazione nella destinazione",
+    "keyword3": "sincronizzazione WebDAV",
+    "keyword4": "versioni file",
+    "keyword5": "conservazione nel cestino",
+    "keyword6": "archiviazione cloud",
+    "alt10": "Procedura per scegliere tra rclone copy e sync: confronta i comandi e scegli copy per conservare i file aggiuntivi nella destinazione o sync per una copia speculare; il comando scelto ha gli effetti di eliminazione desiderati.",
+    "body0": "Scegli {keep00020} se i file presenti solo nella destinazione devono rimanere. Scegli {keep00021} solo se la destinazione deve rispecchiare un’origine completa e affidabile. Entrambi possono sostituire un file modificato allo stesso percorso relativo; solo sync rimuove anche i file di destinazione assenti dall’origine.",
+    "body2": "| Operazione | Effetto da locale a dosya | Effetto da dosya a locale |\n| --- | --- | --- |\n| {keep00022} | Aggiunge o aggiorna i file cloud selezionati; conserva quelli presenti solo nel cloud | Aggiunge o aggiorna i file locali; conserva quelli presenti solo in locale |\n| {keep00023} | Rende la destinazione cloud selezionata uguale all’origine, incluse le eliminazioni | Rende la destinazione locale selezionata uguale all’origine cloud, incluse le eliminazioni |",
+    "body4": "L’origine è il {keep00061} percorso e la destinazione è il **secondo** percorso. Sono operazioni unidirezionali, non una sincronizzazione bidirezionale. Consulta i riferimenti ufficiali [copy]({keep00051}) e [sync]({keep00052}).",
+    "body6": "{keep00042}{keep00043}{keep00044}{keep00045}{keep00046}Procedura per scegliere tra rclone copy e sync: confronta i comandi e scegli copy per conservare i file aggiuntivi nella destinazione o sync per una copia speculare; il comando scelto ha gli effetti di eliminazione desiderati. {keep00047}Apri lo screenshot a dimensione intera{keep00048}.{keep00049}{keep00050}",
+    "body8": "## Configura una connessione remota funzionante prima di scegliere",
+    "body10": "Esegui {keep00024} dopo aver installato rclone da [rclone downloads]({keep00053}). Per WebDAV dosya crea una chiave in [Profilo → Chiavi API]({keep00054}) e consenti **WebDAV** nelle restrizioni dei protocolli. Scegli {keep00062} per una destinazione remota da rispecchiare, perché l’eliminazione richiede quell’ambito; l’appartenenza deve comunque consentire caricamento, creazione di cartelle e i permessi di eliminazione appropriati. Una chiave in sola lettura basta per un’origine cloud scaricata in locale.",
+    "body12": "Copia **Integrazioni → WebDAV → Indirizzo del servizio e credenziali** per lo spazio di lavoro desiderato. In {keep00025}, crea {keep00026} con Storage {keep00027}, Vendor {keep00028}, quell’URL HTTPS completo, l’email del proprietario della chiave come User e la chiave API completa nella richiesta nascosta Password. Lascia vuoto il token bearer e conserva la connessione. Il [riferimento WebDAV]({keep00055}) documenta queste opzioni; non includere la configurazione privata nella diagnostica condivisa.",
+    "body16": "I montaggi ordinari mostrano sei raccolte; usa {keep00063} per la struttura reale scrivibile. Una chiave ancorata a una cartella mostra invece direttamente gli elementi interni consentiti: rimuovi il prefisso {keep00029} e usa il percorso relativo. Limita la copia speculare a una sottocartella dedicata, non alla radice della connessione, a una vista intelligente o a uno spazio di lavoro con file altrui. File di origine nascosti o inaccessibili possono rendere incompleto l’elenco: verifica che contenga tutto ciò che la destinazione deve conservare.",
+    "body18": "## Passaggi: prova un esempio innocuo",
+    "body20": "Usa una cartella locale {keep00030} preparata e una destinazione di prova separata {keep00031}. Il contenuto della cartella di origine va nella destinazione senza un ulteriore livello con il nome della cartella di origine.",
+    "body24": "Controlla i percorsi indicati e ogni eliminazione prevista. Una simulazione può mostrare totali previsti, ma non ha copiato né eliminato nulla in modo permanente. Se un file presente solo da remoto va conservato, il secondo piano è l’operazione sbagliata per quella cartella. Racchiudi tra virgolette i percorsi con spazi e verifica la cartella attuale del terminale prima di usare percorsi relativi.",
+    "body26": "Un’origine locale vuota o sbagliata è particolarmente pericolosa per una copia speculare: può far apparire indesiderati i file nella destinazione. I filtri cambiano l’insieme selezionato e {keep00032} permette a sync di rimuovere anche gli elementi esclusi dalla destinazione. Non aggiungerlo per risolvere una differenza non spiegata. Di norma rclone evita le eliminazioni nella destinazione dopo errori; {keep00033} cambia questa protezione. Gli effetti sono documentati in [rclone sync]({keep00056}).",
+    "body28": "## Esegui copy oppure approva consapevolmente la copia speculare",
+    "body30": "Per la prova additiva:",
+    "body34": "Dopo aver verificato l’anteprima di sync e che ogni elemento solo nella destinazione possa essere rimosso, esegui:",
+    "body38": "Il secondo comando esegue eliminazioni reali; questa guida non lo esegue per te. Gli screenshot dosya già verificati dimostrano un esempio riuscito di {keep00064} e la conservazione di un file presente solo da remoto. Non mostrano un’eliminazione completata con sync. Gli esempi sync seguono il comportamento ufficiale del comando e l’eliminazione dosya verificata nelle fonti.",
+    "body40": "Invertire i percorsi rende la cartella locale la destinazione. Per esempio, {keep00034} può eliminare file presenti solo in locale in {keep00035}. Il cestino dosya non può ripristinare un file rimosso solo dal computer; conserva una copia di sicurezza locale indipendente prima di sincronizzare in quella direzione.",
+    "body42": "## Cosa significano sostituzione ed eliminazione in dosya",
+    "body44": "Quando rclone invia contenuto diverso a un file attivo con lo stesso nome nella stessa cartella cloud reale, WebDAV scrive una **nuova versione del file esistente**, mantenendone l’identità. {keep00036} non significa quindi “non sovrascrivere mai”. Con Vendor {keep00037}, i confronti di metadati e hash di rclone sono limitati; i file che decide di ritrasmettere possono produrre altre versioni.",
+    "body46": "Il limite predefinito della cronologia dello spazio di lavoro è **10 versioni**; un limite configurato non positivo disabilita il limite numerico. Per i proprietari del piano gratuito, le versioni precedenti possono essere rimosse dopo {keep00065}, mantenendo la più recente. Il limite numerico vale anche per gli spazi di lavoro a pagamento, quindi la cronologia non garantisce un ripristino illimitato. I dati originali e delle versioni conservate occupano spazio.",
+    "body48": "Una richiesta WebDAV DELETE sposta il file cloud nel cestino e ne revoca i link di condivisione; eliminare una cartella sposta nel cestino la sua struttura. I permessi dipendono dalla proprietà di ogni elemento interessato. Un file bloccato, un antenato bloccato o una copia di sicurezza bloccata possono rifiutare l’operazione anche con una chiave ad accesso completo. Nel cestino i file occupano spazio fino all’eliminazione definitiva.",
+    "body50": "Ripristina i contenuti cloud eliminati idonei tramite {keep00066} prima della scadenza. La finestra di eliminazione automatica è {keep00067} per i proprietari di spazi di lavoro effettivamente gratuiti e {keep00068} per gli altri; dipende dal piano effettivo del proprietario, non dall’abbonamento dell’operatore rclone. L’eliminazione definitiva rimuove dati e versioni conservate in modo irreversibile. Non dare per scontato che il ripristino riattivi i link revocati.",
+    "body52": "## Verifica il completamento oltre alla barra di avanzamento",
+    "body56": "Registra lo stato di uscita del comando di trasferimento prima dell’elenco: {keep00038} in una shell POSIX o {keep00039} in PowerShell. L’uscita **0** indica che non restano errori, ma non necessariamente che sia avvenuto un trasferimento. Esamina uscite diverse da zero ed errori secondo [l’elenco dei codici di rclone]({keep00057}).",
+    "body58": "{keep00040} confronta il contenuto di origine con i byte scaricati dalla destinazione senza modificare file, consentendo elementi aggiuntivi nella destinazione dopo copy. Dopo sync ometti {keep00041} se vuoi segnalare anche differenze su entrambi i lati. Consulta [rclone check]({keep00058}). Controlla la cartella dosya in {keep00069} e, se volevi eliminare, controlla anche {keep00070} e l’elenco attivo restante.",
+    "body60": "Questi controlli rileggono i dati cloud e consumano traffico in uscita. Spazio di archiviazione dello spazio di lavoro, restrizioni di caricamento, concorrenza di chiave e ruolo e quote giornaliere di traffico continuano a limitare l’esecuzione. Se ricevi HTTP **429**, usa l’indicazione di attesa del server se disponibile e verifica il limite applicabile invece di riprovare subito in ciclo.",
+    "body62": "## Recupera da una copia speculare rifiutata o parziale",
+    "body64": "- **API key scope must be 'full' to delete** indica un ambito insufficiente della chiave; **Delete not allowed** indica un rifiuto legato a ruolo o proprietà. Un caricamento riuscito non dimostra che tu possa eliminare ogni elemento nella destinazione.\n- {keep00071} (423) richiede di risolvere il blocco del file o di una cartella superiore; ripetere i comandi non lo aggira.\n- Alcuni trasferimenti possono completarsi prima di un errore successivo. Controlla destinazione attiva, cestino e cronologia delle versioni prima di riprovare; un’uscita diversa da zero non annulla i caricamenti riusciti.\n- Se sono stati cestinati file sbagliati, ferma l’attività, ripristina subito gli elementi cloud idonei e verifica separatamente le versioni sostituite. Se la destinazione locale è danneggiata, recupera dalla copia di sicurezza locale.",
+    "body66": "Usa copy come scelta predefinita quando la destinazione contiene file creati indipendentemente. Usa una cartella speculare dedicata e rivedi una nuova simulazione ogni volta che cambiano la selezione dell’origine o la destinazione.",
+    "body68": "## Risultato previsto",
+    "body70": "Copy conserva gli elementi presenti solo nella destinazione; un sync approvato consapevolmente li rimuove dalla destinazione selezionata. Verifica separatamente sostituzioni ed eliminazioni, senza presumere che un riepilogo di trasferimento riuscito dimostri una possibilità di recupero completa.",
+    "body72": "## Guide correlate",
+    "body74": "- [Configurare e provare rclone]({keep00059})\n- [Scaricare file con rclone]({keep00060})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "summary": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "verification": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "keyword0": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "keyword6": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "alt10": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body0": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body2": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body6": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body10": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body12": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body16": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body20": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body24": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body26": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body34": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body38": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body50": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body58": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body60": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    },
+    "body70": {
+      "term": "Sync è il nome letterale del comando rclone; remoto indica un file o una destinazione, non sempre la connessione. Gli altri avvisi riguardano il contesto tecnico o parole con significato diverso dalla voce del glossario."
+    }
+  }
+}

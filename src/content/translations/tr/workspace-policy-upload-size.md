@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-policy-upload-size",
   "locale": "tr",
-  "revision": 1,
-  "title": "Çalışma alanı yükleme boyutu ilkesini ayarlama",
+  "revision": 3,
+  "title": "Çalışma alanında yükleme boyutu sınırını ayarlayın",
   "summary": "Yüklenen tek bir dosyanın üst sınırını belirleyin, GiB cinsinden boyut denetimini ve farklı yükleme yollarını öğrenin, üretim verisini riske atmadan sınırı deneyin.",
   "category": "workspaces",
   "articleSlug": "workspace-policy-upload-size",
@@ -24,7 +24,7 @@
   "sourceHash": "58c3fe2660de6a62b62a31aee59aee8e2e4c81a9afb61972e3eee622a120e6a1"
 }
 ---
-**Yüklenen dosya boyutu sınırı**, çalışma alanında tek dosya için geçerli üst sınırdır. Hesap depolama alanından, toplam çalışma alanı kotasından, üye başına depolamadan, eşzamanlı yükleme sınırlarından ve API kimlik bilgisi sınırlarından bağımsız uygulanır.
+**Yüklenen dosya boyutu sınırı**, çalışma alanında tek dosya için geçerli üst sınırdır. Hesap depolama alanından, toplam çalışma alanı kotasından, üye başına depolamadan, eşzamanlı yükleme sınırlarından ve API erişim bilgisi sınırlarından bağımsız uygulanır.
 
 Değer GB olarak gösterilir ancak ikili bayt üzerinden denetlenir: girilen bir GB, 1.073.741.824 bayta eşittir. Üst sınırla aynı boyuttaki dosya bu kuralı geçer; bir bayt fazlası reddedilir.
 
@@ -34,9 +34,9 @@ Değer GB olarak gösterilir ancak ikili bayt üzerinden denetlenir: girilen bir
 
 Yerleşik Sahip ve Yönetici rolleri bu alanı değiştirebilir. Özel rol için hem **Ayarlara erişim** hem **Dosya boyutu üst sınırını değiştir** gerekir. Ayarı düzenleyemeyen üyeler de dosya göndermeden önce geçerli yükleme kısıtını görebilir.
 
-Uygulanabilir bir ilke için en az 1 GB tam sayı kullanın. API, depolamayla ilgili ayarları tam GB’ye yuvarlar; bu sınırı temizlemek için alanın boş bırakılmasına izin verir ve çalışma alanı sahibinin etkin depolama hakkını aşan sayıyı reddeder. Negatif veya sayı olmayan girdi kabul edilmez. `0` girmek sıfır baytlık sınır oluşturup boş olmayan tüm dosyaları engeller; dosya başına çalışma alanı sınırı istemiyorsanız alanı boş bırakın.
+Uygulanabilir bir ilke için en az 1 GB olacak şekilde tam sayı girin. API, depolamayla ilgili ayarları tam GB’ye yuvarlar; bu sınırı temizlemek için alanın boş bırakılmasına izin verir ve çalışma alanı sahibinin etkin depolama hakkını aşan sayıyı reddeder. Negatif veya sayı olmayan girdi kabul edilmez. `0` girmek sıfır baytlık sınır oluşturup boş olmayan tüm dosyaları engeller; dosya başına çalışma alanı sınırı istemiyorsanız alanı boş bırakın.
 
-Sunucu, devam ettirilebilir yüklemeyi başlatmadan önce beyan edilen boyutu denetler; tamamlandığında alınan gerçek baytları da yeniden kontrol eder. Dosya boyutunu düşük bildirmek ilkeyi aşamaz. Aynı boyut denetimi normal yükleme oturumlarının yanı sıra toplu işlem, senkronizasyon ve içe aktarma gibi ölçülen bayt yollarını kapsar; istemci veya protokol ayrıca daha düşük sınır uygulayabilir.
+Sunucu, devam edilebilir yüklemeyi başlatmadan önce beyan edilen boyutu denetler; tamamlandığında alınan gerçek baytları da yeniden kontrol eder. Dosya boyutunu düşük bildirmek ilkeyi aşamaz. Aynı boyut denetimi normal yükleme oturumlarının yanı sıra toplu işlem, senkronizasyon ve içe aktarma gibi baytların ölçüldüğü aktarım yollarını kapsar; istemci veya protokol ayrıca daha düşük sınır uygulayabilir.
 
 ## Adımlar
 
@@ -55,7 +55,7 @@ Sunucu, devam ettirilebilir yüklemeyi başlatmadan önce beyan edilen boyutu de
 
 - Ön denetim yanıtları, kimliği doğrulanmış çalışma alanı üyelerine `max_file_size_gb` bilgisini sunar; böylece istemciler yükleme öncesinde uyarabilir.
 - Çalışma alanı kuralını aşan dosya **File exceeds the … GB size limit for this workspace** yanıtını alır.
-- Daha sıkı bayt sınırı olan kimlik bilgisi önce kendi HTTP 413 yanıtını verebilir. Hem kimlik bilgisi hem çalışma alanı kuralı geçilmelidir.
+- Daha sıkı bayt sınırı olan erişim bilgisi önce kendi HTTP 413 yanıtını verebilir. Hem erişim bilgisi hem çalışma alanı kuralı geçilmelidir.
 - Çok parçalı gövde, başlatma sırasında bildirilen boyutla eşleşmelidir; büyük gövde **Upload body is larger than the file_size declared at init** yanıtını alabilir.
 - Özel küçük toplu işlem uç noktası, çalışma alanı ayarı daha yüksek olsa bile dosya başına bağımsız 5 MiB aktarım sınırına sahiptir ve **File too large for batch** yanıtını verebilir.
 
@@ -69,13 +69,13 @@ Bu değer düşürüldüğünde mevcut dosyalar ve tamamlanmış sürümler yeni
 
 **max file size gb cannot exceed your plan's … GB storage limit. Upgrade your plan for more.** Değeri planda belirtilen sınıra indirin. Tek dosya geçerli depolama alanı hakkının tamamını aşamaz.
 
-**Sınırın altında olduğu düşünülen dosya reddediliyor.** İşletim sisteminin yuvarlanmış gösterimi yerine gerçek bayt boyutunu kontrol edin; ardından kimlik bilgisi, plan, toplam çalışma alanı, üye başına depolama, uzantı ve toplu aktarım sınırlarını inceleyin.
+**Sınırın altında olduğu düşünülen dosya reddediliyor.** İşletim sisteminin yuvarlanmış gösterimi yerine gerçek bayt boyutunu kontrol edin; ardından erişim bilgisi, plan, toplam çalışma alanı, üye başına depolama, uzantı ve toplu aktarım sınırlarını inceleyin.
 
 **Kaydet bildirimi görünmüyor.** Arayüz **Kaydedilemedi** mesajını gösterir ve sunucudaki önceki değeri korur. Yeni değere güvenmeden önce Ayarlar sayfasını yenileyin.
 
 ## Beklenen sonuç
 
-Kaydedilen tam GB sınırı yenilemeden sonra da görünür. Sınırın altındaki veya tam boyutundaki denetimli dosya bu kuralı geçebilir; büyük dosya çalışma alanında tamamlanmış öğe olmadan reddedilir. Mevcut dosyalar ayar değişikliğiyle silinmez.
+Kaydedilen tam GB sınırı yenilemeden sonra da görünür. Boyutu sınırın altında veya sınırla aynı olan denetimli dosya bu kuralı geçebilir; büyük dosya çalışma alanında tamamlanmış öğe olmadan reddedilir. Mevcut dosyalar ayar değişikliğiyle silinmez.
 
 ## İlgili kılavuzlar
 

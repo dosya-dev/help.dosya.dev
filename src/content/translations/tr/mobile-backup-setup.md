@@ -2,8 +2,8 @@
 {
   "articleId": "hc-mobile-backup-setup",
   "locale": "tr",
-  "revision": 1,
-  "title": "Otomatik mobil fotoğraf yedeklemeyi kurun",
+  "revision": 3,
+  "title": "Mobil cihazda otomatik fotoğraf yedeklemeyi ayarlayın",
   "summary": "Fotoğraf erişimi verin, başlangıç arşiv aralığını seçip otomatik yedeklemeyi başlatın. Tam çözünürlüklü kopyaların doğru çalışma alanına güvenle ulaştığını doğrulayın.",
   "category": "files",
   "articleSlug": "mobile-photo-backup",
@@ -28,7 +28,7 @@
   "sourceHash": "f75c4750042baa00b46ef7abc035aed6b9c3cc9b05529777463d325d5e379556"
 }
 ---
-İlk kurulum otomatik yedeklemeyi açıp hemen tam çözünürlüklü aktarım dener. Fotoğraf arşivi erişimi, çalışma alanında depolama alanı ve dosya yükleme ve klasör oluşturma yetkisi olan bir rol gerekir.
+İlk kurulum otomatik yedeklemeyi açıp hemen tam çözünürlüklü aktarım dener. Fotoğraf arşivi erişimi, çalışma alanında depolama alanı ve dosya yükleme ve klasör oluşturma izni olan bir rol gerekir.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-photo-backup-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-photo-backup-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-photo-backup-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-photo-backup-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-photo-backup-workflow-map-2026-10-14.webp" alt="Çalışma alanı seçimi ve fotoğraf izninden ilk bulut yüklemesine kadar ilk mobil yedekleme sırası." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Çalışma alanını oluşturun veya seçin. Arşive erişim izni verip kapsamı belirleyin. İlk çalışmanın yedeklemeyi başlatmasını izleyin. <a class="workflow-map-full" href="/screenshots/mobile-photo-backup-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-photo-backup-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-photo-backup-workflow-map-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
@@ -46,7 +46,7 @@ Yeni Android kurulumunda dosya.dev tanınan Camera veya DCIM klasörlerini seçm
 
 İzin reddedilirse **Fotoğraf erişimi kapalı** görünür. **Ayarları aç** seçeneğini kullanın. Ya da iPhone’da `Settings → dosya.dev → Photos → Full Access`, Android’de `Settings → Apps → dosya.dev → Permissions → Photos and videos` yolunu izleyin. **Yedeklemeden devam et**, yükleme, göz atma, paylaşma ve Vault kullanımını açık tutar; otomatik fotoğraf yedekleme çalışamaz.
 
-Otomatik iş, sistem zamanlayıcısına bağlıdır. dosya.dev en az 15 dakikalık aralık ister. Gerçek başlangıcı Android WorkManager/iOS BGTaskScheduler belirler. Uygulama açıkken yeni medya olayları yaklaşık 2 saniye gecikmeyle birleştirilir. iOS arka plan görevi yaklaşık 120 saniye hazırlama süresi verir. Büyük arşivler sonraki fırsatlarda sürer.
+Otomatik iş, sistem zamanlayıcısına bağlıdır. dosya.dev en az 15 dakikalık aralık ister. Gerçek başlangıcı Android WorkManager/iOS BGTaskScheduler belirler. Uygulama açıkken yeni medya olayları yaklaşık 2 saniye gecikmeyle birleştirilir. iOS arka plan görevi yaklaşık 120 saniye hazırlama süresi verir. Büyük arşivlerin yedeklenmesine sonraki fırsatlarda devam edilir.
 
 <figure class="help-screenshot"><a href="/screenshots/app-choice-mobile-availability-2026-10-12.webp"><img src="/screenshots/app-choice-mobile-availability-2026-10-12.webp" alt="Otomatik fotoğraf yedekleme kurulumunda gereken dosya.dev uygulamasının iPhone ve Android yükleme kartları." width="900" height="766" loading="lazy" decoding="async" /></a><figcaption>İzin ve arka plan davranışı iOS/Android’de farklı olduğundan platforma uygun mobil derlemeyi kullanın. <a href="/screenshots/app-choice-mobile-availability-2026-10-12.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 

@@ -2,8 +2,8 @@
 {
   "articleId": "hc-api-key",
   "locale": "tr",
-  "revision": 1,
-  "title": "API anahtarı oluşturma ve yönetme",
+  "revision": 3,
+  "title": "API anahtarı oluşturun ve yönetin",
   "summary": "Profilde anahtar oluşturun. İzinleri ve kısıtlamaları seçin. Gösterilirken kaydedin. Daha sonra yenisiyle değiştirin veya geçersiz kılın.",
   "category": "developers",
   "articleSlug": "api-key",
@@ -122,7 +122,7 @@ API belirteci ve S3 erişim bilgisi çifti farklı ayarlardır. Anahtar **S3 ağ
 
 **30 gün sonra sona erer** ve **90 gün sonra sona erer** ilk kullanımdan değil oluşturma anından ölçülür. **Süresiz**, planlanmış sona erme tarihi koymaz. Anahtar başarıyla oluşturulunca kullanılabilir. İşi etkinleştirmeden kaydedip ayarlayın. Gösterilen süreyi son kullanım anı kabul edin. Kimlik doğrulama önbelleğinin erişimi uzatmasına güvenmeyin.
 
-REST için istek sayısını, eşzamanlı aktarımı ve indirme baytlarını belirlenen anahtar sınırı ile geçerli plan sınırından daha dar olanı belirler. WebDAV, S3 ve SFTP istek sayısı ve eşzamanlı aktarımda plan sınırı uygulamaz. Belirlenen erişim bilgisi sınırları yine uygulanır. İndirme baytı sınırları her protokolde geçerlidir. İmzalı indirme URL adresi verilirken dosya boyutu sayılır. Adres hiç açılmasa da sayılır. Günlük indirme sayaçları **UTC gece yarısında** sıfırlanır. Haftalık etkin saat aralığı ise seçtiğiniz saat dilimini kullanır.
+REST için istek sayısını, eşzamanlı aktarımı ve indirme baytlarını belirlenen anahtar sınırı ile geçerli plan sınırından daha kısıtlayıcı olanı belirler. WebDAV, S3 ve SFTP istek sayısı ve eşzamanlı aktarımda plan sınırı uygulamaz. Belirlenen erişim bilgisi sınırları yine uygulanır. İndirme baytı sınırları her protokolde geçerlidir. İmzalı indirme URL adresi verilirken dosya boyutu sayılır. Adres hiç açılmasa da sayılır. Günlük indirme sayaçları **UTC gece yarısında** sıfırlanır. Haftalık etkin saat aralığı ise seçtiğiniz saat dilimini kullanır.
 
 ## Belirteci kullanma ve doğrulama
 
@@ -137,7 +137,7 @@ curl --fail-with-body --silent --show-error \
 
 HTTP 200 ve `workspaces` dizisini hedef hesapla karşılaştırın. Çalışma alanı bağı bu diziyi seçilen alanla sınırlar. Yükleme anahtarını bunun yerine küçük yükleme ve dönen dosya kimliğiyle doğrulayın. Yükleme oturumu durumuna izin verilir, normal dosya listelemeye verilmez.
 
-`Invalid or expired API key` içeren **401**, belirtecin geçersiz, süresi dolmuş veya geçersiz kılınmış olduğunu belirtir. `api surface` belirten **403**, REST API izni olmadığını gösterir. Kapsamı, istek yöntemini ve yolu belirten mesaj, farklı işlem izni gerektiğini gösterir. Çalışma alanı erişimini genişletmek çözmez. **429**, `Retry-After` değerini saniye olarak verir. Kimlik doğrulamada geçici **503**, beş saniye sonra yeniden denemenizi ister. Anahtarın kaybolduğunu göstermez.
+`Invalid or expired API key` içeren **401**, belirtecin geçersiz, süresi dolmuş veya geçersiz kılınmış olduğunu belirtir. `api surface` belirten **403**, REST API izni olmadığını gösterir. Kapsamı, istek yöntemini ve yolu belirten mesaj, farklı işlem izni gerektiğini gösterir. Çalışma alanı erişimini genişletmek sorunu çözmez. **429**, `Retry-After` değerini saniye olarak verir. Kimlik doğrulamada geçici **503**, beş saniye sonra yeniden denemenizi ister. Anahtarın kaybolduğunu göstermez.
 
 API anahtarlarını yönetmek için hesabınızda açık oturum gerekir. Taşıyıcı belirteç, profil uç noktalarıyla diğer anahtarları oluşturamaz, listeleyemez veya geçersiz kılamaz. Sunulan anahtarda **Tam erişim** olsa da diğer erişim bilgileri korunur.
 

@@ -1,0 +1,109 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "REST APIでファイルをアップロード",
+    "summary": "RESTアップロードを初期化し、単一転送または再開可能なマルチパート転送でバイトを送信して保存済みファイルを確認し、制限、競合、レスポンスの喪失から安全に復旧します。",
+    "keyword0": "REST API ガイド",
+    "keyword1": "ファイルアップロード",
+    "keyword2": "クラウドストレージ",
+    "keyword3": "マルチパートアップロード",
+    "keyword4": "API認証",
+    "alt8": "「REST APIでファイルをアップロード」の手順。アップロードを作成し、バイトを転送して完了した後、返されたファイルが対象フォルダーに表示されることを確認します。",
+    "body0": "REST APIでファイルをアップロードするには、アップロードセッションを開き、バイトを送信して、最終的なファイルのレスポンスを読み取ります。初期化レスポンスは転送を予約するもので、保存済みファイルが使用可能になったことを**意味しません**。小さいファイルは1回のPUTで完了し、マルチパートアップロードには別途完了の呼び出しが必要です。",
+    "body2": "## 認証情報と保存先",
+    "body4": "[プロフィール → APIキー](⟦KEEPTOKENDX⟧)を開き、⟦KEEPTOKENEA⟧を選択して⟦KEEPTOKENEB⟧を選びます。次に⟦KEEPTOKENEC⟧を開き、⟦KEEPTOKENED⟧を選んで⟦KEEPTOKENEE⟧を確認します。⟦KEEPTOKENEF⟧から取得した一度限りのトークンは安全に保存してください。ワークスペースの固定には対応していますが、通常のキーのフォルダーアンカーはRESTでは対応していません。",
+    "body6": "保存先の⟦KEEPTOKENAJ⟧と、サブフォルダーの場合は⟦KEEPTOKENAK⟧が必要です。アップロード専用キーでアップロードセッションの開始と状態確認はできますが、通常のファイルやワークスペースの一覧は取得できません。別途許可された読み取り用認証情報か、サインイン済みアプリのリクエストからIDを取得してください。保存先を調べるためだけに本番環境のアップロードキーの権限を一時的に広げないでください。",
+    "body8": "許可された読み取りキーでIDを調べるには、⟦KEEPTOKENAL⟧を安全に指定してワークスペースの一覧をリクエストします。",
+    "body12": "⟦KEEPTOKENAN⟧から目的のワークスペースの⟦KEEPTOKENAM⟧をコピーします。次に同じ読み取り権限で⟦KEEPTOKENAO⟧をリクエストしてルートの一覧を確認し、返されたフォルダーから保存先フォルダーのIDをコピーします。入れ子のフォルダーを確認するには⟦KEEPTOKENAP⟧も指定します。これらのIDをアップロード用認証情報とともに使用してください。人が読める名前はAPIのIDではありません。",
+    "body14": "ワークスペースのメンバーシップで**upload_files**とアップロードページへのアクセスが許可されている必要があります。保存先はメンバーに設定された範囲内にあり、そのメンバーから見えて、新しいコンテンツを受け入れる必要があります。フォルダーやファイルのロック、拡張子のルール、オーナーのストレージ容量の上限、メンバーのストレージ上限、ワークスペースの同時実行設定によって転送が停止することがあります。",
+    "body18": "## 手順：curlで小さなテストファイルをアップロード",
+    "body20": "⟦KEEPTOKENAQ⟧を安全に指定し、ワークスペースのプレースホルダーを実際に許可されたIDに置き換えてください。この例にはcurlとPython 3が必要です。**12バイト**のファイルを作成し、ワークスペースのルートにアップロードします。",
+    "body24": "初期化に失敗した場合は停止し、以前の試行の古いパスでPUTを実行しないでください。保存先フォルダーが分かっている場合は初期化JSONに⟦KEEPTOKENAR⟧を追加します。名前からパス区切り文字、パストラバーサル、制御文字を取り除いてから、ファイル名の上限である**255文字**に照らして確認します。⟦KEEPTOKENAS⟧にはMBや書式付き文字列ではなく、実際のバイト数を整数で送信してください。",
+    "body26": "初期化は**201**とともに⟦KEEPTOKENAT⟧、⟦KEEPTOKENAU⟧、⟦KEEPTOKENAV⟧、⟦KEEPTOKENAW⟧、⟦KEEPTOKENAX⟧、⟦KEEPTOKENAY⟧、⟦KEEPTOKENAZ⟧、⟦KEEPTOKENBA⟧、⟦KEEPTOKENBB⟧を返します。**52,428,800バイト（50 MiB）**以下のファイルでは、⟦KEEPTOKENBD⟧を指定しない限り⟦KEEPTOKENBC⟧はnullです。リージョンはワークスペースから決まり、クライアントがリージョンを指定してもファイルは移動しません。",
+    "body28": "PUTの**201**レスポンスには⟦KEEPTOKENBE⟧と⟦KEEPTOKENBF⟧が含まれ、⟦KEEPTOKENBG⟧、⟦KEEPTOKENBH⟧、⟦KEEPTOKENBI⟧、⟦KEEPTOKENBJ⟧、⟦KEEPTOKENBK⟧、⟦KEEPTOKENBL⟧、⟦KEEPTOKENBM⟧、⟦KEEPTOKENBN⟧が含まれます。⟦KEEPTOKENBO⟧をローカルファイルと照合し、IDを保持してください。アップロード専用キーではセッションのステータスから完了を確認できます。結果のファイルを個別に確認するには、サインイン済みのファイル一覧か読み取りキーを使用します。アップロードだけでは公開リンクの作成や受信者へのメール送信は行われません。",
+    "body30": "## マルチパート転送と再開",
+    "body32": "50 MiBを超える場合は返された⟦KEEPTOKENBP⟧の値を使用します。パートは**10,485,760バイト（10 MiB）**で、最後のパートだけは短くなります。⟦KEEPTOKENBQ⟧は宣言サイズをパートサイズで割り、切り上げた値です。0より大きいサイズのファイルでは⟦KEEPTOKENBR⟧を指定することもできます。0バイトでマルチパートを強制すると拒否されます。",
+    "body34": "より大きなローカルファイルでは、12バイトのテスト値をそのまま使わず、実際のサイズから新しい初期化ボディを作成します。次のPythonコマンドは選択済みのワークスペースを使って⟦KEEPTOKENBS⟧を置き換えます。必要に応じて⟦KEEPTOKENBT⟧を変更し、分かっている⟦KEEPTOKENBU⟧を追加してください。",
+    "body38": "先ほどの⟦KEEPTOKENBV⟧をそのボディで実行し、レスポンスを⟦KEEPTOKENBW⟧に保存して、以下の再開可能なプログラムで変更されていない同じローカルファイルを使用します。中断時に同じセッションを再開できるよう、成功した初期化JSONを保持してください。次のPython 3プログラムは不足パートを順番に送信し、完了します。⟦KEEPTOKENBX⟧として保存し、非公開の環境変数⟦KEEPTOKENBY⟧を設定して⟦KEEPTOKENBZ⟧を実行します。⟦KEEPTOKENCA⟧がnullでない初期化が必要です。",
+    "body42": "ローカルファイルを変更しないでください。サイズが同じでも内容が同じとは限りません。パート番号は1から始まり、⟦KEEPTOKENCB⟧を超えてはいけません。記録済みパートを再試行すると、保存済みのETagと⟦KEEPTOKENCC⟧が返されます。そのパートのバイトは置き換えられません。HTTP **413**と⟦KEEPTOKENCD⟧はチャンクが大きすぎることを示します。空のパートは⟦KEEPTOKENCE⟧として拒否されます。",
+    "body44": "完了リクエストは⟦KEEPTOKENCG⟧への⟦KEEPTOKENCF⟧です。パートはサーバーがすでに追跡しているため、クライアントのETag配列は不要です。パートが不足している場合は⟦KEEPTOKENCH⟧と返されます。ステータスを確認し、不足番号を送信してから再度完了してください。初期化を冪等な操作として再送しないでください。別のセッションが開かれ、このエンドポイントを保護する⟦KEEPTOKENCI⟧ヘッダーはありません。",
+    "body46": "## タイムアウト、競合、安全な復旧",
+    "body48": "⟦KEEPTOKENCJ⟧は⟦KEEPTOKENCK⟧、⟦KEEPTOKENCL⟧、⟦KEEPTOKENCM⟧、⟦KEEPTOKENCN⟧、⟦KEEPTOKENCO⟧、⟦KEEPTOKENCP⟧、⟦KEEPTOKENCQ⟧を返します。⟦KEEPTOKENCR⟧は完了までnullです。最終レスポンスが失われた場合は、まずこのエンドポイントを確認してください。⟦KEEPTOKENCS⟧セッションとそのIDを使って、別のバージョンをアップロードせずに復旧できます。",
+    "body50": "一度も開始されていない保留中のセッションは、操作がないまま⟦KEEPTOKENEG⟧が経過すると削除されることがあります。開始済みのマルチパートセッションは、書き込みが届かないまま⟦KEEPTOKENEH⟧が経過すると削除対象になります。クリーンアップの時刻は正確な有効期限を保証するものではありません。削除されたセッションは新たに初期化して再開し、すべてのパートを再送してください。放棄された認証情報の同時実行枠は、更新されなければ⟦KEEPTOKENEI⟧後に期限切れになります。パートリクエストはアクティブなアップロードの枠を更新します。",
+    "body52": "| エラー | 対処 |\n| --- | --- |\n| **403**、⟦KEEPTOKENCT⟧ | ワークスペース管理者に必要な操作の許可を依頼するか、許可された保存先を選択します。 |\n| **403**、⟦KEEPTOKENCU⟧ | RESTアップロードには、アップロード権限に加えてページへのアクセスがロールに必要です。 |\n| **404**、⟦KEEPTOKENCV⟧ | IDがこのワークスペースに属し、表示可能であることを確認します。フォルダー名で代用しないでください。 |\n| **403**、⟦KEEPTOKENCW⟧ | 再試行前に権限のある管理者とともに保存先のロックを解除します。 |\n| **400**、⟦KEEPTOKENCX⟧ | より小さいファイルを使うか、管理者にワークスペースのルールを変更してもらいます。 |\n| 認証情報のファイルサイズ上限による**413** | より大きな上限が許可されている場合にのみキーを交換します。サーバーは実際の受信バイト数も確認します。 |\n| **400**と⟦KEEPTOKENCY⟧ | 他の転送を完了またはキャンセルし、レスポンスの⟦KEEPTOKENCZ⟧を確認します。 |\n| **409**、⟦KEEPTOKENDA⟧ | ステータスを確認し、保存済みファイルのIDを復旧します。 |\n| **429**または再試行可能な**503** | ⟦KEEPTOKENDB⟧に従い、マルチパートの状態を保持して不足パートを再試行します。並行して代替セッションを開かないでください。 |",
+    "body54": "ストレージ、サイズと拡張子、メンバーごとの上限、同時アップロードの確認は、保存先とバージョンの検証より先に行われます。完了時には受信バイト数に対して適用される上限が再確認されるため、初期化に通過しても完了処理の成功は保証されません。",
+    "body56": "同名のアップロードはアクセス権が許す場合、既存ファイルの新しいバージョンになることがあります。アップロードは常に新規作成だけを行うわけではありません。意図的に置き換える場合は、初期化時に⟦KEEPTOKENDC⟧と最後に確認した⟦KEEPTOKENDD⟧を送信します。古いバージョンでは**409** ⟦KEEPTOKENDE⟧が返されます。更新して、新しいデータで置き換えるか判断してください。意図しないバージョン変更を避けるには、一意のテストファイル名を使用します。ワークスペースのmax_versions保持ルールにより、置き換え成功後に古いバージョンのオブジェクトが完全に削除されることがあります。設定がない場合の初期値は**保持するバージョン10件**です。すべてのアップロードで履歴が無制限に保持されると考えず、必要な古いリビジョンは置き換え前に保存してください。",
+    "body58": "未完了のセッションを破棄するには、同じ認証情報で⟦KEEPTOKENDF⟧を送信します。途中までのストレージへの書き込みを中止してセッションを終了します。存在しないセッションや失敗したセッションには⟦KEEPTOKENDH⟧とともに⟦KEEPTOKENDG⟧が返されます。完了済みセッションは**409**を返し、このキャンセルエンドポイントでは削除されません。キャンセルすると保存されていない転送の進捗は破棄されますが、完了したファイルやバージョンは取り消されません。",
+    "body60": "単一PUTでは、期待するSHA-256を正確に64文字の十六進数で記載した⟦KEEPTOKENDI⟧を任意で送信できます。ダイジェストが一致すると⟦KEEPTOKENDJ⟧が設定されます。不一致の場合は期待ハッシュと受信ハッシュとともに**400** ⟦KEEPTOKENDK⟧が返されます。このヘッダーがない場合のfalseはクライアントのダイジェストが指定されなかったことを示し、検証失敗を意味しません。マルチパートの完了では同じ一括アップロードのハッシュ保証はありません。整合性が不可欠な場合はダウンロードしたバイトを別途検証してください。",
+    "body62": "デバッグトレースにトークンを含めず、セッションのメタデータは安全に保存してください。失われたトークンは、マスクされた一覧の行から復旧できません。漏えいした認証情報は無効化してください。アップロード認証ヘッダーをサポートに送信しないでください。",
+    "body64": "## 期待される結果",
+    "body66": "完了したセッションは、選択したワークスペースとフォルダーに永続的なファイルを示します。返されたバイト数は受信したボディを反映します。同名の既存ファイルがある場合は、新しいバージョンになることがあります。転送を成功とする前にID、サイズ、バージョンを確認してください。",
+    "body68": "## 関連ガイド",
+    "body70": "- [スコープ付きAPI認証情報を作成](⟦KEEPTOKENDY⟧)\n- [ダウンロードしてファイルのバイトを検証](⟦KEEPTOKENDZ⟧)\n",
+    "verification": "2026-10-14に実装を確認しました。根拠：⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧、⟦KEEPTOKENI⟧、⟦KEEPTOKENJ⟧、⟦KEEPTOKENK⟧、⟦KEEPTOKENL⟧、⟦KEEPTOKENM⟧、⟦KEEPTOKENN⟧、⟦KEEPTOKENO⟧、⟦KEEPTOKENP⟧、⟦KEEPTOKENQ⟧、⟦KEEPTOKENR⟧、⟦KEEPTOKENS⟧、⟦KEEPTOKENT⟧、⟦KEEPTOKENU⟧、⟦KEEPTOKENV⟧、⟦KEEPTOKENW⟧、⟦KEEPTOKENX⟧、⟦KEEPTOKENY⟧、⟦KEEPTOKENZ⟧、⟦KEEPTOKENAA⟧、⟦KEEPTOKENAB⟧、⟦KEEPTOKENAC⟧、⟦KEEPTOKENAD⟧、⟦KEEPTOKENAE⟧。リポジトリの契約とテストをローカルで検証しました。本番環境へのリクエストや認証情報は使用していません。",
+    "body16": "⟦KEEPTOKENDL⟧⟦KEEPTOKENDM⟧⟦KEEPTOKENDN⟧⟦KEEPTOKENDO⟧⟦KEEPTOKENDP⟧⟦KEEPTOKENDQ⟧⟦KEEPTOKENDR⟧⟦KEEPTOKENDS⟧「REST APIでファイルをアップロード」の手順。アップロードを作成し、バイトを転送して完了した後、返されたファイルが対象フォルダーに表示されることを確認します。 ⟦KEEPTOKENDT⟧スクリーンショットを原寸大で開く⟦KEEPTOKENDU⟧。⟦KEEPTOKENDV⟧⟦KEEPTOKENDW⟧"
+  },
+  "terms": [],
+  "notes": {
+    "keyword0": {
+      "identical": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。identical to English"
+    },
+    "alt8": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'workflow' in source but none of [ワークフロー, ワークフロー] found in target"
+    },
+    "body2": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'destination' in source but none of [インポート先] found in target"
+    },
+    "body4": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'pin' in source but none of [PIN] found in target"
+    },
+    "body6": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'destination' in source but none of [インポート先] found in target"
+    },
+    "body14": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'destination' in source but none of [インポート先] found in target"
+    },
+    "body16": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body20": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'replace' in source but none of [置換] found in target"
+    },
+    "body24": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'remove' in source but none of [外す] found in target"
+    },
+    "body28": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'recipient' in source but none of [宛先] found in target"
+    },
+    "body32": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body34": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body42": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body52": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body54": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body56": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'replace' in source but none of [置換] found in target"
+    },
+    "body60": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'path' in source but none of [パス] found in target"
+    },
+    "body66": {
+      "term": "この文脈に合わせた表現です。チェッカーは別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "verification": {
+      "term": "Source-reviewed means examination of implementation, not remote import source; 実装 is appropriate here."
+    },
+    "body50": {
+      "term": "APIの同時実行数制限を指します。"
+    }
+  }
+}

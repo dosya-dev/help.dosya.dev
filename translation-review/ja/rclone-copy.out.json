@@ -1,0 +1,218 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "WebDAV経由でrcloneを使ってファイルをコピーする",
+    "summary": "ワークスペースのAPIキーでrclone WebDAVを設定し、サンプルのコピーをプレビューしてアップロードしたファイルを確認します。ルートパスと置き換えの制限も説明します。",
+    "verification": "2026-10-14にコードを確認：{keep00000}；{keep00001}；{keep00002}；{keep00003}；{keep00004}；{keep00005}；{keep00006}；{keep00007}；{keep00008}；{keep00009}；{keep00010}；{keep00011}；{keep00012}；{keep00013}。公式の外部資料：https://rclone.org/webdav/；https://rclone.org/commands/rclone_copy/；https://rclone.org/commands/rclone_sync/；https://rclone.org/commands/rclone_obscure/；https://rclone.org/{keep00014}。2026-10-11の確認結果を保持：公式rclone 1.75.2のmacOS ARM64チェックサムとネイティブ設定、HTTPSで分離した現行コードのフィクスチャ、6つのルートコレクション、56バイトの実際のアップロードとリモートにのみあるファイルの保持、元のバイトデータと一致する別途ダウンロードしたファイル、終了コード0で変更のないドライラン。スクリーンショットはそのサンプルを保持しています。コードで確認した制限と置き換えルールを追加しました。syncによる削除と本番環境は未確認です。レビューの訂正：GETごとの使用枠の取得を{keep00015}で確認し、ファイルの並行処理とファイルごとの範囲ストリームをhttps://rclone.org/docs/#multi-thread-streams-intおよび#multi-thread-cutoff-sizesuffixと照合しました。直列ダウンロードコマンドのフラグ解析と内容は、本番リモートではなく一時的なローカルフィクスチャで確認しました。{keep00016}と{keep00017}を読んだ後、2026-11-08に手順の違いを追加しました。サーバー側のインポートは実行していません。",
+    "keyword0": "rclone WebDAV 設定",
+    "keyword1": "rclone copy コマンド",
+    "keyword2": "dosya リモート",
+    "keyword3": "WebDAV APIキー",
+    "keyword4": "All コレクション",
+    "keyword5": "ドライラン",
+    "keyword6": "クラウドストレージ アップロード",
+    "alt10": "WebDAVをプロトコルに選び、rcloneヘルプのサンプルワークスペースを固定したrclone用APIキーのサンプルフォーム。",
+    "alt11": "完全なマウントアドレスとアカウントのメールアドレスおよびAPIキーの認証情報を示すサンプルワークスペースのWebDAV連携ページ。",
+    "alt12": "rcloneによって認証情報を伏せたWebDAVリモートとdosyaの6つのルートコレクションを表示する実際のターミナル出力。",
+    "alt13": "ドライランが設定されているため56バイトのサンプルのコピーをスキップしたと明示するrcloneの実際のドライラン出力。",
+    "alt14": "終了コード0で完了した実際のrcloneコピーと、アップロードされたサンプルおよび既存のリモートにのみあるファイルの一覧。",
+    "alt15": "rclone-checks内のdosyaのファイル画面に表示された56バイトのアップロード済みサンプルと、保持されたexisting-remote-only.txtファイル。",
+    "alt16": "ワークスペースのテストフォルダーからsample-downloadへの実際のrcloneダウンロード。2件の転送が終了コード0で完了しています。",
+    "body0": "このガイドではコンピューター上でrcloneを実行するため、コピー中はコンピューターを使用できる状態にしておく必要があります。別のクラウドからdosyaのサーバー上でコピーする場合は、[別のクラウドからインポート]({keep00141})を使ってください。",
+    "body2": "**WebDAV**、コピーしたワークスペースのHTTPSアドレス、アカウントのメールアドレス、APIキーを使ってrcloneリモートを作成します。通常のワークスペース接続では、最初のサンプルを{keep00158}またはその下のフォルダーに送ってください。{keep00023}でプレビューし、{keep00024}を実行してから、転送先と別途ダウンロードしたコピーを確認してください。",
+    "body4": "## 始める前に",
+    "body6": "- [公式ダウンロードページ]({keep00142})からOSに対応するrcloneをインストールし、ターミナルで{keep00025}が実行できることを確認してください。この手順はmacOSのバージョン1.75.2で確認しました。プロンプトはバージョンによって異なる場合があります。\n- dosyaにサインインし、目的のワークスペースを選択してください。ロールでWebDAVと実行予定の操作が許可されている必要があります。\n- {keep00026}という名前のローカルフォルダーを用意し、安全で中身があり、他と重ならない名前のサンプルファイルを1件入れてください。オリジナルは残してください。このフォルダーを含むフォルダーからコマンドを実行するか、実際の転送元パスに置き換えてください。\n- 別のテスト用転送先を選んでください。このガイドではワークスペースの既存フォルダー{keep00027}を使います。必要なら{keep00159}内に作成してください。\n- この手順では通常のワークスペースファイルにアクセスします。Vaultには専用の手順があります。",
+    "body8": "## 手順：キーとアドレスを準備する",
+    "body10": "1. **Profile → API keysで専用キーを作成します。** **rclone on this Mac**など、分かりやすいラベルを付けてください。アップロードの手順では{keep00160}を選択してください。この権限ではアカウントに許可された範囲内で移動と削除もできます。一覧表示とダウンロードには**Read only**で十分です。{keep00161}ではフォルダーを参照できません。\n2. **アクセス範囲を制限します。** {keep00162}を開き、{keep00164}で{keep00163}を選び、**WebDAV**にチェックを入れて目的の{keep00165}を選択してください。キーを生成する前に他の制限も確認してください。",
+    "body12": "{keep00064}\n  {keep00065}{keep00066}{keep00067}\n  {keep00068}このWebDAVリモートでは{keep00069}WebDAV{keep00070}と目的のワークスペースを選択してください。権限、プロトコル、ワークスペースの制限は別々の設定です。{keep00071}スクリーンショットを原寸で開く{keep00072}。{keep00073}\n{keep00074}",
+    "body14": "3. **キー全体を非公開で保存します。** {keep00166}を選択し、結果のダイアログを閉じる前にコピーしてください。rcloneのパスワード入力欄に入力します。ラベルや保存された接頭辞ではクライアントを認証できません。[APIキーの管理]({keep00143})をご覧ください。\n4. **ワークスペースのWebDAVアドレスをコピーします。** **Integrations → WebDAV**を開き、{keep00167}の下にあるURL全体をコピーしてください。マウントパス、エンコードされた空白、末尾のスラッシュも含めます。",
+    "body16": "{keep00075}\n  {keep00076}{keep00077}{keep00078}\n  {keep00079}現在のワークスペースの{keep00080}Integrations → WebDAV{keep00081}からアドレスをコピーしてください。アカウントのメールアドレスがユーザー名、APIキーがパスワードです。{keep00082}スクリーンショットを原寸で開く{keep00083}。{keep00084}\n{keep00085}",
+    "body18": "## 手順：リモートを設定する",
+    "body20": "1. **設定ウィザードを開始します。** {keep00028}を実行し、**New remote**を選んで{keep00029}という名前を付けてください。その名前がすでにある場合は別の名前を選び、以下のコマンドでも同じ名前を使ってください。\n2. **バックエンドと認証情報を選択します。** スクリーンショットに表示されたプロバイダーの番号をコピーせず、テキストの選択肢を入力してください。番号は変わることがあります。[rcloneのWebDAV設定]({keep00144})に従い、次の値を指定してください。",
+    "body22": "| プロンプト | 入力する内容 |\n| --- | --- |\n| Storage | {keep00030} |\n| URL | コピーしたdosyaのHTTPSマウントアドレス全体 |\n| Vendor | {keep00031} |\n| User | APIキーのオーナーのアカウントのメールアドレス |\n| Password | 自分のパスワードを入力する選択肢を選び、APIキー全体を入力して確認 |\n| Bearer token | 空欄のままにする |\n| Edit advanced config? | 最初の接続ではNo |\n| Keep this remote? | Yesを選び、ウィザードを終了 |",
+    "body24": "入力内容が表示されないパスワード入力欄を使ってください。作成された設定ファイルは非公開にしてください。rcloneのパスワードの難読化は元に戻せるため、設定ファイルを暗号化された秘密情報の保管場所として保護するものではありません。[rcloneによる難読化の説明]({keep00145})をご覧ください。キーをコマンドの引数、共有する設定例、スクリーンショットに含めないでください。",
+    "body26": "3. **リモートとフォルダー一覧を確認します。** 次を実行してください。",
+    "body30": "通常のワークスペース接続では、{keep00168}、{keep00169}、{keep00170}、{keep00171}、{keep00172}、{keep00173}が表示されます。コロンはリモート名とパスを区切ります。フォルダーに制限されたキーではルートが異なります。以下の制限をご覧ください。",
+    "body32": "{keep00086}\n  {keep00087}{keep00088}{keep00089}\n  {keep00090}実際のクライアントには6つのコレクションが表示されます。この診断画面では{keep00091}rclone config redacted{keep00092}を使用してユーザー名とパスワードを伏せています。画面のローカルのサンプルURLは、コピーしたご自身のdosya HTTPSアドレスに置き換える必要があります。{keep00093}スクリーンショットを原寸で開く{keep00094}。{keep00095}\n{keep00096}",
+    "body34": "## 手順：サンプルをプレビューしてコピーする",
+    "body36": "1. **両方のパスを確認します。** ローカルの{keep00032}フォルダーがターミナルの現在のフォルダーに存在する必要があります。{keep00033}は書き込み可能な{keep00174}コレクションの下の{keep00034}フォルダーを意味します。空白を含むパスは引用符で囲んでください。\n2. **操作をプレビューします。** 次を実行してください。",
+    "body40": "ファイル名と転送方向を確認してください。ドライランには予定の転送合計や進捗100%が表示されることがあります。**Skipped copy as --dry-run is set**というメッセージを確認してください。これはプレビューであり、ファイルが届いた証拠ではありません。",
+    "body42": "{keep00097}\n  {keep00098}{keep00099}{keep00100}\n  {keep00101}{keep00102}Skipped copy as --dry-run is set{keep00103}はプレビューを示します。サンプルは予定に表示されていますが、このコマンドではアップロードされていません。{keep00104}スクリーンショットを原寸で開く{keep00105}。{keep00106}\n{keep00107}",
+    "body44": "3. **コピーを実行します。** パスとプレビューが正しいことを確認したら、{keep00035}を外してください。",
+    "body48": "コマンドが完了するまで待ち、エラーを確認してください。{keep00036}は転送先の同名ファイルを更新することがありますが、他の転送先ファイルは削除しません。{keep00037}内のファイルを選択した転送先に配置し、その中に別の{keep00038}フォルダーを追加することはありません。[rcloneのcopyリファレンス]({keep00146})でこの動作を説明しています。",
+    "body50": "{keep00108}\n  {keep00109}{keep00110}{keep00111}\n  {keep00112}サンプルのコピーが完了した後に転送先の一覧が表示されます。{keep00113}existing-remote-only.txt{keep00114}は新しいサンプルとともに残っています。{keep00115}スクリーンショットを原寸で開く{keep00116}。{keep00117}\n{keep00118}",
+    "body52": "4. **dosyaで確認します。** 同じワークスペースの**Files → rclone-checks**を開き、必要に応じて更新してください。サンプルのファイル名と容量を確認してください。WebDAVの{keep00175}コレクションは、ファイル画面の通常のワークスペース階層に対応します。",
+    "body54": "{keep00119}\n  {keep00120}{keep00121}{keep00122}\n  {keep00123}サンプルは目的のワークスペースフォルダーに{keep00124}rclone-upload-check.txt{keep00125}として表示され、容量は56バイトです。既存のリモートファイルも横に残っています。{keep00126}スクリーンショットを原寸で開く{keep00127}。{keep00128}\n{keep00129}",
+    "body56": "5. **別途ダウンロードしたコピーを確認します。** 新しい空のローカルフォルダーを選び、リモートからそこにコピーしてください。",
+    "body60": "この方向ではリモートフォルダー内のファイルがダウンロードされます。ダウンロードしたサンプルを開き、目的のファイルであることを確認してください。確認中は転送元のオリジナルを残してください。",
+    "body62": "{keep00130}\n  {keep00131}{keep00132}{keep00133}\n  {keep00134}この例では転送元がリモートフォルダー、転送先が別のローカルフォルダーです。{keep00135}rclone-checks{keep00136}から両方のファイルをダウンロードします。{keep00137}スクリーンショットを原寸で開く{keep00138}。{keep00139}\n{keep00140}",
+    "body64": "## 想定される結果",
+    "body66": "目的のサンプルがrcloneの転送先一覧とdosyaの{keep00176}ページに表示されます。転送元になかった既存の転送先ファイルは{keep00039}の後も残り、ダウンロードしたサンプルはオリジナルと一致します。",
+    "body68": "## 制限と別の操作の選択",
+    "body70": "- **copyとsyncの効果は異なります。** {keep00040}は転送先を転送元に合わせて更新し、必要に応じて削除も行います。選ぶ前にドライランを行い、方向と転送先を確認してください。このガイドでは{keep00041}を使います。ミラー操作を実行する前に[syncのリファレンス]({keep00147})をご覧ください。\n- **通常のルートはコレクションのフォルダーです。** {keep00177}またはその下のフォルダーにアップロードしてください。接続ルートと{keep00178}、{keep00179}、{keep00180}、{keep00181}、{keep00182}は読み取り専用のビューです。\n- **フォルダーに制限されたルートは異なります。** アンカー付きキーでは許可されたフォルダーの子項目が直接表示され、{keep00183}コレクションはありません。確認せずに{keep00042}を追加しないでください。[WebDAVのフォルダー制限]({keep00148})をご覧ください。\n- **メタデータの対応状況は異なります。** ベンダーが{keep00043}の場合、rcloneはこれを通常のWebDAVとして扱い、ハッシュや更新時刻の比較機能をすべて使えるわけではありません。dosyaは利用可能な場合、ファイルの日付、ETag、保存されたSHA-256プロパティを提供しますが、このバックエンドがそれらを完全な内容の確認に使うことを意味しません。繰り返し転送するかどうかの判断を信頼する前に、ダウンロードしたサンプルを比較してください。\n- **他のバックエンドは設定が異なります。** dosyaの**Integrations → rclone**ページではネイティブバックエンドの設定を説明しています。このガイドでは{keep00044}を選びます。{keep00045}、S3、SFTPのリモートでは認証情報、オプション、パスが異なります。\n- **copyコマンドは自動でスケジュールされません。** 自動ジョブ、マウント、双方向同期にはそれぞれ設定が必要です。この手順ではデスクトップフォルダーの同期ペアは設定されません。",
+    "body72": "## ワークスペースのルール、制限、置き換え",
+    "body74": "キーでメンバーシップにない権限を付与することはできません。一覧表示にはファイルへのアクセス権が必要です。ダウンロードにはさらにダウンロード権限が必要で、アップロードとフォルダー作成にもそれぞれロールの権限が必要です。キーとロールの両方で**WebDAV**プロトコルを許可する必要があります。ワークスペースを固定したキーでは別のワークスペースにアクセスできず、フォルダーアンカーはリモートをそのフォルダー階層に制限します。通常のロール権限で操作が許可されていても、ファイルまたは上位フォルダーがロックされているとHTTP **423 Locked**が返されることがあります。",
+    "body76": "フォルダーに制限された接続では、まず{keep00046}を使ってください。{keep00047}がそのルートの子フォルダーであれば、{keep00049}を付けずに{keep00048}として指定します。テストフォルダー自体をルートとするキーでは、その内容を{keep00050}として指定します。スマートコレクションは通常のマウント上の仮想ビューです。そのルートを書き込み可能なファイルシステムとして同期しないでください。",
+    "body78": "転送したファイルと同じ名前が選択した実際のフォルダーにすでに存在する場合、現在の内容が**そのファイルの新しいバージョン**として置き換えられます。以前のバージョンはストレージを消費し、履歴の制限を受けます。ワークスペースの上限は標準で**10バージョン**で、設定した上限が正の値でない場合は件数制限がなくなります。無料プランのオーナーの古いバージョンも{keep00184}後に削除対象になりますが、最新のものは保持されます。そのため、copyはリモートにのみある項目についてはミラーより安全ですが、同名ファイルが変更されない保証はありません。",
+    "body80": "アップロードの拡張子ルール、ワークスペースの最大ファイル容量、認証情報やロールの容量制限、利用可能なストレージはWebDAVにも適用されます。リクエストには{keep00051}が必要です。長さが不明なストリーミングを試みるクライアントでは、アップロードが使える状態にならず**Content-Length header is required**が返されることがあります。ダウンロードも日次送信量の利用枠を消費します。組み込みの無料プランのフォールバックは**日ごとに100 GiB**で、有効なプランカタログまたは明示的なキーやロールの制限によって上限が異なる場合があります。プランによる呼び出し数と並行数の上限はWebDAV通信には適用されませんが、明示的なリクエストと転送の並行数の制限は引き続き適用されます。",
+    "body82": "rcloneの標準設定は**4ファイルの並行処理**です。{keep00052}でファイル数を減らせますが、それだけでは大きなダウンロードを直列化できません。リモートからローカルへのファイルが並列処理の標準しきい値**256 MiB**を超える場合、クライアントは**1ファイルに4本の範囲ストリーム**を開くことがあります。dosyaはストリーミングGETごとに転送枠を取得するため、1ファイルでもキーやロールの1枠の制限を超える場合があります。ダウンロードを制御して再試行するには、ファイルごとの並列処理も無効にしてください。",
+    "body86": "[rcloneの並行ファイル数設定]({keep00149})と[ファイルごとのストリーム設定]({keep00150})をご覧ください。これらは同時ダウンロード数を減らしますが、リクエスト頻度や送信量の制限を回避するものではありません。使用量ポリシーが再試行の指示を提供する場合、HTTP **429**にはその指示が含まれます。確認のためにダウンロード済みのファイルを再度読み取ると送信量をさらに消費するため、サンプルは小さくしてください。",
+    "body88": "コピー後はコマンドの終了ステータスをすぐに確認してください。POSIXシェルでは{keep00053}、PowerShellでは{keep00054}を使います。終了コード**0**は未解決のコマンドエラーがないことを示し、転送が不要だった場合にも返されます。0以外の状態では、スケジュール済みジョブが実行を完了と扱う前にエラーログを確認する必要があります。[rcloneの終了コード]({keep00151})と[転送の制御]({keep00152})をご覧ください。",
+    "body90": "## トラブルシューティング",
+    "body92": "**コマンドが見つからない。** 公式のインストール手順で実行ファイルのインストールとPATHを確認してください。PATHを変更した場合は新しいターミナルを開いてください。",
+    "body94": "**リモートが不明、または設定ファイルが見つからない。** コマンドを実行するのと同じアカウントと環境で{keep00055}と{keep00056}を実行してください。選択した名前、コロン、カスタムの{keep00057}パスを確認してください。別のシェル、スケジュール済みジョブ、コンテナーでは別の設定が使われる場合があります。",
+    "body96": "**転送元フォルダーが見つからない。** ターミナルの現在のフォルダーとローカルフォルダーのパスを確認してください。{keep00058}のような相対パスは現在のフォルダーから解決されます。空白を含むパスは引用符で囲んでください。",
+    "body98": "**認証が拒否される、または繰り返し失敗する。** ウィザードではキーのオーナーのメールアドレスを指定し、パスワード入力欄にAPIキー全体を入力してください。有効期限と失効を確認し、キーを交換した場合はこのリモートを更新してください。加工していないキーを設定の{keep00059}欄に直接貼り付けることは、パスワード入力欄での手続きを完了することとは異なります。",
+    "body100": "**アクセスが禁止される、またはアップロードが拒否される。** **This API key is not permitted to use WebDAV**、**This role is not permitted to use WebDAV**、**Upload not allowed**、**API key scope 'read' cannot upload files**はそれぞれ異なる制限を示します。有効なパスワードは変更せず、対応する設定を確認してください。通常の接続ではスマートビューではなく{keep00185}を使ってください。アドレス、スケジュール、使用量、転送先の制限も引き続き適用されます。",
+    "body102": "**証明書エラーが発生する。** コピーしたHTTPSアドレスと目的のホストを確認してください。原因不明の本番環境エラーを解消するために証明書の確認を無効にしないでください。エラーはサポートに非公開で共有してください。",
+    "body104": "**ドライランに100%と表示されるがファイルがない。** ドライランは転送の予定を示すものです。確認済みのcopyを{keep00060}なしで実行し、実際の転送先を確認してください。",
+    "body106": "問題が続く場合は、rcloneのバージョン、バックエンド、操作、エラーを[非公開のサポート窓口]({keep00153})に送ってください。診断情報から認証情報と非公開のパスを取り除いてください。伏せ字にした設定でも共有前に再確認してください。",
+    "body108": "## よくある質問",
+    "body110": "### WebDAVはdosyaのネイティブバックエンドと同じですか？",
+    "body112": "異なるrcloneバックエンドです。このガイドでは{keep00061}、ワークスペースのWebDAVアドレス、通常のルートに対する{keep00186}パスを使います。",
+    "body114": "### copyはdosyaにのみあるファイルを削除しますか？",
+    "body116": "{keep00062}は他の転送先ファイルを残します。ただし、同名ファイルは更新することがあります。{keep00063}には削除動作があるため、その操作は別途確認してください。",
+    "body118": "### Allが見つからない場合はどこにアップロードしますか？",
+    "body120": "キーまたはワークスペースのメンバーシップがフォルダーに制限されているか確認してください。許可されたフォルダーがルートとなるため、その子項目が直接表示されます。",
+    "body122": "## 関連ガイド",
+    "body124": "- [WebDAVでdosyaに接続する]({keep00154})\n- [APIキーを管理する]({keep00155})\n- [ファイルとフォルダーをアップロードする]({keep00156})\n- [デスクトップ同期を設定する]({keep00157})\n"
+  },
+  "terms": [
+    {
+      "en": "range stream",
+      "ja": "範囲ストリーム",
+      "pos": "noun",
+      "where": "rclone per-file parallel downloads",
+      "rejected": []
+    },
+    {
+      "en": "password obscuring",
+      "ja": "パスワードの難読化",
+      "pos": "noun",
+      "where": "rclone configuration",
+      "rejected": []
+    },
+    {
+      "en": "mount address",
+      "ja": "マウントアドレス",
+      "pos": "noun",
+      "where": "WebDAV connection",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "title": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'copying' in source but none of [コピー中] found in target"
+    },
+    "verification": {
+      "decimal": "Japanese uses a decimal point; the version number is preserved exactly.",
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'sync' in source but none of [同期, 同期, 同期] found in target; 'workflow' in source but none of [ワークフロー, ワークフロー] found in target"
+    },
+    "keyword0": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'setup' in source but none of [セットアップ] found in target"
+    },
+    "alt15": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'remote' in source but none of [リモート] found in target"
+    },
+    "body2": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'destination' in source but none of [インポート先] found in target"
+    },
+    "body6": {
+      "decimal": "Japanese uses a decimal point; the version number is preserved exactly.",
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'plan' in source but none of [プラン, プラン] found in target; 'workflow' in source but none of [ワークフロー, ワークフロー] found in target; 'destination' in source but none of [インポート先] found in target"
+    },
+    "body10": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target"
+    },
+    "body12": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body14": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'prefix' in source but none of [プレフィックス] found in target"
+    },
+    "body16": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body20": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'remote' in source but none of [リモート] found in target; 'setup' in source but none of [セットアップ] found in target; 'copying' in source but none of [コピー中] found in target"
+    },
+    "body22": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'edit' in source but none of [編集] found in target; 'storage' in source but none of [ストレージ] found in target; 'leave' in source but none of [退出] found in target; 'bearer token' in source but none of [Bearerトークン] found in target; 'remote' in source but none of [リモート] found in target"
+    },
+    "body24": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'hidden' in source but none of [非表示] found in target"
+    },
+    "body32": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body42": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'plan' in source but none of [プラン, プラン] found in target; 'open' in source but none of [開封, 開封] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body44": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'remove' in source but none of [外す] found in target"
+    },
+    "body48": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'update' in source but none of [アップデート] found in target; 'destination' in source but none of [インポート先] found in target"
+    },
+    "body50": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'remote' in source but none of [リモート] found in target; 'destination' in source but none of [インポート先] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body52": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body54": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'upload' in source but none of [アップロード, アップロード] found in target; 'open' in source but none of [開封, 開封] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body60": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target"
+    },
+    "body62": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target; 'destination' in source but none of [インポート先] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body66": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'destination' in source but none of [インポート先] found in target"
+    },
+    "body70": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'support' in source but none of [サポート] found in target; 'setup' in source but none of [セットアップ] found in target; 'repeat' in source but none of [リピート] found in target; 'match' in source but none of [一致箇所] found in target; 'destination' in source but none of [インポート先] found in target"
+    },
+    "body74": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'locked' in source but none of [ロック中] found in target; 'pin' in source but none of [PIN] found in target"
+    },
+    "body80": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'egress' in source but none of [送信データ量] found in target; 'protocol' in source but none of [プロトコル] found in target; 'size' in source but none of [容量, 容量] found in target"
+    },
+    "body82": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'open' in source but none of [開封, 開封] found in target"
+    },
+    "body86": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'egress' in source but none of [送信データ量] found in target"
+    },
+    "body92": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'path' in source but none of [パス] found in target; 'open' in source but none of [開封, 開封] found in target"
+    },
+    "body96": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'source' in source but none of [ダウンロード元, ソース, インポート元] found in target"
+    },
+    "body98": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'update' in source but none of [アップデート] found in target"
+    },
+    "body100": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'role' in source but none of [ロール] found in target; 'api key' in source but none of [APIキー] found in target; 'scope' in source but none of [対象範囲, スコープ, 対象範囲, スコープ] found in target; 'destination' in source but none of [インポート先] found in target"
+    },
+    "body104": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'destination' in source but none of [インポート先] found in target"
+    },
+    "body106": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'remove' in source but none of [外す] found in target"
+    },
+    "body114": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'remove' in source but none of [外す] found in target"
+    },
+    "body116": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'update' in source but none of [アップデート] found in target; 'place' in source but none of [枠] found in target; 'destination' in source but none of [インポート先] found in target"
+    },
+    "body124": {
+      "term": "The glossary match applies to a different sense or protected command/UI text in this context: 'setup' in source but none of [セットアップ] found in target"
+    }
+  }
+}

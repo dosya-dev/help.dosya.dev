@@ -1,0 +1,107 @@
+{
+  "title": {
+    "text": "rcloneのコピージョブをスケジュールする",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "テスト済みのrcloneコピーを、絶対パス、保護された設定、永続ログ、終了ステータスの明示的な記録を使ってスケジュールし、最初の無人実行を確認します。",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-10-14にapps/help/src/content/articles/rclone-copy.md、apps/help/src/content/articles/rclone-copy-vs-sync.md、apps/web/src/pages/integrations/webdav.tsx、apps/api/src/lib/webdav/auth.tsを基にローカルで実装を確認しました。「rcloneのコピージョブをスケジュールする」の本番動作は試していません。この改訂版は公開待ちです。",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "rclone コピー ジョブ スケジュール",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "rclone 自動化 詳細",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosya ヘルプ",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "クラウドストレージ 連携",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "手動コピーの確認、保護された絶対パスの使用、実行が重ならないスケジュールの作成、初回実行の確認を行う4段階の手順。",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "「rcloneのコピージョブをスケジュールする」の参考画面：dosyaのrclone概要ページ。",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "検証済みの`rclone copy`コマンドだけをスケジュールしてください。`copy`はコピー先にしかないパスを削除しませんが、dosyaの同名ファイルを新しいバージョンに置き換えることはあるため、コピー先を分離してログを保持してください。",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14.webp\" alt=\"手動コピーの確認、保護された絶対パスの使用、実行が重ならないスケジュールの作成、初回実行の確認を行う4段階の手順。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>手動コピーの確認、保護された絶対パスの使用、実行が重ならないスケジュールの作成、初回実行の確認を行う4段階の手順。<a class=\"workflow-map-full\" href=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-schedule-copy-job-help-workflow-2026-10-14-dark.webp\">スクリーンショットを実物大で開く</a>。</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## 手順",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. 正確なコマンドを`--dry-run`付きで手動実行し、次に無害なファイル1件でそのオプションを外して実行してください。スケジューラーを導入する前にコピー先を確認してください。\n2. rcloneの実行ファイル、コピー元、設定ファイル、ログフォルダーの絶対パスを確認してください。スケジューラーのPATH、ホーム、作業フォルダーはターミナルと異なる場合があります。\n3. テスト済みのコマンドを保護されたスクリプトに記述し、rclone、コピー元、リモート、設定、ログファイルには絶対パスを使ってください。\n4. プラットフォームのロックまたは単一インスタンスの機能を使い、前回の実行と重ならないようにしてください。APIキーはcrontabやコマンド履歴ではなく、アクセスを制限した設定ファイルに保存してください。\n5. 対象のサービスアカウントでPOSIXのcronエントリまたはWindowsタスクスケジューラのアクションを追加し、スクリプトの絶対パスと適切な作業フォルダーを指定してください。\n6. スケジュールを今すぐ1回実行してください。通常の間隔を待つ前に、終了ステータスを記録し、新しいログを読み、dosyaのコピー先を一覧表示して、ダウンロードしたサンプル1件を比較してください。",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "POSIXスクリプトでは`/usr/local/bin/rclone copy /srv/export dosya-webdav:All/nightly --config /etc/rclone/dosya.conf --log-file /var/log/rclone/nightly.log --log-level INFO`を実行できます。",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "フォルダーまたはワークスペースに限定したキーはスケジューラーのアクセス範囲を狭めますが、メンバーの権限を超えることはできません。そのキーを失効させると以後の実行は停止しますが、コピー済みのファイルは削除されません。同名ファイルを置き換えるとバージョンが履歴に追加され、ストレージを使用します。",
+    "changed": true,
+    "why": "対象と動作の関係を自然に表現しました。"
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"「rcloneのコピージョブをスケジュールする」の参考画面：dosyaのrclone概要ページ。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>「rcloneのコピージョブをスケジュールする」の参考画面：dosyaのrclone概要ページ。<a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">スクリーンショットを実物大で開く</a>。</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "## 期待される結果",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "スケジューラーの最初の無人実行で、指定した設定とパスが使われ、永続ログが作成されてコピー先が検証されます。転送または検証コマンドが失敗した場合は、失敗が記録されます。",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "`Unknown remote`、`config file not found`、ローカルのコピー元のエラーは、サービスアカウントの環境が異なることを示す場合がほとんどです。秘密情報を誰でも読める場所にコピーせず、その環境を修正してください。",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## 関連ガイド",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- [dosyaでrcloneを使う](/integrations/rclone)\n- [rclone syncのドライランを実行する](/integrations/rclone-sync-dry-run)\n",
+    "changed": false,
+    "why": ""
+  }
+}

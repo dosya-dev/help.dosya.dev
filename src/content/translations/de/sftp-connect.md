@@ -2,7 +2,7 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "de",
-  "revision": 1,
+  "revision": 3,
   "title": "Einen SFTP-Client verbinden",
   "summary": "Richten Sie SFTP-Host, Port und Passwortauthentifizierung ein. Prüfen Sie den SSH-Hostschlüssel und testen Sie Workspace-Übertragungen innerhalb der Gateway-Grenzen.",
   "category": "integrations",
@@ -24,7 +24,7 @@
   "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882"
 }
 ---
-Verbinden Sie sich mit **sftp.dosya.dev** über **SFTP über SSH** auf Port **2222**. Als Benutzernamen verwenden Sie Ihre dosya-Konto-E-Mail und als Passwort einen vollständigen API-Schlüssel. Der Dienst bietet nur Dateiaktionen. FTP, FTPS und eine interaktive SSH-Shell werden nicht unterstützt.
+Verbinden Sie sich mit **sftp.dosya.dev** über **SFTP über SSH** auf Port **2222**. Als Benutzernamen verwenden Sie die E-Mail-Adresse Ihres dosya-Kontos und als Passwort einen vollständigen API-Schlüssel. Der Dienst bietet nur Dateiaktionen. FTP, FTPS und eine interaktive SSH-Shell werden nicht unterstützt.
 
 ## Für diesen Client nutzbare Zugangsdaten erstellen
 
@@ -41,12 +41,12 @@ Wählen Sie für SFTP nicht **Ordner auswählen…**. Ordneranker werden abgeleh
 | Protokoll | SFTP / SSH File Transfer Protocol |
 | Host | `sftp.dosya.dev` |
 | Port | `2222` |
-| Benutzername | Inhaber-Konto-E-Mail mit gleicher Groß-/Kleinschreibung |
+| Benutzername | E-Mail-Adresse des Inhaberkontos mit gleicher Groß-/Kleinschreibung |
 | Authentifizierung | Passwort |
 | Passwort | Vollständiger API-Schlüssel `dos_…` |
 | Startordner | `/` für die Workspace-Liste |
 
-Der Server unterstützt Passwortanmeldung, keine Anmeldung mit öffentlichem SSH-Schlüssel. Ihre E-Mail ist kein Workspace-Name. Kontopasswort-Anmeldung gibt es hier nicht. Speichern Sie den API-Schlüssel nur in der privaten Zugangsdatenablage des Clients.
+Der Server unterstützt Passwortanmeldung, keine Anmeldung mit öffentlichem SSH-Schlüssel. Ihre E-Mail ist kein Workspace-Name. Eine Anmeldung mit dem Kontopasswort ist hier nicht möglich. Speichern Sie den API-Schlüssel nur in der privaten Zugangsdatenablage des Clients.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/sftp-connect-process-2026-10-14.webp" data-light-href="/screenshots/sftp-connect-process-2026-10-14.webp" data-dark-href="/screenshots/sftp-connect-process-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/sftp-connect-process-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/sftp-connect-process-2026-10-14.webp" alt="SFTP-Verbindung mit Host sftp.dosya.dev, Port 2222, Hostschlüsselprüfung, Workspace-Auswahl und Vergleich der Testdatei-Bytes." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Nutzen Sie den API-Schlüssel zur Passwortauthentifizierung. Wählen Sie vor der Testübertragung den Workspace. <a class="workflow-map-full" href="/screenshots/sftp-connect-process-2026-10-14.webp" data-light-href="/screenshots/sftp-connect-process-2026-10-14.webp" data-dark-href="/screenshots/sftp-connect-process-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
@@ -69,9 +69,9 @@ Stoppen Sie bei **REMOTE HOST IDENTIFICATION HAS CHANGED!**. Bestätigen Sie ein
 1. Verbinden Sie sich und nutzen Sie `pwd` und `ls`. Unter `/` erscheinen nur die mit diesem API-Schlüssel und der Rolle verfügbaren Workspaces, keine WebDAV-Sammlungen wie All oder intelligente Ansichten.
 2. Nutzen Sie `cd "My Workspace"` mit einem gelisteten Namen. Ein Workspace-Kurzname funktioniert ebenfalls. `ls` zeigt dessen tatsächliche Dateien und Ordner.
 3. Öffnen Sie einen bestehenden Zielordner oder erstellen Sie bei entsprechender Berechtigung mit `mkdir "sftp-check"` einen entbehrlichen Ordner. Im SFTP-Stamm lassen sich keine Workspaces erstellen.
-4. Senden Sie mit `put sample.txt sftp-check-20261014.txt` eine eindeutig benannte, nicht leere lokale Testdatei. Warten Sie auf den Abschluss und die letzte Schließantwort. Das Gateway speichert erst beim Schließen. 100 % Fortschritt können der Cloud-Speicherung vorausgehen.
-5. Prüfen Sie Namen und Größe in dosya-**Dateien** desselben Workspace und Ordners. Laden Sie die Datei mit `get sftp-check-20261014.txt ./sftp-check-downloaded.txt` herunter. Vergleichen Sie die Bytes oder SHA-256 mit dem Original.
-6. Verbinden Sie sich erneut und listen Sie den Ordner auf, um den gespeicherten Pfad zu prüfen. Änderungen anderer Clients können kurz verzögert erscheinen. Der Ordnercache gilt standardmäßig 10 Sekunden. Bei einem Cache-Fehltreffer wird frisch geprüft.
+4. Senden Sie mit `put sample.txt sftp-check-20261014.txt` eine eindeutig benannte, nicht leere lokale Testdatei. Warten Sie auf den Abschluss und die abschließende Antwort auf das Schließen der Datei. Das Gateway speichert erst beim Schließen. Auch bei 100 % Fortschritt kann die Speicherung in der Cloud noch ausstehen.
+5. Prüfen Sie Namen und Größe in dosya-**Dateien** desselben Workspaces und Ordners. Laden Sie die Datei mit `get sftp-check-20261014.txt ./sftp-check-downloaded.txt` herunter. Vergleichen Sie die Bytes oder SHA-256 mit dem Original.
+6. Verbinden Sie sich erneut und listen Sie den Ordner auf, um den gespeicherten Pfad zu prüfen. Änderungen anderer Clients können kurz verzögert erscheinen. Der Ordnercache gilt standardmäßig 10 Sekunden. Bei einem Cache-Fehltreffer erfolgt eine neue Prüfung.
 
 Bei Lesezugriff genügt eine bekannte entfernte Testdatei, die Sie mit `get` herunterladen. Downloads können Offset-Lesezugriffe senden. Ab 64 MiB werden begrenzte Bereiche gelesen. Zeit bis zum ersten Byte und Durchsatz können abweichen. Es gibt weder einen serverseitigen Hashbefehl noch eine Shell-Sitzung. Berechnen Sie Hashes für die lokale Quelle und die heruntergeladene Kopie.
 
@@ -87,7 +87,7 @@ Die ausgelieferte Konfiguration begrenzt Uploads auf **352 MiB (369.098.752 By
 
 Uploads bleiben bis CLOSE in der SFTP-Sitzung gepuffert. Leere Uploads erstellen derzeit keine Datei. Unterbrochene Uploads sind nicht sitzungsübergreifend fortsetzbar. **Nutzen Sie kein Upload-Resume, Append, `reput` oder `put -a`.** Der Server lädt beim Schreiböffnen keine bisherigen Anfangsdaten. Senden Sie ab Offset null neu, möglichst mit neuem Namen.
 
-Vollständiger Upload unter bestehendem Namen übergibt dessen Datei-ID an dosyas Versionspfad. Aktuelle Bytes können ersetzt und eine Version ergänzt werden. Standard sind 10 Versionen, sofern nicht anders eingestellt. Aufbewahrung und Bereinigung gelten weiter. Behalten Sie unabhängige Originale vor Ersatz. `rm` und Ordnerlöschen ändern Cloud-Inhalte: Zulässige Elemente gehen in den Papierkorb, Freigabelinks werden widerrufen. Aufbewahrung: sieben Tage für kostenlose Inhaber, sonst 30. Endgültige Bereinigung ist nicht rückgängig zu machen. Wiederherstellung reaktiviert keine widerrufene Freigabe-URL.
+Vollständiger Upload unter bestehendem Namen übergibt dessen Datei-ID an dosyas Versionspfad. Aktuelle Bytes können ersetzt und eine Version ergänzt werden. Standard sind 10 Versionen, sofern nicht anders eingestellt. Aufbewahrung und Bereinigung gelten weiter. Bewahren Sie unabhängige Originale auf, bevor Sie Dateien ersetzen. `rm` und Ordnerlöschen ändern Cloud-Inhalte: Zulässige Elemente gehen in den Papierkorb, Freigabelinks werden widerrufen. Aufbewahrung: sieben Tage für kostenlose Inhaber, sonst 30. Endgültige Bereinigung ist nicht rückgängig zu machen. Wiederherstellung reaktiviert keine widerrufene Freigabe-URL.
 
 ## Ablehnungen prüfen
 
@@ -102,7 +102,7 @@ Vollständiger Upload unter bestehendem Namen übergibt dessen Datei-ID an dosya
 | **close failed: API 403 …** oder **close failed: API 429 (rate limited - back off and retry) …** | Berechtigungs-/Richtliniendetails prüfen oder warten. Erfolgreiches WRITE beweist keine Speicherung bei CLOSE. |
 | **access to this workspace was revoked while the upload was in flight** | Speicherung abgelehnt. Inhaber fragen, statt Teilupload fortzusetzen. |
 
-SFTP bildet API 403 auf Permission denied, 404 auf fehlende Datei und andere Fehler auf Status 4 ab. Clients können nur diese allgemeinen Namen zeigen. Serverdetails haben höchstens 180 Zeichen und schwärzen API-Schlüsselähnliche Geheimnisse. Notieren Sie Aktion, Fehler und Zeit ohne Zugangsdaten.
+SFTP bildet API 403 auf Permission denied, 404 auf fehlende Datei und andere Fehler auf Status 4 ab. Clients können nur diese allgemeinen Namen zeigen. Serverdetails haben höchstens 180 Zeichen und schwärzen Geheimnisse, die API-Schlüsseln ähneln. Notieren Sie Aktion, Fehler und Zeit ohne Zugangsdaten.
 
 ## Trennen und widerrufen
 

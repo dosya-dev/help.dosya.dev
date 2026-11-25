@@ -1,0 +1,44 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Sposta un file negli elementi eliminati tramite API",
+    "summary": "Sposta un file nel cestino in modo idempotente con trash_only, verificalo nell'elenco degli eliminati ed evita un secondo DELETE senza parametri che cancella definitivamente ogni versione.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧ e ⟦KEEPTOKEND⟧. Non sono stati eliminati dati di produzione.",
+    "keyword0": "API file nel cestino",
+    "keyword1": "precauzioni per le modifiche tramite API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la lettura del file attivo, l'invio di un'eliminazione recuperabile, l'accettazione della ricevuta sicura e la ricerca dello stesso ID negli elementi eliminati.",
+    "alt8": "Panoramica per sviluppatori dosya con accessi ad API e SDK per spostare un file negli elementi eliminati tramite API.",
+    "body0": "Usa ⟦KEEPTOKENE⟧ quando l'automazione deve eseguire un'eliminazione recuperabile. Questa protezione rende innocuo l'invio ripetuto. Un DELETE senza parametri dipende dallo stato: sposta nel cestino un file attivo, ma elimina definitivamente un file già nel cestino.",
+    "body2": "⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧Il diagramma mostra la lettura del file attivo, l'invio di un'eliminazione recuperabile, l'accettazione della ricevuta sicura e la ricerca dello stesso ID negli elementi eliminati. ⟦KEEPTOKENW⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENX⟧.⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "- Usa una chiave API con accesso completo. Il tuo ruolo nello spazio di lavoro deve includere ⟦KEEPTOKENF⟧ per i tuoi file o ⟦KEEPTOKENG⟧ per quelli di altri proprietari.\n- Registra ID, nome, numero di versioni e cartella padre prima dell'eliminazione.\n- Gli elementi eliminati continuano a occupare spazio di archiviazione fino alla cancellazione definitiva, che è irreversibile.",
+    "body8": "## Passaggi",
+    "body10": "1. Leggi i metadati del file e verifica che l'ID appartenga allo spazio di lavoro previsto. Fermati se è già eliminato, a meno che il processo non gestisca esplicitamente quello stato.\n2. Invia ⟦KEEPTOKENH⟧ con la chiave bearer. Escludi ⟦KEEPTOKENI⟧ dalla richiesta; i due parametri non devono essere combinati.\n3. Accetta ⟦KEEPTOKENJ⟧ per la prima operazione di spostamento nel cestino. Una richiesta sicura ripetuta può restituire ⟦KEEPTOKENK⟧.\n4. Interroga ⟦KEEPTOKENL⟧ e trova lo stesso ID. La sola assenza dall'elenco normale non basta come prova: anche filtri e paginazione possono nascondere un elemento.\n5. Conserva la ricevuta dello spostamento nel cestino con il record del processo. Non inviare un secondo DELETE senza parametri come tentativo generico: il server interpreterebbe lo stato nel cestino come autorizzazione a cancellare definitivamente.\n6. Se la rimozione definitiva è esplicitamente approvata, invia ⟦KEEPTOKENM⟧ e verifica la scomparsa dall'elenco degli eliminati. La cancellazione del file e di tutte le sue versioni è irreversibile.",
+    "body12": "⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Sposta un file negli elementi eliminati tramite API”. ⟦KEEPTOKENAF⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAG⟧.⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧",
+    "body14": "## Risultato previsto",
+    "body16": "La richiesta sicura sposta un file attivo negli elementi eliminati e, se ripetuta, riporta ⟦KEEPTOKENN⟧ invece di cancellarlo definitivamente. Lo spazio occupato diminuisce solo dopo una cancellazione definitiva richiesta separatamente.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Il file non è nell'elenco degli eliminati.** Controlla paginazione, spazio di lavoro e stato della risposta prima di riprovare.",
+    "body22": "**Risposta 403.** Verifica l'accesso completo della chiave, i permessi di proprietà e le regole di blocco.",
+    "body24": "**La risposta a un DELETE senza parametri è andata persa.** Esamina gli elenchi normale e degli eliminati prima di una nuova chiamata. Non ripetere la richiesta senza parametri se l'elemento potrebbe essere già nel cestino.",
+    "body26": "## Guide correlate",
+    "body28": "- [Usa le operazioni sulle cartelle](⟦KEEPTOKENAJ⟧)\n- [Guida rapida all'API REST](⟦KEEPTOKENAK⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I pannelli descrivono le fasi del flusso."
+    },
+    "body10": {
+      "term": "Permission è autorizzazione; issue significa inviare una richiesta."
+    },
+    "body22": {
+      "term": "Accesso completo indica l’ambito della chiave; possesso riguarda il proprietario del file."
+    }
+  }
+}

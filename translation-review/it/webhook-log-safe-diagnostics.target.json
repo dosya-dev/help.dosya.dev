@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Registrare la diagnostica webhook senza segreti"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 184,
+    "text": "Registra evento, invio, tipo, tempi e stato del webhook escludendo materiale di firma, dati privati del payload e segreti del ricevitore."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 563,
+    "text": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/sign.ts, apps/web/src/pages/integrations/webhooks.tsx, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/download.ts, apps/api/src/pages/api/share/[token]/download-all.ts. Il comportamento in produzione per “Registrare la diagnostica webhook senza segreti” non è stato provato; questa revisione è in attesa di pubblicazione."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "registrare diagnostica webhook sicura"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "affidabilità del ricevitore webhook"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "guida dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API spazio di archiviazione cloud"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 210,
+    "text": "Quattro pannelli mostrano la scelta di identificativi webhook sicuri, l’oscuramento di payload e firma, una risposta senza dati sensibili e la ricerca dell’invio in dosya."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 160,
+    "text": "Riferimento per registrare la diagnostica webhook senza segreti: pagina panoramica REST API di dosya con link Get API Key e View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 251,
+    "text": "La diagnostica webhook deve spiegare un tentativo senza copiarne credenziali o dati privati. Questo conta soprattutto per `share.accessed`, il cui payload attuale contiene il token di condivisione valido."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1758,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano la scelta di identificativi webhook sicuri, l’oscuramento di payload e firma, una risposta senza dati sensibili e la ricerca dell’invio in dosya.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro pannelli mostrano la scelta di identificativi webhook sicuri, l’oscuramento di payload e firma, una risposta senza dati sensibili e la ricerca dell’invio in dosya. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-log-safe-diagnostics-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Passaggi"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1729,
+    "text": "1. Dopo aver verificato la firma, crea un record di log strutturato con `X-Dosya-Event-Id`, `X-Dosya-Delivery-Id`, `X-Dosya-Event-Type`, ora del ricevitore, esito della verifica e ID interno di correlazione o coda.\n2. Escludi la chiave segreta di firma dell’endpoint, `X-Dosya-Signature` originale, materiale di autorizzazione e corpo completo della richiesta. I dati di caricamento ed eliminazione contengono ID e nomi di file; quelli di accesso alla condivisione includono `share_id` e un `token` utilizzabile da chi lo possiede.\n3. Se un operatore ha bisogno del contesto del payload, consenti esplicitamente i campi non segreti per tipo di evento e oscura i valori prima di registrarli. Non affidarti a un serializzatore JSON generico che potrebbe inserire automaticamente nei log campi futuri.\n4. Dopo la ricezione persistente, restituisci una conferma 2xx vuota o priva di dati sensibili. dosya conserva i primi 500 caratteri della risposta del ricevitore: il corpo può esporre dati in **Invii recenti** anche se i log dell’applicazione sono puliti.\n5. In caso di errore, registra la classe dell’eccezione locale e l’ID di tracciamento interno invece del payload. dosya registra separatamente lo stato HTTP, un estratto limitato della risposta o l’errore di trasporto se non arriva risposta.\n6. Apri **Integrazioni → Webhook → Invii** e correla un test controllato per tipo di evento, ora di creazione, stato, tentativi e prossimo tentativo. Verifica che né il log del ricevitore né l’anteprima della risposta in dosya rivelino segreti."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 225,
+    "text": "Ogni richiesta in uscita contiene anche `Content-Type: application/json` e `User-Agent: dosya-webhooks/1`. Sono informazioni utili sul trasporto, ma non autenticano un invio."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 782,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per registrare la diagnostica webhook senza segreti: pagina panoramica REST API di dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per registrare la diagnostica webhook senza segreti: pagina panoramica REST API di dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risultato previsto"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 294,
+    "text": "Gli operatori possono seguire un webhook da dosya al ricevitore usando gli identificativi di evento, invio e attività interna. I log e gli estratti delle risposte salvati omettono segreti di firma, token di condivisione, payload di file e altri contenuti riservati."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 212,
+    "text": "**Compare testo privato in Risposta.** Rimuovilo dal corpo della risposta del ricevitore, distribuisci la modifica ed evita di copiare l’estratto esistente in richieste di assistenza o chat."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 198,
+    "text": "**Un errore non ha stato HTTP.** Considera l’errore salvato come un problema DNS, TLS, di rete o di timeout e correlalo all’ID di tracciamento della piattaforma del ricevitore."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guide correlate"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 153,
+    "text": "- [Verificare le firme webhook](/developers/webhook-signatures)\n- [Controllare gli invii](/developers/webhook-deliveries)\n"
+  }
+]

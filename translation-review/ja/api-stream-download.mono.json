@@ -1,0 +1,99 @@
+{
+  "title": {
+    "text": "APIのダウンロードをディスクにストリーミングする",
+    "changed": false
+  },
+  "summary": {
+    "text": "dosyaの保護されたダウンロードリダイレクトをAPIキーを転送せずにたどり、ストレージのバイトをディスクにストリーミングして、保存したファイルをメタデータと照合します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-15にapps/api/src/pages/api/files/[id]/index.ts、apps/api/src/pages/api/files/[id]/download.ts、apps/api/src/pages/api/files/[id]/download-url.ts、apps/api/src/pages/api/files/[id]/raw.ts、apps/api/src/lib/download-ttl.tsと照らし合わせてローカルで確認しました。本番環境からのダウンロードは行っていません。",
+    "changed": true,
+    "why": "文のつながりと表現を自然にしました。"
+  },
+  "keyword0": {
+    "text": "APIストリーミング ダウンロード",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "REST API読み取りの手順",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "クラウドストレージAPI",
+    "changed": false
+  },
+  "alt7": {
+    "text": "ファイルのメタデータの記録、保護された302のURLの取得、dosyaの認証情報を使わないストリーミング、バイト数の検証を示す4つのパネル。",
+    "changed": false
+  },
+  "alt8": {
+    "text": "APIダウンロードをディスクにストリーミングするためのAPIとSDKの入口があるdosyaの開発者向け概要。",
+    "changed": false
+  },
+  "body0": {
+    "text": "標準のダウンロードルートはリクエストを認可した後、5分間有効な署名済みストレージURLへのHTTP 302を返します。rawルートはdosya上に留まり、バイト範囲に対応します。これらは異なる仕様です。302応答自体はファイルストリームではありません。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" alt=\"ファイルのメタデータの記録、保護された302のURLの取得、dosyaの認証情報を使わないストリーミング、バイト数の検証を示す4つのパネル。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>ファイルのメタデータの記録、保護された302のURLの取得、dosyaの認証情報を使わないストリーミング、バイト数の検証を示す図。 <a class=\"workflow-map-full\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 始める前に",
+    "changed": false
+  },
+  "body6": {
+    "text": "- 読み取りスコープのAPIキーで十分ですが、ワークスペースのロールにはファイルページへのアクセスと`download_files`が必要です。\n- ファイルIDを確認してください。以前のバージョンには`version=N`を追加し、ロック解除トークンを受け取った場合に限り`ut=token`を追加してください。\n- 中断された応答で正常なファイルを上書きしないよう、一時的なローカルパスに書き込んでください。",
+    "changed": false
+  },
+  "body8": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. 先にメタデータを取得し、想定する名前とサイズを記録してください。選択したバージョンやロック解除の条件が呼び出し元の意図と異なる場合は処理を拒否してください。\n2. 自動リダイレクトを無効にして`GET /api/files/file_id/download`をリクエストしてください。302を確認し、`Location`を読み取ってください。署名済みURLは通常300秒後に期限切れになります。\n3. `Authorization`やdosyaのAPIキーを付けず、別のリクエストで`Location`を開いてください。オブジェクト全体をバッファーに保存せず、応答のチャンクを一時ファイルにストリーミングしてください。\n4. または`GET /api/files/file_id/download-url`を呼び出してください。JSONには`url`、`size`、`name`、`region`が含まれます。リクエストするTTLの初期値は300秒、上限は3600秒です。\n5. バイト転送を再開するには`GET /api/files/file_id/raw`と`Range: bytes=start-`を使用してください。206と`Accept-Ranges`が返ります。オブジェクトの範囲外には416が返ります。\n6. ストリームが閉じたら、書き込んだバイト数をメタデータまたはdownload-urlの`size`と比較してください。検証後にのみ一時ファイルの名前を変更して所定の場所に配置してください。",
+    "changed": false
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"APIダウンロードをディスクにストリーミングするためのAPIとSDKの入口があるdosyaの開発者向け概要。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>開発者向け概要には「APIのダウンロードをディスクにストリーミングする」で参照するAPIとSDKの入口があります。 <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body14": {
+    "text": "## 期待される結果",
+    "changed": false
+  },
+  "body16": {
+    "text": "クライアントはストレージホストにAPI認証情報を渡さず、オブジェクト全体を保存します。完全なダウンロードは想定バイト数と一致し、再開したrawリクエストは正しい残りの範囲を返します。",
+    "changed": false
+  },
+  "body18": {
+    "text": "## トラブルシューティング",
+    "changed": false
+  },
+  "body20": {
+    "text": "**最初の応答が302です。** これは標準ルートの成功時の仕様です。認証情報を付けないリクエストで`Location`をたどってください。",
+    "changed": false
+  },
+  "body22": {
+    "text": "**署名済みURLの有効期限が切れました。** 再認可後に新しいURLをリクエストしてください。クエリ文字列を編集しないでください。",
+    "changed": false
+  },
+  "body24": {
+    "text": "**rawリクエストが416を返します。** ローカルの部分ファイルのサイズを現在のリモートサイズと比較してください。部分ファイルが大きすぎる場合や別のバージョンに属する場合は、最初からやり直してください。",
+    "changed": false
+  },
+  "body26": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body28": {
+    "text": "- [APIでファイルを一覧表示する](/developers/api-list-files)\n- [APIエラーに対処する](/developers/api-errors-pagination)\n",
+    "changed": false
+  }
+}

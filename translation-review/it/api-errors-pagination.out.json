@@ -1,0 +1,57 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Gestisci errori e paginazione dell'API REST",
+    "summary": "Elabora i risultati per pagina senza saltare file, classifica gli errori dell'API dosya in base allo stato e al corpo e ripeti solo le operazioni sicure.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003}. Stato produzione: il flusso rivisto di errori e paginazione non è ancora stato confrontato con risposte del servizio attivo.",
+    "keyword0": "API errori paginazione",
+    "keyword1": "flussi file API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "archiviazione cloud",
+    "alt7": "Quattro pannelli: richiesta della pagina 1, scorrimento fino a total_pages, classificazione degli errori tramite intestazioni e riconciliazione degli ID unici dopo tentativi sicuri.",
+    "alt8": "Riferimento per “Gestisci errori e paginazione dell'API REST”: selettore dei permessi della chiave API dosya con l'accesso concesso a un'integrazione.",
+    "body0": "Un client affidabile distingue lo stato della paginazione, gli errori di autenticazione, i rifiuti di autorizzazione, i conflitti e i limiti temporanei. dosya non usa un token di continuazione per gli elenchi file.",
+    "body2": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}Quattro pannelli: richiesta della pagina 1, scorrimento fino a total_pages, classificazione degli errori tramite intestazioni e riconciliazione degli ID unici dopo tentativi sicuri. {keep00039}Apri lo screenshot a dimensione intera{keep00040}.{keep00041}{keep00042}",
+    "body4": "## Modello di risposta",
+    "body6": "Le risposte JSON corrette includono normalmente {keep00004}. Gli errori usano normalmente {keep00005}; quelli strutturati come {keep00006} possono aggiungere campi. Conserva lo stato HTTP e l'intero corpo dell'errore nei log, senza dati sensibili.",
+    "body8": "{keep00007} usa {keep00008} e {keep00009}. L'oggetto {keep00010} della risposta fornisce {keep00011}, {keep00012}, {keep00013} e {keep00014}.",
+    "body10": "## Passaggi",
+    "body12": "1. Richiedi la pagina 1 con spazio di lavoro, cartella, filtro, ordinamento e {keep00015} stabili, poi mantieni invariati questi valori della query durante l'esecuzione.\n2. Elabora ogni file per {keep00016}, salva il numero di pagina corrente e leggi {keep00017} dalla stessa risposta.\n3. Incrementa {keep00018} finché la pagina elaborata non coincide con {keep00019}; non cercare un cursore, una continuazione o un campo {keep00020}.\n4. Se la risposta non indica successo, registra stato, {keep00021}, {keep00022} e intestazioni dei limiti senza conservare la chiave bearer.\n5. In caso di 429 o di 503 riprovabile, riprova dopo {keep00023}; ripeti GET, HEAD o un tentativo documentato di parte multipart, ma controlla lo stato prima di ripetere una modifica.\n6. Riconcilia gli ID file elaborati alla fine, lasciando visibili gli errori irrisolti invece di segnare l'intera pagina come completata.",
+    "body14": "## Regole su stato e tempi",
+    "body16": "Un 401 {keep00024} richiede di verificare la credenziale o la scadenza. Un errore temporaneo nella ricerca di autenticazione restituisce invece 503 {keep00025} con {keep00026}. Un 403 può derivare da ambito, superficie, vincolo allo spazio di lavoro, ruolo, blocco o altra regola di accesso. Un 404 può celare intenzionalmente una risorsa nascosta o limitata. Un 409 segnala un conflitto di stato. Il corpo di un 429 riporta {keep00027}.",
+    "body18": "La maggior parte delle risposte API espone {keep00028}, {keep00029} e {keep00030}. Il polling autenticato dell'elenco file ha un limite utente di 600 al minuto e passa comunque dal controllo IP di 600 ogni 60 secondi. Il traffico REST generale e l'inizializzazione dei caricamenti usano 300 al minuto per utente; un limite inferiore del piano o della chiave può intervenire prima.",
+    "body20": "Poiché la paginazione dei file usa offset, inserimenti ed eliminazioni durante la scansione possono spostare le pagine successive. Per un'esportazione stabile sospendi le modifiche concorrenti e, se non è possibile, elimina i duplicati per ID file.",
+    "body22": "## Risultato previsto",
+    "body24": "Ogni pagina numerata viene elaborata al massimo una volta nell'esecuzione, ogni ID file viene riconciliato e, prima di ripetere le richieste riprovabili, si attende il ritardo indicato dal server. I rifiuti permanenti restano gestibili.",
+    "body26": "{keep00043}{keep00044}{keep00045}{keep00046}{keep00047}Riferimento per “Gestisci errori e paginazione dell'API REST”: selettore dei permessi della chiave API dosya con l'accesso concesso a un'integrazione. {keep00048}Apri lo screenshot a dimensione intera{keep00049}.{keep00050}{keep00051}",
+    "body28": "## Guide correlate",
+    "body30": "- [Guida rapida all'API REST]({keep00052})\n- [Ambiti delle chiavi API]({keep00053})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Handle significa gestire errori e pagine."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt8": {
+      "term": "Handle significa gestire errori e pagine."
+    },
+    "body12": {
+      "term": "End significa alla fine, non terminare una chat."
+    },
+    "body16": {
+      "term": "Pin indica un vincolo allo spazio di lavoro, non un PIN."
+    },
+    "body26": {
+      "term": "Handle significa gestire errori e pagine."
+    },
+    "alt7": {
+      "term": "Gli ID sono quelli dei file nel contesto della scansione."
+    },
+    "body2": {
+      "term": "Gli ID sono quelli dei file nel contesto della scansione."
+    }
+  }
+}

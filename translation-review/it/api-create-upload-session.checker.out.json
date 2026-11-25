@@ -1,0 +1,56 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Crea una sessione di caricamento API REST",
+    "summary": "Avvia un caricamento tramite API REST con destinazione, dimensione, ambito e impostazioni multipart corretti, poi controlla la sessione restituita prima di inviare i byte.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧ e ⟦KEEPTOKENE⟧. Stato produzione: le nuove istruzioni per la sessione attendono ancora la verifica sul servizio attivo.",
+    "keyword0": "API crea sessione caricamento",
+    "keyword1": "sessioni di caricamento API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la scelta di spazio di lavoro e cartella, l'invio dei campi di inizializzazione, il controllo della sessione 201 e la scelta tra PUT singola e multipart da 10 MiB.",
+    "alt8": "Riferimento per “Crea una sessione di caricamento API REST”: pagina REST API dosya con link Get API Key e View SDKs.",
+    "body0": "Crea una sessione di caricamento solo dopo aver individuato destinazione e limiti della credenziale. La base REST è ⟦KEEPTOKENF⟧ e le richieste si autenticano con ⟦KEEPTOKENG⟧.",
+    "body2": "⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧Quattro pannelli mostrano la scelta di spazio di lavoro e cartella, l'invio dei campi di inizializzazione, il controllo della sessione 201 e la scelta tra PUT singola e multipart da 10 MiB. ⟦KEEPTOKENBC⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBD⟧.⟦KEEPTOKENBE⟧⟦KEEPTOKENBF⟧",
+    "body4": "## Requisiti",
+    "body6": "Usa una chiave ⟦KEEPTOKENBR⟧ o ⟦KEEPTOKENBS⟧ abilitata per ⟦KEEPTOKENBT⟧. Una chiave vincolata a uno spazio di lavoro è compatibile con REST, una vincolata a una cartella no. Le chiavi vincolate a cartelle sono rifiutate prima della route di caricamento.",
+    "body8": "Un normale caricamento REST richiede sia ⟦KEEPTOKENH⟧ sia ⟦KEEPTOKENI⟧ nel ruolo dello spazio di lavoro corrente. Solo il gateway SFTP aggira il controllo sulla pagina di caricamento perché la superficie è regolata dal permesso separato ⟦KEEPTOKENJ⟧. dosya può rispondere con ⟦KEEPTOKENK⟧ o ⟦KEEPTOKENL⟧ se uno dei due controlli del ruolo REST non passa.",
+    "body10": "## Passaggi",
+    "body12": "1. Scegli lo spazio di lavoro di destinazione e, se il file va in una cartella, registra il suo identificatore ⟦KEEPTOKENM⟧.\n2. Invia ⟦KEEPTOKENN⟧ con JSON contenente ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧ e il valore in byte ⟦KEEPTOKENQ⟧; aggiungi ⟦KEEPTOKENR⟧ solo per una destinazione diversa dalla radice.\n3. Aggiungi ⟦KEEPTOKENS⟧ se noto. Il valore predefinito è ⟦KEEPTOKENT⟧; ⟦KEEPTOKENU⟧ e ⟦KEEPTOKENV⟧ servono per la sostituzione intenzionale di una versione, mentre ⟦KEEPTOKENW⟧ deve essere booleano.\n4. Controlla nella risposta 201 lo stesso spazio di lavoro, il nome file ripulito, dimensione dichiarata, tipo MIME, estensione, regione e un nuovo ⟦KEEPTOKENX⟧.\n5. Leggi ⟦KEEPTOKENY⟧: ⟦KEEPTOKENZ⟧ indica di inviare una PUT a ⟦KEEPTOKENAA⟧; un oggetto indica di usare i suoi valori ⟦KEEPTOKENAB⟧, ⟦KEEPTOKENAC⟧ e ⟦KEEPTOKENAD⟧.\n6. Conserva i dettagli della sessione con lo stato locale del trasferimento e inizia a inviare byte solo dopo aver verificato che destinazione e modalità restituite corrispondano al caricamento previsto.",
+    "body14": "## Regole e limiti della richiesta",
+    "body16": "Il nome file viene ripulito prima della validazione e può contenere al massimo 255 caratteri. Fornisci un valore numerico accurato per ⟦KEEPTOKENAE⟧; se lo ometti, viene trattato come zero, mentre un valore negativo viene rifiutato. ⟦KEEPTOKENAF⟧, se presente, deve essere un intero non negativo. ⟦KEEPTOKENAG⟧ richiede un file più grande di zero byte.",
+    "body18": "I file oltre 50 MiB usano automaticamente multipart. Per un file più piccolo puoi attivarlo con ⟦KEEPTOKENAH⟧. Le sessioni multipart usano parti da 10 MiB e riportano ⟦KEEPTOKENAI⟧; le normali sessioni più piccole restituiscono ⟦KEEPTOKENAJ⟧.",
+    "body20": "L'inizializzazione controlla anche quota di spazio di archiviazione, dimensione massima del file della credenziale, regole dello spazio di lavoro su estensione e dimensione, spazio per membro, cartella di destinazione, blocchi e concorrenza. Per questo endpoint non esiste un'intestazione ⟦KEEPTOKENAK⟧ separata.",
+    "body22": "## Risultato previsto",
+    "body24": "L'API restituisce HTTP 201 con ⟦KEEPTOKENAL⟧, un ⟦KEEPTOKENAM⟧ univoco, ⟦KEEPTOKENAN⟧, i dettagli normalizzati del file e un oggetto con le istruzioni multipart oppure ⟦KEEPTOKENAO⟧. La sola creazione della sessione non completa il caricamento del file.",
+    "body26": "## Risoluzione dei problemi",
+    "body28": "⟦KEEPTOKENAP⟧, ⟦KEEPTOKENAQ⟧ e ⟦KEEPTOKENAR⟧ indicano dati non validi. ⟦KEEPTOKENAS⟧ e ⟦KEEPTOKENAT⟧ indicano errori di configurazione multipart. Un 403 che menziona un vincolo alla cartella indica che devi ricreare la chiave senza questa restrizione, incompatibile con REST.",
+    "body30": "⟦KEEPTOKENBG⟧⟦KEEPTOKENBH⟧⟦KEEPTOKENBI⟧⟦KEEPTOKENBJ⟧⟦KEEPTOKENBK⟧Riferimento per “Crea una sessione di caricamento API REST”: pagina REST API dosya con link Get API Key e View SDKs. ⟦KEEPTOKENBL⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBM⟧.⟦KEEPTOKENBN⟧⟦KEEPTOKENBO⟧",
+    "body32": "## Guide correlate",
+    "body34": "- [Carica tramite API](⟦KEEPTOKENBP⟧)\n- [Guida rapida all'API REST](⟦KEEPTOKENBQ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "Il contesto è la sessione di caricamento; PUT e multipart indicano il trasferimento."
+    },
+    "body2": {
+      "term": "Il contesto è la sessione di caricamento; PUT e multipart indicano il trasferimento."
+    },
+    "body6": {
+      "term": "Anchor e pin indicano vincoli, non ancoraggio media o PIN."
+    },
+    "body12": {
+      "term": "Match significa corrispondere, non risultato di ricerca."
+    },
+    "body20": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body28": {
+      "term": "Anchor indica il vincolo a una cartella."
+    }
+  }
+}

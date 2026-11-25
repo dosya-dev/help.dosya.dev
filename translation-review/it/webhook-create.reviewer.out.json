@@ -1,0 +1,95 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Creare una destinazione webhook",
+    "summary": "Registra un webhook dello spazio di lavoro tramite app o REST, verifica eventi firmati e invii e gestisci tentativi, limiti, rotazione dei segreti ed eliminazione.",
+    "verification": "Codice sorgente esaminato il 2026-10-14. Evidenze: apps/web/src/pages/integrations/webhooks.tsx; apps/web/src/router.tsx; apps/api/src/pages/api/webhooks/index.ts; apps/api/src/pages/api/webhooks/index.cap.unit.test.ts; apps/api/src/pages/api/webhooks/[id]/index.ts; apps/api/src/pages/api/webhooks/[id]/test.ts; apps/api/src/pages/api/webhooks/[id]/roll-secret.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/index.ts; apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts; apps/api/src/lib/webhooks/events.ts; apps/api/src/lib/webhooks/events.unit.test.ts; apps/api/src/lib/webhooks/guard.ts; apps/api/src/lib/webhooks/guard.unit.test.ts; apps/api/src/lib/webhooks/emit.ts; apps/api/src/lib/webhooks/deliver.ts; apps/api/src/lib/webhooks/deliver.unit.test.ts; apps/api/src/lib/webhooks/retry.ts; apps/api/src/lib/webhooks/retry.unit.test.ts; apps/api/src/lib/webhooks/sign.ts; apps/api/src/lib/webhooks/sign.unit.test.ts; apps/api/src/lib/ssrf-guard.ts; apps/api/src/lib/upload/finalize-session.ts; src/pages/developer/api.astro; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/webhooks/emit.unit.test.ts; apps/api/src/lib/webhooks/authz.ts; apps/api/src/lib/webhooks/authz.unit.test.ts. Contratti e test del repository verificati localmente; nessuna richiesta o credenziale di produzione utilizzata.",
+    "keyword0": "creare webhook",
+    "keyword1": "destinazione webhook",
+    "keyword2": "segreto webhook",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Procedura per creare una destinazione webhook: inserire URL ed eventi documentati, generare un evento innocuo e controllarne l’invio.",
+    "body0": "Configura un webhook dello spazio di archiviazione cloud per ricevere notifiche JSON firmate sul tuo ricevitore HTTPS pubblico. dosya supporta `file.uploaded`, `file.deleted` e `share.accessed`. La creazione attiva subito la destinazione: distribuisci il ricevitore e prepara la conservazione privata del segreto prima di affidarti agli eventi di produzione.",
+    "body2": "## Requisiti di accesso e del ricevitore",
+    "body4": "Scegli lo spazio di lavoro la cui attività deve raggiungere il server. Amministrare i webhook richiede appartenenza allo spazio e **manage_settings**: i ruoli predefiniti di proprietario e amministratore sono idonei, come un ruolo personalizzato con quel permesso. Una credenziale REST richiede anche **Accesso completo**, accesso al protocollo REST API e un vincolo di spazio compatibile con la destinazione. Una chiave di sola lettura o solo caricamento non può amministrare webhook.",
+    "body6": "L’URL del ricevitore deve usare HTTPS e risolversi in indirizzi pubblicamente raggiungibili. Localhost, destinazioni di rete privata e indirizzi non consentiti vengono rifiutati, anche se il DNS cambia dopo la creazione. Puoi usare un tunnel HTTPS pubblico di sviluppo se la destinazione supera la convalida; `http://localhost` non può essere registrato.",
+    "body8": "Il limite è **16 per spazio di lavoro**, incluse le destinazioni inattive. Gli utenti del piano gratuito possono crearne **3 in totale tra i propri spazi di lavoro**, conteggiate per creatore. Il limite dello spazio viene controllato prima di quello del piano gratuito. Elimina una destinazione inutilizzata solo dopo aver deciso se ti serve la cronologia degli invii.",
+    "body10": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-create-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-create-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" alt=\"Procedura per creare una destinazione webhook: inserire URL ed eventi documentati, generare un evento innocuo e controllarne l’invio.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Procedura per creare una destinazione webhook: inserisci URL ed eventi documentati, genera un evento innocuo e controllane l’invio. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-create-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-create-workflow-map-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body12": "## Passaggi: crea la destinazione nell’app",
+    "body14": "1. Apri [Integrazioni → Webhook](https://app.dosya.dev/integrations/webhooks) con attivo lo spazio di lavoro previsto.\n2. Scegli **Nuova destinazione**. In **Nuova destinazione webhook**, inserisci **URL di destinazione**.\n3. In **Eventi**, scegli almeno uno tra **File caricati**, **File eliminato** e **Accesso alla condivisione**. Aggiungi **Descrizione (facoltativa)** se aiuta a identificare il ricevitore in seguito.\n4. Scegli **Crea una destinazione**. Il modulo rifiuta un indirizzo non HTTPS con `URL must be a valid https:// address.` e una selezione vuota di eventi con `Select at least one event type.`\n5. In **Chiave segreta di firma**, scegli **Copia** e salva il valore `whsec_` nella configurazione segreta del ricevitore prima di uscire dalla finestra. Non verrà mostrato di nuovo.\n6. La scheda dovrebbe mostrare **Attiva** e i nomi degli eventi sottoscritti. Scegli **Invia un evento di prova**, poi controlla **Invii** e i log del ricevitore.",
+    "body16": "Il pulsante di prova invia un evento sintetico `file.uploaded` con `data.test: true`, `file_id: \"test_file\"`, `name: \"test.txt\"` e `size: 12`. Non crea un file reale. Il test viene inviato anche se la destinazione è sottoscritta solo a un altro evento: gestiscilo consapevolmente nel ricevitore. La notifica **Evento di prova inviato** conferma l’avvio; un invio riuscito e il record verificato del ricevitore confermano la ricezione.",
+    "body18": "## Registra e prova tramite REST",
+    "body20": "Imposta `DOSYA_API_KEY` privatamente su una chiave autorizzata con accesso completo. Sostituisci gli esempi di spazio di lavoro e ricevitore con i tuoi valori:",
+    "body24": "`receiver.example.com` è un segnaposto non funzionante. La risposta **201** contiene `ok: true` e `webhook` con `id`, `workspace_id`, `url`, `events`, `description`, `active: 1`, `source`, `secret` e `created_at`. Copia `webhook.secret` nella configurazione privata del ricevitore, mai nel campo della chiave API. Una chiave segreta di firma webhook verifica gli eventi in uscita; non è un token di autenticazione REST.",
+    "body26": "Leggi `webhook.id` e invia il test dopo aver salvato il segreto:",
+    "body30": "La risposta al test restituisce `delivery_id`; l’invio può essere ancora in corso quando arriva. L’elenco ne mostra stato, tentativi, codice di risposta ed eventuale errore registrato. Rimuovi `webhook-created.json` dopo aver salvato il segreto mostrato una volta. `GET /api/webhooks?workspace_id=…` elenca le destinazioni senza rivelarne i segreti.",
+    "body32": "## Verifica ogni richiesta ricevuta",
+    "body34": "Il ricevitore riceve una **POST** HTTP con `Content-Type: application/json`, `User-Agent: dosya-webhooks/1` e queste intestazioni:",
+    "body36": "- `X-Dosya-Signature: t=TIMESTAMP,v1=LOWERCASE_HEX_HMAC`\n- `X-Dosya-Event-Id`: ID evento stabile\n- `X-Dosya-Event-Type`: nome dell’evento\n- `X-Dosya-Delivery-Id`: ID del record di invio",
+    "body38": "L’involucro JSON contiene `id`, `type`, `created` in secondi Unix, `workspace_id` e `data`. Un evento di caricamento fornisce `file_id`, `name`, `size` in byte, `folder_id`, `version` e `is_new_version`. Notifica il ricevitore; non include i byte del file né concede diritti di download.",
+    "body40": "Verifica HMAC-SHA256 usando la chiave segreta di firma su `timestamp + \".\" + raw_body`. Conserva i byte originali prima di analizzare il JSON; serializzarlo di nuovo può cambiare la firma. Confronta a tempo costante e rifiuta timestamp distanti oltre **300 secondi** dal tuo orologio. Questa funzione Node.js usa solo il modulo crittografico integrato:",
+    "body44": "Analizza e accoda l’evento solo dopo la verifica riuscita. Salva un record di deduplicazione indicizzato da `id` dell’involucro prima di applicare effetti: i tentativi automatici conservano l’identità di evento e invio, mentre il reinvio manuale usa un nuovo ID invio per lo stesso evento e payload. Restituire 2xx prima dell’accettazione persistente rischia di confermare lavoro poi perso.",
+    "body46": "## Tempi di invio e recupero",
+    "body48": "Ogni risposta **2xx** indica un invio riuscito. Il ricevitore ha un limite di **10 secondi**; accetta rapidamente e sposta l’elaborazione lunga in una coda persistente. Risposte non 2xx, timeout ed errori di convalida URL contano come tentativi non riusciti. Si può seguire un reindirizzamento consentito; un secondo è un errore. Un URL diretto e stabile è più facile da diagnosticare di una catena di reindirizzamenti.",
+    "body50": "Ci sono **6 tentativi in totale**, non sei nuovi tentativi dopo il primo. Il primo è immediato; dopo errori successivi, le attese sono **30 secondi, 2 minuti, 10 minuti, 1 ora e 6 ore**, misurate dal tentativo non riuscito precedente. Pianificazione e rete possono aggiungere ritardo; non sono scadenze di consegna garantite.",
+    "body52": "Una destinazione si disattiva automaticamente dopo **15 tentativi consecutivi non riusciti tra gli eventi**. Un tentativo riuscito azzera la sequenza. Correggi il ricevitore, controlla **Invii**, poi usa **Riattiva** sulla scheda disattivata; la riattivazione azzera il contatore. Non riattivare un ricevitore ancora difettoso.",
+    "body54": "Per un invio conservato usa **Invia di nuovo** nel log espanso o `POST /api/webhooks/{id}/deliveries/{delivery_id}/redeliver`. Viene creato un altro record mantenendo ID evento e payload originali. Mantieni la deduplicazione affinché un nuovo tentativo non duplichi attività, fatture o azioni esterne. Le route di test e reinvio consentono ciascuna **20 chiamate per utente ogni 300 secondi**; rispetta `Retry-After` di una risposta **429**.",
+    "body56": "## Errori di configurazione e modifiche irreversibili",
+    "body58": "| Errore | Soluzione |\n| --- | --- |\n| **400**, `Endpoint URL not allowed: …` | Correggi HTTPS, DNS o il problema di convalida dell’indirizzo indicato. L’URL viene controllato alla registrazione e all’invio. |\n| **400**, `events must be a non-empty array` | Invia almeno una stringa di evento supportata. |\n| **400**, `unknown event type: …` | Usa esattamente `file.uploaded`, `file.deleted` o `share.accessed`. |\n| **403**, `API key scope 'full' required` | Usa una credenziale autorizzata con accesso completo; cambiare ruolo non amplia da solo una chiave limitata. |\n| **403**, `You don't have permission to manage webhooks` | Richiedi **manage_settings** all’amministratore dello spazio di lavoro. |\n| **400**, `Webhook endpoint limit reached (16 per workspace). Delete an unused endpoint first.` | Controlla le destinazioni dello spazio, comprese quelle disattivate. |\n| **403**, `The free plan allows 3 webhook endpoints in total. Delete one or upgrade for more.` | Controlla le destinazioni create da te in tutti gli spazi di lavoro. |\n| **404**, `Webhook not found` o `Delivery not found` | Verifica gli ID e l’associazione alla destinazione prima di riprovare. |",
+    "body60": "**Sostituisci la chiave segreta di firma** genera una nuova chiave segreta di firma e fa smettere subito di funzionare quella precedente, senza periodo di tolleranza. Prepara il ricevitore ad accettare subito la sostituzione, salva il nuovo valore mostrato e rimuovi quello vecchio. L’equivalente REST è `POST /api/webhooks/{id}/roll-secret`, che restituisce `secret` una volta e consente **10 rotazioni per utente all’ora**. Se perdi il valore mostrato devi ruotare di nuovo.",
+    "body62": "**Modifica** può cambiare URL, eventi, descrizione e stato attivo. **Elimina** chiede conferma e rimuove definitivamente la destinazione **e la sua cronologia degli invii**; l’azione non può essere annullata. L’eliminazione ferma gli invii futuri a quella destinazione ma non può richiamare eventi o dati già ricevuti da un altro server.",
+    "body64": "Un estratto della risposta del ricevitore può essere conservato nel log fino a **500 caratteri**. Restituisci una breve conferma neutra senza credenziali o dati riservati. Registra ID evento, ID invio ed errori privi di dati sensibili invece di segreti, firme o payload sensibili completi. Dopo il test sintetico invia un evento reale innocuo sottoscritto e verifica che sia accettato una volta prima di abilitare azioni di produzione a valle.",
+    "body66": "## Risultato previsto",
+    "body68": "La destinazione è attiva nello spazio di lavoro scelto, il ricevitore verifica la firma e salva un solo record evento e Invii mostra il successo del test sintetico e di un evento innocuo sottoscritto. Il segreto salvato è conservato privatamente dal ricevitore; gli elenchi delle destinazioni non lo rivelano.",
+    "body70": "## Guide correlate",
+    "body72": "- [Configurare l’autenticazione REST](/developers/rest-api-quickstart)\n- [Creare o revocare una chiave API di integrazione](/developers/api-key)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Gestisci rende handle come verbo; destinazione è implicita nei limiti."
+    },
+    "verification": {
+      "term": "Codice sorgente rende source."
+    },
+    "alt7": {
+      "term": "Procedura rende workflow e generare rende trigger come verbo."
+    },
+    "body0": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body4": {
+      "term": "manage_settings è letterale; raggiungere è un verbo, vincolo rende pin e scegli riguarda uno spazio; destinazione rende endpoint."
+    },
+    "body8": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body10": {
+      "term": "Procedura rende workflow e genera rende trigger come verbo."
+    },
+    "body14": {
+      "term": "Destinazione rende endpoint; scegli riguarda un controllo."
+    },
+    "body16": {
+      "term": "Gestisci rende handle, destinazione rende endpoint e avvio rende trigger."
+    },
+    "body38": {
+      "term": "Download è un sostantivo."
+    },
+    "body40": {
+      "term": "Node.js è un nome tecnico; distante rende away temporale."
+    },
+    "body52": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body58": {
+      "term": "manage_settings è letterale; destinazione rende endpoint."
+    },
+    "body62": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body68": {
+      "term": "Destinazione rende endpoint."
+    }
+  }
+}

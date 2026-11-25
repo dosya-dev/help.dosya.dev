@@ -2,8 +2,8 @@
 {
   "articleId": "hc-lightroom-publish-network-failure",
   "locale": "tr",
-  "revision": 1,
-  "title": "Lightroom yayımlama ağ hatalarında sorun giderme",
+  "revision": 2,
+  "title": "Lightroom'da yayımlama sırasında oluşan ağ hatalarını giderin",
   "summary": "Art arda üç ağ hatasıyla duran Lightroom yayımlama işlemini kurtarın. Tamamlanan yüklemeleri koruyun. Yalnızca kuyruktaki fotoğrafları güvenle yeniden deneyin.",
   "category": "integrations",
   "articleSlug": "lightroom-publish-network-failure",

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-audio-queue-wrong-track",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Corrija uma fila de áudio que toca a faixa errada",
   "summary": "Corrija a fila de áudio web conferindo faixas carregadas, barras da linha ativa, seleção direta e as diferenças entre o botão Faixa anterior e o atalho.",
   "category": "files",
@@ -24,7 +24,7 @@
   "sourceHash": "193b4c3656751a5e21c7e03a48ab0d2333878f05c5b35e5cd79ac49f49421181"
 }
 ---
-O visualizador web monta **Up next** com as outras faixas já carregadas na lista. Não busca páginas ainda não vistas nem outras pastas para completar a fila.
+O visualizador web monta a lista **A seguir** com as outras faixas já carregadas na lista. Não busca páginas ainda não vistas nem outras pastas para completar a fila.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14.webp" data-light-href="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14.webp" alt="Recuperação da fila: conferir a linha ativa de três barras, escolher a faixa carregada desejada, testar avanço sequencial e conferir a identificação do player." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Recupere a fila: confira a linha ativa de três barras, selecione a faixa carregada desejada, teste os saltos sequenciais e confirme que a identificação do player corresponde. <a class="workflow-map-full" href="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14.webp" data-light-href="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/audio-queue-wrong-track-help-workflow-2026-10-14-dark.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
 
@@ -36,12 +36,12 @@ O visualizador web monta **Up next** com as outras faixas já carregadas na list
 
 ## Etapas
 
-1. Abra **Up next**. A linha atual troca o número por três barras. Elas se movem durante a reprodução e ficam paradas na pausa.
+1. Abra **A seguir**. Na linha atual, três barras substituem o número. Elas se movem durante a reprodução e ficam paradas na pausa.
 2. Compare o nome sem extensão e o tamanho da linha com o título grande. Metadados incorporados podem fazer o título da faixa diferir do nome na nuvem.
 3. Selecione a linha exata desejada. Isso leva o visualizador ao arquivo e limpa a repetição A-B anterior.
 4. Teste **Próxima faixa**. O fim natural da reprodução também avança em sequência. A última linha não tem faixa seguinte.
 5. Teste o botão **Faixa anterior**. Após mais de 3 segundos, reinicia a faixa atual em zero. Com 3 segundos ou menos, vai à linha anterior.
-6. Se usar Shift+Esquerda, lembre que o atalho sempre pede a linha anterior. Ele não aplica a regra do botão de reiniciar após 3 segundos.
+6. Se usar Shift+Esquerda, lembre que o atalho sempre seleciona a linha anterior. Ele não segue a regra do botão, que reinicia a faixa após 3 segundos.
 
 
 ### Se a linha esperada não aparecer

@@ -1,0 +1,41 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Sposta un file in sicurezza tramite l'API REST",
+    "summary": "Sposta un file in modo atomico con l'API REST, gestisci i conflitti di ambito, blocco e nome, poi verifica l’ID invariato e cartella padre con letture specifiche della route.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} e {keep00005}. La produzione non è stata modificata né utilizzata per la prova.",
+    "keyword0": "API sposta file",
+    "keyword1": "precauzioni per modifiche API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano come registrare gli ID del file e della destinazione, creare il corpo dello spostamento, interpretare il 200 o il rifiuto e verificare la cartella padre restituita.",
+    "alt8": "Panoramica per sviluppatori dosya con accessi ad API e SDK per spostare un file in sicurezza tramite l'API REST.",
+    "body0": "{keep00006} cambia la cartella padre di un file senza modificarne ID o versioni. Invia {keep00007} come ID della cartella di destinazione o {keep00008} per la radice dello spazio di lavoro. Aggiungi {keep00009} solo se la stessa richiesta atomica deve anche rinominare il file.",
+    "body2": "{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}Il diagramma mostra come registrare gli ID del file e della destinazione, creare il corpo dello spostamento, interpretare il 200 o il rifiuto e verificare lo stesso ID file nella cartella padre restituita. {keep00035}Apri lo screenshot a dimensione intera{keep00036}.{keep00037}{keep00038}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Usa una chiave API REST con accesso completo; le chiavi di sola lettura o solo caricamento non possono spostare file.\n- Il tuo ruolo nello spazio di lavoro deve includere {keep00010}. Una richiesta che fornisce anche {keep00011} richiede {keep00012}.\n- Registra l’ID del file, la cartella attuale e la cartella di destinazione. Per testare l'automazione scegli un file sacrificabile.\n- La destinazione deve appartenere allo stesso spazio di lavoro ed essere visibile a chi effettua la chiamata.",
+    "body8": "## Passaggi",
+    "body10": "1. Leggi prima il file e la destinazione. Registra l’ID del file, la cartella padre attuale e l’ID esatto della destinazione prima di inviare la modifica.\n2. Prepara il JSON con la destinazione: {keep00013}. Usa {keep00014} per la radice oppure aggiungi {keep00015} per spostare e rinominare insieme.\n3. Invia {keep00016} con {keep00017} e {keep00018}. Se perdi la risposta, non riprovare alla cieca.\n4. Verifica che la risposta sia HTTP 200 e leggi {keep00019}. Un 400 può indicare che il file è già in quella cartella, 403 un rifiuto per permesso o blocco, 404 nasconde una risorsa non disponibile e 409 segnala un conflitto di nome nella stessa cartella.\n5. Invia {keep00020} e verifica che lo stesso ID riporti il {keep00021} previsto e l'eventuale nuovo nome. Usa {keep00022} se restituito dalla modifica, ma solo per ordinare le letture basate su D1; i metadati del contenuto del file possono provenire dal repository dello spazio di lavoro.\n6. Elenca sia la cartella padre precedente sia quella di destinazione se le operazioni successive dipendono dalla presenza del file. Continua solo quando l'ID è assente dalla prima e presente nella destinazione.",
+    "body12": "{keep00039}{keep00040}{keep00041}{keep00042}{keep00043}La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Sposta un file in sicurezza tramite l'API REST”. {keep00044}Apri lo screenshot a dimensione intera{keep00045}.{keep00046}{keep00047}",
+    "body14": "## Risultato previsto",
+    "body16": "L'API restituisce 200 con {keep00023}; una lettura dei metadati specifica della route mostra l’ID originale del file nella cartella padre scelta. Se hai anche rinominato il file, il risultato verificato mostra il nome fornito.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**La richiesta restituisce 409.** Scegli un {keep00024} diverso oppure risolvi il conflitto con l'elemento esistente nella destinazione prima di riprovare.",
+    "body22": "**La richiesta restituisce 403.** Controlla {keep00025}, aggiungi {keep00026} per rinominare il file e verifica lo stato del blocco. Cambiare l'ambito della chiave API non aggira un ruolo o un blocco dello spazio di lavoro.",
+    "body24": "**La risposta è andata persa.** Leggi il file prima di inviare un'altra modifica. La route di spostamento non ha una chiave di idempotenza; se il file è nella destinazione prevista, la prima richiesta è già stata applicata.",
+    "body26": "## Guide correlate",
+    "body28": "- [Usa le operazioni sulle cartelle]({keep00048})\n- [Guida rapida all'API REST]({keep00049})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Handle significa gestire i conflitti."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I pannelli descrivono le fasi del flusso."
+    }
+  }
+}

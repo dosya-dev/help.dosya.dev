@@ -9,6 +9,6 @@ const articleSchema=z.object({
 export const collections={
   articles:defineCollection({loader:glob({base:'./src/content/articles',pattern:'*.md'}),schema:articleSchema}),
   translations:defineCollection({loader:glob({base:'./src/content/translations',pattern:'*/*.md'}),schema:articleSchema.extend({
-    locale:z.enum(['tr','de','fr','es','pt-br']),sourceRevision:z.number().int().positive(),sourceHash:z.string().regex(/^[a-f0-9]{64}$/),
+    locale:z.enum(['tr','de','fr','es','pt-br','ja','it']),sourceRevision:z.number().int().positive(),sourceHash:z.string().regex(/^[a-f0-9]{64}$/),
   })}),
 };

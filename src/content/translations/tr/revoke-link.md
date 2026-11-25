@@ -2,8 +2,8 @@
 {
   "articleId": "hc-revoke-link",
   "locale": "tr",
-  "revision": 1,
-  "title": "Paylaşım bağlantısını geçersiz kılma",
+  "revision": 2,
+  "title": "Paylaşım bağlantısını geçersiz kılın",
   "summary": "Paylaşıldı bölümünde bağlantıyı bulun, geçersiz kılın ve eski URL’nin alıcılara kapandığını kontrol edin.",
   "category": "sharing",
   "articleSlug": "revoke-link",

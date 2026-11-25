@@ -1,0 +1,42 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Usa le chiavi di idempotenza per i caricamenti API",
+    "summary": "Proteggi i caricamenti in una richiesta con una chiave di idempotenza UUID v4, distingui le ripetizioni dalle operazioni in corso e rifiuta riutilizzi accidentali per byte diversi.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧ e ⟦KEEPTOKENC⟧. Non sono stati creati caricamenti in produzione.",
+    "keyword0": "idempotenza caricamento API",
+    "keyword1": "sessioni di caricamento API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API per archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano il collegamento di una chiave UUID v4, la conservazione della prima ricevuta 201, il riconoscimento di una ripetizione identica e l'arresto al riutilizzo della chiave.",
+    "alt8": "Panoramica per sviluppatori dosya con accessi ad API e SDK per usare chiavi di idempotenza nei caricamenti API.",
+    "body0": "L'idempotenza di dosya si applica alla route ⟦KEEPTOKEND⟧ per il caricamento con una sola richiesta. Invia un valore UUID v4 in ⟦KEEPTOKENE⟧; le route di sessione multipart prevedono la ripresa per numero di parte.",
+    "body2": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧Il diagramma mostra il collegamento di una chiave UUID v4, la conservazione della prima ricevuta 201, il riconoscimento di una ripetizione identica e l'arresto al riutilizzo della chiave. ⟦KEEPTOKENX⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENY⟧.⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "- Genera un nuovo UUID v4 per un singolo caricamento logico e conservalo con il processo fino alla verifica del risultato.\n- Mantieni invariati spazio di lavoro, cartella, nome file originale e ⟦KEEPTOKENF⟧ nei tentativi: questi valori formano l'impronta della richiesta.\n- Prima di abilitare i tentativi automatici, verifica che il corpo della richiesta possa essere inviato di nuovo.",
+    "body8": "## Passaggi",
+    "body10": "1. Crea un UUID v4 come ⟦KEEPTOKENG⟧ e associalo al percorso locale di origine e alla destinazione prevista.\n2. Invia ⟦KEEPTOKENH⟧ con ⟦KEEPTOKENI⟧ esatto, chiave bearer, corpo e ⟦KEEPTOKENJ⟧.\n3. Quando ricevi la risposta HTTP 201, conserva la ricevuta del file restituita. Il server conserva il record di idempotenza completato per 86.400 secondi, quindi un tentativo corrispondente può recuperare la risposta.\n4. Dopo un errore di trasporto dall'esito incerto, ripeti la richiesta identica con la stessa chiave. HTTP 200 con ⟦KEEPTOKENK⟧ significa che dosya ha restituito il risultato precedente senza creare un secondo file.\n5. Se ricevi HTTP 409 con ⟦KEEPTOKENL⟧, un'altra richiesta corrispondente è ancora in corso. Attendi e riprova; la titolarità di un'operazione in corso abbandonata può essere assunta da un altro processo dopo 600 secondi.\n6. Se ricevi 409 con codice ⟦KEEPTOKENM⟧, fermati. La chiave era associata a spazio di lavoro, cartella, nome file originale o lunghezza dichiarata diversi; genera una nuova chiave solo per un caricamento logico davvero nuovo.",
+    "body12": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Usa le chiavi di idempotenza per i caricamenti API”. ⟦KEEPTOKENAG⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAH⟧.⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧",
+    "body14": "## Risultato previsto",
+    "body16": "Il primo caricamento accettato restituisce 201. Una ripetizione identica restituisce lo stesso risultato logico con stato 200 e intestazione di ripetizione, mentre una richiesta con un'impronta diversa viene rifiutata senza creare dati dall'esito incerto.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Il corpo non può essere inviato di nuovo.** Salvalo in un file temporaneo prima di inviare la richiesta oppure disabilita i tentativi automatici.",
+    "body22": "**La risposta è 409 senza il codice di riutilizzo.** Rispetta ⟦KEEPTOKENN⟧; non creare una nuova chiave mentre l'operazione originale potrebbe ancora terminare.",
+    "body24": "**I byte del file sono cambiati ma la lunghezza no.** Usa ⟦KEEPTOKENO⟧ per verificare l'integrità e una nuova chiave di idempotenza per il nuovo caricamento logico.",
+    "body26": "## Guide correlate",
+    "body28": "- [Carica tramite API](⟦KEEPTOKENAK⟧)\n- [Guida rapida all'API REST](⟦KEEPTOKENAL⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I pannelli descrivono le fasi del flusso."
+    },
+    "body10": {
+      "decimal": "Il punto separa le migliaia nel numero intero italiano.",
+      "term": "Ownership indica la titolarità di un’operazione in corso."
+    }
+  }
+}

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-desktop-one-off-upload",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Uploading from desktop without creating a sync pair",
-  "summary": "Choose a workspace folder on the desktop Upload page, drop or browse for files, and verify completion without creating an ongoing local-folder relationship.",
+  "summary": "Choose a workspace folder on the desktop Upload page, drop or browse for files or folders, and verify completion without creating an ongoing local-folder relationship.",
   "category": "desktop",
   "articleSlug": "upload-without-sync",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Verified the current native macOS desktop Upload page against an isolated local API/D1/R2 environment on 2026-10-12. A 31-byte text sample uploaded to the selected workspace root and reached the Complete queue state. Folder selection, retry, pause, cancel, multipart threshold and workspace-switch cancellation were source reviewed; Windows/Linux and production were not exercised. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed.",
+  "lastReviewed": "2026-11-10",
+  "verification": "Verified the current native macOS desktop Upload page against an isolated local API/D1/R2 environment on 2026-10-12. A 31-byte text sample uploaded to the selected workspace root and reached the Complete queue state. Destination selection, retry, pause, cancel, multipart threshold and workspace-switch cancellation were source reviewed; folder upload was source reviewed on 2026-11-10 against apps/desktop/src/renderer/pages/UploadPage.tsx and apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux and production were not exercised. The screenshots date from 2026-10-12 and predate the current drop-zone label and its Select files and Select folder buttons.",
   "related": [
     "hc-upload-files",
     "hc-desktop-sync-folder",
@@ -26,11 +26,11 @@
   ]
 }
 ---
-Open **Upload** in the desktop sidebar when you want to send selected files once without pairing a local folder. Choose the destination before adding files, then wait for every queue row to reach **Complete** and verify the cloud copy in Files.
+Open **Upload** in the desktop sidebar when you want to send files or folders once without pairing a local folder. Choose the destination before adding them, then wait for every queue row to reach **Complete** and verify the cloud copy in Files.
 
 ## One-off upload compared with sync
 
-A one-off upload sends the selected file to the chosen workspace folder. Later edits to the local original are not watched or uploaded automatically.
+A one-off upload sends the selected files or folders to the chosen workspace folder. Later edits to the local originals are not watched or uploaded automatically.
 
 A sync pair creates an ongoing relationship between a local folder and a cloud folder. Its mode can carry later edits and, in some modes, deletions. Use one-off upload for an occasional handoff; use Sync when you deliberately want continuing behavior.
 
@@ -53,12 +53,12 @@ A sync pair creates an ongoing relationship between a local folder and a cloud f
   <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">
     <img src="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp" alt="Desktop Upload page with the drop zone and Root top level selected under Upload options." width="1100" height="800" loading="lazy" decoding="async" />
   </a>
-  <figcaption>Choose the destination in <strong>Upload options</strong> first. This example uses <strong>Root (top level)</strong>; the drop zone accepts drag-and-drop or a file picker. <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
+  <figcaption>Choose the destination in <strong>Upload options</strong> first. This example uses <strong>Root (top level)</strong>; you can drag and drop or use the file and folder pickers. Current versions of the app show a <strong>Select files</strong> and a <strong>Select folder</strong> button in the drop zone. <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">Open full-size screenshot</a>.</figcaption>
 </figure>
 
 ## Upload the files
 
-1. Drag files from your file manager onto **Drop files here to upload**, or select the drop zone and browse your computer.
+1. Drag files or folders from your file manager onto **Drop files or folders here to upload**, or use **Select files** or **Select folder** to browse your computer.
 2. Watch each item in the queue. Up to three items can transfer concurrently.
 3. Use the queue's pause control to stop starting pending work temporarily. Cancel returns active items to the pending state and pauses the queue.
 4. If an item shows an error, correct the cause and use its **Retry** control or **Retry all failed**.
@@ -76,17 +76,19 @@ A sync pair creates an ongoing relationship between a local folder and a cloud f
 
 Files larger than 50 MiB (50 × 1024 × 1024 bytes) use the desktop app's resumable multipart path; smaller files use a single upload request. The service still enforces its current upload and workspace limits.
 
+When you add a folder, the app first recreates it and its subfolders under the chosen destination, reusing a folder that already has the same name, then queues each file into its matching folder. You can add up to 2,000 files at one time; the app tells you how many it left out.
+
 The destination is captured when a file enters the queue. Changing the folder selector afterward does not retarget items already queued. Choose the new destination before adding the next files.
 
 Switching to another workspace while a queue contains items cancels the queue rather than silently sending them to the old workspace. Select the new workspace and add the files again after checking its destination.
 
 ## Expected result
 
-Every intended row reaches **Complete**, and the file appears in the chosen workspace folder. No sync pair is created, and later changes to the local original do not update the uploaded cloud copy automatically.
+Every intended row reaches **Complete**, and the files appear in the chosen workspace folder, inside any folders you added. No sync pair is created, and later changes to the local originals do not update the uploaded cloud copies automatically.
 
 ## Limits and safety notes
 
-- The page uploads files, rather than creating an ongoing relationship or mirroring a folder tree.
+- The page copies files and their folder structure once. It does not create an ongoing relationship or mirror later changes to a folder tree.
 - Leaving the page aborts active requests. Wait for completion before navigating away.
 - Pause affects this upload queue. It is separate from the desktop Sync pause controls.
 - Removing a pending or failed row removes it from the current queue; it does not delete a cloud file that already completed.
@@ -100,6 +102,8 @@ Every intended row reaches **Complete**, and the file appears in the chosen work
 **The queue paused.** Select Resume on the queue. If the app or computer was offline, reconnect first.
 
 **An item failed.** Read its error, check the connection, storage and permission, then use Retry. For repeated failure, test a small harmless file in the workspace root.
+
+**Some folders could not be created.** Files that had no folder to go in are skipped, and the app says how many. Check your permission and the folder names, then add the folder again.
 
 **The queue cleared after switching workspace.** This is deliberate. It prevents pending files from uploading to a workspace that is no longer active. Add them again in the new workspace.
 

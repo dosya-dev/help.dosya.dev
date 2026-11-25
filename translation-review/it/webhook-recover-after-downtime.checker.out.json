@@ -1,0 +1,53 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Ripristinare gli invii webhook dopo un’interruzione",
+    "summary": "Ripristina il ricevitore webhook, verificalo con un test controllato, riattiva l’endpoint e invia di nuovo solo gli eventi non riusciti necessari senza duplicati.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧. Il comportamento in produzione per “Ripristinare gli invii webhook dopo un’interruzione” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "recuperare webhook dopo interruzione",
+    "keyword1": "affidabilità del ricevitore webhook",
+    "keyword2": "guida dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano il ripristino del ricevitore, un test con endpoint disattivato, la riattivazione degli invii e il reinvio manuale dei soli eventi necessari.",
+    "alt8": "Riferimento per ripristinare gli invii webhook dopo un’interruzione: pagina panoramica REST API di dosya con link Get API Key e View SDKs.",
+    "body0": "Il recupero del ricevitore richiede due operazioni distinte: riaprire gli invii futuri e decidere quali eventi storici non riusciti debbano essere reinviati. Riattivare un endpoint non svuota la sua coda di eventi già conclusi con errore.",
+    "body2": "⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧Quattro pannelli mostrano il ripristino del ricevitore, un test con endpoint disattivato, la riattivazione degli invii e il reinvio manuale dei soli eventi non riusciti necessari. ⟦KEEPTOKENS⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENT⟧.⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧",
+    "body4": "## Passaggi",
+    "body6": "1. Ripristina il ricevitore HTTPS pubblico e verifica che possa convalidare la chiave segreta di firma attuale, salvare un evento in modo persistente e rispondere con 2xx entro il limite di dieci secondi di dosya.\n2. In ⟦KEEPTOKENAH⟧, trova l’endpoint. Un incidente prolungato mostra ⟦KEEPTOKENAI⟧, il numero di tentativi non riusciti, l’ora di disattivazione e ⟦KEEPTOKENAJ⟧.\n3. Mentre l’endpoint è ancora disattivato, scegli ⟦KEEPTOKENAK⟧. La procedura di test invia una richiesta firmata reale anche quando ⟦KEEPTOKENG⟧ è false; apri ⟦KEEPTOKENAL⟧ e attendi che la nuova riga mostri ⟦KEEPTOKENAM⟧, senza affidarti alla notifica di accodamento.\n4. Scegli ⟦KEEPTOKENAN⟧ solo dopo questa verifica. L’aggiornamento azzera ⟦KEEPTOKENH⟧ e ⟦KEEPTOKENI⟧, ma non cambia gli invii già contrassegnati ⟦KEEPTOKENAO⟧.\n5. Esamina le righe storiche dalla più recente e scegli ⟦KEEPTOKENAP⟧ solo per gli eventi di cui il ricevitore ha ancora bisogno. Ogni reinvio ha un nuovo ID di invio ma conserva ID evento e payload originali, quindi la deduplicazione per ID evento deve essere attiva.\n6. Genera un evento controllato tra quelli sottoscritti e verifica il normale stato ⟦KEEPTOKENAQ⟧. Conferma una volta lo stato ripristinato e documenta gli eventuali eventi non riusciti lasciati intenzionalmente senza reinvio.",
+    "body8": "Un invio riceve al massimo sei tentativi: quello iniziale e poi quelli previsti dopo 30 secondi, 2 minuti, 10 minuti, 1 ora e 6 ore. Quindici tentativi consecutivi non riusciti su un endpoint lo disattivano. Un successivo controllo di stato ogni dieci minuti segna le righe ancora in attesa di quell’endpoint come non riuscite con ⟦KEEPTOKENJ⟧. Ogni controllo esamina al massimo 50 endpoint non funzionanti: un incidente esteso può richiedere passaggi successivi prima che tutte le code degli endpoint disattivati raggiungano uno stato finale.",
+    "body10": "⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧Riferimento per ripristinare gli invii webhook dopo un’interruzione: pagina panoramica REST API di dosya con link Get API Key e View SDKs. ⟦KEEPTOKENAB⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAC⟧.⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧",
+    "body12": "## Risultato previsto",
+    "body14": "Il ricevitore riparato supera un test controllato prima che l’endpoint riprenda il traffico futuro. La riattivazione azzera i contatori dell’incidente e gli eventi storici scelti manualmente vengono recuperati senza modifiche duplicate a valle.",
+    "body16": "**Una riga non riuscita resta tale dopo la riattivazione.** È previsto. Usa ⟦KEEPTOKENAR⟧ per l’evento specifico dopo averne controllato l’effetto.",
+    "body18": "**Il test riesce ma i nuovi eventi non arrivano.** Verifica che la scheda sia ⟦KEEPTOKENAS⟧, che gli indicatori degli eventi previsti restino selezionati e che l’azione che li genera sia avvenuta nello stesso spazio di lavoro.",
+    "body20": "## Guide correlate",
+    "body22": "- [Verificare le firme webhook](⟦KEEPTOKENAF⟧)\n- [Controllare gli invii](⟦KEEPTOKENAG⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Endpoint è un termine tecnico."
+    },
+    "verification": {
+      "term": "Codice sorgente rende source."
+    },
+    "alt7": {
+      "term": "Endpoint è un termine tecnico."
+    },
+    "body0": {
+      "term": "Endpoint è un termine tecnico."
+    },
+    "body2": {
+      "term": "Endpoint è un termine tecnico."
+    },
+    "body6": {
+      "term": "Endpoint è tecnico; scegli riguarda un controllo, non il telecomando."
+    },
+    "body8": {
+      "term": "Endpoint è un termine tecnico."
+    },
+    "body14": {
+      "term": "Endpoint è un termine tecnico."
+    }
+  }
+}

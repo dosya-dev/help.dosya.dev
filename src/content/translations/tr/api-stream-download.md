@@ -2,7 +2,7 @@
 {
   "articleId": "hc-api-stream-download",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "API indirmesini veri akışıyla diske kaydedin",
   "summary": "API anahtarını iletmeden dosya.dev indirme yönlendirmesini izleyin. Depolama baytlarını akışla diske yazın. Dosyayı üstveriyle doğrulayın.",
   "category": "developers",
@@ -36,18 +36,18 @@ Standart indirme yolu isteğe izin verip beş dakikalık imzalı depolama URL ad
 
 ## Adımlar
 
-1. Önce üstveriyi alıp beklenen ad ve boyutu kaydedin. Seçilen sürüm veya kilit açma bağlamı istenenden farklıysa işi reddedin.
-2. Otomatik yönlendirme izlemeden `GET /api/files/file_id/download` isteyin. 302 doğrulayıp `Location` okuyun. İmzalı URL normalde 300 saniye sonra sona erer.
-3. `Location` adresini `Authorization` veya dosya.dev API anahtarı olmadan ayrı istekte açın. Nesnenin tamamını arabelleğe almak yerine yanıt parçalarını geçici dosyaya yazın.
-4. Alternatif olarak `GET /api/files/file_id/download-url` çağırın. JSON yanıtı `url`, `size`, `name` ve `region` içerir. İstenen TTL varsayılanı 300 saniye, üst sınırı 3600 olur.
-5. Sürdürülebilir bayt aktarımı için `Range: bytes=start-` ile `GET /api/files/file_id/raw` kullanın. 206 ve `Accept-Ranges` bekleyin. Nesne dışındaki aralık 416 döndürür.
-6. Akış kapanınca yazılan baytları üstveri veya download-url `size` değeriyle karşılaştırın. Geçici dosyayı yalnız doğruladıktan sonra hedef ada taşıyın.
+1. Önce üstveriyi alıp beklenen adı ve boyutu kaydedin. Seçilen sürüm veya kilit açma bağlamı istenenden farklıysa işi reddedin.
+2. Yönlendirmeleri otomatik olarak izlemeden `GET /api/files/file_id/download` isteği gönderin. Yanıtın 302 olduğunu doğrulayıp `Location` değerini okuyun. İmzalı URL'nin geçerlilik süresi normalde 300 saniyedir.
+3. `Location` adresini, `Authorization` veya dosya.dev API anahtarı içermeyen ayrı bir istekle açın. Nesnenin tamamını arabelleğe almak yerine yanıt parçalarını geçici bir dosyaya yazın.
+4. Alternatif olarak `GET /api/files/file_id/download-url` çağrısını yapın. JSON yanıtı `url`, `size`, `name` ve `region` alanlarını içerir. İstenen TTL için varsayılan değer 300 saniye, üst sınır 3600 olur.
+5. Bayt aktarımına kaldığınız yerden devam etmek için `Range: bytes=start-` ile `GET /api/files/file_id/raw` kullanın. Yanıtta 206 durum kodunu ve `Accept-Ranges` başlığını bekleyin. İstenen aralık nesnenin sınırları dışındaysa 416 döndürülür.
+6. Akış kapanınca yazılan bayt sayısını üstverideki boyutla veya download-url yanıtındaki `size` değeriyle karşılaştırın. Geçici dosyayı yalnızca doğruladıktan sonra hedef ada taşıyın.
 
 <figure class="help-screenshot"><a href="/screenshots/developer-api-overview-2026-10-13.webp"><img src="/screenshots/developer-api-overview-2026-10-13.webp" alt="API veri akışını diske yazmak için API ve SDK başlangıç noktaları sunan dosya.dev geliştirici genel bakışı." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Geliştirici genel bakışı “API indirmesini akışla diske kaydedin” rehberinin API ve SDK başlangıç noktalarını sunar. <a href="/screenshots/developer-api-overview-2026-10-13.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Beklenen sonuç
 
-İstemci tam nesneyi API erişim bilgisini depolama sunucusuna açıklamadan saklar. Tam indirme beklenen bayt sayısıyla eşleşir. Sürdürülen ham istek doğru kalan aralığı döndürür.
+İstemci tam nesneyi API erişim bilgisini depolama sunucusuna iletmeden saklar. Tam indirme beklenen bayt sayısıyla eşleşir. Devam ettirilen ham istek, kalan bayt aralığını doğru şekilde döndürür.
 
 ## Sorun giderme
 

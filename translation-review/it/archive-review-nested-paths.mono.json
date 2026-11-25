@@ -1,0 +1,96 @@
+{
+  "title": {
+    "text": "Controllare i percorsi annidati o non sicuri di un archivio",
+    "changed": false
+  },
+  "summary": {
+    "text": "Controlla percorsi ripuliti, cartelle dedotte, nomi duplicati ed elementi annidati non sicuri prima di visualizzare o copiare un elemento dall'archivio.",
+    "changed": true,
+    "why": "La formulazione è più naturale e concisa."
+  },
+  "verification": {
+    "text": "Verificato localmente rispetto a apps/web/src/lib/archive-tree.ts, apps/web/src/components/archive-viewer/archive-viewer.tsx, apps/api/src/pages/api/files/[id]/archive/entry.ts, apps/api/src/pages/api/files/[id]/archive/save.ts e apps/web/src/lib/archive-save.ts. L'estrazione in produzione non è stata verificata.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "controllare percorsi annidati nell'archivio",
+    "changed": true,
+    "why": "La frase è più naturale come ricerca."
+  },
+  "keyword1": {
+    "text": "ispezione ed estrazione dell'archivio",
+    "changed": true,
+    "why": "La frase è più naturale come ricerca."
+  },
+  "keyword2": {
+    "text": "assistenza dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Controllo dell'archivio annidato: confronta la gerarchia ripulita completa, scegli tramite l'indice del server, visualizza i contenuti sicuri e isola i file scaricati.",
+    "changed": true,
+    "why": "Si parla di file scaricati in modo più naturale."
+  },
+  "body0": {
+    "text": "I percorsi negli archivi possono avere gerarchie profonde, nomi di file duplicati, barre inverse, caratteri di controllo o segmenti simili a percorsi di attraversamento. dosya ripulisce l'albero visualizzato e usa l'indice della directory per le azioni.",
+    "changed": true,
+    "why": "La formulazione descrive i percorsi e le azioni in modo più naturale."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14.webp\" alt=\"Controllo dell'archivio annidato: confronta la gerarchia ripulita completa, scegli tramite l'indice del server, visualizza i contenuti sicuri e isola i file scaricati.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Per controllare l'archivio annidato, confronta la gerarchia ripulita completa, scegli tramite l'indice del server, visualizza i contenuti sicuri e isola i file eventualmente scaricati. <a class=\"workflow-map-full\" href=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/archive-review-nested-paths-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Si parla di file scaricati in modo più naturale."
+  },
+  "body4": {
+    "text": "### Prima di iniziare",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Se possibile, chiedi al mittente la struttura prevista del pacchetto.\n- Usa una cartella locale isolata per scaricare contenuti non attendibili. Non aprire file eseguibili sconosciuti solo perché il visualizzatore dell'archivio li elenca.\n- Ricorda che **Salva su dosya** crea un nuovo oggetto nel cloud; **Scarica** crea una copia locale.",
+    "changed": false
+  },
+  "body8": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Apri l'archivio ed espandi le cartelle con attenzione. Confronta l'intera gerarchia, non solo il nome finale del file.\n2. Cerca elementi inattesi allo stesso livello, nomi ripetuti, archivi incorporati, estensioni eseguibili o grandi differenze tra dimensioni compresse e non compresse.\n3. Tieni presente come viene normalizzata la vista: `\\` diventa `/`; i segmenti vuoti, `.` e `..` scompaiono; i caratteri di controllo e di formattazione bidirezionale vengono rimossi. Le cartelle superiori mancanti possono essere dedotte.\n4. Scegli solo la riga il cui percorso ripulito e la cui dimensione corrispondono all'elemento atteso. dosya invia al servizio l'indice numerico dell'elemento nella directory, anziché un percorso di estrazione controllato dal client.\n5. Visualizza prima l'anteprima dei contenuti supportati. Se viene proposto **Scarica questo file**, salva il file nella cartella isolata e scansionalo o ispezionalo con uno strumento locale adatto prima di spostarlo altrove.",
+    "changed": true,
+    "why": "Le istruzioni sono più scorrevoli e precise."
+  },
+  "body12": {
+    "text": "### Cosa fa e cosa non fa dosya con i percorsi",
+    "changed": false
+  },
+  "body14": {
+    "text": "L'indice numerico impedisce a un nome manipolato come `../../report.pdf` di selezionare un elemento o una destinazione sul server tramite il percorso. Quando salvi in dosya, la cartella di destinazione scelta viene fornita separatamente e il server verifica il nome risultante. Questi controlli impediscono l'attraversamento dei percorsi tramite il visualizzatore; non dimostrano che i byte siano innocui.",
+    "changed": true,
+    "why": "Il verbo selezionare è più naturale riferito a un elemento o una destinazione."
+  },
+  "body16": {
+    "text": "L'estrazione di una cartella conserva la gerarchia esaminata per i file idonei, salta quelli ZIP cifrati o con metodi non supportati e non rimuove automaticamente i file già salvati in caso di annullamento o di un errore successivo. Il salvataggio dell'intera cartella è limitato a 500 file idonei. Per pacchetti sconosciuti, preferisci un elemento verificato alla volta.",
+    "changed": true,
+    "why": "La frase sull'annullamento è più chiara e naturale."
+  },
+  "body18": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body20": {
+    "text": "Puoi identificare la riga dell'albero ripulito che corrisponde all'elemento desiderato e spiegare perché puoi visualizzarlo, scaricarlo o salvarlo. L'ispezione lascia invariati l'archivio originale e i file locali attendibili.",
+    "changed": true,
+    "why": "La frase è più naturale in una guida."
+  },
+  "body22": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body24": {
+    "text": "- [Ispezionare l'albero delle cartelle di un archivio](/files/archive-inspect-folder-tree)\n- [Salvare un elemento dell'archivio in dosya](/files/archive-save-entry)\n",
+    "changed": false
+  }
+}

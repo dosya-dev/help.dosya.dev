@@ -2,14 +2,14 @@
 {
   "articleId": "hc-file-comments",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Dosyaya yorum yazın ve yanıtları yönetin",
   "summary": "Dosya görüşmesini açın, geri bildirim yazıp yanıtlayın. Yorumu kimin okuyabildiğini, düzenleyebildiğini veya silebildiğini öğrenin.",
   "category": "files",
   "articleSlug": "comments-and-replies",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-12 tarihinde mevcut İngilizce dosya görüşmesi sayfası, web/API kaynakları ve ilgili yorum testleri doğrulandı. Ekran görüntülerinde ayrı yerel sahip çalışma alanı, denetimli güncel API test verileri, kurgusal kişiler ve yorumlar kullanıldı. Kronolojik diziler, yanıtlar, 5.000 karakter doğrulaması, yalnızca yazarın düzenlemesi, yazar/yönetici/sahip silmesi, düzenlendi etiketleri, hedef görünürlüğü, klasör kilidi denetimleri ve düz metin gösterimi doğrulandı. Üretim bildirimleri ve çok kişili zamanlama denenmedi.",
+  "lastReviewed": "2026-11-10",
+  "verification": "2026-10-12 tarihinde mevcut İngilizce dosya görüşmesi sayfası, web/API kaynakları ve ilgili yorum testleri doğrulandı. 2026-11-10 tarihinde gönderme tuşları, yanıt denetimleri ve yorum izinleri şu kaynaklarla yeniden kontrol edildi: apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx, apps/api/src/pages/api/comments/[id].ts. Ekran görüntülerinde ayrı yerel sahip çalışma alanı, denetimli güncel API test verileri, kurgusal kişiler ve yorumlar kullanıldı. Kronolojik diziler, yanıtlar, 5.000 karakter doğrulaması, yalnızca yazarın düzenlemesi, API üzerinden yazarın, yöneticinin veya sahibin silmesi, düzenlendi etiketleri, okuma ve gönderme için hedef görünürlüğü ve klasör kilidi denetimleri ve düz metin gösterimi doğrulandı. Üretim bildirimleri ve çok kişili zamanlama denenmedi.",
   "related": [
     "hc-lock-hide",
     "hc-version-history",
@@ -25,8 +25,8 @@
     "yorum dizisi",
     "yorumları kim görebilir"
   ],
-  "sourceRevision": 1,
-  "sourceHash": "d582fd04689b5d87a805cc2eab7141a7a57ba1e56acfe5a4cc46d5a96450eb7c"
+  "sourceRevision": 2,
+  "sourceHash": "ee110f95f26661984d264fd392665998cfb3c236117940d6edd339220ae3f012"
 }
 ---
 Dosya hakkında çalışma alanı görüşmesi başlatmak için dosyanın **Yorumlar** işlemini açın. Yorumlar kronolojik sıralanır. Yanıtlarda cevaplanan yorum alıntılanır. Kendi mesajlarınızda düzenleme ve silme denetimleri bulunur.
@@ -55,10 +55,10 @@ Dosya yorumlarını, ilgili öğeye erişebilen çalışma alanı üyeleri göre
 ## Yorum veya yanıt gönderin
 
 1. **Mesaj yazın…** alanına kısa, uygulanabilir bir not yazın.
-2. Gönder düğmesini seçin. Windows ve Linux’ta **Ctrl+Enter**, macOS’ta **Command+Enter** de kullanabilirsiniz.
-3. Belirli bir yorumu yanıtlamak için mesajın üzerine gelip **Yanıtla** seçeneğini seçin.
-4. Mesaj alanının üstündeki **Yanıtlanan:** çubuğunu kontrol edin. Seçtiğiniz yorumun yazarı ve kısa önizlemesi görünür.
-5. Yanıtı yazıp gönderin. Üst düzey normal yoruma dönmek için yanıt çubuğundaki kapatma denetimini kullanın.
+2. Gönder düğmesini seçin veya **Enter** tuşuna basın. Yeni satıra geçmek için **Shift+Enter** tuşlarına basın. Giriş yöntemi metin oluştururken veya bahsetme listesi açıkken **Enter** göndermek yerine o seçimi onaylar.
+3. Belirli bir yorumu yanıtlamak için mesajın üzerine gelip **Yanıtla** seçeneğini belirleyin. Dosya önizlemesinin yorum panelinde **Yanıtla** yalnızca üst düzey yorumlarda görünür.
+4. Mesaj alanının üstündeki **Yanıtlanan:** çubuğunu kontrol edin. Yorumlar sayfasında seçtiğiniz yorumun yazarı ve kısa önizlemesi görünür. Önizleme panelinde yalnızca yazarın adı görünür.
+5. Yanıtı yazıp gönderin. Üst düzey normal yoruma dönmek için yanıt çubuğundaki kapatma düğmesini veya önizleme panelindeki **İptal** seçeneğini kullanın.
 
 <figure class="help-screenshot">
   <a href="/screenshots/file-comment-reply-2026-10-12.webp"><img src="/screenshots/file-comment-reply-2026-10-12.webp" alt="Mesaj alanının üstünde Maya Chen’e yanıt çubuğu bulunan dosya.dev yorum görüşmesi." width="1440" height="1000" loading="lazy" decoding="async" /></a>
@@ -70,17 +70,19 @@ Dosya yorumlarını, ilgili öğeye erişebilen çalışma alanı üyeleri göre
 1. Kendi mesaj balonlarınızdan birinin üzerine gelin.
 2. **Düzenle** seçeneğini seçip metni değiştirin, ardından **Kaydet** seçeneğini seçin. Mesaja **(düzenlendi)** etiketi eklenir.
 3. Kendi yorumunuzu kaldırmak için **Sil** seçeneğini seçin.
-4. Çalışma alanı sahipleri ve yöneticileri gerektiğinde başkasının yorumunu da silebilir. Diğer üyeler başkasının metnini düzenleyemez. Rollerinde bu yönetim izni yoksa silemezler.
+4. Yorumlar sayfası ve önizleme paneli **Düzenle** ile **Sil** seçeneklerini yalnızca kendi yorumlarınızda gösterir. Çalışma alanı sahipleri ve yöneticileri doğrudan `DELETE /api/comments/{id}` API isteğiyle başkasının yorumunu da silebilir, ancak iki ekranda da bunun için bir seçenek yoktur. Diğer üyeler başkasının metnini düzenleyemez ve silemez.
 5. Üst yorumu silmeden önce yanıtları inceleyin. Yorum silinince ona bağlı yanıtlar da silinir.
 
 <figure class="help-screenshot">
   <a href="/screenshots/file-comment-author-controls-2026-10-12.webp"><img src="/screenshots/file-comment-author-controls-2026-10-12.webp" alt="Oturum açan kişinin kurgusal yorumunun yanında yanıt, düzenle ve sil denetimleri bulunan dosya.dev görüşmesi." width="1440" height="1000" loading="lazy" decoding="async" /></a>
-  <figcaption>Görünen her yorum yanıtlanabilir. Kendi mesajlarınızda Düzenle ve Sil görünür. Sahipler ve yöneticiler API’nin moderasyon kuralıyla diğer yorumları silebilir. <a href="/screenshots/file-comment-author-controls-2026-10-12.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption>
+  <figcaption>Yorumlar sayfasında görünen her yorum yanıtlanabilir. Düzenle ve Sil yalnızca kendi mesajlarınızda görünür. <a href="/screenshots/file-comment-author-controls-2026-10-12.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption>
 </figure>
 
 ## Görünürlük ve izin sınırları
 
-Yorumlar, ilgili dosya veya klasörün çalışma alanı erişimine tabidir. Kişi hâlâ çalışma alanı üyesi olmalı, Dosyalar erişimine sahip olmalı, klasör kısıtlamasında kalmalı, öğenin gizlilik ve üst klasör kilidi denetimlerini geçmelidir.
+Yorumları okuma ve yazma, ilgili dosya veya klasörün çalışma alanı erişimine tabidir. Kişi hâlâ çalışma alanı üyesi olmalı, Dosyalar erişimine sahip olmalı, klasör kısıtlamasının içinde kalmalı ve öğenin gizlilik ve üst klasör kilidi denetimlerini geçmelidir.
+
+Yazdığınız bir yorumu değiştirmek ayrı bir kurala bağlıdır: yorumun yazarı olmanız ve hâlâ çalışma alanı üyesi olmanız gerekir. Sonradan klasör kısıtlamasına alınan veya kilit nedeniyle erişimi kapanan üye kendi yazdıklarını yine düzeltebilir veya silebilir, ancak yeni bahsetme eklemek tüm erişim denetimlerini yeniden çalıştırır. Başkasının yorumunu silen sahibin veya yöneticinin yalnızca bu çalışma alanı rolüne sahip olması yeterlidir.
 
 Dosyanın kendi parola kilidi yorumları herkese açık görüşmeye dönüştürmez. Yorumlar, oturum gerektiren çalışma alanı özelliğidir. Herkese açık paylaşımın alıcıları bağlantı üzerinden bu çalışma alanı görüşmesine erişemez.
 
@@ -88,7 +90,7 @@ Yorum metni, satır sonları korunarak düz metin olarak gösterilir. Yoruma yaz
 
 ## Beklenen sonuç
 
-Yeni mesaj seçilen dosyanın görüşmesinde görünür. Yanıtların üst yorumu bellidir. Düzenlenenlerde **(düzenlendi)** etiketi bulunur. Yalnızca desteklenen yazar veya moderatör denetimleri kullanılabilir. İzni olan diğer üyeler sayfayı yenilediğinde aynı diziyi görür.
+Yeni mesaj seçilen dosyanın görüşmesinde görünür. Her yanıtta hangi yoruma verildiği görünür. Düzenlenen mesajlarda **(düzenlendi)** etiketi bulunur. **Düzenle** ve **Sil** yalnızca kendi mesajlarınızda görünür. İzni olan diğer üyeler, yorum dizisi yenilendikten sonra aynı diziyi görür.
 
 ## Sorun giderme
 
@@ -98,7 +100,7 @@ Yeni mesaj seçilen dosyanın görüşmesinde görünür. Yanıtların üst yoru
 
 **Dizi kilitli klasör bildiriyor.** Kilitli üst klasörün kilidini açıp görüşmeyi yeniden açın. Dizi dosyayla ilgili bilgiler içerebildiğinden üst klasör denetimi yorumlara da uygulanır.
 
-**Düzenle veya Sil yok.** Yalnızca kendi yorumunuzu düzenleyebilirsiniz. Kendi yorumunuzu silebilirsiniz. Başkasının mesajını silmek için sahip veya yönetici izni gerekir.
+**Düzenle veya Sil yok.** İki seçenek de yalnızca kendi yorumlarınızda görünür. Başkasının mesajını yalnızca sahip veya yöneticiler silebilir. Bunun için doğrudan API isteği gerekir.
 
 **Uzun yorum gönderilemiyor.** En fazla 5.000 karaktere indirin. Ayrıntılı çalışmayı dosyaya ekleyip istenen işlemi yorumda açıklayın.
 

@@ -2,9 +2,9 @@
 {
   "articleId": "hc-create-link",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Criar um link seguro para compartilhar arquivos",
-  "summary": "Crie e teste um link de arquivo na nuvem com acesso de destinatários, senha, validade, controles de download e políticas do espaço de trabalho adequados.",
+  "summary": "Crie e teste um link de arquivo na nuvem com acesso dos destinatários, senha, validade, controles de download e políticas do espaço de trabalho adequados.",
   "category": "sharing",
   "articleSlug": "create-link",
   "status": "published",
@@ -36,7 +36,7 @@ Em **Arquivos**, escolha **Compartilhar** em um arquivo com envio concluído. Se
 
 - Confira o espaço de trabalho ativo, o nome do arquivo e se o envio terminou. A URL de compartilhamento aponta para o item selecionado. Ela não envia um arquivo substituto.
 - Sua função precisa da permissão **Criar links de compartilhamento**. Um membro restrito a uma pasta só pode compartilhar itens dentro dessa pasta e suas subpastas.
-- Um item oculto aparece indisponível para o membro de quem foi ocultado. Um item ou uma pasta superior com **Full lock** configurado não pode receber um link público, mesmo que sua sessão de membro tenha uma concessão de desbloqueio pessoal.
+- Um item oculto aparece indisponível para o membro de quem foi ocultado. Um item ou uma pasta superior com **bloqueio completo** configurado não pode receber um link público, mesmo que sua sessão de membro tenha uma concessão de desbloqueio pessoal.
 - Decida se a URL pode ser encaminhada. **Por link** é público para qualquer pessoa com o link, sujeito à senha, validade e demais controles. **Por e-mail** pode restringir o acesso a endereços verificados.
 - Não inclua URLs sensíveis nem senhas em chamados públicos ou capturas de tela.
 
@@ -81,9 +81,9 @@ Em **Arquivos**, escolha **Compartilhar** em um arquivo com envio concluído. Se
 1. Em **Por link**, gere e copie a URL. Em **Por e-mail**, envie os convites:
    - Para **Por link**, selecione **Gerar link**, aguarde **Link criado**, use o ícone de cópia e selecione **Fechar**. A cópia automática para a área de transferência é confirmada por **Link copiado — Link de compartilhamento copiado para a área de transferência.**
    - Para **Por e-mail**, selecione **Enviar**. O aviso de sucesso informa quantos endereços receberam o convite e lista as falhas. Depois, a janela é redefinida e fechada. Ela não mostra **Link criado** nem um resultado de cópia.
-2. Abra **Compartilhado → Meus** e confira a linha salva. Os detalhes mostram quem pode abrir, a validade salva, se há senha e **Downloads: Allowed** ou **Só leitura**. É também onde você recupera a URL salva depois de fechar a janela de e-mail.
-3. Para um link público acessível a quem o tiver, abra o endereço copiado em uma janela privada. Para uma entrega restrita por e-mail, recupere o endereço em **Compartilhado → Meus** e teste com uma caixa convidada que possa receber o código de uso único.
-4. Confirme o item, o pedido de senha, a verificação de destinatário, a validade e o comportamento de download desejados. Não abra os bytes do arquivo ao testar uma entrega com uma única vaga: até uma prévia compatível na página consome essa vaga. Use um limite de pelo menos duas vagas se o teste de bytes em janela privada e uma sessão do destinatário precisarem funcionar.
+2. Abra **Compartilhado → Meus** e confira a linha salva. Os detalhes mostram quem pode abrir, a validade salva, se há senha e **Downloads: Permitido** ou **Só leitura**. É também onde você recupera a URL salva depois de fechar a janela de e-mail.
+3. Para um link público acessível a quem o tiver, abra o endereço copiado em uma janela privada. Para uma entrega restrita por e-mail, recupere o endereço em **Compartilhado → Meus** e teste com uma caixa de e-mail convidada que possa receber o código de uso único.
+4. Confirme o item, o pedido de senha, a verificação de destinatário, a validade e o comportamento de download desejados. Não acesse os bytes do arquivo ao testar uma entrega com uma única vaga: até uma prévia compatível na página consome essa vaga. Use um limite de pelo menos duas vagas se o teste de acesso aos bytes em uma janela privada e uma sessão do destinatário precisarem funcionar.
 5. Só distribua um endereço de **Por link** após essa verificação. Quando possível, envie a senha separadamente. **Por e-mail** já enviou os convites. Corrija os endereços cujo envio falhou e tente de novo, sem aguardar um resultado de geração de link.
 
 <figure class="help-screenshot">
@@ -110,9 +110,9 @@ Esses limites valem para o que é salvo, não apenas para o que o formulário ex
 
 ## Bloqueios, itens ocultos e alterações posteriores
 
-A criação de links públicos ignora de propósito o desbloqueio temporário do membro. Se o arquivo selecionado ou uma pasta superior tiver **Full lock** configurado, remova ou altere esse bloqueio com a autorização adequada, ou compartilhe uma cópia separada para entrega. Um arquivo oculto é informado como não encontrado para a função que não pode vê-lo.
+A criação de links públicos ignora de propósito o desbloqueio temporário do membro. Se o arquivo selecionado ou uma pasta superior tiver **bloqueio completo** configurado, remova ou altere esse bloqueio com a autorização adequada, ou compartilhe uma cópia separada para entrega. Um arquivo oculto é apresentado como não encontrado a quem usa uma função que não permite vê-lo.
 
-Se um item receber **Full lock** ou ficar oculto para quem criou o link depois da criação da URL, o acesso público será bloqueado quando o link for aberto. Remover essa configuração pode tornar um link inalterado e não revogado acessível de novo. A revogação é diferente: ela encerra o token permanentemente.
+Se um item receber **bloqueio completo** ou ficar oculto para quem criou o link depois da criação da URL, o acesso público será bloqueado quando o link for aberto. Remover essa configuração pode tornar um link inalterado e não revogado acessível de novo. A revogação é diferente: ela encerra o token permanentemente.
 
 A configuração **Só leitura** no próprio item também torna o link efetivamente só para visualização, mesmo que o link tenha sido criado permitindo downloads. As concessões de desbloqueio pessoal não anulam nenhuma dessas restrições dos links públicos.
 
@@ -128,7 +128,7 @@ A revogação não apaga o arquivo de origem, não recupera uma cópia já baixa
 
 **A validade selecionada fica menor em Compartilhado.** Os limites do plano Free e do espaço de trabalho reduzem prazos mais longos. A data e a hora salvas é que valem.
 
-**O formulário informa arquivo bloqueado ou ausente.** Confirme se o item está visível para sua função e não está dentro de uma pasta com Full lock configurado. Digitar de novo a senha de desbloqueio pessoal não autoriza um token público persistente.
+**O formulário informa arquivo bloqueado ou ausente.** Confirme se o item está visível para sua função e não está dentro de uma pasta com bloqueio completo configurado. Digitar de novo a senha de desbloqueio pessoal não autoriza um token público persistente.
 
 **Um destinatário do link privado não consegue continuar.** Ele precisa usar o endereço exato do convite. Os códigos de uso único expiram após 15 minutos e são substituídos quando um novo é enviado. Após cinco tentativas incorretas, peça outro código.
 
@@ -146,9 +146,9 @@ Não. Em **Por link**, o visitante abre a página pública sujeito aos controles
 
 A API autenticada permite atualizar várias configurações sem substituir o link. O fluxo atual da web cria e revoga links. Use os controles que realmente aparecem na sua interface e teste de novo após qualquer alteração.
 
-### A senha de compartilhamento é igual a Full lock?
+### A senha de compartilhamento é igual ao bloqueio completo?
 
-Não. A senha de compartilhamento protege aquela URL. **Full lock** é configurado no item ou na estrutura de pastas do espaço de trabalho e bloqueia a criação ou o acesso público, independentemente do desbloqueio temporário do membro.
+Não. A senha de compartilhamento protege aquela URL. O **bloqueio completo** é configurado no item ou na estrutura de pastas do espaço de trabalho e bloqueia a criação ou o acesso público, independentemente do desbloqueio temporário do membro.
 
 ## Guias relacionados
 

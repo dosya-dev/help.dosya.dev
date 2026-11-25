@@ -2,19 +2,20 @@
 {
   "articleId": "hc-rclone-copy",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Copiez des fichiers avec rclone via WebDAV",
   "summary": "Configurez rclone WebDAV avec une clé API d’espace de travail, simulez une copie, vérifiez les fichiers importés et comprenez les chemins racines et les limites de remplacement.",
   "category": "integrations",
   "articleSlug": "rclone",
   "status": "published",
-  "lastReviewed": "2026-10-29",
-  "verification": "Sources vérifiées le 14/10/2026 : src/pages/developer/rclone.astro ; apps/web/src/pages/integrations/webdav.tsx ; apps/web/src/components/api-keys/create-key-dialog.tsx ; apps/api/src/lib/webdav/auth.ts ; apps/api/src/pages/webdav/[...path].ts ; apps/api/src/lib/webdav/views.ts ; apps/api/src/lib/webdav/methods/get.ts ; apps/api/src/lib/webdav/methods/put.ts ; apps/api/src/lib/webdav/methods/mkcol.ts ; apps/api/src/lib/webdav/xml.ts ; apps/api/src/lib/versioned-write.ts ; apps/api/src/pages/api/internal/files/trim-versions.ts ; apps/api/src/lib/usage/plan-limits.ts ; apps/api/src/lib/plans.ts. Références officielles externes : https://rclone.org/webdav/ ; https://rclone.org/commands/rclone_copy/ ; https://rclone.org/commands/rclone_sync/ ; https://rclone.org/commands/rclone_obscure/ ; https://rclone.org/docs/. Vérification du 11/10/2026 conservée : somme de contrôle officielle et configuration native de rclone 1.75.2 macOS ARM64, environnement d’essai HTTPS isolé sur les sources actuelles, six collections racines, importation réelle de 56 octets avec préservation du fichier uniquement distant, téléchargement séparé identique à la source et simulation avec code zéro sans modification. Les captures conservent cet échantillon. Ajout des limites et règles de remplacement vérifiées dans les sources. Suppression par synchronisation et production non vérifiées. Correction après relecture : acquisition d’une place de transfert par GET vérifiée dans apps/api/src/lib/webdav/methods/get.ts. Parallélisme des fichiers et flux de plages par fichier vérifiés avec https://rclone.org/docs/#multi-thread-streams-int et #multi-thread-cutoff-sizesuffix. Analyse des options de téléchargement séquentiel et contenu vérifiés sur un environnement local temporaire, pas une connexion rclone de production.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 4 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key",
     "hc-upload-files",
-    "hc-desktop-sync-folder"
+    "hc-desktop-sync-folder",
+    "hc-remote-import"
   ],
   "keywords": [
     "configuration rclone WebDAV",
@@ -25,10 +26,12 @@
     "simulation",
     "importation de stockage cloud"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "75a2be2ac5ecb64612cc96a46c5f8eeaea7e349693d7625a7ebf6f08724ee9fa"
+  "sourceRevision": 4,
+  "sourceHash": "188ab6fdc47edb487adddce0572cfe1c636427289fa81d62eec91e319a12988e"
 }
 ---
+Dans ce guide, vous exécutez rclone sur votre ordinateur. Celui-ci doit rester disponible pendant la copie. Pour copier depuis un autre cloud sur les serveurs de dosya, utilisez [Importer depuis un autre cloud](/integrations/remote-import).
+
 Créez une connexion rclone avec **WebDAV**, l’adresse HTTPS copiée de l’espace de travail, l’adresse e-mail de votre compte et une clé API. Pour une connexion ordinaire, envoyez l’échantillon dans **All** ou un sous-dossier. Simulez avec `--dry-run`, exécutez `copy`, puis vérifiez la destination et une copie téléchargée séparément.
 
 ## Avant de commencer

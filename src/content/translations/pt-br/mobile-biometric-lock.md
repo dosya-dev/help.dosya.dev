@@ -2,79 +2,76 @@
 {
   "articleId": "hc-mobile-biometric-lock",
   "locale": "pt-br",
-  "revision": 1,
-  "title": "Ativar o bloqueio biométrico do app",
-  "summary": "Proteja o app para celular conectado com uma biometria já registrada no aparelho. Teste ao voltar do segundo plano e recupere o acesso com segurança se a biometria ficar indisponível.",
+  "revision": 4,
+  "title": "Configure o PIN do app e ative a biometria",
+  "summary": "Proteja o app com um PIN de seis dígitos, acrescente Face ID ou impressão digital, escolha quando bloquear e recupere o acesso se esquecer o PIN.",
   "category": "account",
   "articleSlug": "mobile-biometric-lock",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisado em 2026-10-14 com o código local de apps/mobile/app/security.tsx, apps/mobile/src/auth/biometric.ts, apps/mobile/src/auth/BiometricGate.tsx, apps/mobile/src/auth/purge.ts e seus testes Jest específicos. A solicitação biométrica e a alternativa do sistema não foram testadas em aparelho físico ou serviço de produção.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Código revisado localmente em 2026-11-08: apps/mobile/app/security.tsx, apps/mobile/src/auth/appLock.ts, apps/mobile/src/auth/PinScreens.tsx, apps/mobile/src/auth/AppLockGate.tsx, apps/mobile/src/auth/biometric.ts, apps/mobile/src/auth/purge.ts e apps/mobile/src/i18n/messages/en.json. Não houve teste em aparelho físico. A configuração do PIN, os avisos biométricos, o intervalo de bloqueio e a recuperação por PIN esquecido ainda dependem de teste físico. A revisão de 2026-10-14 cobria o fluxo biométrico anterior, não o fluxo atual com PIN.",
   "related": [
     "hc-mobile-signin",
     "hc-sessions",
     "hc-mobile-switch-account"
   ],
   "keywords": [
-    "bloqueio biométrico do dosya",
-    "app de armazenamento na nuvem com Face ID",
-    "bloqueio do app com impressão digital no Android",
-    "segurança da conta no celular",
-    "desbloquear dosya"
+    "PIN do app móvel",
+    "Face ID",
+    "bloqueio por impressão digital",
+    "PIN esquecido",
+    "bloquear após"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1674ebc8d5784b7d71cb6711bf51fa759eca64c013bd17160c64d4f2cc5bda22"
+  "sourceRevision": 7,
+  "sourceHash": "3c6e6dc7e9aa0ee2656c91f8b577798ec3932c64805ca95717a90ecd826541f7"
 }
 ---
-**Desbloquear com biometria** protege a interface conectada do dosya em um celular. Usa o hardware biométrico já configurado no sistema. Não substitui a senha da conta, não ativa a verificação em duas etapas, não muda a criptografia dos arquivos na nuvem nem revoga sessões.
+**Bloqueio** protege o dosya neste celular com um PIN de seis dígitos. Depois de criar o PIN, você pode ativar Face ID ou impressão digital. O bloqueio é separado da senha da conta e da verificação em duas etapas.
 
-O controle está disponível a toda conta conectada, qualquer que seja o plano ou função no espaço de trabalho. O dosya oculta toda a seção **Bloqueio** se o aparelho não informar hardware biométrico ou biometria registrada.
+## Configure o PIN
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" alt="Fluxo de trabalho do bloqueio biométrico: controle Security e teste de desbloqueio ao voltar do segundo plano." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Ative a preferência local, coloque o dosya em segundo plano e volte para conferir o bloqueio de acesso real. <a class="workflow-map-full" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
+1. Abra **Configurações → Segurança**. A tela se chama **Senha e 2FA**.
+2. Em **Bloqueio**, ative **Exigir PIN**.
+3. Em **Crie um PIN de 6 dígitos**, digite o novo PIN.
+4. Em **Digite o PIN de novo**, repita o número. Se os valores forem diferentes, comece de novo.
+5. Selecione **Bloquear após** e escolha **Imediatamente**, **1 minuto**, **5 minutos**, **15 minutos** ou **1 hora**. O padrão é **1 minuto**.
+6. Abra outro app pelo intervalo escolhido, volte ao dosya e digite o PIN para testar o bloqueio.
 
-## Antes de começar
+Ao iniciar o app após ele ter sido encerrado, você precisa desbloqueá-lo mesmo que tenha escolhido um intervalo maior. Você pode criar o PIN sem ter biometria no celular.
 
-- Configure Face ID, Touch ID ou uma biometria Android compatível nas configurações de segurança do celular.
-- Entre na conta dosya cujo acesso pelo app você quer proteger.
-- Lembre-se da senha da conta e mantenha disponível qualquer método de recuperação da verificação em duas etapas. O bloqueio do app não recupera a conta.
-- Termine ou pause trabalhos sensíveis com arquivos antes de testar, para que o cancelamento da solicitação biométrica não interrompa uma ação em revisão.
+## Ative Face ID ou impressão digital
 
-## Passos
+1. Configure Face ID, Touch ID ou uma impressão digital compatível nas configurações do celular.
+2. Crie o PIN do dosya seguindo os passos acima.
+3. Volte a **Configurações → Segurança → Bloqueio** e ative **Desbloquear com biometria**.
+4. Conclua a verificação biométrica do sistema. A opção só é ativada depois de uma verificação bem-sucedida.
+5. Deixe o app em segundo plano pelo intervalo escolhido e volte para testar.
 
-1. No dosya, abra **Configurações**.
-2. Selecione **Segurança**, com a descrição **Senha, 2FA e biometria**. A tela de destino se chama **Senha e 2FA**.
-3. Em **Bloqueio**, ative **Desbloquear com biometria**. A preferência é salva na hora. A implementação atual não pede confirmação da biometria nesse momento.
-4. Abra outro app para colocar o dosya totalmente em segundo plano. Só exibir o painel biométrico do sistema cria um estado inativo, não um evento real de segundo plano. Por isso, o dosya não repete a solicitação em ciclo após desbloquear com sucesso.
-5. Volte ao dosya. O sistema mostra a solicitação com **Desbloquear dosya.dev**.
-6. Use a biometria registrada. Se cancelar ou a autenticação falhar, aparece **Travado** com o botão **Destravar**. Toque nele para tentar de novo.
-7. Reabra **Configurações → Segurança** e confirme que **Desbloquear com biometria** continua ativo após reiniciar o app normalmente.
+Se a leitura biométrica falhar ou for cancelada, digite o PIN do dosya. A senha de desbloqueio do celular não substitui esse PIN. Se a opção biométrica não aparecer, confira se o PIN está configurado e se há uma biometria compatível registrada. Remover as biometrias não remove o bloqueio por PIN.
 
-<figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Identidade do perfil dosya para confirmar qual conta conectada está protegida pelo bloqueio local do app." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Confira a identidade do perfil antes de testar um bloqueio do dispositivo em um celular compartilhado. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
+Uma instalação antiga com bloqueio apenas biométrico pode pedir **Defina um PIN para o Bloqueio** após o desbloqueio biométrico. Crie e confirme o PIN ou escolha **Desativar o Bloqueio** se não quiser continuar usando o bloqueio.
+
+## Troque ou desative o bloqueio
+
+Abra **Configurações → Segurança → Bloqueio → Alterar PIN**, digite o PIN atual e depois crie e confirme o novo.
+
+Para desativar, desligue **Exigir PIN** e digite o PIN atual. Isso também desativa o desbloqueio biométrico. Sair da conta limpa o bloqueio do app. O próximo acesso neste celular começa sem o PIN antigo.
+
+## Se você esqueceu o PIN
+
+1. Na tela do PIN, selecione **Esqueceu o PIN?**.
+2. Leia a confirmação. Prosseguir desconecta a conta neste celular, desativa o bloqueio e apaga os dados locais da conta, incluindo arquivos offline. Os arquivos na nuvem permanecem.
+3. Selecione **Sair** quando puder entrar novamente com o método normal e a verificação em duas etapas, se exigida.
+4. Entre na conta, crie outro PIN em **Configurações → Segurança** e salve novamente os arquivos de que precisa offline.
+
+Após dez tentativas com PIN incorreto, o dosya desconecta a conta neste celular e limpa o bloqueio. Reiniciar o app não zera a contagem de tentativas. Use **Esqueceu o PIN?** em vez de continuar adivinhando.
 
 ## Resultado esperado
 
-Voltar de um estado real de segundo plano aciona a autenticação local antes de exibir as abas da conta conectada. Uma verificação bem-sucedida abre o app na hora. Se você cancelar ou a autenticação falhar, a tela **Travado** permanece visível e oferece a ação **Destravar** novamente.
-
-## Efeitos no aparelho e na conta
-
-- A preferência fica no armazenamento seguro do aparelho, vinculada à instalação. A preferência é mantida de propósito ao sair explicitamente ou limpar dados durante a troca de conta. Assim, a próxima conta conectada nesse celular também fica protegida.
-- Se o hardware biométrico ficar indisponível ou todas as biometrias forem removidas, o dosya permite abrir o app sem esse bloqueio, evitando impedir o acesso por uma verificação impossível. Registre a biometria no sistema de novo e volte ao controle.
-- O app não envia um modelo biométrico ao dosya. A integração Expo de autenticação local só retorna se a verificação do sistema deu certo.
-- O bloqueio vale ao voltar do segundo plano e ao iniciar o app. É separado do token de acesso de uma hora e da sessão móvel renovável de 60 dias.
-- Desativar o controle remove a preferência local na hora e não exige permissão no espaço de trabalho.
-
-## Solução de problemas
-
-**A seção Bloqueio não aparece.** O código só a exibe se o sistema informar hardware compatível e biometria registrada. Configure uma nas configurações de segurança do sistema e reabra **Senha e 2FA**.
-
-**Não houve solicitação ao ativar o controle.** Isso é esperado. Coloque o dosya em segundo plano, abra-o de novo e teste o bloqueio ao voltar.
-
-**A tela continua em Travado.** Toque em **Destravar** e conclua a autenticação na janela do sistema. Se a biometria registrada não funcionar mais, feche o dosya, corrija ou remova o registro nas configurações do sistema e reabra o app. Sem biometria utilizável, o dosya abre sem esse bloqueio para você rever o controle.
-
-**Trocar de conta não desativou a opção.** O bloqueio do app vale para o aparelho de propósito. Desative **Desbloquear com biometria** na nova sessão se não for adequado para o novo usuário.
+Ao voltar depois do intervalo escolhido, o dosya pede desbloqueio. O PIN funciona, e a biometria ativada oferece outra forma de abrir o mesmo app conectado.
 
 ## Guias relacionados
 
-- [Entrar no dosya pelo celular](/account/mobile-sign-in)
-- [Revisar e revogar sessões](/account/sessions)
-- [Trocar de conta no app para celular](/account/mobile-switch-account)
+- [Entre no dosya pelo celular](/account/mobile-sign-in)
+- [Revise e encerre sessões](/account/sessions)
+- [Alterne contas no app móvel](/account/mobile-switch-account)

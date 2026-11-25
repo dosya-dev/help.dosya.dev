@@ -2,33 +2,34 @@
 {
   "articleId": "hc-preview-files",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Dosyaları indirmeden önizleyin",
-  "summary": "Desteklenen görsel, PDF, medya, belge, metin, kitap ve arşivleri tarayıcıda açın. Biçim önizlenemediğinde güvenli alternatifini kullanın.",
+  "summary": "Desteklenen görüntüleri, PDF, medya, belge, metin, kitap, takvim ve arşivleri tarayıcıda açın. Önizleme yoksa güvenli seçenekleri kullanın.",
   "category": "files",
   "articleSlug": "preview-files",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "Güncel İngilizce Files görüntüleyicisi ve web/API kaynakları 2026-10-14 tarihinde doğrulandı. Görseller, kontrollü güncel API denemeleri ve kurmaca dosyalarla yalıtılmış yerel sahip alanını kullanır. İnceleme; görsel görüntüleyicisini, bilgi/sürüm panelini, sonraki/önceki gezinmesini, desteklenmeyen biçim mesajını, Metin olarak aç ve İndir alternatiflerini, tarayıcı kodeği video hatasını, metin boyutu sınırını, Office dönüştürme sınırını, PDF okuyucusunu ve arşiv dallarını doğruladı. Üretim dönüştürme hizmetleri, her tarayıcı kodeği ve her arşiv uç durumu denenmedi. Doğrulanmış denetimlerden göreve özel arayüz haritası eklendi.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 3. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı.",
   "related": [
     "hc-search-files",
     "hc-download-files",
     "hc-version-history",
-    "hc-contact-support"
+    "hc-contact-support",
+    "hc-preview-calendar"
   ],
   "keywords": [
     "dosya önizleme",
     "dosya görüntüleyici",
     "PDF önizleme",
-    "görsel önizleme",
+    "görüntü önizleme",
     "video önizleme",
     "ses önizleme",
     "arşiv önizleme",
     "desteklenmeyen dosya",
     "metin olarak aç"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "a21f991a75807b9d3225f3667593f48a52164195530ee781f4c4cdc7768f3032"
+  "sourceRevision": 3,
+  "sourceHash": "3f1f630dc90d9cbd35cb2ce9c06796c078d3e979248a65f4082fa91897ffebe4"
 }
 ---
 Doğru çalışma alanında **Dosyalar** açıp dosya adını veya menüsünden **Görüntüle** seçin. Tarayıcı görüntüleyicisi varsa dosya.dev dosyayı bir katmanda açar. Dosya alanda kalır. Önizleme açmak indirme oluşturmaz, kayıtlı dosyayı değiştirmez.
@@ -67,6 +68,7 @@ Doğru çalışma alanında **Dosyalar** açıp dosya adını veya menüsünden 
 | Video ve ses | Tarayıcı kodeği destekliyorsa sayfa içi oynatıcıda açılır. Bilinen uzantı her tarayıcının içeriği çözebileceğini garanti etmez. |
 | Office belgeleri | DOCX, XLSX, PPTX ve listelenen Office/OpenDocument biçimleri sayfa içi PDF hazırlayıp **Düzenleyicide aç** sunabilir. |
 | Metin ve kod | Desteklenen metinler, küçük dosyalarda sözdizimi vurgusuyla açılır. Markdown, CSV ve TSV yapılandırılmış görünüm alır. |
+| Takvimler | ICS dosyaları etkinlik listesi, ay görünümü veya tek etkinlik kartı açar. Tarihler, ayrıntılar ve sınırlar için [takvim önizleme](/files/preview-calendar) rehberine bakın. |
 | Kitaplar ve kişiler | EPUB, MOBI, AZW3, FB2, CBZ ve vCard özel okuyuculara sahiptir. |
 | Arşivler ve disk görüntüleri | ZIP, ISO ve desteklenen IMG görüntüleri kayıt tarayıcısında açılır. Diğer arşivler indirmeye dönebilir. |
 

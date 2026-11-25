@@ -2,7 +2,7 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Başarısız uzaktan indirme sorununu giderin",
   "summary": "Yeni iş oluşturmadan URL, boyut, kota, kilit, kaynak, HTTP ve ağ hatalarını başlangıç mesajına veya hatalı satırdaki nedene göre ayırt edin.",
   "category": "integrations",
@@ -26,19 +26,19 @@
 ---
 Uzaktan indirme hatası gönderimden önce veya iş oluşturulduktan sonra olur. Başlangıç retleri **İndirme başlatılamadı** mesajında kalır. Aktarım hataları belirli nedenle **Tamamlanamadı** satırında durur.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-light-href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/remote-download-errors-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/remote-download-errors-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" alt="Hata akışı: başlangıç mesajını iş hatasından ayırın, reddedilen oluşturmada satır yoktur. Sürdürme için boyut, aralık ve güçlü ETag kontrol edin. Kaynak/ağ nedenini düzeltip yeni iş açın. Tamamlandı ve hedef baytlarını doğruladıktan sonra geçmişi gizleyin." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Harita uzaktan indirme hatasını gidermeyi izler: “Başlangıç mesajını iş hatasından ayırın, reddedilen oluşturmada satır yoktur.” Ardından “Sürdürme için boyut, aralık ve güçlü ETag kontrol edin.” ve “Kaynak/ağ nedenini düzeltip yeni iş açın.” Son adım “Tamamlandı ve hedef baytlarını doğruladıktan sonra geçmişi gizleyin.” <a class="workflow-map-full" href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-light-href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/remote-download-errors-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-light-href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/remote-download-errors-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/remote-download-errors-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" alt="Hata akışı: başlangıç mesajını iş hatasından ayırın, reddedilen oluşturmada satır yoktur. Sürdürme için boyut, aralık ve güçlü ETag kontrol edin. Kaynak/ağ nedenini düzeltip yeni iş açın. Tamamlandı durumunu ve hedefteki baytları doğruladıktan sonra geçmişi gizleyin." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Harita uzaktan indirme hatasını gidermeyi izler: “Başlangıç mesajını iş hatasından ayırın, reddedilen oluşturmada satır yoktur.” Ardından “Sürdürme için boyut, aralık ve güçlü ETag kontrol edin.” ve “Kaynak/ağ nedenini düzeltip yeni iş açın.” Son adım “Tamamlandı durumunu ve hedefteki baytları doğruladıktan sonra geçmişi gizleyin.” <a class="workflow-map-full" href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-light-href="/screenshots/remote-download-errors-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/remote-download-errors-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
-| Yayımlanan mesaj | Anlamı |
+| Gösterilen mesaj | Anlamı |
 | --- | --- |
 | **Bu adrese izin verilmiyor** | URL veya yönlendirme genel HTTPS adres kurallarını ihlal eder. |
-| **Doğrudan dosya bağlantısı değil** | Sınama HTML veya XHTML aldı. |
-| **Dosya boyutu bilinmiyor** | `Content-Range` veya `Content-Length` pozitif, güvenli toplam vermedi. |
-| **Dosya çok büyük.** | Kaynak sürdürülebilir aralık kipinde 1 TB, akış kipinde 10 GiB üstünde. |
-| **Yeterli depolama alanı yok** | Gönderim veya tamamlanma hedef kotasını ayıramadı. |
+| **Doğrudan dosya bağlantısı değil** | Sınama isteğine HTML veya XHTML yanıtı geldi. |
+| **Dosya boyutu bilinmiyor** | `Content-Range` veya `Content-Length` pozitif ve güvenli bir toplam boyut bildirmedi. |
+| **Dosya çok büyük.** | Kaynak dosyanın boyutu, devam edilebilir aralık kipinde 1 TB, akış kipinde 10 GiB sınırını aşıyor. |
+| **Yeterli depolama alanı yok** | Gönderim veya tamamlama aşamasında hedef kotasından alan ayrılamadı. |
 | **Kaynak sunucudaki dosya değişti** | Doğrulayıcı veya bayt sayısı sınamadan sonra değişti. |
-| **Kaynağa bağlanılamadı** | Ağ yeniden denemeleri tükendi. |
-| **Hedef kilitli bir yedek** | Son kayıt kilitli WordPress yedek ağacını hedefledi. |
-| **Kaynak sunucunun yanıtı: HTTP N** | Kaynak o son durumu döndürdü. |
+| **Kaynağa bağlanılamadı** | Ağ bağlantısı için yeniden deneme hakkı kalmadı. |
+| **Hedef kilitli bir yedek** | Son kayıt işlemi, kilitli WordPress yedek ağacını hedefledi. |
+| **Kaynak sunucunun yanıtı: HTTP N** | Kaynak sunucu son yanıtında bu durum kodunu döndürdü. |
 
 ## Başlamadan önce
 

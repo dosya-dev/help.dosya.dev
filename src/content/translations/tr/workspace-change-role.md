@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-change-role",
   "locale": "tr",
-  "revision": 1,
-  "title": "Çalışma alanı üyesinin rolünü değiştirme",
+  "revision": 2,
+  "title": "Çalışma alanı üyesinin rolünü değiştirin",
   "summary": "Başka bir çalışma alanı üyesinin rolünü izin verme sınırları içinde değiştirin. Yeni erişimin ve rol değişikliği bildirimlerinin ne zaman devreye girdiğini doğrulayın.",
   "category": "workspaces",
   "articleSlug": "workspace-change-role",

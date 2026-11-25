@@ -2,19 +2,20 @@
 {
   "articleId": "hc-contact-support",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Contacter l’assistance avec les informations utiles",
   "summary": "Ouvrez une demande d’assistance privée avec des étapes pour reproduire le problème, des diagnostics sûrs et des captures expurgées pour permettre une enquête sans transmettre de secrets de compte.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Page anglaise Obtenir de l’aide vérifiée localement le 2026-10-12 avec un compte et un espace de travail isolés servant d’exemples. La capture confirme Nouvelle demande, catégorie technique, objet, description, ajout d’images et onglets Ouvert/Clôturée. Code source web et API actuel : validation des longueurs, trois images PNG, JPEG, WebP ou GIF maximum par message, de 5 Mio (5 242 880 octets) maximum chacune, et diagnostics distincts Signaler un bogue. Aucune demande d’assistance envoyée ni créée en production. Visuel et textes répétés revus selon les instructions existantes du guide et l’objet de la capture ; migration : apps/help/scripts/rewrite-task-copy.mjs. Aucun changement de comportement ou d’image. Plafond exact : MAX_BYTES = 5 * 1024 * 1024 (5 242 880 octets), l’erreur du formulaire disant « under 5 MB ».",
+  "lastReviewed": "2026-11-08",
+  "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 4 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
     "hc-navigate-web-app",
-    "hc-two-factor"
+    "hc-two-factor",
+    "hc-live-chat-support"
   ],
   "keywords": [
     "contacter l’assistance",
@@ -25,13 +26,15 @@
     "problème technique",
     "informations sûres pour l’assistance"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "e45b8cd978121b701aaadc84f0af2775828f54c1d7094eb8fb3a7ff20c9e6fb2"
+  "sourceRevision": 4,
+  "sourceHash": "d06abc1c60a6657b0874431524801ac87201a75b9f452785170326e7979fb234"
 }
 ---
 Utilisez la page **Obtenir de l’aide** après connexion pour une question privée concernant votre compte, la facturation ou un problème technique. Une demande utile décrit la tâche, le résultat attendu, le résultat réel et le moment du problème. Donnez assez de contexte pour le reproduire, sans mot de passe, code de vérification, clé ni lien privé.
 
 Consultez d’abord [status.dosya.dev](https://status.dosya.dev/) si plusieurs pages ne fonctionnent pas à la fois. Un incident connu peut expliquer le problème et éviter de répéter une action risquée.
+
+Pour les comptes payants où il est activé, le [chat en direct](/troubleshooting/live-chat-support) est aussi disponible sur le web, l’ordinateur et le mobile. Utilisez une demande d’assistance si le chat est indisponible ou si le problème exige une enquête plus longue.
 
 ## Avant de commencer
 

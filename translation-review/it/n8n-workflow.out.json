@@ -1,0 +1,57 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Creare un flusso n8n sicuro per i file",
+    "summary": "Configura un’operazione dosya con le etichette del nodo, verifica i dati dei file e considera versioni dei caricamenti, tempi di ripetizione e link duplicati.",
+    "verification": "Fonti verificate localmente il 2026-10-14 rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; e {keep00009}. Verificati localmente il comportamento del nodo e i test HTTP simulati; nessun flusso è stato attivato e nessun file o link di condivisione è stato creato in produzione.",
+    "keyword0": "flusso n8n",
+    "keyword1": "automazione file",
+    "keyword2": "caricamento n8n",
+    "keyword3": "caricamento file",
+    "alt7": "Schema di automazione file n8n: output del trigger, scelta della destinazione dosya, esecuzione manuale, controllo dell’output e attivazione.",
+    "alt8": "Schermata di configurazione Zapier di dosya, distinta dai controlli Resource e Operation di un nodo dosya in n8n.",
+    "body0": "Crea un flusso dosya attorno a un’operazione esplicita e controlla un’esecuzione manuale prima dell’attivazione. Il nodo community offre azioni ma non ha un trigger dosya, quindi il flusso inizia con un trigger n8n o un’applicazione a monte.",
+    "body2": "{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}Usa un elemento di prova eliminabile per verificare la corrispondenza del campo binario, la destinazione e l’effetto prodotto prima di lasciare il trigger attivo senza supervisione. {keep00056}Apri lo screenshot a dimensione intera{keep00057}.{keep00058}{keep00059}",
+    "body4": "## Scegli consapevolmente l’operazione",
+    "body6": "| Risorsa e operazione | Input ed effetto |\n| --- | --- |\n| {keep00072} | Legge un campo binario in ingresso, predefinito su {keep00010}, e lo archivia in {keep00073} e {keep00074} scelti. Un file con lo stesso nome nella cartella riceve una nuova versione. |\n| {keep00075} | Usa un ID file scelto o mappato e scrive i byte in **Output Data Field Name** per i nodi successivi. |\n| **File → Get Many** | Elenca una cartella o {keep00076}. **Return All** scorre tutte le pagine; altrimenti **Limit** è impostato su {keep00011} per impostazione predefinita. |\n| {keep00077} | Crea la cartella indicata in **Parent Folder** oppure restituisce quella esistente. La sostituzione facoltativa delle barre mantiene nomi come {keep00012} in un’unica cartella. |\n| {keep00078} | Crea un nuovo link pubblico a un file o una cartella, eventualmente con scadenza, codice di accesso di almeno **8 caratteri** e {keep00079}. Ogni chiamata riuscita crea un altro link. |",
+    "body8": "Usa **From List** per configurare una destinazione fissa. Usa **By ID** o un’espressione quando un nodo precedente fornisce un ID: l’identificatore è più stabile del nome visualizzato.",
+    "body10": "## Passaggi",
+    "body12": "1. Crea un flusso n8n e aggiungi un trigger manuale o specifico dell’applicazione. Recupera un elemento di prova eliminabile per vedere i suoi campi JSON e binari.\n2. Aggiungi **dosya.dev**, scegli {keep00080} e **Operation**, poi la credenziale dedicata **dosya.dev API**.\n3. Scegli {keep00081} e la destinazione {keep00082}. Un valore cartella vuoto o {keep00083} indica il primo livello. Per download e condivisione basta un ID di destinazione mappato; {keep00084} serve solo a esplorare i rispettivi selettori.\n4. Per {keep00085}, controlla la scheda **Binary** del nodo precedente e inserisci il nome del campo in **Input Data Field Name**. I valori comuni includono {keep00013} e nomi degli allegati Gmail come {keep00014}. Lascia vuoto {keep00086} per mantenere il nome in ingresso, oppure mappa un nome sostitutivo intenzionale.\n5. Esegui solo il nodo dosya. Controlla l’output prima di collegare le fasi successive. Il caricamento restituisce {keep00015}, {keep00016}, {keep00017}, {keep00018}, {keep00019}, {keep00020}, {keep00021}, {keep00022}, {keep00023}, {keep00024}, {keep00025} e {keep00026}.\n6. Aggiungi diramazioni o un flusso di errore per le operazioni rifiutate. Non includere credenziali o contenuto dei file nei messaggi di errore; conserva stato HTTP, messaggio dosya e ID dell’esecuzione n8n.\n7. Prova lo stesso input una seconda volta solo dopo aver letto le regole sugli effetti riportate sotto. Conferma il risultato nella cartella dosya prevista, poi attiva il flusso.",
+    "body14": "{keep00060}{keep00061}{keep00062}{keep00063}{keep00064}Questo screenshot appartiene a Zapier. Crea il flusso n8n nel suo editor con un nodo <strong>dosya.dev</strong> e verifica l’output del nodo nel registro dell’esecuzione. {keep00065}Apri lo screenshot a dimensione intera{keep00066}.{keep00067}{keep00068}",
+    "body16": "## Risultato previsto",
+    "body18": "L’esecuzione manuale modifica solo la destinazione scelta e restituisce identificatori mappabili dalle fasi successive. Per un caricamento, {keep00027} conferma che dosya ha verificato la corrispondenza dello SHA-256 fornito; {keep00028} identifica una versione con lo stesso nome e {keep00029} la ripetizione di una richiesta idempotente nella stessa esecuzione.",
+    "body20": "La creazione della cartella restituisce {keep00030} quando viene riutilizzata una cartella esistente con lo stesso nome. La creazione della condivisione restituisce {keep00031}, {keep00032}, {keep00033}, {keep00034}, {keep00035}, {keep00036}, {keep00037} e {keep00038}. Invia il link restituito solo dopo averne controllato destinazione e restrizioni.",
+    "body22": "## Tempi, tentativi ed effetti delle ripetizioni",
+    "body24": "- I file fino a **50 MiB** (**52.428.800 byte**) usano una richiesta di caricamento con checksum e timeout di **10 minuti**. I file più grandi usano parti da **10 MiB** (**10.485.760 byte**) e vengono completati dopo la riuscita di tutte le parti.\n- Le richieste normali hanno un timeout di **60 secondi**. Per {keep00039}, il nodo rispetta {keep00040} fino a **30 secondi** e si ferma dopo **3 tentativi complessivi**.\n- Le letture autenticate, inclusa la richiesta di un URL di download firmato e temporaneo, la creazione di cartelle e le parti di caricamento possono essere ritentate dopo una connessione interrotta o {keep00041}, {keep00042} o {keep00043}. Il download separato dei byte da quell’URL firmato ha un timeout di **10 minuti** e nessun nuovo tentativo interno; controlla l’errore e riesegui il nodo. La creazione di cartelle è sicura da ripetere perché il server riutilizza un nome esistente.\n- Un caricamento con una richiesta usa una chiave di idempotenza derivata da esecuzione, nodo, destinazione, nome e contenuto del file. **Retry On Fail** di n8n nella stessa esecuzione può ricevere il caricamento completato senza scriverlo due volte.\n- **Create Share Link** non viene ritentato dopo un errore di rete dal risultato incerto. Controlla dosya prima di riprovare: un altro tentativo può produrre un secondo link attivo.\n- Rieseguire l’intero flusso crea una nuova esecuzione. Un caricamento ripetuto con lo stesso nome crea un’altra versione e una fase di condivisione ripetuta crea un altro URL.",
+    "body26": "L’attivazione fa sì che gli eventi futuri del trigger producano effetti esterni. Caricare o creare una cartella può modificare lo stato condiviso dello spazio di lavoro; i destinatari possono aprire un URL di condivisione fino alla scadenza o alla revoca. Disattivare il flusso ferma le nuove esecuzioni n8n ma non rimuove file, versioni, cartelle o link già creati.",
+    "body28": "## Errori comuni",
+    "body30": "- **No workspace selected**, **No file selected** o {keep00087} indicano che il selettore richiesto ha restituito un valore vuoto. Controlla l’espressione usando l’elemento che ha causato l’errore.\n- **The folder name is empty** indica che il nome o la sua espressione non contiene alcun segmento utilizzabile.\n- **The access code is shorter than 8 characters** segnala che il codice è troppo corto; il controllo avviene prima della richiesta di condivisione. Allunga il codice del destinatario.\n- Un {keep00044} diventa **dosya.dev did not accept the API key**. Sostituisci la credenziale scaduta, revocata o digitata male.\n- Un {keep00045} può indicare ambito della chiave, permesso del membro, vincolo allo spazio di lavoro o ancoraggio a cartella non supportato. Segui il messaggio specifico del server invece di ampliare ogni restrizione.\n- Un {keep00046} può indicare un ID errato, un elemento eliminato o nel cestino oppure invisibile alla chiave.\n- Un {keep00047} indica che il file supera un limite per file del piano, dello spazio di lavoro o della chiave API. Gli errori sul limite di spazio indirizzano il proprietario alla fatturazione o l’amministratore dello spazio di lavoro al limite configurato.",
+    "body32": "## Guide correlate",
+    "body34": "- [Connettere n8n]({keep00069})\n- [Scegliere gli eventi webhook]({keep00070})\n- [Caricare file]({keep00071})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source-reviewed è reso con fonti verificate."
+    },
+    "alt7": {
+      "term": "Trigger indica un tipo di nodo n8n."
+    },
+    "body0": {
+      "term": "Trigger indica un tipo di nodo n8n."
+    },
+    "body2": {
+      "term": "Trigger indica un tipo di nodo n8n."
+    },
+    "body12": {
+      "term": "Download è sostantivo, trigger è un tipo di nodo e select significa scegliere."
+    },
+    "body24": {
+      "decimal": "I punti separano le migliaia nei valori interi di byte.",
+      "term": "Download è sostantivo, non un pulsante."
+    },
+    "body30": {
+      "term": "Pin indica il vincolo allo spazio di lavoro, non il PIN."
+    }
+  }
+}

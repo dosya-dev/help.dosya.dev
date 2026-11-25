@@ -2,9 +2,9 @@
 {
   "articleId": "hc-workspace-invite-correct-email",
   "locale": "tr",
-  "revision": 1,
-  "title": "Yanlış e-postaya gönderilen çalışma alanı davetini düzeltme",
-  "summary": "Yanlış bekleyen daveti geçersiz kılın, eski bağlantısının kullanılamadığını doğrulayın. Doğru adres, rol ve klasör erişimiyle yeni davet oluşturun.",
+  "revision": 3,
+  "title": "Yanlış e-posta adresine gönderilen çalışma alanı davetini düzeltin",
+  "summary": "Yanlış bekleyen daveti geçersiz kılın, eski bağlantısının kullanılamadığını doğrulayın. Doğru adres ve rolle yeni davet oluşturun. Kişi katıldıktan sonra klasör erişimini ayrıca ayarlayın.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-correct-email",
   "status": "published",
@@ -50,7 +50,7 @@ Bekleyen dosya.dev davetinin alıcı adresi yerinde düzenlenemez. Yanlış e-po
 
 1. **Çalışma alanına davet et** seçin.
 2. Doğrulanmış e-posta adresini aynen girin.
-3. İstenen rolü ve varsa klasör sınırını seçin.
+3. İstenen rolü seçin. Klasör erişimini kişi çalışma alanına katıldıktan sonra ayrıca ayarlayın.
 4. Daveti gönderip doğru adres için tek yeni satır oluştuğunu doğrulayın.
 5. Alıcıdan kabul etmeden önce çalışma alanı adını ve rolü doğrulamasını isteyin.
 
@@ -58,12 +58,12 @@ Bekleyen dosya.dev davetinin alıcı adresi yerinde düzenlenemez. Yanlış e-po
 
 ## Beklenen sonuç
 
-Yanlış davet geçersiz kılınır; eski URL’den kabul edilemez. Bekleyen davetlerde doğru adres için doğru rol ve erişim sınırını içeren tek yeni davet bulunur.
+Yanlış davet geçersiz kılınır; eski URL’den kabul edilemez. Bekleyen davetlerde doğru adres için doğru rolü içeren tek yeni davet bulunur. Klasör erişimi, kişi çalışma alanına katıldıktan sonra ayrıca ayarlanır.
 
 ## Sınırlar ve önemli ayrıntılar
 
 - Daveti geçersiz kılmak, onu önceden kabul etmiş hesabı kaldırmaz. **Üyeler** bölümünü ayrı inceleyin.
-- Özel rol yalnızca `invite_members` iznine sahipse davet edebilir veya daveti geçersiz kılabilir.
+- Özel rolü olan kişiler, yalnızca bu rol `invite_members` iznine sahipse davet edebilir veya daveti geçersiz kılabilir.
 - Yanlış adres mevcut dosya.dev hesabına aitse bu kişiye uygulama içi geçersiz kılma bildirimi gidebilir.
 - Davetin süresinin dolması adresi düzeltmez. Yanlış kişinin posta kutusuna erişebildiği durumda daveti gecikmeden geçersiz kılın.
 

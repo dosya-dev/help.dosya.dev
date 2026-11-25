@@ -2,7 +2,7 @@
 {
   "articleId": "hc-share-disable-downloads",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Desative downloads de um link de compartilhamento",
   "summary": "Substitua uma URL ativa por um link só para visualizar, confirme o bloqueio dos controles de download de arquivos e pastas e envie o novo endereço aos destinatários.",
   "category": "sharing",
@@ -68,12 +68,12 @@ O endereço original é revogado definitivamente. O substituto abre pré-visuali
 - Um download normal é recusado com **This file is view-only. Downloads are not allowed.**
 - Uma requisição de ZIP de pasta é recusada com **This folder is view-only. Downloads are not allowed.**
 - Famílias compatíveis de documentos, mídia e imagens ainda abrem na página. JPEG, PNG e HEIC são recodificados como versões derivadas WebP de até 1.600 px no maior lado.
-- WebP, AVIF, GIF, SVG, BMP e ICO não têm decodificador no servidor neste fluxo. O navegador recebe seus bytes originais na página. Só visualização não garante que os bytes originais de todo formato de imagem compatível sejam retidos.
+- WebP, AVIF, GIF, SVG, BMP e ICO não têm decodificador no servidor neste fluxo. O navegador recebe seus bytes originais na página. Só visualização não garante que os bytes originais de todo formato de imagem compatível fiquem inacessíveis ao destinatário.
 - A navegação de pastas pode continuar com ZIP bloqueado. Abrir uma pré-visualização permitida de um descendente ainda consome uma vaga se houver limite de downloads. Só visualização não contorna o contador.
 - Formatos sem pré-visualização compatível não passam a permitir download só porque o destinatário tem a URL.
 - Arquivos baixados antes da revogação ficam nos dispositivos dos destinatários. Só visualização não recolhe essas cópias.
 
-O bloqueio configurado no alvo também define o resultado efetivo. Um arquivo com **Só leitura** no espaço de trabalho continua só para visualizar, mesmo que o link de compartilhamento tenha sido criado sem essa opção. Mudar o alvo ou um ancestral para **Full lock** torna a URL pública indisponível. Não pede a senha de bloqueio do espaço de trabalho ao destinatário.
+O bloqueio configurado no alvo também define o resultado efetivo. Um arquivo com **Só leitura** no espaço de trabalho continua disponível apenas para visualização, mesmo que o link de compartilhamento tenha sido criado sem essa opção. Mudar o alvo ou um ancestral para **bloqueio completo** torna a URL pública indisponível. Nesse caso, a senha de bloqueio do espaço de trabalho não é solicitada ao destinatário.
 
 ## Bloqueios e autorizações de desbloqueio
 
@@ -89,7 +89,7 @@ Mudar o bloqueio configurado é uma ação no espaço de trabalho com consequên
 
 **Um destinatário ainda tem botão de download.** Compare o endereço completo com o substituto em **Compartilhado → Meus**. Confira se os detalhes dizem **Downloads: Só leitura**. Vários links podem apontar ao mesmo alvo. Mudar um não muda os demais.
 
-**O destinatário não consegue pré-visualizar o item.** O link pode estar correto, mas o formato não tem renderizador permitido na página. Em JPEG, PNG e HEIC, origens acima de 32 MiB ou que o servidor não decodifica são recusadas, sem voltar ao original. Converta ou forneça uma cópia compatível com pré-visualização se os downloads precisarem continuar desativados.
+**O destinatário não consegue pré-visualizar o item.** O link pode estar correto, mas o formato não tem renderizador permitido na página. Em JPEG, PNG e HEIC, arquivos de origem acima de 32 MiB ou que o servidor não decodifica são recusadas, sem voltar ao original. Converta ou forneça uma cópia compatível com pré-visualização se os downloads precisarem continuar desativados.
 
 **Falta o ZIP da pasta, mas as pré-visualizações funcionam.** Isso é esperado em links só para visualizar. Cada primeira sessão lógica de leitura de bytes de uma pré-visualização pode consumir uma vaga configurada. Se não for só para visualizar, confira também a contagem de downloads, a cota de transferência Free e os limites de 10.000 entradas e 5 GiB do ZIP.
 

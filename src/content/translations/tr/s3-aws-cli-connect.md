@@ -2,8 +2,8 @@
 {
   "articleId": "hc-s3-aws-cli-connect",
   "locale": "tr",
-  "revision": 1,
-  "title": "AWS CLI’yi dosya.dev S3’e bağlama",
+  "revision": 3,
+  "title": "AWS CLI’yi dosya.dev S3’e bağlayın",
   "summary": "dosya.dev’in yol tabanlı S3 uç noktası için ayrı AWS CLI profili ayarlayın. Tek örneği güvenle listeleyin, yükleyin, indirin, karşılaştırın ve temizleyin.",
   "category": "integrations",
   "articleSlug": "s3-aws-cli-connect",
@@ -34,7 +34,7 @@ Normal AWS erişim bilgilerinizi değiştirmeden dosya.dev S3’ü denemek için
 
 İlgili dosya.dev çalışma alanında **Entegrasyonlar → S3** açıp **Bucket** kimliğini kopyalayın. Uç nokta `https://api.dosya.dev/s3`, bölge `us-east-1`, adresleme **path** şeklindedir. WebDAV `All/` öneki yoktur. Kök klasöre bağlı anahtarda nesne anahtarları kökün altından başlar. İçine yazmak için `AnchorName/aws-check.txt` değil `aws-check.txt` kullanın.
 
-**Profil → API anahtarları → Yeni API anahtarı** yolundan erişim bilgisi hazırlayın. Üç test için **Tam erişim**, ilgili **Çalışma alanı** ve **Kısıtlamalar ve geçerlilik süresi → Protokoller → Yalnızca seçtiklerim** altında **S3 ağ geçidi** seçin. Oluşturup satırı genişletin, **S3 kimlik bilgileri → Etkinleştir** seçin. Kutudan **Erişim anahtarı kimliği** ve **Gizli erişim anahtarı** kopyalayın. `dos_…` belirteci AWS CLI sırrı değildir. S3 sırrı yalnızca oluşturulurken gösterilir. **Etkin · göster** sırrı sonradan getiremez. Kaybolursa anahtarı/çifti değiştirip istemcileri geçirin, sonra eskiyi geçersiz kılın.
+**Profil → API anahtarları → Yeni API anahtarı** yolundan erişim bilgisi hazırlayın. Üç test için **Tam erişim**, ilgili **Çalışma alanı** ve **Kısıtlamalar ve geçerlilik süresi → Protokoller → Yalnızca seçtiklerim** altında **S3 ağ geçidi** seçin. Oluşturup satırı genişletin, **S3 kimlik bilgileri → Etkinleştir** seçin. Kutudan **Erişim anahtarı kimliği** ve **Gizli erişim anahtarı** kopyalayın. `dos_…` belirteci AWS CLI gizli anahtarı değildir. S3 gizli anahtarı yalnızca oluşturulurken gösterilir. **Etkin · göster** gizli anahtarı sonradan getiremez. Kaybolursa anahtarı/çifti değiştirip istemcileri yeni anahtara geçirin, sonra eskiyi geçersiz kılın.
 
 Rolünüz S3, dosya listeleme, yükleme ve indirmeye izin vermeli. Yeni iç içe önek, klasör oluşturmayı da gerektirir. Ücretsiz plan hakları içinde kullanılabilir. Ücretsiz hesapta üç, genel olarak 20 API anahtarı sınırı vardır. Açık erişim/kullanım kısıtları her komutta geçerlidir.
 
@@ -47,7 +47,7 @@ Rolünüz S3, dosya listeleme, yükleme ve indirmeye izin vermeli. Yeni iç içe
 aws configure --profile dosya-help-check
 ```
 
-İstemlerde oluşan S3 erişim kimliğini, S3 sırrını, `us-east-1` ve `json` girin. Bilgileri komut argümanı olarak yapıştırmayın. Oluşan dosyaları depoya göndermeyin. İstem, sırrı komut geçmişine yazmayı önler ama kayıt alınan terminal oturumunda çalıştırmayın. AWS CLI ayarlaması istemin gizleneceğini garanti etmez.
+İstemlerde oluşan S3 erişim kimliğini, S3 gizli anahtarını, `us-east-1` ve `json` girin. Bilgileri komut argümanı olarak yapıştırmayın. Oluşan dosyaları depoya göndermeyin. İstem, gizli anahtarı komut geçmişine yazmayı önler ama kayıt alınan terminal oturumunda çalıştırmayın. AWS CLI ayarlaması istemin gizleneceğini garanti etmez.
 
 AWS CLI çifti varsayılan olarak `~/.aws/credentials`, ayarları `~/.aws/config` içinde saklar. Windows’ta da kullanıcı ana dizininizdedir. Bunlar şifreli parola kasası değil yerel dosyalardır. Özel Unix hesabında ayarladıktan sonra erişimlerini kısıtlayın:
 
@@ -65,7 +65,7 @@ aws configure get s3.addressing_style --profile dosya-help-check
 
 `us-east-1` ve `path` bekleyin. Aşağıdaki her uzak komut `--endpoint-url` değerini açıkça verir. Atlarsanız istek dosya.dev yerine AWS’ye gidebilir. Bu bilgileri doğrulamak için STS kimlik komutu çalıştırmayın. dosya.dev AWS STS değil, S3 ağ geçidi sunar.
 
-4. **Seçili kaynakları özel olarak kontrol edin.** `aws configure list --profile dosya-help-check` çalıştırın. Bu açık adlandırılmış profil akışında erişim bilgileri ortak erişim dosyasından, bölge profil ayarından gelmeli. `--profile` kullanmayan komutlar başka çözümleme yoluyla ortam erişim bilgilerini seçebilir. Her testte profil seçeneği kalsın. Liste çoğu karakteri gizlese de çıktısı özel tanılama bilgisidir. [AWS erişim bilgisi önceliğine](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) bakın.
+4. **Seçili kaynakları özel olarak kontrol edin.** `aws configure list --profile dosya-help-check` çalıştırın. Adı açıkça belirtilen bu profil akışında erişim bilgileri ortak erişim dosyasından, bölge profil ayarından gelmeli. `--profile` kullanmayan komutlar başka çözümleme yoluyla ortam erişim bilgilerini seçebilir. Her testte profil seçeneği kalsın. Liste çoğu karakteri gizlese de çıktısı özel tanılama bilgisidir. [AWS erişim bilgisi önceliğine](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) bakın.
 
 ## Adımlar: örneği listeleyin, yükleyin ve indirin
 
@@ -84,11 +84,11 @@ cmp ./aws-check-20261014-unique.txt ./aws-check-downloaded.txt
 
 PUT genelde **ETag** içeren JSON verir. HEAD **ContentLength** içerir. GET hedef dosyayı yazıp yanıt üstverisini gösterir. Yukarıdaki örnek satır, yeni satırla 31 bayttır. Yeni indirme adı da seçin. Mevcut yerel çıktı üzerine yazılabilir. `cmp` aynı dosyalarda çıktı vermez, sıfırla çıkar. PowerShell’de `(Get-FileHash ./source.txt).Hash` ile `(Get-FileHash ./download.txt).Hash` karşılaştırın. Her yerel AWS komutundan hemen sonra `$LASTEXITCODE` inceleyin. POSIX’te hemen `echo $?` kullanın. Sonraki komut durumu değiştirir.
 
-dosya.dev **Dosyalar** bölümünde aynı ad ve boyutu seçili çalışma alanında veya anahtar kökünde doğrulayın. Sıfır CLI çıkışı ve eşleşen indirilen baytlar bağlantı testidir. Çok parçalı ETag’ler sıradan MD5 özetleri değildir. Bu işlem hiçbir alıcıya herkese açık bağlantı vermez.
+dosya.dev **Dosyalar** bölümünde aynı ad ve boyutu seçili çalışma alanında veya anahtar kökünde doğrulayın. CLI'nin sıfır çıkış kodu ve eşleşen indirilen baytlar bağlantı testidir. Çok parçalı ETag’ler sıradan MD5 özetleri değildir. Bu işlem hiçbir alıcıya herkese açık bağlantı vermez.
 
 ## Beklenen sonuç ve bilinçli temizlik
 
-Doğrudan kova listelemesi çalışan, örneğin indirilen baytlarının doğrulandığı ayrı profiliniz olur. Profili yalnızca kullanacaksanız, erişim dosyaları özel kalacak şekilde saklayın.
+Kovayı doğrudan listeleyebilen, örneğin indirilen baytlarının doğrulandığı ayrı profiliniz olur. Profili yalnızca kullanacaksanız, erişim dosyaları özel kalacak şekilde saklayın.
 
 **Yalnızca bu bilinen örneği** kaldırmak için kova/anahtarı tekrar inceleyip çalıştırın:
 
@@ -104,13 +104,13 @@ Bağlantıyı kaldırmak için ayrı API anahtarında **Geçersiz kıl** kullan�
 
 **AccessDenied: listeleme veya indirmede.** Yalnızca yükleme yetmez. Anahtarın izin kapsamını, S3 protokolünü, bağlı çalışma alanını, üye rolünü, adres ve etkin saat kısıtlarını kontrol edin. S3 kök listelemesi WebDAV koleksiyon adları değil normal dosya yollarını kullanır.
 
-**SignatureDoesNotMatch.** Kimlik ve sırrın aynı S3 kutusundan geldiğini doğrulayın. İstemci, gerçekten gönderdiği uç nokta, bölge ve yolu imzalamalı. Vekil yol değişimi veya sarmalayıcının başka profil seçmesi, doğru kayıtlı profili de hataya düşürebilir.
+**SignatureDoesNotMatch.** Kimlik ve gizli anahtarın aynı S3 kutusundan geldiğini doğrulayın. İstemci, gerçekten gönderdiği uç nokta, bölge ve yolu imzalamalı. Vekil yol değişimi veya sarmalayıcının başka profil seçmesi, doğru kayıtlı profili de hataya düşürebilir.
 
 **Kullanım veya giriş sıklığı sınırı.** 429 XML **SlowDown**, anahtar/rol kullanım denetiminden gelir. Message alanındaki mesajı okuyun. Varsa Retry-After süresine uyun. Eşzamanlılık reddinde paralel aktarımı azaltın. Yeniden denemek bayt hakkını yenilemez. Ayrı giriş sınırı, kişi başına 600 veya IP başına 1.200 istek/dakika bütçesi bitince Retry-After ile 429 JSON **{"ok":false,"error":"Too many requests"}** döndürür. Süreyi bekleyin. Çok istek yapan işleri farklı zamanlara yayın. Çalışma alanı depolama/dosya ilkeleri ve günlük veri çıkışı ayrı sınırlardır.
 
 **Yedekleme istemcisi kova sürümleme veya Object Lock istiyor.** Bu AWS ayarları burada desteklenmez. Yol tabanlı adresleme bunları sağlamaz. Aynı adlı yüklemeler AWS S3 sürüm kimliklerini değil dosya.dev geçmişini kullanır. Varsayılan 10 sürüm, fazlayı silme ve ücretsiz sahiplerde yedi günlük eski sürüm saklaması geçerlidir. Bağımsız asılları koruyun.
 
-Tam erişim bilgilerini, imzalı istek URL’lerini veya gizlenmemiş `--debug` çıktısını herkese açık sorun kaydına koymayın. Saat ve ön imzalamaya özel retler için ilgili imza-zaman kılavuzuna bakın.
+Tam erişim bilgilerini, imzalı istek URL’lerini veya gizlenmemiş `--debug` çıktısını herkese açık sorun kaydına koymayın. Saat ve önceden imzalamaya özel retler için ilgili imza-zaman kılavuzuna bakın.
 
 ## İlgili kılavuzlar
 

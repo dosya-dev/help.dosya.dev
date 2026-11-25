@@ -1,0 +1,135 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "Synology、QNAP、ASUSTORのNASをバックアップする",
+    "summary": "S3認証情報でNASのバックアップアプリをdosyaに接続し、Synology、QNAP、ASUSTORに適した設定を選んで復元をテストします。",
+    "verification": "2026-11-08に⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧、⟦KEEPTOKENI⟧、⟦KEEPTOKENJ⟧、⟦KEEPTOKENK⟧、⟦KEEPTOKENL⟧、⟦KEEPTOKENM⟧、⟦KEEPTOKENN⟧、⟦KEEPTOKENO⟧、⟦KEEPTOKENP⟧をローカルで確認しました。ベンダーの項目名とバックアップ手順はリポジトリの各ガイドに従っています。NAS実機、バックアップ、復元、エンドツーエンドのテストは行っていません。",
+    "keyword0": "NAS バックアップ",
+    "keyword1": "Synology Hyper Backup 設定",
+    "keyword2": "QNAP HBS 3 設定",
+    "keyword3": "ASUSTOR Cloud Backup Center 設定",
+    "keyword4": "S3 バックアップ",
+    "keyword5": "NAS 復元",
+    "body0": "NASのバックアップアプリはスケジュールに従ってファイルをdosyaに送信できます。SynologyではHyper Backup、QNAPではHybrid Backup Sync 3、ASUSTORではCloud Backup Centerを使用します。バックアップジョブと復元は各アプリで管理します。",
+    "body2": "## 手順：バックアップ先と認証情報を準備する",
+    "body4": "NASのバックアップアプリをインストールまたは更新してください。時計が正しくないとS3認証が失敗する場合があるため、NASの時計を時刻サーバーと同期します。ファイル、保持するバックアップバージョン、削除済みバックアップデータを収容できる容量のdosyaワークスペースを選びます。",
+    "body6": "1. dosyaでバックアップ先のワークスペースを選択し、**連携 → S3**を開きます。表示名ではなくワークスペースIDである**Bucket**をコピーします。\n2. ⟦KEEPTOKENAF⟧を開きます。このNAS用のキー名を付け、⟦KEEPTOKENAG⟧を選択します。これによりバックアップアプリはアップロード、検証、復元、古いバックアップデータの削除を行えます。\n3. ⟦KEEPTOKENAH⟧を開き、⟦KEEPTOKENAI⟧で⟦KEEPTOKENAJ⟧と⟦KEEPTOKENAK⟧を選びます。⟦KEEPTOKENAL⟧をバックアップ先に設定します。有効期限や利用時間の制限がバックアップのスケジュールに合うことを確認します。\n4. ⟦KEEPTOKENAM⟧を選択します。新しいキーの行を展開し、⟦KEEPTOKENAO⟧の横にある⟦KEEPTOKENAN⟧を選択します。\n5. ⟦KEEPTOKENAP⟧と⟦KEEPTOKENAQ⟧を保存します。シークレットは生成時に一度だけ表示されます。これらがNASのS3フォーム用の認証情報です。⟦KEEPTOKENQ⟧ APIキーは別の認証情報です。",
+    "body8": "既存のワークスペースをバケットとして使用してください。バックアップアプリでバケットを作成してもdosyaワークスペースは作成できません。ワークスペースのロールにも、ジョブに必要なS3アクセスとファイル操作が許可されている必要があります。",
+    "body10": "## Synology：Hyper Backup",
+    "body12": "DSM 7の**Package Center**からHyper Backupをインストールします。Hyper Backupで**+ → Data backup task**を選び、**S3 Storage**、**Next → Create backup task**の順に選択します。",
+    "body14": "| 項目 | 値 |\n| --- | --- |\n| S3 Server | **Custom Server URL** |\n| Server address | ⟦KEEPTOKENR⟧ |\n| Signature version | **v4** |\n| Request style | **Path Style** |\n| Access key / Secret key | 生成したS3認証情報 |\n| Bucket name | 一覧からワークスペースIDを選択 |\n| Directory | ⟦KEEPTOKENS⟧など専用のフォルダー |",
+    "body16": "1. バックアップする共有フォルダーと対応するアプリ設定を選択します。\n2. ⟦KEEPTOKENAR⟧でスケジュールと整合性チェックを設定します。**Enable client-side encryption**を有効にする場合は、パスワードとダウンロードしたキーファイルをNAS以外の場所に保存します。暗号化と圧縮はタスク作成後に変更できないため、先に決めてください。\n3. **Rotation Settings**でバックアップのローテーションを有効にし、**Smart Recycle**などの保持ポリシーを選びます。ストレージに収まるバージョン数を設定します。\n4. すぐにバックアップするか尋ねられたら⟦KEEPTOKENAS⟧を選びます。タスク設定を開き、**Multipart Upload Part Size**を**64 MB**に変更してから**Back up now**を選択します。既定の512 MBのパートはこの接続には大きすぎます。",
+    "body18": "最初のバックアップ後、タスクの虫眼鏡から**Backup Explorer**を開きます。バージョンを選び、**Copy to**または⟦KEEPTOKENAT⟧で数ファイルを復元します。フォルダー全体の場合は**Restore → Data**を使い、最初のテストでは別のバックアップ先を選んでください。",
+    "body20": "NASを交換した場合は**Restore → Data → Restore from existing repositories**を使い、同じS3情報を入力してバックアップフォルダーを選択します。暗号化を有効にした場合はパスワードまたはキーファイルが必要です。",
+    "body22": "## QNAP：Hybrid Backup Sync 3",
+    "body24": "**App Center**からHBS 3をインストールし、**Storage Spaces → Create → Amazon S3 & S3 Compatible**を開きます。",
+    "body26": "| 項目 | 値 |\n| --- | --- |\n| Name | ⟦KEEPTOKENT⟧ |\n| Service provider | **S3 Compatible** |\n| Server address | ⟦KEEPTOKENU⟧ |\n| Signature version | **v4** |\n| Region | ⟦KEEPTOKENV⟧ |\n| Access key / Secret key | 生成したS3認証情報 |\n| Use SSL connection | オン |\n| Validate SSL certificate | オン |\n| Use a proxy server | ネットワークで必要な場合を除きオフ |",
+    "body28": "1. ⟦KEEPTOKENAU⟧を選び、**Backup & Restore → Create → New backup job**を開きます。\n2. 元フォルダー、**dosya**ストレージスペース、バケットとしてワークスペースID、⟦KEEPTOKENW⟧などの専用フォルダーを選びます。\n3. **Scheduler**と**Version Management**を設定します。バージョン管理を有効にし、保持するバージョン数を選びます。\n4. **Methods**で**Use QuDedup**と**Use data compression**を有効にします。必要に応じて**Policies**で**Use client-side encryption**を有効にし、パスワードをNAS以外に保存します。後から変更できません。\n5. **Back up now**を選択します。完了後、**Backup & Restore**でジョブを選び、⟦KEEPTOKENAV⟧を選択します。別のフォルダーに復元するには**Selected location**を使用します。",
+    "body30": "NAS交換後にこのクラウドバックアップを再接続する場合はQuDedupを有効のままにしてください。新しいNASで同じストレージスペースを追加し、**Create → Restore job**で復元するか、**Create → Relink backup job**で既存バックアップを継続できます。HBS 3にはSFTPのバックアップ先はありません。",
+    "body32": "## ASUSTOR：Cloud Backup Center",
+    "body34": "**App Central**からCloud Backup Centerをインストールまたは更新します。カスタムS3サーバーにはADM 4でバージョン1.0.3以降、ADM 5で1.0.4以降を使用します。**Start**または**+**を開き、**Amazon S3**を選んで⟦KEEPTOKENAW⟧を選択します。",
+    "body36": "| 項目 | 値 |\n| --- | --- |\n| Server | **Optional Server** |\n| Server address | ⟦KEEPTOKENX⟧ |\n| Signature | **Version 4** |\n| Access key / Secret key | 生成したS3認証情報 |\n| Transfer mode | ⟦KEEPTOKENAX⟧ |\n| Enable SSL/TLS | オン |",
+    "body38": "1. NASの元フォルダーと、バケット一覧のワークスペースIDを選びます。専用のバックアップ先フォルダーを選択します。\n2. **1-on-1 Folder Synchronization**を選ぶと、以後の実行では変更が送信され、削除も反映されます。そのため元ファイルを削除するとdosyaのコピーも削除される場合があります。\n3. **Scheduled backup**を選んで時刻を設定します。詳細設定で**Enable multipart uploads**を有効にし、**Maximum simultaneous transfer**を4以下に設定して、ジョブに名前を付けて⟦KEEPTOKENAY⟧を選択します。\n4. **Back up now**を実行します。復元をテストするには、同じ接続と**Transfer mode → Download**で別のジョブを作成します。バックアップフォルダーを空のNASフォルダーにダウンロードします。",
+    "body40": "代わりに**SFTP**を使用する場合、**Host**に⟦KEEPTOKENY⟧、**Port**に⟦KEEPTOKENZ⟧、**Username**にアカウントのメールアドレス、⟦KEEPTOKENAZ⟧にSFTPが許可された⟦KEEPTOKENAA⟧ APIキーを設定します。ワークスペースを名前で選び、その後バックアップフォルダーを選択します。S3認証情報はSFTPのパスワードではありません。",
+    "body42": "Cloud Backup Centerの文書化された手順では、クライアント側の暗号化やバックアップバージョンの保持は確立されません。暗号化されたバージョン管理付きバックアップが必要な場合は[Duplicati](⟦KEEPTOKENAB⟧)を検討してください。",
+    "body44": "## 結果の確認と失敗への対処",
+    "body46": "NASアプリでジョブの完了を確認し、数ファイルを別のフォルダーに復元して開いてください。dosyaにバックアップファイルが見えるだけでは、アプリで復元できることの証明にはなりません。リポジトリのファイルをdosyaで名前変更や削除するのではなく、バックアップアプリで管理してください。",
+    "body48": "認証エラーでは時計、コピーしたS3のキーの組、署名バージョン、プロトコルの制限、ワークスペースへのアクセスを確認してください。Synologyで大きなアップロードが失敗する場合は64 MBのパート容量を確認します。dosyaゲートウェイはS3 Object Lockと不変ストレージのオプションに対応していないため、オフにしてください。",
+    "body50": "削除されたバックアップデータはゴミ箱にある間もストレージに計上されます。自動削除はワークスペースオーナーのプランにより、無料プランでは7日、有料プランでは30日です。保持期間を選ぶ際にその分の余裕を確保してください。",
+    "body52": "## 期待される結果",
+    "body54": "NASアプリでジョブが完了し、別のフォルダーへの復元で開けるファイルが得られます。今後の復元のために接続情報と暗号化の復旧情報を保管してください。",
+    "body56": "## 関連ガイド",
+    "body58": "- [S3互換クライアントを接続する](⟦KEEPTOKENAC⟧)\n- [APIキーを管理する](⟦KEEPTOKENAD⟧)\n- [ゴミ箱の保持期間を理解する](⟦KEEPTOKENAE⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "keyword1": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "keyword3": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body0": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body2": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body4": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body6": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body10": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body12": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body14": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body16": {
+      "nbsp": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。",
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body18": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body20": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body22": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body24": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body26": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body28": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body30": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body32": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body34": {
+      "decimal": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。",
+      "punct": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。",
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body36": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body38": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body40": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body42": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body46": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body48": {
+      "nbsp": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。",
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body50": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    },
+    "body54": {
+      "term": "候補は別の文脈向けか外部クライアントの固定表示のため、接続手順に合う表現を使用しています。"
+    }
+  }
+}

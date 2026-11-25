@@ -1,0 +1,109 @@
+{
+  "target": "ja",
+  "results": {
+    "batch-delete-files.verification": "2026-11-10にapps/web/src/pages/files.tsx（runBulkDelete）、apps/web/src/lib/folder-trash.ts、apps/web/src/lib/folder-purge.ts、apps/api/src/pages/api/files/batch-delete.ts、apps/api/src/pages/api/folders/[id].ts、apps/api/src/lib/backup-lock.ts、apps/api/src/lib/folder-trash.ts、apps/api/src/pages/api/internal/files/purge-trash.tsとその単体テスト、およびapps/desktop/src/renderer/pages/FileBrowserPage.tsxをローカルで確認しました。毎日のゴミ箱の自動削除はワークスペースのオーナーに適用されるプランに従い、Freeでは7日、その他のプランでは30日間保持します。この文書の更新時に本番環境の動作はテストしていません。",
+    "batch-delete-files.01": "- 選択したファイルがロックされている場合、または削除されていないファイルがロックされた上位フォルダー内にある場合、そのファイルを含む最大20件のまとまり全体が拒否され、同じまとまりの他のファイルも削除されずに残ります。非表示の行は処理対象から除外されます。",
+    "batch-delete-files.02": "- 有効なWordPressバックアップのロックについては、別途事前確認が行われます。ファイルのまとまりまたはフォルダーが保護された階層に関わる場合、HTTP 423と`error: backup_locked`が返され、全体が拒否されます。デスクトップアプリは選択したファイルとフォルダーを1つのリクエストで送信するため、保護された項目が1件でもあると、どちらの処理も書き込む前に混在リクエスト全体が拒否されます。この確認を通過した後は、混在リクエスト内で所有権、フォルダー自身または上位のロック、配下への権限の確認に失敗したフォルダーはスキップされ、処理可能なフォルダーは続行されます。",
+    "batch-delete-files.03": "- APIは各リクエストにつきファイルIDを最大500件受け付けます。Web版では、選択したファイルをファイルID 20件ずつのまとまりに分けて順番に送信し、その後、選択したフォルダーを個別に、毎回の処理量を制限しながら複数回に分けて移動します。そのため、選択した項目が多くても進行状況は更新され続けます。",
+    "batch-delete-files.04": "4. **削除**を押してください。ゴミ箱への移動は開始後にキャンセルできません。すべてのファイルのまとまりとフォルダーの処理が完了するまで待ってください。",
+    "batch-delete-files.05": "5. すべて成功した場合は**削除しました。**を、一部が完了しなかった場合は**一部の項目を削除できませんでした。**と削除数および失敗数を確認してください。このメッセージに表示されるのは件数のみで、個々の項目が失敗した理由は示されません。",
+    "batch-delete-files.06": "- **一部が失敗し、ファイルが残っています。** 表示中のファイル1件に`view_only`または`full_lock`がある場合、またはファイルがロックされたフォルダー内にある場合、最大20件のまとまりに含まれるすべてのファイルが拒否されます。ロックされたファイルを選択から外すか、オーナーにロックの変更または上位フォルダーのロック解除を依頼してから、残りの行を再選択してください。APIクライアントには「This file is locked and cannot be deleted」または「This file is inside a locked folder. Unlock the folder to delete it.」という理由が直接返されます。",
+    "batch-delete-files.07": "- **応答がHTTP 423と`error: backup_locked`です。** リクエストされたファイルまたはフォルダーの少なくとも1件が、有効な保護対象のWordPressバックアップの階層に関わっています。そのまとまりまたはリクエストでは何も削除されていません。返された`locked_until`の時刻まで待ってから、対象を再選択してください。",
+    "batch-delete-files.08": "- **フォルダーが残っています。** ロールに必要な配下の項目への権限がない場合、階層がロックされている場合、またはフォルダーが非表示の場合、Web版はそのフォルダーを失敗として数えます。具体的な拒否理由を確認するには、そのフォルダーを個別に削除してください。デスクトップアプリのように`folder_ids`でフォルダーを指定するリクエストは可能な項目から処理され、そのような最上位項目をスキップして他のフォルダーの処理を続けます。",
+    "batch-delete-files.09": "- **大きなフォルダーの一部が残っています。** 失敗時のメッセージに、すでに削除されたファイルの数が表示されます。それらのファイルは**削除済み**にあります。残りの処理を続けるには、もう一度そのフォルダーを削除してください。",
+    "batch-delete-files.10": "- **成功数が削除済みの項目より多く見えます。** Web版はファイルのリクエストが成功するとそのまとまりの件数をすべて成功数として数えますが、エンドポイントは非表示、存在しない、削除済み、または権限のない行を省くことがあります。ゴミ箱内の実際の最上位項目を確認し、表示されている残りの項目だけを再試行してください。",
+    "comments-and-replies.verification": "2026-10-12に現在の英語版ファイル会話ページ、ウェブとAPIのコード、コメントに関する対象テストを確認し、2026-11-10に送信キー、返信の操作、コメントの権限をapps/web/src/pages/comments.tsx、apps/web/src/components/comments/comments-panel.tsx、apps/web/src/components/comments/mention-composer.tsx、apps/api/src/pages/api/comments/[id].tsと照合して再確認しました。スクリーンショットには、現行APIの制御されたテストデータと架空の人物およびコメントを使った、隔離されたローカルのオーナーワークスペースを使用しています。時系列のやり取り、返信、5,000文字の検証、投稿者のみの編集、APIによる投稿者・管理者・オーナーの削除、編集済みラベル、閲覧と投稿における対象の表示とフォルダーロックの条件、プレーンテキスト表示を確認しました。本番環境の通知と複数ユーザーのタイミングは検証していません。",
+    "comments-and-replies.01": "2. 送信ボタンを選択するか、**Enter**を押します。改行するには**Shift+Enter**を押します。日本語入力などで文字を変換している間やメンション一覧が開いている間は、**Enter**を押しても送信されず、その選択が確定されます。",
+    "comments-and-replies.02": "3. 特定のコメントに返信するには、そのメッセージにポインターを合わせて**返信**を選択します。ファイルのプレビューのコメントパネルでは、**返信**は最上位コメントにのみ表示されます。",
+    "comments-and-replies.03": "4. 入力欄の上の**投稿者名への返信**バーを確認します。コメントページでは、選択したコメントの投稿者とプレビューが表示されます。プレビューパネルには投稿者の名前のみが表示されます。",
+    "comments-and-replies.04": "5. 返信を書いて送信します。通常の最上位コメントに戻るには、返信バーを閉じるか、プレビューパネルの**キャンセル**を選択します。",
+    "comments-and-replies.05": "4. コメントページとプレビューパネルでは、**編集**と**削除**は自分のコメントにのみ表示されます。ワークスペースのオーナーと管理者は、`DELETE /api/comments/{id}`のAPIリクエストを直接送信して他の人のコメントを削除することもできますが、どちらの画面にもそのための操作はありません。他のメンバーは他の人のコメントを編集も削除もできません。",
+    "comments-and-replies.06": "  <figcaption>コメントページでは、表示されているすべてのコメントに返信できます。編集と削除は自分のメッセージにのみ表示されます。<a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">スクリーンショットを原寸で開く</a>。</figcaption>",
+    "comments-and-replies.07": "コメントの閲覧と投稿には対象のファイルまたはフォルダーへのワークスペースのアクセス権が適用されます。メンバーは引き続きワークスペースに所属し、ファイルにアクセスでき、フォルダーのアクセス範囲内にあり、項目の非表示と親フォルダーのロックに関する条件を満たす必要があります。",
+    "comments-and-replies.08": "すでに投稿したコメントの変更には別のルールが適用されます。そのコメントの投稿者であり、現在もワークスペースのメンバーである必要があります。後からアクセス範囲を制限されたり、ロックによりアクセスできなくなったりしたメンバーでも、自分の文章の修正や削除はできますが、新しいメンションを追加すると、すべてのアクセス確認が改めて行われます。オーナーまたは管理者が他の人のコメントを削除する場合に必要なのは、そのワークスペースのロールだけです。",
+    "comments-and-replies.09": "新しいメッセージが選択したファイルのやり取りに表示されます。返信には返信先のコメントが示され、編集済みのメッセージには**編集済み**ラベルが付きます。**編集**と**削除**は自分のメッセージにのみ表示されます。権限のある他のメンバーも更新後に同じコメントのやり取りを見ることができます。",
+    "comments-and-replies.10": "**編集または削除が表示されない。** どちらの操作も自分のコメントにのみ表示されます。他の人のメッセージを削除するには、オーナーまたは管理者の権限と、APIリクエストの直接送信が必要です。",
+    "desktop-one-off-upload.summary": "デスクトップのアップロード画面でワークスペースのフォルダーを選び、ファイルやフォルダーをドロップするか参照して追加し、完了を確認します。ローカルフォルダーとの継続的な連携は作成されません。",
+    "desktop-one-off-upload.verification": "2026-10-12に、分離したローカルAPI/D1/R2環境で、現行のmacOS版ネイティブデスクトップアプリのアップロード画面を検証しました。31バイトのテキストサンプルを選択したワークスペースのルートにアップロードし、キューが完了状態になったことを確認しました。送信先の選択、再試行、一時停止、キャンセル、マルチパートしきい値、ワークスペース切り替え時のキャンセルはコードを確認しました。フォルダーのアップロードは2026-11-10にapps/desktop/src/renderer/pages/UploadPage.tsxとapps/desktop/src/renderer/lib/dropped-entries.tsでコードを確認しました。Windows/Linuxと本番環境では実行していません。スクリーンショットは2026-10-12に撮影したもので、現在のドロップ領域のラベルや「ファイルを選択」「フォルダーを選択」ボタンは反映されていません。",
+    "desktop-one-off-upload.01": "ローカルフォルダーをペアにせず、ファイルやフォルダーを一度だけ送信するには、デスクトップのサイドバーで**アップロード**を開いてください。追加する前に送信先のフォルダーを選び、キューの各行が**完了**になるまで待ってから、ファイル画面でクラウド上のコピーを確認してください。",
+    "desktop-one-off-upload.02": "一回限りのアップロードでは、選択したファイルやフォルダーを指定したワークスペースのフォルダーに送信します。その後ローカルの元ファイルを編集しても、変更は監視されず、自動的にアップロードされません。",
+    "desktop-one-off-upload.03": "  <figcaption>まず<strong>アップロードのオプション</strong>で送信先のフォルダーを選択します。この例では<strong>ルート（最上位）</strong>を使用します。ドラッグアンドドロップのほか、ファイルやフォルダーの選択画面も使えます。現在のバージョンのアプリでは、ドロップ領域に<strong>ファイルを選択</strong>ボタンと<strong>フォルダーを選択</strong>ボタンが表示されます。<a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">スクリーンショットを原寸で開く</a>。</figcaption>",
+    "desktop-one-off-upload.04": "1. ファイルマネージャーから**アップロードするファイルまたはフォルダーをここにドロップ**にファイルやフォルダーをドラッグするか、**ファイルを選択**または**フォルダーを選択**でコンピューター内を参照してください。",
+    "desktop-one-off-upload.05": "フォルダーを追加すると、アプリはまず選択した送信先にそのフォルダーとサブフォルダーを作成し（同じ名前のフォルダーがすでにある場合はそれを再利用します）、各ファイルを対応するフォルダーに向けてキューに追加します。一度に追加できるファイルは最大2,000件で、追加されなかったファイルの数はアプリに表示されます。",
+    "desktop-one-off-upload.06": "送信先はファイルがキューに入るときに確定します。その後フォルダーの選択を変更しても、すでにキューにある項目の送信先は変わりません。次のファイルを追加する前に新しい送信先を選択してください。",
+    "desktop-one-off-upload.07": "対象のすべての行が**完了**になり、ファイルは選択したワークスペースのフォルダーに、追加したフォルダーがある場合はその中に表示されます。同期ペアは作成されず、その後ローカルの元ファイルを変更しても、アップロードしたクラウド上のコピーは自動更新されません。",
+    "desktop-one-off-upload.08": "- この画面はファイルとそのフォルダー構造を一度だけコピーします。継続的な連携は作成せず、その後のフォルダー階層の変更も反映されません。",
+    "desktop-one-off-upload.09": "**項目をアップロードできなかった。** エラーを読み、接続、ストレージ、権限を確認してから**再試行**を使用してください。繰り返し失敗する場合は、ワークスペースのルートで問題のない小さなファイルを試してください。",
+    "desktop-one-off-upload.10": "**一部のフォルダーを作成できなかった。** 入れるフォルダーがないファイルはスキップされ、その数がアプリに表示されます。権限とフォルダー名を確認してから、そのフォルダーをもう一度追加してください。"
+  },
+  "terms": [],
+  "notes": {
+    "batch-delete-files.verification": {
+      "term": "folder: appears only inside code file paths here; backup: appears only inside code file paths here; update: documentation/automatic update of a file, 更新 is the natural word; アップデート is the app-update term; lock: appears only inside code file paths here; renderer: appears only inside code file paths here"
+    },
+    "batch-delete-files.01": {
+      "term": "locked: verb or participle ロックされた as the existing guide writes it; ロック中 is the status label; group: まとまり is deliberate: グループ is a separate file-organising feature in this help center"
+    },
+    "batch-delete-files.02": {
+      "term": "ownership: 所有権 of an item as the existing guide writes it; オーナー権限 is workspace ownership transfer; locked: verb or participle ロックされた as the existing guide writes it; ロック中 is the status label; group: まとまり is deliberate: グループ is a separate file-organising feature in this help center; guard: 事前確認 as the existing guide writes this preflight check"
+    },
+    "batch-delete-files.04": {
+      "term": "group: まとまり is deliberate: グループ is a separate file-organising feature in this help center"
+    },
+    "batch-delete-files.06": {
+      "term": "delete: the only delete wording is the English API sentences kept verbatim; locked: verb or participle ロックされた as the existing guide writes it; ロック中 is the status label; group: まとまり is deliberate: グループ is a separate file-organising feature in this help center"
+    },
+    "batch-delete-files.07": {
+      "term": "locked: verb or participle ロックされた as the existing guide writes it; ロック中 is the status label; group: まとまり is deliberate: グループ is a separate file-organising feature in this help center"
+    },
+    "batch-delete-files.08": {
+      "term": "locked: verb or participle ロックされた as the existing guide writes it; ロック中 is the status label; root: 最上位項目 is the guide's established term for a selected root"
+    },
+    "batch-delete-files.09": {
+      "term": "part: plain English 'part of', not the multipart term"
+    },
+    "batch-delete-files.10": {
+      "term": "file request: a request about files, not the File request feature; group: まとまり is deliberate: グループ is a separate file-organising feature in this help center; size: item count, not storage capacity"
+    },
+    "comments-and-replies.verification": {
+      "term": "source: source code, written コード as in this note's earlier sentence"
+    },
+    "comments-and-replies.01": {
+      "term": "open: open a page or panel; 開封 is the email-open term"
+    },
+    "comments-and-replies.04": {
+      "term": "close: 閉じる control, as the existing guide writes it"
+    },
+    "comments-and-replies.06": {
+      "term": "file: only in the image file name inside the URL; open: open a page or panel; 開封 is the email-open term; size: item count, not storage capacity"
+    },
+    "comments-and-replies.08": {
+      "term": "locked: verb or participle ロックされた as the existing guide writes it; ロック中 is the status label; full access: 'full access checks' means all checks, not the Full access permission"
+    },
+    "comments-and-replies.09": {
+      "term": "conversation: やり取り is the glossary term for comment thread and the guide's word"
+    },
+    "desktop-one-off-upload.verification": {
+      "term": "source: source code, written コード as in this note's earlier sentence; queue: upload queue キュー as the existing guide writes it; 再生キュー is media playback; destination: upload destination; インポート先 is scoped to remote import; renderer: appears only inside code file paths here",
+      "drift": "Destination selection is rendered as folder selection, which reads as choosing a folder to upload and blurs what was source reviewed."
+    },
+    "desktop-one-off-upload.01": {
+      "term": "reach: verb 'reach Complete', not the access-scope term; open: open a page or panel; 開封 is the email-open term; queue: upload queue キュー as the existing guide writes it; 再生キュー is media playback; destination: upload destination; インポート先 is scoped to remote import"
+    },
+    "desktop-one-off-upload.03": {
+      "term": "open: open a page or panel; 開封 is the email-open term; destination: upload destination; インポート先 is scoped to remote import; size: item count, not storage capacity"
+    },
+    "desktop-one-off-upload.05": {
+      "term": "destination: upload destination; インポート先 is scoped to remote import"
+    },
+    "desktop-one-off-upload.06": {
+      "term": "queue: upload queue キュー as the existing guide writes it; 再生キュー is media playback; queued: already-queued items キューにある項目, not the 待機中 status label; destination: upload destination; インポート先 is scoped to remote import"
+    },
+    "desktop-one-off-upload.07": {
+      "term": "update: documentation/automatic update of a file, 更新 is the natural word; アップデート is the app-update term"
+    },
+    "batch-delete-files.03": {
+      "drift": "The English order (files first, then folders) is weakened to two loosely joined clauses, so the sequence is no longer stated."
+    }
+  }
+}

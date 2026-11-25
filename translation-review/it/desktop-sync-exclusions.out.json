@@ -1,0 +1,91 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Escludere file e cartelle dalla sincronizzazione desktop",
+    "summary": "Controlla le esclusioni predefinite visibili, aggiungi nomi esatti o schemi con caratteri jolly supportati prima della creazione e verifica che un elemento corrispondente sia escluso.",
+    "verification": "Esaminati procedura guidata desktop, logica condivisa di esclusione per scansione e monitoraggio, convalida IPC ed elenco degli schemi predefiniti il 2026-10-12. Lo screenshot attuale del passaggio avanzato proviene dall’app macOS locale. Nomi esatti, caratteri jolly di suffisso e prefisso e percorsi assoluti ancorati alla radice sono stati verificati nel codice e nei test unitari; non è stato eseguito in produzione un nuovo trasferimento completo con esclusioni. Aspetto e testo ripetuto verificati rispetto alle istruzioni esistenti e al soggetto dello screenshot; migrazione: {keep00000}. Nessuna modifica al comportamento o alle immagini del prodotto.",
+    "keyword0": "esclusioni sincronizzazione desktop",
+    "keyword1": "schema di esclusione",
+    "keyword2": "escludi cartella",
+    "keyword3": "escludere node_modules",
+    "keyword4": "carattere jolly",
+    "keyword5": "file di cache",
+    "alt9": "Passaggio Advanced della procedura desktop con schemi di file e cartelle esclusi, campo per lo schema, Reset to defaults e Start syncing.",
+    "body0": "Configura le esclusioni nel passaggio {keep00040} quando aggiungi una cartella di sincronizzazione. L’elenco viene salvato con la coppia e vale per la scansione iniziale e il successivo monitoraggio dei file. Un elemento corrispondente viene saltato: la coppia non lo carica, scarica o elimina.",
+    "body2": "## Prima di iniziare",
+    "body4": "- Decidi se è sicuro omettere l’elemento su entrambi i lati della coppia. Le esclusioni valgono per la coppia, indipendentemente dalla direzione in cui una modalità supportata lo trasferirebbe.\n- Usa prima una cartella destinata solo alla prova. Inserisci un file corrispondente e uno simile ma non corrispondente, per verificare i limiti della regola.\n- Controlla i valori predefiniti visibili. La procedura parte attualmente da nomi comuni di sviluppo, sistema e file temporanei, ma ogni valore visibile può essere rimosso.\n- Se una copia esiste già in dosya, conservala o gestiscila separatamente. Aggiungere un’esclusione non rimuove un file cloud esistente.",
+    "body6": "## Aggiungere esclusioni durante la creazione di una coppia",
+    "body8": "1. Apri {keep00041} e scegli {keep00042}.\n2. Scegli la cartella cloud e quella locale, poi {keep00043}.\n3. Scegli modalità di sincronizzazione e comportamento dei conflitti, poi continua fino a {keep00044}.\n4. Controlla ogni voce in {keep00045}.\n5. Inserisci uno schema supportato nel campo e scegli {keep00046}. Ripeti per aggiungerne altri.\n6. Usa il controllo di rimozione accanto ai valori predefiniti che vuoi includere intenzionalmente. {keep00047} ripristina l’elenco iniziale.\n7. Scegli {keep00048}, poi controlla {keep00049} ed entrambe le cartelle usando i tuoi file di prova: quello corrispondente e quello simile.",
+    "body10": "{keep00028}\n  {keep00029}\n    {keep00030}\n  {keep00031}\n  {keep00032}L’elenco delle esclusioni è visibile prima dell’avvio della coppia. Aggiungi uno schema alla volta o rimuovi una voce solo se vuoi includere i file corrispondenti. {keep00033}Apri lo screenshot a dimensione intera{keep00034}.{keep00035}\n{keep00036}",
+    "body12": "## Forme di schema supportate",
+    "body14": "| Schema | Corrispondenza |\n| --- | --- |\n| {keep00001} | File o cartella con questo nome esatto a ogni profondità; la cartella esclusa comprende il sottoalbero |\n| {keep00002} | Nome esatto di file o cartella con punto iniziale a ogni profondità |\n| {keep00003} | Nomi che terminano con {keep00004} |\n| {keep00005} | Nomi che iniziano con {keep00006} |\n| {keep00007} | Solo questo percorso assoluto esatto, non una cartella di progetto chiamata {keep00008} |",
+    "body16": "Gli schemi sono semplici regole sui nomi, non un linguaggio completo di espressioni regolari. Un carattere jolly centrale come {keep00009} viene passato al monitoraggio dei file, ma la scansione iniziale supporta solo nomi esatti, {keep00010}, {keep00011} e percorsi assoluti esatti. Usa le forme documentate perché scansione iniziale e monitoraggio successivo si comportino in modo coerente.",
+    "body18": "## Verificare uno schema",
+    "body20": "Per {keep00012}, crea {keep00013} e {keep00014} nella cartella di prova locale. Dopo il primo ciclo, il file {keep00015} dovrebbe essere assente dalla destinazione cloud mentre quello simile compare. Controlla {keep00050} per il motivo dell’esclusione, se l’app ne registra uno.",
+    "body22": "Per una regola sul nome di cartella come {keep00016}, inserisci un file innocuo in {keep00017} e un altro in {keep00018}. La directory esatta {keep00019} viene saltata insieme al suo sottoalbero; {keep00020} dovrebbe restare idonea alla sincronizzazione.",
+    "body24": "## Limiti e file esistenti",
+    "body26": "Un’esclusione controlla cosa questa coppia considera per il trasferimento. Non elimina una copia già presente nel cloud e non la nasconde retroattivamente da File. Gestisci separatamente l’elemento cloud esistente dopo aver verificato che non ti serva più.",
+    "body28": "Nella Panoramica attuale non puoi modificare l’elenco delle esclusioni salvato. Per cambiarlo, metti in pausa la coppia, annota modalità e destinazioni, rimuovi la coppia e ricreala con l’elenco desiderato. La rimozione lascia intatti i file locali e cloud esistenti, ma la nuova coppia esegue un nuovo confronto.",
+    "body30": "## Elementi tecnici sempre esclusi",
+    "body32": "Il motore salta sempre i propri marcatori temporanei di sincronizzazione, i file di blocco temporanei di Office o degli editor, i backup degli editor che terminano con {keep00021}, i file associati AppleDouble di macOS e le radici reali dei file system virtuali {keep00022}, {keep00023}, {keep00024} e {keep00025}. Queste protezioni tecniche non appaiono come preferenze rimovibili.",
+    "body34": "## Risultato previsto",
+    "body36": "L’elemento di prova corrispondente resta fuori dai trasferimenti della coppia, mentre quello simile viene trasferito normalmente. La coppia completa il ciclo senza segnalare l’elemento escluso come file non riuscito.",
+    "body38": "## Risoluzione dei problemi",
+    "body40": "**Uno schema ha escluso troppi elementi.** Confrontalo con le forme supportate e prova un nome esatto simile. Dopo aver conservato copie importanti, rimuovi e ricrea la coppia con uno schema più specifico.",
+    "body42": "**Un file corrispondente esiste già nel cloud.** L’esclusione non lo ha eliminato. È stato caricato prima della regola, è arrivato tramite un altro percorso di caricamento o appartiene a un’altra coppia. Controlla Attività e gestisci la copia separatamente.",
+    "body44": "**Un file non è stato saltato.** Verifica che lo schema fosse presente prima di scegliere {keep00051} e che il file sia nella cartella locale della coppia. Controlla maiuscole e minuscole e usa una forma documentata.",
+    "body46": "**Ho rimosso un valore predefinito ma l’elemento è ancora saltato.** Alcuni elementi temporanei e di sistema virtuale vengono sempre saltati per sicurezza. Per altri nomi, assicurati che non corrispondano anche a un altro schema nell’elenco.",
+    "body48": "**Devo cambiare un elenco salvato.** Annota cartella cloud, percorso locale e modalità della coppia. Mettila in pausa e rimuovila, poi ricreala con le esclusioni corrette.",
+    "body50": "## Domande frequenti",
+    "body52": "### Un’esclusione elimina i file già presenti in dosya?",
+    "body54": "No. Tiene gli elementi corrispondenti fuori dai futuri trasferimenti della coppia. I file cloud esistenti rimangono finché non vengono gestiti separatamente.",
+    "body56": "### Posso escludere un percorso di sistema assoluto senza escludere cartelle di progetto con lo stesso nome?",
+    "body58": "Sì. Una barra iniziale ancora la corrispondenza al percorso assoluto esatto. {keep00026} non corrisponde alla cartella {keep00027} di un progetto.",
+    "body60": "### Le esclusioni sono una politica di backup?",
+    "body62": "No. Definiscono l’insieme dei trasferimenti della coppia. Conserva una copia di sicurezza separata per i file importanti, inclusi quelli esclusi intenzionalmente.",
+    "body64": "## Guide correlate",
+    "body66": "- [Configurare la sincronizzazione desktop]({keep00037})\n- [Scegliere una modalità di sincronizzazione desktop]({keep00038})\n- [Diagnosticare con Problemi e Attività]({keep00039})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Completo traduce end-to-end; codice indica il sorgente, non l’origine di importazione."
+    },
+    "keyword3": {
+      "term": "node_modules è il nome tecnico della cartella."
+    },
+    "alt9": {
+      "term": "Desktop è il contesto della sincronizzazione; Start syncing è la dicitura inglese nello screenshot."
+    },
+    "body4": {
+      "term": "Trasferirebbe è il verbo di trasferimento; corrispondente indica una corrispondenza, non un risultato."
+    },
+    "body8": {
+      "term": "Corrispondente indica una corrispondenza e scegli è il comando di selezione."
+    },
+    "body20": {
+      "term": "Simile descrive una corrispondenza mancata, non un risultato."
+    },
+    "body32": {
+      "term": "Backup degli editor è il nome dei file di salvataggio automatico."
+    },
+    "body36": {
+      "term": "Corrispondente descrive un elemento, non un risultato."
+    },
+    "body40": {
+      "term": "Simile descrive il nome di prova, non un risultato."
+    },
+    "body46": {
+      "term": "Corrispondano descrive l’applicazione della regola, non un risultato."
+    },
+    "body58": {
+      "term": "Corrispondenza descrive l’applicazione della regola, non un risultato."
+    },
+    "body60": {
+      "term": "Backup è usato nel senso comune di copia di sicurezza."
+    },
+    "body62": {
+      "term": "Coppia nel contesto indica la coppia di sincronizzazione."
+    }
+  }
+}

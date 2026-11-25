@@ -1,0 +1,101 @@
+{
+  "title": {
+    "text": "Scollegare un’app IA",
+    "changed": false
+  },
+  "summary": {
+    "text": "Revoca un’autorizzazione IA, verifica che l’accesso venga rifiutato dopo un minuto, alla scadenza della cache dei token, e proteggi separatamente chiavi, sessioni o copie conservate.",
+    "changed": true,
+    "why": "Rende naturale la verifica mantenendo la durata di un minuto."
+  },
+  "verification": {
+    "text": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a apps/web/src/pages/profile/shared.tsx; apps/web/src/pages/profile/index.tsx; apps/web/src/pages/profile/ai-apps.tsx; apps/web/src/pages/profile/ai-apps.test.tsx; apps/api/src/pages/api/me/ai-connections/index.ts; apps/api/src/pages/api/me/ai-connections/[id].ts; apps/api/src/lib/oauth/connections.ts; apps/api/src/lib/oauth/connections.unit.test.ts; apps/api/src/lib/oauth/token-cache.ts; apps/api/src/lib/oauth/token-cache.unit.test.ts; e apps/api/src/lib/oauth/server.ts. Elenco, revoca e cache di un minuto dei token convalidati verificati nel codice e nei test del repository; nessuna autorizzazione revocata in produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "scollegare app IA",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "revocare accesso app",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "app collegate",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Schema della revoca IA: individua la riga del client e dello spazio di lavoro, scollega l’autorizzazione e verifica il collegamento precedente.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Schermata delle restrizioni delle chiavi API riutilizzabili, distinte da un’autorizzazione OAuth IA scollegata.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Scollegare l’app elimina una singola autorizzazione OAuth. Un token già convalidato da un’istanza server attiva può continuare a funzionare fino a 60 secondi; scaduta la cache, una nuova convalida fallisce. Scollegare l’app non chiude le sessioni del browser, non revoca le chiavi API, non modifica le altre righe IA e non elimina materiale già copiato fuori da dosya.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" alt=\"Schema della revoca IA: individua la riga del client e dello spazio di lavoro, scollega l’autorizzazione e verifica il collegamento precedente.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Verifica sia l’app sia lo spazio di lavoro prima di scegliere **Disconnect**, poi attendi la scadenza della cache dei token convalidati prima della verifica finale dell’accesso. <a class=\"workflow-map-full\" href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/disconnect-ai-app-workflow-map-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Prima di revocare l’accesso",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Chiedi al client di interrompere le attività in corso se una lettura incompleta potrebbe creare confusione. Un token già convalidato da questa istanza server può essere accettato per non più di 60 secondi dopo la revoca.\n- Annota la riga da rimuovere. L’elenco mostra il nome dell’app, il nome dello spazio di lavoro, il tempo trascorso dal collegamento e gli ambiti. Il collegamento più recente compare per primo.\n- Salva ciò che ti serve dal client stesso. dosya controlla l’autorizzazione, non la cronologia delle chat, la cache locale, le esportazioni o le copie conservate dall’app.\n- Per questa impostazione devi aver effettuato l’accesso con una sessione interattiva. Una chiave API o un token di app collegata non può elencare o amministrare le altre autorizzazioni.",
+    "changed": true,
+    "why": "Rende più scorrevoli le istruzioni e la descrizione dell’elenco."
+  },
+  "body8": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Apri il menu dell’account e scegli **Profilo**.\n2. Nel menu del profilo, scegli **App IA collegate**. Il percorso diretto è `/profile/ai-apps`.\n3. Trova la riga in cui il nome dell’app e lo spazio di lavoro corrispondono al collegamento da revocare. Se ci sono righe con nomi simili, controlla le etichette **Lettura dei file** e, se presente, **Piano e spazio di archiviazione**.\n4. Scegli **Scollega** su quella riga. In questa schermata non c’è una seconda conferma: il clic esegue la revoca.\n5. Attendi il messaggio **App scollegata**. Il messaggio indica il client e conferma che non può più leggere lo spazio di lavoro; la pagina ricarica poi l’elenco dei collegamenti.\n6. Attendi almeno 60 secondi, poi torna al client IA e riprova una lettura innocua. Il client dovrebbe richiedere una nuova autorizzazione o segnalare che l’accesso non è disponibile.\n7. Se il client usa anche una chiave API dosya, apri **Profilo → Chiavi API** e gestisci separatamente quella credenziale. Se temi un accesso non autorizzato, controlla anche **Sessioni** separatamente.",
+    "changed": true,
+    "why": "Corregge la costruzione della frase e chiarisce i riferimenti."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\"><img src=\"/screenshots/api-key-restrictions-2026-10-10.webp\" alt=\"Schermata delle restrizioni delle chiavi API riutilizzabili, distinte da un’autorizzazione OAuth IA scollegata.\" width=\"582\" height=\"867\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Scollegare OAuth non revoca le credenziali create in questa sezione delle chiavi API. Rimuovi una chiave separata solo se lo stesso client è stato configurato anche con essa. <a href=\"/screenshots/api-key-restrictions-2026-10-10.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body16": {
+    "text": "La riga scelta scompare dopo l’aggiornamento dell’elenco, mentre gli altri client e spazi di lavoro restano. Il server ha rimosso l’autorizzazione; quando la cache delle convalide accettate scade entro 60 secondi, i token emessi in precedenza non superano la convalida. dosya registra anche per quello spazio di lavoro un evento di controllo `mcp_grant_revoked` che segnala la riuscita della revoca.",
+    "changed": true,
+    "why": "Chiarisce a che cosa si riferisce la riuscita."
+  },
+  "body18": {
+    "text": "La revoca di questa autorizzazione non può essere annullata. Per ripristinare l’accesso, avvia una nuova richiesta di collegamento nel client IA ed esamina la nuova schermata di consenso. Puoi scegliere accessi facoltativi diversi nella nuova approvazione, ma non puoi recuperare né limitare i dati già ricevuti tramite il vecchio collegamento.",
+    "changed": true,
+    "why": "Rende più diretta e naturale la spiegazione."
+  },
+  "body20": {
+    "text": "## Se non riesci a scollegare l’app",
+    "changed": true,
+    "why": "Rende il titolo più naturale e diretto."
+  },
+  "body22": {
+    "text": "- **Impossibile scollegare. · Not found** indica che l’autorizzazione non era nell’elenco dell’utente attuale: potrebbe essere già stata rimossa oppure la pagina potrebbe non essere aggiornata. Ricarica la pagina prima di agire su un’altra riga.\n- **Could not disconnect right now. Try again in a moment.** viene restituito se il recupero dell’elenco o la revoca presso il fornitore non riesce. Considera la riga attiva finché un nuovo tentativo non riesce e la riga scompare.\n- **Impossibile caricare le app collegate.** indica che dosya non ha potuto ottenere l’elenco. In questo caso non mostra volutamente il messaggio di elenco vuoto. Riprova tra poco.\n- **Nessuna app IA collegata** compare solo quando il caricamento riesce e restituisce zero autorizzazioni; mostra anche l’indirizzo MCP per un futuro collegamento.\n- Se il vecchio client può ancora leggere subito dopo la notifica di conferma, attendi che siano trascorsi più di 60 secondi e prova una nuova lettura. Se l’accesso continua, la causa può essere un’altra riga di collegamento, una chiave API separata, contenuti dei file già nella cache o un altro account dosya.",
+    "changed": true,
+    "why": "Rende più naturale la spiegazione del primo messaggio."
+  },
+  "body24": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body26": {
+    "text": "- [Collegare un’app IA](/integrations/ai-app-connect)\n- [Controllare le sessioni](/account/sessions)\n",
+    "changed": false
+  }
+}

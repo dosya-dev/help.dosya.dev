@@ -2,8 +2,8 @@
 {
   "articleId": "hc-extension-destination-missing",
   "locale": "tr",
-  "revision": 1,
-  "title": "Eksik uzantı hedefini kurtarın",
+  "revision": 2,
+  "title": "Uzantının kayıt hedefi bulunamıyorsa sorunu giderin",
   "summary": "Kuyruktaki kayıtları kaybetmeden çalışma alanı erişimini, gizli klasör kurallarını ve bir saatlik önbelleği kontrol ederek uygun hedefi bulun.",
   "category": "extension",
   "articleSlug": "extension-destination-missing",

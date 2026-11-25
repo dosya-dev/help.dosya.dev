@@ -1,0 +1,53 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "APIのダウンロードをディスクにストリーミングする",
+    "summary": "dosyaの保護されたダウンロードリダイレクトをAPIキーを転送せずにたどり、ストレージのバイトをディスクにストリーミングして、保存したファイルをメタデータと照合します。",
+    "verification": "2026-10-15にapps/api/src/pages/api/files/[id]/index.ts、apps/api/src/pages/api/files/[id]/download.ts、apps/api/src/pages/api/files/[id]/download-url.ts、apps/api/src/pages/api/files/[id]/raw.ts、apps/api/src/lib/download-ttl.tsと照らし合わせてローカルで確認しました。本番環境からのダウンロードは行っていません。",
+    "keyword0": "APIストリーミング ダウンロード",
+    "keyword1": "REST API読み取りの手順",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージAPI",
+    "alt7": "ファイルのメタデータの記録、保護された302のURLの取得、dosyaの認証情報を使わないストリーミング、バイト数の検証を示す4つのパネル。",
+    "alt8": "APIダウンロードをディスクにストリーミングするためのAPIとSDKの入口があるdosyaの開発者向け概要。",
+    "body0": "標準のダウンロードルートはリクエストを認可した後、5分間有効な署名済みストレージURLへのHTTP 302を返します。rawルートはdosya上に留まり、バイト範囲に対応します。これらは異なる仕様です。302応答自体はファイルストリームではありません。",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" alt=\"ファイルのメタデータの記録、保護された302のURLの取得、dosyaの認証情報を使わないストリーミング、バイト数の検証を示す4つのパネル。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>ファイルのメタデータの記録、保護された302のURLの取得、dosyaの認証情報を使わないストリーミング、バイト数の検証を示す図。 <a class=\"workflow-map-full\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body4": "## 始める前に",
+    "body6": "- 読み取りスコープのAPIキーで十分ですが、ワークスペースのロールにはファイルページへのアクセスと`download_files`が必要です。\n- ファイルIDを確認してください。以前のバージョンには`version=N`を追加し、ロック解除トークンを受け取った場合に限り`ut=token`を追加してください。\n- 中断された応答で正常なファイルを上書きしないよう、一時的なローカルパスに書き込んでください。",
+    "body8": "## 手順",
+    "body10": "1. 先にメタデータを取得し、想定する名前とサイズを記録してください。選択したバージョンやロック解除の条件が呼び出し元の意図と異なる場合は処理を拒否してください。\n2. 自動リダイレクトを無効にして`GET /api/files/file_id/download`をリクエストしてください。302を確認し、`Location`を読み取ってください。署名済みURLは通常300秒後に期限切れになります。\n3. `Authorization`やdosyaのAPIキーを付けず、別のリクエストで`Location`を開いてください。オブジェクト全体をバッファーに保存せず、応答のチャンクを一時ファイルにストリーミングしてください。\n4. または`GET /api/files/file_id/download-url`を呼び出してください。JSONには`url`、`size`、`name`、`region`が含まれます。リクエストするTTLの初期値は300秒、上限は3600秒です。\n5. バイト転送を再開するには`GET /api/files/file_id/raw`と`Range: bytes=start-`を使用してください。206と`Accept-Ranges`が返ります。オブジェクトの範囲外には416が返ります。\n6. ストリームが閉じたら、書き込んだバイト数をメタデータまたはdownload-urlの`size`と比較してください。検証後にのみ一時ファイルの名前を変更して所定の場所に配置してください。",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"APIダウンロードをディスクにストリーミングするためのAPIとSDKの入口があるdosyaの開発者向け概要。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>開発者向け概要には「APIのダウンロードをディスクにストリーミングする」で参照するAPIとSDKの入口があります。 <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body14": "## 期待される結果",
+    "body16": "クライアントはストレージホストにAPI認証情報を渡さず、オブジェクト全体を保存します。完全なダウンロードは想定バイト数と一致し、再開したrawリクエストは正しい残りの範囲を返します。",
+    "body18": "## トラブルシューティング",
+    "body20": "**最初の応答が302です。** これは標準ルートの成功時の仕様です。認証情報を付けないリクエストで`Location`をたどってください。",
+    "body22": "**署名済みURLの有効期限が切れました。** 再認可後に新しいURLをリクエストしてください。クエリ文字列を編集しないでください。",
+    "body24": "**rawリクエストが416を返します。** ローカルの部分ファイルのサイズを現在のリモートサイズと比較してください。部分ファイルが大きすぎる場合や別のバージョンに属する場合は、最初からやり直してください。",
+    "body26": "## 関連ガイド",
+    "body28": "- [APIでファイルを一覧表示する](/developers/api-list-files)\n- [APIエラーに対処する](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "Here workflow describes the illustrated sequence, rendered as 手順."
+    },
+    "alt8": {
+      "term": "This means a starting point, not a table entry."
+    },
+    "body2": {
+      "term": "This means opening an image or URL, not opening a file-request submission. This refers to image dimensions, file bytes, or page size, not plan capacity."
+    },
+    "body10": {
+      "term": "The source occurrence is part of the unchanged technical endpoint name download-url. This means opening an image or URL, not opening a file-request submission. This means putting a file into position, not a family-plan place. This refers to image dimensions, file bytes, or page size, not plan capacity."
+    },
+    "body12": {
+      "term": "This means opening an image or URL, not opening a file-request submission. This means a starting point, not a table entry. This refers to image dimensions, file bytes, or page size, not plan capacity."
+    },
+    "body24": {
+      "term": "This refers to image dimensions, file bytes, or page size, not plan capacity."
+    },
+    "body28": {
+      "term": "This means deal with errors, not a file handle."
+    }
+  }
+}

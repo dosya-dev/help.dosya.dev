@@ -1,0 +1,71 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Comprendere la cifratura a riposo e in transito",
+    "summary": "Scopri come i file ordinari di dosya usano AES-256 a riposo, come le connessioni proteggono i dati in transito e quando usare la cifratura Vault sul dispositivo.",
+    "verification": "Esaminato il 2026-10-15 rispetto all’informativa sulla privacy pubblicata, a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, al codice API Vault attuale e alla documentazione del protocollo. È una spiegazione dell’architettura; non sono stati consultati dati dei clienti o chiavi di cifratura in produzione.",
+    "keyword0": "cifratura spazio di archiviazione cloud",
+    "keyword1": "cifratura AES-256 a riposo",
+    "keyword2": "archiviazione file cifrati",
+    "keyword3": "caricamento file TLS",
+    "keyword4": "sicurezza dosya",
+    "keyword5": "cifratura lato client",
+    "alt9": "Schema che confronta il trasporto HTTPS o SSH, l’archiviazione cifrata ordinaria e la protezione Vault lato client.",
+    "body0": "I file nell’archiviazione ordinaria di dosya sono cifrati nel servizio di archiviazione con ⟦KEEPTOKENU⟧. Le connessioni proteggono i dati durante il trasferimento: i servizi HTTPS richiedono **TLS 1.2 o successivo** e i client supportati attuali negoziano **TLS 1.3**. Le sessioni SFTP usano **SSH** invece di TLS.",
+    "body2": "Cifratura a riposo e cifratura lato client risolvono problemi diversi. I file ordinari raggiungono dosya tramite una connessione cifrata e sono poi protetti dalla cifratura di archiviazione lato server. **Vault** aggiunge la cifratura lato client: il dispositivo cifra il contenuto Vault prima del caricamento e il servizio conserva il testo cifrato.",
+    "body4": "⟦KEEPTOKENE⟧⟦KEEPTOKENF⟧⟦KEEPTOKENG⟧⟦KEEPTOKENH⟧⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧Scegli il percorso di archiviazione decidendo se bastano le protezioni del trasporto e lato server o se il file deve essere prima cifrato sul dispositivo. ⟦KEEPTOKENM⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENN⟧.⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧",
+    "body6": "## Scegliere la protezione corretta",
+    "body8": "1. Classifica il file in base a sensibilità, esigenze di collaborazione e recupero e regole che la tua organizzazione deve seguire.\n2. Usa l’archiviazione ordinaria quando servono la normale interfaccia File, anteprime, integrazioni, condivisione e recupero dell’account.\n3. Verifica che gli endpoint web e API usino ⟦KEEPTOKENC⟧; usa ⟦KEEPTOKEND⟧ tramite SSH per un client SFTP.\n4. Usa **Vault** quando il contenuto deve essere cifrato sul dispositivo prima che dosya lo riceva e puoi gestire una password separata e una chiave di recupero.\n5. Conserva la chiave di recupero del Vault in un luogo indipendente dal browser connesso prima di inserire contenuti insostituibili in uno spazio cifrato.\n6. Prova il percorso scelto con un file non sensibile, scaricalo tramite il client previsto e verifica il file risultante prima di adottare il flusso.",
+    "body10": "## Cosa protegge ogni livello",
+    "body12": "**La cifratura in transito** protegge la connessione tra un client e dosya. HTTPS usa TLS; SFTP usa SSH. Questo livello riduce l’esposizione sulla rete, ma termina presso il servizio che riceve la richiesta.",
+    "body14": "**La cifratura a riposo** protegge gli oggetti dei file ordinari archiviati con AES-256. È una protezione dell’archiviazione lato server. Non significa che un file ordinario sia cifrato end-to-end e non impedisce l’accesso concesso tramite account, ruolo nello spazio di lavoro, integrazione, chiave API o link di condivisione.",
+    "body16": "**La cifratura Vault lato client** protegge il file prima del trasferimento. Una password del Vault o una chiave di recupero sblocca l’identità di cifratura locale. Perderle entrambe può rendere i contenuti cifrati permanentemente illeggibili; dosya non può reimpostare questa password come può fare con quella dell’account.",
+    "body18": "## Confini pratici della sicurezza",
+    "body20": "- Un link di condivisione protetto da password controlla l’accesso dei destinatari a un file ordinario archiviato; non lo converte in testo cifrato Vault.\n- Una chiave API, una connessione WebDAV, un gateway S3 o una sessione SFTP può accedere solo ai contenuti ordinari consentiti dalle restrizioni di account, ruolo, spazio di lavoro e chiave. I file Vault sono esclusi da questi percorsi di connessione.\n- La cifratura non protegge una sessione sbloccata da chi controlla il dispositivo. Blocca Vault, esci sui dispositivi condivisi, attiva l’autenticazione a due fattori e revoca le sessioni sconosciute.\n- Scaricare un file Vault crea una copia locale decifrata nella destinazione scelta. Proteggi o elimina quella copia in chiaro secondo le regole del tuo dispositivo.",
+    "body22": "## Risultato previsto",
+    "body24": "Sai indicare la protezione usata in ogni fase, spiegare chi può sbloccare il percorso di archiviazione scelto e scegliere tra archiviazione ordinaria e Vault senza confondere cifratura lato server e lato client.",
+    "body26": "## Domande frequenti",
+    "body28": "### Tutti i file caricati sono cifrati?",
+    "body30": "I file ordinari sono cifrati in transito e a riposo. I file Vault aggiungono la cifratura lato client prima del caricamento.",
+    "body32": "### AES-256 a riposo equivale alla cifratura end-to-end?",
+    "body34": "No. AES-256 descrive la cifratura a riposo dei file ordinari archiviati. La protezione end-to-end dipende da dove avviene la cifratura e da chi detiene le chiavi; Vault è il flusso dosya progettato per questo livello di protezione più elevato.",
+    "body36": "### Quale protocollo protegge il traffico SFTP?",
+    "body38": "SFTP usa SSH. Non usa HTTPS o TLS per quella sessione.",
+    "body40": "## Guide correlate",
+    "body42": "- [Conoscere dosya Vault](⟦KEEPTOKENQ⟧)\n- [Creare e sbloccare l’identità Vault](⟦KEEPTOKENR⟧)\n- [Collegare un client SFTP](⟦KEEPTOKENS⟧)\n- [Controllare le notifiche di sicurezza](⟦KEEPTOKENT⟧)"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Sul dispositivo indica il lato client."
+    },
+    "verification": {
+      "term": "Codice indica il sorgente API, non l’origine di importazione."
+    },
+    "keyword2": {
+      "term": "Archiviazione indica lo spazio di archiviazione."
+    },
+    "alt9": {
+      "term": "Archiviazione indica lo spazio di archiviazione."
+    },
+    "body0": {
+      "decimal": "TLS 1.2 e TLS 1.3 sono identificatori di protocollo e restano esatti.",
+      "term": "Archiviazione indica il servizio di spazio di archiviazione."
+    },
+    "body2": {
+      "term": "Archiviazione indica lo spazio di archiviazione; raggiungono è un verbo, non un ambito di accesso."
+    },
+    "body4": {
+      "term": "Archiviazione indica lo spazio di archiviazione."
+    },
+    "body14": {
+      "term": "Cifrato end-to-end segue la terminologia Vault del catalogo."
+    },
+    "body24": {
+      "term": "Archiviazione indica lo spazio di archiviazione; scegliere è il comando di selezione."
+    },
+    "body34": {
+      "term": "End-to-end è il nome della protezione, non il verbo terminare."
+    }
+  }
+}

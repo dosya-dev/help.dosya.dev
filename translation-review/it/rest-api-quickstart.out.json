@@ -1,0 +1,73 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Guida rapida all’API REST di archiviazione cloud",
+    "summary": "Crea una chiave REST in sola lettura, elenca spazi di lavoro e file con curl e diagnostica errori di autenticazione, accesso e ripetizione senza modificare dati.",
+    "verification": "Fonti verificate il 2026-10-14. Evidenze: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}. Contratti e test del repository verificati localmente; nessuna richiesta o credenziale di produzione usata.",
+    "keyword0": "API REST cloud",
+    "keyword1": "guida rapida API",
+    "keyword2": "token bearer",
+    "keyword3": "integrazione API",
+    "keyword4": "richiesta HTTP",
+    "keyword5": "archiviazione cloud",
+    "alt9": "Procedura per collegare una piccola integrazione all’API REST: salva il segreto in una variabile d’ambiente o gestore di segreti, prova un’operazione notoriamente vietata e revoca la chiave temporanea.",
+    "body0": "Usa l’API REST di archiviazione cloud su {keep00019} per elencare gli spazi di lavoro, scegliere una destinazione e leggerne i file. Questa guida invia richieste di lettura autenticate senza modificare i file salvati. L’API usa {keep00020}; non aggiungere {keep00021} o {keep00022}.",
+    "body2": "## Crea la credenziale di prova",
+    "body4": "1. Accedi a [Profilo → Chiavi API]({keep00056}) e scegli {keep00061}.\n2. Inserisci un nome riconoscibile in {keep00062} e scegli **Solo lettura** in {keep00063}.\n3. Espandi {keep00064}. In {keep00065}, scegli {keep00066} e spunta {keep00067}. Scegli {keep00068} se l’integrazione deve accedere a un solo spazio di lavoro. Lascia {keep00069} non impostato: le chiavi ordinarie ancorate a cartelle sono rifiutate su REST.\n4. Scegli {keep00070}, controlla il riepilogo e scegli {keep00071}. Copia il token completo {keep00023} dalla finestra che conferma la creazione prima di scegliere {keep00072}; l’elenco delle chiavi non può mostrarlo di nuovo.",
+    "body6": "Un account gratuito può avere tre chiavi API; il limite dell’account sugli altri piani è 20. Le chiavi scadute esistenti contano ancora. I permessi della chiave restringono l’accesso dell’account; non concedono appartenenza a uno spazio di lavoro né permessi di ruolo mancanti.",
+    "body8": "{keep00044}{keep00045}{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}{keep00051}Procedura per collegare una piccola integrazione all’API REST: salva il segreto in una variabile d’ambiente o gestore di segreti, prova un’operazione notoriamente vietata e revoca la chiave temporanea. {keep00052}Apri lo screenshot a dimensione intera{keep00053}.{keep00054}{keep00055}",
+    "body10": "## Passaggi: invia la prima richiesta",
+    "body12": "Per gli esempi servono una shell, curl e Python 3. Imposta {keep00024} tramite il gestore di segreti o una richiesta interattiva; non sostituire mai la variabile con un token reale in un comando salvato. Ecco un’opzione interattiva per Bash:",
+    "body16": "Una richiesta riuscita restituisce HTTP **200** con {keep00025} e un array {keep00026}. Usa un ID dello spazio di lavoro restituito, non il nome visualizzato. Una chiave vincolata a uno spazio di lavoro vede solo quello. Un array vuoto non dimostra che l’account non abbia spazi di lavoro: controlla l’ambito della chiave e la tua appartenenza attuale.",
+    "body18": "Leggi i file dalla cartella radice di uno spazio di lavoro:",
+    "body22": "L’elenco dei file usa 100 elementi per pagina per impostazione predefinita e accetta {keep00027} da 10 a 500. Specifica {keep00028} per elencare una sottocartella nota. Gli ID file restituiti sono usati dalle route di metadati e download. Il ruolo nello spazio di lavoro deve consentire la pagina File; contenuti nascosti e limitazioni alle cartelle possono restringere l’elenco.",
+    "body24": "## Controlla gli errori prima di aggiungere scritture",
+    "body26": "| Risposta | Cosa cambiare |\n| --- | --- |\n| **401**, {keep00029} | Usa il token completo, controlla scadenza e revoca e mantieni esatta l’intestazione {keep00030}. |\n| **403**, {keep00031} | Includi API REST nella selezione dei protocolli della credenziale. |\n| **403**, {keep00032} | Genera una chiave REST vincolata allo spazio di lavoro senza ancoraggio a una cartella. |\n| **403**, {keep00033} | Invia da un indirizzo consentito; non falsificare le intestazioni di inoltro. |\n| **403**, {keep00034} | Controlla fuso orario, giorni e intervallo settimanale selezionati. |\n| **429** con {keep00035} | Attendi i secondi indicati e riduci le richieste simultanee invece di riprovare continuamente. |\n| **503**, {keep00036} | Conserva la credenziale e riprova dopo i cinque secondi indicati. Questo errore nella ricerca di autenticazione non richiede di sostituire la chiave. |",
+    "body28": "Dopo l’autenticazione vengono controllati protocollo, indirizzo e orario, ancoraggio alla cartella, ambito e vincolo allo spazio di lavoro prima di addebitare il contatore delle richieste della chiave. Una chiave **Solo lettura** può elencare e scaricare; una scrittura viene rifiutata con un messaggio che indica ambito, metodo e percorso. Non provare questo limite su dati importanti con una chiave ad accesso completo.",
+    "body30": "Lo stato HTTP e il campo JSON {keep00037} identificano un errore. Molte risposte JSON includono {keep00038}, ma l’indirizzo del servizio per gli URL di download restituisce {keep00039}, {keep00040}, {keep00041} e {keep00042} senza il campo {keep00043}; verifica la risposta effettiva anziché presumere una forma universale. Conserva stato, errore ed eventuale identificatore della richiesta, oscurando l’intestazione di autorizzazione.",
+    "body32": "## Risultato previsto e pulizia sicura",
+    "body34": "Confronta gli ID degli spazi di lavoro e i nomi dei file restituiti con l’app connessa. L’elenco non carica, elimina o crea link di condivisione e nessun destinatario riceve file da queste richieste. Conserva solo i metadati che sei autorizzato a mantenere.",
+    "body36": "Torna a {keep00073}, espandi la chiave di prova, scegli {keep00074} e conferma di nuovo {keep00075} al termine. La revoca non può essere annullata; le integrazioni che usano quella credenziale non si autenticano più. Creare, elencare ed eliminare chiavi per ID richiede una sessione autenticata, quindi una chiave bearer non può creare o amministrare altre chiavi. In produzione usa credenziali separate per lettura, caricamento e amministrazione e verifica gli esiti incerti delle scritture prima di ripetere una richiesta.",
+    "body38": "## Guide correlate",
+    "body40": "- [Creare e gestire chiavi API]({keep00057})\n- [Caricare byte e riprendere trasferimenti multipart]({keep00058})\n- [Scaricare tramite un URL firmato temporaneo]({keep00059})\n- [Registrare e verificare un ricevitore webhook]({keep00060})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "verification": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "keyword5": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "alt9": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body0": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body4": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body8": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body16": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body22": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body28": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body30": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body40": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    }
+  }
+}

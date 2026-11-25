@@ -2,8 +2,8 @@
 {
   "articleId": "hc-request-uploader-replace-rejected",
   "locale": "tr",
-  "revision": 1,
-  "title": "Reddedilen dosya isteği öğesini değiştirme",
+  "revision": 3,
+  "title": "Dosya isteğine yükleme sırasında reddedilen öğeyi değiştirin",
   "summary": "Ön kontrolde reddedilen öğeyi kaldırıp otomatik yüklenen uygun dosya ekleyin. Alınan dosyaları tekrar göndermeden aktarım hatalarını yeniden deneyin.",
   "category": "sharing",
   "articleSlug": "request-uploader-replace-rejected",
@@ -35,7 +35,7 @@ Reddedilen satır hiç yüklenmemiştir. Tam nedenini okuyup kaldırın ve düze
 3. Belirtilen nedeni düzelten dosyayı hazırlayın. Kabul edilen uzantıyı kullanın, boş olmayan içerik dışa aktarın, tek dosyanın boyutunu küçültün veya dolu isteğin sınırını artırmasını gönderenden isteyin.
 4. Dosya/klasör seçicisi, sürükleme, yapıştırma veya mobil galeri/kamerayla eklemeden önce yenisini kontrol edin. Kabul edilen dosya otomatik yüklenir. Ayrı Upload düğmesi yoktur. **cannot be sent** yazmadığını kontrol edip ilerlemeyi izleyin.
 5. Yeni dosyanın başarı işaretini ve alındısını bekleyin. Önceki tamamlanan dosyalar tarih ayırıcısının üzerinde kalır ve etkin kuyruğa dönmez.
-6. Aktarım başladıktan sonra hatalı olan satırda, sonuç belirsizse **Retry** seçmeden alındıyı ve geri dönen önceki gönderimleri kontrol edin. Aynı açık sayfada büyük dosya yeniden denemesi oturumu kullanır ama her 10 MiB parçayı 1’den yeniden ister. Sunucu kayıtlı parça numaralarını nesne depolamaya tekrar yüklemeden onaylar. **Discard _filename_** oturumu iptal edip kontenjanı bırakmayı dener. Yerel kaldırma veya iptal yanıtı kontenjanın hemen geri verilmesini garanti etmez. Tamamlanan oturum ve erişim süresi dolması durumları için yükleme kılavuzuna bakın.
+6. Aktarım başladıktan sonra hatalı olan satırda, sonuç belirsizse **Retry** seçmeden alındıyı ve geri dönen önceki gönderimleri kontrol edin. Aynı açık sayfada büyük dosya yeniden denemesi oturumu kullanır ama her 10 MiB parçayı 1’den yeniden ister. Sunucu kayıtlı parça numaralarını nesne depolamaya tekrar yüklemeden onaylar. **Discard _filename_** oturumu iptal edip kontenjanı serbest bırakmayı dener. Yerel kaldırma veya iptal yanıtı kontenjanın hemen geri verilmesini garanti etmez. Tamamlanan oturum ve erişim süresi dolması durumları için yükleme kılavuzuna bakın.
 
 ## Beklenen sonuç
 

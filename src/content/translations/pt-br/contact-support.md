@@ -2,19 +2,20 @@
 {
   "articleId": "hc-contact-support",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Contatar o suporte com informações úteis",
   "summary": "Abra um chamado privado com passos para reproduzir o problema, dados de diagnóstico e capturas de tela sem informações sensíveis. Assim, a equipe investiga sem receber segredos da conta.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Página atual Get help em inglês verificada localmente em 2026-10-12 com conta e espaço de trabalho de exemplo isolados. A captura de tela confirmou a ação New ticket, a categoria técnica, os campos de assunto e descrição, o controle de anexar imagens e as abas Open e Closed. O código-fonte atual da web e da API confirmou a validação do tamanho de assunto e mensagem, até três imagens PNG, JPEG, WebP ou GIF por mensagem, de até 5 MiB (5.242.880 bytes) cada, e diagnósticos separados em Report a bug. Por decisão de teste, o chamado não foi enviado e nenhum registro de suporte foi criado em produção. O visual e os textos repetidos foram revisados conforme as instruções existentes e o tema da captura deste guia. Migração: apps/help/scripts/rewrite-task-copy.mjs. Nenhum comportamento do produto ou imagem foi alterado. O limite exato do anexo é MAX_BYTES = 5 * 1024 * 1024 (5.242.880 bytes), com a mensagem do formulário escrita como “under 5 MB”.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Página atual Get help em inglês verificada localmente em 2026-10-12 com conta e espaço de trabalho de exemplo isolados. A captura de tela confirmou a ação New ticket, a categoria técnica, os campos de assunto e descrição, o controle de anexar imagens e as abas Open e Closed. O código-fonte atual da web e da API confirmou a validação do tamanho de assunto e mensagem, até três imagens PNG, JPEG, WebP ou GIF por mensagem, de até 5 MiB (5.242.880 bytes) cada, e diagnósticos separados em Report a bug. Por decisão de teste, o chamado não foi enviado e nenhum registro de suporte foi criado em produção. O visual e os textos repetidos foram revisados conforme as instruções existentes e o tema da captura deste guia. Migração: apps/help/scripts/rewrite-task-copy.mjs. Nenhum comportamento do produto ou imagem foi alterado. O limite exato do anexo é MAX_BYTES = 5 * 1024 * 1024 (5.242.880 bytes), com a mensagem do formulário escrita como “under 5 MB”. Referência cruzada ao chat revisada no código em 2026-11-08: apps/web/src/pages/support.tsx e apps/api/src/lib/support-chat/gate.ts. Nenhuma mensagem foi enviada.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
     "hc-navigate-web-app",
-    "hc-two-factor"
+    "hc-two-factor",
+    "hc-live-chat-support"
   ],
   "keywords": [
     "contatar suporte",
@@ -25,13 +26,15 @@
     "problema técnico",
     "informações seguras para o suporte"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "e45b8cd978121b701aaadc84f0af2775828f54c1d7094eb8fb3a7ff20c9e6fb2"
+  "sourceRevision": 4,
+  "sourceHash": "d06abc1c60a6657b0874431524801ac87201a75b9f452785170326e7979fb234"
 }
 ---
 Use a página **Obter ajuda** do dosya, com a conta conectada, para perguntas privadas sobre conta, cobrança ou questões técnicas. Um chamado útil explica a tarefa, o resultado esperado, o que aconteceu e quando. Inclua contexto suficiente para reproduzir o problema, sem enviar senhas, códigos de verificação, chaves ou links privados.
 
 Confira primeiro [status.dosya.dev](https://status.dosya.dev/) quando várias páginas falharem ao mesmo tempo. Um incidente conhecido pode explicar o comportamento e evitar que você repita uma ação arriscada.
+
+Para contas pagas com chat habilitado, o [chat ao vivo](/troubleshooting/live-chat-support) também está disponível na web, no desktop e no celular. Use um chamado quando o chat não estiver disponível ou quando o caso exigir investigação mais longa.
 
 ## Antes de começar
 
@@ -47,9 +50,9 @@ Confira primeiro [status.dosya.dev](https://status.dosya.dev/) quando várias p�
 2. Selecione **Criar chamado**.
 3. Escreva um assunto curto com a ação e o resultado, como “O envio é interrompido após a reconexão”. Evite um assunto como “Ajuda”, que não identifica o problema.
 4. Escolha a categoria mais adequada. Use **Problema técnico** para algo que não funciona. Escolha conta, cobrança, sugestão de recurso ou outra categoria se ela corresponder melhor ao problema.
-5. Na descrição, informe a tarefa, os passos exatos, o resultado esperado, o resultado real, o horário e fuso, o app ou navegador, a versão do sistema operacional e a mensagem de erro exibida.
+5. Na descrição, informe a tarefa, os passos exatos, o resultado esperado, o resultado real, o horário e fuso, a versão do app ou navegador e do sistema operacional e a mensagem de erro exibida.
 6. Anexe apenas imagens com dados sensíveis ocultados que ajudem a localizar o controle ou erro.
-7. Confira se a mensagem contém segredos e selecione **Criar chamado** uma vez.
+7. Confira se a mensagem não contém segredos e selecione **Criar chamado** uma vez.
 
 <figure class="help-screenshot">
   <a href="/screenshots/support-ticket-form-2026-10-12.webp"><img src="/screenshots/support-ticket-form-2026-10-12.webp" alt="Janela “New support ticket” do dosya com assunto breve e detalhes de um problema técnico que permitem reproduzi-lo." width="1160" height="900" loading="lazy" decoding="async" /></a>

@@ -2,9 +2,9 @@
 {
   "articleId": "hc-workspace-invite-correct-email",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Corrija um convite de espaço de trabalho enviado ao e-mail errado",
-  "summary": "Revogue o convite pendente incorreto, confira se o link antigo não funciona e crie outro com o endereço, a função e o acesso a pastas desejados.",
+  "summary": "Revogue o convite pendente incorreto, confira se o link antigo não funciona e crie outro com o endereço e a função desejados. O acesso às pastas é configurado separadamente após a pessoa se tornar membro do espaço de trabalho.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-correct-email",
   "status": "published",
@@ -50,7 +50,7 @@ Não é possível editar diretamente o endereço do destinatário de um convite 
 
 1. Selecione **Convidar para o espaço de trabalho**.
 2. Digite exatamente o endereço de e-mail confirmado.
-3. Escolha a função e a restrição a pastas desejadas.
+3. Escolha a função desejada. O acesso às pastas é configurado separadamente após a pessoa se tornar membro do espaço de trabalho.
 4. Envie o convite e confirme se aparece uma nova linha para o endereço correto.
 5. Peça ao destinatário que confirme o nome do espaço de trabalho e a função antes de aceitar.
 
@@ -58,7 +58,7 @@ Não é possível editar diretamente o endereço do destinatário de um convite 
 
 ## Resultado esperado
 
-O convite incorreto foi revogado, e a URL antiga não permite aceitar o convite. A seção Convites pendentes contém um convite substituto para o endereço desejado, com função e limites de acesso corretos.
+O convite incorreto foi revogado, e a URL antiga não permite aceitar o convite. A seção Convites pendentes contém um convite substituto para o endereço desejado, com a função correta. O acesso às pastas é configurado separadamente após a pessoa se tornar membro do espaço de trabalho.
 
 ## Limites e detalhes importantes
 

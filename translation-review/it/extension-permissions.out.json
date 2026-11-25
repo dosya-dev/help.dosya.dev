@@ -1,0 +1,80 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Capire i permessi del browser per Save to dosya",
+    "summary": "Esamina accesso all’account, permessi integrati del browser e richiesta per le immagini di singoli siti prima di decidere cosa consentire.",
+    "verification": "Verificato rispetto a {keep00000}, {keep00001}, permissions.ts, popup/components/PermissionBanner.tsx e {keep00002}: permessi di installazione, accesso opzionale per origine e limiti del consenso. Solo evidenze del repository locale; nessuna richiesta in produzione. Verifica circoscritta del codice il 2026-10-23: {keep00003} passa l’intero array di pattern mostrati a {keep00004} requestOrigins; Allow richiede insieme tutte le origini visualizzate e Not now rimuove l’intero elenco salvato. Nessuna richiesta di permesso in produzione. Verifica visiva circoscritta il 2026-10-23: esaminata l’immagine extension-permissions-workflow-map-2026-10-14.webp esistente; solo testo alternativo e didascalia sono stati allineati ai quattro pannelli effettivi su gestione, accesso al sito, corrispondenza delle funzioni e risultato salvato. L’immagine non è stata modificata.",
+    "keyword0": "permessi Save to dosya",
+    "keyword1": "accesso siti estensione browser",
+    "keyword2": "permesso activeTab",
+    "keyword3": "permesso host opzionale",
+    "keyword4": "privacy estensione",
+    "alt8": "Quattro pannelli mostrano come aprire il gestore delle estensioni, esaminare accesso ai siti e permessi prima dell’attivazione, confrontarli con le funzioni desiderate e riaprire la vista per verificare le impostazioni salvate.",
+    "alt9": "Popup dell’estensione connessa: i pulsanti di screenshot e selezione usano l’accesso alla scheda attiva, mentre il salvataggio di immagini parte dal suggerimento per il clic destro.",
+    "body0": "Save to dosya usa tre tipi distinti di accesso: capacità del browser necessarie all’estensione, consenso all’account concesso su dosya e accesso opzionale all’host di un’immagine quando il sito ne blocca il salvataggio. Esaminali separatamente: un’approvazione non concede automaticamente gli altri due.",
+    "body2": "{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}Apri il gestore delle estensioni del browser, esamina accesso ai siti e permessi richiesti prima di attivare, confrontali con le funzioni di acquisizione desiderate e riapri la vista per verificare il risultato salvato. {keep00017}Apri lo screenshot a dimensione intera{keep00018}.{keep00019}{keep00020}",
+    "body4": "## Capacità del browser nell’estensione pubblicata",
+    "body6": "Il manifest richiede queste capacità per funzioni specifiche:",
+    "body8": "| Permesso del browser | Perché Save to dosya lo usa |\n| --- | --- |\n| **activeTab** e **scripting** | Leggere un brano selezionato o acquisire l’area visibile dopo che avvii l’estensione sulla scheda attiva. |\n| **contextMenus** | Aggiungere comandi per salvare un’immagine, testo selezionato o screenshot visibile. |\n| {keep00033} e **unlimitedStorage** | Conservare nel browser autorizzazione, preferenze di destinazione, byte acquisiti e coda dei tentativi. |\n| {keep00034} | Completare il passaggio protetto di autorizzazione dosya dove il browser supporta quell’API. |\n| {keep00035} | Segnalare salvataggi completati ed errori sulle piattaforme che offrono notifiche per estensioni. |\n| **alarms** | Controllare i caricamenti in coda ogni minuto ed eseguire la pulizia ogni ora. |\n| **offscreen** | Consentire ai caricamenti Chromium di continuare lontano dal popup; Firefox carica direttamente in background e Safari usa l’alternativa supportata. |",
+    "body10": "Le origini di rete richieste sono {keep00005} e {keep00006}. Il pacchetto dello store rimuove l’accesso generalizzato ai siti dai permessi host richiesti all’installazione. L’accesso ad altre origini {keep00007} o {keep00008} è opzionale e richiesto solo per l’host interessato quando un’immagine non può essere recuperata altrimenti.",
+    "body12": "Le versioni Firefox richiedono Firefox 140 o successivo. L’informativa dello store Firefox indica informazioni di autenticazione e contenuto dei siti perché l’estensione conserva il token di sessione e carica solo il contenuto della pagina che scegli di salvare.",
+    "body14": "## Cosa consente il consenso dell’account",
+    "body16": "Scegliendo **Sign in with dosya** si apre una pagina dell’account intitolata **Connect Save to dosya for [browser]**. Il pulsante {keep00036} crea una sessione dell’estensione che può:",
+    "body18": "- salvare file nelle cartelle a cui puoi accedere;\n- creare cartelle quando il ruolo dello spazio di lavoro lo consente;\n- creare un link di condivisione per un file salvato dall’estensione.",
+    "body20": "Questa connessione limitata non può eliminare, rinominare o spostare file. Non può nemmeno cambiare le impostazioni dell’account, gestire i membri del team o la fatturazione. Revoca in seguito la sessione del browser da {keep00037} se l’installazione non deve più collegarsi.",
+    "body22": "## Quando compare una richiesta per un sito",
+    "body24": "Il salvataggio del testo selezionato e l’acquisizione di uno screenshot visibile usano l’autorizzazione della scheda attiva creata dal clic o dalla scorciatoia. Non richiedono accesso permanente a ogni sito.",
+    "body26": "Un’immagine può essere ospitata su un’origine diversa dalla pagina che la mostra. Se sia la richiesta in background sia l’alternativa dalla pagina corrente sono bloccate, la riga fallita viene conservata. Il popup elenca tutti gli host bloccati salvati, separati da virgole, in questo messaggio:",
+    "body28": "> Messaggio: A site blocked saving an image. Allow dosya to read images from [hosts]?",
+    "body30": "Esamina ogni host mostrato prima di scegliere {keep00038}. L’azione richiede insieme tutti i pattern di origine HTTP(S) visualizzati in un’unica richiesta di permesso del browser, poi riprova automaticamente le righe bloccate le cui origini delle immagini corrispondono all’elenco approvato. {keep00039} elimina l’intero elenco salvato e lascia le righe fallite per un tentativo intenzionale. L’accesso alle origini mostrate non autorizza domini non correlati.",
+    "body32": "{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}Le due azioni del popup operano sulla scheda che attivi intenzionalmente; il comando immagine è separato e può generare una richiesta limitata all’host. {keep00026}Apri lo screenshot a dimensione intera{keep00027}.{keep00028}{keep00029}",
+    "body34": "## Passaggi: controllare l’accesso corrente",
+    "body36": "1. Apri la pagina di gestione delle estensioni del browser e scegli {keep00040}.\n2. Esamina la sezione dei permessi o dell’accesso ai siti. La formulazione varia tra browser, ma ogni sito autorizzato manualmente dovrebbe corrispondere a un host di immagini riconoscibile.\n3. Confronta le due origini richieste del servizio dosya con eventuali origini opzionali dei siti.\n4. Apri {keep00041} in dosya e verifica che la sessione dell’estensione appartenga a questa installazione del browser.",
+    "body38": "Rimuovi l’accesso a un sito opzionale quando non serve più. Un’immagine successiva di quell’host può fallire di nuovo e mostrare una nuova scelta {keep00042}. Rimuovere le due origini del servizio dosya impedisce accesso e caricamenti; il collegamento non funzionerà finché il browser non le concede nuovamente.",
+    "body40": "## Risultato previsto",
+    "body42": "Il browser conserva l’accesso alle origini dell’app dosya e dell’API; ogni altra origine autorizzata ha uno scopo noto di salvataggio immagini. La sessione dell’account resta limitata a salvataggio, creazione di cartelle e condivisione di singoli file.",
+    "body44": "## Risolvere gli errori di permesso",
+    "body46": "**Il popup dice che dosya richiede il permesso di raggiungere api.dosya.dev per salvare i file.** Accetta la richiesta del browser per entrambe le origini ufficiali dosya, poi premi di nuovo **Sign in with dosya**.",
+    "body48": "**Un’acquisizione mostra This page cannot be captured.** Usa una normale scheda di un sito. Impostazioni del browser, store delle estensioni, URL interni e alcuni documenti protetti non consentono script dell’estensione iniettati o acquisizione della scheda visibile.",
+    "body50": "**Il banner dell’immagine torna dopo Allow.** Verifica che l’host indicato serva ancora l’immagine e che il browser ne abbia registrato il permesso. Una pagina può caricare un’immagine da un altro host CDN, quindi una sorgente cambiata può richiedere una decisione separata.",
+    "body52": "**Un file arriva a dosya ma la creazione della cartella fallisce.** L’accesso del browser funziona; al ruolo dello spazio di lavoro manca {keep00043}. Chiedi a un amministratore di creare la cartella o modificare il ruolo.",
+    "body54": "## Guide correlate",
+    "body56": "- [Installare e collegare Save to dosya]({keep00030})\n- [Risolvere un permesso della pagina negato]({keep00031})\n- [Controllare le sessioni attive]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Save to dosya è il nome inglese dell’estensione."
+    },
+    "verification": {
+      "term": "workflow fa parte del nome tecnico invariato del file."
+    },
+    "keyword0": {
+      "term": "Save to dosya è il nome dell’estensione."
+    },
+    "body8": {
+      "term": "Lontano indica distanza dal popup, non lo stato Offline dell’assistenza."
+    },
+    "body16": {
+      "term": "Sign in with dosya e Connect Save to dosya for sono etichette inglesi."
+    },
+    "body30": {
+      "term": "Corrispondono indica concordanza, non un risultato di ricerca."
+    },
+    "body32": {
+      "term": "Generare indica il verbo, non un evento di attivazione."
+    },
+    "body36": {
+      "term": "Scegli indica selezione, non il tasto centrale del telecomando."
+    },
+    "body46": {
+      "term": "Raggiungere è un verbo, non l’ambito di una chiave API."
+    },
+    "body50": {
+      "term": "Sorgente indica il sito dell’immagine, non l’origine di importazione."
+    },
+    "body56": {
+      "term": "Save to dosya è il nome inglese dell’estensione."
+    }
+  }
+}

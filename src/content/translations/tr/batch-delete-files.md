@@ -2,14 +2,14 @@
 {
   "articleId": "hc-batch-delete-files",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Birden fazla öğeyi birlikte silin",
   "summary": "Birden fazla dosya.dev dosya ve klasörünü güvenle silin. Parça sınırlarını, kilitli öğe retlerini ve kısmi sonuçları öğrenip her öğeyi Silindi bölümünde doğrulayın.",
   "category": "files",
   "articleSlug": "batch-delete-files",
   "status": "published",
-  "lastReviewed": "2026-10-23",
-  "verification": "Yerel kaynaklar incelendi. Çöp kutusundaki veriler çalışma alanı sahibinin etkili planına göre Free için 7 gün, diğer planlar için 30 gün sonra günlük temizlik işiyle kalıcı olarak kaldırılır; yoğun kuyruklar tek tek öğelerin işlenmesini geciktirebilir. Üretim davranışı bu doküman güncellemesinde denenmedi. Doğrulama kaynakları: apps/web/src/pages/files.tsx, apps/web/src/lib/bulk-run.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts ve birim testleri, apps/desktop/src/renderer/pages/FileBrowserPage.tsx.",
+  "lastReviewed": "2026-11-10",
+  "verification": "2026-11-10 tarihinde yerel olarak şu kaynaklarla karşılaştırılarak incelendi: apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts ve birim testleri, apps/desktop/src/renderer/pages/FileBrowserPage.tsx. Günlük çöp kutusu temizliği, saklama süresinde çalışma alanı sahibinin geçerli planını esas alır: Free için 7 gün, diğer planlar için 30 gün. Üretim davranışı bu doküman güncellemesinde denenmedi.",
   "related": [
     "hc-organize-files",
     "hc-move-rename"
@@ -21,8 +21,8 @@
     "bulut depolama",
     "dosya yönetimi"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "a67bef9bf12ae5a6747839871162828a7f4dfce54678f2b713944228d39c1443"
+  "sourceRevision": 8,
+  "sourceHash": "5b9d42d8872502b99579448d7213dc34ae308c1594c2cfbb57554f1cc6707ae3"
 }
 ---
 Normal toplu silme geri alınabilir. Seçilen dosyaları ve klasörlerin tüm alt ağaçlarını **Silindi** bölümüne taşır. Sonradan kalıcı olarak silinene kadar baytlar çalışma alanının depolama kullanımına sayılmaya devam eder.
@@ -32,18 +32,18 @@ Normal toplu silme geri alınabilir. Seçilen dosyaları ve klasörlerin tüm al
 ## Başlamadan önce
 
 - `delete_any_file`, oluşturan kişiden bağımsız silmeye izin verir. `delete_own_files` yalnız oturum açan kişinin sahip olduğu öğelere ve içeriği aynı sahiplik denetimini geçen alt ağaçlara uygulanır.
-- Seçilen kilitli dosya veya kilitli üst klasör altındaki silinmemiş dosya, API parçasının tamamını reddettirir. Gizli satırlar işleme alınmaz.
-- Etkin WordPress yedek kilidi ayrı bir ön denetimdir. Seçili dosya veya klasör korunan ağaca dokunuyorsa API `error: backup_locked` ile HTTP 423 döndürür. Dosya veya klasör tarafına yazmadan karma isteğin tamamını reddeder. Bu denetim geçildikten sonra sahiplik, kendi/üst klasör kilidi veya alt ağaç erişim denetimini geçemeyen klasör atlanır. Uygun klasörler işlenmeye devam eder.
+- Seçilen bir dosya kilitliyse veya silinmemiş bir dosya kilitli bir üst klasörün altındaysa o dosyanın bulunduğu en fazla 20 dosyalık grubun tamamı reddedilir. Bu yüzden gruptaki diğer dosyalar da silinmeden kalır. Gizli satırlar işleme alınmaz.
+- Etkin WordPress yedek kilidi ayrı bir ön denetimdir. Korunan ağacı etkileyen dosya grubu veya klasör için `error: backup_locked` ile HTTP 423 döner ve grup veya klasör bütünüyle reddedilir. Masaüstü uygulaması seçili dosya ve klasörleri tek istekte gönderir. Bu yüzden masaüstü uygulamasında korunan tek bir öğe bile olsa dosya veya klasör tarafına hiçbir şey yazılmadan karma isteğin tamamı reddedilir. Bu denetim geçildikten sonra böyle bir karma istekte sahiplik, kendi/üst klasör kilidi veya alt ağaç erişim denetimini geçemeyen klasör atlanır. Uygun klasörler işlenmeye devam eder.
 - Klasör seçimi, izinli anlık görüntüsündeki tüm silinmemiş alt klasör ve dosyaları içerir. Onay her alt öğeyi değil, seçilen kökleri adlandırır.
-- API istek başına en fazla 500 dosya kimliği kabul eder. Web uygulaması ilerlemeyi göstermek için tüm seçimi dosya ve klasör kimlikleri birlikte 20 öğelik sıralı parçalara böler.
+- API istek başına en fazla 500 dosya kimliği kabul eder. Web uygulaması seçilen dosyaları 20 dosya kimliğinden oluşan sıralı gruplar halinde gönderir. Ardından seçilen her klasörü, her seferinde sınırlı sayıda öğe işleyerek ayrı ayrı çöp kutusuna taşır. Böylece büyük seçimlerde de ilerleme sürer.
 
 ## Adımlar
 
 1. **Dosyalar** bölümünde kaldırılacak satırları seçin. Live Photo fotoğrafını seçmek, eş videosunu silme isteğine otomatik ekler. Onay kaç ek video bulunduğunu belirtir.
 2. Seçim çubuğunda **Sil** seçin.
 3. **Seçili öğeler silinsin mi?** başlığını okuyup ayrı dosya ve klasör sayılarını doğrulayın. Klasör varsa içindeki her şeyin de silineceği uyarısını okuyun.
-4. **Sil** düğmesine basın. Geri alınabilir silme başladıktan sonra iptal edilemez. Tüm parçaların sonuçlanmasını bekleyin.
-5. Tam başarı için **Silindi**, kısmi sonuç için parçadaki silinen ve silinemeyen sayılarıyla **Bazı öğeler silinemedi.** mesajını okuyun.
+4. **Sil** düğmesine basın. Geri alınabilir silme başladıktan sonra iptal edilemez. Her dosya grubu ve klasör tamamlanana kadar bekleyin.
+5. Tümü silinirse **Silindi**, bazıları silinemezse silinen ve silinemeyen sayılarıyla birlikte **Bazı öğeler silinemedi.** mesajı görünür. Bu mesaj yalnız sayıları bildirir, tek bir öğenin neden silinemediğini söylemez.
 6. **Silindi** bölümünü açıp amaçlanan her dosya veya klasör kökünü doğrulayın. Klasörün alt öğeleri bağımsız kökler olarak gösterilmez. Çöp kutusundaki o köke bağlı kalır ve onunla geri yüklenir.
 
 <figure class="help-screenshot"><a href="/screenshots/organize-files-overview-2026-10-12.webp"><img src="/screenshots/organize-files-overview-2026-10-12.webp" alt="Geri alınabilir silmeden önce satır onay kutularını ve toplu işlem alanını gösteren dosya.dev Dosyalar listesi." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Özellikle rol yalnız kendi yüklemelerini silebiliyorsa işlem sonrasında seçilen satırları Silindi bölümüyle karşılaştırın. <a href="/screenshots/organize-files-overview-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
@@ -54,11 +54,11 @@ Başarılı satırlar canlı listeden çıkar ve çalışma alanı sahibinin etk
 
 ## Sorun giderme
 
-- **“This file is locked and cannot be deleted.”** O parçadaki görünür bir dosyada `view_only` veya `full_lock` vardır. Seçimden çıkarın veya sahibinden kilidi değiştirmesini isteyin.
-- **“This file is inside a locked folder. Unlock the folder to delete it.”** Üst klasörün kilidini açıp kalan satırları tekrar seçin.
-- **Yanıt `error: backup_locked` ile HTTP 423.** İstenen dosya veya klasörlerden en az biri etkin korunan WordPress yedeğine dokunuyor. Karma istekteki hiçbir öğe silinmedi. Toplu seçimi yeniden yapmadan önce dönen `locked_until` zamanına kadar bekleyin.
-- **İstek tamamlandı ama klasör silinmedi.** Toplu klasör silme uygun öğelerle devam eder. Rolün gerekli bir alt öğeye izni yoksa, ağaç kilitliyse veya klasör gizliyse kökü atlar. Özel ret nedenini görmek için o klasörü ayrı silin.
-- **Başarı sayısı Silindi bölümünden büyük görünüyor.** Web uygulaması başarılı 20 öğelik isteği parça boyutu olarak sayar. Uç nokta ise gizli, eksik, zaten silinmiş veya izinsiz satırları atlayabilir. Gerçek çöp kutusu köklerini doğrulayın. Yalnız görünür kalanları yeniden deneyin.
+- **Kısmi hatadan sonra bazı dosyalar silinmeden kaldı.** `view_only` veya `full_lock` kilidi olan görünür bir dosya ya da kilitli klasördeki bir dosya, en fazla 20 dosyalık grubundaki her dosyanın reddedilmesine yol açar. Kilitli dosyayı seçimden çıkarın, sahibinden kilidi değiştirmesini isteyin veya üst klasörün kilidini açın. Ardından kalan satırları tekrar seçin. API istemcileri nedeni doğrudan alır: “This file is locked and cannot be deleted” veya “This file is inside a locked folder. Unlock the folder to delete it.”
+- **Yanıt `error: backup_locked` ile HTTP 423.** İstenen dosya veya klasörlerden en az biri etkin korunan WordPress yedeğini etkiliyor. O gruptaki veya istekteki hiçbir öğe silinmedi. Bu öğeleri yeniden seçmeden önce dönen `locked_until` zamanına kadar bekleyin.
+- **Klasör silinmedi.** Rolün gerekli bir alt öğeye izni yoksa, ağaç kilitliyse veya klasör gizliyse web uygulaması o klasörü silinemeyen olarak sayar. Asıl ret nedenini görmek için o klasörü ayrı silin. Masaüstü uygulaması gibi klasörleri `folder_ids` içinde listeleyen bir istek uygun öğelerle devam eder. Böyle bir kök klasörü atlar, diğerleri bundan etkilenmez.
+- **Büyük klasörün bir bölümü silinmeden kaldı.** Hata mesajı kaç dosyanın önceden kaldırıldığını belirtir. Bu dosyalar **Silindi** bölümündedir. Kalanlarla devam etmek için klasörü yeniden silin.
+- **Başarı sayısı Silindi bölümünden büyük görünüyor.** Web uygulaması başarılı dosya isteğini grubunun tam boyutu olarak sayar. Uç nokta ise gizli, eksik, zaten silinmiş veya izinsiz satırları atlayabilir. Gerçek çöp kutusu köklerini doğrulayın. Yalnız görünür kalanları yeniden deneyin.
 - **Hemen depolama alanı gerekiyor.** **Silindi** bölümünü açın. Doğruladığınız çöp kutusu öğelerini seçip **Kalıcı olarak sil** kullanın. Bu ayrı işlem geri alınamaz. Büyük klasörler için sınırlı sayıda öğeyi kapsayan birkaç kalıcı temizleme işlemi gerekebilir.
 
 ## İlgili kılavuzlar

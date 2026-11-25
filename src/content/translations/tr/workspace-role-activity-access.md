@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-role-activity-access",
   "locale": "tr",
-  "revision": 1,
-  "title": "Özel role etkinlik günlüğü erişimi verme",
+  "revision": 2,
+  "title": "Özel role etkinlik günlüğü erişimi verin",
   "summary": "Özel role tüm çalışma alanı etkinliklerine erişim verin. Etkinlik sayfasını ve inceleme alanlarını doğrulayın; gizli kaynakların gizlilik sınırlarını koruyun.",
   "category": "workspaces",
   "articleSlug": "workspace-role-activity-access",

@@ -1,0 +1,82 @@
+{
+  "title": {
+    "text": "Ritentare un singolo caricamento non riuscito",
+    "changed": false
+  },
+  "summary": {
+    "text": "Riprova una riga non riuscita finché i suoi dati restano in scheda, oppure scegli di nuovo file con stesso nome e dimensione dopo il ricaricamento, senza toccare quelli completati.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Codice sorgente verificato localmente il 2026-10-15; il comportamento in produzione non è stato provato per questa revisione. Verificato rispetto a: apps/web/src/pages/uploads.tsx; apps/web/src/components/uploads/upload-dock.tsx; apps/web/src/lib/upload-runner.ts; apps/web/src/stores/uploads.ts; apps/api/src/pages/api/upload/init.ts.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "caricamento ritentare un elemento",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "dettagli recupero caricamento",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "guida di dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "caricamento file",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Schema in quattro passaggi: esame dell'errore, correzione, Retry all failed dopo il ricaricamento che porta le righe senza dati a Interrupted e verifica di Resume su una riga.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Coda dei caricamenti dosya con recovery-example.txt in Error dopo Network error e azione Retry accanto alla riga.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Usa **Riprova** sulla riga di un elemento **Errore** mentre la scheda corrente conserva ancora i dati del file. Rimette in coda solo quella riga, lascia invariate quelle completate e cancella l'errore precedente durante il nuovo tentativo. **Riprova i caricamenti con errori** è un'azione collettiva separata.",
+    "changed": false
+  },
+  "body2": {
+    "text": "Dopo un ricaricamento, una riga **Errore** esistente mantiene lo stato ma non ha più i dati del file, quindi Retry sulla riga è disattivato. **Riprova i caricamenti con errori** elabora tutte le righe Error: quelle senza dati diventano **Interrotto**, mentre quelle ancora con dati vengono rimesse in coda. Solo allora appare **Riprendi** per ogni riga interrotta. Una sessione multipart conserva le parti tracciate dal server; un caricamento PUT singolo riparte da zero.",
+    "changed": false
+  },
+  "body4": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14.webp\" alt=\"Schema in quattro passaggi: esame dell'errore, correzione, Retry all failed dopo il ricaricamento che porta le righe senza dati a Interrupted e verifica di Resume su una riga.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Correggi prima la causa; dopo il ricaricamento usa <strong>Retry all failed</strong> per passare da Error a Interrupted, poi <strong>Resume</strong> solo sulla riga desiderata. <a class=\"workflow-map-full\" href=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/upload-retry-one-item-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body6": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body8": {
+    "text": "1. Espandi **Coda dei caricamenti** e leggi il messaggio completo della riga non riuscita prima di decidere se un altro tentativo può riuscire.\n2. Correggi la causa indicata: ripristina la connessione, libera spazio, cambia il file con un'estensione consentita, sblocca la destinazione o ottieni il permesso necessario.\n3. Se la riga offre ancora **Riprova**, premi una volta il suo comando; è l'unico percorso che isola una riga Error prima del ricaricamento.\n4. Se Retry è disattivato dopo il ricaricamento, scegli **Riprova i caricamenti con errori** sapendo che riguarda tutte le righe Error. Quelle senza dati diventano **Interrotto**; poi scegli **Riprendi** sulla riga desiderata e scegli il file locale con lo stesso nome e la stessa dimensione in byte.\n5. Rifiuta un file simile che attiva **Il file non corrisponde: il nome o il peso è diverso.** Osserva la riga ripresa passare da **In coda** all'avanzamento percentuale, mentre quelle completate restano **Completato**.\n6. Quando la riga raggiunge **Completato**, scegli **Apri file** o **Apri la cartella** e confronta nome e dimensione mostrata nella destinazione con la sorgente.",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/upload-error-retry-2026-10-11.webp\"><img src=\"/screenshots/upload-error-retry-2026-10-11.webp\" alt=\"Coda dei caricamenti dosya con recovery-example.txt in Error dopo Network error e azione Retry accanto alla riga.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Il comando <strong>Retry</strong> accanto al file non riuscito isola un singolo tentativo di recupero. <a href=\"/screenshots/upload-error-retry-2026-10-11.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body14": {
+    "text": "Retry sulla riga rimette in coda solo l'errore scelto. Dopo il ricaricamento, l'azione collettiva può rimettere in coda tutte le righe non riuscite ancora con dati e lascia tutte quelle senza dati in Interrupted; Resume agisce poi su una riga scelta. Un tentativo riuscito raggiunge **Completato** senza riavviare trasferimenti già completati.",
+    "changed": false
+  },
+  "body16": {
+    "text": "Il client attende automaticamente tre secondi e ritenta un rifiuto per concorrenza dello spazio di lavoro fino a cinque volte prima di mostrarlo come errore. Non premere ripetutamente Retry durante questa attesa in coda. Annullare o rimuovere la riga è diverso: l'annullamento ferma le richieste attive e segna la riga **Annullato**, mentre la rimozione cancella solo la voce dalla coda. Un tentativo con lo stesso nome può comunque diventare una nuova versione se ora esiste un elemento attivo omonimo nella destinazione.",
+    "changed": false
+  },
+  "body18": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body20": {
+    "text": "- [Risolvere un caricamento non riuscito](/troubleshooting/failed-upload)\n- [Annullare un caricamento in sicurezza](/uploading/cancel-upload)\n",
+    "changed": false
+  }
+}

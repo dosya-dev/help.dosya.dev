@@ -1,0 +1,74 @@
+{
+  "title": {
+    "text": "プロバイダーのフォルダーを1件テストインポートする",
+    "changed": false
+  },
+  "summary": {
+    "text": "本格的な移行の前に、プロバイダーのフォルダーを使ったリスクを抑えたインポートを行い、、再帰的な検出、変換、権限、インポート先のルールを確認します。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "verification": {
+    "text": "2026-10-14にapps/web/src/components/cloud-import/provider-picker-dialog.tsx、apps/api/src/lib/cloud-import/discover.ts、apps/api/src/lib/cloud-import/discover-d1.ts、apps/api/src/lib/cloud-import/transfer.tsを参照してコードをローカルで確認しました。「プロバイダーのフォルダーを1件テストインポートする」の本番環境での動作は検証しておらず、この改訂版は公開待ちです。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "クラウドインポート テストフォルダー",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "クラウドインポート プロバイダー操作",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "クラウドストレージ連携",
+    "changed": false
+  },
+  "alt7": {
+    "text": "フォルダーを1件テストインポートする4段階の手順図。件数が分かる小さな非機密フォルダーを選び、対象のワークスペースに切り替えてアップロード権限を確認します。フォルダーのルートを選び、1件選択とワークスペースルートを確認します。dosyaのコピーをたどり、本格的な移行前に代表的なファイルを開きます。",
+    "changed": false
+  },
+  "body0": {
+    "text": "テスト用には、通常の小さなファイルを数件、入れ子のフォルダーを1件、該当する場合はプロバイダー固有のドキュメントを1件含むフォルダーが便利です。現在提供されているプロバイダーインポートは現在のワークスペースのルートを対象とするため、テスト用ルートには固有の名前を付けてください。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14.webp\" alt=\"フォルダーを1件テストインポートする4段階の手順図。件数が分かる小さな非機密フォルダーを選び、対象のワークスペースに切り替えてアップロード権限を確認します。フォルダーのルートを選び、1件選択とワークスペースルートを確認します。dosyaのコピーをたどり、本格的な移行前に代表的なファイルを開きます。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>手順図は「件数が分かる小さな非機密フォルダーを選ぶ」から始まり、「dosyaのコピーをたどり、本格的な移行前に代表的なファイルを開く」で終わります。<a class=\"workflow-map-full\" href=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cloud-import-test-folder-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. 固有の名前と子項目の数が分かっている非機密のプロバイダーフォルダーを作成または選択してください。手動で確認できる程度の小さな規模にしてください。\n2. dosyaを対象のワークスペースに切り替え、クラウドインポートジョブに必要な`upload_files`権限が自分のロールにあることを確認してください。\n3. 対応するプロバイダーアカウントを開いてテストフォルダーを調べ、変換ラベルと**インポートできません。**の行をすべて記録してください。\n4. 親フォルダーに戻り、テストフォルダー自体を選択して`1 selected — importing into workspace root`を確認し、**インポート**を選択してください。\n5. 検出の表示が**インポートを準備しています。**から転送に切り替わるまで確認し、終了時の通知に表示される完了、スキップ、失敗の合計を記録してください。\n6. dosyaで新しいルートフォルダーを開き、入れ子の階層をたどって、代表的なファイルをそれぞれダウンロードまたはプレビューしてから本格的な移行に進んでください。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "body8": {
+    "text": "再帰的な検出では、同名のフォルダーを作成または再利用してインポート元の階層を保持します。非対応のプロバイダーのオブジェクトはスキップされ、エクスポートされた固有ドキュメントには表示されたOfficeまたはPDFの拡張子が付きます。検出された各ファイルには、ワークスペースの拡張子、ファイルごとの容量、空きストレージに関するポリシーが適用されます。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "body10": {
+    "text": "## 期待される結果",
+    "changed": false
+  },
+  "body12": {
+    "text": "固有の名前を付けたテスト用ルートが現在のワークスペースのルートに表示され、入れ子の階層が保持され、対応するサンプルをすべて開けます。大きなインポートを始める前に、スキップや失敗の理由を確認できます。",
+    "changed": false
+  },
+  "body14": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body16": {
+    "text": "- [クラウドアカウントを接続する](/integrations/connect-cloud-account)\n- [プロバイダーのファイルを参照する](/integrations/cloud-import-browse-provider)\n",
+    "changed": false
+  }
+}

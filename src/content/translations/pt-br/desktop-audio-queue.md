@@ -2,9 +2,9 @@
 {
   "articleId": "hc-desktop-audio-queue",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Use a fila de áudio no app para computador",
-  "summary": "Reproduza áudios da mesma pasta na ordem existente, escolha outra faixa e entenda como anterior, próxima e avanço automático funcionam nos extremos da fila.",
+  "summary": "Reproduza áudios da mesma pasta na ordem existente, escolha outra faixa e entenda como os controles de faixa anterior e próxima e o avanço automático funcionam nos extremos da fila.",
   "category": "desktop",
   "articleSlug": "desktop-audio-queue",
   "status": "published",
@@ -30,19 +30,19 @@ A fila do computador é criada automaticamente com os arquivos de áudio da mesm
 
 ## Antes de começar
 
-Abra um áudio numa pasta com pelo menos mais um arquivo de áudio reconhecido. A aba **Up next** só aparece quando a fila tem mais de uma faixa. O acesso é o mesmo dos arquivos. Não há plano nem configuração de função separados para a fila.
+Abra um áudio numa pasta com pelo menos mais um arquivo de áudio reconhecido. A aba **A seguir** só aparece quando a fila tem mais de uma faixa. O acesso é o mesmo dos arquivos. A fila não exige um plano nem uma configuração de função específicos.
 
 ## Etapas
 
-1. Abra a primeira faixa e selecione **Up next**. O indicador informa quantos áudios há na lista de arquivos da mesma pasta do visualizador.
-2. Confira a linha destacada. Cada linha mostra o número de sequência, o nome da faixa e o tamanho. A linha ativa usa um indicador de reprodução.
+1. Abra a primeira faixa e selecione **A seguir**. O indicador informa quantos áudios há na lista de arquivos da mesma pasta do visualizador.
+2. Confira a linha destacada. Cada linha mostra o número na sequência, o nome da faixa e o tamanho. A linha ativa usa um indicador de reprodução.
 3. Selecione outra linha para abrir o arquivo. O visualizador navega até o arquivo na nuvem escolhido, sem copiá-lo nem movê-lo.
-4. Use **Next** para avançar, exceto na última faixa. Selecione **Previous** nos primeiros três segundos para abrir o item anterior. Após três segundos, o botão reinicia a faixa atual em 00:00.
-5. Deixe uma faixa terminar para testar o avanço automático. Ao terminar, a reprodução abre o próximo item, se houver, e para no último.
+4. Use **Próxima faixa** para avançar, exceto na última faixa. Selecione **Faixa anterior** nos primeiros três segundos para abrir o item anterior. Após três segundos, o botão reinicia a faixa atual em 00:00.
+5. Deixe uma faixa terminar para testar o avanço automático. Quando a faixa termina, a reprodução passa ao próximo item, se houver, e para no último.
 
-<figure class="help-screenshot"><a href="/screenshots/desktop-app-overview-2026-10-13.webp"><img src="/screenshots/desktop-app-overview-2026-10-13.webp" alt="Biblioteca do dosya no computador cujos áudios da mesma pasta já carregados definem a sequência Up next." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>A fila herda este contexto do visualizador. Confirme a pasta e os arquivos da mesma pasta visíveis antes de testar a ordem. <a href="/screenshots/desktop-app-overview-2026-10-13.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/desktop-app-overview-2026-10-13.webp"><img src="/screenshots/desktop-app-overview-2026-10-13.webp" alt="Biblioteca do dosya no computador cujos áudios da mesma pasta já carregados definem a sequência Up next." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>A fila herda este contexto do visualizador. Confirme a pasta e os arquivos dela que estão visíveis antes de testar a ordem. <a href="/screenshots/desktop-app-overview-2026-10-13.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
 
-Os atalhos diferem um pouco: **Shift+Right Arrow** abre a próxima faixa. **Shift+Left Arrow** sempre abre a anterior, qualquer que seja o tempo de reprodução decorrido. O player ignora essas teclas ao digitar em campos de entrada, listas de seleção ou controles editáveis.
+Os atalhos diferem um pouco: **Shift+Seta para a direita** abre a próxima faixa. **Shift+Seta para a esquerda** sempre abre a anterior, qualquer que seja o tempo de reprodução decorrido. O player ignora essas teclas ao digitar em campos de entrada, listas de seleção ou controles editáveis.
 
 ## Resultado esperado
 
@@ -50,7 +50,7 @@ Selecionar uma linha abre exatamente aquele arquivo de áudio. Ao terminar, a re
 
 ## Solução de problemas
 
-Se **Up next** não aparecer, volte à pasta e abra uma faixa quando vários arquivos de áudio aceitos dessa pasta estiverem presentes no visualizador. Uma lista filtrada ou incompleta pode gerar uma fila com um item.
+Se **A seguir** não aparecer, volte à pasta e abra uma faixa quando vários arquivos de áudio aceitos dessa pasta estiverem presentes no visualizador. Uma lista filtrada ou incompleta pode gerar uma fila com um item.
 
 Se avançar ou voltar não fizer nada, confira se já está na extremidade correspondente da fila. Se a própria reprodução falhar, o player mostra **“Este app não consegue decodificar este formato de áudio. Baixe o arquivo para reproduzi-lo em outro app.”**
 

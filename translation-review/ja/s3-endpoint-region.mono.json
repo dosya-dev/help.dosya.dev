@@ -1,0 +1,82 @@
+{
+  "title": {
+    "text": "S3クライアントのエンドポイントとリージョンを設定する",
+    "changed": false
+  },
+  "summary": {
+    "text": "dosyaの正確なエンドポイント、署名用リージョンus-east-1、パス形式のアドレス指定、ワークスペースのバケット、1回だけ表示される認証情報をS3クライアントに設定します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14に「S3クライアントのエンドポイントとリージョンを設定する」をリリース済みの実装とローカルで照合しました：`apps/web/src/components/api-keys/api-keys-section.tsx`、`apps/api/src/pages/api/me/api-keys/s3-credentials.ts`、`apps/web/src/lib/integrations.ts`、`packages/prod-smoke/src/lanes/s3.ts`。本番環境の画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされます。未リリースの動作は記載していません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "S3 エンドポイント リージョン",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "プロトコルクライアントの手順",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "クラウドストレージ",
+    "changed": false
+  },
+  "alt7": {
+    "text": "S3クライアントのエンドポイントとリージョンを設定する4段階の手順図。APIキーの設定でS3を有効にし、S3ゲートウェイの制限を必須にします。アクセスIDと1回だけ表示されるシークレットをコピーし、ダイアログを閉じる前に両方を保存します。エンドポイント/s3とus-east-1を設定し、パス形式のアドレス指定を選択します。APIのスコープとメンバーロールの両方を満たす、許可されたキープレフィックスを一覧表示します。",
+    "changed": false
+  },
+  "body0": {
+    "text": "既存のdosya APIキーからS3認証情報を作成し、リリース済みのダイアログに表示されるゲートウェイの値を正確に設定します。S3シークレットはダイアログを閉じた後に再取得できません。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" alt=\"S3クライアントのエンドポイントとリージョンを設定する4段階の手順図。APIキーの設定でS3を有効にし、S3ゲートウェイの制限を必須にします。アクセスIDと1回だけ表示されるシークレットをコピーし、ダイアログを閉じる前に両方を保存します。エンドポイント/s3とus-east-1を設定し、パス形式のアドレス指定を選択します。APIのスコープとメンバーロールの両方を満たす、許可されたキープレフィックスを一覧表示します。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>S3クライアントを設定する手順図です。APIキーの設定でS3を有効にし、S3ゲートウェイの制限を必須にします。アクセスIDと1回だけ表示されるシークレットをコピーし、ダイアログを閉じる前に両方を保存します。エンドポイント/s3とus-east-1を設定してパス形式のアドレス指定を選び、APIスコープとメンバーロールの両方で許可されたキープレフィックスを一覧表示します。<a class=\"workflow-map-full\" href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/s3-endpoint-region-workflow-map-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 始める前に",
+    "changed": false
+  },
+  "body6": {
+    "text": "**プロフィール → API（APIキー）**で、プロトコルが制限されていないか、**「S3」ゲートウェイ**を明示的に含むキーを使ってください。ワークスペースに固定されたキーには、現在のメンバーシップとS3を利用できるロールも必要です。期限切れのキーは有効にできません。",
+    "changed": false
+  },
+  "body8": {
+    "text": "用途に合わせて**読み取り専用**、**アップロードのみ**、**フルアクセス**を選び、可能な場合はワークスペースまたはフォルダーを絞ってください。フォルダーアンカーは、その認証情報から見えるS3のルートになります。",
+    "changed": false
+  },
+  "body10": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. 対象のAPIキーの行を展開し、S3セクションで**有効化**を選択してください。キーがない場合は作成し、プロトコルの制限に**「S3」ゲートウェイ**を含めてください。\n2. **S3認証情報**で**アクセスキーID**と**シークレットアクセスキー**をコピーし、ダイアログを閉じる前に保護されたクライアントプロファイルに保存してください。\n3. 表示どおりに**エンドポイント**を`https://api.dosya.dev/s3`、**リージョン**を`us-east-1`に正確に設定してください。\n4. パス形式のアドレス指定を有効にし、正確なワークスペースIDをバケット名に使ってください。\n5. キーのスコープとロールが許可する範囲で、破壊的な変更を行わないバケットまたはプレフィックスの一覧表示を実行してください。アップロード専用キーでは既存ファイルを一覧表示できません。\n6. 目的のワークスペースが表示され、許可されている既知のキーが返されることを確認してください。その後、端末の履歴や一時ファイルから認証情報を削除してください。",
+    "changed": false
+  },
+  "body14": {
+    "text": "## 確認できる結果",
+    "changed": false
+  },
+  "body16": {
+    "text": "クライアントはAWS Signature V4を使って`/s3/{workspace-id}/…`からdosyaに接続します。アクセスキーはAPIキーの行で引き続き表示されますが、**S3認証情報**を開き直してもシークレットは再取得できません。ローテーションには新しいAPIキーが必要です。",
+    "changed": false
+  },
+  "body18": {
+    "text": "**有効化**がない場合は、キーのプロトコル制限と有効期限を調べてください。サーバーは、S3を除外したキー、期限切れのキー、ワークスペースのメンバーシップを失ったキー、S3へのアクセス権がないロールについて、S3認証情報の作成を拒否します。",
+    "changed": false
+  },
+  "body20": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body22": {
+    "text": "- [WebDAVで接続する](/integrations/webdav)\n- [プロトコルのアクセスを制限する](/developers/api-key-protocols)\n",
+    "changed": false
+  }
+}

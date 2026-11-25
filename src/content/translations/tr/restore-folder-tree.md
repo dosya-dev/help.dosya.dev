@@ -2,8 +2,8 @@
 {
   "articleId": "hc-restore-folder-tree",
   "locale": "tr",
-  "revision": 1,
-  "title": "Silinen klasör ağacını geri yükleme",
+  "revision": 3,
+  "title": "Silinen klasör ağacını geri yükleyin",
   "summary": "Silinen klasör ağacını asıl üst klasörüne veya çalışma alanının köküne geri yükleyin. Çakışmada otomatik adlandırmayı öğrenip kurtarılan alt öğeleri doğrulayın.",
   "category": "files",
   "articleSlug": "restore-folder-tree",
@@ -34,7 +34,7 @@
 - Klasörün kaldırıldığı çalışma alanında **Silindi** açın. Çöp kutusu çalışma alanına özeldir.
 - Geri yüklemede silme izinleri kullanılır. Oluşturan kişi için `delete_own_files`, başkasının klasörünü geri yüklemek için `delete_any_file` gerekir.
 - Birlikte silinen alt klasörü değil, silme işleminin kökünü seçin. Alt klasör isteği **This folder was deleted as part of another folder - restore that one instead** döndürür.
-- Kalıcı silme kurtarılamaz. Temizlik tamamlandıktan sonra kök Silindi’de yoksa bu akış onu geri yükleyemez.
+- Kalıcı olarak silinen öğeler kurtarılamaz. Temizlik tamamlandıktan sonra kök Silindi’de yoksa bu akış onu geri yükleyemez.
 
 ## Adımlar
 
@@ -54,7 +54,7 @@ Klasör ve bu çöp kutusu köküyle işaretlenmiş tüm kayıtlar tek işlemde 
 
 ## Sorun giderme
 
-- **“You don’t have permission to restore this folder.”** Rolü ilgili kendi öğelerini veya başkalarının öğelerini silme iznine sahip hesap kullanın.
+- **“You don’t have permission to restore this folder.”** Rolünde kendi öğelerini veya başkalarının öğelerini silmek için gereken izin bulunan bir hesap kullanın.
 - **Klasör köke geri yüklendi.** Asıl üst klasörü artık mevcut değil. Web bildirimi çalışma alanının köküne taşındığını belirtir. Üst klasörü geri yükledikten veya yeniden oluşturduktan sonra taşıyın.
 - **Geri yüklenen ad değişti.** Aynı düzeydeki bir klasör asıl adı kullanıyordu. dosya.dev `(99)` sınırına kadar ilk boş numaralı eki, gerekirse zaman damgalı eki seçer.
 - **WordPress yedek kilidi hedefi reddediyor.** Asıl üst klasör koruma altında. Yeniden denemeden önce yedekleme durumunu çözün.

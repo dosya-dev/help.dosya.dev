@@ -1,0 +1,80 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "Lightroomの接続コードの有効期限が切れた場合",
+    "summary": "Lightroomの承認リクエストの期限が切れた場合に、10分間有効な新しいコードで承認し、ワークスペースへの接続を確認します。",
+    "verification": "2026-10-14にapps/lightroom/dosya.lrdevplugin/DosyaAccount.lua、apps/lightroom/dosya.lrdevplugin/DosyaUI.lua、apps/api/src/lib/lightroom/connect.ts、apps/api/src/pages/api/lightroom/connect/poll.ts、apps/web/src/pages/connect/lightroom.tsxをもとにコードを確認しました。本番環境での動作は確認していません。このリビジョンは公開待ちです。",
+    "keyword0": "Lightroomの接続コードの有効期限が切れた場合",
+    "keyword1": "Lightroom 接続 公開 トラブルシューティング",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ連携",
+    "alt7": "Lightroomのコードの有効期限が切れた場合の4段階の手順図。期限切れのリクエストを閉じ、古いコードは使えないことを確認します。新しいブラウザのコードを照合し、以前の承認タブは使いません。Connected to dosyaと表示されるのを待ち、使用済みのリクエストは再使用しません。承認後にCheck connectionで新しいワークスペースの認証情報を確認します。",
+    "body0": "Lightroomの接続リクエストは600秒で期限切れになります。期限切れ、拒否済み、使用済みのリクエストは終了しており、プラグインで延長することはできません。ブラウザには最初からやり直すよう表示されます。",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14.webp\" alt=\"Lightroomのコードの有効期限が切れた場合の4段階の手順図。期限切れのリクエストを閉じ、古いコードは使えないことを確認します。新しいブラウザのコードを照合し、以前の承認タブは使いません。Connected to dosyaと表示されるのを待ち、使用済みのリクエストは再使用しません。承認後にCheck connectionで新しいワークスペースの認証情報を確認します。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>手順図は期限切れのリクエストを閉じて古いコードが使えないことを確認するところから始まり、承認後に接続と新しいワークスペースの認証情報を確認するところで終わります。 <a class=\"workflow-map-full\" href=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/lightroom-connection-code-expired-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body4": "## 手順",
+    "body6": "1. Lightroomに`The connection request expired. Start again.`と表示されたら、進行状況ダイアログを閉じてください。古いブラウザタブには**このリクエストの有効期限が切れています。**と表示される場合もあります。\n2. **ファイル → プラグインマネージャー → dosya.dev**に戻り、**Connect...**を選択して別のリクエストトークンと8文字のコードを作成してください。\n3. 新しいブラウザタブが開くのを待ち、そのコードが新しいLightroomのダイアログと一致することを確認してください。以前のタブが開いていても、そこで承認しないでください。\n4. **ギャラリーをワークスペースに公開**で目的のワークスペースを選択し、新しいリクエストの10分間の有効期限内に**許可**を選択してください。\n5. **Connected to dosya**と表示されるまで、Lightroomで確認を続けてください。`This connection request was already used. Start again.`は、別の確認ですでにそのリクエストが使用されたことを意味します。\n6. **Check connection**を実行し、ユーザーとワークスペースを確認してください。APIキーの上限が原因で承認できない場合は、**Settings → API keys**で未使用のキーを無効化してから、別のリクエストを作成してください。",
+    "body8": "**その他の終了状態を示すメッセージ。** **拒否**を選択すると`The connection was declined in the browser.`と表示されます。`Canceled.`はLightroomの進行状況ダイアログがキャンセルされたことを意味します。いずれの場合も使用可能なキーは保存されません。",
+    "body10": "**一時的なエラー。** 確認中にネットワークやサーバーのエラーが発生しても、リクエストはすぐには破棄されず、期限まで確認が続きます。**Connect...**を繰り返しクリックすると有効なリクエストが増え、誤ったコードを承認しやすくなります。",
+    "body12": "## 完了後の状態",
+    "body14": "新しいリクエストだけが承認されて使用され、Lightroomに発行されたキーが保存されます。**Check connection**には、有効期限のエラーなしで選択したワークスペースが表示されます。",
+    "body16": "## 関連ガイド",
+    "body18": "- [Lightroomを接続する](/integrations/lightroom-connect-catalog)\n- [Lightroomのギャラリーを公開する](/integrations/lightroom-publish-gallery)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "summary": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "verification": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "keyword0": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "keyword1": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "keyword2": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "keyword3": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "alt7": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body0": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body2": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body4": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body6": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body8": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body10": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body12": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body14": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body16": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    },
+    "body18": {
+      "term": "一致した英語は別の文脈やUIラベルに使われており、ここでは文脈に合う表現を使用しています。"
+    }
+  }
+}

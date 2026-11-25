@@ -2,9 +2,9 @@
 {
   "articleId": "hc-vault-lost-passphrase-plan",
   "locale": "pt-br",
-  "revision": 1,
-  "title": "Prepare-se para perder a senha do Vault",
-  "summary": "Recupere um Vault com a chave de recuperação exibida uma vez, reconheça os erros exatos de desbloqueio e só destrua a identidade se aceitar perder a leitura dos dados para sempre.",
+  "revision": 3,
+  "title": "Prepare-se para o caso de perder a senha do Vault",
+  "summary": "Recupere um Vault com a chave de recuperação exibida uma vez, reconheça os erros exatos de desbloqueio e só destrua a identidade se aceitar perder para sempre a capacidade de ler os dados.",
   "category": "files",
   "articleSlug": "vault-lost-passphrase-plan",
   "status": "published",
@@ -15,7 +15,7 @@
     "hc-vault-unlock-troubleshooting"
   ],
   "keywords": [
-    "plano para perder senha do Vault",
+    "plano para perda da senha do Vault",
     "recuperação e diagnóstico do Vault",
     "ajuda do dosya",
     "armazenamento na nuvem"

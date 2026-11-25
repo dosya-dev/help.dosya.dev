@@ -1,0 +1,34 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Verificare lo stato di uscita di un’automazione rclone",
+    "summary": "Acquisisci subito lo stato del processo rclone, conserva gli errori finali e confronta i byte di destinazione prima che l’automazione registri il trasferimento come riuscito.",
+    "verification": "Codice verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003}. La gestione dell’uscita è stata documentata senza un trasferimento in produzione.",
+    "keyword0": "rclone verificare stato uscita",
+    "keyword1": "dettagli automazione rclone",
+    "keyword2": "Guida di dosya",
+    "keyword3": "integrazione spazio di archiviazione cloud",
+    "alt7": "Flusso in quattro passaggi: esegui una copia con registro, acquisisci subito lo stato, confronta separatamente i byte e richiedi che entrambi gli stati siano zero.",
+    "alt8": "Riferimento per verificare lo stato di uscita di un’automazione rclone: panoramica rclone di dosya.",
+    "body0": "Acquisisci lo stato di rclone subito dopo il comando, prima che un altro comando della shell lo sovrascriva. L’uscita {keep00004} indica che l’esecuzione non segnala errori residui; può anche significare che non c’era nulla da trasferire e non prova la corrispondenza dei contenuti.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Flusso in quattro passaggi: esegui una copia con registro, acquisisci subito lo stato, confronta separatamente i byte e richiedi che entrambi gli stati siano zero. {keep00018}Apri lo screenshot a dimensioni originali{keep00019}.{keep00020}{keep00021}",
+    "body4": "## Passaggi",
+    "body6": "1. Esegui la copia pianificata o manuale con un registro duraturo e statistiche, specificando origine e destinazione.\n2. Nelle shell POSIX assegna {keep00005} alla riga successiva; in PowerShell assegna {keep00006} prima di elencare o verificare altro.\n3. Conserva il riepilogo finale del trasferimento e tutti gli errori precedenti. Un errore su più file può lasciare salvati correttamente i file precedenti.\n4. Se {keep00007} è diverso da zero, segna l’operazione come non riuscita e controlla la destinazione prima di riprovare. Non cancellare il registro né ripetere automaticamente l’intero gruppo.\n5. Se lo stato della copia è zero, esegui un confronto separato in sola lettura, ad esempio {keep00008}; acquisisci lo stato di quel comando separatamente.\n6. Segnala il successo solo se entrambi gli stati sono zero e i byte rappresentativi della destinazione corrispondono. Conserva con la ricevuta ora di esecuzione, percorsi, versione rclone e conteggi.",
+    "body8": "Con dosya WebDAV, un PUT riuscito con lo stesso nome crea una nuova versione del file. Un errore successivo non annulla quella versione. Analogamente, {keep00009} lascia i file presenti solo nella destinazione; la loro presenza non dimostra che questa esecuzione abbia elaborato l’origine.",
+    "body10": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Riferimento per verificare lo stato di uscita di un’automazione rclone: panoramica rclone di dosya. {keep00027}Apri lo screenshot a dimensioni originali{keep00028}.{keep00029}{keep00030}",
+    "body12": "## Risultato previsto",
+    "body14": "L’automazione registra il successo solo dopo che sia il processo di trasferimento sia il confronto indipendente terminano correttamente, con registri che identificano la singola esecuzione. Uno stato diverso da zero conserva le prove e blocca le azioni successive legate al successo.",
+    "body16": "Una pipeline della shell può nascondere il codice di rclone dietro un altro processo se il suo stato non viene acquisito correttamente. Prova lo script con un’origine volutamente mancante prima di fidarti degli avvisi, poi rimuovi quel percorso di prova.",
+    "body18": "## Guide correlate",
+    "body20": "- [Usare rclone con dosya]({keep00031})\n- [Simulare una sincronizzazione rclone]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente, non l’origine di un’importazione."
+    },
+    "body6": {
+      "term": "Match significa corrispondere, non un risultato di ricerca."
+    }
+  }
+}

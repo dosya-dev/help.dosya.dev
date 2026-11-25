@@ -3,7 +3,9 @@ import de from '../data/locales/de.json';
 import fr from '../data/locales/fr.json';
 import es from '../data/locales/es.json';
 import ptBR from '../data/locales/pt-br.json';
-const dictionaries={en:{},tr,de,fr,es,'pt-br':ptBR};
+import ja from '../data/locales/ja.json';
+import it from '../data/locales/it.json';
+const dictionaries={en:{},tr,de,fr,es,'pt-br':ptBR,ja,it};
 import {localePath,type Locale} from './locales';
 import {categories,type CategoryMeta} from './content';
 export function translator(locale:Locale) {

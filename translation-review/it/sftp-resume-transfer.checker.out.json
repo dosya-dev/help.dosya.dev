@@ -1,0 +1,104 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Riprendere un trasferimento SFTP interrotto",
+    "summary": "Riprendi i download SFTP invariati con letture a offset; riavvia i caricamenti dal byte zero per evitare corruzioni dovute a prefissi mancanti e verifica tutti i byte.",
+    "verification": "Revisione del 2026-10-14 rispetto a ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧; ⟦KEEPTOKENN⟧; ⟦KEEPTOKENO⟧; ⟦KEEPTOKENP⟧; ⟦KEEPTOKENQ⟧; ⟦KEEPTOKENR⟧; ⟦KEEPTOKENS⟧; ⟦KEEPTOKENT⟧; ⟦KEEPTOKENU⟧; ⟦KEEPTOKENV⟧; ⟦KEEPTOKENW⟧; ⟦KEEPTOKENX⟧; ⟦KEEPTOKENY⟧; ⟦KEEPTOKENZ⟧; ⟦KEEPTOKENAA⟧; ⟦KEEPTOKENAB⟧. Contabilità del traffico in uscita alla concessione per la dimensione completa verificata con getFileDownloadUrl/openRangeReader in ⟦KEEPTOKENAC⟧. Semantica della ripresa dei download derivata da READ; ripresa dei caricamenti non supportata dedotta da OPEN con scrittura vuota e assemblaggio CLOSE. La mappa sostituisce uno schema precedente fuorviante. Nessun test di trasferimento in produzione. Riferimenti ufficiali: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Correzione circoscritta verificata sul codice il 2026-10-23 rispetto a ⟦KEEPTOKENAD⟧, ⟦KEEPTOKENAE⟧, ⟦KEEPTOKENAF⟧, ⟦KEEPTOKENAG⟧ e ⟦KEEPTOKENAH⟧. Distinti i TTL della cache SFTP dalla propagazione separata della cache di autorizzazione API; precisate latenza configurabile degli elenchi e sostituzione delle versioni dove applicabile. La data di revisione dell’intero articolo e le immagini mantengono l’ambito originale. Nessuna azione in produzione. Correzione circoscritta della semantica del comando verificata il 2026-10-23 con file locali temporanei: shasum -a 256 ha stampato digest diversi per input diversi ed è terminato con exit0 senza confrontarli. Le istruzioni macOS e PowerShell richiedono ora di confrontare esplicitamente gli hash riportati. Data di revisione e immagini mantengono l’ambito originale. Nessun trasferimento in produzione.",
+    "keyword0": "riprendere trasferimento sftp",
+    "keyword1": "operazioni client SFTP",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Schema per un trasferimento SFTP interrotto: distingui download e caricamento, verifica il prefisso invariato del download, riprendi la copia parziale con reget e confronta tutti i byte.",
+    "body0": "**Riprendi un download solo se il file locale parziale è l’inizio invariato del file remoto attuale. Riavvia un caricamento interrotto dal byte zero.** Il server SFTP di dosya supporta letture con offset, ma il suo handle di scrittura parte con un buffer vuoto a ogni OPEN; l’opzione Resume del client non può ricostruire in sicurezza il prefisso esistente di un caricamento.",
+    "body2": "La distinzione conta anche se il client offre sia ⟦KEEPTOKENBN⟧ sia ⟦KEEPTOKENBO⟧. Una capacità generica del client SFTP non dimostra che sia supportata dal server di archiviazione connesso.",
+    "body4": "⟦KEEPTOKENAY⟧⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧⟦KEEPTOKENBF⟧La ripresa del download richiede byte di origine invariati; il recupero del caricamento invia l’originale completo dall’offset zero. ⟦KEEPTOKENBG⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBH⟧.⟦KEEPTOKENBI⟧⟦KEEPTOKENBJ⟧",
+    "body6": "## Decidere se riprendere",
+    "body8": "| Direzione interrotta | Recupero sicuro |\n| --- | --- |\n| Download da dosya al computer | Usa un client con offset, come OpenSSH ⟦KEEPTOKENAK⟧, solo se il file remoto e il prefisso locale non sono cambiati. |\n| Caricamento dal computer a dosya | Disattiva Resume/Append e invia di nuovo l’originale intero, preferibilmente con un nome univoco di prova o recupero. |\n| Direzione o identità del file parziale incerta | Conserva una copia del file locale parziale, poi avvia un nuovo trasferimento verso un percorso diverso. |",
+    "body10": "Per un download ripreso, il client normalmente inizia a leggere dalla lunghezza del file locale parziale. Il server accetta richieste READ con un offset in byte e restituisce EOF quando l’offset raggiunge la dimensione remota. Non confronta i byte parziali con il prefisso remoto e non negozia un’istantanea bloccata tra sessioni disconnesse. Nomi o dimensioni uguali da soli non provano che il contenuto sia invariato.",
+    "body12": "## Passaggi: riprendere un download invariato con OpenSSH",
+    "body14": "1. Conserva il file interrotto nel percorso locale esistente. Verifica spazio di lavoro, cartella remota e nome che lo hanno prodotto. Non rinominare un altro file facendolo passare per quel parziale.\n2. Riconnettiti con email e chiave API e con la chiave host SSH attendibile:",
+    "body18": "3. Al prompt entra nello stesso spazio di lavoro e nella stessa cartella remota. Confronta le informazioni ⟦KEEPTOKENAL⟧ con il trasferimento originale: una sorgente più piccola, una versione cambiata o un file diverso richiedono un nuovo download completo. Se un altro membro o un’integrazione potrebbe averlo sostituito, usa ⟦KEEPTOKENAM⟧ verso un nuovo percorso locale.\n4. Se l’origine è invariata e il file parziale è quello autentico, esegui:",
+    "body22": "Sostituisci entrambi i nomi con i percorsi reali. Il [manuale sftp](⟦KEEPTOKENBK⟧) di OpenSSH documenta ⟦KEEPTOKENAN⟧ come ripresa del download e avverte che contenuti esistenti cambiati possono corrompere il risultato. Controlla nel manuale del client installato che il comando sia supportato. Non sostituirlo con ⟦KEEPTOKENAO⟧, che riprende un caricamento.\n5. Al completamento confronta numero finale di byte e SHA-256 completo con un originale attendibile o un riferimento scaricato separatamente. Un download ripreso può raggiungere la dimensione prevista pur contenendo un prefisso diverso.",
+    "body24": "Su macOS esegui ⟦KEEPTOKENAP⟧ per stampare entrambi gli hash, poi confronta tu i due valori esadecimali; il comando non verifica automaticamente l’uguaglianza. In Windows PowerShell usa ⟦KEEPTOKENAQ⟧ per ogni copia locale e confronta gli hash riportati. Valori SHA-256 uguali confermano che tutti i byte corrispondono; confrontare i nomi non basta.",
+    "body26": "## Risultato previsto",
+    "body28": "Un download ripreso ha il numero completo di byte e lo SHA-256 dell’originale. Un caricamento riavviato compare come file cloud completo dopo la chiusura finale riuscita, senza dipendere da un precedente file parziale sul server.",
+    "body30": "## Test innocuo della ripresa del download",
+    "body32": "Usa un file remoto sacrificabile di cui possiedi già i byte originali in locale, con nome nuovo e senza modifiche contemporanee. Evita file sensibili o insostituibili. Scaricalo in ⟦KEEPTOKENAR⟧, interrompi il client dopo l’arrivo di alcuni byte e lascia il file locale parziale dov’è. Riconnettiti alla stessa origine e usa ⟦KEEPTOKENAS⟧ sullo stesso percorso del file parziale.",
+    "body34": "Confronta dimensione remota o dell’origine, dimensione locale finale e SHA-256 con l’originale. Se il client ha rimosso il file parziale o ha completato il trasferimento prima dell’interruzione, non c’è nulla da riprendere; ripeti solo con un file innocuo sufficientemente grande. Il test verifica il percorso di download del client senza affermare che la ripresa dei caricamenti in produzione funzioni. Durante la stesura non è stato eseguito un test live del protocollo.",
+    "body36": "## Recuperare un caricamento interrotto",
+    "body38": "Il gateway raccoglie le parti di scrittura per connessione e avvia il completamento del caricamento dosya al ⟦KEEPTOKENBP⟧. Non espone le parti nel buffer come file remoto parziale persistente prima di quel completamento. Perdere la connessione prima di CLOSE non lascia quindi un prefisso salvato da riprendere. Se la connessione cade durante o dopo CLOSE, l’operazione nel backend potrebbe già essere completata; controlla ⟦KEEPTOKENBQ⟧, dimensione e byte scaricati prima di decidere che il caricamento sia fallito.",
+    "body40": "Ogni nuovo OPEN di scrittura parte da parti vuote, anche se il nome del file esiste già. In questa implementazione le opzioni append, truncate e creazione esclusiva non garantiscono la conservazione dei byte precedenti né la protezione dalle collisioni. Nei caricamenti piccoli, gli intervalli non inviati possono diventare byte zero durante l’assemblaggio; l’assemblaggio multipart più grande rifiuta gli intervalli non contigui. Un caricamento ripreso solo dall’offset può quindi fallire o sostituire un file esistente con contenuto corrotto. Evita ⟦KEEPTOKENBR⟧, **Append**, ⟦KEEPTOKENAT⟧, ⟦KEEPTOKENAU⟧ e la ripresa automatica dei caricamenti del client.",
+    "body42": "Per recuperare, conserva l’originale locale completo. Scegli un nuovo nome di destinazione, riconnettiti e usa un normale ⟦KEEPTOKENAV⟧ che invii l’intero file dall’offset zero. Attendi il risultato della chiusura, poi scarica la copia cloud completa in un altro percorso locale e confronta tutti i byte o l’hash. Solo dopo la verifica organizza o sostituisci intenzionalmente la destinazione esistente.",
+    "body44": "Se lo stesso nome esiste già nel cloud, un caricamento completo normale usa il percorso di sostituzione o versione dosya. Le versioni precedenti hanno conservazione limitata: il numero predefinito è 10 e le versioni più vecchie dei proprietari gratuiti sono soggette a pulizia dopo sette giorni. Una sovrascrittura non garantisce una copia di sicurezza indefinita. Le operazioni ⟦KEEPTOKENAW⟧/⟦KEEPTOKENAX⟧ del client eliminano il contenuto cloud nel cestino, se consentito, e revocano i link di condivisione associati; non rimuovere un originale remoto valido per facilitare la ripresa. L’eliminazione definitiva perde irreversibilmente il contenuto salvato.",
+    "body46": "## Limiti, tempi ed errori",
+    "body48": "Il gateway SFTP distribuito consente caricamenti fino a **352 MiB**, ma disponibilità dello spazio, regole di dimensione o tipo di file dello spazio di lavoro e limiti espliciti della chiave o del ruolo possono essere più restrittivi. Caricare solo la parte finale non evita il limite: l’offset più alto scritto partecipa al controllo della dimensione. I normali download usano letture con offset e, da 64 MiB in su, richieste a intervalli limitati anziché una lettura dell’intero file. La ripresa può ridurre i byte ritrasmessi al client locale, ma ogni autorizzazione di download nuova o rinnovata è conteggiata per la dimensione completa del file di origine. Riaprire un download richiede una nuova autorizzazione; anche aggiornare un URL di download a intervalli scaduto può richiederne un’altra. La ripresa non garantisce quindi che la quota di traffico in uscita sia addebitata solo per la parte rimanente.",
+    "body50": "Una pausa alla chiusura finale è prevista perché il trasferimento verso l’archiviazione cloud inizia in quel momento; non è un file parziale SFTP persistente in attesa di Resume. Attendi il successo o l’errore esplicito e poi controlla la destinazione. Non è garantita una durata di completamento.",
+    "body52": "| Errore o risultato sospetto | Azione successiva |\n| --- | --- |\n| **no such file** / **no such file or directory** | Ricontrolla spazio di lavoro e percorso remoti; verifica se l’origine è stata spostata o rimossa. |\n| **handle is not open for reading** o **unknown or already-closed file handle** | Riconnettiti con un nuovo handle di download; uno disconnesso non può essere riutilizzato. |\n| **write past the … MB per-file limit** | Invia il file completo con un altro strumento di caricamento adatto; riprovare con offset non aumenta il limite. |\n| **upload finished with … bytes of non-contiguous data still parked** | Riavvia il caricamento dall’offset zero; il client ha lasciato un intervallo mancante. |\n| **close failed: API …** | Controlla lo stato API, i dettagli del criterio e File. Una percentuale di avanzamento non conferma il completamento. |\n| Dimensione corretta ma hash diverso | Conserva la copia sospetta, poi scarica nuovamente tutto da una fonte confermata in un nuovo percorso. |",
+    "body54": "La cache di accesso SFTP o del ruolo corrispondente può conservare un esito su chiave o ruolo fino a 60 secondi. L’autorizzazione API ha cache separate, quindi questo intervallo non garantisce la revoca completa; verifica il limite modificato dopo il completamento dell’invalidazione. I permessi sono ricontrollati alla chiusura di un caricamento; una destinazione revocata può rifiutare il completamento finale anche dopo aver accettato i byte. Correggi accesso o limitazioni prima di riavviare e usa una chiave SFTP dedicata senza ancoraggio di cartella né restrizione sugli IP consentiti.",
+    "body56": "## Guide correlate",
+    "body58": "- [Connessione, attendibilità e credenziali SFTP](⟦KEEPTOKENBL⟧)\n- [Versioni e recupero dei file](⟦KEEPTOKENBM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Download è sostantivo."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "alt7": {
+      "term": "Download è sostantivo."
+    },
+    "body0": {
+      "term": "Download è sostantivo; handle è termine SFTP e remoto qualifica il file."
+    },
+    "body2": {
+      "term": "Archiviazione indica il server, non la quota."
+    },
+    "body4": {
+      "term": "Download è sostantivo."
+    },
+    "body8": {
+      "term": "Download è sostantivo e remoto qualifica il file."
+    },
+    "body10": {
+      "term": "Download è sostantivo e remoto qualifica file o prefisso."
+    },
+    "body12": {
+      "term": "Download è sostantivo."
+    },
+    "body14": {
+      "term": "Remota qualifica la cartella."
+    },
+    "body18": {
+      "term": "Download è sostantivo e remota qualifica la cartella."
+    },
+    "body22": {
+      "term": "Raggiungere rende reach come verbo."
+    },
+    "body28": {
+      "term": "Download è sostantivo."
+    },
+    "body30": {
+      "term": "Download è sostantivo."
+    },
+    "body32": {
+      "term": "Remoto qualifica il file."
+    },
+    "body34": {
+      "term": "Download è sostantivo e remota qualifica la dimensione."
+    },
+    "body44": {
+      "term": "Remoto qualifica l’originale."
+    },
+    "body48": {
+      "term": "Download è sostantivo."
+    },
+    "body50": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "body52": {
+      "term": "Handle è termine SFTP; conferma rende receipt e remoti qualifica percorsi."
+    }
+  }
+}

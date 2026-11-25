@@ -2,8 +2,8 @@
 {
   "articleId": "hc-request-uploader-check-limits",
   "locale": "tr",
-  "revision": 1,
-  "title": "Yüklemeden önce dosya isteği sınırlarını kontrol etme",
+  "revision": 2,
+  "title": "Yüklemeden önce dosya isteği sınırlarını kontrol edin",
   "summary": "Aktarımdan önce kabul edilen uzantıları, dosya boyutu sınırını ve kalan kontenjanı kontrol edin. Kota veya eşzamanlı yükleyici retlerini doğru yorumlayın.",
   "category": "sharing",
   "articleSlug": "request-uploader-check-limits",
@@ -28,12 +28,12 @@
 
 ## Adımlar
 
-1. Tam istek URL’sini açın. **This request has expired**, **This request was closed** veya **No request at this link** görünüyorsa bir şey seçmeden gönderenden güncel bağlantı isteyin.
-2. Koşulları okuyun. **Accepts** kabul edilen dosya uzantılarını, **Per file** her dosyanın azami boyutunu, **Slots** istek sınırından kalan kontenjanı gösterir.
-3. Uzantıları baştaki noktayla, büyük/küçük harfi ayırmadan karşılaştırın. Tür kısıtlaması varsa uzantısız dosya reddedilir. Sıfır baytlık dosya her zaman reddedilir.
-4. Her dosyanın gerçek boyutunu **Per file** ile karşılaştırın. Birkaç küçük dosyanın toplamını bu sınıra göre değerlendirmeyin. 50 MiB üzerindeki dosyalar 10 MiB parçalarla sürdürülebilir biçimde yüklenir, ancak aynı tek dosya sınırına tabidir.
-5. Seçimi gösterilen kalan kontenjanda tutun. Kabul edilen öğeler eklenince yerel geçici hesaptan hemen sayılır ve yükleme otomatik başlar. Başka yükleyici, aktarımınız kontenjan ayırmadan önce sunucudaki son kontenjanı alabilir.
-6. Yalnızca göndereceğiniz dosyaları ekleyip her satırı izleyin. Ayrı Upload düğmesi yoktur. Reddedilen satır nedenini açıklar. Sunucu depolama kotası, yeni kilitlenen hedef veya **This request has reached its file limit.** mesajı, geçerli dosyayı da durdurabilir.
+1. İsteğin tam URL adresini açın. **This request has expired**, **This request was closed** veya **No request at this link** mesajını görüyorsanız dosya seçmeden önce gönderenden güncel bir bağlantı isteyin.
+2. Koşulları okuyun. **Accepts** kabul edilen dosya uzantılarını, **Per file** her dosyanın azami boyutunu, **Slots** ise istek sınırına göre kalan kontenjanı gösterir.
+3. Uzantıları başlarındaki noktayla birlikte, büyük/küçük harf ayrımı yapmadan karşılaştırın. Tür kısıtlaması varsa uzantısız dosyalar reddedilir. Sıfır baytlık dosyalar her zaman reddedilir.
+4. Her dosyanın gerçek boyutunu **Per file** değeriyle karşılaştırın. Birkaç küçük dosyanın toplamını bu sınıra göre değerlendirmeyin. 50 MiB üzerindeki dosyalar kaldığı yerden devam edilebilen yüklemeyle 10 MiB'lik parçalar halinde aktarılır, ancak aynı tek dosya sınırına tabidir.
+5. Seçtiğiniz dosya sayısının gösterilen kalan kontenjanı aşmamasına dikkat edin. Kabul edilen öğeler eklendikleri anda yerel geçici hesaba dahil edilir ve yükleme otomatik olarak başlar. Başka bir yükleyici, aktarımınız için kontenjan ayrılmadan önce sunucudaki son kontenjanı alabilir.
+6. Yalnızca göndereceğiniz dosyaları ekleyip her satırı izleyin. Ayrı bir Upload düğmesi yoktur. Reddedilen her satırda reddedilme nedeni açıklanır. Sunucudaki depolama kotası, hedefin sonradan kilitlenmesi veya **This request has reached its file limit.** mesajı, geçerli bir dosyanın yüklenmesini de durdurabilir.
 
 ## Beklenen sonuç
 

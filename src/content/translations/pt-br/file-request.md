@@ -2,7 +2,7 @@
 {
   "articleId": "hc-file-request",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Crie uma solicitação de envio de arquivos para um cliente",
   "summary": "Crie uma solicitação de envio para um cliente, escolha o destino e os limites, teste a página pública e confira cada arquivo recebido no espaço de trabalho.",
   "category": "sharing",
@@ -35,8 +35,8 @@ Um link de compartilhamento envia arquivos para fora. Veja o guia [Crie um link 
 
 ## Antes de começar
 
-- Selecione o espaço de trabalho que será proprietário dos arquivos recebidos. Criar uma solicitação exige a permissão **Enviar arquivos**, pois a URL a delega a alguém de fora do espaço de trabalho.
-- Escolha um destino existente, ativo e visível na subárvore de pastas permitida. Um **Full lock** configurado nessa pasta ou numa ancestral bloqueia envios públicos, mesmo que você a tenha desbloqueado pessoalmente por uma hora.
+- Selecione o espaço de trabalho que será proprietário dos arquivos recebidos. Criar uma solicitação exige a permissão **Enviar arquivos**, pois a URL delega essa permissão a alguém de fora do espaço de trabalho.
+- Escolha um destino existente, ativo e visível na subárvore de pastas permitida. Um **bloqueio completo** configurado nessa pasta ou em uma pasta ancestral bloqueia envios públicos, mesmo que você a tenha desbloqueado pessoalmente por uma hora.
 - Confira o armazenamento restante do plano da conta proprietária e qualquer limite total do espaço de trabalho. Solicitações não têm armazenamento separado: os bytes aceitos consomem a alocação comum desse espaço de trabalho.
 - Decida entre uma URL pública acessível a quem a tiver ou convites por e-mail. **Por link** não exige conta. **Por e-mail** registra e envia convites para até 100 endereços válidos numa solicitação.
 - Prepare uma amostra inofensiva. Um teste bem-sucedido usa armazenamento e uma vaga de **Máx. arquivos**. Reserve espaço para o teste e a entrega do cliente. A exclusão comum de um arquivo pelo proprietário não devolve a vaga da solicitação.
@@ -74,7 +74,7 @@ Um link de compartilhamento envia arquivos para fora. Veja o guia [Crie um link 
   <a href="/screenshots/request-created-2026-10-10.webp">
     <img src="/screenshots/request-created-2026-10-10.webp" alt="Solicitação de arquivos criada com Request link, controle Copy e botão Done." width="454" height="298" loading="lazy" decoding="async" />
   </a>
-  <figcaption>Salve a URL completa com <strong>Copy</strong>. <strong>Done</strong> fecha o resultado após registrar o endereço com segurança. <a href="/screenshots/request-created-2026-10-10.webp">Abrir captura de tela em tamanho original</a>.</figcaption>
+  <figcaption>Salve a URL completa com <strong>Copy</strong>. <strong>Done</strong> fecha o resultado depois que você registra o endereço com segurança. <a href="/screenshots/request-created-2026-10-10.webp">Abrir captura de tela em tamanho original</a>.</figcaption>
 </figure>
 
 ### Teste a página pública de envio
@@ -110,7 +110,7 @@ Um link de compartilhamento envia arquivos para fora. Veja o guia [Crie um link 
 
 ## Resultado esperado
 
-O cliente vê o comprovante de entrega com registro, o proprietário vê o mesmo nome e tamanho em bytes nos detalhes da solicitação, e o arquivo existe na estrutura de destino escolhida. O envio consome armazenamento comum do espaço de trabalho sem tornar o cliente um membro.
+O cliente vê o comprovante com os dados da entrega, o proprietário vê o mesmo nome e tamanho em bytes nos detalhes da solicitação, e o arquivo existe na estrutura de destino escolhida. O envio consome armazenamento comum do espaço de trabalho sem tornar o cliente um membro.
 
 ## Limites e recusas exatas
 
@@ -137,7 +137,7 @@ Campos vazios significam ausência de limite específico da solicitação para e
 
 ## Gerencie ou encerre a coleta
 
-Enquanto a solicitação estiver ativa, a página de detalhes oferece **Copiar link**, **Editar**, **Recipients**, a tabela de arquivos recebidos e **Revogar**. Editar regras futuras não revalida envios concluídos. Mudar o destino não move entregas anteriores.
+Enquanto a solicitação estiver ativa, a página de detalhes oferece **Copiar link**, **Editar**, **Destinatários**, a tabela de arquivos recebidos e **Revogar**. Editar regras futuras não revalida envios concluídos. Mudar o destino não move entregas anteriores.
 
 Revogar é irreversível e interrompe futuras chamadas de envio único e em várias partes. Notifica os destinatários registrados, mas mantém os arquivos concluídos no espaço de trabalho e o registro de entregas do proprietário. Use [Editar ou encerrar uma solicitação](/sharing/manage-file-request) antes de excluir material retido.
 

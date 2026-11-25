@@ -2,8 +2,8 @@
 {
   "articleId": "hc-audio-lyrics-troubleshoot",
   "locale": "pt-br",
-  "revision": 1,
-  "title": "Resolva letras de áudio ausentes",
+  "revision": 3,
+  "title": "Resolva o problema de letras ausentes no áudio",
   "summary": "Recupere a aba Letras conferindo quadros ID3 do MP3, posição nos 256 KiB iniciais, codificação e falta de letras em MP4/M4A, sem editar arquivos no dosya.",
   "category": "files",
   "articleSlug": "audio-lyrics-troubleshoot",
@@ -36,11 +36,11 @@ O player web só mostra **Letras** se o analisador de metadados encontrar letra 
 
 ## Etapas
 
-1. Abra o MP3 afetado no dosya e veja se **Letras** aparece ao lado de **Up next** e das outras seções.
+1. Abra o MP3 afetado no dosya e veja se **Letras** aparece ao lado de **A seguir** e das outras seções.
 2. Examine uma cópia local num editor confiável de metadados. Procure um quadro ID3 `USLT`/`ULT` ou um campo `TXXX`/`TXX` cuja descrição seja `USLT`, `LYRICS` ou `UNSYNCEDLYRICS`.
-3. Confirme que o quadro e o texto cabem nos metadados acessíveis nos primeiros 262.144 bytes. Uma capa grande no início pode deixar quadros posteriores fora do intervalo do dosya.
+3. Confirme que o quadro e o texto cabem nos metadados acessíveis nos primeiros 262.144 bytes. Uma capa grande no início pode deixar quadros posteriores fora do intervalo lido pelo dosya.
 4. Salve uma cópia pequena de teste com texto UTF e um quadro de letra compatível. Envie-a com um nome claramente diferente antes de substituir uma versão existente.
-5. Reabra o teste. Se **Letras** aparecer, corrija os metadados do original localmente e envie os dados corrigidos só após preservar o original de que precisar.
+5. Reabra o teste. Se **Letras** aparecer, corrija os metadados do original localmente e envie os dados corrigidos somente depois de guardar o original, caso precise dele.
 
 
 ### Como o texto de sincronização é interpretado

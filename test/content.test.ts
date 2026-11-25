@@ -61,7 +61,7 @@ describe('English help content',()=>{
   });
   it('rejects nonexistent locales, malformed routes and unsafe metadata',()=>{
     const base=files()[0];
-    expect(()=>parseArticle(`---\n${JSON.stringify({...base.data,locale:'it'})}\n---\nText`)).toThrow();
+    expect(()=>parseArticle(`---\n${JSON.stringify({...base.data,locale:'xx'})}\n---\nText`)).toThrow();
     expect(()=>parseArticle(`---\n${JSON.stringify({...base.data,articleSlug:'../admin'})}\n---\nText`)).toThrow();
   });
 });

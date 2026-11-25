@@ -1,0 +1,63 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Creare una chiave API dosya per il solo caricamento",
+    "summary": "Crea una chiave REST Upload only, avvia e completa un trasferimento di file senza accesso agli elenchi e verifica il risultato dalla risposta o da un'altra vista fidata.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts e apps/web/src/lib/api-keys.ts. Stato produzione: i controlli della transazione e del rifiuto Upload only non sono ancora stati ripetuti sul servizio attivo.",
+    "keyword0": "chiave API solo caricamento",
+    "keyword1": "operazioni chiave API",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la creazione di una chiave REST Upload only, l'avvio di un trasferimento con nome univoco, la ricevuta di completamento salvata e la verifica del rifiuto di GET files.",
+    "alt8": "Riferimento per creare una chiave API dosya per il solo caricamento: pagina REST API dosya con link Get API Key e View SDKs.",
+    "body0": "Una credenziale REST **Solo caricamento** può creare cartelle e caricare file, anche verificando lo stato del caricamento. Non può invece elencare i file.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano la creazione di una chiave REST Upload only, l'avvio di un trasferimento con nome univoco, la ricevuta di completamento salvata e la verifica del rifiuto di GET files.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro pannelli mostrano la creazione di una chiave REST Upload only, l'avvio di un trasferimento con nome univoco, il salvataggio della ricevuta di completamento e la verifica del rifiuto di GET files. <a class=\"workflow-map-full\" href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-key-upload-only-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body4": "## Configurazione compatibile",
+    "body6": "Il riquadro del permesso indica **Può caricare nuovi file. Non può leggere o eliminare quelli già presenti.** Scegli la superficie **API REST** e, se possibile, vincola la chiave a uno spazio di lavoro. Un ancoraggio alla cartella blocca REST: scegli invece la destinazione con `folder_id` nel corpo di ogni richiesta di inizializzazione del caricamento.",
+    "body8": "Per un normale caricamento REST, il ruolo nello spazio di lavoro deve includere sia `upload_files` sia `access_upload`. Solo SFTP non richiede `access_upload`, perché `access_sftp` controlla l’accesso al gateway SFTP. Per creare una cartella di destinazione serve anche `create_folders`.",
+    "body10": "## Passaggi",
+    "body12": "1. Apri **Profilo → Chiavi API**, premi **Crea una chiave API**, dai un nome all’attività di acquisizione e scegli **Solo caricamento**.\n2. In **Restrizioni e scadenza**, attiva **API REST**, vincola la chiave allo spazio di lavoro di destinazione e non impostare l’ancoraggio alla cartella.\n3. Genera il segreto, che viene mostrato una sola volta, poi avvia una piccola prova con un nome univoco usando `POST /api/upload/init` e il `folder_id` desiderato.\n4. Invia i byte tramite gli URL single-PUT o multipart restituiti e conserva `file.id` e il `size_bytes` effettivo della risposta di completamento.\n5. Esegui `GET /api/files?workspace_id=wks_…` con la credenziale di caricamento e verifica che la richiesta venga rifiutata per via dell’ambito, senza restituire un elenco.\n6. Verifica il nuovo file tramite la ricevuta di completamento, l’interfaccia dosya o una credenziale di lettura fidata separata, poi revoca la chiave di prova se è sacrificabile.",
+    "body14": "## Operazioni consentite e negate",
+    "body16": "L’intero prefisso `/api/upload` è considerato un’operazione di scrittura, incluso il percorso GET per lo stato: la chiave che ha creato una sessione può quindi riprenderla. Anche `POST /api/folders` è un’operazione di scrittura. Letture, spostamenti, eliminazioni e modifiche gestionali non sono consentiti con Upload only.",
+    "body18": "La richiesta di elenco rifiutata restituisce `This credential's scope is 'upload' and cannot perform GET /api/files`. Le regole su superficie, vincolo, ruolo, dimensione, quota, estensione, blocco e operazioni simultanee possono rifiutare prima un caricamento, con messaggi specifici.",
+    "body20": "Se esiste un file attivo omonimo, il caricamento può diventarne una nuova versione al completamento. Usa un nome di destinazione univoco se vuoi solo creare nuovi file. Il completamento conferma l’archiviazione e i metadati del file; per rimuoverlo segui la normale procedura del cestino.",
+    "body22": "## Risultato previsto",
+    "body24": "La ricevuta del caricamento identifica il file archiviato, la destinazione viene verificata da una vista indipendente e la stessa chiave riceve un 403 quando tenta di elencare i file dello spazio di lavoro.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per creare una chiave API dosya per il solo caricamento: pagina REST API dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per creare una chiave API dosya per il solo caricamento: pagina REST API dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body28": "## Guide correlate",
+    "body30": "- [Creare una chiave API](/developers/api-key)\n- [Scegliere gli ambiti della chiave](/developers/api-key-scopes)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Espressione naturale per la ricerca."
+    },
+    "body6": {
+      "term": "Pin significa vincolare lo spazio, non codice PIN; select significa scegliere."
+    },
+    "body12": {
+      "term": "Pin significa vincolare lo spazio, non codice PIN."
+    },
+    "body18": {
+      "term": "Pin indica il vincolo della chiave, non codice PIN."
+    },
+    "body20": {
+      "term": "Workflow indica la procedura, non un flusso di automazione."
+    },
+    "summary": {
+      "term": "Upload only è il nome inglese dell’opzione o figura."
+    },
+    "verification": {
+      "term": "Upload only è il nome inglese dell’opzione o figura."
+    },
+    "alt7": {
+      "term": "Upload only è il nome inglese dell’opzione o figura."
+    },
+    "body2": {
+      "term": "Upload only è il nome inglese dell’opzione o figura."
+    },
+    "body16": {
+      "term": "Upload only è il nome inglese dell’opzione o figura."
+    }
+  }
+}

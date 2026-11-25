@@ -1,0 +1,156 @@
+{
+  "title": {
+    "text": "REST APIでフォルダーとファイルを一覧表示",
+    "changed": false
+  },
+  "summary": {
+    "text": "読み取り可能なキーでGET /api/filesを呼び出し、ワークスペースまたはフォルダー内のページを順に取得します。アクセス、ロック、非表示コンテンツ、スコープに関する拒否への対処も説明します。",
+    "changed": true,
+    "why": "エラーについての説明を自然にしました。"
+  },
+  "verification": {
+    "text": "2026-10-14にコードを確認しました。apps/api/src/pages/api/files/index.ts、apps/api/src/lib/listing/folder-listing-core.ts、apps/api/src/lib/paging.ts、apps/api/src/lib/list-sort.ts、apps/api/src/lib/access/rest-scope.ts、apps/api/src/lib/access/rest-scope.unit.test.ts、apps/api/src/pages/api/files/index.homes.unit.test.ts、apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts、apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.tsで、クエリパラメーター、ページの範囲、応答フィールド、並べ替え、ワークスペースとフォルダーの制限、非表示およびロックされたフォルダーの動作、ロール権限、RESTスコープの強制を検証しました。ローカルリポジトリの証拠のみで、本番環境へのリクエストは行っていません。2026-10-22の例の修正：Pythonのページ分割例でDOSYA_WORKSPACE_IDをエクスポートし、APIリクエストなしで分離されたローカルシェル内での伝播を確認しました。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "GET /api/files 一覧",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "クラウドストレージ ファイル一覧 API",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "REST API ファイル一覧",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "ファイル ページ分割 API",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "folder_id フォルダーID",
+    "changed": false
+  },
+  "alt8": {
+    "text": "ワークスペースIDと読み取り可能なキーから、ページ分割されたメタデータとアクセス範囲の確認までのRESTファイル一覧取得の流れ。",
+    "changed": false
+  },
+  "alt9": {
+    "text": "RESTでフォルダーとファイルのメタデータを一覧表示するのに適したRead onlyを選択できるdosyaのAPIキー権限選択画面。",
+    "changed": false
+  },
+  "body0": {
+    "text": "`GET https://api.dosya.dev/api/files`を使って、ワークスペース内の1か所で表示可能なフォルダーとファイルを一覧表示します。リクエストはメタデータ、パンくずリスト、権限、ファイル一覧のページ情報を返します。ファイルの内容は返さず、共有リンクも作成しません。",
+    "changed": false
+  },
+  "body2": {
+    "text": "## 認証情報とアクセスの要件",
+    "changed": false
+  },
+  "body4": {
+    "text": "**プロトコル**で**REST API**を許可した**読み取り専用**または**フルアクセス**のAPIキーを作成してください。連携から他のワークスペースを列挙させない場合は、対象のワークスペースに固定してください。通常、フォルダーアンカー付きAPIキーはRESTで拒否されるため、このエンドポイントではフォルダーアンカーを設定せずワークスペースを固定してください。",
+    "changed": false
+  },
+  "body6": {
+    "text": "キーは、そのキーを作成したアカウントのアクセス範囲を制限します。アカウントは引き続きワークスペースのメンバーである必要があり、そのロールには`access_files`が必要です。一覧を返す前に、フォルダーのアクセス制限、非表示フォルダーのルール、完全ロック、ワークスペースのメンバーシップが確認されます。",
+    "changed": true,
+    "why": "キーを作成した主体が明確になるようにしました。"
+  },
+  "body8": {
+    "text": "**アップロードのみ**キーでは、このGETエンドポイントを呼び出せません。拒否時には対象の操作が明示されます：`This credential's scope is 'upload' and cannot perform GET /api/files`。",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" alt=\"ワークスペースIDと読み取り可能なキーから、ページ分割されたメタデータとアクセス範囲の確認までのRESTファイル一覧取得の流れ。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>既知のワークスペースのルートを一覧表示し、ページを順に取得してから、制限されたコンテンツや非表示のコンテンツが応答に含まれないことを確認してください。<a class=\"workflow-map-full\" href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/api-list-files-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/api-list-files-workflow-map-2026-10-14-dark.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body14": {
+    "text": "シークレットを非公開で設定し、`GET /api/workspaces`から返されたワークスペースIDを使用してください：",
+    "changed": false
+  },
+  "body18": {
+    "text": "`workspace_id`は必須です。省略すると`workspace_id is required`が返されます。`folder_id`を指定しない場合、このルートはワークスペースのルートを一覧表示します。メンバーのアカウントがフォルダーに制限されている場合は、その制限されたルートを一覧表示します。",
+    "changed": false
+  },
+  "body20": {
+    "text": "成功時のJSONには次が含まれます：",
+    "changed": false
+  },
+  "body22": {
+    "text": "- `folders`：現在の場所にある子フォルダーのメタデータ。\n- `files`：現在のページのファイルメタデータ。後続のファイルルートで使うIDを含みます。\n- `breadcrumbs`：サブフォルダーを一覧表示する場合の、ルートから現在のフォルダーまでの名前。\n- `workspace_id`と特定された`folder_id`。\n- 呼び出し元の現在のロールとフォルダーの状態を示す`can_lock`、`can_hide`、`folder_view_only`。\n- `pagination.page`、`per_page`、`total_files`、`total_pages`。",
+    "changed": true,
+    "why": "「解決された」を文脈に合う表現にしました。"
+  },
+  "body24": {
+    "text": "フォルダーとファイルは別々の配列です。`total_files`と`total_pages`はファイルのページを表し、子フォルダーの数ではありません。",
+    "changed": false
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/api-key-permission-2026-10-10.webp\"><img src=\"/screenshots/api-key-permission-2026-10-10.webp\" alt=\"RESTでフォルダーとファイルのメタデータを一覧表示するのに適したRead onlyを選択できるdosyaのAPIキー権限選択画面。\" width=\"582\" height=\"666\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>一覧表示には**読み取り専用**キーで十分です。同じ認証情報によるコンテンツのアップロード、移動、共有、削除も防げます。<a href=\"/screenshots/api-key-permission-2026-10-10.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body28": {
+    "text": "## サブフォルダーの一覧表示と名前による絞り込み",
+    "changed": false
+  },
+  "body30": {
+    "text": "既知のフォルダーIDを渡して、そのフォルダーの直下の項目を一覧表示します：",
+    "changed": false
+  },
+  "body34": {
+    "text": "`q`は前後の空白が取り除かれ、大文字と小文字を区別せず名前と照合されます。特殊なワイルドカード文字は、生のSQLパターンではなく検索テキストとして扱われます。フォルダーに制限されたメンバーが、許可されたサブツリーの外にあるフォルダーを明示的に指定すると、HTTP 403と`This folder is outside the folder you're confined to`が返されます。",
+    "changed": false
+  },
+  "body36": {
+    "text": "対応する並べ替えキーには`name`、`size`、`created`、`modified`、`taken`、`type`、`extension`、`version`、`uploader`、`region`、`origin`、`shares`、`comments`があります。キーを単独で指定し、`dir=asc`または`dir=desc`を併用してください。`newest`、`oldest`、`largest`、`smallest`などの従来の値も受け付けます。不明な並べ替え入力は新しい順にフォールバックします。",
+    "changed": true,
+    "why": "キーと方向の指定方法を読みやすくしました。"
+  },
+  "body38": {
+    "text": "## ファイルのすべてのページを取得",
+    "changed": false
+  },
+  "body40": {
+    "text": "標準の1ページあたりの件数は100です。`per_page`は**10–500**の範囲に収められ、`page`は1から始まります。返されたページが`pagination.total_pages`に達するまで続けてください：",
+    "changed": true,
+    "why": "件数の単位を明確にしました。"
+  },
+  "body44": {
+    "text": "オフセット方式では、ページを取得している間にファイルが変化する場合があります。安定したエクスポートのため、実行中は名前変更、アップロード、削除を同時に行わず、収集した行をファイルIDで重複排除してください。",
+    "changed": true,
+    "why": "ページ間の変化を自然な日本語にしました。"
+  },
+  "body46": {
+    "text": "## アクセスとロックの応答を解釈",
+    "changed": false
+  },
+  "body48": {
+    "text": "| 応答 | 意味と次の操作 |\n| --- | --- |\n| **401**、`Not authenticated`または無効なキーを示すテキスト | 完全なBearerトークンを設定し直し、有効期限や取り消しを確認してください。 |\n| **403**、`This API key is not permitted to use the api surface` | プロトコルの選択にREST APIを含むキーを作成してください。 |\n| **403**、`Not a member of this workspace` | ワークスペースIDを確認し、メンバーシップを復元してください。キーでメンバーシップを付与することはできません。 |\n| **403**、`You don't have access to the files page` | 現在のロールに`access_files`がありません。ワークスペースの管理者に変更を依頼してください。 |\n| **403**と`error: \"folder_locked\"`、`lock_mode: \"full_lock\"` | 連携がロックされたフォルダーに対応している場合は、許可された手順でフォルダーのロックを解除し、現在の`ut`トークンを渡してください。 |\n| **404**、`Folder not found` | このリクエスト元にとってフォルダーは存在しません。非表示フォルダーや非表示の親の配下にあるフォルダーも含まれます。この応答から非表示コンテンツを推測しないでください。 |",
+    "changed": false
+  },
+  "body50": {
+    "text": "呼び出し元に非表示コンテンツを管理する権限がない場合、非表示のファイルとフォルダーは通常の結果から除外されます。`view_only`フォルダーは引き続き一覧表示でき、クライアントがダウンロード操作を抑制できるよう、応答に`folder_view_only: true`が設定されます。",
+    "changed": false
+  },
+  "body52": {
+    "text": "## 期待される結果",
+    "changed": false
+  },
+  "body54": {
+    "text": "各リクエストはHTTP 200とともに、指定した場所で認証情報の持ち主が表示できるフォルダーとファイルだけを返します。`pagination.total_pages`に従ってページを取得すると、ファイルの内容をダウンロードしたりワークスペースを変更したりせずに、アクセス可能なファイル一式を取得できます。",
+    "changed": false
+  },
+  "body56": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body58": {
+    "text": "- [REST APIを使い始める](/developers/rest-api-quickstart)\n- [読み取り可能なAPIキーを選択](/developers/api-key-scopes)\n- [APIエラーとページ分割への対応](/developers/api-errors-pagination)\n",
+    "changed": false
+  }
+}

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-audio-lyrics",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Mostre letras sincronizadas ou incorporadas",
   "summary": "Mostre letras incorporadas ao MP3 no dosya, diferencie marcações LRC de linhas sem tempo e entenda a ausência da aba Letras sem alterar o áudio.",
   "category": "files",
@@ -33,13 +33,13 @@ O player web lê os primeiros 262.144 bytes do áudio armazenado numa requisiç�
 
 - Use MP3 com letra incorporada nos metadados. O analisador compartilhado reconhece ID3 no início do arquivo ou pela extensão MP3. A leitura de MP4 e M4A retorna título, artista, álbum, duração e capa, mas não letras.
 - O bloco da letra precisa estar no cabeçalho de metadados do próprio arquivo. Um arquivo vizinho, como song.lrc, não é carregado pelo visualizador web.
-- Abrir letras é só de leitura. Nenhum texto de letra é enviado, editado nem remetido a serviço externo de busca.
+- A visualização das letras é somente para leitura. Nenhum texto de letra é enviado, editado nem remetido a serviço externo de busca.
 
 ## Etapas
 
-1. Abra o MP3 em **Arquivos** e aguarde a requisição de metadados. Sem metadado de título, o player ainda usa o nome do arquivo.
-2. Procure **Letras** ao lado de **Up next**. A aba só aparece se houver ao menos uma linha não vazia na letra lida dos metadados.
-3. Selecione **Letras** e reproduza. Conteúdo sincronizado aceita marcações de tempo iniciais como **[mm:ss]**, **[mm:ss.xx]** ou **[mm:ss:xxx]**, inclusive várias para uma mesma linha.
+1. Abra o MP3 em **Arquivos** e aguarde a requisição de metadados. Se não houver um metadado de título, o player ainda usa o nome do arquivo.
+2. Procure **Letras** ao lado de **A seguir**. A aba só aparece se houver ao menos uma linha não vazia na letra lida dos metadados.
+3. Selecione **Letras** e inicie a reprodução. Conteúdo sincronizado aceita marcações de tempo iniciais como **[mm:ss]**, **[mm:ss.xx]** ou **[mm:ss:xxx]**, inclusive várias para uma mesma linha.
 4. Confirme que a linha atual fica em negrito quando a reprodução passa pela marcação de tempo. O painel centraliza a linha com movimento suave ou salta sem animação se a redução de movimento estiver ativa.
 5. Se não houver marcações de tempo, confira se toda linha não vazia do original aparece em ordem. As linhas ficam paradas, pois não têm marcação de tempo utilizável.
 6. Troque de faixa e confira a aba. A aba Letras da faixa anterior é fechada automaticamente se a nova não tiver letras.

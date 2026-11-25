@@ -2,9 +2,9 @@
 {
   "articleId": "hc-api-key-scopes",
   "locale": "fr",
-  "revision": 1,
-  "title": "Choisir les droits de clé API : lecture, importation ou accès total",
-  "summary": "Choisissez Read only, Importation uniquement ou Accès total selon l’opération requise, puis vérifiez une requête autorisée et un refus hors de sa portée.",
+  "revision": 3,
+  "title": "Choisir les droits d’une clé API : lecture, importation ou accès total",
+  "summary": "Choisissez Lecture seule, Importation uniquement ou Accès total selon l’opération requise, puis vérifiez qu’une requête autorisée réussit et qu’une requête hors de la portée choisie est refusée.",
   "category": "developers",
   "articleSlug": "api-key-scopes",
   "status": "published",
@@ -33,18 +33,18 @@ Les droits dosya forment des classes d’opérations distinctes, sans hiérarchi
 
 ## Modèle de droits
 
-**Read only** permet de lister et télécharger. **Importation uniquement** autorise les transactions d’importation et la création de dossiers de destination, sans lister ni supprimer les données existantes. **Accès total** couvre lecture, importation, déplacement, suppression et autres mutations de gestion, sous réserve du rôle du membre et des restrictions.
+**Lecture seule** permet de lister et télécharger. **Importation uniquement** autorise les transactions d’importation et la création de dossiers de destination, sans lister ni supprimer les données existantes. **Accès total** couvre lecture, importation, déplacement, suppression et autres modifications de gestion, sous réserve du rôle du membre et des restrictions.
 
 Pour REST, GET, HEAD et OPTIONS exigent normalement la lecture. Toutes les routes `/api/upload/*` et `POST /api/folders` exigent l’écriture. Par défaut, les mutations non classées nécessitent **Accès total**.
 
 ## Étapes
 
-1. Notez les routes et méthodes exactes que le client appellera, y compris pour vérifier ou nettoyer.
-2. Choisissez **Read only** pour uniquement lister ou télécharger, ou **Importation uniquement** si la tâche ne fait qu’importer et peut être vérifiée ailleurs.
+1. Notez les routes et méthodes exactes que le client appellera, y compris celles utilisées pour les vérifications ou le nettoyage.
+2. Choisissez **Lecture seule** pour uniquement lister ou télécharger, ou **Importation uniquement** si la tâche ne fait qu’importer et peut être vérifiée ailleurs.
 3. Ne choisissez **Accès total** que si le processus doit renommer, déplacer, partager, supprimer ou combiner lectures et écritures restreintes.
-4. Ajoutez des limites de protocole, d’espace de travail, d’origine, d’usage et d’expiration sans croire qu’elles peuvent remplacer les droits d’opération.
-5. Générez la clé et exécutez une requête prévue dont l’état et le résultat prouvent la capacité choisie.
-6. Exécutez une requête sans risque hors de cette classe et exigez `This credential's scope is '<scope>' and cannot perform METHOD /path`.
+4. Ajoutez des limites de protocole, d’espace de travail, d’origine, d’usage et d’expiration en gardant à l’esprit qu’elles ne remplacent pas les droits d’opération.
+5. Générez la clé et exécutez une requête prévue dont le statut et le résultat confirment la capacité choisie.
+6. Exécutez une requête sans risque hors de la catégorie choisie et vérifiez que la réponse est `This credential's scope is '<scope>' and cannot perform METHOD /path`.
 
 ## Précision sur l’importation
 
@@ -58,7 +58,7 @@ Les clés ne sont pas modifiables après création. Pour élargir ou réduire le
 
 La clé n’effectue que les opérations de la classe requise. La requête volontairement hors portée reçoit le refus exact. Aucune restriction n’est prise pour une autorisation supplémentaire.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Étape des droits de clé API dosya : choix de lecture, d’importation ou d’accès total pour un identifiant aux droits minimaux." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Choisissez les droits minimaux et vérifiez ce qu’ils autorisent comme ce qu’ils refusent. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Étape de définition des droits d’une clé API dosya : choix de lecture, d’importation ou d’accès total pour un identifiant aux droits minimaux." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Choisissez les droits minimaux et vérifiez ce qu’ils autorisent comme ce qu’ils refusent. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Guides associés
 

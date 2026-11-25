@@ -2,8 +2,8 @@
 {
   "articleId": "hc-s3-connect",
   "locale": "tr",
-  "revision": 1,
-  "title": "S3 uyumlu istemci bağlama",
+  "revision": 3,
+  "title": "S3 uyumlu bir istemci bağlayın",
   "summary": "Çalışma alanı kovası ve oluşturulan S3 erişim bilgileriyle yol tabanlı erişim kurun. Aktarımları doğrulayın, desteklenen işlemleri ve sınırları öğrenin.",
   "category": "integrations",
   "articleSlug": "s3-connect",
@@ -33,18 +33,18 @@ S3 istemcisini `https://api.dosya.dev/s3` adresine **yol tabanlı adresleme**, `
 
 İlgili çalışma alanını seçip **Entegrasyonlar → S3** açın. **Bağlantı ayarları**, mevcut alanın uç nokta, bölge ve kova değerlerini gösterir. **Rolünüz S3 ağ geçidini kullanmanıza izin vermiyor.** yazıyorsa istemciyi ayarlamadan sahip/yöneticiden S3 erişimi isteyin. Listeleme, yükleme, indirme ve silme rol izinleri ayrıca geçerlidir.
 
-S3, ücretsiz planın depolama alanı ve indirme hakları içinde kullanılabilir. Etkin planı ücretsiz olanlarda üç, genel olarak 20 API anahtarı sınırı vardır. Açık anahtar/rol sınırı dosya boyutunu, günlük indirme baytını, dakikadaki istekleri veya etkin aktarımları daraltabilir. Protokol planın istek sayısı ve eşzamanlılık tavanlarından muaftır. Bu, açık kısıtlamaları veya veri çıkışı sınırlarını kaldırmaz.
+S3, ücretsiz planın depolama alanı ve indirme hakları içinde kullanılabilir. Etkin planı ücretsiz olanlarda üç, genel olarak 20 API anahtarı sınırı vardır. Belirlenen anahtar/rol sınırı dosya boyutunu, günlük indirme baytını, dakikadaki istekleri veya etkin aktarımları daraltabilir. Protokol planın istek sayısı ve eşzamanlılık tavanlarından muaftır. Bu, belirlenen kısıtlamaları veya veri çıkışı sınırlarını kaldırmaz.
 
 ## Adımlar: doğru erişim çiftini oluşturun
 
 1. **Profil → API anahtarları → Yeni API anahtarı** açın. **Ne için kullanılacak?** alanına ad yazın. Bu listeleme/yükleme/indirme testi için **Tam erişim** seçin. **Salt okunur** gezinip indirmeye izin verir, yüklemeyi reddeder. **Yalnızca yükleme** nesne listeleyemez veya indiremez.
 2. **Kısıtlamalar ve geçerlilik süresi** altında **Protokoller** için **Yalnızca seçtiklerim** seçin. **S3 ağ geçidi** işaretleyip ilgili **Çalışma alanı** seçin. Kısa geçerlilik süresi belirleyin. İstemciye uygun adres, etkin saat ve kullanım kontrollerini inceleyin. **Klasör seç…**, seçilen klasörü istemcinin kökü yapabilir.
 3. **Anahtar oluştur** seçin. Gerekliyse tam `dos_…` API anahtarını da saklayın. Yalnızca oluşturulurken gösterilir. S3 istemcisi bu değeri değil ayrı çifti kullanır.
-4. Kayıtlı satırı genişletin. **S3 kimlik bilgileri** yanında **Etkinleştir** seçin. **S3 kimlik bilgileri** kutusunda **Tamam** seçmeden **Erişim anahtarı kimliği**, **Gizli erişim anahtarı**, **Uç nokta** ve **Bölge** değerlerini kopyalayın. Erişim kimliği `DOSYA` ile başlar. Oluşan sır 40 karakterlidir. İstemcinin güvenli erişim deposunda saklayın.
+4. Kayıtlı satırı genişletin. **S3 kimlik bilgileri** yanında **Etkinleştir** seçin. **S3 kimlik bilgileri** kutusunda **Tamam** seçmeden **Erişim anahtarı kimliği**, **Gizli erişim anahtarı**, **Uç nokta** ve **Bölge** değerlerini kopyalayın. Erişim kimliği `DOSYA` ile başlar. Oluşan gizli anahtar 40 karakterlidir. İstemcinin güvenli erişim deposunda saklayın.
 
 <figure class="help-screenshot"><a href="/screenshots/api-key-restrictions-2026-10-10.webp"><img src="/screenshots/api-key-restrictions-2026-10-10.webp" alt="S3 uyumlu istemci bağlantı örneği: Protokoller, Çalışma alanı ve geçerlilik kontrolleriyle Yeni API anahtarı kutusu." width="582" height="867" loading="lazy" decoding="async" /></a><figcaption>S3 uyumlu istemci bağlantı örneği: Protokoller, Çalışma alanı ve geçerlilik kontrolleriyle Yeni API anahtarı kutusu. <a href="/screenshots/api-key-restrictions-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
-Ekran görüntüsü API anahtarı kısıt formunu gösterir, sonraki S3 sırrı kutusunu değil. S3 **Etkin · göster**, erişim kimliğini tekrar gösterebilir ama sırrın yerine **(Gizli anahtar sonradan alınamaz. Yenilemek için anahtarı geçersiz kılıp yeniden oluşturun.)** koyar. Aynı anahtarı iki kez açmak **S3 credentials already exist for this API key. Delete and recreate to regenerate.** ile reddedilir. Kayıp sır için yeni anahtar/çift gerekir. İstemcileri güncelleyip eskiyi geçersiz kılın. Geri alınamaz; hem anahtarı hem S3 çiftini reddeder. Kayıtlı dosyaları silmez.
+Ekran görüntüsü API anahtarı kısıt formunu gösterir, sonraki S3 gizli anahtarı kutusunu değil. S3 **Etkin · göster**, erişim kimliğini tekrar gösterebilir ama gizli anahtarın yerine **(Gizli anahtar sonradan alınamaz. Yenilemek için anahtarı geçersiz kılıp yeniden oluşturun.)** koyar. Aynı anahtarı iki kez açmak **S3 credentials already exist for this API key. Delete and recreate to regenerate.** ile reddedilir. Kaybolan gizli anahtar için yeni anahtar/çift gerekir. İstemcileri güncelleyip eskiyi geçersiz kılın. Geri alınamaz; hem anahtarı hem S3 çiftini reddeder. Kayıtlı dosyaları silmez.
 
 ## Adımlar: bağlantı ayarlarını girin
 
@@ -54,13 +54,13 @@ Ekran görüntüsü API anahtarı kısıt formunu gösterir, sonraki S3 sırrı 
 | Bölge | `us-east-1` |
 | İmza / kimlik doğrulama | AWS Signature Version 4 |
 | Erişim anahtarı | Oluşturulan `DOSYA…` erişim anahtarı kimliği |
-| Gizli anahtar | Eşleşen S3 sırrı; `dos_…` API anahtarı değil |
+| Gizli anahtar | Eşleşen S3 gizli anahtarı; `dos_…` API anahtarı değil |
 | Adresleme | Yol tabanlı (JavaScript AWS SDK’de `forcePathStyle: true`) |
 | Kova | Entegrasyonlar → S3’ten tam çalışma alanı kimliği, örneğin `ws_example` |
 
 Kovayı sunucu adına eklemeyin. `checks/sample.txt` anahtarlı nesne `/s3/ws_example/checks/sample.txt` adresindedir. Dosyalar’da `checks` içinde `sample.txt` görünür. S3, WebDAV’in `All` koleksiyonunu eklemez. `All/sample.txt` normal klasör adı olur. Çalışma alanı yeniden adlandırılsa da kimlikleri aynen kopyalayın.
 
-Klasörle kısıtlanan anahtar, çalışma alanı kova kimliğini korur ama tüm nesne anahtarlarını **kök klasörüne göre** çözer. Kök `Projects` ise `checks/sample.txt`, `Projects/checks/sample.txt` konumuna ulaşır. Başına yeniden `Projects` eklemeyin. Üyenin ve anahtarın klasör kısıtları kesişir. Anahtar üyeden geniş ağaca, başka bağlı çalışma alanına veya silinmiş köke ulaşamaz. Rolünde gizli öğeleri görme izni veren **hide_files** yoksa anahtar sahibinin/rolünün göremediği gizli öğeler dışlanır. Anahtar bu görünürlük kurallarını bağımsız aşmaz.
+Klasörle kısıtlanan anahtar, çalışma alanı kova kimliğini korur ama tüm nesne anahtarlarını **kök klasörüne göre** çözer. Kök `Projects` ise `checks/sample.txt`, `Projects/checks/sample.txt` konumuna ulaşır. Başına yeniden `Projects` eklemeyin. Üyenin ve anahtarın klasör kısıtları kesişir. Anahtar üyenin erişebildiğinden daha geniş bir ağaca, başka bağlı çalışma alanına veya silinmiş köke ulaşamaz. Rolünde gizli öğeleri görme izni veren **hide_files** yoksa anahtar sahibinin/rolünün göremediği gizli öğeler dışlanır. Anahtar bu görünürlük kurallarını bağımsız aşmaz.
 
 ## Adımlar: örnek aktarımı doğrulayın
 
@@ -75,21 +75,21 @@ PutObject kayıttan sonra HTTP 200 ve ETag döndürür. GET nesne baytlarını v
 
 Yönlendirici kova/nesne listeleme, HEAD, yükleme/indirme, kopyalama, silme, toplu silme, dizin işaretçileri ve çok parçalı başlatma/parça yükleme/parça kopyalama/listeleme/tamamlama/iptal sunar. Toplu silme en fazla 1.000 anahtardır, her anahtarın hatasını bildirir. Parça numaraları 1–10.000, parça başına sınır 5 GiB’dir. Gerçek nesne/depolama alanı sınırınız daha düşük olabilir. Hatalı aktarım tamamlanmamış yükleme bırakabilir. Yerel iptalin parçaları sildiğini varsaymayın. İstemcinin iptal işlemini kullanın.
 
-Kovalar mevcut çalışma alanlarıdır. Erişilebilir mevcut alana CreateBucket isteği uyumluluk kontrolü olarak 200 dönebilir, çalışma alanı oluşturamaz. Kova silme, AWS IAM/ACL, yaşam döngüsü, ayarlanabilir CORS, çoğaltma, AWS S3 sürümleme ve Object Lock/saklama/hukuki koruma bu ağ geçidinde yoktur. Ayar yazmaları 501 **NotImplemented** döndürür. Bazı okumalar boş ayar veya adlandırılmış yokluk hatası döndürür. S3 değişmezliği veya hukuki koruma garantisi isteyen yazılımda bu uç noktayı seçmeyin.
+Kovalar mevcut çalışma alanlarıdır. Erişilebilir mevcut alana CreateBucket isteği uyumluluk kontrolü olarak 200 dönebilir, çalışma alanı oluşturamaz. Kova silme, AWS IAM/ACL, yaşam döngüsü, ayarlanabilir CORS, çoğaltma, AWS S3 sürümleme ve Object Lock/saklama/hukuki koruma bu ağ geçidinde yoktur. Ayar yazmaları 501 **NotImplemented** döndürür. Bazı okumalar boş ayar veya ilgili ayarın bulunamadığını belirten hata döndürür. S3 değişmezliği veya hukuki koruma garantisi isteyen yazılımda bu uç noktayı seçmeyin.
 
-Aynı dosya yoluna yüklemek AWS sürüm kimliği değil, başka **dosya.dev dosya sürümü** oluşturur. Çalışma alanının varsayılan geçmiş tavanı 10 sürümdür. Pozitif ayarlı sınır fazlayı siler. Ücretsiz sahiplerde eski sürümler yedi günlük saklama işlemine tabidir. Kurtarmak için asılları saklayın. Silinebilen bir nesne için silme isteği, nesne zaten yoksa da 204 döndürür. Mevcut dosyayı çöp kutusuna taşıyıp paylaşımlarını geçersiz kılar. Çöp kalıcı silinene kadar depolama alanı kullanır. Sahibin etkin planına göre ücretsiz planda yedi, diğerlerinde 30 gün saklanır. Kalıcı olarak silinen baytlar ve geçersiz erişim bilgileri istemciyi yeniden bağlayarak kurtarılamaz.
+Aynı dosya yoluna yüklemek AWS sürüm kimliği değil, başka **dosya.dev dosya sürümü** oluşturur. Çalışma alanının varsayılan geçmiş tavanı 10 sürümdür. Pozitif bir sınır ayarlanmışsa bu sınırı aşan sürümler silinir. Ücretsiz sahiplerde eski sürümler yedi günlük saklama işlemine tabidir. Kurtarmak için asılları saklayın. Silinebilen bir nesne için silme isteği, nesne zaten yoksa da 204 döndürür. Mevcut dosyayı çöp kutusuna taşıyıp paylaşımlarını geçersiz kılar. Çöp kalıcı olarak silinene kadar depolama alanı kullanır. Sahibin etkin planına göre ücretsiz planda yedi, diğerlerinde 30 gün saklanır. Kalıcı olarak silinen baytlar ve geçersiz erişim bilgileri istemciyi yeniden bağlayarak kurtarılamaz.
 
 ## Sorun giderme
 
 | Sonuç | Kontrol veya düzeltme |
 | --- | --- |
 | `InvalidAccessKeyId` / `The access key ID does not exist` | S3 erişim kimliğini doğrulayın. Süresi dolmuş, geçersiz kılınmış ve geçersiz anahtarlar reddedilir. |
-| `SignatureDoesNotMatch` / `The request signature does not match` | Eşleşen sırrı ve tam imzalanan adres/yolu kontrol edin. Eski isteği bırakıp istemciye yeniden imzalatın. |
+| `SignatureDoesNotMatch` / `The request signature does not match` | Eşleşen gizli anahtarı ve tam imzalanan adres/yolu kontrol edin. Eski isteği bırakıp istemciye yeniden imzalatın. |
 | `AccessDenied` / `This API key is not permitted to use the S3 gateway` | Protokollerinde S3 olan anahtar oluşturun. |
 | `This API key is pinned to a different workspace` | Anahtarın bağlı olduğu alanla eşleşen kova kimliğini kullanın. |
 | `This role is not permitted to use the S3 gateway` | Çalışma alanı sahibi/yöneticisi rolün S3 erişimini incelemeli. |
 | `Upload not allowed`, `Creating folders is not allowed` veya `Object is locked` | İşlemi rol izinleri ve hedef durumuyla eşleştirin. |
-| `EntityTooLarge` veya `QuotaExceeded` | Yeniden denemeden dosya boyutu, depolama alanı ve açık anahtar/rol sınırlarını inceleyin. |
+| `EntityTooLarge` veya `QuotaExceeded` | Yeniden denemeden dosya boyutu, depolama alanı ve belirlenen anahtar/rol sınırlarını inceleyin. |
 | 429 XML `SlowDown` | Anahtar/rol kullanım denetimi isteği veya aktarımı reddetti. Message açıklamasını okuyun. Varsa Retry-After süresine uyun. Eşzamanlılık hatasında paralelliği azaltın. Bayt hakkı için sıfırlanma veya izinli sınır değişimi gerekir. |
 | 429 JSON `{"ok":false,"error":"Too many requests"}` | Bağımsız giriş sınırına ulaşıldı: kişi başına dakikada 600, IP başına 1.200 istek. Retry-After sonuna kadar bekleyin. Sıklığı azaltıp aynı kişi/IP’yi kullanan işleri farklı zamanlara yayın. |
 

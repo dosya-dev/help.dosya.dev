@@ -1,0 +1,71 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "APIアップロードの完了と確認",
+    "summary": "マルチパートの全セグメントをアップロードしてセッションを1回完了し、失われたレスポンスをステータスから復旧して、返されたファイルレコードを安全に確認します。",
+    "alt7": "四つのパネルに、アップロード済みパート番号の確認、マルチパート完了の送信、ステータスによる失われた受領情報の復旧、返されたファイルIDとバイト数の検証が表示されています。",
+    "alt8": "「APIアップロードの完了と確認」の参照画面。Get API KeyとView SDKsのリンクがあるdosya REST API概要ページです。",
+    "body0": "マルチパートの完了処理により、アップロード済みパートがファイルレコードになります。これはセッション作成時にnullでない⟦KEEPTOKENF⟧オブジェクトが返された場合にのみ適用されます。小さな単一PUTアップロードはアップロードURLで完了します。",
+    "body4": "## 完了前に",
+    "body6": "パートを⟦KEEPTOKENG⟧にアップロードしてください。パート番号は1から始まり、⟦KEEPTOKENH⟧を超えることはできません。最後以外の各ボディは返された⟦KEEPTOKENI⟧と完全に同じサイズにします。最後のボディは空にできず、`part_size`より短くてもかまいません。現在のパートサイズは10 MiBで、どのボディもこの上限を超えることはできません。受け付け済みのパート番号を再送すると、バイトを再送する代わりに保存済みETagと⟦KEEPTOKENJ⟧が返されます。",
+    "body8": "⟦KEEPTOKENK⟧は⟦KEEPTOKENL⟧、⟦KEEPTOKENM⟧、⟦KEEPTOKENN⟧、⟦KEEPTOKENO⟧、⟦KEEPTOKENP⟧、数値の⟦KEEPTOKENQ⟧配列、⟦KEEPTOKENR⟧を返します。⟦KEEPTOKENS⟧は完了が成功するまでnullのままです。",
+    "body10": "## 手順",
+    "body12": "1. セッションのステータスを取得し、⟦KEEPTOKENT⟧を1から⟦KEEPTOKENU⟧までのすべての番号と比較します。\n2. 不足パートのみ再送します。最後以外の⟦KEEPTOKENV⟧を正確に保ち、以前の再試行に対する⟦KEEPTOKENW⟧は成功として扱います。\n3. 必要なパートがすべて揃ったら、JSONボディなしで⟦KEEPTOKENX⟧を呼び出します。\n4. HTTP 201レスポンスの⟦KEEPTOKENY⟧、実際の⟦KEEPTOKENZ⟧、⟦KEEPTOKENAA⟧、⟦KEEPTOKENAB⟧、名前、拡張子、MIMEタイプ、リージョン、作成日時を保存します。\n5. 完了レスポンスが失われた場合は再試行前にステータスエンドポイントを照会します。⟦KEEPTOKENAC⟧とnullでない⟦KEEPTOKENAD⟧で結果を復旧できます。\n6. 読み取り可能な認証情報で⟦KEEPTOKENAE⟧を取得するか、dosyaで結果を確認し、保存先、ファイル名、実際のバイト数を比較します。",
+    "body14": "## 完了レスポンス",
+    "body16": "マルチパートの完了に成功すると⟦KEEPTOKENAF⟧と⟦KEEPTOKENAG⟧が返されます。この真偽値は、結合されたパートがクライアントのダイジェストと照合されなかったことを示し、チェックサムの不一致を意味しません。",
+    "body18": "不明なセッションは⟦KEEPTOKENAH⟧で拒否されます。ストレージにマルチパートが存在しない場合は⟦KEEPTOKENAI⟧、パートが揃っていない場合は⟦KEEPTOKENAJ⟧が返されます。完了を繰り返すと409 ⟦KEEPTOKENAK⟧が返されます。古くなった要求には⟦KEEPTOKENAL⟧が返されることがあります。",
+    "body20": "保留中、アップロード中、または失敗したマルチパートセッションは、24時間操作がないと古いセッションのクリーンアップ対象になります。実際に削除される時刻は保証されません。その後のアップロード初期化でクリーンアップが予定されることがあり、1時間ごとの請求ジョブはD1-homeを対象に上限付きの処理を実行します。Durable Object-homeのセッションはその後のメンバーの操作に依存します。バックストップとして、ストレージのライフサイクルは開始から7日後に未完了のマルチパート状態を中止します。",
+    "body22": "D1-homeワークスペースでは、請求ジョブが完了済みおよび失敗したセッションの行を7日後に削除するため、失われた完了レスポンスをステータスから復旧できるのはその保持期間内です。引用したクリーンアップ処理では、Durable Object-homeセッションに同じ行の保持期間があることは確認できません。ステータスルートが応答するうちに受領情報を速やかに復旧してください。保留中の行にはクリーンアップ処理で別途600秒の期限があり、更新されない認証情報の転送枠は15分後に自動回復します。完了時にはその枠が解放されます。最終的なストレージとデータベースへの書き込みはアップロードセッションから取り消せません。その後の削除には通常のファイルのゴミ箱移動と完全削除を使用します。",
+    "body24": "既存の同名ファイルに新しいバージョンとして追加されることがあります。別のファイルが必要な場合は、保存先に一意の名前を使用してください。",
+    "body26": "## 期待される結果",
+    "body28": "HTTP 201レスポンスが完了したファイルを特定し、アップロードされたパートから数えたバイト数を返します。その後のステータスリクエストは⟦KEEPTOKENAM⟧と同じファイル識別子を返します。",
+    "verification": "2026-10-15に⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧を照合してローカルで確認しました。本番環境での再確認は未実施です。",
+    "keyword0": "API アップロード",
+    "keyword1": "REST API アップロードセッション",
+    "keyword2": "dosya ヘルプ",
+    "keyword3": "クラウドストレージ API",
+    "body2": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧四つのパネルに、アップロード済みパート番号の確認、マルチパート完了の送信、ステータスによる失われた受領情報の復旧、返されたファイルIDとバイト数の検証が表示されています。 ⟦KEEPTOKENAV⟧スクリーンショットを原寸大で開く⟦KEEPTOKENAW⟧。⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧",
+    "body30": "⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧「APIアップロードの完了と確認」の参照画面。Get API KeyとView SDKsのリンクがあるdosya REST API概要ページです。 ⟦KEEPTOKENBE⟧スクリーンショットを原寸大で開く⟦KEEPTOKENBF⟧。⟦KEEPTOKENBG⟧⟦KEEPTOKENBH⟧",
+    "body32": "## 関連ガイド",
+    "body34": "- [APIでアップロード](⟦KEEPTOKENBI⟧)\n- [REST APIクイックスタート](⟦KEEPTOKENBJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'workflow' in source but none of [ワークフロー, ワークフロー] found in target"
+    },
+    "keyword0": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'session' in source but none of [セッション] found in target"
+    },
+    "alt7": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'receipt' in source but none of [領収書, 受領票] found in target"
+    },
+    "alt8": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'api key' in source but none of [APIキー] found in target"
+    },
+    "body2": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body6": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body12": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'destination' in source but none of [インポート先] found in target"
+    },
+    "body18": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'claim' in source but none of [取得] found in target"
+    },
+    "body20": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'home' in source but none of [ホーム] found in target"
+    },
+    "body22": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'home' in source but none of [ホーム] found in target"
+    },
+    "body24": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'destination' in source but none of [インポート先] found in target"
+    },
+    "body30": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    }
+  }
+}

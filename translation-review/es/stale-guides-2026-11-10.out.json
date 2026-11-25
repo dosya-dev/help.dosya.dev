@@ -1,0 +1,73 @@
+{
+  "target": "es",
+  "results": {
+    "batch-delete-files.verification": "Revisado localmente el 10/11/2026 con apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts y sus pruebas unitarias, y apps/desktop/src/renderer/pages/FileBrowserPage.tsx. La limpieza diaria de la papelera conserva los elementos según el plan vigente del propietario del espacio de trabajo: 7 días en Free y 30 en los demás. No se probó en producción en esta actualización.",
+    "batch-delete-files.01": "- Si un archivo seleccionado está bloqueado o un archivo activo está dentro de una carpeta superior bloqueada, se rechaza todo su grupo de hasta 20 archivos, así que los demás archivos de ese grupo también siguen activos. Las filas ocultas se omiten.",
+    "batch-delete-files.02": "- El bloqueo activo de una copia de seguridad de WordPress es una comprobación previa aparte. Un grupo de archivos o una carpeta que afecte al árbol protegido devuelve HTTP 423 con `error: backup_locked` y se rechaza por completo. La aplicación de escritorio envía los archivos y carpetas seleccionados en una sola solicitud, así que allí un solo elemento protegido provoca el rechazo de toda la solicitud mixta antes de escribir ninguna de las dos partes. Superada esa comprobación, en una solicitud mixta de ese tipo se omite toda carpeta que no pase el control de propiedad, de bloqueo (propio o de una carpeta superior) o de autorización sobre su rama. Las demás carpetas se siguen procesando.",
+    "batch-delete-files.03": "- La API admite hasta 500 ID de archivos por solicitud. La aplicación web envía los archivos seleccionados en grupos secuenciales de 20 ID de archivos y después mueve cada carpeta seleccionada por separado en pasadas limitadas, para que el progreso siga avanzando en selecciones grandes.",
+    "batch-delete-files.04": "4. Pulsa **Eliminar**. El borrado recuperable no se puede cancelar una vez iniciado. Espera a que terminen todos los grupos de archivos y todas las carpetas.",
+    "batch-delete-files.05": "5. Si todo sale bien, verás **Eliminado**. Si no, verás **No se pudieron eliminar algunos elementos.** con los recuentos de eliminados y errores. Ese mensaje solo da recuentos. No indica por qué falló cada elemento.",
+    "batch-delete-files.06": "- **Algunos archivos siguen activos tras un fallo parcial.** Un archivo visible con `view_only` o `full_lock`, o un archivo dentro de una carpeta bloqueada, provoca el rechazo de todos los archivos de su grupo de hasta 20. Quita el archivo bloqueado de la selección, pide al propietario que cambie el bloqueo o desbloquea la carpeta superior, y vuelve a seleccionar las filas restantes. Los clientes de la API reciben el motivo directamente: «This file is locked and cannot be deleted» o «This file is inside a locked folder. Unlock the folder to delete it.»",
+    "batch-delete-files.07": "- **La respuesta es HTTP 423 con `error: backup_locked`.** Algún archivo o carpeta afecta a una copia de seguridad protegida activa de WordPress. No se ha borrado nada de ese grupo o solicitud. Espera hasta la hora indicada en `locked_until` antes de volver a seleccionar esos elementos.",
+    "batch-delete-files.08": "- **Una carpeta sigue activa.** La aplicación web cuenta esa carpeta como fallida si el rol carece de derechos sobre algún elemento interior necesario, el árbol está bloqueado o la carpeta está oculta. Elimínala por separado para ver el motivo concreto del rechazo. Una solicitud que incluye carpetas en `folder_ids`, como hace la aplicación de escritorio, continúa con las que puede borrar: omite esa carpeta raíz sin que fallen las demás.",
+    "batch-delete-files.09": "- **Parte de una carpeta grande sigue activa.** El mensaje de error indica cuántos archivos se habían quitado ya. Esos archivos están en **Eliminado**. Vuelve a eliminar la carpeta para continuar con el resto.",
+    "batch-delete-files.10": "- **El recuento de éxito supera los eliminados.** La web cuenta cada solicitud de archivos correcta como el tamaño completo de su grupo. El punto de conexión puede omitir filas ocultas, ausentes, ya eliminadas o no autorizadas. Verifica las raíces reales de la papelera y reintenta solo con los elementos visibles que sigan activos.",
+    "comments-and-replies.verification": "Se verificaron la página actual de conversación sobre archivos en inglés, el código web y de API y las pruebas específicas de comentarios el 12/10/2026, y el 10/11/2026 se volvieron a comprobar las teclas de envío, los controles de respuesta y los permisos de comentarios con apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx y apps/api/src/pages/api/comments/[id].ts. Las capturas usan un espacio de trabajo local aislado de propietario, datos controlados de la API actual y personas y comentarios ficticios. Se confirmaron el orden cronológico, las respuestas, el límite de 5.000 caracteres, la edición solo por el autor, la eliminación por autor, administrador o propietario a través de la API, las etiquetas de edición, la visibilidad y los bloqueos de carpetas para leer y publicar, y el texto sin formato. No se probaron notificaciones en producción ni tiempos entre usuarios.",
+    "comments-and-replies.01": "2. Pulsa el botón de enviar o **Intro**. Pulsa **Mayús+Intro** para empezar una línea nueva. Mientras un método de entrada está componiendo texto, o con la lista de menciones abierta, **Intro** confirma esa elección en vez de enviar.",
+    "comments-and-replies.02": "3. Para contestar a un comentario concreto, sitúa el puntero sobre él y elige **Responder**. En el panel de comentarios de la vista previa del archivo, **Responder** solo aparece en los comentarios de primer nivel.",
+    "comments-and-replies.03": "4. Comprueba la barra **Respondiendo a** sobre el campo. En la página de comentarios muestra el autor y una vista previa del comentario elegido. El panel de vista previa solo muestra el nombre del autor.",
+    "comments-and-replies.04": "5. Escribe y envía la respuesta. Cierra la barra de respuesta, o pulsa **Cancelar** en el panel de vista previa, si quieres volver a un comentario normal de primer nivel.",
+    "comments-and-replies.05": "4. La página de comentarios y el panel de vista previa solo muestran **Editar** y **Eliminar** en tus propios comentarios. Los propietarios y administradores del espacio de trabajo también pueden eliminar comentarios ajenos con una solicitud directa a la API, `DELETE /api/comments/{id}`, pero ninguna de las dos pantallas ofrece un control para ello. Los demás miembros no pueden editar ni eliminar textos ajenos.",
+    "comments-and-replies.06": "  <figcaption>En la página de comentarios puedes responder a cualquier comentario visible. Editar y Eliminar solo aparecen en tus mensajes. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption>",
+    "comments-and-replies.07": "Leer y publicar comentarios depende del acceso al archivo o a la carpeta en el espacio de trabajo. El miembro debe seguir perteneciendo a él, tener acceso a Archivos, respetar el límite de carpetas y superar los controles de elementos ocultos y de bloqueo de carpetas superiores.",
+    "comments-and-replies.08": "Cambiar un comentario que ya has escrito sigue su propia regla: debes ser su autor y seguir siendo miembro del espacio de trabajo. Un miembro que después quedó limitado a una carpeta o sin acceso puede seguir corrigiendo o eliminando sus propios comentarios, pero añadir una mención nueva repite todas las comprobaciones de acceso. Un propietario o administrador que elimina el comentario de otra persona solo necesita ese rol en el espacio de trabajo.",
+    "comments-and-replies.09": "El mensaje nuevo aparece en la conversación del archivo elegido. Las respuestas indican a qué comentario responden y los mensajes editados llevan **(editado)**. **Editar** y **Eliminar** solo aparecen en tus mensajes. Los demás miembros con permiso ven el mismo hilo cuando se actualiza.",
+    "comments-and-replies.10": "**Falta Editar o Eliminar.** Ambos controles solo aparecen en tus propios comentarios. Para eliminar mensajes ajenos, tienes que ser propietario o administrador y enviar una solicitud directa a la API.",
+    "desktop-one-off-upload.summary": "Elige una carpeta del espacio de trabajo en la página Subir de la aplicación de escritorio, arrastra archivos o carpetas o búscalos en el ordenador, y comprueba que se suben sin vincular de forma permanente ninguna carpeta local.",
+    "desktop-one-off-upload.verification": "Se verificó la página Subir actual de la aplicación nativa de macOS con API/D1/R2 locales aislados el 12/10/2026. Una muestra de texto de 31 bytes se subió a la raíz elegida y llegó a Completado en la cola. Selección de destino, reintento, pausa, cancelación, umbral multiparte y cancelación al cambiar de espacio de trabajo se revisaron en el código. La subida de carpetas se revisó en el código el 10/11/2026 con apps/desktop/src/renderer/pages/UploadPage.tsx y apps/desktop/src/renderer/lib/dropped-entries.ts. No se probaron Windows/Linux ni producción. Las capturas son del 12/10/2026 y anteriores a la etiqueta actual de la zona de arrastre y a sus botones Elegir archivos y Seleccionar carpeta.",
+    "desktop-one-off-upload.01": "Abre **Subir** en la barra lateral para enviar archivos o carpetas una sola vez, sin emparejar una carpeta local. Elige el destino antes de añadirlos, espera a que cada fila llegue a **Completado** y verifica la copia en la nube en Archivos.",
+    "desktop-one-off-upload.02": "Una subida puntual envía los archivos o carpetas elegidos a la carpeta prevista del espacio de trabajo. Los cambios posteriores de los originales locales no se vigilan ni se suben automáticamente.",
+    "desktop-one-off-upload.03": "  <figcaption>Elige primero el destino en <strong>Opciones de subida</strong>. El ejemplo usa <strong>Raíz</strong>. Puedes arrastrar y soltar o usar los selectores de archivos y carpetas. Las versiones actuales de la aplicación muestran los botones <strong>Elegir archivos</strong> y <strong>Seleccionar carpeta</strong> en la zona de arrastre. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption>",
+    "desktop-one-off-upload.04": "1. Arrastra archivos o carpetas desde el gestor de archivos a **Suelta aquí archivos o carpetas para subirlos** o usa **Elegir archivos** o **Seleccionar carpeta** para buscarlos en el ordenador.",
+    "desktop-one-off-upload.05": "Al añadir una carpeta, la aplicación primero la recrea con sus subcarpetas en el destino elegido, reutiliza cualquier carpeta que ya tenga el mismo nombre y luego pone en cola cada archivo en su carpeta correspondiente. Puedes añadir hasta 2.000 archivos a la vez. La aplicación te indica cuántos ha dejado fuera.",
+    "desktop-one-off-upload.06": "El destino se guarda al entrar el archivo en la cola. Cambiar después el selector de carpeta no cambia el destino de los que ya están en la cola. Elige el nuevo destino antes de añadir los siguientes.",
+    "desktop-one-off-upload.07": "Cada fila que querías subir llega a **Completado** y los archivos aparecen en la carpeta elegida del espacio de trabajo, dentro de las carpetas que hayas añadido. No se crea un emparejamiento de sincronización y los cambios locales posteriores no actualizan las copias en la nube automáticamente.",
+    "desktop-one-off-upload.08": "- La página copia los archivos y su estructura de carpetas una sola vez. No crea ningún vínculo permanente ni reproduce cambios posteriores en un árbol de carpetas.",
+    "desktop-one-off-upload.09": "**Un elemento dio error.** Lee el mensaje y revisa la conexión, el almacenamiento y los permisos. Usa Reintentar. Si el error persiste, prueba con un archivo pequeño sin importancia en la raíz del espacio de trabajo.",
+    "desktop-one-off-upload.10": "**No se pudieron crear algunas carpetas.** Los archivos que se quedaron sin carpeta de destino se omiten y la aplicación indica cuántos. Comprueba tus permisos y los nombres de las carpetas y vuelve a añadir la carpeta."
+  },
+  "terms": [],
+  "notes": {
+    "batch-delete-files.verification": {
+      "term": "'folder' and 'backup' occur only inside file paths, which stay exact"
+    },
+    "batch-delete-files.06": {
+      "term": "'select' here is the ordinary UI verb, or the catalog label Seleccionar carpeta; the glossary entry is the TV remote button"
+    },
+    "comments-and-replies.verification": {
+      "decimal": "5.000 is the thousands point the Spanish voice guide requires",
+      "term": "'source' is the code that was reviewed, rendered 'código' as in the existing text"
+    },
+    "comments-and-replies.01": {
+      "term": "'select' here is the ordinary UI verb, or the catalog label Seleccionar carpeta; the glossary entry is the TV remote button"
+    },
+    "comments-and-replies.06": {
+      "term": "'file' occurs only inside the screenshot URL, which stays exact"
+    },
+    "desktop-one-off-upload.verification": {
+      "term": "'source reviewed' is rendered 'revisó en código'; 'select' belongs to the catalog label Seleccionar carpeta"
+    },
+    "desktop-one-off-upload.03": {
+      "term": "'select' here is the ordinary UI verb, or the catalog label Seleccionar carpeta; the glossary entry is the TV remote button"
+    },
+    "desktop-one-off-upload.04": {
+      "term": "'select' here is the ordinary UI verb, or the catalog label Seleccionar carpeta; the glossary entry is the TV remote button"
+    },
+    "desktop-one-off-upload.05": {
+      "decimal": "2.000 is the thousands point the Spanish voice guide requires"
+    },
+    "comments-and-replies.09": {
+      "drift": "\"After it refreshes\" becomes \"when they reload the page\", adding a specific user action the English does not name."
+    }
+  }
+}

@@ -2,8 +2,8 @@
 {
   "articleId": "hc-carplay-now-playing",
   "locale": "tr",
-  "revision": 1,
-  "title": "Araçta Now Playing denetimlerini kullanma",
+  "revision": 3,
+  "title": "Araçta Now Playing kontrollerini kullanın",
   "summary": "CarPlay'de dosya.dev sesini yönetin; kuyruk ve üstveri davranışını öğrenin, akış veya oturum erişimi sorunlarını güvenle giderin.",
   "category": "files",
   "articleSlug": "carplay-now-playing",
@@ -27,13 +27,13 @@
 ---
 dosya.dev'de etkin bir ses oturumu varken CarPlay, Apple'ın ortak Now Playing ekranını kullanır. dosya.dev kuyruk ve üstveri bilgilerini sağlar; düzeni araç belirler.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-light-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/carplay-now-playing-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" alt="Canlı ses URL'leri, çalma komutları, üstveriler ve parçayı atlamadan önce bir yeniden denemeyle CarPlay Now Playing ekranı." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Buluttaki bir parçayı yerel kuyruğa alın, ardından Dosya URL'leri ve üstverileri çözerken araç denetimlerini kullanın. <a class="workflow-map-full" href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-light-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14-dark.webp">Tam boyutlu ekran görüntüsünü açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-light-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/carplay-now-playing-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" alt="Canlı ses URL'leri, çalma komutları, üstveriler ve parçayı atlamadan önce bir yeniden denemeyle CarPlay Now Playing ekranı." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Buluttaki bir parçayı yerel kuyruğa alın, ardından dosya.dev URL'leri ve üstverileri çözerken araç denetimlerini kullanın. <a class="workflow-map-full" href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-light-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/carplay-now-playing-workflow-map-2026-10-14-dark.webp">Tam boyutlu ekran görüntüsünü açın</a>.</figcaption></figure>
 
 ## Çalma davranışı
 
 Bu özellik yalnızca iOS'ta çalışır ve Apple'ın CarPlay ses iznini gerektirir. Şablon Playing veya Buffering durumunda açılır. dosya.dev, Up Next ve albüm sanatçısı düğmelerini devre dışı bırakır.
 
-Hizmet; oynat, duraklat, sonraki, önceki ve konum seçme komutlarını sunar. Next, dolu kuyruğun sonunda başa döner. Geçerli ve sonraki parçaların URL'leri canlıdır; diğerleri gerektiğinde çözülür. Klasör kuyruğunda yalnızca kilidi açık ses bulunur; sınır 500 öğedir.
+Hizmet; oynat, duraklat, sonraki, önceki ve konum seçme komutlarını sunar. Next, dolu kuyruğun sonunda başa döner. Geçerli ve sonraki parçaların URL'leri canlıdır; diğerleri gerektiğinde çözülür. Klasör kuyruğunda yalnızca kilidi açık ses dosyaları bulunur; sınır 500 öğedir.
 
 Başlık, sanatçı, görsel, ilerleme ve durum yerel medya merkezini kullanır. Dosya adı (son uzantısı olmadan) ve klasör/kaynak adı yedek değerlerdir. Önbelleğe alınmış ID3 veya MP4 etiketleri başlığın, sanatçının ve görselin yerini alabilir.
 
@@ -46,7 +46,7 @@ Başlık, sanatçı, görsel, ilerleme ve durum yerel medya merkezini kullanır.
 5. Birden çok parçalı kuyruk varsa Sonraki'yi kullanın; sesi ve üstveriyi doğrulayın.
 6. Sürüş öncesi telefonu kaldırın.
 
-<figure class="help-screenshot"><a href="/screenshots/preview-supported-image-2026-10-12.webp"><img src="/screenshots/preview-supported-image-2026-10-12.webp" alt="CarPlay beklenmedik ses üstverileri gösterdiğinde kaynağı incelemek için telefondaki dosya önizlemesi." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>CarPlay bir dosya adı yedeği gösteriyorsa veya beklenen parçaya geçemiyorsa telefondan kaynağı kontrol edin. <a href="/screenshots/preview-supported-image-2026-10-12.webp">Tam boyutlu ekran görüntüsünü açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/preview-supported-image-2026-10-12.webp"><img src="/screenshots/preview-supported-image-2026-10-12.webp" alt="CarPlay beklenmedik ses üstverileri gösterdiğinde kaynağı incelemek için telefondaki dosya önizlemesi." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>CarPlay yedek bilgi olarak dosya adını gösteriyorsa veya beklenen parçaya geçemiyorsa telefondan kaynağı kontrol edin. <a href="/screenshots/preview-supported-image-2026-10-12.webp">Tam boyutlu ekran görüntüsünü açın</a>.</figcaption></figure>
 
 ## Beklenen sonuç
 
@@ -59,7 +59,7 @@ Hata olduğunda dosya.dev yeni URL'yi çözümler ve önceki konumda bir kez dah
 - **Now Playing açılmıyor.** Önce sesi başlatın.
 - **Up Next yok.** dosya.dev bu özelliği devre dışı bırakır.
 - **Yalnızca dosya adı var.** Önbelleğe alma ve etiket çıkarma işlemlerinin bitmesini bekleyin.
-- **Araçta Dosya yok.** iOS derlemesinde gereken izni ve CarPlay desteğini doğrulayın; Android Auto burada uygulanmamıştır.
+- **Araçta dosya.dev görünmüyor.** iOS derlemesinde gereken izni ve CarPlay desteğini doğrulayın; burada Android Auto desteği sunulmaz.
 
 ## İlgili kılavuzlar
 

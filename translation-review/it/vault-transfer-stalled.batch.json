@@ -1,0 +1,115 @@
+{
+  "target": "it",
+  "mode": "help",
+  "screen": "Complete help article flow: Diagnose a stalled Vault transfer. Diagnose Vault uploads and downloads that appear stalled, account for in-memory processing and sequential files, and retry without duplicating success.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Diagnose a stalled Vault transfer",
+      "context": "HELP MODE: Plain-text title metadata of the files guide; no Markdown formatting. Article flow: Diagnose a stalled Vault transfer. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Diagnose Vault uploads and downloads that appear stalled, account for in-memory processing and sequential files, and retry without duplicating success.",
+      "context": "HELP MODE: Plain-text summary metadata of the files guide; no Markdown formatting. Article flow: Diagnose a stalled Vault transfer. Preserve every limit, condition, permission and consequence.",
+      "max": 197
+    },
+    {
+      "key": "verification",
+      "source": "Reviewed against {keep00000}, {keep00001}, {keep00002}, and {keep00003} on 2026-10-14. Production behavior was not queried; this revision is awaiting publication. Narrow source check on 2026-10-23: Verified {keep00004} fileDeps captures session/Space references for each async upload/download, while lock clears the active engine/store references without an abort signal; distinguished locking from guaranteed transfer cancellation. Original full-article review date retained; no production Vault action.",
+      "context": "HELP MODE: Plain-text verification metadata of the files guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 818
+    },
+    {
+      "key": "keyword0",
+      "source": "vault transfer stalled",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "Vault recovery and diagnostics",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "Dosya help",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "cloud storage",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Diagnose a stalled Vault transfer.",
+      "max": 80
+    },
+    {
+      "key": "alt7",
+      "source": "Theme-aware four-step map for waiting on the Vault busy state, checking connectivity and storage, reading the exact error, and retrying one file.",
+      "context": "HELP MODE: Screenshot alternative text for Diagnose a stalled Vault transfer. Describe the shown English screen in Italian; do not claim its controls are localized.",
+      "max": 189
+    },
+    {
+      "key": "body0",
+      "source": "The current Vault UI exposes one shared busy state rather than per-file progress. It reads each selected upload into browser memory, encrypts and uploads files sequentially, refreshes the folder, then shows one success or failure toast.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 307
+    },
+    {
+      "key": "body2",
+      "source": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}The map reflects the current single-busy-state transfer behavior rather than a nonexistent queue. {keep00016}Open full-size screenshot{keep00017}.{keep00018}{keep00019}",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1581
+    },
+    {
+      "key": "body4",
+      "source": "## Steps",
+      "context": "HELP MODE: Section heading in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body6",
+      "source": "1. Keep the Vault tab open while the busy skeleton is visible. Reloading or clearing site data can interrupt the operation and provides no resume queue. Locking clears the active UI session but is not a transfer-cancel guarantee: work already holding its encryption state or a request already in flight can still complete. Unlock and refresh the destination before retrying.\n2. For a multi-file upload, allow earlier files to finish before assuming the last one is stuck. {keep00005} processes the selected list one file at a time and reports success only after a folder refresh.\n3. Check browser connectivity, active workspace storage, upload policy, and that the Space is associated with a live workspace. On a scope-required refusal, the web store attaches the Space to the active workspace and retries once.\n4. Read the red Vault error and toast. Upload failures use {keep00022} with a {keep00023} action; download failures use {keep00024}. The fallback messages are {keep00006} and {keep00007}\n5. Refresh the folder before retrying. A prior operation may have committed even if the final refresh or toast failed, so confirm whether the filename already exists.\n6. Retry one small file or download at a time. Vault chunks plaintext with a 4 MiB maximum chunk size, but the web store still holds the selected file or reconstructed download in memory.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1815
+    },
+    {
+      "key": "body8",
+      "source": "**Concurrency recovery.** The encrypted client can re-seal and retry a file commit up to five times when the workspace key rotates. A hot workspace that continues changing can eventually return an error instead of waiting forever.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 299
+    },
+    {
+      "key": "body10",
+      "source": "**No background guarantee.** The browser Vault flow does not promise continued transfer after the tab closes or the device sleeps. For large files, keep the browser active and avoid memory pressure from many simultaneous tabs.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 294
+    },
+    {
+      "key": "body12",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body14",
+      "source": "The retried item either appears once in the refreshed encrypted folder or produces a specific visible error that can be reported. You do not rely on a progress percentage or resumable queue the current Vault UI does not provide.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 297
+    },
+    {
+      "key": "body16",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body18",
+      "source": "- [Recover and reopen a Vault identity]({keep00020})\n- [Fix passphrase and recovery-key unlock problems]({keep00021})\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in files. Flow: Diagnose a stalled Vault transfer. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 190
+    }
+  ]
+}

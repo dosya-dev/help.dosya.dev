@@ -1,0 +1,38 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Verifica una modifica API prima del passaggio successivo",
+    "summary": "Verifica ogni scrittura API con la ricevuta della route e una lettura dello stato finale, usando i bookmark D1 solo per ordinare le parti della richiesta basate su D1.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} e {keep00007}. Non sono state eseguite modifiche in produzione.",
+    "keyword0": "verifica modifica API",
+    "keyword1": "precauzioni per modifiche API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano come definire una condizione finale, conservare la ricevuta della route, limitare i bookmark all'ordine D1 e confrontare una lettura di verifica specifica della route.",
+    "alt8": "Panoramica per sviluppatori dosya con punti di accesso ad API e SDK per verificare una modifica API prima del passaggio successivo.",
+    "body0": "Una risposta 2xx dimostra che la route ha accettato il proprio contratto; una lettura specifica della route dimostra che il passo seguente può osservare lo stato previsto. {keep00008} di dosya ordina le letture della sessione D1, mentre il contenuto del file può risiedere in un oggetto dello spazio di lavoro esterno a tale ordine.",
+    "body2": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}Il diagramma mostra come definire una condizione finale, conservare la ricevuta della route, limitare {keep00009} all'ordine basato su D1 e confrontare una lettura di verifica specifica della route. {keep00021}Apri lo screenshot a dimensione intera{keep00022}.{keep00023}{keep00024}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Definisci la condizione finale prima di inviare la modifica: ID, cartella padre, nome, stato di eliminazione, versione o dimensione esatta in byte.\n- Verifica come la route gestisce le ripetizioni. Il caricamento in un'unica richiesta ha una chiave di idempotenza; un DELETE diretto può eliminare definitivamente il file alla seconda chiamata.\n- Conserva stato e corpo della risposta come ricevuta dell'operazione. Se presente, conserva {keep00010} per le successive letture D1.",
+    "body8": "## Passaggi",
+    "body10": "1. Leggi la risorsa e registra ID e stato attuali. Scarta un'ipotesi locale non aggiornata prima che diventi una richiesta di scrittura.\n2. Invia una sola modifica con ambito limitato. Richiedi lo stato e i campi documentati, come {keep00011} per spostamento o rinomina oppure una ricevuta del file caricato.\n3. Acquisisci {keep00012} quando la risposta lo fornisce. Invialo nella richiesta successiva per ordinare la sessione D1 di quella richiesta; non crea un ordine tra archivi per un oggetto dello spazio di lavoro.\n4. Esegui la lettura di verifica adatta alla modifica: recupera lo stesso ID dopo uno spostamento o una rinomina, consulta l'elenco degli eliminati dopo lo spostamento nel cestino oppure recupera il file tramite l'ID restituito dal caricamento.\n5. Confronta la lettura con la condizione finale definita. Un vecchio elenco vuoto non prova che l'elemento esista nel nuovo stato previsto.\n6. Salva la ricevuta della modifica e lo stato verificato prima della prossima azione dipendente. Se la verifica non è conclusiva, fermati ed esamina la situazione invece di ripetere una scrittura non sicura.",
+    "body12": "{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Verifica una modifica API prima del passaggio successivo”. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}{keep00033}",
+    "body14": "## Risultato previsto",
+    "body16": "La ricevuta e la lettura specifica della route concordano sulla stessa risorsa e sullo stato confermato. L'automazione successiva parte solo quando la condizione finale specifica dell'operazione è visibile; un bookmark aiuta solo quando la lettura usa D1.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**La modifica è riuscita ma la lettura sembra non aggiornata.** Verifica che la richiesta punti allo stesso ID e allo stesso spazio di lavoro. Trasmetti il bookmark della risposta per lo stato D1, ma valuta il contenuto dell'oggetto dello spazio di lavoro dalla risposta della route.",
+    "body22": "**La risposta è andata persa.** Prima leggi lo stato. Ripeti la richiesta solo se la route documenta l'idempotenza o la precondizione osservata dimostra che la richiesta originale non è stata applicata.",
+    "body24": "**La vecchia posizione è vuota.** Controlla la destinazione o l'elenco degli eliminati per ID; l'assenza non è una condizione finale completa.",
+    "body26": "## Guide correlate",
+    "body28": "- [Usa le operazioni sulle cartelle]({keep00034})\n- [Guida rapida all'API REST]({keep00035})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I pannelli mostrano il flusso attraverso le sue fasi."
+    }
+  }
+}

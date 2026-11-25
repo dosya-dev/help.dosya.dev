@@ -1,0 +1,48 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Elencare cartelle e prefissi tramite S3",
+    "summary": "Elenca uno spazio di lavoro dosya per prefisso e delimitatore barra, segui ogni pagina da 1.000 chiavi e distingui gli oggetti file dai prefissi comuni delle cartelle.",
+    "verification": "Verificato localmente per “Elencare cartelle e prefissi tramite S3” rispetto all'implementazione rilasciata il 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`. La superficie in produzione resta instradata da `⟦KEEPTOKEND⟧` e dai gestori API corrispondenti; non è descritto alcun comportamento non rilasciato.",
+    "keyword0": "S3 elencare prefissi",
+    "keyword1": "operazioni client compatibile S3",
+    "keyword2": "guida di dosya",
+    "keyword3": "integrazione spazio di archiviazione cloud",
+    "alt7": "Flusso in quattro passaggi per elencare cartelle e prefissi tramite S3: usa l'ID esatto dello spazio di lavoro come contenitore, non il nome visualizzato. Elenca con delimitatore barra e limite di pagina, richiedendo al massimo 1.000 chiavi. Restringi a un prefisso figlio rispettando maiuscole e barra finale. Segui i token di continuazione pagina per pagina e fermati quando IsTruncated è false.",
+    "alt8": "Riferimento per “Elencare cartelle e prefissi tramite S3”: panoramica dell'accesso compatibile S3 di dosya.",
+    "body0": "dosya associa ogni spazio di lavoro a un contenitore S3 denominato con il suo ID. I nomi di file e cartelle diventano chiavi; un delimitatore barra restituisce i file immediati come oggetti e le cartelle immediate come ⟦KEEPTOKENE⟧.",
+    "body2": "⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧Lo schema mostra come elencare cartelle e prefissi tramite S3: usa l'ID esatto dello spazio di lavoro come contenitore, non il nome visualizzato; elenca con delimitatore barra e limite di pagina, richiedendo al massimo 1.000 chiavi; restringi a un prefisso figlio rispettando maiuscole e barra finale; segui i token di continuazione pagina per pagina e fermati quando IsTruncated è false. ⟦KEEPTOKENY⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENZ⟧.⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "Usa una chiave API con permesso di lettura o accesso completo e S3 consentito. Una chiave per il solo caricamento può elencare i contenitori per avviare il client, ma l'elenco degli oggetti restituisce **AccessDenied: API key scope 'upload' cannot list files**. Il ruolo del membro deve consentire sia S3 sia l'accesso ai file.",
+    "body8": "Una chiave ancorata a una cartella parte da questa come radice logica. I prefissi sono relativi all'ancoraggio: non anteporre il percorso superiore nascosto.",
+    "body10": "## Passaggi",
+    "body12": "1. Elenca i contenitori e scegli il valore ⟦KEEPTOKENF⟧ esatto dello spazio di lavoro; non sostituirlo con il nome visualizzato.\n2. Richiedi la radice con ⟦KEEPTOKENG⟧ e ⟦KEEPTOKENH⟧ pari o inferiore a ⟦KEEPTOKENI⟧.\n3. Separa le voci ⟦KEEPTOKENJ⟧ restituite da ⟦KEEPTOKENK⟧; un prefisso comune termina con ⟦KEEPTOKENL⟧ e rappresenta una cartella dosya.\n4. Scegli un prefisso figlio, ad esempio ⟦KEEPTOKENM⟧, e invia la richiesta successiva rispettando maiuscole e barra finale.\n5. Quando ⟦KEEPTOKENN⟧ è true, passa ⟦KEEPTOKENO⟧ alla richiesta V2 successiva; i client V1 devono continuare con ⟦KEEPTOKENP⟧.\n6. Fermati solo quando l'ultima pagina indica che non ci sono risultati troncati, poi confronta l'insieme completo con la cartella consentita in dosya.",
+    "body14": "⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧Riferimento per “Elencare cartelle e prefissi tramite S3”: panoramica dell'accesso compatibile S3 di dosya. ⟦KEEPTOKENAH⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAI⟧.⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧",
+    "body16": "## Risultato previsto",
+    "body18": "Il client percorre l'albero dosya accessibile senza saltare voci dopo i primi 1.000 risultati. I prefissi corrispondenti a un file esatto restituiscono solo quel file, i prefissi parziali filtrano gli elementi allo stesso livello e un prefisso inesistente dà un risultato vuoto senza estendere la ricerca alla radice del contenitore.",
+    "body20": "Se il contenitore appare ma non il contenuto, controlla ambito della chiave API, permesso del membro per i file, regole sui file nascosti ed eventuale ancoraggio a una cartella. Una chiave vincolata elenca solo lo spazio di lavoro associato.",
+    "body22": "## Guide correlate",
+    "body24": "- [Collegare un client S3](⟦KEEPTOKENAL⟧)\n- [Limitare i permessi S3](⟦KEEPTOKENAM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "decimal": "1.000 è un numero intero con separatore delle migliaia italiano."
+    },
+    "alt7": {
+      "decimal": "1.000 è un numero intero con separatore delle migliaia italiano."
+    },
+    "body2": {
+      "decimal": "1.000 è un numero intero con separatore delle migliaia italiano."
+    },
+    "body18": {
+      "decimal": "1.000 è un numero intero con separatore delle migliaia italiano."
+    },
+    "body6": {
+      "term": "Scope compare nel messaggio di errore inglese esatto."
+    },
+    "body12": {
+      "term": "Issue significa inviare una richiesta e select scegliere, non problema o tasto centrale."
+    }
+  }
+}

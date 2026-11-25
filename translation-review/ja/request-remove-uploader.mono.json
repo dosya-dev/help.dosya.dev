@@ -1,0 +1,81 @@
+{
+  "title": {
+    "text": "アップロード担当者のファイルリクエスト招待の利用を止める",
+    "changed": true,
+    "why": "修飾関係を明確にしました。"
+  },
+  "summary": {
+    "text": "今後の招待メールを止め、受信者を外した場合の影響を確認し、既存のアップロードURLを使えなくする必要がある場合はリクエストを無効化します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14時点のソースの動作とローカルで照合しました。本番環境へのデプロイは確認していません。参照元：apps/web/src/pages/file-requests.tsx、apps/api/src/pages/api/file-requests/[id]/recipients.ts、apps/api/src/pages/api/upload-request/[token].ts、apps/api/src/pages/api/upload-request/[token]/upload.ts。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "リクエスト アップロード担当者を外す",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "ファイルリクエストのオーナー操作",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "ファイル共有",
+    "changed": false
+  },
+  "alt7": {
+    "text": "受信者の行を探して招待記録を外し、URLを持つ人は引き続き利用できることを確認し、必要に応じてリクエストを無効化する4段階の図。",
+    "changed": true,
+    "why": "自然な表現にしました。"
+  },
+  "alt8": {
+    "text": "リクエストの行と、招待記録の管理に使う受信者の操作を示すファイルリクエストの概要画面。",
+    "changed": false
+  },
+  "body0": {
+    "text": "ファイルリクエストからアドレスを外すと**宛先**に表示されなくなりますが、その人がすでに持っているURLは無効になりません。URLを持つ人からのアップロードを受け付けないようにするには、リクエスト全体を無効化してください。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14.webp\" alt=\"受信者の行を探して招待記録を外し、所持者が使えるURLは引き続き機能することを確認し、必要に応じてリクエストを無効化する4段階の図。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>対象の受信者記録を外してください。古いアップロードURLを持つ人からのファイルを受け付けないようにする必要がある場合は、リクエスト全体を無効化してください。<a class=\"workflow-map-full\" href=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/request-remove-uploader-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. Webアプリにサインインし、**ファイルリクエスト**を開いて対象のリクエストを選択します。`view_all_shares`、または`view_own_shares`があり、このリクエストの作成者である必要があります。フォルダー範囲が制限されたメンバーは、許可されたフォルダー階層内のリクエストのみ管理できます。\n2. **宛先**を選択し、正確なメールアドレスを探して、その行が**保留中**か**アップロード済み**かを確認します。この行を外しても、受信済みのファイルは削除されません。\n3. その行の赤いゴミ箱ボタンを使います。受信者はすぐに消えます。確認ダイアログは表示されず、別のセッションですでに行が削除されていてもAPIは成功を返します。\n4. この操作を受信者ごとの無効化と考えないでください。メールで送られた`?r=`トークンではアドレスを識別できなくなりますが、元のリクエストトークンは所持者が使えるアップロードURLのままで、匿名アップロードを受け付けることがあります。\n5. 古い招待を使えなくする必要がある場合は、リクエストの行に戻り、**招待を取り消す**を選択します。これによりすべての受信者と今後の訪問者に対してリクエスト全体が閉じられ、公開ページに**This request was closed**と表示されます。\n6. プライベートウィンドウで古い招待を開きます。外された受信者も有効なリクエストにはアクセスできますが、無効化されたリクエストは終了した状態を返します。引き続きアクセスが必要な全員のために新しいリクエストを作成してください。",
+    "changed": true,
+    "why": "条件を読みやすくしました。"
+  },
+  "body8": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/file-request-overview-2026-10-13.webp\"><img src=\"/screenshots/file-request-overview-2026-10-13.webp\" alt=\"リクエストの行と、招待記録の管理に使う受信者の操作を示すファイルリクエストの概要画面。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>**File requests**を開き、招待記録には**Recipients**を使います。所持者が使えるアップロードURLを無効にする必要がある場合は、リクエスト単位の**Revoke**操作を使います。<a href=\"/screenshots/file-request-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body10": {
+    "text": "## 操作後の状態",
+    "changed": false
+  },
+  "body12": {
+    "text": "受信者を外すと、追跡されている招待だけが消えます。無効化すると、すべてのアップロード担当者に対してリクエストが閉じられ、受信済みファイルは保持されます。この操作は元に戻せません。",
+    "changed": false
+  },
+  "body14": {
+    "text": "**受信者の削除で`file_request_recipient_removed`が発行されるのは、行が存在した場合だけです。**\n**公開リクエストには、無効化後も送信済みファイルがリクエスト作成者のもとに残ることが明記されています。**",
+    "changed": false
+  },
+  "body16": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body18": {
+    "text": "- [ファイルリクエストを作成する](/sharing/file-request)\n- [リクエストを管理する](/sharing/manage-file-request)\n",
+    "changed": false
+  }
+}

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-request-close-collection",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Yüklemeler toplandıktan sonra dosya isteğini kapatın",
   "summary": "Gelen ve bekleyen gönderimleri inceleyin. İstek bağlantısını geçersiz kılıp yeni yüklemenin durduğunu, önceki dosyaların kaldığını doğrulayın.",
   "category": "sharing",
@@ -58,15 +58,15 @@ Beklediğiniz her şeyi aldığınızda veya yükleme URL adresi artık dosya ka
 
 ## Sınırlar ve önemli ayrıntılar
 
-- İstek URL adresi tek parçalı ve sürdürülebilir yüklemeyi durdurur.
-- Parola açma ve alıcıya özel davet URL adresi isteği yeniden açmaz.
-- Alınan dosyalar normal alan dosyasıdır. Alan izin, kilit, saklama ve çöp kutusu kurallarına uyar.
-- Güncel web uygulamasında geçersiz kılma geri alınamaz. Toplama sürecekse yeni istek oluşturup URL gönderin.
-- Geçerlilik süresi dolan istek zaten kapalıdır. Güncel ayrıntı sayfası sonrasında **Geçersiz kıl** sunmaz.
+- İstek URL adresi üzerinden tek parçalı ve devam edilebilir yüklemeler durdurulur.
+- Parolayla kilidi açmak veya alıcıya özel davet URL adresini kullanmak isteği yeniden açmaz.
+- Alınan dosyalar, çalışma alanındaki normal dosyalardır ve çalışma alanının izin, kilit, saklama ve çöp kutusu kurallarına uyar.
+- Güncel web uygulamasında geçersiz kılma işlemi geri alınamaz. Dosya toplamaya devam edecekseniz yeni bir istek oluşturup URL adresini gönderin.
+- Geçerlilik süresi dolan istek zaten kapalıdır. Güncel ayrıntı sayfasında bu aşamadan sonra **Geçersiz kıl** seçeneği sunulmaz.
 
 ## Sorun giderme
 
-**Geçersiz kıl yok.** Rozeti kontrol edin. Geçersiz veya süresi dolan istek kapalıdır. Etkin istekte oluşturduğunuzu veya alanda dosya isteği yönetim izniniz olduğunu doğrulayın.
+**Geçersiz kıl yok.** Rozeti kontrol edin. Geçersiz veya süresi dolan istek kapalıdır. Etkin isteği sizin oluşturduğunuzu veya alanda dosya isteği yönetim izniniz olduğunu doğrulayın.
 
 **Alıcı eski sayfanın açık olduğunu söylüyor.** Yenileyip zararsız yükleme denemesini isteyin. Geçersiz kılmadan önce açık sayfa, sunucu reddinden sonra yeni yüklemeyi tamamlayamaz.
 

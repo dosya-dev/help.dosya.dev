@@ -2,7 +2,7 @@
 {
   "articleId": "hc-billing-intervals",
   "locale": "tr",
-  "revision": 2,
+  "revision": 3,
   "title": "Aylık ve yıllık faturalandırmayı karşılaştırın",
   "summary": "Aylık ve Yıllık sepetleri kesin toplam, plan erişimi, ek alan, promosyon kuralları ve mevcut aboneliğin orantılı ücretlendirme önizlemesiyle karşılaştırın.",
   "category": "account",
@@ -21,12 +21,12 @@
     "faturalandırma dönemi"
   ],
   "sourceRevision": 7,
-  "sourceHash": "665041a2676c6d726ad1eb04cccb885387bd5174a5dd2c97858e78a99135d0c3"
+  "sourceHash": "d2649761c39a2371b5420c835bd80030cb903cee4727637b9366847b2150054c"
 }
 ---
-**Aylık** ve **Yıllık** düğmeleri tüm plan değişikliği sepetini denetler: temel plan, ekler, promosyon uygunluğu ve toplam. Yıllık fiyatlar varsa **Yıllık**, seçilen boyut için bir yılın ne kadar daha ucuz olduğunu yüzde olarak gösterir: çoğu boyutta %16, Business'ta %22. Yine de karşılaştırılacak değer kesin sepet toplamıdır.
+**Aylık** ve **Yıllık** seçenekleri arasındaki seçim, plan değişikliği sepetinin tamamı için geçerlidir: temel planı, ekleri, promosyon uygunluğunu ve toplam tutarı etkiler. Yıllık fiyatlar varsa **Yıllık** seçeneği, seçilen kapasite için yıllık ödemenin sağladığı tasarrufu yüzde olarak gösterir: çoğu kapasitede %16, Business'ta %22. Yine de karşılaştırırken sepetin kesin toplam tutarını esas alın.
 
-Plan veya ek alan yalnız tek dönemde satılabilir. Dönem değiştirmek kullanılamayan ek alanları kaldırabilir, dönem kısıtlı promosyon kodunu geçersiz kılabilir veya seçili planı kullanılamaz yapabilir. Göndermeden önce her mesajı inceleyin.
+Bir plan veya ek alan yalnızca aylık ya da yalnızca yıllık ödemeyle sunulabilir. Ödeme dönemini değiştirdiğinizde o dönemde kullanılamayan ek alanlar kaldırılabilir, belirli bir dönemle sınırlı promosyon kodu geçersiz hale gelebilir veya seçili plan kullanılamaz duruma gelebilir. Değişikliği göndermeden önce tüm mesajları inceleyin.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-light-href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/billing-intervals-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/billing-intervals-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" alt="Aylık ve Yıllık toplamları, depolamayı, ek alan erişimini ve tahmini orantılı ücretlendirmeyi karşılaştıran plan seçici." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Aynı plan seçiliyken dönemi değiştirin. Ardından <strong>Toplam</strong>, <strong>Yeni depolama alanı</strong> ve ek alan/promosyon uyarılarını karşılaştırın. <a class="workflow-map-full" href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-light-href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/billing-intervals-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
@@ -45,7 +45,7 @@ Plan veya ek alan yalnız tek dönemde satılabilir. Dönem değiştirmek kullan
 
 ## Eşdeğer fiyatları karşılaştırın
 
-Yıllık fiyatlar yıl başına, aylık fiyatlar ay başına alınır. Aynı temelde karşılaştırmak için yıllık toplamı 12 sayısına bölüp ortalama aylık maliyeti bulun veya aylık toplamı 12 ile çarpıp yıllık tahmini hesaplayın. Vergiler ve sağlayıcının hesapladığı düzeltmeler son tahsilatı değiştirebilir. Sepet ve satın alma özetini esas alın.
+Yıllık tutar yılda bir, aylık tutar ayda bir tahsil edilir. Aynı süre üzerinden karşılaştırmak için yıllık toplamı 12’ye bölüp ortalama aylık maliyeti bulun veya aylık toplamı 12 ile çarpıp tahmini yıllık tutarı hesaplayın. Vergiler ve sağlayıcının hesapladığı düzeltmeler, tahsil edilecek son tutarı değiştirebilir. Sepeti ve satın alma özetini esas alın.
 
 Ek alanlar toplam depolamayı yüksek tutsa bile daha küçük temel plan seçmek mevcut planı değiştirir. Temel plan düşürmede dosya.dev **Geçişi onaylıyorum: [plan]** onay kutusunu gerektirir. Seçici yeni dönemde ek alanın sunulmadığını açıkça bildirmedikçe ek alanlar ve kullanılmış paketler korunur.
 
@@ -55,7 +55,7 @@ Plan için **yıllık faturalandırmada sunulmuyor** veya aylık karşılığı 
 
 ## Beklenen sonuç
 
-Seçtiğiniz dönemin kesin yinelenen toplamını, depolama hakkını, dahil edilen ek alanları, promosyon durumunu ve anlık orantılı ücretlendirmesini açıklayabilirsiniz.
+Seçtiğiniz ödeme dönemine göre düzenli olarak tahsil edilecek toplam tutarı, kullanabileceğiniz depolama alanını, dahil edilen ek alanları, promosyon durumunu ve o anda uygulanacak orantılı ücretlendirmeyi açıklayabilirsiniz.
 
 ## İlgili kılavuzlar
 

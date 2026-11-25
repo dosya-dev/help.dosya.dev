@@ -6,10 +6,12 @@ import de from '../src/data/locales/de.json' with {type:'json'};
 import fr from '../src/data/locales/fr.json' with {type:'json'};
 import es from '../src/data/locales/es.json' with {type:'json'};
 import ptBR from '../src/data/locales/pt-br.json' with {type:'json'};
-const dictionaries={de,fr,es,'pt-br':ptBR};
+import ja from '../src/data/locales/ja.json' with {type:'json'};
+import it from '../src/data/locales/it.json' with {type:'json'};
+const dictionaries={de,fr,es,'pt-br':ptBR,ja,it};
 const translate=(locale,source)=>dictionaries[locale]?.[source]??source;
 // French typography puts a (narrow) space before a colon.
-const colonFor=locale=>locale==='fr'?'\u202f:':':';
+const colonFor=locale=>locale==='fr'?'\u202f:':locale==='ja'?'：':':';
 const ORIGIN='https://help.dosya.dev';
 
 const CATEGORY_ORDER=[

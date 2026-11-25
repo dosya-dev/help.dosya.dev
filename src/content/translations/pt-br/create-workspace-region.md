@@ -2,8 +2,8 @@
 {
   "articleId": "hc-create-workspace-region",
   "locale": "pt-br",
-  "revision": 1,
-  "title": "Criar um espaço de trabalho e escolha o local de armazenamento",
+  "revision": 3,
+  "title": "Criar um espaço de trabalho e escolher o local de armazenamento",
   "summary": "Entenda o espaço pessoal criado automaticamente. Crie outro espaço de trabalho e escolha o local permanente de armazenamento antes de adicionar arquivos.",
   "category": "workspaces",
   "articleSlug": "create-and-choose-region",
@@ -49,7 +49,7 @@ Você não escolhe esse primeiro local no formulário de criação da conta. O d
 ## Etapas: crie outro espaço de trabalho
 
 1. Selecione o nome do espaço atual no topo da barra lateral esquerda.
-2. Escolha **Create new workspace**. Você também pode abrir **Painel dos espaços** e iniciar a criação por lá.
+2. Escolha **Criar espaço de trabalho**. Você também pode abrir **Painel dos espaços** e iniciar a criação por lá.
 3. Insira um **Nome do espaço** claro, com até 80 caracteres. A prévia mostra as iniciais que aparecerão no seletor.
 4. Escolha uma cor para diferenciar o espaço dos outros da conta.
 5. Em **Local**, confira a sugestão pré-selecionada. Se precisar de uma opção específica, busque cidade, país ou código de região e selecione a linha.
@@ -78,7 +78,7 @@ Após a criação, o dosya ativa o novo espaço de trabalho e abre seu painel. U
 
 ## Resultado esperado
 
-O novo espaço aparece no seletor, fica ativo e mostra nas informações o local escolhido na criação. Começa com árvore de arquivos vazia, participação e configurações próprias, pronto para um envio de teste conferido.
+O novo espaço aparece no seletor, fica ativo e mostra nas informações o local escolhido na criação. Começa com uma árvore de arquivos vazia, seus próprios membros e configurações, pronto para que você faça e confira um envio de teste.
 
 ## Escolha do local
 
@@ -108,7 +108,7 @@ Contas e planos podem limitar quantos espaços uma pessoa possui. Se a criação
 
 **Meus arquivos antigos sumiram.** O novo espaço começa com sua própria árvore. Abra o seletor e volte ao anterior. Criar ou mudar de espaço não move arquivos.
 
-**Não vejo Create new workspace.** A conta ou o plano pode ter atingido o limite de espaços próprios, ou a tela atual pode estar restrita. Abra **Painel dos espaços** e confira a ação disponível. Se o motivo não estiver claro, procure o suporte.
+**Não vejo Criar espaço de trabalho.** A conta ou o plano pode ter atingido o limite de espaços próprios, ou a tela atual pode estar restrita. Abra **Painel dos espaços** e confira a ação disponível. Se o motivo não estiver claro, procure o suporte.
 
 ## Perguntas frequentes
 

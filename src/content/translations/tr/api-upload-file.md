@@ -2,9 +2,9 @@
 {
   "articleId": "hc-api-upload-file",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "REST API ile dosya yükleyin",
-  "summary": "REST yüklemesi başlatın. Tek istekle veya sürdürülebilir çok parçalı aktarın. Dosyayı doğrulayın. Sınır, çakışma ve kayıp yanıt sorunlarını güvenle çözün.",
+  "summary": "REST yüklemesi başlatın. Tek istekle veya kaldığı yerden devam edilebilen çok parçalı yüklemeyle dosya aktarın. Sonucu doğrulayın. Sınır, çakışma ve kayıp yanıt sorunlarını güvenle çözün.",
   "category": "developers",
   "articleSlug": "api-upload-file",
   "status": "published",
@@ -31,7 +31,7 @@ REST API ile dosya yüklemek için yükleme oturumu oluşturun, baytları gönde
 
 [Profil → API anahtarları](https://app.dosya.dev/profile/api) açın. **Yeni API anahtarı**, ardından **Yalnızca yükleme** seçin. **Kısıtlamalar ve geçerlilik süresi → Protokoller** açın. **Yalnızca seçtiklerim** seçip **REST API** işaretleyin. **Anahtar oluştur** ile bir kez gösterilen belirteci özel olarak kaydedin. Çalışma alanı bağı desteklenir. Normal anahtarda kök klasör REST üzerinden desteklenmez.
 
-Hedef `workspace_id` ve alt klasör için `folder_id` gerekir. Yalnızca yükleme anahtarı yükleme oturumu açıp durumunu sorgulayabilir. Normal dosya veya çalışma alanı listeleyemez. Kimlikleri ayrıca izinli okuma anahtarıyla veya açık uygulama oturumunun isteklerinden alın. Sırf hedefi bulmak için üretim yükleme anahtarını geçici genişletmeyin.
+Hedef `workspace_id` ve alt klasör için `folder_id` gerekir. Yalnızca yükleme anahtarı yükleme oturumu açıp durumunu sorgulayabilir. Normal dosya veya çalışma alanı listeleyemez. Kimlikleri ayrıca izinli okuma anahtarıyla veya açık uygulama oturumunun isteklerinden alın. Sırf hedefi bulmak için üretimde kullanılan yükleme anahtarının kapsamını geçici olarak genişletmeyin.
 
 Kimlikleri bulmak için izinli okuma anahtarını `DOSYA_READ_API_KEY` olarak gizlice sağlayın. Çalışma alanı listesini isteyin:
 
@@ -43,13 +43,13 @@ curl --fail-with-body --silent --show-error \
 
 `workspaces` içinden hedef çalışma alanının `id` değerini kopyalayın. Aynı okuma izniyle `GET /api/files?workspace_id=THAT_ID` isteyip kökü inceleyin. Dönen klasörlerden hedef klasör kimliğini kopyalayın. İç içe klasörde `folder_id` de verin. Bu kimlikleri yükleme anahtarıyla kullanın. Okunabilir adlar API kimliği değildir.
 
-Çalışma alanı üyeliğiniz **upload_files** ve yükleme sayfasına erişim izni vermelidir. Hedef üye klasör sınırları içinde, o üyeye görünür ve yeni içerik kabul eder olmalıdır. Klasör/dosya kilidi, uzantı kuralı, sahip depolama kotası, üye depolama sınırı veya çalışma alanı eşzamanlılık ayarı aktarımı durdurabilir.
+Çalışma alanı üyeliğiniz **upload_files** ve yükleme sayfasına erişim izni vermelidir. Hedef üye klasör sınırları içinde, o üyeye görünür ve yeni içerik kabul edebilmelidir. Klasör/dosya kilidi, uzantı kuralı, sahibin depolama kotası, üye depolama sınırı veya çalışma alanı eşzamanlılık ayarı aktarımı durdurabilir.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/api-upload-file-workflow-map-2026-10-14.webp" data-light-href="/screenshots/api-upload-file-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/api-upload-file-workflow-map-2026-10-14.webp" alt="“REST API ile dosya yükleyin” akışı: yüklemeyi oluşturun, baytları aktarıp tamamlayın. Dönen dosyanın hedef klasörde göründüğünü doğrulayın." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>“REST API ile dosya yükleyin” akışı: yüklemeyi oluşturun, baytları aktarıp tamamlayın. Dönen dosyanın hedef klasörde göründüğünü doğrulayın. <a class="workflow-map-full" href="/screenshots/api-upload-file-workflow-map-2026-10-14.webp" data-light-href="/screenshots/api-upload-file-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/api-upload-file-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Adımlar: curl ile küçük deneme dosyası yükleme
 
-`DOSYA_API_KEY` gizli olarak sağlansın. Çalışma alanı yer tutucusunu gerçekten izinli kimlikle değiştirin. Örnek curl ve Python 3 gerektirir. **12 baytlık** dosya oluşturup çalışma alanı köküne yükler:
+`DOSYA_API_KEY` gizli olarak sağlansın. Çalışma alanı yer tutucusunu erişim izniniz olan gerçek kimlikle değiştirin. Örnek curl ve Python 3 gerektirir. **12 baytlık** dosya oluşturup çalışma alanı köküne yükler:
 
 ```bash
 set -e
@@ -83,9 +83,9 @@ PUT **201** yanıtı `ok: true` ve `file` içerir. `id`, `name`, `size_bytes`, `
 
 ## Çok parçalı aktarım ve sürdürme
 
-50 MiB üzerinde dönen `resumable` değerlerini kullanın. Daha kısa son parça dışında parçalar **10.485.760 bayt (10 MiB)** boyutundadır. `total_parts`, bildirilen boyutun parça boyutuna bölümünün yukarı yuvarlanmış halidir. Pozitif boyutlu dosya da `force_multipart: true` isteyebilir. Sıfır baytta zorunlu çok parçalı yükleme reddedilir.
+50 MiB üzerinde dönen `resumable` değerlerini kullanın. Daha kısa son parça dışında parçalar **10.485.760 bayt (10 MiB)** boyutundadır. `total_parts`, bildirilen boyutun parça boyutuna bölümünün yukarı yuvarlanmış halidir. Boyutu sıfırdan büyük dosyalar için de `force_multipart: true` kullanabilirsiniz. Sıfır baytta zorunlu çok parçalı yükleme reddedilir.
 
-Büyük yerel dosyada 12 baytlık deneme değerlerini tutmak yerine gerçek boyuttan yeni başlatma gövdesi hazırlayın. Python komutu seçili çalışma alanıyla `upload-request.json` dosyasını değiştirir. `path` değiştirin. Gerekirse bilinen `folder_id` ekleyin:
+Büyük yerel dosyada 12 baytlık deneme değerlerini tutmak yerine gerçek boyuttan yeni başlatma gövdesi hazırlayın. Python komutu seçili çalışma alanıyla `upload-request.json` dosyasını değiştirir. `path` değişkenini değiştirin. Gerekirse bilinen `folder_id` ekleyin:
 
 ```bash
 python3 - "$DOSYA_WORKSPACE_ID" <<'PYTHON' > upload-request.json
@@ -98,7 +98,7 @@ print(json.dumps({"workspace_id": sys.argv[1], "file_name": path.name,
 PYTHON
 ```
 
-Önceki `POST /api/upload/init` çağrısını bu gövdeyle çalıştırın. Yanıtı `upload-init.json` içine kaydedin. Aşağıdaki sürdürme programında aynı değişmemiş yerel dosyayı kullanın. Kesilince aynı oturum sürdürülsün diye başarılı başlatma JSON yanıtını saklayın. Python 3 programı eksik parçaları sırayla gönderip tamamlar. `resume-upload.py` olarak kaydedin. Gizli `DOSYA_API_KEY` ortam değişkenini ayarlayıp `python3 resume-upload.py PATH_TO_UNCHANGED_FILE upload-init.json` çalıştırın. `resumable` null olmayan başlatma gerektirir:
+Önceki `POST /api/upload/init` çağrısını bu gövdeyle çalıştırın. Yanıtı `upload-init.json` içine kaydedin. Aşağıdaki sürdürme programında aynı değişmemiş yerel dosyayı kullanın. Kesilince aynı oturum sürdürülsün diye başarılı başlatma JSON yanıtını saklayın. Python 3 programı eksik parçaları sırayla gönderip tamamlar. `resume-upload.py` olarak kaydedin. Gizli `DOSYA_API_KEY` ortam değişkenini ayarlayıp `python3 resume-upload.py PATH_TO_UNCHANGED_FILE upload-init.json` çalıştırın. `resumable` değeri null olmayan bir başlatma yanıtı gerektirir:
 
 ```python
 import json, os, sys
@@ -137,13 +137,13 @@ result = call(r["complete_url"], "POST", b"")
 print("Stored file:", result["file"]["id"], "bytes:", result["file"]["size_bytes"])
 ```
 
-Yerel dosya değişmesin. Eşit boyut eşit içeriği garanti etmez. Parça numarası birden başlar, `total_parts` aşamaz. Kayıtlı parçayı tekrar denemek `already_uploaded: true` ile saklanan ETag döndürür. Parçanın baytlarını değiştirmez. HTTP **413** ve `Part exceeds the 10 MB part size`, parçanın fazla büyük olduğunu belirtir. Boş parça `Empty part data` ile reddedilir.
+Yerel dosya değişmesin. Eşit boyut eşit içeriği garanti etmez. Parça numarası birden başlar, `total_parts` değerini aşamaz. Kayıtlı parçayı tekrar denemek `already_uploaded: true` ile saklanan ETag döndürür. Parçanın baytlarını değiştirmez. HTTP **413** ve `Part exceeds the 10 MB part size`, parçanın fazla büyük olduğunu belirtir. Boş parça `Empty part data` ile reddedilir.
 
-Tamamlama isteği `complete_url` adresine `POST` gönderir. Parçaları sunucu zaten izler. İstemci ETag dizisi gerekmez. Eksik parça yanıtı `Only N of M parts uploaded. Upload remaining parts before completing.` der. Durumu sorgulayıp eksik numaraları gönderin, tekrar tamamlayın. Başlatmayı tekrarı aynı sonucu veren işlem saymayın. Başka oturum açar. Bu uç noktayı `Idempotency-Key` üstbilgisi korumaz.
+Tamamlama isteği `complete_url` adresine `POST` gönderir. Parçaları sunucu zaten izler. İstemci ETag dizisi gerekmez. Eksik parça yanıtı `Only N of M parts uploaded. Upload remaining parts before completing.` der. Durumu sorgulayıp eksik numaraları gönderin, tekrar tamamlayın. Başlatmayı, tekrarlandığında aynı sonucu veren bir işlem olarak değerlendirmeyin. Başka oturum açar. Bu uç noktayı `Idempotency-Key` üstbilgisi korumaz.
 
 ## Zaman aşımı, çakışma ve güvenli kurtarma
 
-`GET /api/upload/{session_id}/status`; `status`, `bytes_uploaded`, `uploaded_parts`, `part_size`, `total_parts`, `has_multipart` ve `file_id` döndürür. Tamamlanana kadar `file_id` null olur. Son yanıt kaybolursa önce bunu kontrol edin. `complete` oturum ve kimliği yeni sürüm yüklemeden sonucu almanızı sağlar.
+`GET /api/upload/{session_id}/status`; `status`, `bytes_uploaded`, `uploaded_parts`, `part_size`, `total_parts`, `has_multipart` ve `file_id` döndürür. Tamamlanana kadar `file_id` null olur. Son yanıt kaybolursa önce bunu kontrol edin. Durumu `complete` olan oturum ve dosya kimliği yeni sürüm yüklemeden sonucu almanızı sağlar.
 
 Hiç başlamamış bekleyen oturum, etkinlik olmadan **10 dakika** sonra kaldırılabilir. Başlamış çok parçalı oturum, **24 saat** boyunca yazma ulaşmazsa temizliğe uygun olur. Bu kesin sona erme süresi değildir. Kaldırılmış oturumu yeni başlatmayla açıp tüm parçaları yeniden gönderin. Terk edilmiş anahtar eşzamanlı aktarım hakkı yenilenmeden **15 dakika** sonra sona erer. Parça istekleri etkin yüklemenin hakkını yeniler.
 
@@ -161,7 +161,7 @@ Hiç başlamamış bekleyen oturum, etkinlik olmadan **10 dakika** sonra kaldı
 
 Depolama, boyut/uzantı, üye başına sınır ve eşzamanlı yükleme denetimleri hedef/sürüm doğrulamasından önce yapılır. Tamamlama geçerli sınırları alınan baytlarla yeniden kontrol eder. Başlatmanın başarılı olması tamamlamanın da başarılı olacağını garanti etmez.
 
-Erişiminiz uygunsa aynı adlı yükleme mevcut dosyaya yeni sürüm olabilir. Yükleme her zaman yalnız oluşturma değildir. Bilinçli değiştirmede başlatmaya `file_id` ve son görülen `expected_version` ekleyin. Eski sürüm **409** `version_conflict` üretir. Yenileyip daha yeni veriyi değiştirip değiştirmemeye karar verin. Yanlışlıkla sürüm değiştirmemek için benzersiz deneme adı kullanın. Çalışma alanının max_versions saklama kuralı, başarılı değiştirmeden sonra eski sürüm nesnelerini kalıcı silebilir. Ayar yoksa varsayılan **10 sürüm kaydı** tutulur. Sınırsız geçmiş varsaymak yerine değiştirmeden önce gereken eski sürümleri kaydedin.
+Erişiminiz uygunsa aynı adlı yükleme mevcut dosyanın yeni sürümü olarak kaydedilebilir. Yükleme her zaman yalnızca yeni dosya oluşturmaz. Bilinçli değiştirmede başlatmaya `file_id` ve son görülen `expected_version` ekleyin. Eski sürüm **409** `version_conflict` üretir. Yenileyip daha yeni veriyi değiştirip değiştirmemeye karar verin. Yanlışlıkla sürüm değiştirmemek için benzersiz deneme adı kullanın. Çalışma alanının max_versions saklama kuralı, başarılı değiştirmeden sonra eski sürüm nesnelerini kalıcı olarak silebilir. Ayar yoksa varsayılan **10 sürüm kaydı** tutulur. Sınırsız geçmiş varsaymak yerine değiştirmeden önce gereken eski sürümleri kaydedin.
 
 Bitmemiş oturumu bırakmak için aynı yetkilendirmeyle `DELETE /api/upload/{session_id}` gönderin. Kısmi depolamayı iptal edip oturumu kaldırır. Olmayan veya başarısız oturum `ok: true` ve `already_gone: true` döndürür. Tamamlananlar **409** döndürür. Bu iptal uç noktası onları silmez. İptal kaydedilmemiş aktarım ilerlemesini atar. Tamamlanmış dosya veya sürümü geri almaz.
 
@@ -171,7 +171,7 @@ Belirteçleri hata ayıklama izlerinden uzak tutun. Oturum üstverisini gizli tu
 
 ## Beklenen sonuç
 
-Tamamlanmış oturum seçilen çalışma alanı ve klasörde kalıcı dosya belirtir. Dönen bayt sayısı alınan gövdeyi yansıtır. Aynı adlı mevcut hedefe bunun yerine yeni sürüm eklenebilir. Başarılı saymadan kimlik, boyut ve sürümü doğrulayın.
+Tamamlanmış oturum seçilen çalışma alanı ve klasörde kalıcı olarak saklanan dosyayı belirtir. Dönen bayt sayısı alınan gövdeyi yansıtır. Aynı adlı mevcut hedefe bunun yerine yeni sürüm eklenebilir. Başarılı saymadan kimlik, boyut ve sürümü doğrulayın.
 
 ## İlgili rehberler
 

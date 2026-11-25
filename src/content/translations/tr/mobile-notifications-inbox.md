@@ -2,8 +2,8 @@
 {
   "articleId": "hc-mobile-notifications-inbox",
   "locale": "tr",
-  "revision": 1,
-  "title": "Mobil bildirim gelen kutusunu açın",
+  "revision": 3,
+  "title": "Mobil uygulamada bildirim kutusunu açın",
   "summary": "Hesap genelindeki mobil gelen kutusunu okuyup yönetin. 30 öğelik sayfaları, okunma durumunu, kaldırmayı, yönlendirmeyi ve çevrimdışı kurtarmayı öğrenin.",
   "category": "account",
   "articleSlug": "mobile-notifications-inbox",
@@ -24,7 +24,7 @@
   "sourceHash": "fa2e5ae6e77cdb4306b835a064390c0f7fd0eba11d507f1e20b19f9bda60979b"
 }
 ---
-Mobil gelen kutusu kişisel bildirimleri ve etkin hesap duyurularını yeniden eskiye birleştirir. Hesap genelindedir. Etkin çalışma alanını değiştirmek satırları filtrelemez.
+Mobil gelen kutusu kişisel bildirimleri ve etkin hesap duyurularını en yeniden en eskiye sıralayarak birleştirir. Hesap genelindedir. Etkin çalışma alanını değiştirmek satırları filtrelemez.
 
 <figure class="help-screenshot"><a href="/screenshots/mobile-notifications-inbox-help-workflow-2026-10-14.webp"><img src="/screenshots/mobile-notifications-inbox-help-workflow-2026-10-14.webp" alt="Okunmadı rozeti, Bugün/Daha önce bölümleri, 30 öğelik sayfalama, okuma ve kaldırma için mobil gelen kutusu akışı." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Gelen kutusu, hesabın güncel bildirimlerini en yeniden başlayarak birleştirir. <a href="/screenshots/mobile-notifications-inbox-help-workflow-2026-10-14.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
@@ -39,11 +39,11 @@ Mobil gelen kutusu kişisel bildirimleri ve etkin hesap duyurularını yeniden e
 
 <figure class="help-screenshot"><a href="/screenshots/mobile-app-overview-2026-10-13.webp"><img src="/screenshots/mobile-app-overview-2026-10-13.webp" alt="Hesap genelindeki gelen kutusu için dosya.dev mobil kullanılabilirlik referansı." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Buradaki sayfalama, okunma ve yönlendirme davranışı için güncel istemci kullanın. <a href="/screenshots/mobile-app-overview-2026-10-13.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
-API, sayfa sınırından önce kişisel satır ve duyuruları birleştirir. Süresi dolan kişisel duyuru, kaldırılan satır, kapalı duyuru ve **Uygulama** nedeniyle bastırılan içerik görünmez. Sayfalar bildirim kimliğiyle tekilleştirilip telefonda yeniden sıralanır.
+API, sayfa sınırını uygulamadan önce kişisel satır ve duyuruları birleştirir. Süresi dolan kişisel duyuru, kaldırılan satır, kapalı duyuru ve **Uygulama** nedeniyle bastırılan içerik görünmez. Sayfalar bildirim kimliğiyle tekilleştirilip telefonda yeniden sıralanır.
 
 ## Beklenen sonuç
 
-Liste, hesabın izinli ve kaldırılmamış mesajlarını yeniden eskiye gösterir. Hiç satır dönmezse **Okunmamış bildiriminiz yok.** yazar.
+Liste, hesabın izinli ve kaldırılmamış mesajlarını en yeniden en eskiye gösterir. Hiç satır dönmezse **Okunmamış bildiriminiz yok.** yazar.
 
 ## Sorun giderme
 

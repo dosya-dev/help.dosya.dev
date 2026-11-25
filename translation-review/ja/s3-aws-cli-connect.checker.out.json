@@ -1,0 +1,96 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "AWS CLIをdosya S3に接続する",
+    "summary": "dosyaのパス形式S3エンドポイント用に独立したAWS CLIプロファイルを設定し、サンプルの一覧表示、アップロード、ダウンロード、比較、後片付けを安全に行います。",
+    "keyword0": "AWS CLI S3互換エンドポイント",
+    "keyword1": "AWSプロファイル",
+    "keyword2": "パス形式のアドレス指定",
+    "keyword3": "dosya S3アップロード",
+    "alt7": "手順図：専用AWSプロファイルを設定し、ワークスペースのバケットを一覧表示して、新しいサンプルをアップロードして確認し、ダウンロードしたバイトを比較します。",
+    "body0": "普段のAWS認証情報を変更せずにdosya S3をテストするには、専用の名前付きAWS CLIプロファイルを使います。この手順では1つのワークスペースを一覧表示し、固有の名前を付けたテキストファイルをアップロード、ダウンロードしてバイトを確認します。小さいファイルのテストを確認しやすいよう、⟦KEEPTOKENAB⟧を直接呼び出します。",
+    "body2": "⟦KEEPTOKENBJ⟧⟦KEEPTOKENBK⟧⟦KEEPTOKENBL⟧⟦KEEPTOKENBM⟧⟦KEEPTOKENBN⟧⟦KEEPTOKENBO⟧⟦KEEPTOKENBP⟧⟦KEEPTOKENBQ⟧手順図：専用AWSプロファイルを設定し、ワークスペースのバケットを一覧表示して、新しいサンプルをアップロードして確認し、ダウンロードしたバイトを比較します。⟦KEEPTOKENBR⟧スクリーンショットを原寸大で開く⟦KEEPTOKENBS⟧。⟦KEEPTOKENBT⟧⟦KEEPTOKENBU⟧",
+    "body4": "## 始める前に",
+    "body6": "[AWSのプラットフォーム別インストール手順](⟦KEEPTOKENBV⟧)に従ってAWS CLI v2をインストールし、⟦KEEPTOKENAC⟧を実行してください。以下のシェル例はmacOS/LinuxのPOSIX構文を使います。⟦KEEPTOKENAD⟧コマンドはPowerShellでも実行できますが、ローカルの⟦KEEPTOKENAE⟧、⟦KEEPTOKENAF⟧、⟦KEEPTOKENAG⟧による確認はPowerShellに相当するものに置き換えてください。",
+    "body8": "対象のdosyaワークスペースで**連携 → S3**を開き、**Bucket** IDをコピーしてください。エンドポイントは⟦KEEPTOKENAH⟧、リージョンは⟦KEEPTOKENAI⟧で、アドレス指定は**path**です。WebDAVの⟦KEEPTOKENAJ⟧プレフィックスはありません。フォルダーを起点とするキーでは、キーは起点より下から始まります。起点内に書き込むには⟦KEEPTOKENAL⟧ではなく⟦KEEPTOKENAK⟧を使ってください。",
+    "body10": "⟦KEEPTOKENCA⟧から認証情報を用意します。3つすべてのテスト用に⟦KEEPTOKENCB⟧、対象の⟦KEEPTOKENCC⟧、⟦KEEPTOKENCE⟧の⟦KEEPTOKENCD⟧を選択してください。生成後、キーの行を展開して⟦KEEPTOKENCF⟧を選択します。ダイアログから⟦KEEPTOKENCG⟧と⟦KEEPTOKENCH⟧をコピーしてください。⟦KEEPTOKENAM⟧トークンはAWS CLIのシークレットではありません。S3シークレットは生成時にのみ表示され、後から⟦KEEPTOKENCI⟧で取得することはできません。紛失した場合はキーとペアを交換し、クライアントを移行してから古いキーを取り消してください。",
+    "body12": "ロールにはS3とファイルの一覧表示、アップロード、ダウンロードの権限が必要です。新しい入れ子のプレフィックスにはフォルダー作成権限も必要です。無料プランでも許容量内で利用できます。無料アカウントのAPIキーは3個まで、全体の上限は20個です。明示的なアクセスや使用の制限はすべてのコマンドに適用されます。",
+    "body14": "## 手順：非公開の専用プロファイルを設定する",
+    "body16": "1. **既存のものとは異なるプロファイルを選択します。** この手順では⟦KEEPTOKENAN⟧を使います。まず⟦KEEPTOKENAO⟧を確認してください。そのプロファイルが既存の接続に使われている場合は、別の名前を一貫して使ってください。\n2. **ペアを対話形式で入力します。** 次を実行してください：",
+    "body20": "プロンプトで生成したS3アクセスID、対応するS3シークレット、⟦KEEPTOKENAP⟧、⟦KEEPTOKENAQ⟧を入力してください。認証情報をコマンドの引数に貼り付けたり、生成されたファイルをコミットしたりしないでください。プロンプトを使うとシークレットはシェルのコマンド履歴に埋め込まれませんが、録画中のターミナルでは実行しないでください。AWS CLIの設定ではプロンプトの入力が隠されるとは限りません。",
+    "body22": "AWS CLIは通常、ペアを⟦KEEPTOKENAR⟧に、設定を⟦KEEPTOKENAS⟧に保存します。Windowsでもユーザーのホーム内です。これらはローカルファイルであり、暗号化されたパスワード保管庫ではありません。非公開のUnixアカウントでは設定後にファイルのアクセスを制限してください：",
+    "body26": "3. **このプロファイルにS3のパス形式アドレス指定を設定します。** このプロファイルの設定だけが変更されます：",
+    "body30": "⟦KEEPTOKENAT⟧と⟦KEEPTOKENAU⟧が表示されます。以下のリモートコマンドはすべて⟦KEEPTOKENAV⟧を明示的に指定します。省略すると、dosyaではなくAWSにリクエストが送られることがあります。この認証情報の検証にSTSのID確認コマンドを実行しないでください。dosyaが提供するのはS3ゲートウェイであり、AWS STSではありません。",
+    "body32": "4. **選択された取得元を非公開で確認します。** ⟦KEEPTOKENAW⟧を実行してください。この名前付きプロファイルを明示する手順では、認証情報は共有認証情報ファイルから、リージョンはそのプロファイルの設定から取得されるはずです。⟦KEEPTOKENAX⟧を省略したコマンドは別の解決経路を使い、代わりに環境変数の認証情報を選択することがあります。すべてのテストでプロファイルオプションを指定してください。一覧では認証情報の大部分が隠されますが、出力は非公開の診断情報として扱ってください。[AWSの認証情報の優先順位](⟦KEEPTOKENBW⟧)を参照してください。",
+    "body34": "## 手順：サンプルの一覧表示、アップロード、ダウンロード",
+    "body36": "⟦KEEPTOKENAY⟧をすべてコピーしたワークスペースIDに、⟦KEEPTOKENAZ⟧を未使用と確認した新しい名前に置き換えてください。使い捨てのローカル作業フォルダーから実行します。既存の重要なキーは選ばないでください。PUTにより現在の内容が新しいdosyaバージョンに置き換わることがあります。",
+    "body40": "⟦KEEPTOKENBA⟧は小さな一覧ページを1ページ要求します。アクセスが許可された空のルートではContentsがなくても正常です。他のページが存在しないことの証明にはなりません。通常の大きな一覧取得ではページネーションをたどってください。ゲートウェイの1ページの上限は1,000件です。",
+    "body42": "PUTは通常、**ETag**を含むJSONを返します。HEADには**ContentLength**が含まれ、GETは出力先ファイルを書き込み、レスポンスのメタデータを表示します。上のサンプル行は改行を含め31バイトです。既存のローカル出力ファイルが上書きされることがあるため、ダウンロード用にも新しいファイル名を選んでください。⟦KEEPTOKENBB⟧はファイルが同一なら何も表示せず終了コード0を返します。PowerShellでは⟦KEEPTOKENBC⟧と⟦KEEPTOKENBD⟧を比較し、各AWSネイティブコマンドの直後に⟦KEEPTOKENBE⟧を確認してください。POSIXシェルでは直後に⟦KEEPTOKENBF⟧を使ってください。後続のコマンドでそのステータスは置き換わります。",
+    "body44": "dosyaの⟦KEEPTOKENCJ⟧で、選択したワークスペースまたはキーの起点に同じファイル名とサイズがあることを確認してください。CLIの終了コードが0で、ダウンロードしたバイトが一致すれば接続テストは成功です。マルチパートファイルのETagは通常のMD5ハッシュではありません。この手順で受信者に公開リンクが付与されることはありません。",
+    "body46": "## 期待される結果と後片付け",
+    "body48": "専用プロファイルからバケットの直接一覧表示が成功し、サンプルをダウンロードしてバイト単位で一致することを確認できました。プロファイルは使用する予定がある場合のみ保持し、認証情報ファイルは非公開にしてください。",
+    "body50": "**この確認済みサンプルだけ**を削除するには、バケットとキーを再確認してから次を実行してください：",
+    "body54": "DeleteObjectは存在しないキーに対しても204を返すため、出力がないことをオブジェクトが以前存在した証拠としないでください。実際に削除されるとファイルはdosyaのゴミ箱に移動し、共有は取り消されます。ストレージはすぐには空きません。ゴミ箱の完全削除には、オーナーに適用される無料プランの7日または有料プランの30日の保持期間が適用されます。完全削除すると復元可能なバイトは失われます。",
+    "body56": "接続の使用を終了するには、専用APIキーで⟦KEEPTOKENCK⟧を実行してください。これは元に戻せず、S3ペアも無効になりますが、クラウドデータは削除されません。対象のプロファイルを編集していることを確認し、ローカル認証情報ファイルから⟦KEEPTOKENBG⟧ブロックだけを、設定ファイルから⟦KEEPTOKENBH⟧ブロックだけを削除してください。共有のAWS設定ファイルは削除しないでください。ローカルサンプルは必要な確認を終えてから消去してください。",
+    "body58": "## トラブルシューティング",
+    "body60": "**一覧表示またはダウンロード時にAccessDeniedが表示される。** アップロード専用では不十分です。キーのスコープ、S3プロトコル、ワークスペースの固定、メンバーのロール、アドレスと利用時間の制限を確認してください。S3のルート一覧はWebDAVのコレクション名ではなく通常のファイルパスを使います。",
+    "body62": "**SignatureDoesNotMatch。** アクセスIDとシークレットが同じS3ダイアログから取得されたこと、およびクライアントが実際に送信されたエンドポイント、リージョン、パスに正確に署名していることを確認してください。プロキシによる書き換えやラッパーによる別プロファイルの選択によって、正しく保存されたプロファイルでも失敗することがあります。",
+    "body64": "**使用制限またはフロントドアのスロットリング。** 429 XMLの**SlowDown**はキーまたはロールの使用制限によるものです。Messageを読み、Retry-Afterがある場合は従ってください。同時実行数による拒否では並列転送を減らしてください。再試行してもバイトの許容量は補充されません。別のフロントドア制限では、ユーザーごとに毎分600件またはIPごとに毎分1,200件の上限に達すると、Retry-Afterとともに429 JSON **⟦LITERALB⟧**が返されます。その時間が過ぎるまで待ち、リクエストの多いジョブの実行をずらしてください。ワークスペースのストレージとファイルのポリシー、日次の送信量は別の制限です。",
+    "body66": "**バックアップクライアントがバケットのバージョニングまたはObject Lockを要求する。** これらのAWS設定機能はサポートされていません。パス形式を設定しても利用できません。同名のアップロードにはAWS S3のバージョンIDではなくdosyaの履歴が使われます。既定は10バージョンで、超過分の削除と無料オーナーの古いバージョンに対する7日間の保持が適用されます。別に元ファイルを保管してください。",
+    "body68": "完全な認証情報、署名付きリクエストURL、伏せ字にしていない⟦KEEPTOKENBI⟧の出力を公開のissueに載せないでください。時刻や事前署名に関する拒否については、署名時刻の専用ガイドを参照してください。",
+    "body70": "## 関連ガイド",
+    "body72": "- [S3の設定、対応操作、権限エラー](⟦KEEPTOKENBX⟧)\n- [S3リクエストの署名と有効期限からの復旧](⟦KEEPTOKENBY⟧)\n- [AWS CLI設定リファレンス](⟦KEEPTOKENBZ⟧)",
+    "verification": "2026-10-14にローカルリポジトリの実装とテストに照らして確認。ローカルの根拠： ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧; ⟦KEEPTOKENN⟧; ⟦KEEPTOKENO⟧; ⟦KEEPTOKENP⟧; ⟦KEEPTOKENQ⟧; ⟦KEEPTOKENR⟧; ⟦KEEPTOKENS⟧; ⟦KEEPTOKENT⟧. 公式資料： https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/list-objects-v2.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.html. 外部コマンドはソースに基づき、記載のある場合は一時的なローカルフィクスチャで確認。本番認証情報やリモート書き込みは使用していません。 既存の画像は元の検証範囲を維持します。 追加で確認した公式資料： https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. レビュー時の修正：以前の図を現行ガイドに沿ったソース由来の手順図に差し替え、1200x675の両テーマで文字の欠けと狭いページおよび原寸大での表示を確認。図はコマンドの段階を示します。 スロットリング応答の根拠： ⟦KEEPTOKENU⟧; ⟦KEEPTOKENV⟧."
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Contextual meanings for configure, scope, original, size are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body2": {
+      "term": "Contextual meanings for open, size are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body6": {
+      "term": "Contextual meanings for replace are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body8": {
+      "term": "Contextual meanings for path, anchor, open, bucket are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body10": {
+      "term": "Contextual meanings for revoke, replace are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body20": {
+      "term": "Contextual meanings for session are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body32": {
+      "term": "Contextual meanings for path are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body36": {
+      "term": "Contextual meanings for replace are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body42": {
+      "term": "Contextual meanings for head, destination are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body44": {
+      "term": "Contextual meanings for recipient, anchor, size are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body50": {
+      "term": "Contextual meanings for remove are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body56": {
+      "term": "Contextual meanings for remove are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body60": {
+      "term": "Contextual meanings for pin are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body64": {
+      "term": "Contextual meanings for egress, concurrency are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body66": {
+      "term": "Contextual meanings for lock are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    },
+    "body72": {
+      "term": "Contextual meanings for support are rendered in the Japanese sentence or protected catalog labels; unrelated glossary senses and literal code names do not apply."
+    }
+  }
+}

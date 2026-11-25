@@ -1,0 +1,57 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Recupera i metadati di un file tramite l'identificatore API",
+    "summary": "Recupera un record di file tramite identificatore, interpreta tutti i metadati e i valori nulli restituiti e distingui le risposte per file mancanti, nascosti, bloccati o con accesso negato.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/repo/types.ts, apps/api/src/pages/api/files/[id]/index.content-hash.unit.test.ts e apps/api/src/pages/api/files/[id]/index.folder-lock.unit.test.ts. Stato produzione: l'elenco aggiornato dei campi non è ancora stato riconvalidato su una risposta del servizio attivo.",
+    "keyword0": "API metadati file",
+    "keyword1": "flussi di lettura API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano come ottenere un ID file attendibile, chiamare l'endpoint dei metadati, confrontare identità e byte e gestire risultati nulli, bloccati, nascosti o negati.",
+    "alt8": "Riferimento per “Recupera i metadati di un file tramite l'identificatore API”: pagina REST API dosya con link Get API Key e View SDKs.",
+    "body0": "L'endpoint per un singolo file restituisce in un record identità, archiviazione, posizione, versione, visibilità e conteggi di collaborazione. I campi nulli sono valori validi e non indicano necessariamente una ricerca senza esito.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano come ottenere un ID file attendibile, chiamare l'endpoint dei metadati, confrontare identità e byte e gestire risultati nulli, bloccati, nascosti o negati.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro pannelli mostrano come ottenere un ID file attendibile, chiamare l'endpoint dei metadati, confrontare identità e byte e gestire risultati nulli, bloccati, nascosti o negati. <a class=\"workflow-map-full\" href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-get-file-metadata-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body4": "## Requisiti di accesso",
+    "body6": "Chiama `GET https://api.dosya.dev/api/files/:id` con una chiave **Sola lettura** o **Accesso completo** abilitata per **API REST**. La chiave può essere vincolata a uno spazio di lavoro, ma un vincolo a una cartella rende REST non disponibile. Il ruolo del membro corrente deve includere `access_files`.",
+    "body8": "## Passaggi",
+    "body10": "1. Ottieni un ID `file_…` noto da un elenco attendibile, una risposta di caricamento o un webhook e conserva insieme a esso lo spazio di lavoro previsto.\n2. Invia `GET /api/files/:id` con l'intestazione bearer e richiedi JSON invece di seguire un valore formattato per l'interfaccia.\n3. Confronta `file.id`, `workspace_id`, `folder_id` e `name` con il record scelto dall'integrazione.\n4. Confronta `size_bytes`, `mime_type`, `extension`, `region`, `current_version`, `etag` e `content_hash` con l'operazione da verificare.\n5. Interpreta `created_at` e `updated_at` come secondi Unix e ammetti valori nulli come `uploader_name` o `content_hash`.\n6. Registra i metadati necessari all'applicazione, ometti dai log pubblici i dettagli di visibilità o identità e gestisci 403/404 in base al corpo esatto della risposta.",
+    "body12": "## Campi del file restituiti",
+    "body14": "Il corpo di una risposta riuscita è `{ok:true,file:{…}}`. L'oggetto file include `id`, `name`, `size_bytes`, `mime_type`, `extension`, `region`, `uploaded_by`, `uploader_name`, `created_at`, `updated_at`, `deleted_at`, `lock_mode`, `is_hidden`, `hidden_mode`, `current_version`, `workspace_id`, `folder_id`, `content_hash`, `etag`, `share_count` e `comment_count`.",
+    "body16": "`content_hash:null` è previsto per elementi che non hanno ancora ricevuto un hash verificato o calcolato su richiesta. Se manca la riga relativa all'autore del caricamento, `uploader_name` può essere nullo, mentre `uploaded_by` rimane presente.",
+    "body18": "## Risultato previsto",
+    "body20": "HTTP 200 restituisce l'ID file e lo spazio di lavoro attesi da chi effettua la chiamata, con dimensione in byte e metadati di versione adatti a una decisione sull'integrità o sulla sincronizzazione.",
+    "body22": "## Risoluzione dei problemi",
+    "body24": "`Missing file ID` è un errore 400 nell'input della route. `File not found` può indicare un'assenza o una decisione di nascondere o limitare l'accesso per tutelare la privacy. Un 403 può indicare appartenenza, permesso della pagina file, limiti della cartella del membro, blocco completo della cartella, ambito della chiave, superficie o vincolo allo spazio di lavoro. Non usare un ciclo generico di tentativi per queste condizioni.",
+    "body26": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per “Recupera i metadati di un file tramite l'identificatore API”: pagina REST API dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per “Recupera i metadati di un file tramite l'identificatore API”: pagina REST API dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body28": "## Guide correlate",
+    "body30": "- [Elenca i file con l'API](/developers/api-list-files)\n- [Gestisci gli errori API](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body0": {
+      "term": "Archiviazione indica il campo restituito; endpoint è la route API."
+    },
+    "body2": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body6": {
+      "term": "Anchor indica il vincolo della chiave a una cartella."
+    },
+    "body10": {
+      "term": "Handle significa gestire; match significa confrontare, non risultato di ricerca."
+    },
+    "body24": {
+      "term": "Pin indica un vincolo, non un PIN."
+    },
+    "body30": {
+      "term": "Handle significa gestire gli errori."
+    }
+  }
+}

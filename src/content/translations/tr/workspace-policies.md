@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-policies",
   "locale": "tr",
-  "revision": 1,
-  "title": "Çalışma alanı sınırlarını ve paylaşım ilkelerini ayarlama",
+  "revision": 3,
+  "title": "Çalışma alanı sınırlarını ve paylaşım ilkelerini ayarlayın",
   "summary": "Bir çalışma alanının yükleme, depolama, paylaşım ve erişim kurallarını ayarlayın; bunların plan ve rol sınırlarıyla nasıl birleştiğini öğrenin.",
   "category": "workspaces",
   "articleSlug": "policies",
@@ -55,7 +55,7 @@
 1. **Ayarlar → Güvenlik** sayfasını açın.
 2. Çalışma alanının yeni paylaşım bağlantısı oluşturulmasını önlemesi gerekiyorsa **Herkese açık paylaşım bağlantılarını kapat** ayarını açın.
 3. Oluşturulan her yeni bağlantıda parola istenmesi gerekiyorsa **Paylaşım bağlantılarında parolayı zorunlu tut** ayarını açın.
-4. Bağlantı ömrünü sınırlamak için **En uzun bağlantı süresi** değerini belirleyin. **Varsayılan bağlantı süresi** yalnızca uygun yetkideki paylaşım yapan kişinin sınır içinde değiştirebileceği başlangıç değerini seçer.
+4. Bağlantının geçerlilik süresini sınırlamak için **En uzun bağlantı süresi** değerini belirleyin. **Varsayılan bağlantı süresi** yalnızca gerekli izinlere sahip paylaşım yapan kişinin sınır içinde değiştirebileceği başlangıç değerini seçer.
 5. Gerekiyorsa **Oturum süresi** ve **Saatlik indirme sınırı** ayarlarını belirleyin.
 6. IP, ülke ve izin verilen e-posta alan adı listelerini dikkatle yönetin. Hatalı bir izin listesi gerçek üyeleri engelleyebilir.
 7. Kaydedin, ardından sahip olmayan bir test üyesiyle izin verilen ve bilerek reddedilen birer işlem deneyin.
@@ -68,7 +68,7 @@ Kaydedilen değerler yenilemeden sonra görünür kalır. Sınırı aşan veya k
 
 ## Sınırlar ve etkileşimler
 
-- Geçerli yükleme sınırı; plan, çalışma alanı, rol, kimlik bilgisi ve istek sınırları arasındaki en düşük değerdir.
+- Geçerli yükleme sınırı; plan, çalışma alanı, rol, erişim bilgisi ve istek sınırları arasındaki en düşük değerdir.
 - Paylaşım bağlantılarını kapatmak yenilerinin oluşturulmasını önler; mevcut bağlantıları ayrıca yönetin.
 - Parolayı zorunlu kılmak paylaşım bağlantılarının oluşturulmasına uygulanır; sıradan depolamayı Vault şifrelemesine dönüştürmez.
 - İzin verilen e-posta alan adları katılımı etkiler; mevcut üyelerin e-posta adreslerini değiştirmez.
@@ -89,6 +89,6 @@ Kaydedilen değerler yenilemeden sonra görünür kalır. Sınırı aşan veya k
 
 ## İlgili kılavuzlar
 
-- [Yerleşik ve özel çalışma alanı rollerini seçme](/workspaces/roles)
+- [Yerleşik ve özel çalışma alanı rollerini seçin](/workspaces/roles)
 - [Depolama kullanımını ve başarısız kota denetimlerini anlama](/uploading/storage-usage)
 - [Paylaşım bağlantısını parolayla koruma](/sharing/password-link)

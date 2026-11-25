@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-invite-link-policy-test",
   "locale": "tr",
-  "revision": 1,
-  "title": "Çalışma alanı davet bağlantısı ilkesini sınama",
+  "revision": 3,
+  "title": "Çalışma alanı davet bağlantısı ilkesini test edin",
   "summary": "Davet bağlantısını gizli oturumda sınayın. Atanan rolü, geçerlilik süresini ve kullanım sınırını doğrulayın; ardından geçici test bağlantısını geçersiz kılın.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-link-policy-test",
@@ -24,7 +24,7 @@
   "sourceHash": "44da1cd6bd6d1c3aa3835fa8dd5bbb836decad6fc67c14fcfc12a91275c29cc3"
 }
 ---
-Davet bağlantısı taşıyıcı erişim bilgisidir. Oluşturan dışında, uygun ve üye olmayan kişi kayıtlı rolle katılabilir. Süre, kullanım, geçersiz kılma veya üye sınırları kabulü durdurabilir. Mevcut üyeler `already_member` alır; artık üye olmayan oluşturan kişi de kendi URL’sini kullanamaz.
+Davet bağlantısı taşıyıcı erişim bilgisidir. Çalışma alanına üye olmayan uygun bir kişi, bağlantıyı kendisi oluşturmamışsa kayıtlı rolle katılabilir. Süre, kullanım, geçersiz kılma veya üye sınırları kabulü durdurabilir. Mevcut üyeler `already_member` alır; artık üye olmayan oluşturan kişi de kendi URL’sini kullanamaz.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14.webp" alt="Kayıtlı rol ve sınırları, etkin bağlantı incelemesini, uygun üye olmayan hesap testini ve sonunda üyeyi kaldırıp bağlantıyı geçersiz kılmayı gösteren dört adımlı davet bağlantısı şeması." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Bağlantıyı oluşturmamış ve üye olmayan hesapla sınayın. Mevcut üyeler ve oluşturan kişi kabul davranışını kanıtlayamaz. <a class="workflow-map-full" href="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-invite-link-policy-test-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 

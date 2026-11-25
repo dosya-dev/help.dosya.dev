@@ -1,0 +1,62 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Aggiungere una cartella ai preferiti",
+    "summary": "Aggiungi un collegamento a una cartella tramite l’API REST di dosya: i client web e mobile attuali offrono preferiti per i file, ma nessun comando per le cartelle.",
+    "verification": "Verifica dal codice locale il 2026-10-14: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} e {keep00007}. Nessuna modifica tramite API inviata in produzione.",
+    "keyword0": "cartella preferita",
+    "keyword1": "preferiti e gruppi",
+    "keyword2": "guida di dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "keyword4": "gestione file",
+    "alt8": "Flusso REST per una cartella preferita: dagli identificativi di spazio di lavoro e cartella al riferimento personale verificato su mobile o via API.",
+    "alt9": "Comandi di organizzazione che mostrano Add to group come alternativa per una cartella senza comando grafico per i preferiti.",
+    "body0": "Il modello dati attuale supporta cartelle preferite personali, ma i menu dei file web e mobile esaminati non offrono {keep00039} per le cartelle. Usa un gruppo personale per operare interamente con l’interfaccia grafica. Gli utenti esperti possono creare il riferimento alla cartella tramite API REST.",
+    "body2": "Una cartella preferita fa riferimento alla cartella esistente. Non ne copia il contenuto, non cambia la cartella superiore, non occupa altro spazio di archiviazione e non concede accesso ad altri.",
+    "body4": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Crea un riferimento alla cartella con una credenziale API ad ambito completo vincolata allo spazio di lavoro, poi rileggilo senza modificare la struttura delle cartelle. {keep00024}Apri lo screenshot a dimensione intera{keep00025}.{keep00026}{keep00027}",
+    "body6": "## Prima di iniziare",
+    "body8": "- Preferisci {keep00040} se ti serve un collegamento solo nel client. I gruppi sono disponibili per le cartelle nei menu dei file su browser e mobile.\n- Per la route POST procurati l’ID dello spazio di lavoro e l’ID della cartella attiva. Usa una chiave API bearer con ambito {keep00009}, accesso API e vincolo allo stesso spazio di lavoro; gli ambiti limitati {keep00010}, {keep00011}, {keep00012} o {keep00013} non possono eseguire questa POST.\n- Il proprietario della chiave deve essere un membro dello spazio di lavoro senza restrizione a cartelle. POST verifica appartenenza, visibilità della destinazione e catena di blocchi completi che la contiene, ma non richiede il permesso del ruolo per la pagina File.\n- La lettura è più restrittiva: GET {keep00014} rifiuta un membro confinato e richiede accesso alla pagina File prima di restituire le righe visibili e sbloccate.\n- Tieni la credenziale fuori dalla cronologia del terminale, dagli screenshot e dai messaggi all’assistenza.",
+    "body10": "## Passaggi",
+    "body12": "1. Inserisci il segreto in una variabile d’ambiente protetta e invia questa richiesta con i tuoi identificativi reali:",
+    "body16": "2. La prima aggiunta riuscita restituisce HTTP 201 con un oggetto contenente ok: true e l’ID della nuova riga dei preferiti.\n3. Verifica con GET /api/favourites?workspace_id=ws_.... Se il ruolo ha accesso alla pagina File, l’oggetto corrispondente compare nell’array folders con folder_id, folder_name, ID della cartella superiore e ora di creazione effettivi.\n4. Su mobile, {keep00041} può mostrare le righe delle cartelle restituite dall’API. La barra laterale nel browser legge attualmente solo l’array files della risposta e non mostra quindi la cartella.\n5. Apri la cartella da mobile o dal normale percorso in File e controlla il percorso di navigazione e il contenuto originali.",
+    "body18": "Una seconda POST per lo stesso account e la stessa cartella restituisce HTTP 409 con “Already in favourites.” Una destinazione sconosciuta o nascosta risponde “Folder not found.” Un blocco completo che la contiene produce “folder_locked” e una credenziale vincolata a un altro spazio di lavoro riceve “This API key is pinned to a different workspace.”",
+    "body20": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Per la navigazione quotidiana, un gruppo personale mostra il collegamento alla cartella nei client grafici attuali. {keep00033}Apri lo screenshot a dimensione intera{keep00034}.{keep00035}{keep00036}",
+    "body22": "## Risultato previsto",
+    "body24": "Il server memorizza una riga personale dei preferiti per la cartella, che resta nella posizione precedente con contenuto e permessi invariati. Chi supera i controlli GET di appartenenza e accesso a File può leggerla e mobile può mostrarla; la barra laterale attuale del browser non può.",
+    "body26": "La rimozione è reversibile e riguarda solo il riferimento: chiama DELETE /api/favourites con gli stessi workspace_id e folder_id, poi esegui di nuovo POST se vuoi ripristinarlo.",
+    "body28": "## Risoluzione dei problemi",
+    "body30": "**Non c’è una stella per la cartella in File.** È il comportamento previsto del client attuale. Scegli {keep00042} o usa la richiesta REST sopra.",
+    "body32": "**POST viene rifiutata prima di raggiungere la cartella.** Verifica che la chiave bearer abbia ambito {keep00015} e accesso alla superficie API. Le operazioni non GET richiedono di norma l’ambito completo, salvo una deroga ristretta esplicita della route, assente per la POST dei preferiti.",
+    "body34": "**GET restituisce “Not a member” o un rifiuto di accesso a File.** Controlla ID dello spazio di lavoro, vincolo della chiave, appartenenza attiva, assenza di restrizioni a cartelle e permesso del ruolo per la pagina File. Queste regole GET non invalidano retroattivamente un riferimento creato con POST riuscita.",
+    "body36": "**La richiesta segnala un duplicato.** Non riprovare. Leggi invece la riga dei preferiti esistente; il server consente un solo riferimento per utente e cartella.",
+    "body38": "## Guide correlate",
+    "body40": "- [Organizzare i file]({keep00037})\n- [Cercare file]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente."
+    },
+    "alt9": {
+      "term": "Add to group è l’etichetta inglese visibile nello screenshot."
+    },
+    "body0": {
+      "term": "Operare con l’interfaccia grafica rende graphical workflow."
+    },
+    "body8": {
+      "term": "Pin indica il vincolo allo spazio di lavoro, non il PIN di blocco."
+    },
+    "body16": {
+      "term": "workspace_id è il nome esatto del parametro."
+    },
+    "body24": {
+      "term": "La cartella è quella originale, detta semplicemente cartella."
+    },
+    "body26": {
+      "term": "workspace_id e folder_id sono nomi esatti dei parametri."
+    },
+    "body34": {
+      "term": "Pin indica il vincolo della chiave, non il PIN di blocco."
+    }
+  }
+}

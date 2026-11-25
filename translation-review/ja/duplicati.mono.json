@@ -1,0 +1,170 @@
+{
+  "title": {
+    "text": "S3、WebDAV、SFTPを使ってDuplicatiでバックアップする",
+    "changed": false
+  },
+  "summary": {
+    "text": "S3、WebDAV、SFTP経由でdosyaをDuplicatiのバックアップ先に設定し、アップロードボリュームを上限内に保ち、ファイルを新しいフォルダーに復元します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-11-08にsrc/pages/integration/duplicati.astro、apps/web/src/components/api-keys/create-key-dialog.tsx、apps/web/src/components/api-keys/api-keys-section.tsx、apps/web/src/lib/api-keys.ts、apps/web/src/pages/integrations/s3.tsx、apps/web/src/pages/integrations/webdav.tsx、apps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/api/src/pages/api/me/api-keys/s3-credentials.ts、apps/api/src/lib/s3/host-style.ts、apps/api/src/lib/s3/router.ts、apps/api/src/lib/s3/operations/subresources.ts、apps/api/src/lib/webdav/utils.ts、apps/api/src/pages/api/internal/files/purge-trash.ts、apps/ftp-server/src/vfs.tsをローカルで確認しました。Duplicatiの項目名とボリューム容量の案内はリポジトリ内のDuplicati 2.4.1向けガイドに従っています。Duplicatiのインストール、接続、バックアップ、復元、エンドツーエンドのテストは行っていません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "Duplicati バックアップ",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "Duplicati S3 設定",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "Duplicati WebDAV 設定",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "Duplicati SFTP 設定",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "バックアップ 復元",
+    "changed": false
+  },
+  "keyword5": {
+    "text": "リモートボリューム 容量",
+    "changed": false
+  },
+  "body0": {
+    "text": "DuplicatiはコンピューターまたはNAS上で動作し、バックアップの暗号化、スケジュール、保持、復元を管理します。dosyaはバックアップファイルを保存します。小さな元フォルダーから始め、残りのデータを追加する前に復元してください。",
+    "changed": false
+  },
+  "body2": {
+    "text": "## 手順：バックアップ用の認証情報を準備する",
+    "changed": false
+  },
+  "body4": {
+    "text": "1. dosyaでバックアップ先のワークスペースを選びます。S3の場合は**連携 → S3**を開き、ワークスペースIDである**Bucket**をコピーします。\n2. **プロフィール → API（APIキー） → API：APIキーを作成**を開き、このバックアップ用のキー名を付けて**フルアクセス**を選びます。Duplicatiは検証や保持の処理においてバックアップファイルの一覧表示、アップロード、ダウンロード、削除を行う必要があります。\n3. **制限と有効期限**の**プロトコル**で**選択したもののみ**を選び、バックアップ先に合わせて**「S3」ゲートウェイ**、**WebDAV**、**SFTP**のいずれかを選択します。バックアップ先の**ワークスペース**を選び、有効期限や時間の制限を確認します。\n4. **キーを生成**を選択します。WebDAVまたはSFTPでは、`dos_…` APIキーをこの時点で保存し、接続パスワードとして使用します。\n5. S3では保存したキーの行を展開し、**S3認証情報**の横にある**有効化**を選択します。ダイアログを閉じる前に**アクセスキーID**と**シークレットアクセスキー**を保存してください。シークレットは生成時に一度だけ表示されます。",
+    "changed": false
+  },
+  "body6": {
+    "text": "ワークスペースのロールには、選択したプロトコルとDuplicatiに必要なファイル操作が許可されている必要があります。バックアップジョブごとに別のバックアップ先フォルダーを使用してください。",
+    "changed": false
+  },
+  "body8": {
+    "text": "## S3でバックアップを追加する",
+    "changed": false
+  },
+  "body10": {
+    "text": "Duplicatiで**Add backup → New backup**を選択します。バックアップに名前を付け、**Encryption**をAES-256のままにしてパスフレーズを設定します。コンピューターやNAS以外の場所に保存してください。dosyaはこのパスフレーズなしに暗号化されたバックアップを復旧できません。",
+    "changed": false
+  },
+  "body12": {
+    "text": "バックアップ先の手順では**Select storage type**で**S3 Compatible**を選択します。",
+    "changed": false
+  },
+  "body14": {
+    "text": "| 項目 | 値 |\n| --- | --- |\n| Server | `s3.dosya.dev` |\n| Use TLS (https) | オン |\n| Bucket name | 連携 → S3のワークスペースID |\n| Folder path | `duplicati/laptop`などの専用パス |\n| Access Key ID | 生成した`DOSYA…`アクセスキーID |\n| Secret Access Key | 対応するS3シークレット |",
+    "changed": false
+  },
+  "body16": {
+    "text": "既定の**AWS Library**を使用してください。MinIO Libraryは大文字を含むワークスペースIDを拒否します。既存のワークスペースバケットを使用してください。Duplicatiでは新しいdosyaワークスペースは作成できません。",
+    "changed": false
+  },
+  "body18": {
+    "text": "**Test now**を選択し、続行前に接続の成功を確認します。未使用のバックアップ先は空と報告されるはずです。Duplicatiがバケットの作成を求める場合は、先にワークスペースIDとキーのアクセスを再確認してください。",
+    "changed": false
+  },
+  "body20": {
+    "text": "## 代わりにWebDAVを使用する",
+    "changed": false
+  },
+  "body22": {
+    "text": "バックアップ先の種類に**WebDAV**を選び、次のように設定します。",
+    "changed": false
+  },
+  "body24": {
+    "text": "| 項目 | 値 |\n| --- | --- |\n| Server | `api.dosya.dev` |\n| Use SSL | オン |\n| Path on server | 連携 → WebDAVのアドレスにあるパスに専用のバックアップフォルダーを追加 |\n| Username | dosyaアカウントのメールアドレス |\n| Password | WebDAVを許可する`dos_…` APIキー |",
+    "changed": false
+  },
+  "body26": {
+    "text": "たとえばアプリに`https://api.dosya.dev/webdav/mount/ws_example/Personal/`と表示される場合、**Path on server**には`webdav/mount/ws_example/Personal/duplicati-laptop`を使用します。自分のアドレスにあるワークスペースIDとラベルを維持してください。URL全体をサーバー欄に貼り付けないでください。",
+    "changed": false
+  },
+  "body28": {
+    "text": "**Test now**を選択します。新しいバックアップフォルダーはワークスペースのパス内に置く必要があります。",
+    "changed": false
+  },
+  "body30": {
+    "text": "## 代わりにSFTPを使用する",
+    "changed": false
+  },
+  "body32": {
+    "text": "バックアップ先の種類に**SFTP (SSH)**を選択します。",
+    "changed": false
+  },
+  "body34": {
+    "text": "| 項目 | 値 |\n| --- | --- |\n| Server | `sftp.dosya.dev` |\n| Port | `2222` |\n| Folder path | `/<workspace name>/duplicati-laptop` |\n| Username | dosyaアカウントのメールアドレス |\n| Password | SFTPを許可する`dos_…` APIキー |",
+    "changed": false
+  },
+  "body36": {
+    "text": "SFTPのパスにはワークスペースの表示名を使用してください。サーバーのルートにはワークスペースが一覧表示されるため、バックアップフォルダーはその中に置く必要があります。深いパスを選ぶ場合は親フォルダーを先に作成してください。Duplicatiが設定時に作成できるのは、存在しないフォルダーの連続した階層全体ではなく1階層です。",
+    "changed": false
+  },
+  "body38": {
+    "text": "**Test now**を選択します。SSHホスト鍵の警告が表示された場合は、予期しない鍵を承認する前に[SFTPホスト鍵のガイド](/integrations/sftp-host-key-warning)に従ってください。",
+    "changed": false
+  },
+  "body40": {
+    "text": "## 元、スケジュール、保持を選ぶ",
+    "changed": false
+  },
+  "body42": {
+    "text": "1. Duplicatiで元のファイルとフォルダーを選び、コンピューターまたはNASが稼働している時間に合うスケジュールを設定します。\n2. オプションの手順で**Remote volume size**を**50 MB**のままにします。**64 MB以下**を維持してください。大きなアップロードリクエストは拒否される場合があり、この値を上げるとバックアップが失敗する可能性があります。\n3. **Smart backup retention**などの**Backup retention**を選び、保持するバージョンのために十分なワークスペース容量を確保します。\n4. リモートファイルロックやS3 Object Lockのオプションはオフのままにします。dosyaゲートウェイはS3 Object Lockに対応していません。\n5. ジョブを保存して実行します。Duplicatiの完了を待ち、復元をテストしてください。",
+    "changed": false
+  },
+  "body44": {
+    "text": "削除されたボリュームはdosyaのゴミ箱に残り、完全に削除されるまでストレージに計上されます。自動削除の期間はワークスペースオーナーが無料プランなら7日、有料プランなら30日です。そのためDuplicatiの保持期間を短くしてもdosyaの容量は直ちには解放されない場合があります。",
+    "changed": false
+  },
+  "body46": {
+    "text": "## ファイルを復元して確認する",
+    "changed": false
+  },
+  "body48": {
+    "text": "Duplicatiで**Restore**を開いてバックアップを選び、バージョンと復元するファイルを選択します。最初のテストでは新しいフォルダーに復元し、復元されたファイルを開いて内容を確認してください。",
+    "changed": false
+  },
+  "body50": {
+    "text": "元のコンピューターが利用できない場合は別のコンピューターにDuplicatiをインストールし、**Restore → Direct restore from backup files**を選択します。同じバックアップ先と暗号化パスフレーズを入力してください。接続用の認証情報を失った場合はバックアップ先にアクセスできる新しいdosyaキーで代替できますが、暗号化パスフレーズの代わりにはなりません。",
+    "changed": false
+  },
+  "body52": {
+    "text": "バックアップファイルはDuplicatiで管理してください。個々のボリュームをdosyaで名前変更または削除すると復元できなくなる場合があります。",
+    "changed": false
+  },
+  "body54": {
+    "text": "## よくある問題への対処",
+    "changed": false
+  },
+  "body56": {
+    "text": "- **Bucket name cannot have upper case**：S3クライアントを**AWS Library**に戻してください。\n- 接続拒否または認証失敗：TLSまたはSSL、認証情報の種類、プロトコルの制限、ワークスペースの権限を確認します。S3には生成されたアクセスキーの組が必要で、WebDAVとSFTPには`dos_…`キーが必要です。\n- 大きなボリュームのアップロードが失敗する：**Remote volume size**を50 MBに戻し、ジョブのアップロードエラーを確認します。\n- SFTPフォルダーが見つからない：ワークスペース名を含め、存在しない親フォルダーを作成します。\n- ストレージがいっぱい：ジョブの保持期間を変える前に、有効なバックアップ、保持されたバージョン、ゴミ箱を確認します。",
+    "changed": false
+  },
+  "body58": {
+    "text": "## 期待される結果",
+    "changed": false
+  },
+  "body60": {
+    "text": "Duplicatiがバックアップを完了し、テストファイルを別のフォルダーに復元します。スケジュールされたジョブを信頼する前に、復元したファイルを開いてください。",
+    "changed": false
+  },
+  "body62": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body64": {
+    "text": "- [S3互換クライアントを接続する](/integrations/s3-connect)\n- [WebDAVで接続する](/integrations/webdav)\n- [SFTPで接続する](/integrations/sftp-connect)\n- [NASをバックアップする](/integrations/nas-backup)\n",
+    "changed": false
+  }
+}

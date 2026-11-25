@@ -1,0 +1,51 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Scorri le pagine dei risultati file dell'API REST",
+    "summary": "Scorri le pagine dei risultati dell’API REST dalla pagina 1 fino a total_pages, rispetta i limiti di 10–500 elementi per pagina ed evita elaborazioni duplicate durante le modifiche.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003}. Stato produzione: dopo questa revisione non è ancora stato effettuato un campionamento della paginazione numerica sul servizio attivo.",
+    "keyword0": "API paginazione elenco file",
+    "keyword1": "flussi di lettura API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano come fissare una query, leggere i metadati numerici di paginazione, scorrere le pagine fino a total_pages e confrontare gli ID file unici al termine.",
+    "alt8": "Riferimento per “Scorri le pagine dei risultati file dell'API REST”: pagina REST API dosya con link Get API Key e View SDKs.",
+    "body0": "Gli elenchi di file usano pagine numeriche con offset. {keep00004} non restituisce token di continuazione, cursori o valori per la pagina successiva da salvare.",
+    "body2": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}{keep00041}Quattro pannelli mostrano come fissare una query, leggere i metadati numerici di paginazione, scorrere le pagine fino a total_pages e confrontare gli ID file unici al termine. {keep00042}Apri lo screenshot a dimensione intera{keep00043}.{keep00044}{keep00045}",
+    "body4": "## Richiesta e risposta",
+    "body6": "Chiama {keep00005}. Ometti {keep00006} per la radice dello spazio di lavoro. {keep00007} vale 1 per impostazione predefinita; {keep00008} vale 100 ed è ricondotto a 10 o 500 se fuori da questi limiti. Le pagine sono limitate a 10.000.000, le frazioni arrotondate per difetto e i valori malformati sostituiti da valori predefiniti.",
+    "body8": "La risposta contiene {keep00009}, {keep00010} suddivisi in pagine, {keep00011}, i valori risolti {keep00012} e {keep00013}, {keep00014}, {keep00015}, {keep00016} e {keep00017}.",
+    "body10": "## Passaggi",
+    "body12": "1. Mantieni invariati spazio di lavoro, cartella, filtro, ricerca e ordinamento durante la scansione e scegli un valore {keep00018} tra 10 e 500.\n2. Richiedi {keep00019}, verifica che la risposta contenga {keep00020} e registra {keep00021}, {keep00022}, {keep00023} e {keep00024}.\n3. Elabora ogni elemento di {keep00025} usando il suo {keep00026} stabile; considera l'array {keep00027} come contesto delle cartelle, non come parte del conteggio della pagina di file.\n4. Incrementa il numero di pagina e ripeti la stessa query finché la pagina restituita non coincide con {keep00028}.\n5. Elimina i duplicati degli ID file ed evita caricamenti, spostamenti o eliminazioni contemporanei quando la scansione deve rappresentare un'esportazione stabile.\n6. Confronta il numero di ID unici elaborati con l'insieme dei risultati visibili, conservando eventuali errori di pagina 403, 404, 429 o 503 per il recupero.",
+    "body14": "## Dettagli della paginazione",
+    "body16": "{keep00029} conta i file, non le cartelle. {keep00030} è almeno 1 anche quando nessun file corrisponde. Poiché la paginazione usa limit e offset, le modifiche durante la scansione possono spostare righe tra le pagine; eliminare i duplicati in base all'ID evita elaborazioni doppie ma non può ricostruire un'istantanea storica.",
+    "body18": "L'endpoint supporta gli ETag nelle risposte. Una richiesta condizionale può restituire HTTP 304 se l'elenco serializzato è invariato.",
+    "body20": "Usa una chiave **Sola lettura** o {keep00057} con REST abilitato e un ruolo che possieda {keep00031}. Solo caricamento viene rifiutato con {keep00032}. Le chiavi vincolate a cartelle non possono usare questa route REST.",
+    "body22": "## Risultato previsto",
+    "body24": "Il client visita le pagine da 1 a {keep00033}, elabora una sola volta ogni ID file visibile per la query scelta e non aspetta un campo di continuazione che l'API non restituisce.",
+    "body26": "{keep00046}{keep00047}{keep00048}{keep00049}{keep00050}Riferimento per “Scorri le pagine dei risultati file dell'API REST”: pagina REST API dosya con link Get API Key e View SDKs. {keep00051}Apri lo screenshot a dimensione intera{keep00052}.{keep00053}{keep00054}",
+    "body28": "## Guide correlate",
+    "body30": "- [Elenca i file con l'API]({keep00055})\n- [Gestisci gli errori API]({keep00056})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "body6": {
+      "decimal": "I punti separano le migliaia nel numero intero italiano."
+    },
+    "body16": {
+      "term": "Match significa corrispondere, non risultato di ricerca."
+    },
+    "body18": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body30": {
+      "term": "Handle significa gestire gli errori."
+    },
+    "summary": {
+      "term": "Il contesto API specifica che i risultati sono file; file è sottinteso."
+    }
+  }
+}

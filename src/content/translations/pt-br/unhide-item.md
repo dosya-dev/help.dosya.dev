@@ -2,7 +2,7 @@
 {
   "articleId": "hc-unhide-item",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Tornar um item oculto visível de novo",
   "summary": "Escolha Visível para um arquivo ou pasta oculto, preserve outros controles de acesso e teste se uma regra ancestral ainda oculta o item dos membros.",
   "category": "files",
@@ -31,18 +31,18 @@ Reexibir remove o modo oculto e as regras de público do próprio item seleciona
 
 ## Passos
 
-1. Entre com uma função que inclua **Hide files**. Essa permissão também dá visibilidade privilegiada: quem a tem vê itens ocultos que membros comuns não veem.
+1. Entre com uma função que inclua **Ocultar arquivos e pastas**. Essa permissão também dá visibilidade privilegiada: quem a tem vê itens ocultos que membros comuns não veem.
 2. Em **Arquivos**, clique com o botão direito no arquivo ou pasta oculto e escolha **Reexibir**. O título do diálogo continua **Ocultar arquivo** ou **Ocultar pasta**, pois o mesmo editor de visibilidade faz as duas ações.
 3. Confira a opção ativa antes de mudá-la: **Oculto para todos**, **Oculto para pessoas específicas** ou **Oculto para funções específicas**. As variantes por usuário e função mostram os alvos atuais.
-4. Selecione **Visível**, cuja descrição é **Todos podem ver**, e escolha **Aplicar**. O servidor grava `hidden_mode: none`, remove o indicador de oculto, limpa quem o definiu e quando e remove as regras de alvo armazenadas do item na mesma operação.
-5. Aguarde a mensagem de sucesso. A interface web atual diz **Arquivo reexibido** e **Este arquivo está visível para todos.**, mesmo se o alvo era uma pasta. Isso confirma a mudança de visibilidade, não de tipo de item.
-6. Atualize a pasta do item como o membro antes afetado. Confirme se a linha só aparece caso ele também tenha o acesso normal permitido pelo espaço de trabalho, pela função e pela pasta.
+4. Selecione **Visível**, cuja descrição é **Todos podem ver**, e escolha **Aplicar**. O servidor grava `hidden_mode: none`, remove o indicador de oculto, apaga os registros de quem definiu a ocultação e quando e remove as regras de alvo armazenadas do item na mesma operação.
+5. Aguarde a mensagem de sucesso. A interface web atual diz **Arquivo reexibido** e **Este arquivo está visível para todos.**, mesmo quando o alvo é uma pasta. Isso confirma a mudança de visibilidade, não de tipo de item.
+6. Atualize a pasta do item usando a conta do membro antes afetado. Confirme se a linha só aparece caso ele também tenha o acesso normal permitido pelo espaço de trabalho, pela função e pela pasta.
 
 <figure class="help-screenshot"><a href="/screenshots/file-lock-modes-2026-10-12.webp"><img src="/screenshots/file-lock-modes-2026-10-12.webp" alt="Referência de proteção do dosya para distinguir regras de visibilidade dos controles separados Unlocked, View only e Password." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Visibilidade e modos de bloqueio são independentes. Reexibir um item mantém qualquer proteção **View only** ou **Password**. <a href="/screenshots/file-lock-modes-2026-10-12.webp">Abrir captura de tela em tamanho real</a>.</figcaption></figure>
 
 Se a linha continuar ausente, inspecione cada pasta superior. Uma regra de ocultação em qualquer ancestral ainda filtra o descendente, mesmo após seu próprio modo virar **Visível**. Confirme também se o membro de teste não está restrito a outra pasta raiz e se sua função inclui **Acessar arquivos**.
 
-A API retorna `You don't have permission to hide files` para arquivos ou `You don't have permission to hide folders` para pastas se faltar **Hide files**. Um alvo oculto para o solicitante é informado de propósito como `File not found` ou `Folder not found` antes de revelar a permissão. `Access denied` significa que a conta não é membro do espaço de trabalho.
+A API retorna `You don't have permission to hide files` para arquivos ou `You don't have permission to hide folders` para pastas se faltar **Ocultar arquivos e pastas**. Um alvo oculto para o solicitante é informado de propósito como `File not found` ou `Folder not found` antes de revelar a permissão. `Access denied` significa que a conta não é membro do espaço de trabalho.
 
 Ao editar uma regra direcionada em vez de removê-la, a interface exige ao menos um usuário ou função e desativa a ocultação de você mesmo ou da sua função. As mensagens da API são `You must select at least one user` e `You must select at least one role`. O repositório mantém no máximo 200 alvos. Esses limites importam ao restringir o público de uma regra em vez de tornar o item totalmente visível.
 

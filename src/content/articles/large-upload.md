@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Uploading large files with available storage",
   "summary": "Check storage and workspace limits, keep a large transfer running, and verify the completed file before removing the original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed.",
+  "lastReviewed": "2026-11-22",
+  "verification": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed. Source check on 2026-11-22: apps/api/src/lib/upload/part-size.ts sizes parts at 10 MiB up to 10,000 parts, then grows them in whole MiB to at most 32 MiB, so one file can be at most 10,000 × 32 MiB = 312.5 GiB; apps/api/src/pages/api/upload/init.ts refuses a larger file with HTTP 413. The 10,000-part ceiling is the storage backend's documented multipart limit.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -27,7 +27,7 @@
   ]
 }
 ---
-Dosya does not add a fixed per-file maximum to a plan. The effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.
+Dosya does not add a per-file maximum to a plan: Free and paid accounts can upload the same size of file. A single file can be up to **312.5 GiB** (about 335 GB). Below that, the effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.
 
 In the web app, a file larger than **50 MiB** uses a resumable multipart session. It is divided into **10 MiB** parts and the browser can send up to **four parts of that file concurrently**. Smaller files use one request and restart from zero after a reload. Keep the original file unchanged and available until verification finishes.
 
@@ -86,7 +86,8 @@ If the file does not reach Done, retain the original and diagnose the displayed 
 
 ## Limits and recovery expectations
 
-- The effective maximum is the smallest relevant constraint: available storage, workspace maximum file size, per-member storage, total workspace storage, file-type rules and your upload permission.
+- A single file can be at most **312.5 GiB** on every plan. A larger file is refused before the transfer starts with `File is too large. The maximum size for a single file is 312.5 GiB.`
+- Below that, the effective maximum is the smallest relevant constraint: available storage, workspace maximum file size, per-member storage, total workspace storage, file-type rules and your upload permission.
 - A multipart session preserves server-confirmed parts. Resume asks the server which part numbers arrived and sends the missing ones; a single-request upload cannot reuse partial bytes.
 - After a reload, the browser no longer holds the original file object. An **Interrupted** row can ask you to select the original again. Dosya checks its name and size, which is not a content-integrity guarantee.
 - Only the newest **50** transfer rows are retained in this browser. Treat the destination in **Files**, rather than queue history, as the lasting record of a completed upload.
@@ -111,7 +112,7 @@ If the file does not reach Done, retain the original and diagnose the displayed 
 
 ### What is the maximum file size?
 
-Dosya does not publish a plan-level per-file cap. The practical maximum is the storage available to that file unless the workspace sets a lower maximum or another workspace rule applies.
+A single file can be up to **312.5 GiB** (about 335 GB), and the limit is the same on Free and paid plans. Within that, the practical maximum is the storage available to that file unless the workspace sets a lower maximum or another workspace rule applies.
 
 ### Can a workspace owner set a lower maximum?
 

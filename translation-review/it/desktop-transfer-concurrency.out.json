@@ -1,0 +1,55 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Regolare i trasferimenti desktop simultanei",
+    "summary": "Imposta i limiti di trasferimenti simultanei e larghezza di banda della sincronizzazione desktop, comprendi i processi effettivi e verifica la velocità senza sovraccaricare il computer.",
+    "verification": "Esaminati `{keep00000}`, `{keep00001}`, `transfer-concurrency.ts` e gli aggiornamenti del semaforo in esecuzione in `index.ts` il 2026-10-14. Il comportamento in produzione non è stato provato per questa revisione.",
+    "keyword0": "trasferimenti desktop simultanei",
+    "keyword1": "sincronizzazione desktop avanzata",
+    "keyword2": "aiuto dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Schema desktop per modificare Max concurrent transfers, salvare l’impostazione e controllare l’avanzamento dei trasferimenti.",
+    "alt8": "Vista Sync Activity desktop di dosya con operazioni e orari per valutare una modifica ai trasferimenti simultanei.",
+    "body0": "Usa {keep00026} per bilanciare velocità di trasferimento e uso di CPU, memoria, disco e rete. {keep00027} indica un intervallo da 1 a 10 e il valore predefinito 3. Consideralo l’intervallo consigliato: il salvataggio attuale accetta qualsiasi numero positivo, inclusi valori superiori a 10 e frazioni. L’impostazione modifica subito il motore dopo il salvataggio; il lavoro attivo non richiede un riavvio.",
+    "body2": "{keep00003}\n  {keep00004}\n    {keep00005}{keep00006}{keep00007}{keep00008}\n  {keep00009}\n  {keep00010}Imposta il numero base di trasferimenti simultanei nelle impostazioni di sincronizzazione, salvalo e valuta il risultato con un caricamento o download reale, non solo in base al numero. {keep00011}Apri lo screenshot a dimensione intera{keep00012}.{keep00013}\n{keep00014}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Lascia invariata una cartella importante durante la prova. Usa una coppia con più file sacrificabili, così possono avviarsi più trasferimenti.\n- Annota i valori attuali di {keep00028}, {keep00029} e {keep00030} prima di modificarli.\n- Verifica che la coppia non mostri {keep00031}, {keep00032}, {keep00033}, {keep00034} o {keep00035}. Aumentare i trasferimenti simultanei non risolve questi stati.\n- Questa impostazione di sincronizzazione vale per tutto il dispositivo, non dipende dal ruolo nello spazio di lavoro o dal piano. Il membro connesso deve comunque poter leggere e scrivere i file cloud interessati.",
+    "body8": "## Procedura",
+    "body10": "1. Apri {keep00036}, scegli {keep00037} e trova {keep00038}.\n2. Inserisci un numero intero da **1** a **10**, l’intervallo indicato dal controllo numerico. Parti dal valore predefinito **3**. Scegli 1–2 su un computer o una connessione con risorse limitate; aumenta di un passo alla volta se dispositivo e rete restano reattivi. Anche se salvataggio e motore attuali accettano frazioni positive e valori oltre 10, questi non sono convalidati come impostazioni supportate e possono produrre numeri inattesi di processi.\n3. Se il limite effettivo è la larghezza di banda, imposta {keep00039} o {keep00040}. **0** significa illimitato e ogni limite è condiviso fra tutti i trasferimenti, non assegnato a ogni file.\n4. Scegli {keep00041}. La conferma è {keep00042}. L’app memorizza i limiti in byte al secondo e aggiorna il controllo dei trasferimenti in esecuzione.\n5. Torna a {keep00043}, scegli {keep00044} per la coppia di prova e osserva l’avanzamento. La riga può mostrare percentuale, numero di file o byte, velocità e tempo stimato. Apri {keep00045} per distinguere scansione e confronto dal trasferimento dei byte.",
+    "body12": "{keep00015}\n  {keep00016}{keep00017}{keep00018}\n  {keep00019}Attività indica se la coppia sta confrontando, scansionando, caricando o scaricando mentre valuti il nuovo limite di trasferimento. {keep00020}Apri lo screenshot a dimensione intera{keep00021}.{keep00022}\n{keep00023}",
+    "body14": "Il numero è un limite base, non una promessa che compaia esattamente lo stesso numero di richieste di rete in ogni momento. La sincronizzazione generale usa il valore positivo salvato per il semaforo dei trasferimenti fra le coppie. I lotti diretti con URL prefirmati arrotondano prima il valore per difetto e ricavano gruppi più ampi: i file standard o misti usano {keep00002}, mentre i file di **256 KiB o meno** possono usare fino al doppio del numero standard, con un massimo di 16. Con il valore predefinito 3, i limiti dei lotti sono 6 processi standard e 12 per file piccoli. Un solo file, scansione, limiti API e larghezza di banda possono lasciare capacità inutilizzata.",
+    "body16": "## Risultato previsto",
+    "body18": "Dopo {keep00046}, un ciclo di prova attivo continua con il nuovo limite del dispositivo. I file raggiungono la destinazione prevista dalla modalità della coppia e l’app resta utilizzabile. L’app non mostra un contatore separato per i processi derivati di caricamento diretto: verifica file completati, velocità ed errori invece di dedurre il numero simultaneo da una sola barra.",
+    "body20": "## Risoluzione dei problemi",
+    "body22": "**Il valore si comporta in modo inatteso.** Torna a un numero intero da 1 a 10. Il controllo indica questo intervallo, ma il salvataggio attuale non impone il massimo né richiede un intero. Non usare zero per illimitato qui; vale solo per i due campi della larghezza di banda.",
+    "body24": "**Un valore più alto è più lento.** Torna al valore precedente. Molti file piccoli, contesa del disco, limiti di frequenza del server o un limite di banda condiviso possono rendere inutili processi aggiuntivi. Una riga {keep00047} riprende secondo i tempi di nuovo tentativo del server.",
+    "body26": "**I trasferimenti sembrano ancora sequenziali.** Verifica che più file idonei siano pronti contemporaneamente. Un file grande, una fase di scansione, un conflitto o una coda di un solo file non possono dimostrare il lavoro parallelo.",
+    "body28": "**Le impostazioni sono salvate, ma alcuni file non sono stati trasferiti.** Espandi **N file non sincronizzati** in Panoramica e leggi il motivo per ogni file. Il numero simultaneo non ripara permessi, limiti di spazio, blocchi o percorsi locali non disponibili.",
+    "body30": "## Guide correlate",
+    "body32": "- [Diagnosi sincronizzazione]({keep00024})\n- [Modalità di sincronizzazione]({keep00025})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "transfer-concurrency.ts è il nome esatto del file."
+    },
+    "alt7": {
+      "term": "Schema indica il flusso illustrato."
+    },
+    "alt8": {
+      "term": "Sync Activity è la dicitura inglese nello screenshot."
+    },
+    "body2": {
+      "term": "Download è un sostantivo, non il comando scarica."
+    },
+    "body6": {
+      "term": "Poter leggere e scrivere esprime i permessi richiesti."
+    },
+    "body10": {
+      "term": "Scegli è il comando di selezione, non il tasto centrale del telecomando."
+    },
+    "body18": {
+      "term": "Raggiungono è un verbo, non l’ambito di accesso di una chiave."
+    }
+  }
+}

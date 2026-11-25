@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Große Dateien bei verfügbarem Speicher hochladen",
   "summary": "Prüfen Sie Speicher und Workspace-Grenzen, halten Sie die große Übertragung aktiv und prüfen Sie die fertige Datei, bevor Sie das Original entfernen.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Quelltext am 2026-10-14 anhand von apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts und gezielten Tests geprüft. Kontrollierte Screenshots nutzen fiktive lokale Daten; keine produktive Datei übertragen. Gezielte Quellprüfung am 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts definiert MULTIPART_THRESHOLD als 50 × 1024 × 1024 und PART_SIZE als 10 × 1024 × 1024 Bytes. Erklärende Einheiten auf 50 MiB und 10 MiB korrigiert; der Browser überträgt weiterhin höchstens vier Teile einer Datei parallel. Keine produktive Übertragung ausgeführt.",
+  "lastReviewed": "2026-11-22",
+  "verification": "Quelltext am 2026-10-14 anhand von apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts und gezielten Tests geprüft. Kontrollierte Screenshots nutzen fiktive lokale Daten; keine produktive Datei übertragen. Gezielte Quellprüfung am 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts definiert MULTIPART_THRESHOLD als 50 × 1024 × 1024 und PART_SIZE als 10 × 1024 × 1024 Bytes. Erklärende Einheiten auf 50 MiB und 10 MiB korrigiert; der Browser überträgt weiterhin höchstens vier Teile einer Datei parallel. Keine produktive Übertragung ausgeführt. Quellprüfung am 2026-11-22: apps/api/src/lib/upload/part-size.ts verwendet 10-MiB-Teile, solange 10.000 Teile ausreichen, und vergrößert die Teile danach in ganzen MiB auf höchstens 32 MiB. Eine Datei kann daher höchstens 10.000 × 32 MiB = 312,5 GiB groß sein; apps/api/src/pages/api/upload/init.ts lehnt größere Dateien mit HTTP 413 ab. Die Grenze von 10.000 Teilen ist die dokumentierte Multipart-Grenze des Speicher-Backends.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,11 +25,11 @@
     "fortsetzbarer Upload",
     "Speicherquote"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "3451aa4b0a7eae16000b5a4d2c586715fd9772a4d754d2a5393116a79af83319"
+  "sourceRevision": 4,
+  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
 }
 ---
-Dosya legt für Tarife keine feste Grenze pro Datei fest. Maßgeblich ist die kleinste zutreffende Grenze: verbleibender Speicher des Inhaberkontos, restliche Workspace-Zuteilung, **Maximale Upload-Dateigröße**, **Speicher pro Mitglied** oder zugangsspezifische Grenze. Dateityp- und Rollenregeln können Dateien auch bei passender Größe ablehnen.
+Die maximale Dateigröße hängt bei dosya nicht vom Tarif ab: Mit kostenlosen und bezahlten Konten lassen sich gleich große Dateien hochladen. Eine einzelne Datei darf bis zu **312,5 GiB** (etwa 335 GB) groß sein. Innerhalb dieser Obergrenze gilt die niedrigste der folgenden Grenzen: verbleibender Speicher des Inhaberkontos, restliche Workspace-Zuteilung, **Maximale Upload-Dateigröße**, **Speicher pro Mitglied** oder zugangsspezifische Grenze. Dateityp- und Rollenregeln können Dateien auch bei passender Größe ablehnen.
 
 Dateien über **50 MiB** nutzen in der Web-App eine fortsetzbare Multipart-Sitzung mit **10 MiB**-Teilen. Der Browser kann **bis zu vier Teile dieser Datei parallel** senden. Kleinere Dateien nutzen eine Anfrage und beginnen nach dem Neuladen bei null. Halten Sie das Original bis zur abgeschlossenen Prüfung unverändert bereit.
 
@@ -88,7 +88,8 @@ Erreicht die Datei Erledigt nicht, behalten Sie das Original und prüfen Sie den
 
 ## Einschränkungen und Wiederherstellung
 
-- Das wirksame Maximum ist die kleinste relevante Grenze: verfügbarer Speicher, Workspace-Dateigröße, Mitgliederspeicher, Workspace-Gesamtspeicher, Dateitypregeln und Upload-Berechtigung.
+- Eine einzelne Datei darf in jedem Tarif höchstens **312,5 GiB** groß sein. Größere Dateien werden vor Beginn der Übertragung mit `File is too large. The maximum size for a single file is 312.5 GiB.` abgelehnt.
+- Innerhalb dieser Obergrenze gilt die niedrigste der folgenden Grenzen: verfügbarer Speicher, Workspace-Dateigröße, Mitgliederspeicher, Workspace-Gesamtspeicher, Dateitypregeln und Upload-Berechtigung.
 - Eine Multipart-Sitzung behält serverbestätigte Teile. Fortsetzen fragt den Server nach angekommenen Teilenummern und sendet die fehlenden Teile. Einzelanfragen verwenden keine Teildaten wieder.
 - Nach dem Neuladen verfügt der Browser nicht mehr über das Original-Dateiobjekt. **Unterbrochen** kann eine erneute Auswahl verlangen. Dosya prüft Namen und Größe, garantiert damit aber keine Inhaltsintegrität.
 - Nur die letzten **50** Übertragungszeilen bleiben in diesem Browser erhalten. Das Ziel unter **Dateien** ist der dauerhafte Abschlussnachweis, nicht der Verlauf.
@@ -113,8 +114,7 @@ Erreicht die Datei Erledigt nicht, behalten Sie das Original und prüfen Sie den
 
 ### Wie groß darf eine Datei maximal sein?
 
-Dosya veröffentlicht keine tarifabhängige Grenze pro Datei. In der Praxis setzt der für diese Datei verfügbare Speicher die Grenze, sofern der Workspace keine niedrigere Grenze oder andere Regel festlegt.
-
+Eine einzelne Datei darf bis zu **312,5 GiB** (etwa 335 GB) groß sein. Diese Grenze gilt für kostenlose und bezahlte Tarife gleichermaßen. Innerhalb dieser Grenze entscheidet in der Praxis der verfügbare Speicher, sofern der Workspace keine niedrigere Grenze oder andere Regel festlegt.
 ### Kann ein Workspace-Inhaber eine niedrigere Grenze setzen?
 
 Ja. Inhaber oder Admin können **Maximale Upload-Dateigröße** unter **Obergrenzen** neben Mitglieder-, Gesamtspeicher-, Parallelitäts- und Dateitypregeln einstellen.

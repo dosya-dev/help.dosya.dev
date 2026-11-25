@@ -1,0 +1,86 @@
+{
+  "title": {
+    "text": "Eliminare i duplicati degli invii webhook",
+    "changed": false
+  },
+  "summary": {
+    "text": "Usa l'ID evento dosya come chiave di idempotenza transazionale per impedire in sicurezza che tentativi automatici e reinvii manuali ripetano effetti a valle.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Codice sorgente verificato localmente il 2026-10-14 rispetto a apps/api/src/lib/webhooks/deliver.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/lib/webhooks/emit.ts, apps/web/src/pages/integrations/webhooks.tsx. Il comportamento in produzione per “Eliminare i duplicati degli invii webhook” non è stato verificato; questa revisione è in attesa di pubblicazione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "webhook eliminare invii duplicati",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "affidabilità ricevitore webhook",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "guida di dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "API spazio di archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Quattro riquadri mostrano la lettura degli ID evento e invio, la registrazione transazionale dell'ID evento, l'esclusione di un evento ripetuto e il tracciamento separato dei tentativi.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Riferimento per “Eliminare i duplicati degli invii webhook”: panoramica API REST di dosya con link Get API Key e View SDKs.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Usa l'ID evento per l'idempotenza dell'operazione. I tentativi automatici riutilizzano entrambi gli ID, ma il reinvio manuale crea intenzionalmente un nuovo ID invio mantenendo lo stesso ID evento e il contenuto esatto.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" alt=\"Quattro riquadri mostrano la lettura degli ID evento e invio, la registrazione transazionale dell'ID evento, l'esclusione di un evento ripetuto e il tracciamento separato dei tentativi.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro riquadri mostrano la lettura degli ID evento e invio, la registrazione transazionale dell'ID evento, l'esclusione di un evento ripetuto e il tracciamento separato dei tentativi. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-deduplicate-deliveries-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. Verifica `X-Dosya-Signature` sul corpo grezzo, poi leggi `X-Dosya-Event-Id` e verifica che corrisponda a `id` al primo livello del corpo. Considera un valore assente o discordante come input non valido.\n2. Avvia una transazione nel database e inserisci l'ID evento in una tabella con vincolo di unicità. Conserva tipo di evento, primo ID invio, ora di ricezione e stato di elaborazione senza esporre il contenuto nei log ordinari.\n3. Se l'inserimento è in conflitto, restituisci 2xx dopo aver verificato che il record esistente sia confermato. Non riapplicare la modifica a valle solo perché `X-Dosya-Delivery-Id` è diverso.\n4. Se l'inserimento riesce, applica la modifica di stato e conferma il record di idempotenza nella stessa transazione o flusso atomico. Un arresto tra effetto e marcatore crea l'intervallo di duplicazione che questa struttura elimina.\n5. Conserva ogni ID invio in un registro dei tentativi per la diagnostica. Il tentativo automatico mantiene l'ID invio originale; **Invia di nuovo** crea un nuovo valore `whd_…` ma copia l'ID evento `evt_…` originale.\n6. Provoca un errore del ricevitore, consenti un nuovo tentativo e poi usa **Invia di nuovo** su quella riga. Verifica che tutte le richieste siano tracciabili mentre la tabella dell'operazione cambia una sola volta per l'ID evento condiviso.",
+    "changed": false
+  },
+  "body8": {
+    "text": "Gli ID evento dosya vengono generati una volta per evento emesso. Un evento può raggiungere più destinazioni webhook sottoscritte, quindi la deduplicazione basata sull'evento protegge anche un ricevitore registrato accidentalmente più volte.",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per “Eliminare i duplicati degli invii webhook”: panoramica API REST di dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per “Eliminare i duplicati degli invii webhook”: panoramica API REST di dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body14": {
+    "text": "Il primo evento verificato conferma un effetto a valle. Tentativi automatici e reinvio manuale in coda ricevono conferme 2xx senza duplicare l'effetto, mentre gli ID invio restano disponibili per il tracciamento operativo.",
+    "changed": false
+  },
+  "body16": {
+    "text": "**Compaiono ancora duplicati.** Verifica che la registrazione univoca dell'ID evento e la modifica condividano una transazione; una scrittura separata “elaborato in seguito” può fallire dopo la modifica.",
+    "changed": false
+  },
+  "body18": {
+    "text": "**Un reinvio manuale è stato ignorato inaspettatamente.** È corretto per un evento già completato. Crea un nuovo comando se un operatore intende davvero produrre un secondo effetto.",
+    "changed": false
+  },
+  "body20": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body22": {
+    "text": "- [Verificare le firme webhook](/developers/webhook-signatures)\n- [Esaminare gli invii](/developers/webhook-deliveries)\n",
+    "changed": false
+  }
+}

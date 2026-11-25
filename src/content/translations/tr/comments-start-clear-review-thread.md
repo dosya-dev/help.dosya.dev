@@ -2,9 +2,9 @@
 {
   "articleId": "hc-comments-start-clear-review-thread",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Net bir dosya inceleme dizisi başlatın",
-  "summary": "Kesin istek, sayfa veya zaman bilgisi ve uygun bahsetmelerle yararlı inceleme başlatın; yanıtların tek dizide kaldığını kontrol edin.",
+  "summary": "İsteğinizi açıkça belirtin, sayfa veya oynatma konumunu ekleyin ve uygun kişilerden bahsederek dosya incelemesini başlatın. Yanıtların aynı yorum dizisinde kaldığını doğrulayın.",
   "category": "files",
   "articleSlug": "comments-start-clear-review-thread",
   "status": "published",
@@ -24,7 +24,7 @@
   "sourceHash": "45f6a301e57680d3feb208ab65b48b74247de0b002000170baca8270b7209366"
 }
 ---
-İncelemeyi yapılacak işi açıkça belirten tek üst düzey yorumla başlatın. Kesin istek, yanıtlara sabit bir üst yorum sağlar; kararı ayrı mesajlara dağıtmak yerine dosyaya bağlı tutar.
+İncelemeyi yapılacak işi açıkça belirten tek üst düzey yorumla başlatın. Açık bir istek, yanıtlara sabit bir üst yorum sağlar; kararı ayrı mesajlara dağıtmak yerine dosyaya bağlı tutar.
 
 <figure class="help-screenshot"><a href="/screenshots/comments-start-clear-review-thread-help-workflow-2026-10-14.webp"><img src="/screenshots/comments-start-clear-review-thread-help-workflow-2026-10-14.webp" alt="Doğru dosyayı seçme, bölüm veya zaman bilgisi ekleme, değişikliği belirtme ve inceleyenlerin yanıt verebildiğini kontrol etme haritası." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Harita, açık bir ilk inceleme yorumunun hangi bilgileri sağlaması gerektiğini gösterir. <a href="/screenshots/comments-start-clear-review-thread-help-workflow-2026-10-14.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
@@ -33,7 +33,7 @@
 ## Adımlar
 
 1. Önizlemede **Yorumlar** seçip dosya adını ve çalışma alanını doğrulayın. Yeni üst düzey dizi için **Yanıtla** yerine genel yazma alanını kullanın.
-2. Konumu, gözlenen sorunu, istenen değişikliği ve kabul kontrolünü belirtin. Örnek: “Sayfa 4, fiyat tablosu: yıllık toplamı aylık sütunla hizalayın; PDF dışa aktarımı değiştirildikten sonra yanıtlayın.”
+2. Konumu, gözlenen sorunu, istenen değişikliği ve kabul ölçütünü belirtin. Örnek: “Sayfa 4, fiyat tablosu: yıllık toplamı aylık sütunla hizalayın; PDF çıktısı güncellendikten sonra yanıtlayın.”
 3. `@mentions` öğelerini yalnızca işlem yapması gerekenler için ekleyin. Arama 150 ms duraklama sonrası başlar; çalışma alanındaki en fazla 50 uygun adayı değerlendirip en fazla 10 eşleşme gösterir. Sorgu sınırı 64 karakterdir.
 4. Metni en fazla 5.000 karakterle, bahsetme sayısını da en fazla 20 ile sınırlayın. **Gönder** düğmesine bir kez basın.
 5. Kimliğinizi, zamanı ve varsa sayfa veya oynatma bağlantısını doğrulayın. Konuşmanın gruplanması için inceleyenlerden mesajın altındaki **Yanıtla** seçeneğini kullanmalarını isteyin.

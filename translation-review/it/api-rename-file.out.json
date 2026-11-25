@@ -1,0 +1,41 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Rinomina un file tramite l'API REST",
+    "summary": "Rinomina un file tramite il suo ID rispettando le regole sui nomi, mantenendo la cartella padre e l'identità e gestendo i conflitti di blocco, permessi o nome nella stessa cartella.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} e {keep00005}. La produzione non è stata modificata.",
+    "keyword0": "API rinomina file",
+    "keyword1": "precauzioni per modifiche API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la lettura del file attuale, la creazione del corpo con il nome validato, l'interpretazione della ricevuta di rinomina e la rilettura dello stesso ID e della cartella padre.",
+    "alt8": "Panoramica per sviluppatori dosya con accessi ad API e SDK per rinominare un file tramite l'API REST.",
+    "body0": "{keep00006} modifica il nome archiviato mantenendo ID del file, cartella padre e cronologia delle versioni. L'estensione fa parte di {keep00007}; modificarla può cambiare il modo in cui i client classificano il file o ne mostrano l'anteprima.",
+    "body2": "{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}Il diagramma mostra la lettura del file attuale, la creazione del corpo con il nome validato, l'interpretazione della ricevuta di rinomina e la rilettura dello stesso ID e della cartella padre. {keep00031}Apri lo screenshot a dimensione intera{keep00032}.{keep00033}{keep00034}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Usa una chiave API con accesso completo e un ruolo nello spazio di lavoro con {keep00008}.\n- Leggi ID, cartella padre, stato del blocco e nome del file.\n- Scegli un nome di 1–255 caratteri dopo aver eliminato gli spazi ai margini. Non può includere {keep00009}, {keep00010} o caratteri di controllo C0, né consistere solo in {keep00011} o {keep00012}.",
+    "body8": "## Passaggi",
+    "body10": "1. Recupera {keep00013} e conserva l'ID della cartella padre. Se l'estensione conta, includi esplicitamente quella desiderata nel nuovo nome.\n2. Crea il corpo JSON esatto, per esempio {keep00014}. Virgolette e parentesi angolari sono ammesse; i client devono comunque applicare correttamente l'escape JSON.\n3. Invia {keep00015} con autorizzazione bearer e {keep00016}. Tieni questa chiamata separata da altre operazioni in blocco.\n4. Verifica che la risposta sia HTTP 200 e {keep00017}. Considera 400 come input non valido, 403 come rifiuto per ambito, ruolo o blocco, 404 come non disponibile e 409 come conflitto di nome nella stessa cartella.\n5. Leggi di nuovo lo stesso ID file e verifica che {keep00018} sia cambiato mentre l'ID della cartella padre è rimasto invariato. Usa l'eventuale {keep00019} restituito per i controlli basati su D1, senza considerarlo una garanzia di ordinamento per il contenuto dell'oggetto dello spazio di lavoro.\n6. Apri o scarica il file rinominato se l'estensione è cambiata. Questo controllo rileva un'automazione che ha modificato per errore il suffisso anche se i byte sono rimasti intatti.",
+    "body12": "{keep00035}{keep00036}{keep00037}{keep00038}{keep00039}La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Rinomina un file tramite l'API REST”. {keep00040}Apri lo screenshot a dimensione intera{keep00041}.{keep00042}{keep00043}",
+    "body14": "## Risultato previsto",
+    "body16": "La ricevuta di successo riporta il nome normalizzato. Una nuova lettura dei metadati mostra lo stesso ID file e la stessa cartella padre con il nuovo nome; le versioni rimangono associate a quell'ID.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Il server restituisce 400.** Elimina gli spazi ai margini. Controlla lunghezza, barre, caratteri di controllo, {keep00020} e {keep00021}.",
+    "body22": "**Il server restituisce 409.** Un altro elemento nella stessa cartella usa già il nome richiesto. Scegli un altro nome o risolvi il conflitto prima di una nuova richiesta.",
+    "body24": "**Il server restituisce 403.** Verifica l'accesso completo della chiave, {keep00022} e che il file non sia bloccato per chi effettua la chiamata.",
+    "body26": "## Guide correlate",
+    "body28": "- [Usa le operazioni sulle cartelle]({keep00044})\n- [Guida rapida all'API REST]({keep00045})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I pannelli descrivono le fasi del flusso."
+    },
+    "body24": {
+      "term": "Accesso completo indica l’ambito completo della chiave."
+    }
+  }
+}

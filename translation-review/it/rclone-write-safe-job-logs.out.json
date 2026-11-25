@@ -1,0 +1,48 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Scrivere log sicuri per attività rclone",
+    "summary": "Registra tempi, conteggi, stato di uscita ed errori rclone utili, mantenendo chiavi API, segreti di configurazione e percorsi di file riservati fuori dai log condivisi.",
+    "verification": "Revisione locale per “Scrivere log sicuri per attività rclone” rispetto all’implementazione rilasciata il 2026-10-14: `{keep00000}`, `{keep00001}`, `{keep00002}`, `{keep00003}`. La superficie di produzione resta gestita da `{keep00004}` e dai relativi handler API; non viene descritto comportamento non rilasciato.",
+    "keyword0": "scrivere log sicuri rclone",
+    "keyword1": "dettagli automazione rclone",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Mappa in quattro passaggi per log rclone sicuri: verifica limiti della chiave dedicata, cartella dello spazio di lavoro e protocollo. Esegui un controllo lsf innocuo con timeout limitati e registra versione e stato di uscita. Oscura chiavi, URL firmati e percorsi riservati, conservando tempi ed errori. Cerca segreti di autenticazione nel log finale e conserva conteggi e stato utili.",
+    "alt8": "Riferimento per log rclone sicuri: pagina panoramica rclone di dosya.",
+    "body0": "La pagina rclone rilasciata da dosya configura una connessione nativa {keep00005} con chiave API, ID dello spazio di lavoro e {keep00006}. Un log utile registra cosa è accaduto senza copiare quella credenziale o l’intero file di configurazione in ticket, chat o output CI.",
+    "body2": "{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}La mappa mostra come scrivere log rclone sicuri: verifica i limiti della chiave dedicata, la cartella dello spazio di lavoro e il protocollo; esegui un controllo lsf innocuo con timeout limitati e registra versione e stato di uscita; oscura chiavi, URL firmati e percorsi riservati conservando tempi ed errori; cerca infine segreti di autenticazione nel log e conserva conteggi e stato utili. {keep00028}Apri lo screenshot a dimensione intera{keep00029}.{keep00030}{keep00031}",
+    "body4": "## Prima di iniziare",
+    "body6": "Usa una chiave API dedicata con permesso, spazio di lavoro, cartella, protocollo, intervallo IP, orari attivi e scadenza adatti a questa automazione. Il modulo web mostra il segreto una sola volta e la configurazione rclone rilasciata lo salva come {keep00007}; tratta sia la chiave sia il file di configurazione come segreti.",
+    "body8": "Lo strumento di verifica rapida in produzione del repository usa limiti verificati: timeout di connessione {keep00008}, timeout dell’operazione {keep00009}, una ripetizione di alto livello, due ripetizioni di basso livello e un limite del processo di {keep00010}. Questi valori rendono finito un errore senza supervisione e lasciano uno stato di uscita da registrare.",
+    "body10": "## Passaggi",
+    "body12": "1. Apri **Profilo → Chiavi API**, crea o individua la chiave limitata per questa attività e verifica il suo ambito di accesso a spazio di lavoro e cartella prima di eseguire rclone.\n2. Conserva la credenziale nella configurazione rclone protetta restituita da {keep00011}; non inserire {keep00012}, un segreto S3 o il contenuto della configurazione nella riga di comando o nell’intestazione del log.\n3. Esegui un controllo {keep00013} innocuo con la configurazione dell’attività e timeout per interrompere rapidamente gli errori, poi registra ora iniziale UTC, versione rclone, verbo del comando e codice di uscita.\n4. Inserisci {keep00014} prima degli operandi file affinché un nome valido come {keep00015} non venga interpretato come opzione e registra etichette di origine e destinazione depurate anziché percorsi completi riservati.\n5. Acquisisci stdout o stderr necessari alla diagnosi, ma sostituisci chiavi API, stringhe bearer, URL firmati, password, token e nomi riservati prima che il log lasci l’archivio ad accesso limitato.\n6. Verifica che il registro contenga durata, conteggi trasferiti o controllati, stato di uscita finale e primo errore utile, mentre una ricerca di {keep00016}, {keep00017} e {keep00018} non restituisce risultati.",
+    "body14": "{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Riferimento per log rclone sicuri: pagina panoramica rclone di dosya. {keep00037}Apri lo screenshot a dimensione intera{keep00038}.{keep00039}{keep00040}",
+    "body16": "## Risultato previsto",
+    "body18": "Il log indica quando è stata eseguita l’attività rclone, quale modalità sicura ha usato, cosa ha tentato e perché è riuscita o fallita. Contiene tempi e conteggi sufficienti a riprodurre il problema, senza materiale di autenticazione o nomi protetti.",
+    "body20": "Se rclone non termina, applica limiti di timeout e tentativi prima di raccogliere un’altra esecuzione. Se il log indica che manca la configurazione, usa {keep00019} e verifica i permessi; la versione Snap con confinamento rigoroso non può necessariamente leggere percorsi nascosti o temporanei.",
+    "body22": "## Guide correlate",
+    "body24": "- [Usare rclone con dosya]({keep00041})\n- [Eseguire una simulazione rclone sync]({keep00042})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio, non una quota."
+    },
+    "alt7": {
+      "term": "Mappa rende workflow e verifica del protocollo rende scope nel contesto."
+    },
+    "body0": {
+      "term": "Connessione nativa indica la connessione remota rclone."
+    },
+    "body2": {
+      "term": "La verifica del protocollo rende protocol scope."
+    },
+    "body6": {
+      "term": "Match significa essere adatto, non risultato di ricerca."
+    },
+    "body24": {
+      "term": "Sync è il comando letterale rclone."
+    }
+  }
+}

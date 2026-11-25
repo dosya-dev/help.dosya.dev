@@ -1,55 +1,75 @@
 ---
-{"articleId":"hc-mobile-biometric-lock","locale":"en","revision":6,"title":"Turn on biometric app lock","summary":"Protect the signed-in mobile app with an enrolled device biometric, test the lock after backgrounding, and recover safely if biometrics become unavailable.","category":"account","articleSlug":"mobile-biometric-lock","status":"published","lastReviewed":"2026-10-14","verification":"Reviewed on 2026-10-14 against local sources apps/mobile/app/security.tsx, apps/mobile/src/auth/biometric.ts, apps/mobile/src/auth/BiometricGate.tsx, apps/mobile/src/auth/purge.ts, and their focused Jest tests. The biometric prompt and OS fallback were not tried on a physical device or production service.","related":["hc-mobile-signin","hc-sessions","hc-mobile-switch-account"],"keywords":["Dosya biometric lock","Face ID cloud storage app","Android fingerprint app lock","mobile account security","unlock Dosya"]}
+{
+  "articleId": "hc-mobile-biometric-lock",
+  "locale": "en",
+  "revision": 7,
+  "title": "Set a mobile app PIN and enable biometric unlock",
+  "summary": "Protect the mobile app with a six-digit PIN, add Face ID or fingerprint unlock, choose when it locks, and recover safely if you forget the PIN.",
+  "category": "account",
+  "articleSlug": "mobile-biometric-lock",
+  "status": "published",
+  "lastReviewed": "2026-11-08",
+  "verification": "Source-reviewed locally on 2026-11-08 against apps/mobile/app/security.tsx, apps/mobile/src/auth/appLock.ts, apps/mobile/src/auth/PinScreens.tsx, apps/mobile/src/auth/AppLockGate.tsx, apps/mobile/src/auth/biometric.ts, apps/mobile/src/auth/purge.ts, apps/mobile/src/i18n/messages/en.json. No physical-device test was performed. PIN setup, biometric prompts, lock timing, and forgotten-PIN recovery remain pending physical-device testing. The previous 2026-10-14 review covered the former biometric-only flow; it is not runtime verification of the current PIN flow.",
+  "related": [
+    "hc-mobile-signin",
+    "hc-sessions",
+    "hc-mobile-switch-account"
+  ],
+  "keywords": [
+    "mobile app PIN",
+    "Face ID",
+    "fingerprint app lock",
+    "forgot PIN",
+    "lock after"
+  ]
+}
 ---
-**Unlock with biometrics** protects the signed-in Dosya interface on one phone. It uses biometric hardware already enrolled with the operating system and does not replace the account password, enable two-factor authentication, encrypt cloud files differently or revoke any session.
+**App lock** protects the signed-in dosya app on this phone with a six-digit PIN. You can add Face ID or fingerprint unlock after setting the PIN. It is separate from your account password and two-factor authentication.
 
-The control is available to every signed-in account regardless of plan or workspace role. Dosya hides the entire **App lock** section when the device reports no biometric hardware or no enrolled identity.
+## Steps: set your PIN
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" alt="Biometric app-lock workflow from the Security switch to a background-and-return unlock test." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Enable the local preference, send Dosya to the background, and return to verify the actual unlock gate. <a class="workflow-map-full" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
+1. Open **Settings → Security**. The screen is titled **Password & 2FA**.
+2. Under **App lock**, turn on **Require a PIN**.
+3. At **Choose a 6-digit PIN**, enter your new PIN.
+4. At **Enter the PIN again**, enter the same PIN. If the two entries do not match, start again.
+5. Select **Lock after** and choose **Immediately**, **1 minute**, **5 minutes**, **15 minutes**, or **1 hour**. The default is **1 minute**.
+6. Switch to another app for at least the chosen interval, then return to dosya and enter the PIN to check the lock.
 
-## Before you start
+A fresh app start requires unlocking even if you chose a longer delay. You can set a PIN without biometric hardware.
 
-- Add Face ID, Touch ID or a supported Android biometric in the phone's security settings.
-- Sign in to the Dosya account whose open app you want to protect.
-- Remember the Dosya account password and keep any 2FA recovery method available. App lock is not an account-recovery method.
-- Finish or pause sensitive file work before testing so a canceled biometric prompt does not interrupt an action you were reviewing.
+## Add Face ID or fingerprint unlock
 
-## Steps
+1. Enroll Face ID, Touch ID, or a supported fingerprint in your phone's settings.
+2. Set a dosya PIN using the steps above.
+3. Return to **Settings → Security → App lock** and turn on **Unlock with biometrics**.
+4. Complete the system biometric check. The option is enabled only after a successful check.
+5. Background the app for the selected lock interval and return to test it.
 
-1. In Dosya, open **Settings**.
-2. Select **Security**, whose description is **Password, 2FA & biometric unlock**. The destination screen is titled **Password & 2FA**.
-3. Under **App lock**, turn on **Unlock with biometrics**. The switch stores the preference immediately; the current implementation does not show an enrollment confirmation prompt at this moment.
-4. Send Dosya fully to the background by opening another app. Merely displaying the system biometric sheet creates an inactive state, not a real background event, so Dosya intentionally does not loop another prompt after a successful unlock.
-5. Return to Dosya. The operating system shows the prompt with **Unlock dosya.dev**.
-6. Complete the enrolled biometric. If authentication is canceled or fails, Dosya displays **Locked** with an **Unlock** button; tap it to try again.
-7. Reopen **Settings → Security** and confirm **Unlock with biometrics** remains on after a normal app restart.
+If the scan fails or is canceled, enter your dosya PIN. The phone's own passcode does not replace that PIN. If the biometric option is missing, check that the dosya PIN is set and a supported biometric is enrolled. Removing biometric enrollment does not remove an existing PIN lock.
 
-<figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Dosya profile identity view used to verify which signed-in account the local app lock is covering." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Check the profile identity before testing a device-level lock on a shared handset. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>
+An older installation that used biometric-only app lock may ask you to **Set a PIN for App lock** after a successful biometric unlock. Set and confirm the PIN there, or choose **Turn off App lock** if you no longer want it.
+
+## Change or turn off the lock
+
+Open **Settings → Security → App lock → Change PIN**, enter the current PIN, then enter and confirm the new one.
+
+To turn off app lock, turn off **Require a PIN** and enter the current PIN. This also turns off biometric unlock. Signing out clears the app lock, so the next sign-in on this phone starts without the old PIN.
+
+## If you forgot the PIN
+
+1. On the PIN screen, select **Forgot PIN?**.
+2. Read the confirmation. Continuing signs you out on this phone, turns off app lock, and clears the account's local app data, including offline copies. Files in your cloud account stay as they are.
+3. Select **Sign out** only when you are ready to sign in again with your normal account sign-in method and any required two-factor authentication.
+4. Sign in and set a new PIN in **Settings → Security**. Save any needed offline files again.
+
+After ten incorrect PIN attempts, dosya signs you out on this phone and clears the app lock. Restarting the app does not reset the failed-attempt count. Use **Forgot PIN?** instead of continuing to guess.
 
 ## Expected result
 
-Returning from a genuine background state invokes local authentication before Dosya renders the signed-in tabs. A successful check opens the app immediately. A canceled or unsuccessful attempt leaves the **Locked** screen visible and offers another **Unlock** action.
-
-## Device and account consequences
-
-- The preference is stored in secure device storage under the installation. Explicit sign-out and account-switch cleanup deliberately keep it, so the next signed-in account on that phone is protected too.
-- If biometric hardware becomes unavailable or all enrolled biometrics are removed, Dosya fails open instead of trapping the user behind an impossible gate. Re-enroll at the OS level, then revisit the switch.
-- The app does not send a biometric template to Dosya. The Expo local-authentication bridge returns only whether the system check succeeded.
-- The lock applies after the app returns from the background and on startup. It is separate from the one-hour access token and the renewable 60-day mobile session.
-- Turning the switch off removes the local preference. That action is immediate and does not require a workspace permission.
-
-## Troubleshooting
-
-**The App lock section is missing.** The source displays it only when the OS reports both compatible hardware and an enrolled biometric. Configure one in system security settings and reopen **Password & 2FA**.
-
-**No prompt appeared when the switch moved.** This is expected. Background Dosya, open it again, and test the gate on return.
-
-**The screen stays on Locked.** Tap **Unlock** and complete the OS dialog. If the enrolled identity no longer works, close Dosya, repair or remove that enrollment in system settings, and reopen the app. With no usable biometric, Dosya opens without the gate so you can revisit the switch.
-
-**Changing accounts did not turn the option off.** App lock is intentionally device-level. Disable **Unlock with biometrics** in the new session if that is not appropriate for the new user.
+Returning after the chosen lock delay asks you to unlock dosya. Your PIN works, and enabled biometrics provide another way to unlock the same signed-in app.
 
 ## Related guides
 
-- [Sign in to Dosya on mobile](/account/mobile-sign-in)
+- [Sign in to dosya on mobile](/account/mobile-sign-in)
 - [Review and revoke sessions](/account/sessions)
 - [Switch accounts in the mobile app](/account/mobile-switch-account)

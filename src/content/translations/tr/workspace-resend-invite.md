@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-resend-invite",
   "locale": "tr",
-  "revision": 1,
-  "title": "Çalışma alanı davetini yeniden gönderme",
+  "revision": 3,
+  "title": "Çalışma alanı davetini yeniden gönderin",
   "summary": "Etkin çalışma alanı davetini yeniden gönderin. Beş dakikalık bekleme süresini anlayın; geçerlilik süresini uzatmadan alıcıya ne ulaştığını doğrulayın.",
   "category": "workspaces",
   "articleSlug": "workspace-resend-invite",
@@ -30,7 +30,7 @@ Adres ve rol hâlâ doğruysa ancak alıcı ilk e-postayı bulamıyorsa daveti y
 
 ## Yeniden göndermeden önce
 
-İlgili çalışma alanını açıp **Ekip** seçin. Sayfayı yüklemek için hem **Ekibe erişim** hem **Ekip üyelerini görüntüle** gerekir. Yeniden gönderme **Üye davet et** gerektirir; bu izin açıksa özel rol de işlemi yapabilir.
+İlgili çalışma alanını açıp **Ekip** seçin. Sayfayı yüklemek için hem **Ekibe erişim** hem **Ekip üyelerini görüntüle** gerekir. Yeniden gönderme **Üye davet et** gerektirir; bu izin açıksa özel role sahip üye de işlemi yapabilir.
 
 **Bekleyen davetler** satırında alıcı e-postası, davet eden, kalan geçerlilik süresi ve atanan rol görünür. Son gönderim zamanı gösterilmez. Yalnızca etkin davetler vardır. Kabul edilmiş, geçersiz kılınmış veya süresi dolmuş kayıt listeden kaldırılır.
 

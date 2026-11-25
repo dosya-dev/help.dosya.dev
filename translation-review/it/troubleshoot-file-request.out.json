@@ -1,0 +1,95 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Risolvere un caricamento rifiutato o incompleto da richiesta di file",
+    "summary": "Collega l’errore esatto della richiesta di file alla causa, recupera un trasferimento interrotto e verifica se dosya ha ricevuto il file prima di riprovare.",
+    "verification": "Codice verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009} e ai test unitari mirati. Confermati messaggi esatti per il visitatore, scelta multipart a 50 MiB, parti da 10 MiB, tre processi per file e tre per parti di ogni file, nuovo tentativo nella stessa pagina dalla parte 1 con conferma idempotente delle parti esistenti, nuovo sblocco, esiti distinti e non garantiti di chiusura sessione e rilascio posto, controllo delle ricevute tra schede e ritiro definitivo del visitatore. Le immagini esistenti sono state controllate e restano accurate.",
+    "keyword0": "caricamento richiesta file fallito",
+    "keyword1": "richiesta file rifiutata",
+    "keyword2": "caricamento cliente incompleto",
+    "keyword3": "riprovare caricamento interrotto",
+    "keyword4": "limite file richiesta",
+    "keyword5": "messaggio errore caricamento",
+    "keyword6": "quota spazio di archiviazione cloud",
+    "alt10": "Richiesta di file pubblica con un SVG accettato pronto al trasferimento e un EXE rifiutato dalla regola sulle estensioni.",
+    "alt11": "Modulo richiesta di file con estensioni consentite, dimensione massima per file e numero massimo di file configurati per i file in arrivo.",
+    "body0": "Usa il messaggio accanto al file prima di avviare un altro trasferimento. dosya controlla nome, dimensione in byte, posti rimasti nella richiesta, stato, blocco della destinazione e spazio dello spazio di lavoro in momenti diversi. Riprovare aiuta solo dopo un problema di connessione; non può aggirare una regola o riaprire una richiesta chiusa.",
+    "body2": "## Passaggi: individuare dove si è fermato il caricamento",
+    "body4": "| Fase | Evidenza nella pagina | Significato |\n| --- | --- | --- |\n| Prima del caricamento | Un motivo rosso compare sotto il nome del file preparato | Nessun byte inviato per quel file |\n| Durante il caricamento | La riga mostra una percentuale, poi {keep00034} e un errore | Il browser non ha completato il trasferimento |\n| Dopo il caricamento | Il file passa nell’elenco ricevute con data e la pagina dice che il richiedente lo ha | dosya ha registrato il file |\n| Dopo la riapertura | Il file compare sotto una data precedente con {keep00035} | Questo browser o link destinatario può vedere l’invio completato |",
+    "body6": "Se la connessione cade, la pagina può mostrare **The connection dropped. Nothing was saved.** È il messaggio di errore di rete del browser, non la prova che il server non abbia terminato prima della perdita della risposta. Lascia aperta la pagina originale affinché mantenga il file scelto e l’eventuale sessione multipart. Apri la stessa richiesta in un’altra scheda, controlla la cronologia dei file ricevuti e riprova sulla pagina originale solo se nessuna ricevuta conferma il completamento.",
+    "body8": "## Correggere un file rifiutato prima del trasferimento",
+    "body10": "La pagina pubblica esegue gli stessi controlli di base prima di abilitare **Upload N files**:",
+    "body12": "- {keep00053} indica che la richiesta ha un elenco di estensioni consentite e il nome del file non ha suffisso. Chiedi al proprietario quale formato reale fornire.\n- Un messaggio come **.exe is not accepted here - send .pdf, .docx** indica che l’estensione finale non rientra in **Accepts**. Rinominare contenuti diversi non li converte.\n- Un messaggio come **84 MB is over the 50 MB limit for this request** confronta un file con il massimo **Per file** mostrato.\n- {keep00054} rifiuta un elemento di zero byte.\n- **There is no slot left on this request** indica che file completati e sessioni in corso prenotate hanno esaurito {keep00036}.",
+    "body14": "Rimuovi la riga rifiutata, correggi il problema indicato e scegli di nuovo il file. Il confronto delle estensioni consentite non distingue maiuscole e minuscole. Il server può ancora rifiutare il file se un altro utente occupa l’ultimo posto o il proprietario cambia una regola dopo il caricamento della pagina.",
+    "body16": "{keep00010}\n  {keep00011}\n    {keep00012}\n  {keep00013}\n  {keep00014}Il file accettato resta preparato mentre la riga rifiutata indica la regola sull’estensione da correggere. {keep00015}Apri lo screenshot a dimensione intera{keep00016}.{keep00017}\n{keep00018}",
+    "body18": "## Collegare gli errori del server all’azione del proprietario",
+    "body20": "| Errore o stato della pagina | Cosa è cambiato | Recupero |\n| --- | --- | --- |\n| **This request has expired** | La scadenza è passata | Il proprietario può modificarla a una data futura o {keep00037} |\n| **This request was closed** | Il proprietario l’ha revocata | La revoca è irreversibile; il proprietario deve creare un’altra richiesta |\n| **This request has reached its file limit.** | La riserva atomica del posto non ha trovato capacità | Il proprietario aumenta o cancella {keep00038}, oppure crea una sostituzione |\n| **This upload request can no longer accept files.** | La destinazione o una cartella superiore ha ora un blocco completo | Il proprietario rimuove o cambia il blocco configurato oppure modifica la destinazione |\n| **File is too large. Maximum size is N MB** | Il file misurato o dichiarato supera il massimo attuale della richiesta | Fornisci un file più piccolo consentito o chiedi al proprietario di modificare il limite |\n| **File type .ext is not allowed. Accepted: ...** | Il server ha rifiutato l’estensione finale | Invia uno dei formati elencati |\n| Un messaggio di limite dello spazio di lavoro | Lo spazio di lavoro destinatario non ha allocazione disponibile | Il proprietario libera definitivamente spazio, cambia la quota dello spazio di lavoro o ne sceglie un altro |",
+    "body22": "Un proprietario può controllare {keep00039}, aprire la richiesta e usare {keep00040} per esaminare {keep00041}, {keep00042}, {keep00043}, {keep00044} e {keep00045}. La modifica non può ripristinare un token revocato.",
+    "body24": "{keep00019}\n  {keep00020}\n    {keep00021}\n  {keep00022}\n  {keep00023}Confronta il file fallito con estensioni, dimensione per file e numero totale attuali impostati dal proprietario prima di un altro tentativo. {keep00024}Apri lo screenshot a dimensione intera{keep00025}.{keep00026}\n{keep00027}",
+    "body26": "## Recuperare un trasferimento interrotto",
+    "body28": "I file oltre 50 MiB usano una sessione riprendibile. dosya li divide in parti da 10 MiB, invia fino a tre parti contemporaneamente per file e può lavorare su fino a tre file insieme. Finché la stessa pagina caricata mantiene file sorgente e ID della sessione, {keep00046} riusa la sessione ma ricomincia le richieste dalla parte 1. Il browser ripete ogni richiesta di parte; se il server ha già registrato un numero, restituisce il risultato salvato senza riscrivere quei byte nell’object storage.",
+    "body30": "1. Lascia aperta la scheda della richiesta e mantieni disponibile il file originale sul dispositivo.\n2. Quando la riga segnala un errore, leggi il messaggio esatto.\n3. Ripristina una connessione stabile, poi scegli {keep00047} su quella riga.\n4. Se la richiesta è protetta da password e la pagina mostra **Your access timed out**, inserisci la password attuale della richiesta e scegli **Unlock and continue**. I file rimanenti proseguono; le righe di ricevuta completate restano tali.\n5. Attendi la ricevuta con data e il messaggio che il richiedente ha il file.",
+    "body32": "Aggiornare la pagina chiude la coda in memoria del browser ed elimina l’accesso agli oggetti File scelti. Una nuova pagina non può ricostruire dal disco la stessa sessione riprendibile. Dopo l’aggiornamento controlla la ricevuta; se il file manca, sceglilo di nuovo e avvia un nuovo caricamento.",
+    "body34": "I file piccoli usano una sola richiesta invece di una sessione multipart. Il loro avanzamento non può riprendere da un byte precedente. Riprova invia di nuovo l’intero file piccolo dopo aver verificato che manchi dalla ricevuta.",
+    "body36": "## Annullare, scartare o ritirare",
+    "body38": "- {keep00048} ferma le richieste attive del browser. Un elemento preparato resta disponibile per un nuovo invio.\n- Rimuovere una riga multipart fallita tenta un’interruzione sul server senza garanzia. Chiusura della sessione e rilascio del posto sono scritture separate, entrambe senza garanzia; ciascuna può restare in sospeso anche se l’endpoint di interruzione risponde con successo. Una password rifiutata o una richiesta inattiva possono fermare la chiamata prima di entrambe. Se la chiusura fallisce, la sessione in attesa o caricamento resta per la pulizia delle sessioni scadute. Un rilascio fallito può lasciare un posto conteggiato senza scadenza automatica; il proprietario o l’assistenza dosya possono dover riconciliare il conteggio occupato. Se la sessione è già completata, l’interruzione restituisce un conflitto e il file registrato mantiene legittimamente il posto conteggiato.\n- Rimuovere un elemento preparato mai avviato cambia solo l’elenco del browser.\n- Il comando di rimozione accanto a un precedente elemento {keep00049} è un ritiro. È disponibile solo allo stesso token per destinatario o identità di visitatore del browser che ha caricato il file.",
+    "body40": "Il ritiro elimina definitivamente il file dello spazio di lavoro, le versioni e le condivisioni associate, riduce il conteggio della richiesta e libera lo spazio misurato. Non sposta il file in {keep00050}, quindi né chi carica né il proprietario possono ripristinarlo dal cestino dosya. L’eliminazione del file ricevuto da {keep00051} da parte del proprietario è diversa: è un’eliminazione recuperabile ordinaria, continua a usare spazio durante la conservazione e non restituisce un posto alla richiesta.",
+    "body42": "L’azione pubblica di ritiro non funziona più dopo scadenza o revoca della richiesta. Chiedi al proprietario informazioni sulla conservazione se la richiesta è già chiusa.",
+    "body44": "## Controlli su password e invito",
+    "body46": "La password della richiesta è separata da quella dell’account dosya. Sono consentiti cinque tentativi di sblocco per token della richiesta e IP del client in 15 minuti. Dopo il limite, la pagina indica che lo sblocco è sospeso per 15 minuti. Uno sblocco riuscito concede al browser 30 minuti di accesso alla richiesta.",
+    "body48": "Un invito via email aggiunge all’URL un token del destinatario. Associa i caricamenti all’indirizzo invitato senza inviare o verificare un codice nella casella. Inoltrare l’URL può quindi attribuire l’invio di un’altra persona all’indirizzo invitato. Usa il link originale del destinatario per un tracciamento corretto, ma non considerare {keep00052} una prova di identità.",
+    "body50": "## Risultato previsto",
+    "body52": "Il trasferimento è completo solo quando il file ricevuto appare nel registro con data e la conferma include numero, dimensione ricevuta, ora e riferimento della richiesta. Il proprietario dovrebbe vederlo anche nella tabella dei caricamenti della richiesta e nella cartella di destinazione.",
+    "body54": "Se un piccolo test consentito continua a fallire, invia al proprietario titolo della richiesta, ora e fuso orario, browser, dimensione approssimativa, estensione reale del nome e messaggio esatto oscurato. Non pubblicare URL della richiesta, password o contenuto dei file. Il proprietario dovrebbe verificare stato della richiesta, accesso alla destinazione e spazio di archiviazione prima di contattare [l’assistenza dosya]({keep00028}).",
+    "body56": "## Guide correlate",
+    "body58": "- [Caricare file tramite una richiesta]({keep00029})\n- [Impostare tipi, dimensioni e numero dei file richiesti]({keep00030})\n- [Proteggere una richiesta di file con password]({keep00031})\n- [Modificare o terminare una richiesta di file]({keep00032})\n- [Capire l’uso dello spazio di lavoro]({keep00033})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Collega rende match come verbo."
+    },
+    "verification": {
+      "term": "Codice rende source."
+    },
+    "keyword0": {
+      "term": "Richiesta file abbrevia richiesta di file per ricerca."
+    },
+    "keyword1": {
+      "term": "Richiesta file abbrevia richiesta di file per ricerca."
+    },
+    "body10": {
+      "term": "Upload N files è testo letterale inglese."
+    },
+    "body14": {
+      "term": "Scegli riguarda il file, non il telecomando."
+    },
+    "body18": {
+      "term": "Collegare rende match come verbo."
+    },
+    "body20": {
+      "term": "Upload compare nel messaggio API letterale; riserva riguarda un posto."
+    },
+    "body28": {
+      "term": "File sorgente rende source file."
+    },
+    "body30": {
+      "term": "Scegli riguarda un controllo, non il telecomando."
+    },
+    "body32": {
+      "term": "Scegli riguarda il file, non il telecomando."
+    },
+    "body38": {
+      "term": "Endpoint è tecnico."
+    },
+    "body48": {
+      "term": "Casella rende inbox."
+    },
+    "body54": {
+      "term": "Il contesto indica lo spazio di lavoro destinatario."
+    },
+    "body12": {
+      "nbsp": "Gli esempi inglesi dei messaggi sono mantenuti esatti."
+    }
+  }
+}

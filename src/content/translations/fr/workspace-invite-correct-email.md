@@ -2,9 +2,9 @@
 {
   "articleId": "hc-workspace-invite-correct-email",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Corriger une invitation d’espace de travail envoyée à la mauvaise adresse e-mail",
-  "summary": "Révoquez l’invitation erronée en attente, vérifiez que son ancien lien est inutilisable, puis créez-en une avec l’adresse, le rôle et l’accès aux dossiers voulus.",
+  "summary": "Révoquez l’invitation erronée en attente, vérifiez que son ancien lien est inutilisable, puis créez-en une avec l’adresse et le rôle voulus. L’accès aux dossiers se configure séparément une fois que la personne a rejoint l’espace de travail.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-correct-email",
   "status": "published",
@@ -50,7 +50,7 @@ L’adresse e-mail du destinataire d’une invitation dosya en attente ne se mod
 
 1. Sélectionnez **Inviter à l’espace de travail**.
 2. Saisissez exactement l’adresse e-mail vérifiée.
-3. Choisissez le rôle et la limite de dossier voulus.
+3. Choisissez le rôle voulu. L’accès aux dossiers se configure séparément une fois que la personne a rejoint l’espace de travail.
 4. Envoyez l’invitation et vérifiez qu’une nouvelle ligne apparaît pour la bonne adresse.
 5. Demandez au destinataire de vérifier le nom de l’espace de travail et le rôle avant d’accepter.
 
@@ -58,7 +58,7 @@ L’adresse e-mail du destinataire d’une invitation dosya en attente ne se mod
 
 ## Résultat attendu
 
-L’invitation erronée est révoquée et son ancienne URL ne permet plus de l’accepter. Les invitations en attente contiennent un remplacement pour l’adresse voulue, avec le bon rôle et la bonne limite d’accès.
+L’invitation erronée est révoquée et son ancienne URL ne permet plus de l’accepter. Une nouvelle invitation pour l’adresse voulue, avec le bon rôle, figure parmi les invitations en attente. L’accès aux dossiers se configure séparément une fois que la personne a rejoint l’espace de travail.
 
 ## Limites et précisions importantes
 

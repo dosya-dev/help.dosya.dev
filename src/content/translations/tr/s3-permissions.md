@@ -2,7 +2,7 @@
 {
   "articleId": "hc-s3-permissions",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "S3 erişim bilgilerini kısıtlayın ve erişimi doğrulayın",
   "summary": "S3 erişim bilgisini izin, protokol, çalışma alanı, klasör, adres, saat ve kullanımla sınırlayın. İzinli ve reddedilen nesne işlemlerini doğrulayın.",
   "category": "developers",
@@ -26,7 +26,7 @@
   "sourceHash": "aad2335dd6f30fedb2647875305c7ecf21f90ebc78760b5369779e0d3e0db641"
 }
 ---
-S3 isteği, erişim bilgisi ve çalışma alanına bağlı tüm sınırlardan geçmelidir. API anahtarı izni işlemi sınırlar. **Protokoller** S3 ağ geçidine izin vermeli. Çalışma alanı ve klasör ayarları konumu kısıtlar. İsteyenin güncel çalışma alanı rolü erişimi daha da daraltabilir. Bilgilerin oluşturulması, sonraki rol veya üyelik değişimini geçersiz kılmaz.
+S3 isteği, erişim bilgisi ve çalışma alanına bağlı tüm sınırlardan geçmelidir. API anahtarı izni işlemi sınırlar. **Protokoller** S3 ağ geçidine izin vermeli. Çalışma alanı ve klasör ayarları konumu kısıtlar. İstekte bulunanın güncel çalışma alanı rolü erişimi daha da daraltabilir. Bilgilerin oluşturulması, sonraki rol veya üyelik değişimini geçersiz kılmaz.
 
 ## Adımlar
 
@@ -47,9 +47,9 @@ S3 nesnesini silmek dosya.dev dosyasını çöp kutusuna taşır ve 204 döndür
 3. **Kısıtlamalar ve geçerlilik süresi** bölümünü genişletip **Nelere erişebilsin?** bölümünü açın.
 4. **Protokoller** altında **Yalnızca seçtiklerim** seçip **S3 ağ geçidi** seçeneğini işaretleyin. S3 seçilmezse etkinleştirme **İzin verilmiyor**, ağ geçidi `This API key is not permitted to use the S3 gateway` gösterir.
 5. Tam **Çalışma alanı** seçin. İstemci yalnızca klasör ve altını görecekse **Klasör** seçin. Seçili klasör anahtarın S3 kökü olur.
-6. İstemcinin ihtiyaçları sabitse **İzin verilen IP aralıkları**, **Yalnızca haftalık zaman aralığında** veya **Ne kadar kullanabilsin?** altında sınırlar ekleyin. Boş kullanım alanı, açık anahtar sınırı yok demektir. Plan ve rol tavanları yine geçerli olabilir.
+6. İstemcinin ihtiyaçları sabitse **İzin verilen IP aralıkları**, **Yalnızca haftalık zaman aralığında** veya **Ne kadar kullanabilsin?** altında sınırlar ekleyin. Kullanım alanının boş olması, anahtara özel bir sınır belirlenmediği anlamına gelir. Plan ve rol tavanları yine geçerli olabilir.
 7. Geçerlilik süresi seçin. Anahtarı açıklayan cümleyi okuyup **Anahtar oluştur** seçin. Bir kez gösterilen `dos_` değerini saklayın.
-8. Yeni anahtarı genişletin. **S3 kimlik bilgileri** yanında **Etkinleştir** seçin. Açılan görünümden `access_key_id` ve `secret_access_key` değerlerini saklayın. Sır sonradan alınamaz.
+8. Yeni anahtarı genişletin. **S3 kimlik bilgileri** yanında **Etkinleştir** seçin. Açılan görünümden `access_key_id` ve `secret_access_key` değerlerini saklayın. Gizli anahtar sonradan alınamaz.
 
 S3 erişim bilgileri anahtarın izin kapsamını, erişimini, kaynak koşullarını, geçerlilik süresini ve kullanım sınırlarını devralır. Zaten varsa etkinleştirme `S3 credentials already exist for this API key. Delete and recreate to regenerate.` döndürür. API anahtarı oluşturulduktan sonra düzenlenemez. **Ayarları çoğalt** ile düzeltilmiş yeni anahtar oluşturup test edin, ardından eskiyi geçersiz kılın.
 
@@ -94,7 +94,7 @@ Ardından reddedilmesi gereken zararsız istek gönderin. Yalnızca yükleme ana
 
 Çalışma alanı rolü **S3 ağ geçidini kullan** iznini içermeli. Nesne listeleme dosya sayfası erişimi, indirme `download_files`, yükleme `upload_files`, eksik yol klasörlerini otomatik oluşturma `create_folders` ister. İlgili retler `This role is not permitted to use the S3 gateway`, `This role cannot list files`, `Download not allowed`, `Upload not allowed` ve `Creating folders is not allowed` içerir.
 
-Ayrı istek sınırları, kişi başına dakikada 600, IP başına 1.200 isteğe izin verir. Ağ geçidi bunlardan önce açık anahtar ve rol istek kullanım sınırlarını kontrol eder. Anahtar veya rol kullanım reddi, XML `SlowDown` ve `Retry-After` ile HTTP `429` döndürür. Ayrı istek sınırları, JSON `{"ok":false,"error":"Too many requests"}` ve `Retry-After` ile HTTP `429` döndürür. Yanıt nedenini okuyup `Retry-After` süresine uyun; eşzamanlılık reddinde eşzamanlı aktarımları azaltın. Beklemek veya geçerli erişim bilgisini değiştirmek tükenmiş bayt hakkını yenilemez.
+Ayrı istek sınırları, kişi başına dakikada 600, IP başına 1.200 isteğe izin verir. Ağ geçidi bunlardan önce anahtar ve rol için belirlenen istek kullanım sınırlarını kontrol eder. Anahtar veya rol kullanım reddi, XML `SlowDown` ve `Retry-After` ile HTTP `429` döndürür. Ayrı istek sınırları, JSON `{"ok":false,"error":"Too many requests"}` ve `Retry-After` ile HTTP `429` döndürür. Yanıt nedenini okuyup `Retry-After` süresine uyun; eşzamanlılık reddinde eşzamanlı aktarımları azaltın. Beklemek veya geçerli erişim bilgisini değiştirmek tükenmiş bayt hakkını yenilemez.
 
 ## Geçerlilik süresi, kök klasör ve geçersiz kılma
 
@@ -108,6 +108,6 @@ Gereken işlem seçili kova ve klasörde çalışır. Planlanan kapsam dışı v
 
 ## İlgili kılavuzlar
 
-- [S3 uyumlu istemci bağlama](/integrations/s3-connect)
+- [S3 uyumlu bir istemci bağlayın](/integrations/s3-connect)
 - [Okuma, yükleme veya tam izin seçme](/developers/api-key-scopes)
 - [Anahtarı tek klasöre bağlama](/developers/api-key-folder-access)

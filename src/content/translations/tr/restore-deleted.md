@@ -2,8 +2,8 @@
 {
   "articleId": "hc-restore-deleted",
   "locale": "tr",
-  "revision": 1,
-  "title": "Silinen dosya ve klasörleri geri yükleme",
+  "revision": 3,
+  "title": "Silinen dosya ve klasörleri geri yükleyin",
   "summary": "Silindi bölümünde öğeyi bulup çalışma alanınıza geri yükleyin. Klasör kurtarmayı ve saklama süresi sınırlarını öğrenin.",
   "category": "files",
   "articleSlug": "restore-deleted",
@@ -68,13 +68,13 @@ Birden fazla öğeyi geri yüklemek için Silindi’de kutularını işaretleyin
 
 ## Beklenen sonuç
 
-Geri yüklenen dosya aynı adla asıl klasöründe yeniden kullanılabilir. Klasör ise o silme işlemiyle ilişkilendirilmiş kalan öğelerle, yukarıda açıklanan hedefe ve ada döner. Klasörü silmeden önce ayrı sildiğiniz dosyalar, kendilerini ayrı geri yükleyene kadar Silindi’de kalır.
+Geri yüklenen dosya aynı adla asıl klasöründe yeniden kullanılabilir. Klasör ise o silme işlemiyle ilişkilendirilmiş kalan öğelerle, yukarıda açıklanan hedefe ve ada döner. Klasörü silmeden önce ayrı sildiğiniz dosyalar, ayrı ayrı geri yükleyene kadar Silindi’de kalır.
 
 ## Sınırlamalar
 
 - **Kalıcı olarak sil** geri alınamaz. Kalıcı olarak kaldırılan dosyalar Silindi üzerinden kurtarılamaz.
 - Silinen dosyalar kalıcı olarak kaldırılana kadar depolama alanından sayılır. Geri yüklemek toplam kullanıma ikinci kopya eklemez.
-- Bazı dosyaları saklama süresini aşmış olsa bile silinen klasör görünebilir. Geri yüklemek, kalıcı olarak kaldırılmış dosyaları kurtarmaz.
+- İçindeki bazı dosyaların saklama süresi dolmuş olsa bile silinen klasör görünebilir. Geri yüklemek, kalıcı olarak kaldırılmış dosyaları kurtarmaz.
 
 ## Sorun giderme
 

@@ -1,0 +1,106 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Caricare un file su dosya da Zapier",
+    "summary": "Usa Upload File con un riferimento scaricabile, nome esplicito e destinazione. Controlla limite di 50 MiB, risultati, tentativi e pubblicazione sicura.",
+    "verification": "Sorgenti esaminate il 2026-10-14; nessun account di produzione o client nativo usato. Verificate le informazioni rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}. Procedura del client esterno verificata rispetto a https://help.zapier.com/hc/en-us/articles/8496288813453-Send-files-in-Zap-workflows; https://docs.zapier.com/integrations/build/troubleshoot-action-timeouts. I diagrammi chiari e scuri rappresentano controlli e risultati documentati, non schermate acquisite.",
+    "keyword0": "Zapier caricare file nel cloud",
+    "keyword1": "Upload File Zapier",
+    "keyword2": "limite caricamento Zapier 50 MB",
+    "keyword3": "nome file Zapier",
+    "keyword4": "tempo scaduto Zapier",
+    "alt8": "Procedura Zapier Upload File: scegli un File scaricabile, seleziona Workspace e Folder, inserisci File name e controlla il File ID restituito.",
+    "body0": "Usa l’azione **Upload File** dell’app **dosya** per copiare un file da un evento di attivazione o da un’azione precedente dello Zap nello spazio cloud dosya. L’input {keep00041} è un riferimento file Zapier o un URL scaricabile, non dati binari n8n né testo base64 incollato.",
+    "body2": "## Accetta l’invito all’app privata e collega l’account",
+    "body4": "dosya è attualmente un’app privata Zapier e non compare nella ricerca pubblica. Accedi all’account Zapier che sarà proprietario del flusso. Nell’app web dosya apri **Integrazioni → Zapier**, scegli {keep00042} e accetta l’invito con lo stesso account Zapier. Se l’organizzazione limita le app private, chiedi all’amministratore di approvare dosya prima di creare lo Zap. Se dosya manca dal selettore dei passaggi, torna alla pagina di configurazione e verifica che l’invito sia stato accettato dall’account aperto in Zapier.",
+    "body6": "Torna all’editor dello Zap, aggiungi **dosya → Upload File** e collegalo con **dosya API key**. Crea la chiave in [Profilo → Chiavi API]({keep00038}): scegli {keep00043}, abilita {keep00044} e lascia vuoto il vincolo alla cartella. Vincolala a uno spazio di lavoro se lo Zap deve accedere solo a quello. Non usare la password dosya. La connessione porta l’email del proprietario della chiave.",
+    "body8": "Il controllo di autenticazione richiede accesso completo perché l’integrazione sottoscrive anche eventi dei file. L’errore è **This key has “…” scope. dosya needs a key with full scope to subscribe to file events. Create a full-scope key and reconnect.** Una chiave ad accesso completo richiede comunque il permesso di caricamento del membro nella destinazione. Si applicano vincolo allo spazio, scadenza e limiti espliciti della chiave. Le chiavi WebDAV/S3 vincolate a cartelle non sono adatte a questa integrazione REST.",
+    "body10": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Zapier recupera prima l’origine; un File name esplicito evita il nome predefinito e la destinazione viene verificata prima della pubblicazione. {keep00034}Apri lo screenshot a dimensione intera{keep00035}.{keep00036}{keep00037}",
+    "body12": "## Passaggi: configura e prova Upload File",
+    "body14": "1. Prova un evento di attivazione o un’azione che produce file con un file recente e non riservato. Controlla che il campione contenga un riferimento file effettivo o un URL di download diretto. Una pagina di anteprima, accesso o condivisione può restituire HTML invece del file richiesto.\n2. Aggiungi **dosya → Upload File** e scegli l’account collegato. Configura i campi seguenti.",
+    "body16": "| Campo dell’azione | Cosa scegliere |\n| --- | --- |\n| {keep00045} (obbligatorio) | Lo spazio di lavoro previsto nell’elenco disponibile per l’account. |\n| {keep00046} (facoltativo) | Una cartella in quello spazio; vuoto indica la radice. |\n| {keep00047} (obbligatorio) | Il riferimento file del passaggio precedente o un URL scaricabile da Zapier senza accesso interattivo. |\n| {keep00048} (facoltativo) | Un nome esplicito con estensione, ad esempio {keep00016}. |",
+    "body18": "3. Usa un File name unico per la prima prova. Anche se il suggerimento dice che il nome in ingresso viene mantenuto, l’azione attuale usa {keep00049} se il campo è vuoto. Associa il nome originale o inseriscine uno per conservare estensione e tipo.\n4. Esegui una volta il test dell’azione. Leggi **File ID**, {keep00050}, **Size in bytes** e **Folder ID**, poi controlla il file in dosya prima di ripetere il test.\n5. Controlla filtri dell’evento di attivazione e azioni successive dell’intero Zap. Pubblicalo o attivalo solo dopo aver confermato la destinazione reale e il comportamento nelle esecuzioni ripetute. Un test riuscito scrive già un file reale; pubblicare non lo annulla.",
+    "body20": "Zapier risolve gli oggetti file in URL per l’azione. L’integrazione dosya scarica l’origine senza inviare la chiave API dosya all’host esterno, poi carica i byte ricevuti. Un URL pubblico deve restituire direttamente il file e restare valido quando lo Zap viene eseguito. Per riferimenti in scadenza, aggiorna i vecchi dati di prova. Evita link che richiedono cookie del browser e usa l’output file o download dell’app di origine. Una pagina di accesso o anteprima HTTP 200 può comunque essere salvata come file: verifica il contenuto, non solo lo stato.",
+    "body22": "## Verifica il risultato e la mappatura successiva",
+    "body24": "Il risultato include {keep00017}, {keep00018}, {keep00019}, {keep00020} e {keep00021}; {keep00022} duplica {keep00023}. I campi selezionabili espongono File ID, File name, Size in bytes e Folder ID. Alla radice, Folder ID è null. L’azione non restituisce un campo {keep00024} né un riferimento {keep00025} disidratato per il download da un’altra app. Non associarli dal campione. Usa File ID in un’altra azione dosya per operare sul file salvato.",
+    "body26": "Apri {keep00051} nello spazio di lavoro dosya scelto, trova la cartella e controlla nome e dimensione esatti. Scarica il campione per verificarne il contenuto. Upload File non crea un link di condivisione pubblico: i destinatari non ricevono nulla se un altro passaggio non invia o condivide esplicitamente il file.",
+    "body28": "## Limiti di caricamento e nuovi tentativi",
+    "body30": "L’azione accetta al massimo **52.428.800 byte (50 MiB)**. Il messaggio indica **50 MB**. La dimensione dichiarata viene controllata prima del buffering e viene verificata anche quella scaricata. Se manca Content-Length o la risposta è decompressa, si misurano i byte effettivi. Per file più grandi scegli **Upload File From URL**, che importa dal lato dosya senza passare da questa azione; si applicano comunque spazio del piano e regole di caricamento.",
+    "body32": "Le azioni Zapier hanno un limite di esecuzione di **30 secondi**: anche un file sotto la soglia può superarlo se download e caricamento sono lenti. Dopo **The app did not respond in-time. It may or may not have completed successfully.**, controlla dosya e la cronologia prima di ripetere. Una chiave di idempotenza basata sull’esecuzione permette a un nuovo tentativo dello stesso caricamento di riusare il risultato salvato. Una nuova esecuzione ha un’identità distinta. Non presumere che una ripetizione intenzionale usi quella originale. Se il nome esiste già nella cartella, dosya crea una nuova versione anziché un altro file. Usa nomi stabili per le versioni e nomi specifici dell’evento per file separati.",
+    "body34": "Una chiave revocata non autorizza esecuzioni future; rimuovere un account collegato non elimina i file già salvati. Gli aggiornamenti con lo stesso nome cambiano i contenuti correnti: prova in una cartella dedicata prima di associare nomi di produzione.",
+    "body36": "## Recupera un test non riuscito",
+    "body38": "| Problema | Soluzione |\n| --- | --- |\n| **Could not fetch the file: the source at … answered with status …** | Correggi URL o accesso all’origine oppure aggiorna il riferimento file. Una risposta 404/500 viene rifiutata prima del caricamento dosya. |\n| Il file contiene una pagina web | Sostituisci l’URL di anteprima o accesso con un output file diretto e verifica usando un nuovo nome di prova. Una risposta 200 non prova il contenuto corretto. |\n| {keep00052} | Passa a Upload File From URL; verifica che il servizio di importazione possa accedere all’origine e che il piano abbia capacità. |\n| Errore di autenticazione o messaggio sull’ambito completo | Riconnetti con una chiave API completa e valida ad accesso completo, senza vincolo a una cartella. |\n| Workspace/Folder mancante o 403 | Controlla email dell’account, vincolo e permessi del membro, poi ricarica le scelte. Non scegliere una cartella omonima in un altro spazio di lavoro. |\n| Rifiuto per spazio o regola file | Risolvi il limite effettivo di account, spazio o chiave indicato nella risposta prima di ripetere. |\n| Tempo scaduto | Controlla se file o versione sono già stati salvati; usa un’origine più piccola o veloce oppure l’azione URL asincrona. |",
+    "body40": "## Risultato previsto",
+    "body42": "L’azione testata restituisce un File ID reale i cui byte corrispondono all’origine nella cartella dosya scelta. Dopo la pubblicazione, controlla la prima esecuzione reale e il comportamento di nomi e versioni prima di affidarti ai caricamenti automatici.",
+    "body44": "## Guide correlate",
+    "body46": "- [Collegare Zapier]({keep00039})\n- [Gestire le chiavi API]({keep00040})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "verification": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "keyword0": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "keyword1": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "keyword2": {
+      "nbsp": "Il valore è un messaggio originale dell’interfaccia, mantenuto identico."
+    },
+    "alt8": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body0": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body4": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body6": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body8": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body10": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body12": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body14": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body16": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body18": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body24": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body26": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body30": {
+      "nbsp": "Il valore è un messaggio originale dell’interfaccia, mantenuto identico.",
+      "decimal": "I punti separano le migliaia nel numero intero di byte.",
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body32": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body38": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    },
+    "body42": {
+      "term": "Le etichette Zapier restano in inglese; il contesto distingue vincoli a cartelle o spazi dai PIN numerici e le azioni dai nomi."
+    }
+  }
+}

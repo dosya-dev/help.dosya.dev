@@ -2,9 +2,9 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "dosya.dev CLI ile klasör yükleyin",
-  "summary": "Çalışma alanı ve klasör bayraklarıyla komut satırından klasör yükleyin. Alt yolları, ilerlemeyi, kısmi hataları ve sürdürülebilir aktarımı izleyin.",
+  "summary": "Çalışma alanı ve klasör bayraklarıyla komut satırından klasör yükleyin. Alt yolları, ilerlemeyi, kısmi hataları ve kaldığı yerden devam edilebilen aktarımları izleyin.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
@@ -74,9 +74,9 @@ Ek `sample-source` düzeyini atlamak için:
 dosya upload ./sample-source --recursive --contents --workspace ws_example --folder fld_example
 ```
 
-Boşluklu yerel yolları tırnak içine alın. `--recursive` kısa biçimi `-r`, `--workspace` kısa biçimi `-w` olur. Dosya eşzamanlılığı varsayılan **3**, en fazla **16** olur. `--parallel` veya `-c` ayarlar. CLI bunu daha düşük çalışma alanı oturum sınırına indirir. Tek çok parçalı dosyada bayrak paralel parçaları yönetir.
+Boşluklu yerel yolları tırnak içine alın. `--recursive` kısa biçimi `-r`, `--workspace` kısa biçimi `-w` olur. Dosya eşzamanlılığı varsayılan **3**, en fazla **16** olur. Bu değer `--parallel` veya `-c` ile ayarlanır. CLI bunu daha düşük çalışma alanı oturum sınırına indirir. Tek çok parçalı dosyada bayrak paralel parçaları yönetir.
 
-En fazla **5 MiB** normal dosyalar, en fazla **200 dosya** ve **48 MiB** veri içeren isteklerde paketlenir. En fazla **4** grup paralel çalışır. Seçtiğiniz eşzamanlılık bunu da sınırlar. Grup kullanılamazsa tekil yüklemeye dönülür. **50 MiB** üzeri, **10 MiB** parçalarla sürdürülür. Son parça küçük olabilir. Bunlar aktarım eşikleridir. Her boyutta yükleme hakkı vermez. Uzantı, en büyük boyut, üye hakkı ve depolama yine reddedebilir.
+En fazla **5 MiB** normal dosyalar, en fazla **200 dosya** ve **48 MiB** veri içeren isteklerde paketlenir. En fazla **4** grup paralel çalışır. Seçtiğiniz eşzamanlılık bunu da sınırlar. Grup kullanılamazsa tekil yüklemeye dönülür. **50 MiB** üzeri, **10 MiB** parçalarla sürdürülür. Son parça küçük olabilir. Bunlar aktarım eşikleridir. Her boyutta yükleme hakkı vermez. Uzantı, en büyük boyut, üye hakkı ve depolama denetimleri yüklemeyi yine reddedebilir.
 
 CLI klasör oluşturmadan alan kurallarını okur. Normal çıktı en fazla **10** reddedilen yol gösterip kabul edilenlerle sürer. Atlanan kural ihlalleri tüm klasörün yüklendiğini kanıtlamaz. `--json` ile reddedilen dosya varsa `files_rejected` ve çıkış **2**, klasör oluşmadan döner. Kota tahmini yetmezse uyarıp her dosyada kararı sunucuya bırakır. Bazıları çalışmayabilir.
 
@@ -98,7 +98,7 @@ Ctrl+C **Interrupted.** yazdırıp **130** ile çıkar. Tamamlanan dosya ve klas
 
 Çok parçalı dosyada bayt göndermeden `<local-file>.dosya-upload` yazılır. Tamamlanınca kaldırılır. Aynı dosyanın sonraki yüklemesi boyut ve değiştirme zamanı eşleşiyorsa ve sürdürme adresleri ayarlı API sunucusuna aitse parçaları kullanabilir. Sürdürme kayıt dosyasını koruyun, düzenlemeyin. Tek akışlı yükleme geçici hatayı **1, 3 ve 8 saniye** bekleyerek en fazla **3** kez dener. 4xx reddi geçici hata gibi tekrarlanmaz.
 
-Kesilen klasörde eksik dosyaları özet ve hedef listesiyle bulun. Tek tek mevcut klasör kimliklerine yeniden yükleyin. Tüm ağacı körlemesine tekrarlamak başarılıları da yükler, ek sürüm oluşturabilir. Dosya taraması normal `.dosya-upload` sürdürme kayıt dosyalarını da içerir. Özyinelemeli tekrarı süzülmüş sürdürme saymayın. Eski oturum kullanılamıyorsa bilerek baştan başlatırken yalnız o dosyanın kaydını kaldırın. Yerel kayıt silinince buluttakiler etkilenmez.
+Kesilen klasörde eksik dosyaları özet ve hedef listesiyle bulun. Tek tek mevcut klasör kimliklerine yeniden yükleyin. Tüm ağacı körlemesine tekrarlamak başarılıları da yükler, ek sürüm oluşturabilir. Dosya taraması normal `.dosya-upload` sürdürme kayıt dosyalarını da içerir. Özyinelemeli tekrarı, yalnızca tamamlanmamış dosyaları sürdüren bir işlem olarak görmeyin. Eski oturum kullanılamıyorsa bilerek baştan başlatırken yalnız o dosyanın kaydını kaldırın. Yerel kayıt silinince buluttakiler etkilenmez.
 
 ## Tam ret mesajını çözün
 

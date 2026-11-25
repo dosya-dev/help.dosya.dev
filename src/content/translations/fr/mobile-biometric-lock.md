@@ -2,79 +2,76 @@
 {
   "articleId": "hc-mobile-biometric-lock",
   "locale": "fr",
-  "revision": 1,
-  "title": "Activer le verrouillage biométrique de l’application",
-  "summary": "Protégez l’application mobile connectée avec la biométrie déjà configurée, testez le verrouillage après un passage en arrière-plan et retrouvez l’accès sans risque si la biométrie devient indisponible.",
+  "revision": 2,
+  "title": "Définir un code PIN et activer la biométrie sur mobile",
+  "summary": "Protégez l’application avec un code PIN à six chiffres, ajoutez Face ID ou une empreinte et récupérez l’accès si vous oubliez le code.",
   "category": "account",
   "articleSlug": "mobile-biometric-lock",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Vérifié le 2026-10-14 à partir des sources locales apps/mobile/app/security.tsx, apps/mobile/src/auth/biometric.ts, apps/mobile/src/auth/BiometricGate.tsx, apps/mobile/src/auth/purge.ts et de leurs tests Jest ciblés. La demande biométrique et la solution de repli du système n’ont pas été testées sur un appareil physique ni sur un service en production.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 7 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
   "related": [
     "hc-mobile-signin",
     "hc-sessions",
     "hc-mobile-switch-account"
   ],
   "keywords": [
-    "verrouillage biométrique dosya",
-    "application de stockage cloud Face ID",
-    "verrouillage d’application par empreinte Android",
-    "sécurité du compte sur mobile",
-    "déverrouiller dosya"
+    "code PIN mobile",
+    "Face ID",
+    "verrouillage par empreinte",
+    "code PIN oublié",
+    "délai de verrouillage"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1674ebc8d5784b7d71cb6711bf51fa759eca64c013bd17160c64d4f2cc5bda22"
+  "sourceRevision": 7,
+  "sourceHash": "3c6e6dc7e9aa0ee2656c91f8b577798ec3932c64805ca95717a90ecd826541f7"
 }
 ---
-**Déverrouiller avec la biométrie** protège l’interface dosya connectée sur un seul téléphone. Cette option utilise la biométrie déjà enregistrée dans le système. Elle ne remplace pas le mot de passe du compte, n’active pas l’authentification à deux facteurs, ne change pas le chiffrement des fichiers dans le cloud et ne révoque aucune session.
+Le **Verrouillage de l’application** protège la session dosya de ce téléphone avec un code PIN à six chiffres. Après avoir défini ce code, vous pouvez aussi utiliser Face ID ou une empreinte digitale. Ce verrouillage est distinct du mot de passe du compte et de l’authentification à deux facteurs.
 
-Ce réglage est accessible à tout compte connecté, quels que soient le forfait et le rôle dans l’espace de travail. dosya masque toute la section **Verrouillage de l’application** si l’appareil ne signale aucun matériel biométrique ou aucune biométrie enregistrée.
+## Étapes : définir un code PIN
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" alt="Processus de verrouillage biométrique, du réglage Security au test après passage en arrière-plan." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Activez le réglage local, passez dosya en arrière-plan, puis revenez dans l’application pour vérifier le verrouillage réel. <a class="workflow-map-full" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+1. Ouvrez **Paramètres → Sécurité**. L’écran porte le titre **Mot de passe et 2FA**.
+2. Sous **Verrouillage de l’application**, activez **Code PIN requis**.
+3. À l’écran **Code PIN à 6 chiffres**, saisissez le nouveau code.
+4. À l’écran **Confirmer le code PIN**, saisissez le même code. Si les deux entrées diffèrent, recommencez.
+5. Sélectionnez **Verrouillage** et choisissez **Immédiatement**, 1 minute, 5 minutes, 15 minutes ou **1 heure**. La valeur par défaut est 1 minute.
+6. Passez dans une autre application pendant au moins le délai choisi, puis revenez dans dosya et saisissez le code pour vérifier le verrouillage.
 
-## Avant de commencer
+Un nouveau lancement de l’application exige un déverrouillage, même avec un délai plus long. Vous pouvez définir un code PIN sans matériel biométrique.
 
-- Configurez Face ID, Touch ID ou une biométrie Android compatible dans les paramètres de sécurité du téléphone.
-- Connectez-vous au compte dosya que vous souhaitez protéger lorsque l’application est ouverte.
-- Mémorisez le mot de passe du compte dosya et gardez vos moyens de récupération 2FA accessibles. Le verrouillage ne permet pas de récupérer le compte.
-- Terminez ou suspendez vos opérations sensibles sur les fichiers avant le test pour qu’une demande biométrique annulée n’interrompe pas une action pendant la vérification.
+## Ajouter Face ID ou l’empreinte digitale
 
-## Étapes
+1. Enregistrez Face ID, Touch ID ou une empreinte compatible dans les paramètres du téléphone.
+2. Définissez un code PIN dosya avec les étapes ci-dessus.
+3. Revenez dans **Paramètres → Sécurité → Verrouillage de l’application** et activez **Déverrouiller avec la biométrie**.
+4. Effectuez la vérification biométrique du système. L’option ne s’active qu’après une vérification réussie.
+5. Placez l’application en arrière-plan pendant le délai choisi et revenez pour tester le déverrouillage.
 
-1. Dans dosya, ouvrez **Paramètres**.
-2. Sélectionnez **Sécurité**, avec la description **Mot de passe, 2FA et déverrouillage biométrique**. L’écran de destination s’intitule **Mot de passe et 2FA**.
-3. Sous **Verrouillage de l’application**, activez **Déverrouiller avec la biométrie**. Le réglage est enregistré immédiatement. La version actuelle ne demande alors aucune confirmation d’enregistrement biométrique.
-4. Ouvrez une autre application pour passer dosya en arrière-plan. Le seul affichage de la fenêtre biométrique du système crée un état inactif, sans véritable passage en arrière-plan. dosya ne redemande donc pas l’authentification en boucle après un déverrouillage réussi.
-5. Revenez dans dosya. Le système affiche la demande **Déverrouiller dosya.dev**.
-6. Authentifiez-vous avec la biométrie enregistrée. En cas d’annulation ou d’échec, dosya affiche **Verrouillé** et un bouton **Déverrouiller**. Touchez-le pour réessayer.
-7. Rouvrez **Paramètres → Sécurité** et vérifiez que **Déverrouiller avec la biométrie** reste activé après un redémarrage normal de l’application.
+Si la vérification échoue ou est annulée, saisissez votre code PIN dosya. Le code de déverrouillage du téléphone ne remplace pas celui de dosya. Si l’option biométrique manque, vérifiez que le code PIN dosya est défini et qu’une biométrie compatible est enregistrée. Supprimer cette biométrie ne retire pas le verrouillage par code PIN.
 
-<figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Vue du profil dosya pour vérifier quel compte connecté est protégé par le verrouillage local de l’application." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Vérifiez l’identité du profil avant de tester le verrouillage local sur un téléphone partagé. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+Une ancienne installation avec verrouillage biométrique seul peut demander de **Définir un code PIN** après une vérification réussie. Définissez et confirmez le code, ou choisissez **Désactiver le verrou** si vous n’en voulez plus.
+
+## Modifier ou désactiver le verrouillage
+
+Ouvrez **Paramètres → Sécurité → Verrouillage de l’application → Nouveau code**, saisissez le code actuel, puis saisissez et confirmez le nouveau.
+
+Pour désactiver le verrouillage, désactivez **Code PIN requis** et saisissez le code actuel. Cette action désactive aussi le déverrouillage biométrique. Se déconnecter efface le verrouillage de l’application. La prochaine connexion sur ce téléphone ne demandera donc pas l’ancien code.
+
+## Si vous avez oublié le code PIN
+
+1. Sur l’écran de saisie du code, sélectionnez **Code oublié ?**.
+2. Lisez la confirmation. Continuer ferme votre session sur ce téléphone, désactive le verrouillage et efface les données locales de l’application pour ce compte, y compris les copies hors ligne. Les fichiers de votre compte cloud restent intacts.
+3. Sélectionnez **Se déconnecter** seulement lorsque vous êtes prêt à vous reconnecter avec votre méthode habituelle et, si nécessaire, l’authentification à deux facteurs.
+4. Reconnectez-vous et définissez un nouveau code sous **Paramètres → Sécurité**. Enregistrez de nouveau les fichiers dont vous avez besoin hors ligne.
+
+Après dix saisies erronées, dosya ferme votre session sur ce téléphone et efface le verrouillage. Redémarrer l’application ne remet pas le compteur à zéro. Utilisez **Code oublié ?** au lieu de continuer à deviner.
 
 ## Résultat attendu
 
-Après un véritable passage en arrière-plan, dosya lance l’authentification locale avant d’afficher les onglets du compte connecté. Si elle réussit, l’application s’ouvre aussitôt. En cas d’annulation ou d’échec, l’écran **Verrouillé** reste affiché et propose à nouveau l’action **Déverrouiller**.
-
-## Conséquences pour l’appareil et le compte
-
-- Le réglage est conservé dans le stockage sécurisé de l’appareil, pour cette installation. La déconnexion explicite et le nettoyage lors d’un changement de compte le conservent volontairement. Le prochain compte connecté sur ce téléphone est donc aussi protégé.
-- Si le matériel biométrique devient indisponible ou si toutes les biométries enregistrées sont supprimées, dosya laisse l’accès ouvert plutôt que de vous bloquer. Enregistrez à nouveau une biométrie dans le système, puis revenez au réglage.
-- L’application n’envoie aucun modèle biométrique à dosya. Le module Expo d’authentification locale indique seulement si la vérification du système a réussi.
-- Le verrouillage s’applique lorsque vous revenez dans l’application après un passage en arrière-plan et au démarrage. Il est indépendant du jeton d’accès valable une heure et de la session mobile renouvelable de 60 jours.
-- Désactiver le réglage supprime la préférence locale. L’effet est immédiat et ne nécessite aucune autorisation dans l’espace de travail.
-
-## Dépannage
-
-**La section Verrouillage de l’application est absente.** Elle ne s’affiche que si le système signale un matériel compatible et une biométrie enregistrée. Configurez-en une dans les paramètres de sécurité du système, puis rouvrez **Mot de passe et 2FA**.
-
-**Aucune demande à l’activation.** C’est normal. Passez dosya en arrière-plan, puis rouvrez l’application pour tester le verrouillage.
-
-**L’écran reste sur Verrouillé.** Touchez **Déverrouiller** et authentifiez-vous dans la fenêtre du système. Si l’identité enregistrée ne fonctionne plus, fermez dosya, corrigez ou supprimez cet enregistrement dans les paramètres système, puis rouvrez l’application. Sans biométrie utilisable, dosya s’ouvre sans verrouillage et vous laisse revenir au réglage.
-
-**Le changement de compte n’a pas désactivé l’option.** Le verrouillage s’applique volontairement au téléphone. Désactivez **Déverrouiller avec la biométrie** dans la nouvelle session si cela ne convient pas au nouvel utilisateur.
+Lorsque vous revenez après le délai choisi, dosya demande un déverrouillage. Le code PIN fonctionne et la biométrie activée offre une autre méthode pour ouvrir la même session.
 
 ## Guides associés
 
 - [Se connecter à dosya sur mobile](/account/mobile-sign-in)
-- [Consulter et révoquer les sessions](/account/sessions)
+- [Vérifier et révoquer les sessions](/account/sessions)
 - [Changer de compte dans l’application mobile](/account/mobile-switch-account)

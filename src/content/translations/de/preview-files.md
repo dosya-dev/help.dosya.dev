@@ -2,19 +2,20 @@
 {
   "articleId": "hc-preview-files",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Dateien ohne separaten Download ansehen",
   "summary": "Öffnen Sie unterstützte Bilder, PDF, Medien, Dokumente, Text, Bücher und Archive im Browser. Nutzen Sie bei fehlender Vorschau den sicheren Ersatzweg.",
   "category": "files",
   "articleSlug": "preview-files",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Aktuelle englische Dateiansicht und Web-/API-Quellcode am 2026-10-14 geprüft. Screenshots aus isoliertem lokalem Inhaber-Workspace mit kontrollierten aktuellen API-Testdaten und fiktiven Dateien. Bestätigt: Bilder, Details/Versionen, Vor-/Zurück, Hinweis für unbekannte Formate, Open as text/Download, Videodekodierungsfehler, Text-/Office-Größengrenzen sowie PDF-/Archivzweige. Produktive Konvertierung, sämtliche Browsercodecs und Archivrandfälle nicht erprobt. Aufgabenspezifische Oberflächenkarte aus geprüften Aktionen ergänzt.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 3, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein zusätzlicher Test mit einem echten Konto oder Dienst.",
   "related": [
     "hc-search-files",
     "hc-download-files",
     "hc-version-history",
-    "hc-contact-support"
+    "hc-contact-support",
+    "hc-preview-calendar"
   ],
   "keywords": [
     "Dateivorschau",
@@ -27,8 +28,8 @@
     "nicht unterstützte Datei",
     "als Text öffnen"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "a21f991a75807b9d3225f3667593f48a52164195530ee781f4c4cdc7768f3032"
+  "sourceRevision": 3,
+  "sourceHash": "3f1f630dc90d9cbd35cb2ce9c06796c078d3e979248a65f4082fa91897ffebe4"
 }
 ---
 Öffnen Sie **Dateien** im richtigen Workspace. Wählen Sie den Dateinamen oder **Ansehen** im Menü. Bei verfügbarem Browserviewer öffnet sich eine überlagerte Ansicht. Die Datei bleibt im Workspace. Das Öffnen erstellt keinen separaten Download und ändert die gespeicherte Datei nicht.
@@ -65,6 +66,7 @@
 | Bilder | PNG, JPEG, GIF, WebP, AVIF, BMP, SVG, ICO und HEIC/HEIF nutzen die Bildvorschau. HEIC/HEIF kann im Browser dekodiert werden. |
 | PDF | Öffnet im dosya-PDF-Reader mit Blättern, Miniaturen und Suche. |
 | Video und Audio | Wird bei passendem Browsercodec eingebettet wiedergegeben. Eine bekannte Endung garantiert keine Dekodierung in jedem Browser. |
+| Kalender | ICS-Dateien zeigen eine Terminliste, Monatsansicht oder Karte für einen einzelnen Termin. Unter [Kalendervorschau](/files/preview-calendar) finden Sie Angaben zu Datum, Termindetails und Grenzen. |
 | Office | DOCX, XLSX, PPTX und weitere gelistete Office-/OpenDocument-Formate können PDF-Vorschau und **Im Editor öffnen** bieten. |
 | Text und Code | Unterstützte Formate zeigen Text, kleinere mit Syntaxhervorhebung. Markdown, CSV und TSV haben strukturierte Ansichten. |
 | Bücher und Kontakte | EPUB, MOBI, AZW3, FB2, CBZ und vCard haben eigene Reader. |

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Importez de gros fichiers avec le stockage disponible",
   "summary": "Vérifiez le stockage et les limites de l’espace de travail, gardez le gros transfert actif et vérifiez le fichier terminé avant de retirer l’original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Sources examinées le 2026-10-14 : apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts et tests ciblés. Captures contrôlées avec données locales fictives, aucun fichier de production transféré. Contrôle ciblé des sources le 2026-10-23 : apps/api/src/lib/upload/body-pipeline.ts définit MULTIPART_THRESHOLD à 50 × 1024 × 1024 et PART_SIZE à 10 × 1024 × 1024 octets. Unités explicatives corrigées en 50 Mio et 10 Mio. Le navigateur garde quatre parties simultanées par fichier. Aucun transfert en production effectué.",
+  "lastReviewed": "2026-11-22",
+  "verification": "Sources examinées le 2026-10-14 : apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts et tests ciblés. Captures contrôlées avec données locales fictives, aucun fichier de production transféré. Contrôle ciblé des sources le 2026-10-23 : apps/api/src/lib/upload/body-pipeline.ts définit MULTIPART_THRESHOLD à 50 × 1024 × 1024 et PART_SIZE à 10 × 1024 × 1024 octets. Unités explicatives corrigées en 50 Mio et 10 Mio. Le navigateur garde quatre parties simultanées par fichier. Aucun transfert en production effectué. Sources vérifiées le 2026-11-22 : apps/api/src/lib/upload/part-size.ts utilise des parties de 10 Mio, jusqu’à 10 000 parties, puis augmente leur taille par Mio entiers jusqu’à 32 Mio au plus. Un fichier peut donc atteindre au plus 10 000 × 32 Mio = 312,5 Gio. apps/api/src/pages/api/upload/init.ts rejette tout fichier plus volumineux avec une erreur HTTP 413. Le plafond de 10 000 parties est la limite multipart documentée du stockage sous-jacent.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,11 +25,11 @@
     "importation avec reprise",
     "quota de stockage"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "3451aa4b0a7eae16000b5a4d2c586715fd9772a4d754d2a5393116a79af83319"
+  "sourceRevision": 4,
+  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
 }
 ---
-dosya n’ajoute pas de maximum fixe par fichier au forfait. Le plafond effectif est la plus basse des limites applicables : stockage restant du propriétaire, capacité restante de l’espace de travail, **Taille maximale d’un fichier à importer**, **Stockage par membre** ou limite propre à l’identifiant. Les règles de type et de rôle peuvent refuser un fichier même si sa taille convient.
+La taille maximale d’un fichier ne dépend pas du forfait dosya : les comptes gratuits et payants peuvent importer des fichiers aussi volumineux. Un fichier peut atteindre **312,5 Gio** (environ 335 Go). En dessous de cette taille, la limite réelle est la plus basse de celles qui s’appliquent : stockage restant du propriétaire, capacité restante de l’espace de travail, **Taille maximale d’un fichier à importer**, **Stockage par membre** ou limite propre à l’identifiant. Les règles de type et de rôle peuvent refuser un fichier même si sa taille convient.
 
 Dans l’application web, un fichier de plus de **50 Mio** utilise une session multipart avec reprise. Il est divisé en parties de **10 Mio** et le navigateur en envoie jusqu’à **quatre simultanément pour ce fichier**. Les plus petits utilisent une seule requête et repartent de zéro après rechargement. Gardez l’original intact et disponible jusqu’à la fin de la vérification.
 
@@ -88,7 +88,8 @@ Si le fichier n’atteint pas Terminé, gardez l’original et examinez l’éta
 
 ## Limites et possibilités de reprise
 
-- Le maximum effectif est la contrainte pertinente la plus stricte : stockage libre, taille maximale, stockage par membre, stockage total de l’espace de travail, règles de type et droit d’importation.
+- Un fichier ne peut pas dépasser **312,5 Gio**, quel que soit le forfait. Un fichier plus volumineux est refusé avant le début du transfert avec le message `File is too large. The maximum size for a single file is 312.5 GiB.`
+- En dessous de cette taille, la limite réelle est la plus stricte de celles qui s’appliquent : stockage libre, taille maximale, stockage par membre, stockage total de l’espace de travail, règles de type et droit d’importation.
 - Une session multipart conserve les parties confirmées par le serveur. Reprendre lui demande leurs numéros et envoie les manquantes. Une requête unique ne peut pas réutiliser d’octets partiels.
 - Après rechargement, le navigateur n’a plus l’objet du fichier original. Une ligne **Interrompu** peut demander de le resélectionner. dosya vérifie nom et taille, sans garantir l’intégrité du contenu.
 - Seules les **50** dernières lignes sont conservées dans ce navigateur. La destination dans **Fichiers**, pas l’historique de file, est la trace durable de l’importation terminée.
@@ -113,8 +114,7 @@ Si le fichier n’atteint pas Terminé, gardez l’original et examinez l’éta
 
 ### Quelle est la taille maximale d’un fichier ?
 
-dosya ne publie pas de plafond par fichier propre au forfait. Le maximum pratique est le stockage disponible pour ce fichier, sauf si l’espace de travail fixe un maximum inférieur ou applique une autre règle.
-
+Un fichier peut atteindre **312,5 Gio** (environ 335 Go), quel que soit le forfait, gratuit ou payant. En dessous de cette taille, la limite réelle est l’espace de stockage disponible pour ce fichier, sauf si l’espace de travail impose une taille maximale plus basse ou une autre règle.
 ### Un propriétaire d’espace de travail peut-il réduire le maximum ?
 
 Oui. Un propriétaire ou admin règle **Taille maximale d’un fichier à importer** sous Plafonds, avec le stockage par membre et total, les importations simultanées et les types de fichiers.

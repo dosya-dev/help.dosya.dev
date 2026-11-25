@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Boş depolama alanıyla büyük dosya yükleyin",
   "summary": "Depolama ve çalışma alanı sınırlarını kontrol edin. Büyük aktarımı açık tutun. Aslını silmeden önce tamamlanan dosyayı doğrulayın.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 tarihinde apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts ve odaklı testleri üzerinden kaynak incelemesi yapıldı. Kontrollü ekran görüntüleri kurmaca yerel veri kullanır. Üretimde dosya aktarılmadı. 2026-10-23 tarihli dar kaynak kontrolünde apps/api/src/lib/upload/body-pipeline.ts incelendi. MULTIPART_THRESHOLD değerinin 50 × 1024 × 1024, PART_SIZE değerinin 10 × 1024 × 1024 bayt olduğu doğrulandı. Açıklayıcı birimler 50 MiB ve 10 MiB olarak düzeltildi. Tarayıcıda dosya başına eşzamanlı parça sayısı dört olarak korundu. Üretimde aktarım yapılmadı.",
+  "lastReviewed": "2026-11-22",
+  "verification": "2026-10-14 tarihinde apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts ve odaklı testleri üzerinden kaynak incelemesi yapıldı. Kontrollü ekran görüntüleri kurmaca yerel veri kullanır. Üretimde dosya aktarılmadı. 2026-10-23 tarihli dar kaynak kontrolünde apps/api/src/lib/upload/body-pipeline.ts incelendi. MULTIPART_THRESHOLD değerinin 50 × 1024 × 1024, PART_SIZE değerinin 10 × 1024 × 1024 bayt olduğu doğrulandı. Açıklayıcı birimler 50 MiB ve 10 MiB olarak düzeltildi. Tarayıcıda dosya başına eşzamanlı parça sayısı dört olarak korundu. Üretimde aktarım yapılmadı. 2026-11-22 tarihli kaynak kontrolü: apps/api/src/lib/upload/part-size.ts 10.000 parçaya kadar 10 MiB'lık parçalar kullanır, sonrasında parça boyutunu tam MiB adımlarla en fazla 32 MiB'a çıkarır. Bu nedenle bir dosya en fazla 10.000 × 32 MiB = 312,5 GiB olabilir; apps/api/src/pages/api/upload/init.ts daha büyük dosyaları HTTP 413 ile reddeder. 10.000 parça sınırı, depolama altyapısının belgelenmiş çok parçalı yükleme sınırıdır.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,11 +25,11 @@
     "devam edilebilir yükleme",
     "depolama kotası"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "3451aa4b0a7eae16000b5a4d2c586715fd9772a4d754d2a5393116a79af83319"
+  "sourceRevision": 4,
+  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
 }
 ---
-dosya.dev, plana sabit dosya başına üst sınır eklemez. Geçerli sınır, uygulanan kuralların en küçüğüdür: sahip hesabın kalan depolama alanı, çalışma alanının kalan hakkı, **Yüklenen dosya boyutu sınırı**, **Üye başına depolama alanı** veya erişim bilgisine özel sınır. Boyut uygun olsa da dosya türü ve rol kuralları dosyayı reddedebilir.
+dosya.dev'de tek dosya boyutu plana bağlı değildir: ücretsiz ve ücretli hesaplarda aynı boyutta dosya yükleyebilirsiniz. Tek bir dosya en fazla **312,5 GiB** (yaklaşık 335 GB) olabilir. Bu sınırın altında şu sınırlardan en düşüğü geçerlidir: sahip hesabın kalan depolama alanı, çalışma alanının kalan hakkı, **Yüklenen dosya boyutu sınırı**, **Üye başına depolama alanı** veya erişim bilgisine özel sınır. Boyut uygun olsa da dosya türü ve rol kuralları dosyayı reddedebilir.
 
 Web uygulamasında **50 MiB** üzerindeki dosya, devam edilebilen çok parçalı oturum kullanır. **10 MiB** parçalara ayrılır. Tarayıcı, **o dosyanın en fazla dört parçasını aynı anda** gönderebilir. Küçük dosyalar tek istek kullanır. Sayfa yenilenince sıfırdan başlar. Doğrulama bitene kadar asıl dosyayı değiştirmeyin ve erişilebilir tutun.
 
@@ -88,7 +88,8 @@ Bitti durumuna geçmezse aslı tutup gösterilen durumu inceleyin. Geçen süre,
 
 ## Sınırlar ve kurtarmadan beklentiler
 
-- Geçerli üst sınır ilgili kısıtlamaların en küçüğüdür: boş depolama alanı, çalışma alanı dosya boyutu, üye başına ve toplam depolama, dosya türü kuralları ve yükleme izniniz.
+- Tek bir dosya her planda en fazla **312,5 GiB** olabilir. Daha büyük dosyalar aktarım başlamadan `File is too large. The maximum size for a single file is 312.5 GiB.` hatasıyla reddedilir.
+- Bu sınırın altında şu sınırlardan en düşüğü geçerlidir: boş depolama alanı, çalışma alanı dosya boyutu, üye başına ve toplam depolama, dosya türü kuralları ve yükleme izniniz.
 - Çok parçalı oturum, sunucunun onayladığı parçaları korur. Devam et, sunucuya gelen parça numaralarını sorup eksikleri gönderir. Tek istekli yükleme, kısmi baytları kullanamaz.
 - Sayfa yenilenince tarayıcı asıl dosya nesnesini artık tutmaz. **Kesintiye uğradı** satırı aslı yeniden seçmenizi isteyebilir. dosya.dev adı ve boyutu kontrol eder. Bu, içerik bütünlüğü garantisi değildir.
 - Bu tarayıcıda yalnızca en yeni **50** aktarım satırı tutulur. Tamamlanmış yüklemenin kalıcı kaydı olarak kuyruk geçmişini değil, **Dosyalar** sayfasındaki hedefi kullanın.
@@ -113,8 +114,7 @@ Bitti durumuna geçmezse aslı tutup gösterilen durumu inceleyin. Geçen süre,
 
 ### En büyük dosya boyutu nedir?
 
-dosya.dev, plan düzeyinde dosya başına üst sınır yayımlamaz. Çalışma alanı daha düşük üst sınır koymadıkça veya başka alan kuralı uygulanmadıkça pratik sınır, dosya için boş depolama alanıdır.
-
+Tek bir dosya en fazla **312,5 GiB** (yaklaşık 335 GB) olabilir; bu sınır ücretsiz ve ücretli planlarda aynıdır. Çalışma alanında daha düşük bir sınır veya başka bir kural yoksa, pratikte bu sınırın altındaki tek ölçüt, dosya için kullanılabilecek boş depolama alanıdır.
 ### Çalışma alanı sahibi daha düşük üst sınır koyabilir mi?
 
 Evet. Sahip veya yönetici, Üst sınırlar altında üye, toplam depolama, eşzamanlılık ve dosya türü kurallarıyla birlikte **Yüklenen dosya boyutu sınırı** ayarını belirleyebilir.

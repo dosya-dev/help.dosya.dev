@@ -1,0 +1,161 @@
+{
+  "batch-delete-files.verification": {
+    "text": "Revisado localmente em 2026-11-10 com base em apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts e seus testes unitários, e apps/desktop/src/renderer/pages/FileBrowserPage.tsx. A limpeza diária da lixeira usa o plano vigente do proprietário do espaço de trabalho: retenção de 7 dias no Free e 30 nos demais. O comportamento em produção não foi testado nesta atualização da documentação.",
+    "changed": true,
+    "why": "Plano efetivo is a calque."
+  },
+  "batch-delete-files.01": {
+    "text": "- Se um arquivo selecionado estiver bloqueado, ou se um arquivo ativo estiver em uma pasta superior bloqueada, todo o seu grupo de até 20 arquivos será recusado, e os outros arquivos desse grupo também continuarão ativos. Linhas ocultas não são processadas.",
+    "changed": true,
+    "why": "Literal noun subject; ancestral unified as pasta superior."
+  },
+  "batch-delete-files.02": {
+    "text": "- Um bloqueio ativo de backup do WordPress tem uma verificação prévia separada. Um grupo de arquivos ou uma pasta que atinja a árvore protegida retorna HTTP 423 com `error: backup_locked` e é recusado por inteiro. O app para computador envia os arquivos e as pastas selecionados em uma única requisição. Por isso, nele, um único item protegido causa a recusa de toda a requisição mista antes de gravar qualquer parte. Depois dessa verificação, qualquer pasta dessa requisição mista que não passe na checagem de propriedade, de bloqueio (próprio ou de uma pasta superior) ou de autorização da subárvore é ignorada. As pastas aptas continuam sendo processadas.",
+    "changed": true,
+    "why": "Compressed list was unreadable."
+  },
+  "batch-delete-files.03": {
+    "text": "- A API aceita no máximo 500 IDs de arquivos por requisição. O app web envia os arquivos selecionados em grupos sequenciais de 20 IDs de arquivos. Depois, move cada pasta selecionada separadamente, em etapas com limites de processamento, para que o progresso continue avançando em uma seleção grande.",
+    "changed": true,
+    "why": "A web is not the app."
+  },
+  "batch-delete-files.04": {
+    "text": "4. Pressione **Excluir**. O envio à lixeira não pode ser cancelado após começar. Aguarde o término de cada grupo de arquivos e de cada pasta.",
+    "changed": false
+  },
+  "batch-delete-files.05": {
+    "text": "5. Se tudo der certo, você verá **Excluído**. Caso contrário, verá **Não foi possível excluir alguns itens.** com as contagens de excluídos e falhas. Essa mensagem informa apenas as contagens e não diz por que cada item falhou.",
+    "changed": true,
+    "why": "Leia + label was literal."
+  },
+  "batch-delete-files.06": {
+    "text": "- **Alguns arquivos continuaram ativos após uma falha parcial.** Um arquivo visível com `view_only` ou `full_lock`, ou um arquivo dentro de uma pasta bloqueada, causa a recusa de todos os arquivos do seu grupo de até 20. Remova o arquivo bloqueado da seleção, peça ao proprietário para mudar o bloqueio ou desbloqueie a pasta superior. Depois, selecione as linhas restantes de novo. Os clientes da API recebem o motivo diretamente: “This file is locked and cannot be deleted” ou “This file is inside a locked folder. Unlock the folder to delete it.”",
+    "changed": true,
+    "why": "Ancestral unified as pasta superior."
+  },
+  "batch-delete-files.07": {
+    "text": "- **A resposta é HTTP 423 com `error: backup_locked`.** Ao menos um arquivo ou pasta solicitado atinge um backup protegido ativo do WordPress. Nada nesse grupo ou requisição foi excluído. Aguarde até o horário retornado em `locked_until` antes de selecionar esses itens novamente.",
+    "changed": false
+  },
+  "batch-delete-files.08": {
+    "text": "- **Uma pasta continuou ativa.** O app web conta essa pasta como falha quando a função não tem direitos sobre um item necessário dentro dela, a árvore está bloqueada ou a pasta está oculta. Exclua essa pasta separadamente para ver o motivo exato da recusa. Uma requisição que lista pastas em `folder_ids`, como faz o app para computador, tenta processar cada uma e ignora uma pasta raiz nessas condições sem causar falha nas outras.",
+    "changed": true,
+    "why": "Literal web, descendente and recusa específica."
+  },
+  "batch-delete-files.09": {
+    "text": "- **Parte de uma pasta grande continua ativa.** A mensagem de falha informa quantos arquivos já foram removidos. Esses arquivos estão em **Excluídos**. Exclua a pasta de novo para continuar com o restante.",
+    "changed": false
+  },
+  "batch-delete-files.10": {
+    "text": "- **A contagem de sucesso parece maior que Excluídos.** O app web conta uma requisição de arquivos bem-sucedida pelo tamanho total do grupo. O endpoint pode omitir linhas ocultas, ausentes, já excluídas ou não autorizadas. Confira o que realmente está no nível superior da lixeira e repita só para os itens visíveis que restam.",
+    "changed": true,
+    "why": "Literal web and raízes reais."
+  },
+  "comments-and-replies.verification": {
+    "text": "Verificados a página atual de conversa em inglês, o código web/API e os testes específicos de comentários em 2026-10-12. As teclas de envio, os controles de resposta e as permissões de comentários foram conferidos de novo em 2026-11-10 com base em apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx e apps/api/src/pages/api/comments/[id].ts. As capturas usam espaço de trabalho local isolado de proprietário, dados de teste controlados da API atual e pessoas e comentários fictícios. A revisão confirmou ordem cronológica, respostas, limite de 5.000 caracteres, edição só pelo autor, exclusão por autor/admin/proprietário pela API, marcadores de edição, visibilidade do alvo, bloqueios de pasta para ler e publicar e texto simples. Notificações em produção e comportamento temporal com vários usuários não foram testados.",
+    "changed": true,
+    "why": "Standard term is notificações."
+  },
+  "comments-and-replies.01": {
+    "text": "2. Selecione o botão de enviar ou pressione **Enter**. Pressione **Shift+Enter** para começar uma nova linha. Enquanto um método de entrada estiver compondo texto, ou com a lista de menções aberta, **Enter** confirma essa escolha em vez de enviar.",
+    "changed": false
+  },
+  "comments-and-replies.02": {
+    "text": "3. Para responder a um comentário específico, passe o ponteiro sobre a mensagem e escolha **Responder**. No painel de comentários da prévia do arquivo, **Responder** aparece apenas em comentários principais.",
+    "changed": true,
+    "why": "Aponte para is not the Brazilian idiom for hover."
+  },
+  "comments-and-replies.03": {
+    "text": "4. Confira a barra **Respondendo a** acima do campo. Na página de comentários, ela mostra o autor e uma prévia do comentário escolhido. O painel de prévia mostra apenas o nome do autor.",
+    "changed": false
+  },
+  "comments-and-replies.04": {
+    "text": "5. Escreva e envie a resposta. Feche a barra de resposta, ou escolha **Cancelar** no painel de prévia, se quiser voltar a escrever um comentário principal.",
+    "changed": true,
+    "why": "Controle de fechar was literal."
+  },
+  "comments-and-replies.05": {
+    "text": "4. A página de comentários e o painel de prévia mostram **Editar** e **Excluir** apenas nos seus comentários. Proprietários e admins do espaço de trabalho também podem excluir comentários de outras pessoas com uma requisição direta `DELETE /api/comments/{id}` à API, mas nenhuma das telas oferece um controle para isso. Outros membros não podem editar nem excluir comentários de outras pessoas.",
+    "changed": true,
+    "why": "Texto alheio is unidiomatic here."
+  },
+  "comments-and-replies.06": {
+    "text": "  <figcaption>Na página de comentários, é possível responder a qualquer comentário visível. Editar e Excluir aparecem apenas nas suas mensagens. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>",
+    "changed": true,
+    "why": "Same control named two ways; qualquer is the natural word."
+  },
+  "comments-and-replies.07": {
+    "text": "A leitura e a publicação de comentários seguem o acesso ao arquivo ou à pasta no espaço de trabalho. O membro precisa continuar no espaço, ter acesso a Arquivos, estar dentro do limite de pasta e passar pelas verificações de item oculto e bloqueio da pasta superior.",
+    "changed": true,
+    "why": "Unified with pasta superior."
+  },
+  "comments-and-replies.08": {
+    "text": "Alterar um comentário que você já escreveu segue uma regra própria: você precisa ser o autor e continuar sendo membro do espaço de trabalho. Um membro que depois foi restrito a uma pasta ou perdeu o acesso por um bloqueio ainda pode corrigir ou excluir o que escreveu, mas adicionar uma nova menção repete todas as verificações de acesso. Um proprietário ou admin que exclui o comentário de outra pessoa precisa apenas dessa função no espaço de trabalho.",
+    "changed": false
+  },
+  "comments-and-replies.09": {
+    "text": "A nova mensagem aparece na conversa do arquivo escolhido. Respostas identificam a mensagem de origem, edições têm o marcador **editado**, e **Editar** e **Excluir** aparecem apenas nas suas mensagens. Outros membros com acesso veem a mesma conversa após atualizar a página.",
+    "changed": true,
+    "why": "Verb needed its object."
+  },
+  "comments-and-replies.10": {
+    "text": "**Editar ou Excluir não aparece.** Os dois controles aparecem apenas nos seus comentários. Para excluir mensagens alheias, é preciso ser proprietário ou admin e fazer uma requisição direta à API.",
+    "changed": true,
+    "why": "Autoridade was a calque."
+  },
+  "desktop-one-off-upload.summary": {
+    "text": "Escolha uma pasta do espaço de trabalho em Enviar no app para computador. Arraste arquivos ou pastas, ou procure-os no computador, e confirme que o envio terminou. Nenhum vínculo contínuo com a pasta local é criado.",
+    "changed": true,
+    "why": "Confira a conclusão and relação were literal."
+  },
+  "desktop-one-off-upload.verification": {
+    "text": "Página Enviar atual do app nativo para macOS verificada com API/D1/R2 locais isolados em 2026-10-12. Amostra de texto de 31 bytes enviada à raiz escolhida do espaço de trabalho chegou a Concluído. Seleção de destino, nova tentativa, pausa, cancelamento, limite de envio em várias partes e cancelamento ao trocar de espaço foram conferidos no código. O envio de pastas foi conferido no código em 2026-11-10 com base em apps/desktop/src/renderer/pages/UploadPage.tsx e apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux e produção não foram testados. As capturas de tela são de 2026-10-12, anteriores ao rótulo atual da área para soltar arquivos e aos botões Escolher arquivos e Escolher pasta.",
+    "changed": true,
+    "why": "Missing preposition."
+  },
+  "desktop-one-off-upload.01": {
+    "text": "Abra **Enviar** na barra lateral do app para computador para enviar arquivos ou pastas uma vez, sem vincular uma pasta local. Escolha o destino antes de adicioná-los. Espere cada linha chegar a **Concluído** e confira a cópia na nuvem em Arquivos.",
+    "changed": false
+  },
+  "desktop-one-off-upload.02": {
+    "text": "Um envio avulso transfere os arquivos ou as pastas selecionados para a pasta escolhida do espaço de trabalho. Edições posteriores nos originais locais não são monitoradas nem enviadas automaticamente.",
+    "changed": true,
+    "why": "Repeated envio/envia."
+  },
+  "desktop-one-off-upload.03": {
+    "text": "  <figcaption>Escolha o destino em <strong>Upload options</strong> primeiro. O exemplo usa <strong>Root (top level)</strong>. Você pode arrastar e soltar ou usar os seletores de arquivos e pastas. As versões atuais do app mostram os botões <strong>Escolher arquivos</strong> e <strong>Escolher pasta</strong> na área para soltar arquivos. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>",
+    "changed": false
+  },
+  "desktop-one-off-upload.04": {
+    "text": "1. Arraste arquivos ou pastas do gerenciador de arquivos para **Solte arquivos ou pastas aqui para enviar** ou use **Escolher arquivos** ou **Escolher pasta** para procurar no computador.",
+    "changed": true,
+    "why": "Gerenciador alone is unclear."
+  },
+  "desktop-one-off-upload.05": {
+    "text": "Ao adicionar uma pasta, o app primeiro recria essa pasta e as subpastas no destino escolhido, reutilizando uma pasta que já tenha o mesmo nome. Depois, coloca cada arquivo na fila da pasta correspondente. Você pode adicionar até 2.000 arquivos de uma vez. O app informa quantos ficaram de fora.",
+    "changed": false
+  },
+  "desktop-one-off-upload.06": {
+    "text": "O destino é registrado quando o arquivo entra na fila. Mudar o seletor de pasta depois não muda o destino dos itens já enfileirados. Escolha o novo destino antes de adicionar os próximos arquivos.",
+    "changed": false
+  },
+  "desktop-one-off-upload.07": {
+    "text": "Cada linha desejada chega a **Concluído** e os arquivos aparecem na pasta escolhida do espaço de trabalho, dentro das pastas que você tiver adicionado. Nenhuma vinculação de pastas é criada. Alterações posteriores nos originais locais não atualizam automaticamente as cópias enviadas à nuvem.",
+    "changed": true,
+    "why": "Pretendida was literal."
+  },
+  "desktop-one-off-upload.08": {
+    "text": "- A página copia os arquivos e a estrutura de pastas uma vez. Não cria um vínculo contínuo nem espelha alterações posteriores em uma árvore de pastas.",
+    "changed": true,
+    "why": "Relação contínua is a calque."
+  },
+  "desktop-one-off-upload.09": {
+    "text": "**Um item falhou.** Leia o erro, confira a conexão, o armazenamento e a permissão e use Repetir. Se a falha voltar, teste um arquivo pequeno e inofensivo na raiz do espaço de trabalho.",
+    "changed": false
+  },
+  "desktop-one-off-upload.10": {
+    "text": "**Não foi possível criar algumas pastas.** Os arquivos que ficaram sem pasta de destino são ignorados, e o app informa quantos. Confira suas permissões e os nomes das pastas e adicione a pasta novamente.",
+    "changed": true,
+    "why": "Plural is the natural form."
+  }
+}

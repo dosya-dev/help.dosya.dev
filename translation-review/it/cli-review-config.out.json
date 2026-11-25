@@ -1,0 +1,83 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Controllare la configurazione della CLI dosya",
+    "summary": "Individua la configurazione attiva, controlla indirizzo API e spazio di lavoro senza esporre la chiave salvata e verifica le variabili d’ambiente o le opzioni che prevalgono prima di eseguire un comando.",
+    "verification": "Fonti esaminate il 2026-10-14. Verificati chiavi di configurazione supportate, oscuramento, posizione del file, precedenza dell’indirizzo API e dello spazio di lavoro, impostazioni di sincronizzazione e avvisi sui permessi in {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; e {keep00006}. Solo prove dal repository locale; nessuna richiesta in produzione.",
+    "keyword0": "comando dosya config get",
+    "keyword1": "percorso configurazione CLI dosya",
+    "keyword2": "variabile DOSYA_API_BASE",
+    "keyword3": "impostazione default_workspace",
+    "keyword4": "configurazione CLI",
+    "alt8": "Controllo della configurazione CLI dosya: percorso, valori oscurati, variabili d’ambiente che prevalgono e verifica dell’identità senza modifiche.",
+    "alt9": "Pagina panoramica della CLI dosya per verificare installazione e documentazione dei comandi in produzione dopo il controllo della configurazione locale.",
+    "body0": "Controlla la configurazione della CLI prima di indagare su un account, uno spazio di lavoro o un server inatteso. I comandi sicuri oscurano la chiave API salvata e mostrano indirizzo API, spazio di lavoro predefinito e opzioni di sincronizzazione che influenzano le operazioni successive.",
+    "body2": "## Procedura",
+    "body6": "{keep00011} mostra {keep00012}, a meno che {keep00013} non lo reindirizzi a {keep00014}. {keep00015} mostra questi valori supportati:",
+    "body8": "- {keep00016}: server usato per le richieste REST.\n- {keep00017}: spazio di lavoro usato dai comandi senza contesto esplicito.\n- {keep00018}: {keep00019} abilita il caricamento differenziale facoltativo a livello di blocco per le modifiche di sincronizzazione idonee.\n- {keep00020}: trasferimenti di sincronizzazione simultanei, 8 per impostazione predefinita e 16 al massimo.",
+    "body10": "Senza argomenti e in formato JSON, il comando non stampa mai il token; restituisce {keep00021} se esiste una chiave salvata. Un nome sconosciuto produce {keep00022}.",
+    "body12": "{keep00065}{keep00066}{keep00067}{keep00068}{keep00069}Esamina i valori supportati tramite i comandi CLI, poi considera le variabili d’ambiente e le opzioni da riga di comando che prevalgono prima di verificare il contesto effettivo. {keep00070}Apri lo screenshot a dimensione intera{keep00071}.{keep00072}{keep00073}",
+    "body14": "## Determina indirizzo e credenziale effettivi",
+    "body16": "L’indirizzo API predefinito è {keep00023}. La precedenza dell’indirizzo effettivo è:",
+    "body18": "1. {keep00024} nell’ambiente del processo.\n2. Il valore {keep00025} salvato.\n3. Il valore predefinito di produzione incorporato.",
+    "body20": "La precedenza delle credenziali è diversa:",
+    "body22": "1. {keep00026} o {keep00027} nel comando.\n2. {keep00028} nell’ambiente.\n3. {keep00029} nel file di configurazione.",
+    "body24": "Verifica se la shell usa impostazioni che prevalgono sui valori salvati senza stamparne il contenuto:",
+    "body28": "{keep00030} verifica la credenziale effettiva. Mostra l’identità dell’account raggiunto con la chiave e l’indirizzo che prevalgono. Un accesso salvato riuscito non garantisce che una shell successiva con una directory home o un valore {keep00031} diversi legga quel file.",
+    "body30": "## Controlla la risoluzione dello spazio di lavoro",
+    "body34": "Per i normali riferimenti a percorsi, {keep00032} prevale su {keep00033}, che prevale su {keep00034}. Il valore predefinito riguarda solo i comandi CLI successivi; non cambia lo spazio di lavoro attivo nel browser. Se non riconosci l’elenco, confronta il suo {keep00035} in {keep00036} con l’ID restituito da {keep00037}.",
+    "body36": "## Modifica solo i valori supportati",
+    "body40": "{keep00038} richiede una configurazione esistente; altrimenti restituisce {keep00039}. I valori vengono scritti come stringhe. Dopo aver cambiato contesto, esegui di nuovo {keep00040} e un comando senza effetti. Negli script di distribuzione usa {keep00041} esplicito quando la destinazione deve restare fissa anche se cambia il valore predefinito della macchina.",
+    "body42": "Non modificare {keep00042} tramite {keep00043}: questa chiave è esclusa intenzionalmente da quelle consentite. Usa {keep00044} per salvare l’autenticazione o {keep00045} per fornire un segreto tramite l’ambiente.",
+    "body44": "{keep00074}{keep00075}{keep00076}{keep00077}{keep00078}Confronta il comportamento della CLI installata con la panoramica CLI aggiornata quando una configurazione locale sembra usare un indirizzo o un comando obsoleto. {keep00079}Apri lo screenshot a dimensione intera{keep00080}.{keep00081}{keep00082}",
+    "body46": "## Proteggi il file di configurazione",
+    "body48": "Il file contiene la chiave API salvata in chiaro. Su sistemi di tipo Unix, la procedura di accesso crea il file con modalità {keep00046} in una directory {keep00047}. Se una copia di sicurezza, una copia o un archivio rende meno restrittivi i permessi del file, la CLI mostra un avviso con il percorso e il comando {keep00048} consigliato. Windows non esegue questo controllo dei permessi.",
+    "body50": "Non allegare il file non oscurato a una richiesta di assistenza. Usa invece {keep00049}, {keep00050}, la riga di comando senza chiave, il codice di uscita e l’output di errore depurato. I registri di debug non devono mai includere {keep00051} o un valore letterale di {keep00052}.",
+    "body52": "## Risolvi le discrepanze",
+    "body54": "**{keep00053} indica che non esiste una configurazione.** Verifica la directory home corrente e {keep00054}, poi esegui {keep00055} per questo ambiente.",
+    "body56": "**Il valore {keep00056} mostrato è di produzione ma le richieste raggiungono un altro server.** Controlla {keep00057}, che prevale sul file.",
+    "body58": "**{keep00058} mostra un altro account.** Rimuovi la chiave specificata nella riga di comando oppure controlla quale {keep00059} ha ereditato il processo.",
+    "body60": "**L’account corretto mostra lo spazio di lavoro sbagliato.** Controlla il prefisso {keep00060} del percorso e {keep00061} prima di cambiare il valore predefinito salvato.",
+    "body62": "**Cambiare {keep00062} compromette l’autenticazione.** Le chiavi API appartengono al servizio che le ha emesse. Ripristina {keep00063}, salvo che un ambiente dosya attendibile ti abbia fornito esplicitamente un altro indirizzo.",
+    "body64": "## Risultato previsto",
+    "body66": "Il percorso di configurazione è noto, la chiave rimane oscurata e {keep00064} insieme a un elenco in sola lettura conferma indirizzo, account e spazio di lavoro effettivi. Le variabili d’ambiente e le opzioni da riga di comando che prevalgono sono intenzionali oppure vengono rimosse prima dei comandi in produzione.",
+    "body68": "## Guide correlate",
+    "body70": "- [Autenticarsi senza esporre un token]({keep00083})\n- [Scegliere e verificare uno spazio di lavoro]({keep00084})\n- [Caricare e scaricare con la CLI]({keep00085})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "body14": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "body16": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "body28": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "body44": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "body62": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "body66": {
+      "term": "Indirizzo indica il punto di accesso API nel contesto tecnico."
+    },
+    "verification": {
+      "term": "Fonti indica i file di codice esaminati, non l’origine di un’importazione."
+    },
+    "keyword3": {
+      "term": "default_workspace è un identificativo di configurazione esatto."
+    },
+    "body48": {
+      "term": "In chiaro indica una chiave non cifrata, distinta da un documento di testo semplice."
+    },
+    "body56": {
+      "term": "Reach è il verbo raggiungere un server, non l’ambito di accesso della chiave."
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "音声の再生が始まらない場合の対処",
+    "summary": "自動再生、アクセス、転送、デコード、再生キュー、元のファイルの問題を切り分け、ブラウザで音声が再生されない原因を調べます。",
+    "verification": "apps/web/src/components/audio/audio-player.tsx、apps/web/src/components/audio/use-audio-keys.ts、apps/mobile/src/player/controller.tsとプレーヤーの対象テストを使ってローカルで検証しました。本番環境での再生とネットワーク配信は再テストしていません。",
+    "keyword0": "音声 再生できない トラブル",
+    "keyword1": "音声再生のトラブルシューティング",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ",
+    "alt7": "音声再生の診断：再生を押し、ミュートと経過時間を確認し、ブラウザのデコードエラーを読み、正常なMP3と比較して、再生キューの現在の行を確認します。",
+    "body0": "ブラウザは再生が許可される前や、データの取得中、メディアのデコード中に音声の再生を拒否する場合があります。dosyaはデコードに関する専用メッセージを表示しますが、ブラウザの`play()` promiseが拒否されるすべての原因を分類するわけではありません。",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14.webp\" alt=\"音声再生の診断：再生を押し、ミュートと経過時間を確認し、ブラウザのデコードエラーを読み、正常なMP3と比較して、再生キューの現在の行を確認します。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>音声再生の診断：再生を押し、ミュートと経過時間を確認し、ブラウザのデコードエラーを読み、正常なMP3と比較して、再生キューの現在の行を確認します。 <a class=\"workflow-map-full\" href=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/audio-troubleshoot-no-playback-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body4": "### 始める前に",
+    "body6": "- デバイスの音量を下げ、機密性のないテスト用のトラックを使ってください。\n- 対象のワークスペースでファイルとすべての上位フォルダーを開けることを確認してください。\n- 比較用に、小さく正常と分かっているMP3を同じ場所に用意してください。",
+    "body8": "## 手順",
+    "body10": "1. 問題の音声をウェブビューアーで開き、表示されている**再生**を1回押してください。音声を開始するには、ユーザーによる直接の操作がブラウザに求められる場合があります。\n2. 経過時間が変わり、**ミュート**がオフで音量がゼロより大きいことを確認してください。アイコンがミュートを示している場合に限り、Mキーを1回押します。\n3. 表示領域に**このブラウザではこの音声形式をデコードできません。ファイルをダウンロードし、別のアプリで再生してください。**がないか確認してください。このメッセージは、ブラウザが渡されたメディア形式またはデータを拒否したことを示します。\n4. 同じアカウントとフォルダーから正常なMP3を開いてください。再生できる場合は、問題の元ファイルをダウンロードしてローカルで調べます。両方とも再生できない場合は、ブラウザのセッションとネットワーク経路を再試行します。\n5. **次の再生**で別の行がハイライトされている場合は、目的のトラックを直接選択してください。別のファイルからタグをコピーした場合、ファイル名、埋め込みタイトル、実際の音声が一致しないことがあります。\n6. 必要に応じて対応するモバイルクライアントでも比較してください。プラットフォームによってデコーダーと再生キューの構成が異なります。",
+    "body12": "### 復旧とファイルへの影響",
+    "body14": "デコードが拒否された場合は、**ダウンロード**を使ってローカルコピーを対応アプリで再生するか、別のコピーをブラウザ対応形式に変換してください。置き換え用ファイルのアップロードはクラウド上の内容を変更します。確認が終わるまで元のファイルを残してください。プレーヤーの操作を試しても、メディアの修復や書き換えは行われません。",
+    "body16": "ダウンロードもできない場合は、コーデックのメタデータではなく、ファイルへのアクセスや配信を調べてください。ウェブのエラー表示には、すべてのネットワーク障害に対応する専用のタイムアウトメッセージはありません。正常なファイルと更新したセッションを使うと、原因を比較できます。",
+    "body18": "## 期待される結果",
+    "body20": "ユーザーによる再生の許可、ミュートや音量、再生キューの誤った行、アクセスや転送、ブラウザのデコード、元のデータのいずれかに原因を絞り込めます。修復できた場合は、まず別のテスト用コピーで確認します。",
+    "body22": "## 関連ガイド",
+    "body24": "- [メディアファイルをプレビューする](/files/media-preview-controls)\n- [再生キューで別のトラックが再生される場合の対処](/files/audio-queue-wrong-track)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "'source' in source but none of [ダウンロード元, ソース, インポート元] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "alt7": {
+      "term": "'workflow' in source but none of [ワークフロー, ワークフロー] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "body0": {
+      "term": "'permission' in source but none of [権限] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "body2": {
+      "term": "'workflow' in source but none of [ワークフロー, ワークフロー] found in target：この文脈では自然な日本語と該当する語義を使用。；'open' in source but none of [開封, 開封] found in target：この文脈では自然な日本語と該当する語義を使用。；'size' in source but none of [容量, 容量] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "body6": {
+      "term": "'location' in source but none of [保存場所] found in target：この文脈では自然な日本語と該当する語義を使用。；'open' in source but none of [開封, 開封] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "body10": {
+      "term": "'viewer' in source but none of [閲覧者] found in target：この文脈では自然な日本語と該当する語義を使用。；'path' in source but none of [パス] found in target：この文脈では自然な日本語と該当する語義を使用。；'open' in source but none of [開封, 開封] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "body14": {
+      "term": "'original' in source but none of [オリジナル] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    },
+    "body20": {
+      "term": "'source' in source but none of [ダウンロード元, ソース, インポート元] found in target：この文脈では自然な日本語と該当する語義を使用。"
+    }
+  }
+}

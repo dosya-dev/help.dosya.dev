@@ -1,0 +1,35 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Pianificare una copia con rclone",
+    "summary": "Pianifica una copia rclone verificata con percorsi assoluti, configurazione protetta, registri duraturi e acquisizione esplicita dello stato di uscita; verifica la prima esecuzione automatica.",
+    "verification": "Codice verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003}. Il comportamento in produzione per “Schedule an rclone copy job” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "rclone pianificare copia",
+    "keyword1": "dettagli automazione rclone",
+    "keyword2": "Guida di dosya",
+    "keyword3": "integrazione spazio di archiviazione cloud",
+    "alt7": "Flusso in quattro passaggi: verifica una copia manuale, usa percorsi assoluti protetti, crea una pianificazione senza sovrapposizioni e controlla la prima esecuzione.",
+    "alt8": "Riferimento per pianificare una copia rclone: panoramica rclone di dosya.",
+    "body0": "Pianifica solo un comando {keep00004} già verificato. {keep00005} aggiunge senza rimuovere i percorsi presenti solo nella destinazione, ma può comunque sostituire un file dosya con lo stesso nome creando una nuova versione: isola la destinazione e conserva i registri.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Flusso in quattro passaggi: verifica una copia manuale, usa percorsi assoluti protetti, crea una pianificazione senza sovrapposizioni e controlla la prima esecuzione. {keep00018}Apri lo screenshot a dimensioni originali{keep00019}.{keep00020}{keep00021}",
+    "body4": "## Passaggi",
+    "body6": "1. Esegui manualmente il comando esatto con {keep00006}, poi senza su un file innocuo. Verifica la destinazione prima di usare un pianificatore.\n2. Trova i percorsi assoluti dell’eseguibile rclone, dell’origine, del file di configurazione e della cartella dei registri. Il pianificatore può avere PATH, home e cartella di lavoro diversi dal terminale.\n3. Inserisci il comando verificato in uno script protetto con percorsi assoluti per rclone, origine, destinazione remota, configurazione e file di registro.\n4. Evita sovrapposizioni con l’esecuzione precedente tramite il blocco o la funzione a istanza singola della piattaforma. Conserva la chiave API nella configurazione con accesso limitato, non nel crontab o nella cronologia dei comandi.\n5. Aggiungi la voce cron POSIX o l’azione dell’Utilità di pianificazione Windows sotto l’account di servizio desiderato, con il percorso assoluto dello script e una cartella di lavoro scelta intenzionalmente.\n6. Avvia subito la pianificazione una volta. Acquisisci lo stato di uscita, leggi il nuovo registro, elenca la destinazione dosya e confronta un campione scaricato prima di attendere l’intervallo normale.",
+    "body8": "Uno script POSIX può eseguire {keep00007}.",
+    "body10": "Una chiave limitata a una cartella o spazio di lavoro riduce l’ambito di accesso del pianificatore, ma non può superare i permessi del membro. Revocarla interrompe le esecuzioni future senza eliminare i file già copiati. Sostituire un file omonimo aggiunge una versione alla cronologia e usa spazio.",
+    "body12": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Riferimento per pianificare una copia rclone: panoramica rclone di dosya. {keep00027}Apri lo screenshot a dimensioni originali{keep00028}.{keep00029}{keep00030}",
+    "body14": "## Risultato previsto",
+    "body16": "La prima esecuzione automatica usa configurazione e percorsi desiderati, produce un registro duraturo e una destinazione verificata e registra un errore se il trasferimento o il comando di verifica non riesce.",
+    "body18": "{keep00008}, {keep00009} e gli errori dell’origine locale indicano spesso un ambiente diverso per l’account di servizio. Correggi quell’ambiente invece di copiare il segreto in una posizione leggibile da tutti.",
+    "body20": "## Guide correlate",
+    "body22": "- [Usare rclone con dosya]({keep00031})\n- [Simulare una sincronizzazione rclone]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente, non l’origine di un’importazione."
+    },
+    "body6": {
+      "term": "Trigger significa avviare la pianificazione; remote qualifica la destinazione."
+    }
+  }
+}

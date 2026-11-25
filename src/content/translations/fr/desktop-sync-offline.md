@@ -2,9 +2,9 @@
 {
   "articleId": "hc-desktop-sync-offline",
   "locale": "fr",
-  "revision": 1,
+  "revision": 3,
   "title": "Comprendre l’état Hors ligne de la synchronisation de bureau",
-  "summary": "Comprenez l’état Hors ligne, le test de rétablissement toutes les 30 secondes et le reçu d’activité confirmant la reprise d’une paire de synchronisation existante après reconnexion.",
+  "summary": "Comprenez l’état Hors ligne, le test de rétablissement toutes les 30 secondes et l’entrée du journal d’activité confirmant la reprise d’une paire de synchronisation existante après reconnexion.",
   "category": "desktop",
   "articleSlug": "desktop-sync-offline",
   "status": "published",
@@ -30,7 +30,7 @@
 
 ## Avant de commencer
 
-Ouvrez **Synchronisation** et repérez la paire par son espace de travail, son dossier cloud et sa racine locale. Son message peut indiquer **Impossible de se connecter à dosya.dev pour le moment. La synchronisation reprend automatiquement lorsque la connexion est rétablie.** Le résumé de la zone de notification affiche **Hors ligne** si toutes les paires sont déconnectées, **N offline** si seules certaines le sont.
+Ouvrez **Synchronisation** et repérez la paire par son espace de travail, son dossier cloud et sa racine locale. Son message peut indiquer **Impossible de se connecter à dosya.dev pour le moment. La synchronisation reprend automatiquement lorsque la connexion est rétablie.** Le résumé de la zone de notification affiche **Hors ligne** si toutes les paires sont déconnectées, **N hors ligne** si seules certaines le sont.
 
 ## Étapes
 
@@ -39,15 +39,15 @@ Ouvrez **Synchronisation** et repérez la paire par son espace de travail, son d
 3. Rétablissez la connexion sans supprimer la paire, changer ses dossiers ni dupliquer le même travail local.
 4. Remettez dosya En ligne ou réveillez l’appareil pour demander une vérification immédiate de la synchronisation. Sinon, attendez jusqu’à 30 secondes pour le test périodique de rétablissement.
 5. Attendez que le test de connexion à la région de l’espace de travail réussisse et que le cycle normal d’analyse et de vérification de la synchronisation de bureau reprenne.
-6. Vérifiez qu’une modification connue en attente parvienne de l’autre côté et que l’état actuel de la paire soit rétabli. L’entrée signalant la perte de connexion reste dans **Activité** à titre d’historique.
+6. Vérifiez qu’une modification connue en attente parvient de l’autre côté et que l’état actuel de la paire est rétabli. L’entrée signalant la perte de connexion reste dans **Activité** à titre d’historique.
 
 <figure class="help-screenshot"><a href="/screenshots/desktop-sync-activity-verified-2026-10-11.webp"><img src="/screenshots/desktop-sync-activity-verified-2026-10-11.webp" alt="Illustration du guide de synchronisation de bureau « Hors ligne » : capture d’écran vérifiée de Sync Activity de dosya montrant l’état des transferts et de la connexion." width="1100" height="800" loading="lazy" decoding="async" /></a><figcaption>Illustration du guide de synchronisation de bureau « Hors ligne » : capture d’écran vérifiée de Sync Activity de dosya montrant l’état des transferts et de la connexion. <a href="/screenshots/desktop-sync-activity-verified-2026-10-11.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
-Le reçu d’activité associé à cette transition est **Lost the connection to dosya.dev - sync will resume by itself when it is back**. La reprise peut passer par un état inactif ou une synchronisation en cours avant **À jour**. Le libellé ne passe donc pas nécessairement directement de Hors ligne à À jour.
+L’entrée du journal d’activité associée à cette transition est **Lost the connection to dosya.dev - sync will resume by itself when it is back**. La reprise peut passer par un état inactif ou une synchronisation en cours avant **À jour**. Le libellé ne passe donc pas nécessairement directement de Hors ligne à À jour.
 
 ## Résultat attendu
 
-La paire existante se reconnecte et reprend les tâches en attente ou nouvellement détectées. Aucune association de dossiers n’est recréée. Une modification connue en attente fournit le reçu final de la reprise.
+La paire existante se reconnecte et reprend les tâches en attente ou nouvellement détectées. Aucune association de dossiers n’est recréée. La prise en compte d’une modification connue qui était en attente confirme la reprise.
 
 Une paire en pause à votre demande, soumise à une limite de fréquence des requêtes, bloquée par les autorisations ou attendant confirmation garde cet état au lieu de Hors ligne. Si la connexion fonctionne déjà, résolvez la situation affichée.
 

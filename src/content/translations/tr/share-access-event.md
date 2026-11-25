@@ -2,9 +2,9 @@
 {
   "articleId": "hc-share-access-event",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Paylaşım erişim olayının ayrıntılarını inceleyin",
-  "summary": "Erişim satırının zamanını, olayını, kapalı ziyaretçi tanımını, ülkesini ve cihazını okuyun. Anonim ölçümleri alıcı kimliğiyle karıştırmayın.",
+  "summary": "Bir erişim kaydının zamanını, olayını, ziyaretçi tanıtıcısını, ülkesini ve cihazını inceleyin. Kimliği açığa çıkarmayan bu ölçümleri alıcının kimliğiyle karıştırmayın.",
   "category": "sharing",
   "articleSlug": "share-access-event",
   "status": "published",
@@ -33,9 +33,9 @@ Paylaşım erişim olayı, bağlantının **Erişim günlüğü** bölümündeki
 1. Web’de **Paylaşıldı → Paylaştıklarım** bölümünü açıp bağlantıyı seçin. Üyelik ve hedefi görebilme gerekir. Kendi bağlantınız için **view_own_shares**, ekip arkadaşınınki için **view_all_shares** gerekir.
 2. **Erişim günlüğü — Tüm açılma ve indirmeler, en yenisinden başlayarak** bölümüne kaydırın. En yeni 25 olay döner. **Gösterilen olaylar: X/Y** satırında `Y` daha büyükse eski satırlar vardır; bu ekranda sayfalama veya daha fazla yükleme düğmesi yoktur.
 3. **Tümü**, **Açılmalar** veya **İndirmeler** seçin. Tarayıcı yüklenen satırları filtreler. Eski eşleşmeleri getirmez veya tüm zamanların bağlantı sayaçlarını değiştirmez.
-4. **Zaman**, olayın kayıtlı zamanıdır. Olaylar en yeni başta sıralanır. Kontrollü test veya olay zaman çizelgesiyle karşılaştırırken yalnızca satır sırasını değil bu değeri kullanın.
+4. **Zaman**, olayın kayıtlı zamanıdır. Olaylar en yeni başta olacak şekilde sıralanır. Kontrollü test veya olay zaman çizelgesiyle karşılaştırırken yalnızca satır sırasını değil bu değeri kullanın.
 5. **Olay**, **Açıldı** veya **İndirildi** olur. Aynı kayıtlı özetle dönüşler tekilleştirildiği için açılmalar analizde ilk açılma kanıtıdır. İndirmeler bu tekilleştirme olmadan kaydedilir.
-6. **Ziyaretçi** değerini kapalı bir ilişkilendirme etiketi sayın. Geri döndürülemez IP özetinin ilk sekiz karakteridir; eksikse `unknown` olur. Ham IP veya tam özet sayfaya gönderilmez. Kısa değer, kişinin kimliği değildir.
+6. **Ziyaretçi** değerini içeriği anlaşılamayan bir ilişkilendirme etiketi sayın. Geri döndürülemez IP özetinin ilk sekiz karakteridir; eksikse `unknown` olur. Ham IP veya tam özet sayfaya gönderilmez. Kısa değer, kişinin kimliği değildir.
 7. **Ülke**, olay anında uç hizmetin verdiği iki harfli konum kodudur. Eksik değerin üzerine gelince **Bu olay için bilinmiyor** görünür. Eski veya konumu bulunamayan trafikte konum eksik olabilir; ülkeyi tahmin etmeyin.
 8. **Cihaz**, kayıtlı kullanıcı aracısından çözümlenen okunaklı etikettir. Tarayıcı/cihaz yazılımını anlatır; yanlış veya ortak olabilir. Kullanıcının kimliğini doğrulamaz.
 9. Belirli alıcılara açık bağlantıda ayrı **Davet edilenler** paneliyle yalnızca bağlam için karşılaştırın. **Doğrulandı**, adresin tek kullanımlık kod kontrolünü tamamladığını kanıtlar. Erişim izni çerezi ve olay satırı bu adresi içermez. Tek açılma veya indirmeyi bu sayfadan alıcıya atfedemezsiniz.
@@ -51,7 +51,7 @@ Kontrollü ilk açılmanın bir dakika içinde grafiğe gelmesi beklenir. Sonra 
 
 ## Beklenen sonuç
 
-Görünen olayın kayıtlı zamanını, işlemini, kısa ziyaretçi tanımını, ülke bilgisinin bulunup bulunmadığını ve çözümlenmiş cihazını açıklayabilirsiniz. Tamlık ve kişiye atfetme sınırlarını da belirtin. Satırı seçerek ek ayrıntı alamazsınız.
+Görünen olayın kayıtlı zamanını, işlemini, kısa ziyaretçi tanımını, ülke bilgisinin bulunup bulunmadığını ve çözümlenmiş cihazını açıklayabilirsiniz. Verilerin kapsamına ve kişiye atfedilmesine ilişkin sınırları da belirtin. Satırı seçerek ek ayrıntı alamazsınız.
 
 ## İlgili kılavuzlar
 

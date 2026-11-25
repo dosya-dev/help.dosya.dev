@@ -2,7 +2,7 @@
 {
   "articleId": "hc-api-upload-size-validation",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "API yüklemesinde dosya boyutunu doğrulayın",
   "summary": "Bildirilen ve ölçülen yükleme boyutu sınırlarını uygulayın. SHA-256 bütünlük kontrolü ekleyin. dosya.dev dosya yanıtındaki son ölçülen bayt boyutunu okuyun.",
   "category": "developers",
@@ -26,7 +26,7 @@
 ---
 dosya.dev baytları kabul etmeden önce bildirilen boyutu kontrol eder. Gövdeyi okurken ölçer. Tek istekle yükleme onluk tabanda `Content-Length` gerektirir. 50 MiB üzerindeki dosyalar yükleme oturumu akışını kullanmalıdır.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-light-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" alt="Dört panelde kaynak ölçülür. Tek istek veya sürdürülebilir aktarım seçilir. SHA-256 kontrol edilir. Saklanan boyut yanıtı doğrulanır." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Şema kaynağı ölçmeyi, tek istek veya sürdürülebilir aktarımı seçmeyi, SHA-256 kontrolünü ve saklanan boyut yanıtını doğrulamayı gösterir. <a class="workflow-map-full" href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-light-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-light-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" alt="Dört panelde kaynak boyutunun ölçülmesi, tek istekle aktarım veya devam edilebilir aktarım seçimi, SHA-256 kontrolü ve yanıtta bildirilen saklanan boyutun doğrulanması gösterilir." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Şema, kaynak boyutunun ölçülmesini, tek istekle aktarım veya devam edilebilir aktarım seçimini, SHA-256 kontrolünü ve yanıtta bildirilen saklanan boyutun doğrulanmasını gösterir. <a class="workflow-map-full" href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-light-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/api-upload-size-validation-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Başlamadan önce
 
@@ -37,12 +37,12 @@ dosya.dev baytları kabul etmeden önce bildirilen boyutu kontrol eder. Gövdeyi
 
 ## Adımlar
 
-1. Aktarımdan önce kaynağı ölçün. 50 MiB veya altında tek istekle yükleyin. Üzerindeyse sürdürülebilir yükleme başlatın.
-2. Tek istekli aktarımda yalnız rakam içeren `Content-Length` gönderin. Eksik veya bozuk uzunluk 411 döndürür. 50 MiB üzeri, 413 ve `Files over 50 MB use /api/upload/init and the resumable upload` döndürür.
-3. Varsa `X-Dosya-Sha256: digest` ekleyin. Uyuşmazlık 400 ile `hash_mismatch`, beklenen ve alınan değerleri döndürür.
-4. Gövdeyi gönderirken durumu ve JSON hatasını saklayın. İzinli arabelleği aşan ölçülmüş gövde 413 ve `upload_declared_size_mismatch` döndürebilir.
-5. Politika retlerini tam mesajlarına göre ele alın: `This API key does not permit files larger than N bytes (max_file_size_bytes)`, `File exceeds the X GB size limit for this workspace` veya depolama kotası yanıtı.
-6. Başarılıysa yanıttaki gerçek saklanan boyutu ve dosya kimliğini okuyup üstveriyi alın. Sırf bildirilenden az bayt geldi diye başarılı yüklemeyi reddetmeyin. Ölçülen sonuç ve özete göre karar verin.
+1. Aktarımdan önce kaynağın boyutunu ölçün. Boyut 50 MiB veya altındaysa tek istekle yükleyin. Üzerindeyse devam edilebilir yükleme başlatın.
+2. Tek istekle yüklemede yalnızca rakamlardan oluşan bir `Content-Length` değeri gönderin. Uzunluk eksik veya hatalıysa 411 döndürülür. Boyut 50 MiB üzerindeyse 413 ile birlikte `Files over 50 MB use /api/upload/init and the resumable upload` mesajı döndürülür.
+3. Varsa `X-Dosya-Sha256: digest` ekleyin. Uyuşmazlık durumunda 400 ile birlikte `hash_mismatch`, beklenen değer ve alınan değer döndürülür.
+4. Gövdeyi gönderirken durum kodunu ve JSON hata yanıtını saklayın. Ölçülen gövde boyutu izin verilen arabellek sınırını aşarsa 413 ve `upload_declared_size_mismatch` döndürülebilir.
+5. İlke nedeniyle reddedilen istekleri tam hata mesajlarına göre ele alın: `This API key does not permit files larger than N bytes (max_file_size_bytes)`, `File exceeds the X GB size limit for this workspace` veya depolama kotası yanıtı.
+6. Yükleme başarılıysa yanıttan gerçekten saklanan boyutu ve dosya kimliğini okuyup üstveriyi alın. Yalnızca bildirilenden az bayt geldiği için başarılı yüklemeyi reddetmeyin. Ölçülen sonucu ve içerik özetini esas alın.
 
 <figure class="help-screenshot"><a href="/screenshots/developer-api-overview-2026-10-13.webp"><img src="/screenshots/developer-api-overview-2026-10-13.webp" alt="API yüklemesinde boyut doğrulamak için API ve SDK başlangıç noktaları sunan dosya.dev geliştirici genel bakışı." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Geliştirici genel bakışı “API yüklemesinde dosya boyutunu doğrulayın” rehberinin API ve SDK başlangıç noktalarını sunar. <a href="/screenshots/developer-api-overview-2026-10-13.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 

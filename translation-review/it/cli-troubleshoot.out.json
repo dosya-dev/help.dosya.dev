@@ -1,0 +1,68 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Risolvere i problemi di autenticazione e trasferimento della CLI dosya",
+    "summary": "Usa i codici di uscita e l’output di debug della CLI per individuare errori di installazione, indirizzo API, credenziali, spazio di lavoro, permessi, timeout, quota e caricamento.",
+    "verification": "Fonti esaminate il 2026-10-14 rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}. I comandi non sono stati eseguiti con credenziali di produzione.",
+    "keyword0": "autenticazione CLI dosya non riuscita",
+    "keyword1": "codici di uscita CLI dosya",
+    "keyword2": "caricamento CLI non riuscito",
+    "keyword3": "variabile DOSYA_API_BASE",
+    "alt7": "Sequenza diagnostica della CLI: verifica il binario e l’origine API, esegui whoami, elenca gli spazi di lavoro, specifica quello da usare e riprova un trasferimento.",
+    "alt8": "Elenco delle chiavi API dosya per identificare dal nome la credenziale dedicata alla CLI prima di controllarla, sostituirla o revocarla.",
+    "body0": "Esegui un comando in sola lettura prima di riprovare un trasferimento. La CLI dosya distingue errori di utilizzo, autenticazione, rete, permessi e manutenzione tramite codici di uscita: conserva il messaggio e {keep00014}/{keep00015} invece di creare una nuova chiave a ogni rifiuto.",
+    "body2": "{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}{keep00057}Un {keep00016} riuscito conferma la credenziale e l’origine API; l’elenco degli spazi di lavoro distingue poi il contesto dalle regole specifiche del trasferimento. {keep00058}Apri lo screenshot a dimensione intera{keep00059}.{keep00060}{keep00061}",
+    "body4": "## Procedura",
+    "body6": "Esegui questi comandi nell’ordine:",
+    "body10": "Se {keep00017} non funziona, l’eseguibile manca, è bloccato o non è nel {keep00018}. Se {keep00019} funziona ma {keep00020} no, il binario si avvia e il problema riguarda configurazione, rete o autorizzazione. {keep00021} mostra nome, email, ID dell’account autenticato e numero di spazi di lavoro; verifica l’identità prima di scrivere dati.",
+    "body12": "Usa {keep00022} per stampare su stderr il metodo della richiesta, l’URL, il tentativo e lo stato HTTP. La chiave API non viene stampata intenzionalmente, ma controlla l’output prima di condividerlo: comandi, percorsi e messaggi del server possono comunque rivelare nomi privati. {keep00023} mantiene su stdout i risultati leggibili da sistemi automatici, mentre la diagnostica resta su stderr.",
+    "body14": "## Risolvi problemi di credenziali e origine API",
+    "body16": "La precedenza delle credenziali è {keep00024}, poi {keep00025}, quindi la configurazione salvata. Una variabile d’ambiente obsoleta può quindi prevalere su un nuovo accesso salvato. Controlla l’ambiente ed esegui di nuovo {keep00026} senza sostituzioni indesiderate.",
+    "body18": "L’indirizzo API predefinito è {keep00027}. {keep00028} prevale sulla configurazione salvata e sul valore predefinito. Se punta al sito promozionale o a un altro endpoint HTML, un messaggio 4xx include **the API returned a non-JSON response - check DOSYA_API_BASE** e l’origine configurata.",
+    "body20": "Usa {keep00029} per la richiesta interattiva nascosta oppure passa una chiave tramite pipe con {keep00030}. Passare il valore letterale tramite {keep00031} lo espone alla cronologia della shell e all’elenco dei processi. Le chiavi devono iniziare con {keep00032}; creale su {keep00033}.",
+    "body22": "| Messaggio / uscita | Significato | Azione corretta |\n| --- | --- | --- |\n| **Not authenticated. Run: dosya auth login** / uscita 3 | Nessuna chiave disponibile da opzione, ambiente o configurazione salvata | Autenticati o imposta {keep00034} per quel processo. |\n| **Authentication failed. Run 'dosya auth login' to re-authenticate.** / uscita 3 | Il server ha restituito 401; chiave non valida, scaduta o revocata | Sostituisci la credenziale e riprova {keep00035}. |\n| Messaggio di permesso del server / uscita 5 | Il server ha restituito 403; credenziale valida, ma ambito, protocollo, regola IP/oraria, appartenenza o ruolo hanno rifiutato l’operazione | Correggi la restrizione indicata. Autenticarsi di nuovo con gli stessi permessi causa un ciclo. |\n| **Cannot reach … Check your internet connection.** / uscita 4 | Errore DNS, di connessione o trasporto | Controlla rete e indirizzo API, poi riprova una richiesta in sola lettura. |\n| **Request timed out after …s.** / uscita 4 | La richiesta ha superato il timeout | Verifica stato del servizio e rete; aumenta {keep00036} solo se l’operazione richiede prevedibilmente più tempo. |\n| **The dosya CLI is paused for maintenance.** / uscita 75 | Un interruttore amministrativo della piattaforma ha disabilitato le richieste CLI | Nulla è stato caricato o modificato; controlla {keep00037} e riprova più tardi. |",
+    "body24": "Il percorso di configurazione salvata è mostrato da {keep00038}. Su macOS/Linux si trova normalmente in {keep00039} o {keep00040} con modalità 0600. Se la CLI avvisa che altri utenti possono leggere il file, applica il comando {keep00041} mostrato e sostituisci una chiave che potrebbe essere stata esposta.",
+    "body26": "## Correggi il contesto dello spazio di lavoro",
+    "body28": "Esegui {keep00042} e copia l’ID dello spazio di lavoro desiderato. {keep00043} salva un valore predefinito ma non contatta il server per verificare l’ID, quindi confermalo con:",
+    "body32": "Durante la diagnosi, specificare {keep00044} è più sicuro che usare un valore predefinito obsoleto. **Workspace ID required** termina con codice 2 senza effettuare richieste. Un 403 dopo aver scelto uno spazio di lavoro reale indica un problema di appartenenza, ruolo o ambito di accesso della chiave; un 404 può indicare che la risorsa o il percorso non esistono più o non sono visibili.",
+    "body34": "## Diagnostica gli errori di caricamento",
+    "body36": "Prima di riprovare, confronta il nome e la dimensione del file locale e la destinazione con le regole di caricamento dello spazio di lavoro e lo spazio disponibile. Quando l’endpoint è disponibile, la CLI controlla in anticipo le estensioni consentite o bloccate, la dimensione massima e lo spazio rimanente; la decisione finale spetta al server.",
+    "body38": "{keep00045} carica per impostazione predefinita tre file contemporaneamente, accetta {keep00046} fino a 16 e lo limita ulteriormente al limite attivo dello spazio di lavoro. Se non c’è posto, attende 0,5, 1,5, 3, 5 e 8 secondi prima di restituire il rifiuto del server. Altri dispositivi e sessioni in attesa condividono la capacità.",
+    "body40": "Per i piccoli caricamenti in streaming, la CLI riprova tre volte dopo errori di trasporto o 5xx, attendendo 1, 3 e 8 secondi e ricreando ogni volta il flusso. Per i file oltre la soglia multipart conserva un file ausiliario {keep00047}, così ripetere la stessa origine può riprendere le parti caricate. Conservalo accanto al file invariato fino al completamento; cambiare la dimensione dell’origine o l’origine API rende la sessione salvata non idonea.",
+    "body42": "Le richieste di metadati hanno un timeout predefinito di 30 secondi. Caricamenti e download usano valori predefiniti più lunghi e specifici per l’operazione, inclusi 10 minuti per caricare un intero file, salvo impostare esplicitamente un altro valore globale con {keep00048}. Un 4xx è un rifiuto dovuto alle regole o ai dati inviati e non si risolve ripetendo gli stessi byte.",
+    "body44": "Il client HTTP riprova automaticamente GET, HEAD e PUT dopo errori 5xx o di trasporto idonei, con ritardi di 1, 3 e 8 secondi. Non ripete alla cieca POST, che potrebbe creare duplicati, né DELETE, perché una seconda eliminazione può diventare permanente. Dopo un errore ambiguo di scrittura, controlla dosya prima di ripetere il comando.",
+    "body46": "## Risultato previsto",
+    "body48": "1. Verifica che {keep00049} riporti l’account desiderato.\n2. Elenca la destinazione specificando l’ID dello spazio di lavoro.\n3. Riprova con un file innocuo dal nome univoco e il minor numero praticabile di operazioni simultanee.\n4. Apri {keep00074} in dosya, controlla nome, dimensione e cartella, poi scarica e confronta il campione se l’integrità è importante.",
+    "body50": "{keep00062}{keep00063}{keep00064}{keep00065}{keep00066}Dai alle chiavi CLI nomi legati al computer o all’automazione, così puoi sostituire una credenziale che non funziona senza revocare client non correlati. {keep00067}Apri lo screenshot a dimensione intera{keep00068}.{keep00069}{keep00070}",
+    "body52": "Se lo stesso comando minimo non funziona, invia privatamente all’assistenza la versione CLI, il sistema operativo, il comando esatto senza segreti, il codice di uscita, ora e fuso orario approssimativi, l’ID dello spazio di lavoro, dimensione del file e l’output di debug o di errore ripulito. Non includere mai la chiave completa, dump dell’ambiente, file di configurazione o byte di file riservati.",
+    "body54": "## Guide correlate",
+    "body56": "- [Installare la CLI]({keep00071})\n- [Autenticare la CLI]({keep00072})\n- [Scegliere uno spazio di lavoro]({keep00073})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Fonti indica i file di codice esaminati, non l’origine di un’importazione."
+    },
+    "alt7": {
+      "term": "Select significa scegliere lo spazio di lavoro, non il tasto centrale di un telecomando."
+    },
+    "body18": {
+      "term": "Endpoint indica un punto di accesso HTML specifico."
+    },
+    "body22": {
+      "term": "Cannot reach è un messaggio CLI letterale, non l’ambito di accesso della chiave."
+    },
+    "body36": {
+      "term": "Endpoint indica il punto di accesso alle regole API."
+    },
+    "body38": {
+      "term": "Il limite attivo riguarda i caricamenti simultanei descritti nella frase."
+    },
+    "body42": {
+      "term": "Download è un sostantivo tecnico."
+    },
+    "body56": {
+      "term": "Select significa scegliere lo spazio di lavoro, non il tasto centrale di un telecomando."
+    }
+  }
+}

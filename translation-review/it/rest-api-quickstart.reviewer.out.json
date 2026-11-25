@@ -1,0 +1,73 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Guida rapida all’API REST di archiviazione cloud",
+    "summary": "Crea una chiave REST in sola lettura, elenca spazi di lavoro e file con curl e diagnostica errori di autenticazione, accesso e ripetizione senza modificare dati.",
+    "verification": "Fonti verificate il 2026-10-14. Evidenze: src/pages/developer/api.astro; apps/api/src/middleware.ts; apps/api/src/lib/api-key-auth.ts; apps/api/src/lib/api-key-auth.unit.test.ts; apps/api/src/lib/api-key-limits.ts; apps/api/src/pages/api/me/api-keys/index.ts; apps/api/src/lib/auth-guards.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/conditions.ts; apps/api/src/pages/api/workspaces/index.ts; apps/api/src/pages/api/files/index.ts; apps/api/src/lib/paging.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/pages/api/files/[id]/download-url.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts. Contratti e test del repository verificati localmente; nessuna richiesta o credenziale di produzione usata.",
+    "keyword0": "API REST cloud",
+    "keyword1": "guida rapida API",
+    "keyword2": "token bearer",
+    "keyword3": "integrazione API",
+    "keyword4": "richiesta HTTP",
+    "keyword5": "archiviazione cloud",
+    "alt9": "Procedura per collegare una piccola integrazione all’API REST: salva il segreto in una variabile d’ambiente o gestore di segreti, prova un’operazione notoriamente vietata e revoca la chiave temporanea.",
+    "body0": "Usa l’API REST di archiviazione cloud su `https://api.dosya.dev/api` per elencare gli spazi di lavoro, scegliere una destinazione e leggerne i file. Questa guida invia richieste di lettura autenticate senza modificare i file salvati. L’API usa `/api`; non aggiungere `/v1` o `/v2`.",
+    "body2": "## Crea la credenziale di prova",
+    "body4": "1. Accedi a [Profilo → Chiavi API](https://app.dosya.dev/profile/api) e scegli **Crea una chiave API**.\n2. Inserisci un nome riconoscibile in **A cosa serve?** e scegli **Solo lettura** in **Cosa può fare?**.\n3. Espandi **Restrizioni e scadenza**. In **Protocolli**, scegli **Solo quelli che scelgo** e spunta **API REST**. Scegli **Spazio di lavoro** se l’integrazione deve accedere a un solo spazio di lavoro. Lascia **Cartella** non impostato: le chiavi ordinarie ancorate a cartelle sono rifiutate su REST.\n4. Scegli **Scade tra 30 giorni**, controlla il riepilogo e scegli **Genera la chiave**. Copia il token completo `dos_` dalla finestra che conferma la creazione prima di scegliere **Fatto**; l’elenco delle chiavi non può mostrarlo di nuovo.",
+    "body6": "Un account gratuito può avere tre chiavi API; il limite dell’account sugli altri piani è 20. Le chiavi scadute esistenti contano ancora. I permessi della chiave restringono l’accesso dell’account; non concedono appartenenza a uno spazio di lavoro né permessi di ruolo mancanti.",
+    "body8": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" alt=\"Procedura per collegare una piccola integrazione all’API REST: salva il segreto in una variabile d’ambiente o gestore di segreti, prova un’operazione notoriamente vietata e revoca la chiave temporanea.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Procedura per collegare una piccola integrazione all’API REST: salva il segreto in una variabile d’ambiente o gestore di segreti, prova un’operazione notoriamente vietata e revoca la chiave temporanea. <a class=\"workflow-map-full\" href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/rest-api-quickstart-workflow-map-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body10": "## Passaggi: invia la prima richiesta",
+    "body12": "Per gli esempi servono una shell, curl e Python 3. Imposta `DOSYA_API_KEY` tramite il gestore di segreti o una richiesta interattiva; non sostituire mai la variabile con un token reale in un comando salvato. Ecco un’opzione interattiva per Bash:",
+    "body16": "Una richiesta riuscita restituisce HTTP **200** con `ok: true` e un array `workspaces`. Usa un ID dello spazio di lavoro restituito, non il nome visualizzato. Una chiave vincolata a uno spazio di lavoro vede solo quello. Un array vuoto non dimostra che l’account non abbia spazi di lavoro: controlla l’ambito della chiave e la tua appartenenza attuale.",
+    "body18": "Leggi i file dalla cartella radice di uno spazio di lavoro:",
+    "body22": "L’elenco dei file usa 100 elementi per pagina per impostazione predefinita e accetta `per_page` da 10 a 500. Specifica `folder_id` per elencare una sottocartella nota. Gli ID file restituiti sono usati dalle route di metadati e download. Il ruolo nello spazio di lavoro deve consentire la pagina File; contenuti nascosti e limitazioni alle cartelle possono restringere l’elenco.",
+    "body24": "## Controlla gli errori prima di aggiungere scritture",
+    "body26": "| Risposta | Cosa cambiare |\n| --- | --- |\n| **401**, `Invalid or expired API key` | Usa il token completo, controlla scadenza e revoca e mantieni esatta l’intestazione `Authorization: Bearer …`. |\n| **403**, `This API key is not permitted to use the api surface` | Includi API REST nella selezione dei protocolli della credenziale. |\n| **403**, `This API key is anchored at a folder and can only be used over WebDAV or the S3 gateway` | Genera una chiave REST vincolata allo spazio di lavoro senza ancoraggio a una cartella. |\n| **403**, `This API key is restricted to specific source addresses` | Invia da un indirizzo consentito; non falsificare le intestazioni di inoltro. |\n| **403**, `This API key is being used outside its allowed hours` | Controlla fuso orario, giorni e intervallo settimanale selezionati. |\n| **429** con `Retry-After` | Attendi i secondi indicati e riduci le richieste simultanee invece di riprovare continuamente. |\n| **503**, `Service temporarily unavailable` | Conserva la credenziale e riprova dopo i cinque secondi indicati. Questo errore nella ricerca di autenticazione non richiede di sostituire la chiave. |",
+    "body28": "Dopo l’autenticazione vengono controllati protocollo, indirizzo e orario, ancoraggio alla cartella, ambito e vincolo allo spazio di lavoro prima di addebitare il contatore delle richieste della chiave. Una chiave **Solo lettura** può elencare e scaricare; una scrittura viene rifiutata con un messaggio che indica ambito, metodo e percorso. Non provare questo limite su dati importanti con una chiave ad accesso completo.",
+    "body30": "Lo stato HTTP e il campo JSON `error` identificano un errore. Molte risposte JSON includono `ok`, ma l’indirizzo del servizio per gli URL di download restituisce `url`, `size`, `name` e `region` senza il campo `ok`; verifica la risposta effettiva anziché presumere una forma universale. Conserva stato, errore ed eventuale identificatore della richiesta, oscurando l’intestazione di autorizzazione.",
+    "body32": "## Risultato previsto e pulizia sicura",
+    "body34": "Confronta gli ID degli spazi di lavoro e i nomi dei file restituiti con l’app connessa. L’elenco non carica, elimina o crea link di condivisione e nessun destinatario riceve file da queste richieste. Conserva solo i metadati che sei autorizzato a mantenere.",
+    "body36": "Torna a **Profilo → Chiavi API**, espandi la chiave di prova, scegli **Revoca** e conferma di nuovo **Revoca** al termine. La revoca non può essere annullata; le integrazioni che usano quella credenziale non si autenticano più. Creare, elencare ed eliminare chiavi per ID richiede una sessione autenticata, quindi una chiave bearer non può creare o amministrare altre chiavi. In produzione usa credenziali separate per lettura, caricamento e amministrazione e verifica gli esiti incerti delle scritture prima di ripetere una richiesta.",
+    "body38": "## Guide correlate",
+    "body40": "- [Creare e gestire chiavi API](/developers/api-key)\n- [Caricare byte e riprendere trasferimenti multipart](/developers/api-upload-file)\n- [Scaricare tramite un URL firmato temporaneo](/developers/api-download-file)\n- [Registrare e verificare un ricevitore webhook](/developers/webhook-create)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "verification": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "keyword5": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "alt9": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body0": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body4": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body8": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body16": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body22": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body28": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body30": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    },
+    "body40": {
+      "term": "Archiviazione cloud indica il servizio; download è sostantivo e select significa scegliere. Gli altri avvisi riguardano termini tecnici o significati diversi nel contesto."
+    }
+  }
+}

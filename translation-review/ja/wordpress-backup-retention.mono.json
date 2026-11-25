@@ -1,0 +1,97 @@
+{
+  "title": {
+    "text": "WordPressバックアップの保持について",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "ローカルバックアップの保持数とリモートの有効期限を比較し、差分バックアップの依存関係を維持して、使用可能なWordPressのコピーを確認します。",
+    "changed": true,
+    "why": "用語集の差分バックアップに統一しました。"
+  },
+  "verification": {
+    "text": "2026-10-14にapps/wordpress/src/Wp/SettingsSchema.php、apps/wordpress/src/Wp/Admin/templates/schedule.php、apps/wordpress/src/Jobs/LocalStore.php、apps/wordpress/src/Jobs/BackupJob.php、apps/wordpress/src/Remote/RemoteStore.php、apps/api/src/lib/wp/repo.ts、apps/api/src/pages/api/wp/backups/[id]/complete.ts、apps/api/src/pages/api/wp/connect/exchange.tsを参照してローカルで実装を確認しました。このWordPressの手順の本番環境での動作は試しておらず、この改訂版は公開待ちです。",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "WordPress バックアップ 保持期間",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "WordPressバックアップの詳細",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "クラウドストレージ連携",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "ローカルの保持数、接続されたサイトのリモート保持期間、バックアップ成功後の整理、フルバックアップの連鎖を自動で開始し直す条件を示す4つのパネル。",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "WordPressバックアップの保持に関する参考画面。dosya WordPressプラグインの概要。",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "WordPressはローカルバックアップを件数で、リモートバックアップを有効期限の時刻で保持します。これらは独立したポリシーです。ローカルの整理はdosyaのコピーの期限切れを証明せず、リモートの期限切れはプラグインのローカル保持数を変更しません。",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14.webp\" alt=\"ローカルの保持数、接続されたサイトのリモート保持期間、バックアップ成功後の整理、フルバックアップの連鎖を自動で開始し直す条件を示す4つのパネル。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>ローカルの保持数、接続されたサイトのリモート保持期間、バックアップ成功後の整理、フルバックアップの連鎖を自動で開始し直す条件を示す4つのパネル。<a class=\"workflow-map-full\" href=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/wordpress-backup-retention-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## 手順",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "1. **dosya Backup → Schedule**を開き、**Keep on this server**を確認してください。ローカルで設定できる件数は1〜30で、新規インストールの標準は3です。\n2. **dosya**タブを開き、接続サイトの**Retention**を確認してください。現在のリリースでは、アカウントプランにより高い保持上限があっても、新しい接続は7日で初期化されます。\n3. **Backups**に戻り、各作成時刻を2つのポリシーと比較します。リモートの完了時に、サイトに保存された保持日数に基づいて`expires_at`が設定されます。\n4. ローカルの整理が行われる前にバックアップを成功させてください。ローカルストアは成功後に整理し、保持される差分バックアップが参照する古いバックアップは残します。\n5. 古いフルバックアップは、単純な保持数を超える日付だからといって削除しないでください。新しいバックアップが1件以上依存している場合、UIは削除を拒否し、依存する件数を示します。\n6. 後の行がフルバックアップの場合は、連鎖が自動で開始し直されたものとして扱ってください。使用可能な以前のリモートマニフェストがない、基礎となる連鎖が30日以上経過、以前の一覧を取得できない、必要なローカルボリュームがない、または参照上限を超えた場合にプラグインはフルを選択します。wp-adminにフルバックアップを強制する操作はありません。",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "ローカル設定は成功した実行の後にのみ古い完了済みバックアップを削除します。実装の確認では`expires_at`へのAPIによる設定を確認しましたが、その瞬間に物理的な削除が行われることを保証するローカルの本番クリーンアップ仕様は見つかっていません。",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\" alt=\"WordPressバックアップの保持に関する参考画面。dosya WordPressプラグインの概要。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>WordPressバックアップの保持に関する参考画面。dosya WordPressプラグインの概要。<a href=\"/screenshots/wordpress-integration-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## 期待される結果",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "ローカルの保持数に従うコピーと、リモートの有効期限が付いたコピーを区別できます。必要な差分バックアップの基礎は参照されている間ローカルに残り、リモートのレコードには物理削除の正確な時刻を保証せずに有効期限が表示されます。",
+    "changed": true,
+    "why": "用語集の差分バックアップに統一しました。"
+  },
+  "body16": {
+    "text": "## 関連ガイド",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "- [WordPressバックアップを管理する](/integrations/wordpress-backups)\n- [バックアップの状態を確認する](/integrations/wordpress-review-backup-status)\n",
+    "changed": false,
+    "why": ""
+  }
+}

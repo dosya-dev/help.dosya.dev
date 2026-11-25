@@ -2,8 +2,8 @@
 {
   "articleId": "hc-upload-files",
   "locale": "tr",
-  "revision": 1,
-  "title": "dosya.dev'e dosya ve klasör yükleme",
+  "revision": 2,
+  "title": "dosya.dev'e dosya ve klasör yükleyin",
   "summary": "Bulut çalışma alanını ve klasörü seçin. Tek tek dosyaları veya tüm klasör ağacını yükleyin. Tamamlanan her öğeyi dosya.dev'de kontrol edin.",
   "category": "uploading",
   "articleSlug": "files-and-folders",

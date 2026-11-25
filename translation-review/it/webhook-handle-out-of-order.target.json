@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Gestire eventi webhook ricevuti fuori ordine"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 185,
+    "text": "Usa i campi di occorrenza degli eventi e i numeri di versione dei file per scartare operazioni webhook obsolete; riconcilia lo stato attuale quando manca un campo di ordinamento."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 588,
+    "text": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a apps/api/src/lib/webhooks/emit.ts, apps/api/src/lib/webhooks/retry.ts, apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/share/[token].ts. Il comportamento in produzione per “Gestire eventi webhook ricevuti fuori ordine” non è stato provato; questa revisione è in attesa di pubblicazione."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "gestire eventi webhook fuori ordine"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "affidabilità del ricevitore webhook"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "guida dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API spazio di archiviazione cloud"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 210,
+    "text": "Quattro pannelli mostrano il confronto dei dati di occorrenza, il rifiuto di una versione precedente, la riconciliazione di un’eliminazione senza versione e il salvataggio dello stato più recente accettato."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 166,
+    "text": "Riferimento per la gestione di eventi webhook fuori ordine: pagina panoramica REST API di dosya con link Get API Key e View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 306,
+    "text": "L’ordine di arrivo dei webhook non garantisce l’ordine degli stati. I ritardi dei tentativi e il nuovo invio manuale possono far arrivare un payload precedente dopo un evento più recente; l’ora di creazione della riga di invio registra il tentativo, non la modifica originale."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1748,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano il confronto dei dati di occorrenza, il rifiuto di una versione precedente, la riconciliazione di un’eliminazione senza versione e il salvataggio dello stato più recente accettato.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro pannelli mostrano il confronto dei dati di occorrenza, il rifiuto di una versione precedente, la riconciliazione di un’eliminazione senza versione e il salvataggio dello stato più recente accettato. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-handle-out-of-order-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Passaggi"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1651,
+    "text": "1. Verifica la firma, elimina i duplicati tramite `id` dell’evento al livello principale e interpreta `type`, `created`, `workspace_id` e `data`. Gli ID evento sono valori opachi e non devono essere ordinati.\n2. Salva `created` al livello principale come ora di occorrenza Unix in secondi, non come sequenza di ordinamento totale. Eventi distinti possono condividere lo stesso secondo e un nuovo invio mantiene il vecchio payload pur ricevendo una nuova riga di invio.\n3. Per `file.uploaded`, associa lo stato a `data.file_id` e confronta l’intero `data.version`. Applica una versione superiore, tratta lo stesso ID evento come duplicato e ignora una versione inferiore arrivata dopo una più recente.\n4. Per `share.accessed`, usa `data.accessed_at` per l’occorrenza dell’accesso e conserva ogni ID evento distinto. Due visualizzazioni di un link sono eventi separati anche se gli orari sono vicini.\n5. Per `file.deleted`, nota che i payload attuali forniscono `file_id`, `name` e `permanent`, ma nessuna versione della risorsa. Riconcilia lo stato attuale di dosya tramite una lettura API autorizzata separata prima di attivare un’eliminazione irreversibile a valle.\n6. Prova ritardando un evento di caricamento precedente, elaborando prima una versione superiore del file e poi rilasciando la vecchia richiesta. Verifica che la versione salvata non torni indietro e che entrambi i tentativi ricevano conferme deliberate."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 242,
+    "text": "Il mittente non garantisce un ordine tra eventi o endpoint. Mantieni uno stato monotono per risorsa dove esiste un campo affidabile e riconcilia lo stato attuale dove manca."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 792,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per la gestione di eventi webhook fuori ordine: pagina panoramica REST API di dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per la gestione di eventi webhook fuori ordine: pagina panoramica REST API di dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risultato previsto"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 283,
+    "text": "Il ricevitore converge sulla versione più recente nota del file, conserva gli accessi distinti alle condivisioni e non deduce l’ordine di eliminazione da ID casuali o orari di invio. I tentativi tardivi non possono riportare indietro lo stato a valle."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 201,
+    "text": "**Due eventi hanno lo stesso valore `created`.** Usa il campo specifico della risorsa o riconcilia lo stato attuale; il timestamp dell’involucro ha precisione di un secondo."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 233,
+    "text": "**Un’eliminazione non può essere riconciliata.** Isola l’evento per la revisione di un operatore e rispondi secondo la regola di nuovi tentativi del ricevitore, senza indovinare una transizione irreversibile."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guide correlate"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 153,
+    "text": "- [Verificare le firme webhook](/developers/webhook-signatures)\n- [Controllare gli invii](/developers/webhook-deliveries)\n"
+  }
+]

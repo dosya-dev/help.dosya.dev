@@ -1,0 +1,63 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Verificare un archivio ZIP dosya scaricato",
+    "summary": "Verifica che lo ZIP dosya sia completo, confronta percorsi e numero di file con la selezione nel cloud e individua nomi in conflitto o avvisi di oggetti mancanti prima di condividerlo.",
+    "verification": "Verificati nomi degli archivi, gestione dei conflitti di percorso e avvisi di oggetti mancanti in apps/api/src/lib/archive-entries.ts, apps/api/src/lib/archive-stream.ts e apps/web/src/lib/archive-download.ts. Solo evidenza dal repository locale; nessuna richiesta in produzione.",
+    "keyword0": "verificare download ZIP",
+    "keyword1": "controllare archivio scaricato",
+    "keyword2": "file archivio mancante",
+    "keyword3": "verifica copia di sicurezza cloud",
+    "alt7": "Archivio ZIP dosya verificato: download completato nel browser, percorsi delle cartelle previsti, file di esempio leggibili e avvisi di file mancanti.",
+    "alt8": "Selezione multipla originale in dosya usata come elenco di confronto per un archivio ZIP completato.",
+    "body0": "Verifica un archivio prima di condividerlo, eliminare i file originali nel cloud o considerarlo una copia di sicurezza. Se il browser mostra **Download avviato**, la preparazione dell'archivio è iniziata, ma questo non dimostra che il download sia completo.",
+    "body2": "dosya assegna all'archivio il nome `dosya-download.zip`. Se hai richiesto più archivi, usa l'elenco dei download completati del browser e la lista della selezione originale per identificare il contenuto di ogni copia locale.",
+    "body4": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14.webp\" alt=\"Archivio ZIP dosya verificato: download completato nel browser, percorsi delle cartelle previsti, file di esempio leggibili e avvisi di file mancanti.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Completamento, struttura, numero di elementi e leggibilità dei contenuti richiedono controlli separati; eseguili tutti e quattro prima di fare affidamento sull'archivio. <a class=\"workflow-map-full\" href=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/verify-downloaded-archive-workflow-map-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body6": "## Passaggi",
+    "body8": "1. Apri l'elenco dei download del browser e trova l'archivio avviato all'ora prevista.\n2. Attendi che il browser indichi il download come completato.\n3. Controlla che il download non sia stato interrotto, annullato o bloccato. Se non è stato completato, correggi la causa segnalata e scarica di nuovo l'archivio da dosya.\n4. Sposta lo ZIP completato in una cartella che controlli prima di estrarlo. Evita di aprire una copia incompleta da una cartella temporanea di download.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/download-multi-select-2026-10-12.webp\"><img src=\"/screenshots/download-multi-select-2026-10-12.webp\" alt=\"Selezione multipla originale in dosya usata come elenco di confronto per un archivio ZIP completato.\" width=\"1160\" height=\"900\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Conserva un riferimento alla selezione originale finché l'archivio locale non supera tutti i confronti. <a href=\"/screenshots/download-multi-select-2026-10-12.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body12": "## Confronta struttura ed elementi",
+    "body14": "Apri lo ZIP con il visualizzatore di archivi del sistema operativo o con un altro strumento affidabile, senza eseguire file eseguibili. I file selezionati singolarmente dovrebbero trovarsi alla radice dello ZIP. Il percorso di una cartella scaricata dovrebbe iniziare con il suo nome e conservare i percorsi discendenti.",
+    "body16": "Confronta questi dettagli con la selezione originale:",
+    "body18": "- ogni file selezionato singolarmente appare una volta;\n- ogni cartella selezionata contiene le sottocartelle previste;\n- le dimensioni dei file rappresentativi sono plausibili e i documenti di esempio si aprono;\n- sono presenti tutte le parti ZIP indicate dalla notifica di download multiplo;\n- lo strumento per archivi non segnala una directory centrale troncata, un errore CRC o una fine inattesa del file.",
+    "body20": "Se due elementi originali corrispondono allo stesso percorso nell'archivio, vengono conservati entrambi. Il secondo viene rinominato con un suffisso come `name (2).ext`. Identifica i due file in base al contenuto o alla dimensione.",
+    "body22": "## Leggi gli avvisi nello ZIP",
+    "body24": "Un file di testo chiamato `MISSING - <original filename>.txt` non è il file originale. Indica che dosya mostrava ancora l'elemento nell'elenco, ma non ha potuto leggere l'oggetto salvato durante la creazione dell'archivio. Prova a usare **Scarica** sul file indicato. Se non funziona, conserva l'avviso e contatta l'assistenza indicando spazio di lavoro, percorso visibile, ora approssimativa del tentativo e lotto dell'archivio; non inviare mai password, chiavi API o chiavi di recupero.",
+    "body26": "Un archivio creato da un link di condivisione con rimozione dei metadati delle foto può invece contenere **`NOT INCLUDED - filename.txt`**. La nota indica che l'impostazione di privacy del mittente ha impedito l'invio del file originale. Chiedi al mittente un nuovo link senza rimozione dei metadati solo se le sue regole consentono di condividere il file originale.",
+    "body28": "Gli elementi dello spazio di lavoro bloccati o nascosti possono essere omessi senza avviso se non hai accesso a essi. Confronta la selezione visibile e sbloccata disponibile per il tuo ruolo, non l'elenco privato di un amministratore.",
+    "body30": "## Risultato previsto",
+    "body32": "Il browser indica come completato ogni ZIP previsto, ogni archivio si apre senza errori di struttura, i percorsi scaricabili previsti sono presenti e i file rappresentativi sono leggibili. Ogni suffisso dovuto a un conflitto e ogni avviso di oggetto mancante sono stati verificati e spiegati confrontandoli con l'origine nel cloud.",
+    "body34": "## Se la verifica non riesce",
+    "body36": "- Uno ZIP che non si apre o segnala una fine inattesa è incompleto; elimina quella copia locale e scaricalo di nuovo quando la rete è stabile.\n- Se manca una delle parti, seleziona solo il lotto originale corrispondente e usa di nuovo **Scarica ZIP**.\n- Se il browser ha salvato un file di zero byte o una risposta di errore HTML/JSON, torna in dosya e risolvi il problema segnalato relativo a permessi, dimensione o numero di elementi.\n- Se non funzionano né il download del singolo file né un nuovo archivio, lascia invariato l'elemento nel cloud mentre l'assistenza indaga.",
+    "body38": "Rinomina l'archivio verificato o consegnalo a un'altra persona solo dopo questi controlli. L'estrazione e la verifica non modificano i file originali nel cloud.",
+    "body40": "## Guide correlate",
+    "body42": "- [Scaricare un gruppo selezionato](/uploading/download-selection-archive)\n- [Scaricare una cartella nel cloud](/uploading/download-folder-archive)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword0": {
+      "term": "Download è sostantivo."
+    },
+    "body0": {
+      "term": "Archiviazione locale indica il supporto locale."
+    },
+    "body2": {
+      "term": "Download è sostantivo."
+    },
+    "body8": {
+      "term": "Download è sostantivo."
+    },
+    "body14": {
+      "term": "Viewer è il visualizzatore, non il ruolo lettore."
+    },
+    "body18": {
+      "term": "Download è sostantivo; end indica fine file, non terminare una conversazione."
+    },
+    "body20": {
+      "term": "Match significa identificare i file, non un risultato di ricerca."
+    },
+    "body36": {
+      "term": "End indica fine file; select non è il tasto del telecomando."
+    }
+  }
+}

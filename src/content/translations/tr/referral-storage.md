@@ -2,8 +2,8 @@
 {
   "articleId": "hc-referrals-earn",
   "locale": "tr",
-  "revision": 1,
-  "title": "Referans depolama alanı kazanın ve kontrol edin",
+  "revision": 3,
+  "title": "Arkadaşlarınızı davet ederek depolama alanı kazanın ve ödüllerinizi kontrol edin",
   "summary": "Koşulları sağlayan beş arkadaşın her birinden 5 GB kazanın. Yedi gün ve 50 MiB koşullarını öğrenip görünen uygunluk durumlarını izleyin.",
   "category": "account",
   "articleSlug": "referral-storage",
@@ -31,7 +31,7 @@
 Referans programı, en fazla beş uygun arkadaş için kişi başı 5 GB ekler. Böylece hesap toplam 25 GB kazanabilir.
 
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-light-href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/referral-storage-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/referral-storage-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/referral-storage-workflow-map-2026-10-14.webp" alt="Davet bağlantınız, Kopyala ve Kopyalandı durumları, arkadaşın koşulları ve kazanılan depolama ilerlemesiyle referans sayfası." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Koşullar tamamlanıp 5 GB eklenene kadar her gizlenmiş davetliyi izleyin. Sonra beş arkadaş sınırına ilerlemeyi doğrulayın. <a class="workflow-map-full" href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-light-href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/referral-storage-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-light-href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/referral-storage-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/referral-storage-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/referral-storage-workflow-map-2026-10-14.webp" alt="Davet bağlantınız, Kopyala ve Kopyalandı durumları, arkadaşın koşulları ve kazanılan depolama ilerlemesiyle referans sayfası." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Koşullar tamamlanıp 5 GB eklenene kadar e-posta adresi gizlenmiş her davetliyi izleyin. Sonra beş arkadaş sınırına doğru ilerlemeyi doğrulayın. <a class="workflow-map-full" href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-light-href="/screenshots/referral-storage-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/referral-storage-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Adımlar
 
@@ -41,7 +41,7 @@ Referans programı, en fazla beş uygun arkadaş için kişi başı 5 GB ekler.
 4. **5 arkadaştan [count] tanesi sayıldı** ve **Kazanılan: +[size]** ilerleme metinlerini kontrol edin.
 5. Faturalandırma açıp **Depolama alanı dökümü** içinde **Referans ödülü** bulun. Kalın yazılan toplama katkıda bulunur.
 
-Koşulları tamamlanmayan referanslar 30 gün sonra sona erer. Aynı ağdan referans engellenebilir. Bir saatte üç kayıt incelemeye alınabilir. Davetli, ödül eklendikten sonraki 30 günde engellenirse veya silme isterse eklenen ödül geçersiz kılınabilir.
+Koşulları tamamlanmayan referanslar 30 gün sonra sona erer. Aynı ağdan referans engellenebilir. Bir saatte üç kayıt incelemeye alınabilir. Davetli, ödül eklendikten sonraki 30 günde engellenirse veya hesabının silinmesini isterse eklenen ödül geçersiz kılınabilir.
 
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Eklenen Referans ödülünün ücretli abonelik oluşturmadan hesap toplamını artırdığı ücretsiz plan depolama görünümü." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Referans katkısı dökümde ayrı satırdır. Koşullar tamamlanınca temel kotaya eklenir. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>

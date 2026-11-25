@@ -1,0 +1,66 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Autentica la CLI dosya in sicurezza",
+    "summary": "Accedi in modo interattivo, tramite stdin o con DOSYA_API_KEY; verifica l’account, controlla la precedenza delle credenziali e revoca in sicurezza l’accesso salvato.",
+    "verification": "Fonti esaminate il 2026-10-14. Verificati modalità di accesso, convalida delle chiavi, precedenza delle credenziali, archiviazione della configurazione, permessi dei file, output account, uscita e revoca sul server in {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; e {keep00006}. Solo prove dal repository locale; nessuna richiesta in produzione. Correzione verificata localmente il 2026-10-22 rispetto a {keep00007}, {keep00008}, {keep00009}, {keep00010} e {keep00011}. Confermato che l’autorevoca elimina la chiave e richiede l’invalidazione differita della cache; l’autenticazione già memorizzata non si interrompe subito ovunque. Nessuna richiesta in produzione.",
+    "keyword0": "accesso CLI dosya",
+    "keyword1": "chiave DOSYA_API_KEY",
+    "keyword2": "autenticazione CLI",
+    "keyword3": "comando dosya auth login",
+    "keyword4": "revocare chiave API CLI",
+    "alt8": "Opzioni di autenticazione della CLI dosya: richiesta nascosta, input standard o segreto d’ambiente, seguiti dalla verifica dell’identità.",
+    "alt9": "Elenco delle chiavi API nel profilo dosya, con credenziali distinte e nominate, riconoscibili e revocabili per ogni installazione della CLI.",
+    "body0": "La CLI dosya si autentica con una chiave API {keep00017}. Usa la richiesta interattiva nascosta su un terminale personale, passa la chiave tramite input standard a uno script di configurazione oppure fornisci {keep00018} a un ambiente di automazione. Evita di inserire un segreto riutilizzabile subito dopo {keep00019}: la cronologia della shell e l’elenco dei processi potrebbero esporlo.",
+    "body2": "## Crea una chiave per questa installazione CLI",
+    "body4": "Apri [Profilo → Chiavi API]({keep00069}), scegli {keep00073} e assegna un nome per questo computer o processo automatizzato. Scegli il permesso minimo necessario ai comandi previsti:",
+    "body6": "- **Sola lettura** permette di elencare e scaricare, ma non di caricare, spostare o eliminare.\n- {keep00074} permette di aggiungere file, ma non di elencare o scaricare i file salvati.\n- {keep00075} supporta lettura e modifica dei contenuti, nei limiti dei permessi del ruolo nello spazio di lavoro.",
+    "body8": "In {keep00076}, includi {keep00077} perché la CLI usa gli endpoint REST. Se adatti al processo, aggiungi un vincolo allo spazio di lavoro, intervalli IP, orari attivi, limiti di utilizzo o una scadenza. Salva il token completo mostrato una sola volta: in seguito la tabella delle chiavi mostra solo un prefisso.",
+    "body10": "{keep00048}{keep00049}{keep00050}{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}Scegli l’origine delle credenziali per l’ambiente, verificala con {keep00020} e usa la voce della chiave API per revocarla quando serve. {keep00056}Apri lo screenshot a dimensione intera{keep00057}.{keep00058}{keep00059}",
+    "body12": "## Procedura",
+    "body14": "Esegui il comando interattivo e incolla la chiave quando compare la richiesta nascosta:",
+    "body18": "Se l’accesso riesce viene mostrato {keep00021}. Poi {keep00022} mostra nome account, email, ID utente e numero di spazi di lavoro; {keep00023} restituisce l’oggetto account per uno script.",
+    "body20": "La CLI salva il token e l’indirizzo base API in {keep00024}, oppure in {keep00025} se {keep00026} è impostato. Su sistemi Unix la directory è creata con modalità {keep00027} e il file con {keep00028}. La chiave è in chiaro nel file protetto. Se i permessi ripristinati consentono la lettura al gruppo o ad altri utenti, la CLI avvisa e propone il comando correttivo {keep00029}.",
+    "body22": "## Autentica uno script senza esporre gli argomenti di argv",
+    "body24": "Passa la chiave tramite stdin:",
+    "body28": "Una pipe vuota produce {keep00030} Un’esecuzione non interattiva senza {keep00031} o {keep00032} produce {keep00033} Un valore che non inizia con {keep00034} viene rifiutato prima della richiesta di rete.",
+    "body30": "Per CI o un contenitore di breve durata, inserisci la chiave come segreto d’ambiente senza scriverla su disco:",
+    "body34": "La precedenza delle credenziali è {keep00035}, poi {keep00036}, quindi la configurazione salvata. Per l’indirizzo API la precedenza è {keep00037}, poi il file di configurazione e infine {keep00038}. Controlla quale origine prevale prima di cercare la causa di un account o ambiente inatteso.",
+    "body36": "{keep00060}{keep00061}{keep00062}{keep00063}{keep00064}Dai a ogni credenziale CLI un nome legato al computer o al processo, per revocare la chiave corretta senza modificare integrazioni non correlate. {keep00065}Apri lo screenshot a dimensione intera{keep00066}.{keep00067}{keep00068}",
+    "body38": "## Risolvi i problemi comuni di autenticazione",
+    "body40": "| Output CLI | Cosa fare |\n| --- | --- |\n| {keep00039} | Copia il token completo mostrato una sola volta oppure creane uno sostitutivo se il valore originale non è più disponibile. |\n| {keep00040} | Fornisci {keep00041} o completa un accesso salvato. |\n| {keep00042} | Il server ha restituito 401; controlla scadenza o revoca e sostituisci la credenziale. |\n| {keep00043} | La chiave è ancora valida, ma ambito, protocollo, condizioni di origine, vincolo allo spazio di lavoro o ruolo corrente hanno negato l’operazione. |\n| Una chiave funziona in locale ma non in CI | Confronta la chiave inserita, {keep00044}, l’elenco di IP consentiti, il fuso orario degli orari attivi e l’appartenenza allo spazio di lavoro selezionato. |",
+    "body42": "Il codice di uscita **3** indica un errore di autenticazione, **5** una credenziale valida a cui è stato negato l’accesso, **4** un errore di rete e **2** un uso non valido della CLI. L’automazione non deve rispondere al codice 5 ripetendo l’accesso.",
+    "body44": "## Esci o revoca la chiave",
+    "body46": "{keep00045} rimuove solo il file di configurazione locale. La chiave API continua a funzionare altrove finché non scade o viene revocata:",
+    "body50": "Per eliminare la chiave salvata sul server e poi cancellare il file locale, esegui:",
+    "body54": "La revoca sul server è irreversibile. Elimina la chiave e richiede l’invalidazione della cache. L’autenticazione memorizzata può restare valida finché le cache non vengono svuotate o scadono; ferma i vecchi client e verifica che l’accesso venga rifiutato prima di considerarlo chiuso. Se la revoca non riesce, la CLI conserva la credenziale locale per riprovare. Un 401 indica che la chiave salvata non è già più valida, quindi la CLI la cancella in sicurezza. Il logout non gestisce {keep00046} presente solo nell’ambiente; revoca quella credenziale da {keep00078}.",
+    "body56": "## Risultato previsto",
+    "body58": "{keep00047} identifica l’account desiderato senza stampare la chiave. Conosci l’origine della credenziale e l’indirizzo del servizio; se usi un file salvato, questo è leggibile solo dal proprietario. Puoi revocare la chiave separatamente quando dismetti questa installazione della CLI.",
+    "body60": "## Guide correlate",
+    "body62": "- [Installare la CLI dosya]({keep00070})\n- [Scegliere lo spazio di lavoro predefinito della CLI]({keep00071})\n- [Scegliere i permessi della chiave API]({keep00072})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Archiviazione della configurazione e fonti indicano rispettivamente il salvataggio dei dati e i file di codice verificati."
+    },
+    "body4": {
+      "term": "Select indica scegliere un comando web, non il tasto centrale di un telecomando."
+    },
+    "body8": {
+      "term": "Pin indica un vincolo allo spazio di lavoro, non il PIN di blocco app."
+    },
+    "body34": {
+      "term": "Indirizzo API descrive l’endpoint tecnico e la sua precedenza."
+    },
+    "body40": {
+      "term": "Pin indica un vincolo allo spazio di lavoro, non il PIN di blocco app."
+    },
+    "body62": {
+      "term": "Select significa scegliere lo spazio di lavoro, non il tasto centrale di un telecomando."
+    },
+    "body20": {
+      "term": "In chiaro indica una credenziale non cifrata, distinto da un documento di testo semplice."
+    }
+  }
+}

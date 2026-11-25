@@ -2,19 +2,20 @@
 {
   "articleId": "hc-preview-files",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Previsualiza archivos sin descargarlos",
   "summary": "Abre imágenes, PDF, multimedia, documentos, texto, libros y archivos comprimidos compatibles en el navegador. Usa la alternativa si el formato no tiene vista previa.",
   "category": "files",
   "articleSlug": "preview-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Verificados el visor inglés actual de Archivos y el código web/API el 2026-10-14. Las capturas usan un espacio de trabajo local aislado de propietario con datos controlados de la API actual y archivos ficticios. Se confirmaron visor de imágenes, panel de detalles y versiones, navegación anterior/siguiente, mensaje de formato no compatible, Abrir como texto y Descargar, fallo de códec de vídeo, límite de texto, límite de conversión Office, lector PDF y visor de archivos comprimidos. No se probaron los servicios de conversión de producción, todos los códecs ni todos los casos de archivos comprimidos. Se añadió un mapa de interfaz específico con los controles verificados.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Traducción española cotejada el 08/11/2026 con la revisión 3 en inglés, el glosario es-ES y las etiquetas traducidas del producto. La versión inglesa detalla las fuentes y los límites de la comprobación. No se probó este procedimiento en un dispositivo físico ni en una cuenta real.",
   "related": [
     "hc-search-files",
     "hc-download-files",
     "hc-version-history",
-    "hc-contact-support"
+    "hc-contact-support",
+    "hc-preview-calendar"
   ],
   "keywords": [
     "previsualizar archivo",
@@ -27,8 +28,8 @@
     "archivo no compatible",
     "abrir como texto"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "a21f991a75807b9d3225f3667593f48a52164195530ee781f4c4cdc7768f3032"
+  "sourceRevision": 3,
+  "sourceHash": "3f1f630dc90d9cbd35cb2ce9c06796c078d3e979248a65f4082fa91897ffebe4"
 }
 ---
 Abre **Archivos** en el espacio de trabajo previsto y pulsa el nombre o elige **Ver** en su menú. dosya lo abre en una capa superpuesta si hay visor web. El archivo permanece en el espacio; la vista previa no crea una descarga ni modifica el archivo guardado.
@@ -65,6 +66,7 @@ Abre **Archivos** en el espacio de trabajo previsto y pulsa el nombre o elige **
 | Imágenes | PNG, JPEG, GIF, WebP, AVIF, BMP, SVG, ICO y HEIC/HEIF tienen vista previa; HEIC/HEIF puede decodificarse en el navegador como alternativa. |
 | PDF | Lector PDF de dosya con páginas, miniaturas y búsqueda. |
 | Vídeo y audio | Reproductor integrado si el navegador admite el códec. Una extensión conocida no garantiza decodificar su contenido en todos los navegadores. |
+| Calendarios | Los archivos ICS muestran una agenda, un calendario mensual o una ficha de un solo evento. Consulta la [vista previa de calendarios](/files/preview-calendar) para ver fechas, detalles y límites. |
 | Office | DOCX, XLSX, PPTX y otros formatos Office/OpenDocument listados pueden preparar un PDF integrado y ofrecer **Abrir en el editor**. |
 | Texto y código | Texto compatible, con resaltado de sintaxis en archivos pequeños. Markdown, CSV y TSV tienen vistas estructuradas. |
 | Libros y contactos | EPUB, MOBI, AZW3, FB2, CBZ y vCard tienen lectores propios. |

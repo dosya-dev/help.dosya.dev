@@ -1,0 +1,69 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "フォルダーをお気に入りに追加",
+    "summary": "現在のウェブ版とモバイル版ではファイルをお気に入りに追加できますが、フォルダー用の操作はありません。dosyaのREST APIでフォルダーのショートカットを追加します。",
+    "verification": "2026-10-14にローカルのコードを確認しました: ⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧。本番APIへの変更リクエストは送信していません。",
+    "keyword0": "お気に入りフォルダー",
+    "keyword1": "お気に入りとグループ",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ",
+    "keyword4": "ファイル管理",
+    "alt8": "ワークスペースとフォルダーの識別子から個人用ポインターを作成し、モバイルの一覧またはAPIレスポンスで確認するRESTの手順図。",
+    "alt9": "フォルダーのお気に入り操作が画面にない場合に使える、グループへの追加操作を示す画面。",
+    "body0": "現在のデータモデルは個人用のフォルダーのお気に入りに対応していますが、確認したウェブ版とモバイル版のファイルメニューには、フォルダー用の⟦KEEPTOKENAN⟧操作がありません。画面だけで操作するには個人用グループを使ってください。上級ユーザーはREST APIでフォルダーのポインターを作成できます。",
+    "body2": "フォルダーのお気に入りは既存のフォルダーを参照します。内容のコピー、親フォルダーの変更、追加のストレージ消費、他の人へのアクセス権の付与は行いません。",
+    "body4": "⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧フルスコープでワークスペースに固定されたAPI認証情報を使ってフォルダーのポインターを1件作成し、フォルダーの階層を変更せずに読み戻します。⟦KEEPTOKENY⟧スクリーンショットを原寸で開く⟦KEEPTOKENZ⟧。⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body6": "## 始める前に",
+    "body8": "- クライアントだけで使うショートカットが必要な場合は⟦KEEPTOKENAO⟧を使ってください。ブラウザとモバイルのファイルメニューではフォルダーをグループに追加できます。\n- POSTルートにはワークスペースIDと有効なフォルダーIDを取得してください。⟦KEEPTOKENJ⟧スコープとAPIアクセスがあり、同じワークスペースに固定されたBearer APIキーを使います。制限された⟦KEEPTOKENK⟧、⟦KEEPTOKENL⟧、⟦KEEPTOKENM⟧、⟦KEEPTOKENN⟧スコープではこのPOSTを実行できません。\n- キーのオーナーはフォルダーに制限されていないワークスペースメンバーである必要があります。POSTはメンバーシップ、対象の可視性、対象を囲む完全ロックの連鎖を確認しますが、ロールのファイルページ権限は必要ありません。\n- 結果の読み取りはより厳格です。GET ⟦KEEPTOKENO⟧は制限されたメンバーを拒否し、ファイルページへのアクセス権を確認してから、表示可能でロックされていない行を返します。\n- 認証情報をターミナルの履歴、スクリーンショット、サポートへのメッセージに残さないでください。",
+    "body10": "## 手順",
+    "body12": "1. シークレットを保護された環境変数に入れ、実際の識別子を使って次のリクエストを送信してください。",
+    "body16": "2. 初回の追加に成功すると、HTTP 201と、ok: trueおよび新しいお気に入り行のIDを含むオブジェクトが返されます。\n3. GET /api/favourites?workspace_id=ws_...で確認してください。ロールにファイルページへのアクセス権があれば、folders配列に一致するオブジェクトが実際のfolder_id、folder_name、親ID、作成日時とともに表示されます。\n4. モバイルでは、⟦KEEPTOKENAP⟧にこのAPIが返すフォルダー行を表示できます。ブラウザのサイドバーは現在レスポンスのfiles配列だけを読むため、フォルダー項目は表示されません。\n5. モバイルまたは通常のファイルのパスからフォルダーを開き、元のパンくずリストと内容を確認してください。",
+    "body18": "同じアカウントとフォルダーに2回目のPOSTを送ると、HTTP 409と「Already in favourites.」が返されます。存在しない対象や非表示の対象には「Folder not found.」が返されます。上位の完全ロックがある場合は「folder_locked」、別のワークスペースに固定された認証情報には「This API key is pinned to a different workspace.」が返されます。",
+    "body20": "⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧普段の移動には、個人用グループを使うと現在の画面上でフォルダーのショートカットを利用できます。⟦KEEPTOKENAH⟧スクリーンショットを原寸で開く⟦KEEPTOKENAI⟧。⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧",
+    "body22": "## 結果の確認",
+    "body24": "サーバーにフォルダーの個人用お気に入り行が1件保存され、元のフォルダーは内容と権限を変えずに元の場所に残ります。GETのメンバーシップとファイルページへのアクセス確認を通過した呼び出し元はその行を読み取れます。モバイルでは返された行を表示できますが、現在のブラウザのサイドバーには表示されません。",
+    "body26": "削除は元に戻すことができ、ポインターだけに影響します。同じworkspace_idとfolder_idでDELETE /api/favouritesを呼び出してください。復元が必要な場合は再度POSTしてください。",
+    "body28": "## トラブルシューティング",
+    "body30": "**ファイル画面にフォルダー用の星がありません。** 現在のクライアントでは正常な動作です。⟦KEEPTOKENAQ⟧を選ぶか、上記のRESTリクエストを使ってください。",
+    "body32": "**フォルダーに到達する前にPOSTが拒否されます。** Bearerキーに⟦KEEPTOKENP⟧スコープとAPIへのアクセス権があるか確認してください。GET以外のREST操作は、ルートに明示的なより狭い指定がなければフルスコープが既定です。お気に入りのPOSTにはその指定がありません。",
+    "body34": "**GETで「Not a member」またはファイルへのアクセス拒否が返されます。** ワークスペースID、キーの固定先、有効なメンバーシップ、フォルダー制限がないこと、ロールのファイルページ権限を確認してください。このGETのルールによって、成功済みのPOSTポインターが遡って無効になることはありません。",
+    "body36": "**重複が報告されます。** 再試行せず、既存のお気に入り行を読み取ってください。サーバーはユーザーとフォルダーの組み合わせごとにポインターを1件に制限します。",
+    "body38": "## 関連ガイド",
+    "body40": "- [ファイルを整理する](⟦KEEPTOKENAL⟧)\n- [ファイルを検索する](⟦KEEPTOKENAM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "punct": "ASCII punctuation is part of the date and technical provenance; surrounding Japanese uses Japanese punctuation.",
+      "term": "source: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body0": {
+      "term": "workflow: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body4": {
+      "term": "open, size: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body8": {
+      "term": "pin: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body16": {
+      "term": "workspace, open, original: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body18": {
+      "term": "locked, favourites, api key: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body20": {
+      "term": "open, size: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body24": {
+      "term": "location, source: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body26": {
+      "term": "workspace, folder, favourites: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    },
+    "body34": {
+      "term": "grant, pin: checker matches terms across unrelated contexts; wording here follows the file-navigation or API context and preserves literal identifiers and catalog labels."
+    }
+  }
+}

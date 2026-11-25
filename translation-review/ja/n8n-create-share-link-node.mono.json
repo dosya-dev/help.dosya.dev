@@ -1,0 +1,87 @@
+{
+  "title": {
+    "text": "n8nでdosyaの共有リンクを作成",
+    "changed": false
+  },
+  "summary": {
+    "text": "ファイルまたはフォルダーに対するdosyaのShare Link Create操作を設定し、有効期限とアクセスのオプションを指定して、返された公開リンクのフィールドを確認します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14にapps/n8n/nodes/Dosya/Dosya.node.ts、apps/n8n/nodes/Dosya/actions.ts、apps/n8n/nodes/Dosya/transport.ts、apps/n8n/test/actions.test.mts、apps/api/src/lib/share/create.tsのコードをローカルで確認しました。本番環境でリンクを作成したりn8nを実行したりしていません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "n8n 共有リンク作成ノード",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "n8n ワークフロー操作の詳細",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "クラウドストレージ連携",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Share Link Createの追加、固定された項目IDの割り当て、有効期限とView Onlyの設定、返されたURLをサインアウトした状態でテストという4段階の手順。",
+    "changed": true,
+    "why": "文のつながりを自然で分かりやすい表現に整えました。"
+  },
+  "alt8": {
+    "text": "「n8nでdosyaの共有リンクを作成」の参照画面であるdosyaのn8n連携概要ページ。",
+    "changed": false
+  },
+  "body0": {
+    "text": "**dosya.dev**コミュニティノードで**Resource: Share Link**と**Operation: Create**を使用してください。実行が成功するたびに新しい公開リンクが作成されるため、管理できる項目1件でテストし、再試行を有効にする前に返されたレコードを確認してください。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14.webp\" alt=\"Share Link Createの追加、固定された項目IDの割り当て、有効期限とView Onlyの設定、返されたURLをサインアウトした状態でテストという4段階の手順。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Share Link Createの追加、固定された項目IDの割り当て、有効期限とView Onlyの設定、返されたURLをサインアウトした状態でテストという4段階の手順。<a class=\"workflow-map-full\" href=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/n8n-create-share-link-node-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": true,
+    "why": "文のつながりを自然で分かりやすい表現に整えました。"
+  },
+  "body4": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. **リンクを共有 → 作成**用の**dosya.dev**ノードを追加し、テスト済みの**dosya.dev API**認証情報を選択してください。\n2. **共有**で**ファイル**または**フォルダー**を選択してください。前のノードから`file_…`または`fld_…`のIDを割り当ててください。IDを直接入力する場合、**ワークスペース**は省略でき、一覧の選択肢の範囲を絞る目的にのみ使われます。\n3. **Options**を開いてください。必要に応じて**Access Code**を8文字以上に設定してください。この受信者用コードはdosyaのアカウントパスワードではありません。\n4. **Expires In Days**を設定してください。`0`では値が省略され、ワークスペースの標準値が使われます。無料プランのリンクの上限は7日です。ダウンロードせずにプレビューできるよう要求するには**閲覧のみ**を有効にしてください。\n5. ノードを1回実行し、`id`、`url`、`target_type`、`target_id`、`expires_at`、`view_only`、`access_code_required`、`access_mode`、`created_at`を確認してください。\n6. サインアウトしたブラウザで`url`を開き、コードを設定した場合は入力して、URLを別のノードに渡す前に目的のファイルまたはフォルダーを確認してください。",
+    "changed": false
+  },
+  "body8": {
+    "text": "ワークスペースのロールで共有リンクの作成が許可されており、キーにフルアクセス権限が必要です。フォルダーに固定されたキーはRESTでは拒否され、WebDAVまたはS3でのみ使用できます。無料アカウントで有効にできる共有リンクは5件までです。APIが`share_free_link_limit`を返した場合は、新しいリンクを作成する前に既存のリンクを取り消すか、期限切れになるまで待ってください。",
+    "changed": true,
+    "why": "文のつながりを自然で分かりやすい表現に整えました。"
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/n8n-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/n8n-integration-overview-2026-10-13.webp\" alt=\"「n8nでdosyaの共有リンクを作成」の参照画面であるdosyaのn8n連携概要ページ。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>「n8nでdosyaの共有リンクを作成」の参照画面であるdosyaのn8n連携概要ページ。<a href=\"/screenshots/n8n-integration-overview-2026-10-13.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## 実行結果",
+    "changed": false
+  },
+  "body14": {
+    "text": "目的の対象について、サーバーが作成したリンクのレコードが1件返されます。有効期限とアクセスに関するフィールドも含まれます。公開リンクのテストではそのファイルまたはフォルダーにのみアクセスでき、通常のワークフロー出力にAPIキーやアクセスコードは公開されません。",
+    "changed": true,
+    "why": "文のつながりを自然で分かりやすい表現に整えました。"
+  },
+  "body16": {
+    "text": "アクセスコードが8文字未満の場合は、リクエスト前の検証で**The access code is shorter than 8 characters**と表示されます。**フォルダー未選択**は、Folderの対象がルートまたは空として解決されたことを意味します。**Could not reach dosya.dev**の後は、リンク作成後に結果が不明な応答が届いた可能性があるため、まず既存のリンクを確認してください。",
+    "changed": true,
+    "why": "文のつながりを自然で分かりやすい表現に整えました。"
+  },
+  "body18": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body20": {
+    "text": "- [dosyaをn8nに接続する](/integrations/n8n-connect)\n- [n8nワークフローを作成する](/integrations/n8n-workflow)\n",
+    "changed": false
+  }
+}

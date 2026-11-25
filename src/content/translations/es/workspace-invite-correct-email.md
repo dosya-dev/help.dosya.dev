@@ -2,9 +2,9 @@
 {
   "articleId": "hc-workspace-invite-correct-email",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Corrige una invitación al espacio de trabajo enviada al correo equivocado",
-  "summary": "Revoca la invitación pendiente incorrecta, comprueba que su enlace ya no sirve y crea otra con la dirección, el rol y el acceso a carpetas previstos.",
+  "summary": "Revoca la invitación pendiente incorrecta, comprueba que su enlace ya no sirve y crea otra con la dirección y el rol previstos. El acceso a las carpetas se configura por separado después de que la persona se una al espacio de trabajo.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-correct-email",
   "status": "published",
@@ -50,7 +50,7 @@ No se puede editar la dirección destinataria de una invitación pendiente de do
 
 1. Selecciona **Invitar al espacio de trabajo**.
 2. Introduce la dirección verificada exactamente.
-3. Elige el rol y cualquier límite de carpetas previsto.
+3. Elige el rol previsto. El acceso a las carpetas se configura por separado después de que la persona se una al espacio de trabajo.
 4. Envía la invitación y comprueba que aparece una sola fila nueva para la dirección correcta.
 5. Pide al destinatario que confirme el nombre del espacio de trabajo y el rol antes de aceptar.
 
@@ -58,7 +58,7 @@ No se puede editar la dirección destinataria de una invitación pendiente de do
 
 ## Resultado esperado
 
-La invitación incorrecta está revocada y su URL antigua ya no permite aceptarla. **Invitaciones pendientes** contiene una nueva invitación para la dirección prevista con el rol y el límite de acceso correctos.
+La invitación incorrecta está revocada y su URL antigua ya no permite aceptarla. **Invitaciones pendientes** contiene una nueva invitación para la dirección prevista con el rol correcto. El acceso a las carpetas se configura por separado después de que la persona se una al espacio de trabajo.
 
 ## Límites y detalles importantes
 

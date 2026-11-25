@@ -1,0 +1,128 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Importare file e cartelle da Google Drive",
+    "summary": "Importa copie da Google Drive nello spazio di lavoro scelto, conosci conversioni e limiti di trasferimento e recupera operazioni incomplete senza reinviare i file riusciti.",
+    "verification": "Verificati in produzione il 2026-10-11 con un account Google già collegato: scelta account, navigazione della radice, etichette degli elementi non supportati, invio di un file, trasferimento ODT da 1,3 MB nella radice dello spazio scelto e riga completata in Files con origine Import. Verificati nel codice consenso alla connessione, formati di esportazione Google, annullamento, disconnessione, collegamenti e limiti; schermata OAuth del fornitore ed esportazione di documenti Google non ripetute. Gli screenshot di produzione sostituiscono identificativi e nomi sorgente per privacy. Aspetto e testo ripetuto verificati rispetto alle istruzioni e al soggetto dello screenshot; migrazione: {keep00000}. Nessuna modifica al comportamento o alle immagini. Revisione supplementare del codice il 2026-10-14: {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}. Mantenuti quattro screenshot di produzione e la portata limitata della verifica originale; nuovi dettagli verificati nel codice, senza nuove modifiche in produzione. Riferimenti ufficiali: https://developers.google.com/workspace/drive/api/reference/rest/v3/files/export; https://support.google.com/drive/answer/9700156?hl=en; https://developers.google.com/identity/protocols/oauth2/scopes#drive. Controllo mirato del codice il 2026-10-23: {keep00020} verifica il nome finale rispetto alle regole sulle estensioni, le dimensioni dichiarate o del fornitore per i limiti per file, i byte effettivi per il nuovo controllo della dimensione dello stream e i byte misurati per la quota di spazio. Corretta solo questa distinzione; nessuna richiesta in produzione.",
+    "keyword0": "importare Google Drive",
+    "keyword1": "importazione cloud",
+    "keyword2": "migrazione cloud",
+    "keyword3": "esportazione Google Docs",
+    "keyword4": "esportazione Google Sheets",
+    "keyword5": "documenti PDF",
+    "keyword6": "cartella di lavoro XLSX",
+    "keyword7": "unità condivisa",
+    "keyword8": "collegamento Drive",
+    "keyword9": "spazio di lavoro",
+    "alt13": "Pagina di configurazione Google Drive nell’app web dosya con Connect Google Drive, Connected accounts e Import from Google Drive.",
+    "alt14": "Selettore di importazione Google Drive con un elemento scelto e destinazione nella radice dello spazio di lavoro nel piè di pagina.",
+    "alt15": "Pagina Files di dosya con importazione di prova Google Drive completata, dimensione e origine Import.",
+    "alt16": "Finestra Import from Google Drive con No account connected yet e pulsante Connect an account.",
+    "body0": "Nell’app web apri **Integrazioni → Google Drive**, scegli {keep00117}, poi usa {keep00118} per scegliere file o cartelle. Le importazioni da questa pagina arrivano al livello principale dello spazio di lavoro selezionato. Controlla le copie completate in {keep00119} prima di considerare conclusa la migrazione.",
+    "body2": "## Prima di iniziare",
+    "body4": "- Accedi all’[app dosya]({keep00109}) e scegli lo spazio di lavoro che riceverà l’importazione.\n- Tieni a disposizione l’account Google contenente gli elementi da copiare. Collegare Drive è un passaggio distinto dall’accesso a dosya con Google.\n- Il tuo ruolo deve consentire il caricamento. Anche spazio disponibile e regole su tipo e dimensione dei file si applicano alle importazioni.\n- Inizia con una piccola cartella o pochi file sacrificabili con nomi non ancora presenti nella destinazione.\n- Questo flusso aggiunge normali file dello spazio di lavoro. Non li inserisce nel Vault e non richiede di creare una chiave API dosya.",
+    "body6": "## Passaggi: collega Google Drive",
+    "body8": "1. **Apri la configurazione.** Scegli {keep00120} nella barra laterale, poi **Google Drive**, oppure apri la [configurazione Google Drive]({keep00110}).\n2. **Controlla lo spazio di lavoro.** Verifica quello selezionato prima di importare. La pagina non offre un selettore della cartella di destinazione.\n3. **Scegli Collega Google Drive.** Il permesso Drive richiesto è di sola lettura, con identità email/profilo e accesso offline affinché le importazioni in background usino un token aggiornato. Prosegui nelle schermate Google con l’account previsto. Esamina la richiesta del fornitore e completa il collegamento se corrisponde alla tua intenzione.\n4. **Controlla Account collegati al ritorno.** Dovrebbero apparire email e data di collegamento dell’account. Il collegamento riuscito ti riporta qui, ma non avvia da solo un’importazione.\n5. **Collega un altro account se necessario.** Ripeti {keep00121}. Ogni account compare separatamente. Le connessioni appartengono al tuo utente dosya: cambiare spazio non ne crea un’altra; scegli la destinazione per ogni importazione.",
+    "body10": "{keep00021}\n  {keep00022}\n    {keep00023}\n  {keep00024}\n  {keep00025}Usa {keep00026}Connect Google Drive{keep00027} per collegare un account, poi {keep00028}Import from Google Drive{keep00029} per scegliere cosa copiare. La schermata mostra la configurazione dosya. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}\n{keep00033}",
+    "body12": "## Passaggi: scegli e importa",
+    "body14": "1. **Apri il selettore.** Scegli {keep00122} oppure {keep00123} accanto a un account collegato per partire da quello.\n2. **Scegli l’account sorgente quando richiesto.** Se sono collegati più account Google, il selettore ne mostra le email. Cambiare account cancella la selezione corrente.\n3. **Naviga da Home.** Scegli il nome di una cartella per aprirla. Usa i pulsanti del percorso per tornare a una cartella superiore e {keep00124} quando è disponibile un’altra pagina. Ogni richiesta elenca fino a 100 voci; una pagina vuota o breve non rappresenta tutta la directory se ne è offerta un’altra.\n4. **Scegli gli elementi con le caselle.** Una cartella seleziona tutto il sottoalbero, inclusa sé stessa. Le selezioni restano mentre navighi altrove. Gli elementi {keep00125} hanno caselle disattivate.\n5. **Controlla le conversioni dei documenti Google.** Quelli supportati mostrano l’estensione **will import as**. Consulta la tabella dei formati prima di sceglierli.\n6. **Controlla il piè di pagina.** Mostra il numero scelto e **importing into workspace root**: è il livello principale dello spazio selezionato, non l’ultima cartella dosya aperta.\n7. **Scegli Importa.** Il selettore si chiude dopo l’avvio e {keep00126} identifica l’account sorgente. Uscire con {keep00127} prima di questo passaggio abbandona la selezione senza avviare un’operazione.",
+    "body16": "{keep00034}\n  {keep00035}\n    {keep00036}\n  {keep00037}\n  {keep00038}Scegli file o cartelle con le caselle e controlla la destinazione nel piè di pagina prima di scegliere {keep00039}Import{keep00040}. Questa schermata di produzione sostituisce identificativo account e nomi sorgente per privacy. {keep00041}Apri lo screenshot a dimensione intera{keep00042}.{keep00043}\n{keep00044}",
+    "body18": "## Passaggi: verifica il risultato",
+    "body20": "1. **Controlla l’avanzamento.** La pagina mostra le importazioni attive del fornitore; {keep00128} mostra quelle cloud attive di tutti i fornitori. I conteggi possono crescere durante la preparazione dell’albero. L’avanzamento può mostrare numero di file, byte e, con abbastanza campioni, velocità e tempo restante stimato.\n2. **Torna quando serve.** Un’importazione cloud avviata procede in background e può continuare dopo la chiusura della scheda. Riapri la configurazione del fornitore o File per controllarne lo stato.\n3. **Controlla il messaggio finale.** {keep00129} può includere conteggi di errori o elementi saltati. Se presenti, non dimostra che tutti gli elementi scelti siano riusciti.\n4. **Apri File nello spazio di destinazione.** Controlla livello principale, struttura, nomi e formati convertiti. Apri alcune copie e verifica che corrispondano al risultato desiderato.",
+    "body22": "{keep00045}\n  {keep00046}\n    {keep00047}\n  {keep00048}\n  {keep00049}La copia di prova completata appare in {keep00050}Files{keep00051} nella radice. Il nome sorgente è stato sostituito in questa schermata di produzione; dimensione e origine {keep00052}Import{keep00053} sono invariate. {keep00054}Apri lo screenshot a dimensione intera{keep00055}.{keep00056}\n{keep00057}",
+    "body24": "## Risultato previsto",
+    "body26": "I file scelti appaiono al livello principale dello spazio di lavoro. Le cartelle scelte appaiono lì con la loro struttura interna. Gli originali restano in Google Drive. Le copie importate non seguono automaticamente le modifiche successive in Drive.",
+    "body28": "L’importazione crea nuovi file; non ricrea le impostazioni di condivisione Google, la cronologia delle revisioni o il flusso collaborativo. Conserva gli originali finché non hai verificato il risultato.",
+    "body30": "## Documenti Google, collegamenti e limiti",
+    "body32": "L’importatore sceglie automaticamente questi formati di esportazione:",
+    "body34": "{keep00058}\n{keep00059}\n{keep00060}{keep00061}{keep00062}Elemento Google{keep00063}{keep00064}Formato importato{keep00065}{keep00066}{keep00067}\n{keep00068}\n{keep00069}{keep00070}Google Docs{keep00071}{keep00072}PDF (.pdf){keep00073}{keep00074}\n{keep00075}{keep00076}Google Sheets{keep00077}{keep00078}Cartella di lavoro Excel (.xlsx){keep00079}{keep00080}\n{keep00081}{keep00082}Google Slides{keep00083}{keep00084}PDF (.pdf){keep00085}{keep00086}\n{keep00087}{keep00088}Google Drawings{keep00089}{keep00090}PDF (.pdf){keep00091}{keep00092}\n{keep00093}\n{keep00094}\n{keep00095}",
+    "body36": "La finestra non offre un selettore del formato. Altri tipi nativi Google, inclusi Google Forms, non sono supportati. I normali file caricati conservano il formato esistente.",
+    "body38": "La connessione Drive richiede accesso in sola lettura, quindi l’importazione non può eliminare o modificare gli originali Google. Google limita il risultato dell’endpoint di esportazione documenti a **10 MB**. È un limite per i documenti Google, non generale per i normali file Drive. Se un’esportazione fallisce, prova a scaricare un formato adatto tramite Google e poi [caricalo su dosya]({keep00111}). Consulta la [documentazione Google dell’endpoint]({keep00112}).",
+    "body40": "Il selettore parte dalla radice Drive. Non offre un selettore separato per {keep00130} o **Shared drives**. L’importatore supporta la destinazione raggiungibile di un collegamento, anche una cartella, ma l’originale deve restare disponibile all’account Google collegato. Un collegamento in My Drive può rendere raggiungibile un elemento condiviso senza cambiarne i permessi Google. Segui la [guida Google ai collegamenti]({keep00113}) e verifica che compaia nel selettore prima di farvi affidamento. Un collegamento non valido può essere indisponibile o fallire durante l’importazione.",
+    "body42": "Le cartelle riutilizzano una cartella di destinazione attiva omonima già esistente. Due cartelle sorgente con lo stesso nome nella stessa destinazione possono quindi unirsi in una sola. Un file omonimo di uno già presente può non riuscire; l’importatore non offre sovrascrittura o rinomina automatica. Usa una destinazione chiara e controlla i risultati prima di reinviare la selezione.",
+    "body44": "Puoi scegliere fino a **500 file o cartelle** in un invio. Una cartella scelta può contenere più elementi: il limite conta gli elementi iniziali, non ogni file interno. Spazio, regole dei file, restrizioni Google e limitazioni temporanee possono impedire singoli trasferimenti. L’importatore controlla il nome esportato finale rispetto alle regole sulle estensioni. Verifica i limiti per file usando le dimensioni dichiarate o del fornitore e ricontrolla i byte effettivi dei contenuti in streaming. I byte effettivamente trasferiti vengono confrontati con lo spazio disponibile. I normali file di dimensione nota usano trasferimenti a intervalli da 10 MiB in su; esportazioni in streaming o contenuti senza dimensione dichiarata hanno un limite di sicurezza di 32 MiB nell’importatore, oltre al limite Google. Sono limiti del percorso di trasferimento, non un limite di 32 MiB per ogni file Drive.",
+    "body46": "## Annulla, riprova o scollega",
+    "body48": "Usa {keep00131} sulla scheda di avanzamento di un’importazione attiva per fermarla. I file completati e le cartelle create restano in dosya; l’annullamento non rimuove le copie importate. Controlla File prima di avviare un’altra operazione.",
+    "body50": "Una limitazione temporanea attende e riprova automaticamente. Un 429 Google usa il ritardo Retry-After o 30 secondi se assente; anche le risposte 403 riconosciute come legate alla quota attendono 30 secondi. Queste attese non consumano i tre tentativi ordinari di un elemento. Il selettore mostra un avviso di nuovo tentativo per un elenco limitato e {keep00132} per un normale errore di elenco. Anche i trasferimenti riprovano automaticamente errori temporanei ordinari fino a tre tentativi. Rifiuti per tipo o dimensione e errori di blocco della copia di sicurezza fanno fallire subito l’elemento. La perdita dell’appartenenza allo spazio di lavoro ferma l’operazione. Avanzamento e completamento non hanno tempi garantiti: scoperta delle cartelle, ritardi del fornitore, byte e controlli di destinazione ne determinano la durata. Un’operazione non riuscita o annullata non ha pulsanti manuali {keep00133} o {keep00134} qui. Correggi la causa, controlla i file completati e avvia una nuova selezione per quelli mancanti.",
+    "body52": "Per rimuovere la connessione usa {keep00135} accanto all’account in questa pagina o in {keep00136}. Annulla prima un’importazione attiva. La disconnessione rimuove la connessione salvata e la cronologia; i file completati restano. Eliminarli in seguito usa i normali comandi file/cestino di dosya e non rimuove gli originali da Drive. La cancellazione definitiva della copia dosya è irreversibile. I permessi dell’app si gestiscono separatamente su Google: questo pulsante non conferma la revoca del consenso Google.",
+    "body54": "## Risoluzione dei problemi",
+    "body56": "**Il selettore indica Nessun account collegato.** Scegli {keep00137}, completa il collegamento Google e controlla Account collegati prima di riprovare. Il solo accesso a dosya con Google non completa questa connessione.",
+    "body58": "{keep00096}\n  {keep00097}\n    {keep00098}\n  {keep00099}\n  {keep00100}{keep00101}No account connected yet{keep00102} indica che il selettore richiede una connessione Drive prima di offrire una scelta. Usa {keep00103}Connect an account{keep00104}. La schermata non mostra l’accesso Google né un trasferimento completato. {keep00105}Apri lo screenshot a dimensione intera{keep00106}.{keep00107}\n{keep00108}",
+    "body60": "**La connessione restituisce un errore.** Un tentativo di accesso scaduto richiede un nuovo tentativo {keep00138}. Se hai rifiutato la connessione, riprova solo se intendi completarla. Per errori ripetuti del fornitore o di salvataggio, annota messaggio e ora per l’[assistenza privata]({keep00114}).",
+    "body62": "**L’account va ricollegato.** Un messaggio come **Google Drive access was revoked or is insufficient for download. Please reconnect.** indica che l’autenticazione del fornitore richiede attenzione. Usa {keep00139} quando offerto. Un’importazione già fallita per connessione scaduta non riprende automaticamente dopo il ricollegamento; controlla i file completati prima di una nuova selezione.",
+    "body64": "**Importa non è disponibile o non parte.** **Select at least one file or folder**, **Select at most 500 items at once**, **No upload permission** e **Not a member of this workspace** indicano rifiuti di selezione o accesso. Scegli almeno un elemento supportato e uno spazio di lavoro. Controlla permesso di caricamento, connessione dell’account ed eventuale errore. Un errore di avvio lascia aperto il selettore per correggere il problema senza perdere la selezione.",
+    "body66": "**Un elemento manca o viene saltato.** Verifica account e cartella sorgente e l’eventuale destinazione del collegamento Google. Controlla la tabella dei tipi supportati e le restrizioni Google di download/esportazione. Elementi dentro una cartella scelta possono essere saltati anche se la cartella superiore era selezionabile.",
+    "body68": "**Il risultato è incompleto.** Controlla conteggi di errori ed elementi saltati, spazio e regole dello spazio di lavoro. Nomi già presenti ed esportazioni Google non riuscite sono possibili cause. Non reinviare un’intera cartella grande senza controllare le copie già presenti.",
+    "body70": "## Domande frequenti",
+    "body72": "### Posso importare direttamente in una cartella dosya scelta?",
+    "body74": "La pagina Google attuale importa nella radice dello spazio di lavoro scelto e non offre un selettore della cartella di destinazione. Organizza poi le copie completate in File, secondo i permessi del tuo ruolo.",
+    "body76": "### Posso uscire dalla scheda durante l’importazione?",
+    "body78": "Sì, dopo {keep00140}. L’operazione in background continua indipendentemente dalla scheda. Torna alla configurazione o a File per controllare completamento ed eventuali errori.",
+    "body80": "### Google Docs resta modificabile come Google Docs?",
+    "body82": "L’importatore attuale crea PDF per Docs, Slides e Drawings e cartelle di lavoro XLSX per Sheets. Non crea una sessione di modifica nativa Google in dosya né offre altri formati in questo selettore.",
+    "body84": "### Annullamento o disconnessione rimuovono le copie completate?",
+    "body86": "No. I file completati restano. Annulla ferma un’operazione attiva; Scollega rimuove connessione salvata e cronologia. Controlla separatamente la destinazione se vuoi organizzare o rimuovere le copie.",
+    "body88": "## Guide correlate",
+    "body90": "- [Caricare file e cartelle]({keep00115}), per file scaricati o esportati separatamente.\n- [Gestire le chiavi API]({keep00116}), per integrazioni separate con protocolli o strumenti; l’importatore Drive integrato non ne richiede una.\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Spazio indica lo spazio di lavoro; portata è ambito e support compare in un URL ufficiale."
+    },
+    "body0": {
+      "term": "Select significa scegliere, non il tasto centrale."
+    },
+    "body4": {
+      "term": "Il ruolo deve consentire il caricamento; select significa scegliere."
+    },
+    "body8": {
+      "term": "Select significa scegliere, non il tasto centrale."
+    },
+    "body12": {
+      "term": "Select significa scegliere, non il tasto centrale."
+    },
+    "body14": {
+      "term": "La radice è indicata nell’etichetta inglese, spazio indica spazio di lavoro, percorso è percorso di navigazione, sorgente rende source e select significa scegliere."
+    },
+    "body16": {
+      "term": "Sorgente rende source e select significa scegliere."
+    },
+    "body20": {
+      "term": "Albero di cartelle e spazio di destinazione si riferiscono allo spazio di lavoro; importazione cloud e avanzamento rendono cloud import e transfer progress."
+    },
+    "body22": {
+      "term": "Radice è quella dello spazio di lavoro nella schermata."
+    },
+    "body36": {
+      "term": "La finestra è quella di importazione."
+    },
+    "body38": {
+      "term": "Endpoint è il termine tecnico dell’API Google."
+    },
+    "body42": {
+      "term": "Cartelle sorgente rende source folders."
+    },
+    "body44": {
+      "term": "Le regole sulle estensioni sono dello spazio di lavoro; limitazioni temporanee sono del servizio e select significa scegliere."
+    },
+    "body52": {
+      "term": "Google è il fornitore dei permessi citati."
+    },
+    "body56": {
+      "term": "Select significa scegliere, non il tasto centrale."
+    },
+    "body62": {
+      "term": "Download è nel messaggio inglese riportato."
+    },
+    "body64": {
+      "term": "Folder e Select sono nei messaggi inglesi riportati."
+    },
+    "body66": {
+      "term": "Download è sostantivo e sorgente rende source."
+    },
+    "body86": {
+      "term": "La cronologia è quella delle importazioni nel contesto."
+    }
+  }
+}

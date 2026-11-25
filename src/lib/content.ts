@@ -147,10 +147,17 @@ function matchesIntentPhrase(groups:string[][],phrase:string):boolean {
   return phraseTerms.every(term=>groups.some(group=>group.some(candidate=>editDistanceAtMostOne(candidate,term))));
 }
 
+// Japanese has no spaces between words, so split the query and drop the
+// one- and two-character particles that would otherwise have to match too.
+function japaneseQueryWords(query:string):string[] {
+  return [...new Intl.Segmenter('ja',{granularity:'word'}).segment(query)]
+    .filter(part=>part.isWordLike&&!/^[\u3040-\u309f]{1,2}$/.test(part.segment)).map(part=>part.segment);
+}
+
 export function searchArticles<T extends SearchableArticle>(articles:T[],query:string,locale:Locale='en',includeDrafts=false):T[] {
   if(locale!=='en'){
-    const normalize=(text:string)=>text.toLocaleLowerCase(locale).replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-    const terms=normalize(query).split(' ').filter(Boolean).slice(0,12);
+    const normalize=(text:string)=>text.toLocaleLowerCase(locale).replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+    const terms=(locale==='ja'?japaneseQueryWords(query).map(normalize):normalize(query).split(' ')).filter(Boolean).slice(0,12);
     if(!terms.length)return [];
     return articles.filter(a=>a.status==='published'||(includeDrafts&&a.status==='draft')).map(article=>{
       const title=normalize(article.title),summary=normalize(article.summary),keywords=normalize((article.keywords??[]).join(' ')),body=normalize(article.body??'');

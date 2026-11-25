@@ -1,0 +1,57 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Limitare una chiave API ai protocolli scelti",
+    "summary": "Limita una chiave API alle interfacce REST, WebDAV, SFTP o S3 scelte, prova un accesso consentito e uno negato ed evita combinazioni che il server non può applicare.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧, ⟦KEEPTOKENI⟧, ⟦KEEPTOKENJ⟧ e ⟦KEEPTOKENK⟧. Stato produzione: la matrice di compatibilità dei protocolli attende conferma sul servizio attivo.",
+    "keyword0": "chiave limitata ai protocolli",
+    "keyword1": "chiave WebDAV",
+    "keyword2": "chiave S3",
+    "keyword3": "chiave SFTP",
+    "keyword4": "chiave REST API",
+    "keyword5": "archiviazione cloud",
+    "alt9": "Quattro pannelli mostrano la scelta dei protocolli necessari, la preparazione di credenziali S3 separate e l’accesso del ruolo, una prova di accesso consentito e la verifica del rifiuto JSON, DAV, S3 o del client per un protocollo non scelto.",
+    "alt10": "Pannello delle restrizioni della chiave API dosya con protocolli selezionabili e controlli sulla posizione.",
+    "body0": "I controlli sui protocolli stabiliscono quali accessi di rete accettano un segreto. Operano con permessi, ambito di accesso dello spazio di lavoro, controlli del ruolo, condizioni di origine e limiti di utilizzo.",
+    "body2": "⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧Quattro pannelli mostrano la scelta dei protocolli necessari, la preparazione di credenziali S3 separate e l’accesso del ruolo, una prova di accesso consentito e la verifica del rifiuto JSON, DAV, S3 o del client per un protocollo non scelto. ⟦KEEPTOKENZ⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAA⟧.⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧",
+    "body4": "## Interfacce disponibili",
+    "body6": "In ⟦KEEPTOKENAP⟧ → ⟦KEEPTOKENAQ⟧, scegli ⟦KEEPTOKENAR⟧ o ⟦KEEPTOKENAS⟧. Le interfacce selezionabili sono **WebDAV**, **SFTP**, ⟦KEEPTOKENAT⟧ e ⟦KEEPTOKENAU⟧.",
+    "body8": "Se scegli singoli protocolli, selezionane almeno uno. Il modulo di creazione non invia restrizioni se non ne selezioni nessuno; il server salva la chiave con accesso senza restrizioni a tutte le interfacce.",
+    "body10": "## Passaggi",
+    "body12": "1. Verifica quale interfaccia usa il client, senza dedurla dal nome del prodotto.\n2. Apri ⟦KEEPTOKENAV⟧, scegli il permesso operativo minimo ed espandi ⟦KEEPTOKENAW⟧.\n3. Scegli ⟦KEEPTOKENAX⟧ e seleziona ogni interfaccia necessaria, lasciando deselezionate le altre.\n4. Controlla l’ambito dello spazio di lavoro e non combinare un ancoraggio a cartella con REST o SFTP; una credenziale ancorata è utilizzabile solo tramite WebDAV e S3, anche se hai selezionato altre caselle.\n5. Genera e conserva la chiave. Per S3, scegli separatamente ⟦KEEPTOKENAY⟧ in ⟦KEEPTOKENAZ⟧ e copia l’ID della chiave di accesso e il segreto, mostrati una sola volta, insieme al punto di accesso e alla regione.\n6. Esegui una richiesta innocua tramite un’interfaccia selezionata, poi provane una non selezionata e verifica che venga rifiutata come previsto dal protocollo.",
+    "body14": "## Regole di compatibilità",
+    "body16": "Scegliere un’interfaccia non concede permessi di lettura o scrittura. Una chiave **Read only** non può modificare dati tramite un protocollo attivato e ⟦KEEPTOKENBA⟧ non permette di elencare i dati. Il ruolo attuale richiede anche ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧ o ⟦KEEPTOKENN⟧ per i rispettivi gateway; le richieste REST applicano i propri permessi di ruolo.",
+    "body18": "Gli ancoraggi a cartella si applicano solo a WebDAV e S3; aggiungere REST o SFTP non rende utilizzabile quella combinazione. S3 non usa il valore ⟦KEEPTOKENO⟧ mostrato per l’autenticazione: richiede l’ID della chiave di accesso e la chiave di accesso segreta, attivati separatamente. Una chiave con ⟦KEEPTOKENBB⟧ non può usare SFTP perché il server SFTP si connette per conto dell’utente. Il messaggio di rifiuto spiega che l’indirizzo di origine non può essere verificato e invita a usare un altro protocollo o a rimuovere il limite IP.",
+    "body20": "Il contenuto delle risposte di rifiuto dipende dall’interfaccia. REST restituisce JSON come ⟦KEEPTOKENP⟧; WebDAV restituisce un errore XML DAV con il messaggio di testo; S3 restituisce XML ⟦KEEPTOKENQ⟧; SFTP mostra nel client un errore di autenticazione o di operazione invece di JSON REST.",
+    "body22": "Per cambiare l’accesso ai protocolli serve una nuova chiave, perché le credenziali salvate non possono essere modificate. Verifica il nuovo accesso prima di revocare definitivamente la vecchia chiave.",
+    "body24": "## Risultato previsto",
+    "body26": "L’autenticazione riesce tramite ogni interfaccia scelta necessaria al client; un accesso escluso restituisce un errore 403 specifico del protocollo o un errore del client. La scelta dei protocolli non amplia i permessi operativi della credenziale.",
+    "body28": "⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧Una chiave limitata alle interfacce scelte riduce l'impatto di un riutilizzo accidentale. ⟦KEEPTOKENAI⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAJ⟧.⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧",
+    "body30": "## Guide correlate",
+    "body32": "- [Creare e gestire una chiave API](⟦KEEPTOKENAM⟧)\n- [Connettersi con WebDAV](⟦KEEPTOKENAN⟧)\n- [Usare rclone](⟦KEEPTOKENAO⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword5": {
+      "term": "Espressione naturale per la ricerca."
+    },
+    "alt9": {
+      "term": "Select significa scegliere, non tasto del telecomando."
+    },
+    "body2": {
+      "term": "Select significa scegliere, non tasto del telecomando."
+    },
+    "body12": {
+      "term": "Select significa scegliere; endpoint indica il punto di accesso API."
+    },
+    "body16": {
+      "term": "Select significa scegliere."
+    },
+    "body18": {
+      "term": "Secret access key è chiave di accesso segreta."
+    },
+    "body28": {
+      "term": "Select significa scegliere."
+    }
+  }
+}

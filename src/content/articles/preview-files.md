@@ -2,19 +2,20 @@
 {
   "articleId": "hc-preview-files",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Previewing files without downloading",
   "summary": "Open supported images, PDFs, media, documents, text, books and archives in the browser, and use the safe fallback when a format cannot preview.",
   "category": "files",
   "articleSlug": "preview-files",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Verified the current English Files viewer and current web/API source on 2026-10-14. Screenshots use an isolated local owner workspace with controlled current-API fixtures and fictional files. The review confirmed the image viewer, details and versions rail, next/previous navigation, unsupported-format message, Open as text and Download fallbacks, browser-codec video failure, text-size cap, Office conversion cap, PDF reader and archive viewer branches. Production conversion services, every browser codec and every archive edge case were not exercised. Added a task-specific interface map derived from the verified controls.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Verified the current English Files viewer and current web/API source on 2026-10-14. Screenshots use an isolated local owner workspace with controlled current-API fixtures and fictional files. The review confirmed the image viewer, details and versions rail, next/previous navigation, unsupported-format message, Open as text and Download fallbacks, browser-codec video failure, text-size cap, Office conversion cap, PDF reader and archive viewer branches. Production conversion services, every browser codec and every archive edge case were not exercised. Added a task-specific interface map derived from the verified controls. Calendar addition source-reviewed on 2026-11-08 against apps/web/src/components/file-viewer.tsx, apps/web/src/components/calendar-viewer.tsx and apps/web/src/lib/calendar-read.ts. Calendar behavior was not exercised in a browser or on a physical device.",
   "related": [
     "hc-search-files",
     "hc-download-files",
     "hc-version-history",
-    "hc-contact-support"
+    "hc-contact-support",
+    "hc-preview-calendar"
   ],
   "keywords": [
     "preview file",
@@ -65,6 +66,7 @@ Open **Files** in the intended workspace, then choose a filename or use its menu
 | Video and audio | Opens in an inline player when the browser supports the file's codec. A familiar extension does not guarantee that every browser can decode its contents. |
 | Office documents | DOCX, XLSX, PPTX and other listed Office/OpenDocument formats can prepare an inline PDF preview and offer **Open in editor**. |
 | Text and code | Supported text formats open as text, with syntax highlighting for smaller files. Markdown, CSV and TSV receive structured views. |
+| Calendars | ICS files open an agenda, month grid or single-event card. See [calendar preview](/files/preview-calendar) for dates, event details and limits. |
 | Books and contacts | EPUB, MOBI, AZW3, FB2, CBZ and vCard files have dedicated readers. |
 | Archives and disk images | ZIP, ISO and supported IMG images open an entry browser. Other archive formats can fall back to download. |
 

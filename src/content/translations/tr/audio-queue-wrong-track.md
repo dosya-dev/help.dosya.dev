@@ -2,8 +2,8 @@
 {
   "articleId": "hc-audio-queue-wrong-track",
   "locale": "tr",
-  "revision": 1,
-  "title": "Yanlış parçadaki ses kuyruğunu düzeltin",
+  "revision": 3,
+  "title": "Ses kuyruğu yanlış parçayı açıyorsa sorunu giderin",
   "summary": "Yüklenen dosyaları, etkin satır çubuklarını, doğrudan seçimi ve Önceki düğmesiyle kısayolunun farklı kurallarını denetleyerek web ses kuyruğundaki uyumsuzluğu düzeltin.",
   "category": "files",
   "articleSlug": "audio-queue-wrong-track",
@@ -39,7 +39,7 @@ Web görüntüleyicisi **Sıradakiler** listesini, görüntüleyicinin yükledi�
 1. **Sıradakiler** bölümünü açın. Mevcut satırın sıra numarası yerine üç çubuk görünür. Çubuklar oynatırken hareket eder, duraklatıldığında sabit kalır.
 2. Bu satırın uzantısız dosya adını ve boyutunu büyük başlıkla karşılaştırın. Gömülü etiketler, görünen parça başlığının buluttaki dosya adından farklı olmasına yol açabilir.
 3. Tam olarak istediğiniz satırı seçin. Doğrudan seçim görüntüleyiciyi o dosyaya götürür ve önceki parçanın A-B döngüsünü sıfırlar.
-4. **Sonraki parça** kontrolünü deneyin. Oynatma normal tamamlandığında da sırayla ilerlenir. Son satırdan sonra gidilecek parça yoktur.
+4. **Sonraki parça** kontrolünü deneyin. Oynatma normal şekilde tamamlandığında da sırayla ilerlenir. Son satırdan sonra gidilecek parça yoktur.
 5. Görünen **Önceki parça** düğmesini deneyin. 3 saniye geçtikten sonra mevcut parçayı sıfırdan başlatır. 3 saniye veya daha azsa önceki satıra gider.
 6. Shift+Sol kullanıyorsanız kısayolun her zaman önceki satırı istediğini unutmayın. Düğmenin 3 saniyeye göre yeniden başlatma kuralını uygulamaz.
 

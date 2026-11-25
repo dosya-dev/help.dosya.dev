@@ -1,0 +1,108 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Connettere AWS CLI a dosya S3",
+    "summary": "Configura un profilo AWS CLI isolato per l’endpoint S3 di dosya con indirizzamento path, poi elenca, carica, scarica, confronta e rimuovi un file di prova in sicurezza.",
+    "verification": "Revisione del 2026-10-14 rispetto all’implementazione e ai test locali. Evidenze locali: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧; ⟦KEEPTOKENN⟧; ⟦KEEPTOKENO⟧; ⟦KEEPTOKENP⟧; ⟦KEEPTOKENQ⟧; ⟦KEEPTOKENR⟧; ⟦KEEPTOKENS⟧; ⟦KEEPTOKENT⟧. Riferimenti ufficiali: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html; https://docs.aws.amazon.com/cli/latest/topic/s3-config.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/list-objects-v2.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html; https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.html. I comandi esterni derivano dalle fonti e sono verificati su dati temporanei locali dove indicato; non sono state usate credenziali di produzione né eseguite scritture remote. Le immagini esistenti mantengono l’ambito di verifica originale. Ulteriore fonte ufficiale verificata: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html. Correzione della revisione: sostituita l’illustrazione precedente con uno schema della procedura derivato dalle fonti e dalla guida attuale; verificati entrambi i temi 1200x675, senza testo tagliato, e la visualizzazione su pagina stretta e a dimensione intera. Gli schemi mostrano fasi dei comandi, non un’interfaccia inventata. Evidenze sulle risposte ai limiti di frequenza: ⟦KEEPTOKENU⟧; ⟦KEEPTOKENV⟧.",
+    "keyword0": "endpoint compatibile S3 AWS CLI",
+    "keyword1": "profilo aws",
+    "keyword2": "indirizzamento path",
+    "keyword3": "caricamento S3 dosya",
+    "alt7": "Schema della procedura: configura un profilo AWS dedicato, elenca il bucket dello spazio di lavoro, carica e controlla un file di prova, poi scaricalo e confronta i byte.",
+    "body0": "Usa un profilo AWS CLI dedicato con nome per provare dosya S3 senza cambiare le normali credenziali AWS. Questa guida elenca uno spazio di lavoro, carica un file di testo dal nome univoco, lo scarica e ne controlla i byte. Usa chiamate dirette ⟦KEEPTOKENAB⟧ per facilitare il controllo del test su file piccolo.",
+    "body2": "⟦KEEPTOKENBJ⟧⟦KEEPTOKENBK⟧⟦KEEPTOKENBL⟧⟦KEEPTOKENBM⟧⟦KEEPTOKENBN⟧⟦KEEPTOKENBO⟧⟦KEEPTOKENBP⟧⟦KEEPTOKENBQ⟧Schema della procedura: configura un profilo AWS dedicato, elenca il bucket dello spazio di lavoro, carica e controlla un file di prova, poi scaricalo e confronta i byte. ⟦KEEPTOKENBR⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBS⟧.⟦KEEPTOKENBT⟧⟦KEEPTOKENBU⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "Installa AWS CLI v2 seguendo le [istruzioni AWS per la tua piattaforma](⟦KEEPTOKENBV⟧), poi esegui ⟦KEEPTOKENAC⟧. Gli esempi usano la sintassi POSIX di macOS/Linux; i comandi ⟦KEEPTOKENAD⟧ funzionano anche in PowerShell, ma sostituisci i controlli locali ⟦KEEPTOKENAE⟧, ⟦KEEPTOKENAF⟧ e ⟦KEEPTOKENAG⟧ con gli equivalenti.",
+    "body8": "Nello spazio di lavoro dosya desiderato, apri **Integrazioni → S3** e copia l’ID del **Bucket**. L’endpoint è ⟦KEEPTOKENAH⟧, la regione ⟦KEEPTOKENAI⟧, con indirizzamento **path**. Non c’è il prefisso WebDAV ⟦KEEPTOKENAJ⟧. Per una chiave vincolata a una cartella, i percorsi partono sotto la cartella di ancoraggio: usa ⟦KEEPTOKENAK⟧ per scrivere al suo interno, non ⟦KEEPTOKENAL⟧.",
+    "body10": "Prepara le credenziali da ⟦KEEPTOKENCA⟧: scegli ⟦KEEPTOKENCB⟧ per tutti e tre i test, lo ⟦KEEPTOKENCC⟧ desiderato e ⟦KEEPTOKENCD⟧ in ⟦KEEPTOKENCE⟧. Genera la chiave, espandi la sua riga e scegli ⟦KEEPTOKENCF⟧. Copia ⟦KEEPTOKENCG⟧ e ⟦KEEPTOKENCH⟧ dalla finestra. Il token ⟦KEEPTOKENAM⟧ non è il segreto AWS CLI. Il segreto S3 è mostrato solo alla generazione; ⟦KEEPTOKENCI⟧ non può recuperarlo in seguito. Se lo perdi, sostituisci chiave e coppia, migra i client e revoca la vecchia chiave.",
+    "body12": "Il tuo ruolo deve consentire S3, elenco, caricamento e download dei file. Un nuovo prefisso annidato richiede anche la creazione di cartelle. Il piano gratuito è utilizzabile entro le quote previste; un account gratuito può avere tre chiavi API, con un massimo globale di 20. Le restrizioni esplicite di accesso e utilizzo valgono per ogni comando.",
+    "body14": "## Passaggi: configurare un profilo privato",
+    "body16": "1. **Scegli un profilo che non esiste già.** Queste istruzioni usano ⟦KEEPTOKENAN⟧. Controlla prima ⟦KEEPTOKENAO⟧. Se il profilo appartiene a una connessione esistente, usa sempre un altro nome.\n2. **Inserisci la coppia in modo interattivo.** Esegui:",
+    "body20": "Alle richieste inserisci l’ID di accesso S3 generato, il relativo segreto S3, ⟦KEEPTOKENAP⟧ e ⟦KEEPTOKENAQ⟧. Non incollare credenziali come argomenti del comando e non fare commit dei file risultanti. L’inserimento evita di includere il segreto nella cronologia dei comandi, ma non usarlo in una sessione di terminale registrata: la configurazione AWS CLI non garantisce che l’input sia nascosto.",
+    "body22": "Per impostazione predefinita AWS CLI salva la coppia in ⟦KEEPTOKENAR⟧ e le impostazioni in ⟦KEEPTOKENAS⟧, anche su Windows nella cartella utente. Sono file locali, non un archivio password cifrato. Su un account Unix privato limita l’accesso ai file dopo la configurazione:",
+    "body26": "3. **Imposta l’indirizzamento path S3 per questo profilo.** Cambia solo la sua configurazione:",
+    "body30": "Dovresti ottenere ⟦KEEPTOKENAT⟧ e ⟦KEEPTOKENAU⟧. Ogni comando remoto seguente specifica ⟦KEEPTOKENAV⟧; se lo ometti, la richiesta può raggiungere AWS anziché dosya. Non usare un comando di identità STS per verificare queste credenziali: dosya offre un gateway S3, non AWS STS.",
+    "body32": "4. **Controlla privatamente le origini selezionate.** Esegui ⟦KEEPTOKENAW⟧: in questa procedura con profilo nominato esplicito, le credenziali dovrebbero provenire dal file condiviso delle credenziali e la regione dalla sua configurazione. I comandi senza ⟦KEEPTOKENAX⟧ seguono un ordine di risoluzione diverso e possono scegliere le credenziali dell’ambiente; mantieni l’opzione del profilo in ogni test. Anche se l’elenco maschera gran parte dei caratteri delle credenziali, il risultato resta riservato alla diagnostica privata. Vedi [precedenza delle credenziali AWS](⟦KEEPTOKENBW⟧).",
+    "body34": "## Passaggi: elencare, caricare e scaricare un file di prova",
+    "body36": "Sostituisci ovunque ⟦KEEPTOKENAY⟧ con l’ID dello spazio di lavoro copiato e ⟦KEEPTOKENAZ⟧ con un nome nuovo che hai verificato non essere usato. Esegui i comandi da una cartella di lavoro locale temporanea. Non scegliere una chiave esistente importante: PUT può sostituirne il contenuto con una nuova versione dosya.",
+    "body40": "⟦KEEPTOKENBA⟧ richiede una piccola pagina di elenco; una radice autorizzata vuota può non avere Contents. Questo non dimostra che non esistano altre pagine. Per elenchi più grandi segui la paginazione: il gateway limita ogni pagina a 1.000 voci.",
+    "body42": "PUT normalmente produce JSON con **ETag**; HEAD include **ContentLength**; GET scrive il file di destinazione e stampa i metadati della risposta. La riga di esempio sopra è di 31 byte, incluso il ritorno a capo. Scegli anche un nuovo nome per il download, perché un file locale esistente può essere sovrascritto. ⟦KEEPTOKENBB⟧ non stampa nulla ed esce con zero per file identici. In PowerShell confronta ⟦KEEPTOKENBC⟧ con ⟦KEEPTOKENBD⟧ e controlla ⟦KEEPTOKENBE⟧ subito dopo ogni comando AWS nativo. Nelle shell POSIX usa subito ⟦KEEPTOKENBF⟧: un comando successivo sostituisce quello stato.",
+    "body44": "In dosya ⟦KEEPTOKENCJ⟧, verifica nome e dimensione del file nello spazio di lavoro scelto o nella cartella di ancoraggio della chiave. Il test della connessione richiede codice di uscita CLI zero e byte scaricati corrispondenti; gli ETag dei file multipart non sono normali hash MD5. Questa procedura non concede a nessun destinatario un link pubblico.",
+    "body46": "## Risultato previsto e pulizia consapevole",
+    "body48": "Hai un profilo dedicato che elenca direttamente il bucket e un file di prova verificato byte per byte dopo il download. Conserva il profilo solo se intendi usarlo e mantieni privati i file delle credenziali.",
+    "body50": "Per rimuovere **solo questo file di prova**, ricontrolla bucket e chiave, poi esegui:",
+    "body54": "DeleteObject restituisce 204 anche se la chiave è assente: una risposta silenziosa non prova che l’oggetto esistesse. Un’eliminazione effettiva invia il file nel cestino di dosya e ne revoca le condivisioni; non libera subito spazio di archiviazione. La pulizia del cestino segue la conservazione effettiva del proprietario: sette giorni per il piano gratuito o 30 per quello a pagamento. L’eliminazione definitiva distrugge i byte recuperabili.",
+    "body56": "Per ritirare la connessione, usa ⟦KEEPTOKENCK⟧ sulla chiave API dedicata. L’azione è irreversibile e disattiva anche la coppia S3, senza rimuovere i dati nel cloud. Dopo aver verificato che stai modificando il profilo giusto, rimuovi solo il blocco ⟦KEEPTOKENBG⟧ dal file locale delle credenziali e il blocco ⟦KEEPTOKENBH⟧ dalla configurazione; non eliminare i file di configurazione AWS condivisi. Cancella i file di prova locali solo dopo i controlli ancora necessari.",
+    "body58": "## Risoluzione dei problemi",
+    "body60": "**AccessDenied durante l’elenco o il download.** Solo caricamento non basta. Controlla permessi della chiave, protocollo S3, vincolo allo spazio di lavoro, ruolo del membro, indirizzo e orari attivi. L’elenco della radice S3 usa normali percorsi di file, non nomi di raccolte WebDAV.",
+    "body62": "**SignatureDoesNotMatch.** Verifica che ID di accesso e segreto provengano dalla stessa finestra S3 e che il client firmi endpoint, regione e percorso effettivamente inviati. Una riscrittura del proxy o un altro profilo scelto da un programma intermediario può far fallire un profilo salvato correttamente.",
+    "body64": "**Limitazione dell’utilizzo o all’ingresso.** Una risposta XML 429 **SlowDown** deriva dai limiti d’uso della chiave o del ruolo: leggi Message e rispetta Retry-After se presente. Riduci i trasferimenti paralleli in caso di rifiuto per concorrenza; riprovare non ripristina la quota di byte. La limitazione separata all’ingresso restituisce JSON 429 **⟦KEEPTOKENCL⟧**, con Retry-After, dopo l’esaurimento del limite di 600 richieste/minuto per utente o 1.200/minuto per IP. Attendi l’intervallo e scagliona i processi con molte richieste. Le regole dello spazio di lavoro per archiviazione e file e il traffico giornaliero in uscita restano limiti distinti.",
+    "body66": "**Un client di copia di sicurezza richiede versionamento del bucket o Object Lock.** Queste funzioni di configurazione AWS non sono supportate; l’indirizzamento path non le abilita. I caricamenti con lo stesso nome usano la cronologia dosya (10 versioni predefinite, con potatura e conservazione di sette giorni delle versioni datate per proprietari gratuiti), non gli ID di versione AWS S3. Conserva originali indipendenti.",
+    "body68": "Non inserire mai credenziali complete, URL di richieste firmate o output ⟦KEEPTOKENBI⟧ non oscurato in una segnalazione pubblica. Per i rifiuti legati all’orologio e alle firme anticipate consulta la guida dedicata a firma e ora.",
+    "body70": "## Guide correlate",
+    "body72": "- [Impostazioni S3, operazioni supportate ed errori di permesso](⟦KEEPTOKENBX⟧)\n- [Firma delle richieste S3 e risoluzione dei problemi di scadenza](⟦KEEPTOKENBY⟧)\n- [Riferimento per la configurazione AWS CLI](⟦KEEPTOKENBZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "verification": {
+      "term": "Remote si riferisce a scritture remote, non a connessione remota."
+    },
+    "keyword0": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "alt7": {
+      "term": "Bucket è il termine S3; il file di prova è nuovo nel contesto."
+    },
+    "body2": {
+      "term": "Bucket è il termine S3; il file di prova è nuovo nel contesto."
+    },
+    "body8": {
+      "term": "Endpoint e Bucket sono termini tecnici e Bucket è un’etichetta UI."
+    },
+    "body10": {
+      "term": "Scegli rende select, non il tasto del telecomando."
+    },
+    "body12": {
+      "term": "Download è un sostantivo."
+    },
+    "body30": {
+      "term": "Remoto qualifica il comando, non una connessione."
+    },
+    "body32": {
+      "term": "Selezionate e scegliere indicano la scelta delle origini, non il tasto del telecomando."
+    },
+    "body42": {
+      "term": "Download è un sostantivo."
+    },
+    "body48": {
+      "term": "Download è un sostantivo e bucket è il termine S3."
+    },
+    "body50": {
+      "term": "Bucket è il termine S3."
+    },
+    "body60": {
+      "term": "Permessi rende scope; vincolo rende pin, non un codice PIN."
+    },
+    "body62": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "body66": {
+      "term": "Bucket è il termine tecnico S3."
+    },
+    "body68": {
+      "term": "Segnalazione pubblica rende public issue."
+    },
+    "body72": {
+      "term": "Support indica operazioni supportate, non assistenza."
+    },
+    "body40": {
+      "decimal": "1.000 è il separatore italiano delle migliaia, non una frazione."
+    },
+    "body64": {
+      "decimal": "1.200 è il separatore italiano delle migliaia, non una frazione."
+    }
+  }
+}

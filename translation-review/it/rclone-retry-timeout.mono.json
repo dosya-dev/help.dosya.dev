@@ -1,0 +1,82 @@
+{
+  "title": {
+    "text": "Risolvere i problemi di tentativi e tempi scaduti di rclone",
+    "changed": false
+  },
+  "summary": {
+    "text": "Classifica gli errori WebDAV di rclone relativi ad autenticazione, blocchi, frequenza e tempi scaduti, limita i tentativi e verifica prima di ripetere un’operazione forse parziale.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Codice verificato localmente il 2026-10-14 rispetto a apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/auth.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/backup-lock.unit.test.ts e apps/help/src/content/articles/rclone-copy.md. Sono stati esaminati solo i contratti locali degli errori; nessun tentativo o trasferimento è stato eseguito in produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "rclone tentativi tempo scaduto",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "flussi avanzati rclone",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "Guida di dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "integrazione spazio di archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Flusso in quattro passaggi: registra l’errore dettagliato, correggi i rifiuti permanenti, rispetta Retry-After e controlla la destinazione prima di ripetere.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Riferimento per risolvere tentativi e tempi scaduti di rclone: panoramica rclone di dosya.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Distingui prima i rifiuti WebDAV permanenti dagli errori temporanei. Autenticazione, ambito, permessi, percorso e blocchi richiedono una correzione; `429` e alcuni errori del servizio possono giustificare un nuovo tentativo ritardato e limitato.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" alt=\"Flusso in quattro passaggi: registra l’errore dettagliato, correggi i rifiuti permanenti, rispetta Retry-After e controlla la destinazione prima di ripetere.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Flusso in quattro passaggi: registra l’errore dettagliato, correggi i rifiuti permanenti, rispetta Retry-After e controlla la destinazione prima di ripetere. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-retry-timeout-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. Esegui ancora una volta il comando che non funziona con `-vv --log-file /protected/path/rclone.log`, poi annota il primo stato HTTP e il messaggio senza esporre le credenziali.\n2. Interrompi i tentativi per `401 Unauthorized`, `403`, `404 Resource not found` o `423 Locked`. Correggi prima chiave o email, permessi del protocollo o del ruolo, percorso o blocco dosya.\n3. Per `429`, rispetta `Retry-After` e verifica che non sia in esecuzione un’altra istanza del pianificatore. Riduci `--transfers` e `--checkers` se le richieste parallele hanno causato il limite.\n4. Per tempi scaduti del trasporto o errori temporanei del server, scegli controlli finiti come `--retries 3 --low-level-retries 3 --timeout 1m`; conserva il registro e lo stato di uscita finale.\n5. Prima di ripetere una scrittura, elenca la destinazione. La sostituzione WebDAV potrebbe aver già creato una nuova versione del file anche se il client ha perso la risposta.\n6. Riprova il gruppo più piccolo di elementi non riusciti, poi confronta nomi, dimensioni e byte rappresentativi. Non segnare l’operazione come completata solo perché un elemento successivo è riuscito.",
+    "changed": false
+  },
+  "body8": {
+    "text": "dosya restituisce `503` con `Retry-After: 5` quando una modifica WebDAV esaurisce i tentativi per il repository occupato. Un `429` può indicare limiti su richieste, trasferimento o traffico in uscita. Aumentare il tempo limite del client non risolve una chiave scaduta, un elemento bloccato o una quota giornaliera esaurita.",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Riferimento per risolvere tentativi e tempi scaduti di rclone: panoramica rclone di dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per risolvere tentativi e tempi scaduti di rclone: panoramica rclone di dosya. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body14": {
+    "text": "L’esecuzione corretta usa un numero finito di tentativi, rispetta i tempi del server, evita un ciclo parallelo troppo rapido e termina con contenuti di destinazione verificati. I rifiuti permanenti restano sospesi finché non cambia la condizione sottostante.",
+    "changed": false
+  },
+  "body16": {
+    "text": "Un’esecuzione con stato diverso da zero può lasciare salvati file o versioni precedenti, perché un’operazione su più file non è transazionale. Conserva i registri e controlla la destinazione prima di riprovare, soprattutto dopo il tempo scaduto di un PUT.",
+    "changed": false
+  },
+  "body18": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body20": {
+    "text": "- [Copiare con rclone](/integrations/rclone)\n- [Scaricare con rclone](/integrations/rclone-download)\n",
+    "changed": false
+  }
+}

@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-roles",
   "locale": "tr",
-  "revision": 1,
-  "title": "Yerleşik ve özel çalışma alanı rollerini seçme",
+  "revision": 2,
+  "title": "Yerleşik ve özel çalışma alanı rollerini seçin",
   "summary": "Sahip, Yönetici, Üye ve Görüntüleyen erişimini karşılaştırın; özel rol oluşturun ve amaçladığınızdan fazla erişim vermeden rol atayın.",
   "category": "workspaces",
   "articleSlug": "roles",

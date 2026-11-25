@@ -1,0 +1,67 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Seguire un invio non riuscito a una richiesta di file",
+    "summary": "Analizza i messaggi esatti dei caricamenti rifiutati o interrotti in una richiesta di file e riprova senza reinviare file già ricevuti.",
+    "verification": "Verificato rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; e {keep00004}. Il comportamento in produzione non è stato testato.",
+    "keyword0": "invio richiesta non riuscito",
+    "keyword1": "operazioni richiesta di file",
+    "keyword2": "guida dosya",
+    "keyword3": "condivisione file",
+    "alt7": "Mappa chiara e scura: leggere un errore di caricamento, risolverne la causa, riprovare un elemento e verificare la ricevuta.",
+    "alt8": "Pannello destinatari del proprietario per verificare se l’indirizzo personalizzato interessato è ancora in attesa dopo un invio non riuscito.",
+    "body0": "Un elemento non riuscito non è arrivato nell’elenco attivo dei caricamenti del proprietario della richiesta. Analizza il messaggio accanto al file, conserva gli elementi completati e riprova solo quelli non riusciti o annullati. I destinatari non devono avere un account dosya per usare una richiesta pubblica attiva.",
+    "body2": "{keep00005}{keep00006}{keep00007}{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}Parti dalla risposta esatta per file, così puoi risolvere regole, accesso, spazio o connessione senza duplicare gli invii riusciti. {keep00013}Apri lo screenshot a dimensione intera{keep00014}.{keep00015}{keep00016}",
+    "body4": "## Passaggi",
+    "body6": "1. Tieni aperta la pagina di caricamento e trova il file non riuscito. Annota nome, dimensione in byte e testo completo dell’errore.\n2. Lascia invariati gli elementi completati. La pagina conserva i successi precedenti e riprovare tutta la selezione può creare un secondo file nello spazio di lavoro con nome modificato per il conflitto.\n3. Correggi la causa descritta sotto. Se deve cambiare una regola, chiedi al proprietario di aggiornare la richiesta attiva prima di riprovare.\n4. Scegli {keep00028} sulla riga non riuscita. I tentativi multipart di file grandi riprendono la stessa sessione attiva e inviano solo le parti mancanti.\n5. Se un elemento bloccato non serve più, scegli {keep00029}. dosya interrompe la sessione multipart incompleta e libera il posto riservato al file; non rimuove un altro file già completato.\n6. Attendi la ricevuta finale. Indica che il richiedente ha i file, mostra byte totali e ora e include un riferimento. Invialo al proprietario se serve verificare la corrispondenza.",
+    "body8": "## Leggi il rifiuto esatto",
+    "body10": "Il browser controlla diverse regole prima di trasferire byte:",
+    "body12": "- {keep00037} indica che la richiesta accetta solo le estensioni elencate e l’elemento scelto non ne ha una.\n- **.ext is not accepted here - send ...** indica un’estensione non inclusa in {keep00030}.\n- {keep00038} rifiuta un elemento di zero byte.\n- {keep00039} confronta la dimensione locale con {keep00031}.\n- **There is no slot left on this request** indica che è stato raggiunto il numero massimo di file configurato.",
+    "body14": "Il server ricontrolla i dati ricevuti. Può restituire **File type .ext is not allowed. Accepted: ...**, **File is too large. Maximum size is X.Y MB** o **This request has reached its file limit.** Fa fede il numero effettivo di byte ricevuti. Un tentativo diretto in una sola parte oltre 50 MiB è rifiutato con **File exceeds the 50 MB limit for a single upload; use the multipart flow**.",
+    "body16": "I file oltre 50 MiB usano un caricamento multipart con parti da 10 MiB. dosya trasferisce fino a tre file in parallelo e un file multipart può inviare fino a tre parti simultaneamente. Il completamento attende ogni parte prevista; **Only X of Y parts uploaded. Upload remaining parts before completing.** indica che la sessione può ancora riprendere.",
+    "body18": "{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}Il proprietario può confrontare la ricevuta del mittente con questo pannello; un trasferimento non riuscito non cambia un destinatario in attesa in {keep00032}. {keep00022}Apri lo screenshot a dimensione intera{keep00023}.{keep00024}{keep00025}",
+    "body20": "## Errori di accesso, spazio e connessione",
+    "body22": "**This request has expired** o {keep00040} indica che la scadenza è passata; solo il proprietario può estendere la richiesta o crearne un’altra. **This request was closed** e {keep00041} indicano che il proprietario ha revocato l’accesso. In entrambi i casi i file già ricevuti restano nello spazio di lavoro.",
+    "body24": "**No request at this link** o **Request not found** indica un token non valido o eliminato. Chiedi al mittente un nuovo link invece di modificare l’URL. **Could not reach dosya.dev** è un problema di rete durante il caricamento della pagina.",
+    "body26": "Se l’accesso tramite password scade durante un trasferimento, la pagina mette in pausa il lavoro restante e mostra **Your access timed out**. Inserisci la password attuale per continuare; i file già ricevuti non vanno persi. Dopo troppi tentativi errati, **Too many attempts. Unlocking is paused for 15 minutes - ask the sender for the password rather than guessing.** Attendi l’intervallo completo o ottieni la password corretta.",
+    "body28": "**This upload request can no longer accept files.** indica che la destinazione è stata completamente bloccata dopo la creazione del link. Gli errori di quota richiedono che il proprietario liberi spazio o modifichi la capacità dello spazio di lavoro. Nessuna delle due condizioni si risolve cambiando browser o riprovando ripetutamente.",
+    "body30": "**The connection dropped. Nothing was saved.** riguarda quel tentativo non riuscito. Riprova quando la connessione è stabile. Una sessione multipart che mostra **Upload session is no longer active - start the upload again** non può riprendere; scegli di nuovo il file per creare una nuova sessione. **Failed to finalize upload in storage** e **Failed to record file** richiedono un nuovo tentativo dopo il ripristino del servizio.",
+    "body32": "## Note su piattaforme e regole",
+    "body34": "Chi carica usa la pagina pubblica nel browser su desktop o telefono. I dispositivi con puntatore offrono **Browse files** e **Choose a folder**; quelli touch mostrano **Photo library**, **Take a photo** e **Browse files**. Il proprietario gestisce limiti e destinazione della richiesta nell’app web dosya; desktop e mobile non consentono di cambiare destinazione.",
+    "body36": "L’accesso al caricamento della richiesta non richiede un ruolo separato per il destinatario né un piano a pagamento. Il proprietario dello spazio di lavoro resta soggetto a quota, scadenza, password, estensioni, dimensione in byte, numero di file e blocchi della destinazione. Un tentativo rifiutato o interrotto libera intenzionalmente il posto riservato; un caricamento completato ne consuma uno.",
+    "body38": "## Risultato previsto",
+    "body40": "Si riprova solo l’elemento non riuscito, l’avanzamento arriva al completamento e la ricevuta finale indica byte accettati e ora. Il proprietario vede una sola volta il nuovo file attivo, mentre i caricamenti precedenti rimangono invariati.",
+    "body42": "## Risoluzione dei problemi",
+    "body44": "**Il tentativo ripete un errore di estensione o dimensione.** Il file viola ancora le regole attuali. Scegli un file consentito o chiedi al proprietario di cambiare {keep00033} o {keep00034}; rinominare l’estensione non modifica il contenuto effettivo.",
+    "body46": "**La pagina indica che tutti i posti sono occupati.** Il proprietario deve aumentare {keep00035}, rimuovere un caricamento precedente adatto tramite una procedura autorizzata o creare un’altra richiesta. Riprovare non può superare il limite atomico dei posti.",
+    "body48": "**Il proprietario non trova il file dopo la ricevuta.** Fornisci riferimento, nome del file, numero di byte e ora. Il proprietario dovrebbe controllare destinazione attuale della richiesta, ambito di visibilità e cestino invece di chiederti subito un nuovo invio.",
+    "body50": "**Un elemento annullato appare di nuovo pronto.** L’annullamento prepara il file per un altro tentativo. Usa {keep00036} per abbandonare la sessione incompleta o rimuovilo dall’elenco se l’interfaccia offre quel controllo.",
+    "body52": "## Guide correlate",
+    "body54": "- [Creare una richiesta di file]({keep00026})\n- [Gestire una richiesta di file]({keep00027})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body14": {
+      "nbsp": "50 MB è parte del messaggio originale del server.",
+      "term": "Upload compare nel messaggio originale del server."
+    },
+    "body24": {
+      "term": "Reach compare nel messaggio originale e significa raggiungere."
+    },
+    "body28": {
+      "term": "Upload è nel messaggio originale; free significa liberare spazio."
+    },
+    "body30": {
+      "term": "Upload e storage sono nei messaggi originali; select significa scegliere."
+    },
+    "body34": {
+      "term": "Folder fa parte dell’etichetta originale non presente nel catalogo."
+    },
+    "body44": {
+      "term": "Select significa scegliere, non il tasto centrale del telecomando."
+    },
+    "body48": {
+      "term": "Upload è reso con invio nel contesto."
+    }
+  }
+}

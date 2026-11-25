@@ -2,7 +2,7 @@
 {
   "articleId": "hc-duplicates-run-scan",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Executar uma verificação de duplicatas exatas",
   "summary": "Entenda quando a verificação de duplicatas exatas do dosya pode funcionar, a limitação ao armazenamento D1, o teto de 256 MiB, o progresso, a visibilidade e o sentido de resultados vazios.",
   "category": "files",
@@ -26,7 +26,7 @@
 ---
 O dosya encontra duplicatas exatas em uma rotina em segundo plano. Abrir **Duplicatas** não inicia uma verificação sob demanda. A página web atual não tem botão **Run scan**. A opção precisa ser ativada pela API de configurações do espaço de trabalho por uma sessão cuja função tenha **Acessar configurações** e **Alterar busca de duplicatas**, ou por um operador. Os clientes disponíveis não exibem essa opção.
 
-<figure class="help-screenshot"><a href="/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp"><img src="/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp" alt="Mapa em quatro etapas da verificação de duplicatas: ativação por espaço de trabalho, cálculo de hash agendado, contador e grupos de conteúdo exato no dosya." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Após ativar a verificação de duplicatas, o dosya enfileira arquivos elegíveis, calcula o hash de candidatos de conteúdo exato em lotes agendados e atualiza Duplicatas enquanto há trabalho pendente. <a href="/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp">Abrir captura de tela em tamanho real</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp"><img src="/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp" alt="Mapa em quatro etapas da verificação de duplicatas: ativação por espaço de trabalho, cálculo de hash agendado, contador e grupos de arquivos com conteúdo idêntico no dosya." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Após ativar a verificação de duplicatas, o dosya enfileira arquivos elegíveis, calcula o hash de arquivos candidatos a duplicatas exatas em lotes agendados e atualiza Duplicatas enquanto há trabalho pendente. <a href="/screenshots/duplicates-run-scan-help-workflow-2026-10-14.webp">Abrir captura de tela em tamanho real</a>.</figcaption></figure>
 
 ## Passos
 
@@ -44,13 +44,13 @@ Arquivos maiores que 268.435.456 bytes (256 MiB) são marcados como grandes de
 
 Em um espaço de trabalho `data_home = do`, um contador pendente que não cai é compatível com a limitação conhecida do scanner. Hashes existentes ainda podem gerar grupos, mas esperar mais ciclos do cron não calcula o hash dos registros na fila do objeto. Contate o suporte enquanto o produto não tiver um scanner que use o repositório adequado.
 
-O resultado também respeita os limites de quem visualiza. Um membro restrito a uma pasta só vê essa subárvore. Arquivos ocultos para ele são removidos antes do agrupamento. Uma cópia oculta não aparece nem deixa um grupo enganoso de um arquivo só. Membros com **Hide files** veem conteúdo oculto conforme a regra de visibilidade privilegiada do produto.
+O resultado também respeita os limites de quem visualiza. Um membro restrito a uma pasta só vê essa subárvore. Arquivos ocultos para ele são removidos antes do agrupamento. Uma cópia oculta não aparece nem faz com que seja exibido um grupo enganoso com um único arquivo. Membros com **Ocultar arquivos e pastas** veem conteúdo oculto conforme a regra de visibilidade privilegiada do produto.
 
 Se o carregamento der erro, a página mostra **Não foi possível carregar as duplicatas** com **Repetir**. **Verificando seus arquivos** indica que ainda há trabalho elegível. Quando o valor pendente chega a zero, o estado vazio final informa **Nenhuma duplicata encontrada** e **Todos os arquivos deste espaço de trabalho são únicos. Novos envios são verificados automaticamente.**
 
 ## Resultado esperado
 
-Em um espaço de trabalho com D1 e verificação ativada, arquivos elegíveis são processados automaticamente, o contador pendente cai em execuções agendadas sucessivas e grupos de conteúdo exato ficam disponíveis sem alterar o conteúdo dos arquivos. Um espaço de trabalho `data_home = do` não chega a esse resultado pelo scanner atual. O cálculo de hash só faz leitura. A exclusão só acontece se você escolher cópias separadamente e confirmar movê-las à lixeira.
+Em um espaço de trabalho com D1 e verificação ativada, arquivos elegíveis são processados automaticamente, o contador pendente cai em execuções agendadas sucessivas e grupos de arquivos com conteúdo idêntico ficam disponíveis sem alterar o conteúdo dos arquivos. Um espaço de trabalho `data_home = do` não chega a esse resultado pelo scanner atual. O cálculo de hash só faz leitura. A exclusão só acontece se você escolher cópias separadamente e confirmar movê-las à lixeira.
 
 ## Guias relacionados
 

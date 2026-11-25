@@ -1,0 +1,53 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Controllare i permessi delle app IA",
+    "summary": "Interpreta le etichette del consenso IA, limita l’autorizzazione a uno spazio di lavoro accessibile in lettura, rimuovi l’accesso facoltativo all’account e rifiuta callback sospetti.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; e {keep00011}. Esaminati il codice locale e i contratti dei test unitari; nessuna decisione OAuth inviata in produzione.",
+    "keyword0": "ambiti app IA",
+    "keyword1": "ambito lettura file",
+    "keyword2": "accesso account",
+    "keyword3": "archiviazione cloud",
+    "alt7": "Schema della verifica dei permessi: contrassegno del callback, selettore dello spazio di lavoro, lettura dei file obbligatoria e accesso all’account facoltativo.",
+    "alt8": "Restrizioni di protocollo, spazio di lavoro e scadenza delle chiavi API che non valgono per il consenso OAuth IA.",
+    "body0": "La schermata di consenso definisce i limiti effettivi del collegamento IA. dosya riconosce solo {keep00012} e {keep00013}, vincola l’autorizzazione a uno spazio di lavoro e scarta gli ambiti richiesti sconosciuti.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Valuta prima la destinazione, poi scegli lo spazio di lavoro e conserva solo l’accesso facoltativo necessario al client. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Cosa significano i controlli",
+    "body6": "| Controllo del consenso | Accesso concesso |\n| --- | --- |\n| {keep00045} | Limita l’identità del connettore all’ID di quel singolo spazio di lavoro. Gli altri spazi di lavoro e il Vault restano esclusi dall’autorizzazione. |\n| **Ricerca e lettura dei file in “_spazio di lavoro_”** | L’ambito obbligatorio {keep00014}. Consente di trovare e leggere i file, perciò dosya non offre un collegamento senza questo permesso. |\n| {keep00046} | L’ambito facoltativo {keep00015}. Consente al client di leggere informazioni sul piano e sullo spazio di archiviazione; deselezionalo se servono solo i file. |\n| **Consenti a _nome_** | Approva la destinazione mostrata e gli ambiti selezionati. |\n| {keep00047} | Conclude la richiesta con un rifiuto senza creare un’autorizzazione utilizzabile. |",
+    "body8": "La pagina indica anche due esclusioni permanenti per questo connettore: non può modificare, condividere o eliminare contenuti né aprire dati del Vault o di spazi di lavoro non selezionati. Il tuo ruolo nello spazio di lavoro potrebbe già limitare l’accesso ad alcuni file; il permesso OAuth non amplia mai l’accesso previsto dalla tua appartenenza.",
+    "body10": "## Passaggi",
+    "body12": "1. Confronta l’identità dell’app con l’azione appena eseguita. Un contrassegno che inizia con **Verificato:** si basa sul nome host esatto del callback, non sul nome dichiarato dall’app stessa. dosya riconosce attualmente {keep00016}, {keep00017}, {keep00018} e {keep00019} per la verifica del marchio.\n2. Considera **Non verificato · invia a _host_** un’indicazione della destinazione. Approva solo se quell’host appartiene al client che hai configurato intenzionalmente. Per un callback localhost, continua solo mentre l’app locale prevista è in attesa di accesso.\n3. Controlla {keep00048}. Il menu contiene gli spazi di lavoro non E2EE idonei di cui sei membro; scegliere uno spazio non ti aggiunge come membro né cambia il tuo ruolo.\n4. Lascia selezionato **Ricerca e lettura dei file in “_spazio di lavoro_”**. È richiesto dal server delle risorse e viene sempre inserito anche se il client non lo ha chiesto.\n5. Decidi se il client ha bisogno di informazioni sull’account. In caso contrario, deseleziona {keep00049}. dosya concede gli ambiti facoltativi solo se il client li ha richiesti, la pagina li ha proposti e tu li hai lasciati selezionati.\n6. Leggi **L’accesso viene concesso a _host_** e l’email dell’account in fondo alla pagina. Se uno dei due non è quello previsto, scegli {keep00050}, chiudi la richiesta nel client e verifica prima di riprovare.\n7. Dopo l’approvazione, apri {keep00051} e confronta lo spazio di lavoro e le etichette della riga con la tua scelta. Le etichette sono {keep00052} e {keep00053}.",
+    "body14": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}Queste restrizioni delle chiavi API riguardano credenziali riutilizzabili per sviluppatori. Un’autorizzazione IA è in sola lettura, limitata allo spazio di lavoro scelto e gestita in App IA collegate. {keep00039}Apri lo screenshot a dimensione intera{keep00040}.{keep00041}{keep00042}",
+    "body16": "## Risultato previsto",
+    "body18": "Il collegamento salvato indica esattamente uno spazio di lavoro e mostra sempre {keep00054}. {keep00055} compare solo se hai approvato {keep00020}. La lettura dei file nello spazio scelto va a buon fine; il connettore non può scrivere, condividere, eliminare, esaminare un altro spazio di lavoro o accedere a uno spazio E2EE.",
+    "body20": "Puoi revocare l’approvazione scollegando l’autorizzazione. L’azione impedisce l’uso successivo dei token, ma non può recuperare i contenuti dei file o le informazioni sull’account già ricevuti dal client. I limiti del piano gratuito sono conteggiati separatamente per ogni autorizzazione: **100 letture di testo** e **25 conversioni di immagini**, azzerate a mezzanotte UTC; nei piani a pagamento i valori predefiniti attuali non limitano i due contatori.",
+    "body22": "## Rifiutare o risolvere i problemi in sicurezza",
+    "body24": "- Scegli {keep00056} se l’host di callback, l’identità del client, l’email dell’account o lo spazio di lavoro non corrisponde alle tue aspettative.\n- {keep00057} indica che l’account non ha opzioni idonee; spostare dati fuori da uno spazio E2EE solo per soddisfare un connettore cambia il loro perimetro di sicurezza.\n- Se {keep00058} non è disponibile, scegli uno spazio di lavoro. Il pulsante resta disattivato finché il campo dello spazio di lavoro è vuoto.\n- Una richiesta di consenso scaduta restituisce {keep00021} e la pagina invita a ricominciare. Il riferimento valido dieci minuti non può essere esteso né riutilizzato.\n- Gli ambiti sconosciuti non vengono mostrati né concessi. Se un client sostiene di aver ricevuto un permesso assente dalla schermata, scollega la riga e considera il comportamento un problema del client esterno.",
+    "body26": "## Guide correlate",
+    "body28": "- [Collegare un’app IA]({keep00043})\n- [Scegliere i permessi di una chiave API]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source refers to code, not file origin."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud is a service category, not quota space."
+    },
+    "body0": {
+      "term": "Collegamento describes an app connection."
+    },
+    "body6": {
+      "term": "Collegamento describes an app connection."
+    },
+    "body18": {
+      "term": "The sentence states the permitted actions directly; reach is a verb and collegamento is an app connection."
+    },
+    "body24": {
+      "term": "Riferimento describes the temporary consent handle."
+    },
+    "alt7": {
+      "term": "The scope is described by the access it grants; the concise alt text avoids repeating ambito."
+    }
+  }
+}

@@ -2,9 +2,9 @@
 {
   "articleId": "hc-request-upload",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Dosya isteği üzerinden yükleyin",
-  "summary": "dosya.dev hesabı olmadan gönderin. Uzantı, boyut ve yuva kurallarına uyun, kesilen aktarımı kurtarın, teslim alındı belgesini saklayın.",
+  "summary": "dosya.dev hesabı olmadan gönderin. Uzantı, boyut ve yuva kurallarına uyun, kesilen aktarımı kurtarın, alındıyı saklayın.",
   "category": "sharing",
   "articleSlug": "request-upload",
   "status": "published",
@@ -49,7 +49,7 @@ Süresi dolan sayfa **This request has expired**, geçersiz istek **This request
 
 1. **Password** altına istek parolasını girip **Unlock** seçin.
 2. Yanlışsa sayfa kuralları göstermeden sunucu hatasını gösterir.
-3. **Too many attempts. Unlocking is paused for 15 minutes - ask the sender for the password rather than guessing.** Ara bitene kadar parola girmeyin.
+3. **Too many attempts. Unlocking is paused for 15 minutes - ask the sender for the password rather than guessing.** Bekleme süresi bitene kadar parola girmeyin.
 
 Başarılı parola izni 30 dakikadır. Aktarımda biterse **Your access timed out** ve **Unlock and continue** görünür. Güncel parola kalan dosyayı sürdürür, alınmış satırlar yeniden gönderilmez.
 
@@ -81,7 +81,7 @@ Seçilen klasör güvenli göreli alt klasörleri hedef altında tutar. Dışar�
 
 50 MiB veya altındaki dosyalar tek istekle yüklenir. Kesilen bağlantı **The connection dropped. Nothing was saved.** diyebilir ama bu istemci mesajı sunucunun dosyayı kaydedip yanıtı kaybetmeden önce hata verdiğini kanıtlamaz. Alındıyı ve geri dönünce önceki gönderimleri kontrol edin. Belirsiz yüklemeyi tekrarlamadan gönderene hedefi doğrulatın. Alınmış kopya yoksa **Retry** tüm dosyayı yeniden gönderir.
 
-50 MiB üstü dosya 10 MiB parçalarla sürdürülebilir çok parçalı yükleme kullanır. Sayfa tek dosyanın üç parçasını paralel gönderebilir. Aynı açık sayfa kaynak ve oturum kimliğini tutarken **Retry** aynı oturumu kullanır ama parça isteklerini 1 numaradan başlatır. Tarayıcı her isteği tekrarlar. Kayıtlı parça numarasında sunucu nesne deposuna baytları yeniden yüklemeden kayıtlı sonucu döndürür. Tamamlanma dosya kaydından önce toplamı kontrol eder. Yenileme bellekteki hazır kuyruğu, kaynak baytlarını ve deneme bağlamını kaybettirir. Sonradan yeniden seçmek sürdürmez, yeni yükleme açar. Son tamamlama isteği sonrası hata belirsizdir. **Retry** seçmeden aynı isteği başka sekmede açıp eski gönderimlere bakın, alındı yoksa gönderene sorun.
+50 MiB üzerindeki dosyalar, devam edilebilir çok parçalı yüklemeyle 10 MiB'lik parçalar halinde aktarılır. Sayfa, tek bir dosyanın üç parçasını paralel olarak gönderebilir. Aynı sayfa açık kalıp kaynak ile oturum kimliğini tuttuğu sürece **Retry** aynı oturumu kullanır, ancak parça isteklerini 1 numaradan başlatır. Tarayıcı her isteği tekrarlar. Sunucu, kayıtlı bir parça numarası için baytları nesne deposuna yeniden yüklemeden kayıtlı sonucu döndürür. Tamamlama aşamasında, dosya kaydedilmeden önce toplam kontrol edilir. Sayfayı yenilemek, bellekteki hazır kuyruğun, kaynak baytlarının ve deneme bağlamının kaybolmasına neden olur. Dosyayı sonradan yeniden seçmek önceki yüklemeyi sürdürmez; yeni bir yükleme başlatır. Son tamamlama isteğinden sonra oluşan bir hatada sonuç belirsizdir. **Retry** seçeneğini seçmeden önce aynı isteği başka bir sekmede açıp önceki gönderimlere bakın. Alındı yoksa gönderene sorun.
 
 Çok parçalı satırı iptal etmek/bırakmak tarayıcı isteklerini durdurup sunucuya mümkün olduğunca iptal gönderir. Kabul edilen iptal iki ayrı yazmayı dener: oturumu kapatma ve ayrılan istek yuvasını bırakma. İkisi de beklemede kalabilir. Yerel iptal veya başarılı iptal yanıtı yuvanın hemen geri geleceğini garanti etmez. Süresi dolmuş parola izni iptal isteğinin yazmalara ulaşmasını engelleyebilir. Tamamlanmış oturum, dosyanın kullandığı yuvayı koruduğu için çakışma döndürür. Yerel iptalin sunucu tamamlamasını geri aldığını varsaymak yerine isteği kontrol edin.
 
@@ -91,7 +91,7 @@ Gönderen uzantı listesini, tek dosya boyutunu ve en fazla sayıyı seçer. dos
 
 Yaygın tam yanıtlar:
 
-- **This request has reached its file limit.** Sahip üst sınırı artırabilir/temizleyebilir veya yeni istek açabilir. İstenmeyen gönderimi asıl yükleyen etkin sayfadan kalıcı geri çekebilir. Sahibin normal silmesi yuvayı geri vermez.
+- **This request has reached its file limit.** Sahip üst sınırı artırabilir/temizleyebilir veya yeni istek açabilir. İstenmeyen gönderimi asıl yükleyen etkin sayfadan kalıcı olarak geri çekebilir. Sahibin normal silmesi yuvayı geri vermez.
 - **File type ._ext_ is not allowed. Accepted: ...** İzinli kaynak seçin veya kural değişimi isteyin.
 - **File is too large. Maximum size is _N.N_ MB.** Küçük dosya veya yüksek tek dosya sınırı kullanın.
 - **This upload request can no longer accept files.** Hedef klasör, dosya isteği oluşturulduktan sonra kilitlendi.
@@ -103,7 +103,7 @@ Sunucu tarayıcının boyutuna güvenmek yerine alınan baytları ölçer. Son a
 
 Normal genel bağlantıda dosya.dev 30 gün HttpOnly tarayıcı çerezinde yüksek entropili ziyaretçi sırrı, yüklemede yalnızca özetini tutar. Aynı tarayıcıda yeniden açınca yalnızca o ziyaretçinin eski gönderimi listelenir ve geri çekilebilir. Davetli URL aynı ayrımı alıcı belirteciyle yapar.
 
-Çerez temizlemek, tarayıcı değiştirmek veya kişisel URL kaybı teslim edilen dosyayı silmeden dönüş görünümünü kaybettirebilir. Genel sayfa başka yükleyenin dosyalarını veya alanın kalanını asla listelemez.
+Çerez temizlemek, tarayıcı değiştirmek veya kişisel URL adresini kaybetmek, teslim edilen dosyayı silmeden önceki gönderimlerinize erişiminizi kaybetmenize neden olabilir. Genel sayfa başka yükleyenin dosyalarını veya alanın kalanını asla listelemez.
 
 Eski yüklemeyi geri çekmek alınmış dosyayı alandan siler. Genel sayfadan geri alınamaz. Yalnızca gönderen teslim kopyasının kaldırılmasını onaylıyorsa kullanın.
 

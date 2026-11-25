@@ -1,0 +1,58 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "フォルダーとその内容を移動する",
+    "summary": "データをコピーせずにdosyaのフォルダー階層全体を移動し、ロール、バックアップのロック、名前の重複、同じ場所、循環による拒否に対処します。",
+    "verification": "⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧と照らしてローカルで確認しました。このドキュメントの更新時に本番環境の動作はテストしていません。",
+    "keyword0": "フォルダーの移動",
+    "keyword1": "フォルダー管理",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ",
+    "keyword4": "ファイル管理",
+    "alt8": "dosyaのフォルダー移動の流れ。移動元のパンくずリスト、移動先の選択、循環チェック、更新後のパスを示しています。",
+    "alt9": "フォルダー階層全体の有効な親を選ぶdosyaの移動先フォルダー選択画面。",
+    "body0": "フォルダーを移動すると、同じワークスペース内でフォルダーとその有効な階層全体の親が変わります。配下のファイルのアップロード、複製、再暗号化は行われません。",
+    "body2": "⟦KEEPTOKENH⟧⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧移動先がルートフォルダーの新しい親になり、内部のファイルとフォルダーはすべてその下に残ります。⟦KEEPTOKENP⟧スクリーンショットを原寸で開く⟦KEEPTOKENQ⟧。⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧",
+    "body4": "## 始める前に",
+    "body6": "- ⟦KEEPTOKENF⟧を持つロールを使ってください。dosyaはフォルダーの構造上の移動にこの権限を使います。\n- フォルダーにアクセス範囲を制限されたメンバーの場合、APIは移動元フォルダーが割り当てられた階層内にあることを要求します。移動先については、同じワークスペース内の有効で表示可能なフォルダーかどうかのみを確認します。dosyaの選択画面は表示する選択肢を絞る場合がありますが、移動エンドポイントは移動先に移動元のアクセス範囲チェックを適用しません。\n- ロックされたWordPressバックアップは移動も名前変更もできず、他のフォルダーをその保護された階層に移動することもできません。\n- 移動先の同階層に同じ名前のフォルダーがないか確認してください。移動によって2つのフォルダー階層が統合されることはありません。",
+    "body8": "## 手順",
+    "body10": "1. ⟦KEEPTOKENAE⟧で移動元フォルダーのメニューを開き、Webまたはデスクトップでは⟦KEEPTOKENAF⟧を選択します。モバイルでは⟦KEEPTOKENAG⟧と表示されます。\n2. ⟦KEEPTOKENAH⟧または⟦KEEPTOKENAI⟧で新しい親フォルダーを探します。ワークスペースのルートに移動する場合は、選択画面を最上位のままにします。\n3. 移動先のパンくずリストが移動元フォルダー内を指していないことを確認します。\n4. ⟦KEEPTOKENAJ⟧または⟦KEEPTOKENAK⟧を選び、⟦KEEPTOKENAL⟧または⟦KEEPTOKENAM⟧が表示されるまで待ちます。\n5. 移動元の親フォルダーを更新し、その階層からフォルダーが消えたことを確認します。\n6. 移動先を開き、新しいパンくずリストを確認して、内部の代表的なファイルとサブフォルダーを確認します。",
+    "body12": "⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧移動するルートフォルダーを格納する親を選択します。子項目を個別に選ぶ必要はありません。⟦KEEPTOKENY⟧スクリーンショットを原寸で開く⟦KEEPTOKENZ⟧。⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body14": "## 操作後の状態",
+    "body16": "フォルダーのIDと保存名は変わらず、すべての子孫の関係も維持されます。ワークスペースのストレージ使用量は変わりません。パスを使うクライアントでは、次の一覧更新または同期スナップショット後に古いパスが消え、新しいパスが表示されます。",
+    "body18": "## トラブルシューティング",
+    "body20": "- **「You don’t have permission to move folders.」** 管理者に⟦KEEPTOKENG⟧を依頼するか、権限のあるメンバーに移動を依頼してください。\n- **「Destination folder not found.」** 移動先が削除された、ロールから非表示になっている、別のワークスペースにある、または選択画面の情報が古い可能性があります。更新して表示可能な移動先を選んでください。\n- **「Folder is already here.」** 選択した親はすでに現在の親です。再試行せずキャンセルしてください。\n- **「Cannot move a folder into itself」または「Cannot move a folder into its own subfolder.」** 上位または別の階層を選んで移動してください。階層のどの部分も変更されていません。\n- **「A folder with this name already exists in the target folder.」** 先に同階層のいずれかの名前を変更してください。dosyaは両方の階層を分けたままにし、内容を上書きしません。\n- **マウント済みクライアントに古いパスが残る場合** そのクライアントのフォルダー一覧を更新してください。APIはWeb、同期、WebDAV、S3のパスキャッシュを無効化しますが、クライアント自身のキャッシュ表示が短時間残ることがあります。",
+    "body22": "## 関連ガイド",
+    "body24": "- [ファイルを整理する](⟦KEEPTOKENAC⟧)\n- [ファイルの移動と名前の変更](⟦KEEPTOKENAD⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Context-specific wording for 'place', 'copying'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "verification": {
+      "term": "Context-specific wording for 'update'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "alt8": {
+      "term": "Context-specific wording for 'workflow', 'source', 'destination'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "body0": {
+      "term": "Context-specific wording for 'duplicate'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "body2": {
+      "term": "Context-specific wording for 'open', 'destination', 'size'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "body6": {
+      "term": "Context-specific wording for 'locked', 'source', 'destination'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "body10": {
+      "term": "Context-specific wording for 'leave', 'open', 'source', 'destination'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "body12": {
+      "term": "Context-specific wording for 'open', 'size'; the matched glossary sense or grammatical form does not apply here."
+    },
+    "body20": {
+      "term": "Context-specific wording for 'destination folder', 'part'; the matched glossary sense or grammatical form does not apply here."
+    }
+  }
+}

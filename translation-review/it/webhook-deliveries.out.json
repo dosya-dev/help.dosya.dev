@@ -1,0 +1,65 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Controllare e reinviare gli invii webhook",
+    "summary": "Leggi stato, dettagli della risposta, tempi dei tentativi e identificativi degli invii webhook, poi invia di nuovo in sicurezza dopo aver corretto il servizio ricevente.",
+    "verification": "Codice sorgente esaminato il 2026-10-14. Verificati campi degli invii, etichette UI, paginazione, intervalli dei tentativi, timeout, acquisizione della risposta, reinvio, limiti delle richieste e disattivazione automatica in {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; e {keep00007}. Solo evidenze del repository locale; nessuna richiesta in produzione.",
+    "keyword0": "registro invii webhook",
+    "keyword1": "nuovo tentativo webhook",
+    "keyword2": "reinvio webhook",
+    "keyword3": "stato errore webhook",
+    "keyword4": "timeout webhook",
+    "alt8": "Mappa per risolvere un invio webhook dosya: riga di invio, correzione del ricevitore, reinvio e verifica senza duplicati.",
+    "alt9": "Schermata di configurazione Zapier di dosya, che non contiene la cronologia degli invii delle destinazioni webhook personalizzate.",
+    "body0": "Il registro degli invii mostra i tentativi di dosya, quando è previsto il prossimo e cosa ha restituito il ricevitore. Usalo per distinguere un problema di generazione dell’evento da un errore di rete, firma o applicazione. Correggi il ricevitore prima di reinviare manualmente un evento.",
+    "body2": "## Passaggi",
+    "body4": "Apri [Integrazioni → Webhook]({keep00045}), attiva lo spazio di lavoro previsto, trova la destinazione e scegli {keep00049}. {keep00050} mostra dieci righe per pagina con queste colonne:",
+    "body6": "- {keep00051} è il {keep00009} sottoscritto, ad esempio {keep00010}.\n- {keep00052} indica quando è stato aggiunto il record dell’invio.\n- {keep00053} è {keep00054}, {keep00055} o {keep00056}.\n- {keep00057} mostra lo stato HTTP, {keep00011} per un errore di trasporto registrato o {keep00012} se non è ancora stato salvato un risultato.\n- {keep00058} conta le richieste completate, inclusa la prima.\n- {keep00059} è compilato solo mentre un invio non riuscito resta in attesa.",
+    "body8": "Passa il puntatore sulla cella {keep00060} per leggere l’errore registrato o l’estratto della risposta. dosya conserva al massimo i primi 500 caratteri: restituisci un corpo breve e neutro come {keep00013}; non ripetere token, dati personali, stack trace o payload della richiesta nella conferma.",
+    "body10": "Ogni richiesta in uscita contiene sia {keep00014} sia {keep00015}. I tentativi automatici di un invio conservato usano gli stessi identificativi. {keep00061} manuale crea un nuovo ID di invio, mantenendo l’ID evento e il payload JSON originali. Deduplica le operazioni per ID evento per mantenere sicuri entrambi i percorsi.",
+    "body12": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}Parti dagli ID evento e invio, correggi l’errore registrato e verifica che lo stesso evento non possa produrre una seconda azione. {keep00032}Apri lo screenshot a dimensione intera{keep00033}.{keep00034}{keep00035}",
+    "body14": "## Capire i tentativi automatici",
+    "body16": "Qualsiasi stato HTTP da 200 a 299 è un successo. Una risposta non 2xx, un errore di rete, un URL della destinazione rifiutato o un ricevitore che non termina entro **10 secondi** conta come tentativo non riuscito. dosya può seguire un reindirizzamento HTTPS consentito; un altro resta un errore non 2xx.",
+    "body18": "Sono previsti **sei tentativi in totale**. Dopo il primo tentativo immediato non riuscito, i successivi sono programmati dopo **30 secondi, 2 minuti, 10 minuti, 1 ora e 6 ore**. I tempi di coda e rete possono allungare l’attesa osservata. Dopo il sesto errore, l’invio diventa {keep00062} e non ha un prossimo tentativo.",
+    "body20": "Una destinazione raggiunge {keep00063} dopo 15 tentativi di invio consecutivi non riusciti tra i suoi eventi. Un tentativo riuscito azzera quel conteggio. Quando la scheda indica {keep00064}, ripara prima il ricevitore e poi scegli {keep00065}; questo azzera il contatore ma non invia retroattivamente gli eventi di prodotto persi.",
+    "body22": "## Individua la causa di un tentativo non riuscito",
+    "body24": "1. Copia ID evento, ID invio, tipo di evento, risposta HTTP e ora registrata nel rapporto sull’incidente. Escludi firma e chiave segreta di firma.\n2. Confronta l’ID invio con il log di accesso del ricevitore. L’assenza di una richiesta indica normalmente problemi DNS, TLS, di convalida dell’indirizzo pubblico, firewall o timeout.\n3. Per una risposta 4xx, controlla l’analisi della firma e la route o il middleware di autenticazione del ricevitore. Per una risposta 5xx, correggi l’errore dell’applicazione prima di riprovare.\n4. Verifica che il gestore legga il corpo intatto e convalidi {keep00016} prima di analizzare il JSON.\n5. Riproduci il payload acquisito solo in un ambiente di test controllato, usando una firma volutamente non valida come test negativo. Non aggirare mai la verifica in produzione per rendere verde la riga.\n6. Fai salvare al ricevitore il record di deduplicazione e l’attività in coda prima di restituire 2xx.",
+    "body26": "Se {keep00066} non si apre, la gestione dei webhook richiede l’appartenenza allo spazio di lavoro e il permesso {keep00017}. L’API REST richiede inoltre una credenziale con accesso completo; altrimenti restituisce {keep00018}.",
+    "body28": "## Invia di nuovo dopo la correzione",
+    "body30": "Scegli {keep00067} sulla riga interessata. La notifica {keep00068} indica che è stato creato un nuovo record di invio; non prova ancora che il ricevitore lo abbia accettato. Torna alla pagina 1, aggiorna {keep00069} e cerca la nuova riga. Un successo dovrebbe mostrare una risposta 2xx e un tentativo.",
+    "body32": "La sequenza REST è:",
+    "body36": "L’endpoint dell’elenco accetta {keep00019} e limita {keep00020} a **10–100**, con valore predefinito 25. Una destinazione mancante restituisce {keep00021}; un invio che non le appartiene restituisce {keep00022}. Il reinvio manuale consente **20 chiamate per utente ogni 300 secondi** e può restituire 429 con {keep00023} se il limite viene superato.",
+    "body38": "{keep00036}{keep00037}{keep00038}{keep00039}{keep00040}Lo stato degli invii webhook personalizzati si trova in {keep00070}, non nella pagina separata di configurazione Zapier. {keep00041}Apri lo screenshot a dimensione intera{keep00042}.{keep00043}{keep00044}",
+    "body40": "## Risultato previsto",
+    "body42": "Il nuovo invio raggiunge {keep00071}, il log del ricevitore corrisponde ai suoi ID di invio ed evento e lo stato a valle cambia una volta. Conserva la riga originale non riuscita come prova dell’incidente; eliminare il webhook rimuove definitivamente la destinazione e tutta la cronologia degli invii.",
+    "body44": "## Guide correlate",
+    "body46": "- [Scegliere i tipi di evento sottoscritti]({keep00046})\n- [Verificare le firme prima dell’elaborazione]({keep00047})\n- [Risolvere errori di invio webhook]({keep00048})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Codice sorgente rende source."
+    },
+    "body4": {
+      "term": "Destinazione rende endpoint; scegli riguarda un controllo."
+    },
+    "body16": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body20": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body24": {
+      "term": "Confronta rende match come verbo."
+    },
+    "body30": {
+      "term": "Scegli riguarda un controllo, non il telecomando."
+    },
+    "body36": {
+      "term": "Endpoint è un termine tecnico; destinazione rende endpoint webhook."
+    },
+    "body42": {
+      "term": "Destinazione rende endpoint."
+    }
+  }
+}

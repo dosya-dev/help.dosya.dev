@@ -1,0 +1,56 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "読み取り専用のWebDAVマウントを調べる",
+    "summary": "APIキーのスコープ、ワークスペースのロール、スマートビューの対象、フォルダーアンカー、コンテンツのロックを確認し、dosyaのWebDAVマウントが読み取り専用になる原因を調べます。",
+    "verification": "2026-10-14に⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧を参照してローカルで実装を確認しました。本番環境への書き込みは試していません。",
+    "keyword0": "WebDAV 読み取り専用 調査",
+    "keyword1": "WebDAV接続の信頼性の詳細",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ連携",
+    "alt7": "拒否されたWebDAV操作を記録し、操作に対応するスコープを照合して、Allまたはアンカー付きツリーでテストし、製品のロックを確認する4段階の手順。",
+    "alt8": "マウント接続後のBrowse段階にOpen, edit, save filesと表示されるdosyaのWebDAVページ。",
+    "body0": "マウントでファイルを一覧表示できても、変更が拒否される原因はいくつかあります。APIキーが**Read only**である、ワークスペースのロールにアップロード、作成、名前変更、移動、削除の権限がない、対象が読み取り専用のスマートビューである、またはファイル、祖先フォルダー、Vault、WordPressバックアップがロックされている場合があります。",
+    "body2": "⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧拒否されたWebDAV操作を記録し、操作に対応するスコープを照合して、Allまたはアンカー付きツリーでテストし、製品のロックを確認する4段階の手順。⟦KEEPTOKENQ⟧スクリーンショットを原寸大で開く⟦KEEPTOKENR⟧。⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧",
+    "body4": "アンカーのないマウントでは⟦KEEPTOKENAF⟧が実際の書き込み可能なツリーを表します。⟦KEEPTOKENAG⟧、⟦KEEPTOKENAH⟧、⟦KEEPTOKENAI⟧、⟦KEEPTOKENAJ⟧、⟦KEEPTOKENAK⟧は、同じファイルを⟦KEEPTOKENAL⟧から変更できる場合でも、階層のない読み取り専用ビューです。フォルダーアンカー付きマウントに予約済みのスマートビューはないため、Documentsという名前の実際のフォルダーは通常のフォルダーのままです。",
+    "body6": "## 手順",
+    "body8": "1. 一意の名前の空フォルダーまたは小さなファイルで無害な操作を1回再現し、HTTPステータスまたはクライアントのテキストを記録してください。一覧表示、ダウンロード、アップロード、フォルダー作成、名前変更、移動、削除のどれが失敗したかも記録します。\n2. ⟦KEEPTOKENAM⟧で認証情報の⟦KEEPTOKENAN⟧を確認してください。**Read only**ではPUT、MKCOL、MOVE、DELETE、LOCKを実行できません。⟦KEEPTOKENAO⟧ではアップロードできますがダウンロードはできません。MOVEによる移動や名前変更とDELETEには⟦KEEPTOKENAP⟧が必要です。\n3. キーにWebDAVが含まれ、このワークスペースまたはアンカーにアクセスでき、IP、利用可能時間、使用量、容量、同時実行の条件を満たしていることを確認します。次にワークスペースのロールでWebDAVと実行するファイル操作そのものが許可されていることを確認してください。\n4. パスがスマートビューのラベルで始まる場合、⟦KEEPTOKENAQ⟧内のファイルの実際のフォルダーでテストをやり直してください。⟦KEEPTOKENAR⟧や⟦KEEPTOKENAS⟧から読み取れたことを、そのビューで書き込みできる証拠と考えないでください。\n5. 対象とその親のロック状態を確認してください。ロックされたファイル、封印された祖先、保護されたバックアップ、新しいコンテンツを受け入れられない移動先にはdosyaは423を返します。ロック解除にはWebDAVのLOCKトークンではなく、該当する製品の操作が必要です。\n6. 原因を修正してから1回再試行し、クライアントとdosyaのファイル画面の両方を更新してください。使い捨ての項目は作成またはアップロードが実際に確定したことを確認してから削除します。",
+    "body10": "⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧マウント接続後のBrowse段階にOpen, edit, save filesと表示されるdosyaのWebDAVページ。⟦KEEPTOKENZ⟧スクリーンショットを原寸大で開く⟦KEEPTOKENAA⟧。⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧",
+    "body12": "一般的なサーバーメッセージは次のとおりです。**API key scope 'read' cannot upload files**、**Upload not allowed**、**Folder creation not allowed**、**API key scope must be 'full' to move/rename**、**Delete not allowed**、**This is a read-only smart view**、**This role is not permitted to use WebDAV**。412は状態が変わったことによる事前条件の不一致で、読み取り専用アクセスを意味しません。429は使用量またはリクエストの制限であり、⟦KEEPTOKENH⟧に従ってください。",
+    "body14": "キーのスコープを広げても、制限されたワークスペースのロールやコンテンツのロックは回避できません。クライアントに必要な操作だけを許可する専用キーを使用してください。",
+    "body16": "## 期待される結果",
+    "body18": "拒否の原因となったキー、ロール、パス、条件、ロックが特定されます。許可された修正後、⟦KEEPTOKENAT⟧またはアンカー付きツリーで使い捨てファイルの書き込みが成功し、dosyaのファイル画面に表示されます。それ以外の場合、マウントは意図したとおり読み取り専用のままです。",
+    "body20": "## 関連ガイド",
+    "body22": "- [WebDAVで接続する](⟦KEEPTOKENAD⟧)\n- [WebDAVのロックと権限のエラーを解決する](⟦KEEPTOKENAE⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "verification": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "alt7": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "alt8": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body0": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body2": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body8": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body10": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body12": {
+      "term": "候補は別の文脈向けか固定された画面・プロトコル表記のため、この文脈に合う表現を使用しています。"
+    }
+  }
+}

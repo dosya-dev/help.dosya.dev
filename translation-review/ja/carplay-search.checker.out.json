@@ -1,0 +1,62 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "車載ディスプレイからdosyaの音声を検索する",
+    "summary": "Siri専用の車内音声検索と、結果が単一に絞られるかどうかのルールを説明します。候補が複数ある場合や結果がない場合、サインアウト中に何も再生されない場合の対処法も紹介します。",
+    "verification": "2026-10-14に⟦KEEPTOKENA⟧、voice.ts、⟦KEEPTOKENB⟧、controller.ts、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧に照らしてローカルで検証しました。本番環境のSiriとCarPlayは使用していません。",
+    "keyword0": "CarPlay 音声検索",
+    "alt8": "アクティブなワークスペースの検索、音声の絞り込み、一意の結果の再生、曖昧な結果では何も起きないことを示すSiri音声検索。",
+    "alt9": "一意のSiri検索を行う前に正確な音声ファイル名を確認するiPhoneのファイルプレビュー。",
+    "body0": "dosyaには文字入力用の⟦KEEPTOKENAI⟧コントロールやCarPlayの検索画面はありません。Siriによる車内検索は⟦KEEPTOKENF⟧で作成した権限付きiOSビルドにのみ含まれます。Appleの制限付きCarPlay Audio権限が利用できない間、通常のビルドにはSiriとCarPlayの連携が含まれません。有効な場合、Siriのインテントはアクティブなワークスペースを検索し、曖昧さのない1件の音声結果だけを再生します。",
+    "body2": "⟦KEEPTOKENL⟧⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧特徴的な検索語を使い、ワークスペースの検索で音声ファイルが1件だけ見つかり、一致するフォルダーがない場合に再生が始まります。⟦KEEPTOKENT⟧スクリーンショットを原寸で開く⟦KEEPTOKENU⟧。⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧",
+    "body4": "## 検索のルール",
+    "body6": "標準のSiri連携は、アプリの実行中にも、起動していない状態からの起動時にも検索語を受け取ります。dosyaはアクティブなワークスペースを読み取る前に保存済みセッションを復元します。",
+    "body8": "ワークスペースの検索にはロールの⟦KEEPTOKENG⟧権限が必要です。標準の最初のページにはファイルとフォルダーの検索結果がそれぞれ最大50件返されます。dosyaは一致するフォルダーを残し、ファイルは音声と認識されたものに絞ります。音声ファイルがちょうど1件で、一致するフォルダーがない場合に限り、音声処理は⟦KEEPTOKENAJ⟧という1曲の再生キューを作成して再生を試みます。",
+    "body10": "複数の音声結果、1件の音声とフォルダー、または音声なしのフォルダーは曖昧な結果として扱われます。フォルダーと音声がどちらも0件なら一致なしです。受信側は代替一覧も音声案内も提供しないため、いずれの場合も再生は変わりません。このSiri経路は2ページ目を要求しないため、最初のファイル50件またはフォルダー50件より後の一致は判断に影響しません。",
+    "body12": "唯一一致した音声もロックされていない必要があります。検索ではファイル自身の⟦KEEPTOKENH⟧が設定されたファイルも返され、現在の音声処理はこの場合も内部的に⟦KEEPTOKENI⟧と報告します。その後プレーヤーはロックされた曲を除外し、再生は変わらず、iPhoneに⟦KEEPTOKENAK⟧と表示します。",
+    "body14": "## 手順",
+    "body16": "1. iPhoneでサインインし、目的のワークスペースを選んで、⟦KEEPTOKENJ⟧権限のあるロールを使ってください。\n2. ロックされていない音声ファイルの名前から、フォルダー名と重ならない特徴的な部分を選んでください。\n3. 停車中にdosyaのSiri音声インテントを起動し、その言葉を話してください。\n4. 一意に一致した音声の再生が始まるのを待ってください。\n5. Now Playingに表示された名前が目的のファイル名と一致するか確認してください。\n6. 音が出ない場合は運転中に操作せず、後で検索語を調整するかフォルダーを閲覧してください。",
+    "body18": "⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧話す言葉が別のクラウド検索結果と重ならないよう、iPhoneでファイル名とフォルダーを確認してください。⟦KEEPTOKENAC⟧スクリーンショットを原寸で開く⟦KEEPTOKENAD⟧。⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧",
+    "body20": "## 結果",
+    "body22": "ロックされていない音声が1件見つかり、フォルダーと重複しなければ、1件の再生キューとして再生が始まります。検索で項目が変更されることはありません。",
+    "body24": "サインアウト中の起動、空の検索語、ワークスペースがない場合、APIの問題、曖昧な結果、一致なしの場合は再生が変わりません。エラーはCarPlayのアラートではなくiPhoneのログに記録されます。",
+    "body26": "## トラブルシューティング",
+    "body28": "- **Searchボタンがない。** Siriを使ってください。車内での文字入力検索はありません。\n- **正確なタイトルでも何も起きない。** 一致するフォルダー、もう1件の音声ファイル名、最初の50件より後の結果を確認してください。\n- **iPhoneに「このファイルは再生できません。」と表示される。** 唯一一致した音声ファイルがロックされています。**ファイル**でロックを解除してからSiri検索をやり直してください。\n- **このロールでは検索結果がない。** ワークスペースの管理者に⟦KEEPTOKENK⟧を依頼するか、すでに権限があるロールに切り替えてください。\n- **別のワークスペースが検索される。** 先にiPhoneのアクティブなワークスペースを変更してください。\n- **起動していない状態から起動しても音が出ない。** サインインを復元し、停車中にもう一度試してください。\n- **PDFが検索語に一致する。** 音声以外のファイルは除外されます。",
+    "body30": "## 関連ガイド",
+    "body32": "- [メディアプレビューの操作](⟦KEEPTOKENAG⟧)\n- [モバイルでファイルを閲覧する](⟦KEEPTOKENAH⟧)\n",
+    "keyword1": "車内オーディオ",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ",
+    "keyword4": "ファイル管理"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Context-specific wording: 'match' in source but none of [一致箇所] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body2": {
+      "term": "Context-specific wording: 'open' in source but none of [開封, 開封] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally. Context-specific wording: 'size' in source but none of [容量, 容量] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body8": {
+      "term": "Context-specific wording: 'track' in source but none of [トラック] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body10": {
+      "term": "Context-specific wording: 'leave' in source but none of [退出] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally. Context-specific wording: 'path' in source but none of [パス] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally. Context-specific wording: 'match' in source but none of [一致箇所] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body12": {
+      "term": "Context-specific wording: 'locked' in source but none of [ロック中] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally. Context-specific wording: 'track' in source but none of [トラック] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body16": {
+      "term": "Context-specific wording: 'match' in source but none of [一致箇所] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body18": {
+      "term": "Context-specific wording: 'open' in source but none of [開封, 開封] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally. Context-specific wording: 'size' in source but none of [容量, 容量] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body24": {
+      "term": "Context-specific wording: 'match' in source but none of [一致箇所] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    },
+    "body28": {
+      "term": "Context-specific wording: 'locked' in source but none of [ロック中] found in target; the glossary entry applies to a different sense or the Japanese sentence expresses this naturally."
+    }
+  }
+}

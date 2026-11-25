@@ -6,11 +6,10 @@ export const helpProducts = [
   {id:'extension',title:'Browser extension',summary:'Connect and save from your browser',href:'/extension',icon:'puzzle'},
   {id:'mobile',title:'Mobile app',summary:'Apps and photo backup',href:'/mobile',icon:'phone'},
   {id:'google',title:'Google Drive',summary:'Import files and folders',href:'https://dosya.dev/integration/google-drive/',image:'/integrations/google-color.svg'},
+  {id:'google-takeout',title:'Google Takeout',summary:'Import ZIP exports and photo albums',href:'/integrations/google-takeout-import',image:'/integrations/google-color.svg'},
   {id:'onedrive',title:'OneDrive',summary:'Setup in Dosya',href:'https://app.dosya.dev/integrations/onedrive',image:'/integrations/onedrive-color.svg',requiresSignIn:true},
   {id:'dropbox',title:'Dropbox',summary:'Setup in Dosya',href:'https://app.dosya.dev/integrations/dropbox',image:'/integrations/dropbox-color.svg',requiresSignIn:true},
-  // The authenticated setup screen checks plan and rollout eligibility. Reuse
-  // existing localized labels; this card does not promise access on every plan.
-  {id:'remote-rclone',title:'Import files and folders',summary:'Sign in to your Dosya account',href:'https://app.dosya.dev/integrations/remote-rclone',image:'/integrations/rclone-color.svg'},
+  {id:'remote-rclone',title:'Import from another cloud',summary:'Copy cloud files on dosya\'s servers',href:'/integrations/remote-import',image:'/integrations/rclone-color.svg'},
   {id:'zapier',title:'Zapier',summary:'Automate file workflows',href:'/integrations/zapier',image:'/integrations/zapier-color.svg'},
   {id:'n8n',title:'n8n',summary:'Build self-hosted file workflows',href:'https://dosya.dev/integration/n8n/',image:'/integrations/n8n-color.svg'},
   {id:'lightroom',title:'Lightroom Classic',summary:'Publish client galleries from Lightroom',href:'https://dosya.dev/integration/lightroom/',image:'/integrations/lightroom-color.svg'},

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-plan-choose",
   "locale": "fr",
-  "revision": 2,
+  "revision": 4,
   "title": "Choisissez un forfait adapté à vos besoins de stockage",
   "summary": "Comparez les capacités, les prix et les limites des forfaits dosya, puis choisissez une période de facturation dans le catalogue à jour avant de passer au paiement.",
   "category": "account",
@@ -25,7 +25,7 @@
     "stockage cloud"
   ],
   "sourceRevision": 7,
-  "sourceHash": "2836559e07d09b06f7d4a382bcd7966d0510060b0a9e357664598e39129f1c6f"
+  "sourceHash": "e8874c33cafacf0f33ddd6f60e57b3b260b9594ddb5d28a10a244d6eea68885d"
 }
 ---
 Utilisez le sélecteur à jour : dosya charge les forfaits actifs et leurs prix depuis le catalogue de facturation. Les capacités de repli sont Free 5 Go, Starter 100 Go, Plus 500 Go, Pro 1 To, Business 2 To, puis 4 To, 6 To, 8 To, 10 To et 20 To.
@@ -44,7 +44,7 @@ Utilisez le sélecteur à jour : dosya charge les forfaits actifs et leurs pri
 Prix mensuels de repli actuels : Starter 1,49 $, Plus 2,49 $, Pro 4,49 $, Business 6,99 $, 4 To 12,99 $, 6 To 19,49 $, 8 To 25,99 $, 10 To 32,49 $, 20 To 64,99 $. À l’année : 14,99 $, 24,99 $, 44,99 $, 64,99 $, 129,99 $, 194,99 $, 259,99 $, 324,99 $ et 649,99 $, respectivement. Dans l’UE, le paiement se fait en euros : 1,49 €, 2,49 €, 3,99 €, 6,49 €, 11,99 €, 17,99 €, 23,99 €, 29,99 € et 59,99 € par mois, ou 14,99 €, 24,99 €, 39,99 €, 59,99 €, 119,99 €, 179,99 €, 239,99 €, 299,99 € et 599,99 € par an. La facturation annuelle fait économiser 16 % par rapport au paiement mensuel, et 22 % sur Business. Les abonnements existants passent au nouveau prix, plus bas, à leur prochain renouvellement, sans prorata. Fiez-vous au sélecteur : les administrateurs peuvent modifier les valeurs du catalogue actif.
 
 
-<figure class="help-screenshot"><a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="Détail du stockage : forfait de base, suppléments, stockage obtenu par parrainage et limite totale pour prévoir la capacité." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>À partir du détail du stockage, calculez la capacité de base que le nouveau forfait doit fournir une fois les autres sources de stockage prises en compte. <a href="/screenshots/storage-breakdown-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="Détail du stockage : forfait de base, options, stockage obtenu par parrainage et limite totale pour prévoir la capacité." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>À partir du détail du stockage, calculez la capacité de base que le nouveau forfait doit fournir une fois les autres sources de stockage prises en compte. <a href="/screenshots/storage-breakdown-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Résultat attendu
 

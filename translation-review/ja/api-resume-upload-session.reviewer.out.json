@@ -1,0 +1,62 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "中断したAPIアップロードを再開",
+    "summary": "記録されたパート番号からマルチパートAPIアップロードを再開し、不足チャンクを安全に再試行して、予定された10 MiBのパートがすべて届いてから完了します。",
+    "alt7": "四つのパネルに、セッションのステータスの読み込み、不足するパート番号のアップロード、重複パートの安全な受け入れ、予定された全パート受信後の完了が表示されています。",
+    "alt8": "中断したAPIアップロードの再開に使用するAPIとSDKへのリンクがあるdosya開発者向け概要ページです。",
+    "body0": "dosyaは50 MiBを超えるとマルチパートアップロードを選択します。それ以下の空でないファイルでも`force_multipart: true`で指定できます。マルチパートセッションは10 MiBのパートを使用し、生のバイトオフセットではなくアップロード済みパート番号から再開します。",
+    "body4": "## 始める前に",
+    "body6": "- 完了するまで`session_id`、元ファイル、宣言した`file_size`、コンテンツハッシュがあればそれも保持します。\n- 同じdosyaユーザーとワークスペースで、元のセッションと変更されていないファイルを使って再開します。認証情報は許可された代替APIキーでもかまいません。セッションの初期化に使用したキーである必要はありません。\n- 未開始の保留中セッションは10分後にクリーンアップ対象となり、マルチパート作業はパートが届かないまま24時間経つと削除されることがあります。バケットの7日間のマルチパートライフサイクルは最後の安全策にすぎず、完了または失敗したセッションの行は7日後に削除されることがあります。保証された有効期限ではなく、ステータスを基準にしてください。",
+    "body8": "## 手順",
+    "body10": "1. `GET /api/upload/session_id/status`を呼び出します。`status`、`size_bytes`、`part_size`、`total_parts`、`bytes_uploaded`、`uploaded_parts`、`has_multipart`、完了によって生成済みの場合は`file_id`を読み取ります。\n2. ステータスがすでに完了を示し、`file_id`がある場合は、追加でアップロードせずそのファイルを確認します。アクティブなセッションでは1から`total_parts`までの不足する整数を計算します。\n3. ローカルの元ファイルの`(partNumber - 1) × part_size`に移動し、不足する各パートのみ`PUT /api/upload/session_id/part/partNumber`にアップロードします。最後のパートは10 MiBより短くてもかまいません。\n4. パート再送の成功レスポンスにある`already_uploaded: true`は重複ではなく確認として扱います。通信障害後はステータスを再確認してください。接続が切れる前にサーバーがパートを保存した可能性があります。\n5. ステータスに予定された全パートが表示されてから`POST /api/upload/session_id/complete`を送信します。`Only N of M parts uploaded. Upload remaining parts before completing.`が返された場合は不足パートの計算に戻ります。\n6. 完了時の受領情報にファイルIDがあることを確認し、メタデータを取得して最終的な実測サイズまたは設定したハッシュを比較します。検証後にのみローカルの再開記録を削除します。",
+    "body14": "## 期待される結果",
+    "body16": "予定されたすべてのパート番号がステータスに表示され、完了時に保存済みファイルの受領情報が返されます。メタデータを読み取ると完成したオブジェクトが表示されます。記録済みパートを再送してもパートは重複しません。",
+    "body18": "## トラブルシューティング",
+    "body20": "**ステータスが存在しないか期限切れ。** 古いセッションを再開できなくなったことを確認してから、新しいセッションを開始してください。",
+    "body22": "**ローカルの元ファイルが変更された。** 再開を中止してください。あるバイト列のパート番号を別のバイト列の完了に安全に使用することはできません。",
+    "body24": "**完了時にパート不足が報告される。** `uploaded_parts`を基準に不足する番号のみアップロードし、再度完了を呼び出してください。`bytes_uploaded`をバイトオフセットによる再開として扱わないでください。",
+    "verification": "2026-10-15にapps/api/src/pages/api/upload/init.ts、apps/api/src/pages/api/upload/[sessionId]/status.ts、apps/api/src/pages/api/upload/[sessionId]/part/[partNumber].ts、apps/api/src/pages/api/upload/[sessionId]/complete.ts、apps/api/src/lib/upload/session-id.ts、apps/api/src/lib/upload/stale-multiparts.ts、apps/api/src/pages/api/billing/cron.ts、apps/api/src/middleware.tsを照合してローカルで確認しました。本番環境での確認は行っていません。",
+    "keyword0": "API アップロード",
+    "keyword1": "REST API アップロードセッション",
+    "keyword2": "dosya ヘルプ",
+    "keyword3": "クラウドストレージ API",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" alt=\"四つのパネルに、セッションのステータスの読み込み、不足するパート番号のアップロード、重複パートの安全な受け入れ、予定された全パート受信後の完了が表示されています。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>四つのパネルに、セッションのステータスの読み込み、不足するパート番号のアップロード、重複パートの安全な受け入れ、予定された全パート受信後の完了が表示されています。 <a class=\"workflow-map-full\" href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-resume-upload-session-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"中断したAPIアップロードの再開に使用するAPIとSDKへのリンクがあるdosya開発者向け概要ページです。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>中断したAPIアップロードの再開に使用するAPIとSDKへのリンクがあるdosya開発者向け概要ページです。 <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body26": "## 関連ガイド",
+    "body28": "- [APIでアップロード](/developers/api-upload-file)\n- [REST APIクイックスタート](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword0": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'resume' in source but none of [再開] found in target"
+    },
+    "alt7": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'workflow' in source but none of [ワークフロー, ワークフロー] found in target"
+    },
+    "alt8": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'entry' in source but none of [項目] found in target"
+    },
+    "body0": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'client' in source but none of [クライアント, クライアント, クライアント, クライアント] found in target"
+    },
+    "body2": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body6": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'original' in source but none of [オリジナル] found in target"
+    },
+    "body10": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body12": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'size' in source but none of [容量, 容量] found in target"
+    },
+    "body16": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'receipt' in source but none of [領収書, 受領票] found in target"
+    },
+    "body22": {
+      "term": "文脈に合わせた表現です。チェッカーが別の語義を検出しています。'source' in source but none of [ダウンロード元, ソース, インポート元] found in target"
+    }
+  }
+}

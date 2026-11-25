@@ -2,9 +2,9 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "fr",
-  "revision": 1,
+  "revision": 3,
   "title": "Résoudre un problème de connexion ou de transfert SFTP dosya",
-  "summary": "Résolvez les échecs SFTP : clé d’hôte, mot de passe, restriction de clé, rôle, chemin, fermeture d’importation, taille, quota, limitation de débit et transfert interrompu.",
+  "summary": "Résolvez les problèmes SFTP liés à la clé d’hôte, au mot de passe, aux restrictions de clé, au rôle, au chemin, à la fermeture de l’importation, à la taille, au quota, à la limite de fréquence des requêtes ou à un transfert interrompu.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
@@ -26,7 +26,7 @@
 ---
 Repérez si l’échec précède l’authentification, survient lors de la consultation de la liste d’un espace de travail, pendant le transfert des octets ou à la fermeture du fichier. dosya valide une importation SFTP à **CLOSE** : une barre à 100 % ne prouve pas que le fichier cloud a été accepté.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-light-href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/sftp-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/sftp-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/sftp-workflow-map-2026-10-14.webp" alt="Séquence de récupération SFTP : vérification de l’hôte SSH, authentification par mot de passe, liste de l’espace de travail, transfert de test, réponse CLOSE et vérification du fichier cloud." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Lister un dossier prouve la connexion et l’accès au chemin. Un échantillon importé n’est complet qu’après un CLOSE réussi et la correspondance des octets retéléchargés depuis le cloud. <a class="workflow-map-full" href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-light-href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/sftp-workflow-map-2026-10-14-dark.webp">Voir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-light-href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/sftp-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/sftp-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/sftp-workflow-map-2026-10-14.webp" alt="Séquence de récupération SFTP : vérification de l’hôte SSH, authentification par mot de passe, liste de l’espace de travail, transfert de test, réponse CLOSE et vérification du fichier cloud." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Lister un dossier prouve la connexion et l’accès au chemin. L’importation d’un échantillon n’est complète qu’après un CLOSE réussi et la vérification de la correspondance des octets retéléchargés depuis le cloud. <a class="workflow-map-full" href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-light-href="/screenshots/sftp-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/sftp-workflow-map-2026-10-14-dark.webp">Voir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Étapes
 
@@ -42,7 +42,7 @@ Repérez si l’échec précède l’authentification, survient lors de la consu
 
 La passerelle n’accepte ni le mot de passe du compte dosya, ni jeton OAuth/MCP, ni clé publique SSH, ni FTP ni FTPS. Elle n’offre pas de shell interactif. Dans OpenSSH, `-P 2222` majuscule choisit le port ; `-p` minuscule a un autre sens.
 
-Créez une clé dédiée dans **Profil → Clés API**. Elle doit autoriser **SFTP**, viser un espace de travail accessible si elle est restreinte, et utiliser **Lecture seule** pour lister/télécharger ou **Accès total** pour écrire. Une clé **Importation uniquement** ne peut pas effectuer les listes nécessaires à la plupart des clients SFTP. La passerelle refuse les clés ancrées à un dossier et celles assorties de restrictions d’IP : utilisez une restriction à un espace de travail. L’expiration, les horaires actifs et les limites explicites d’utilisation restent applicables.
+Créez une clé dédiée dans **Profil → Clés API**. Elle doit autoriser **SFTP**, viser un espace de travail accessible si elle est restreinte, et utiliser **Lecture seule** pour lister/télécharger ou **Accès total** pour écrire. Une clé **Importation uniquement** ne peut pas obtenir les listes nécessaires à la plupart des clients SFTP. La passerelle refuse les clés ancrées à un dossier et celles assorties de restrictions d’IP : utilisez une restriction à un espace de travail. L’expiration, les horaires actifs et les limites explicites d’utilisation restent applicables.
 
 ## Distinguez l’identité de l’hôte du mot de passe
 
@@ -96,7 +96,7 @@ Les modifications de dossier faites via un autre protocole peuvent tarder à app
 
 <figure class="help-screenshot"><a href="/screenshots/api-key-restrictions-2026-10-10.webp"><img src="/screenshots/api-key-restrictions-2026-10-10.webp" alt="Restrictions de clé API dosya : protocole SFTP, restriction à un espace de travail, portée, expiration et restrictions de dossier ou d’IP incompatibles." width="582" height="867" loading="lazy" decoding="async" /></a><figcaption>Inspectez la clé exacte utilisée comme mot de passe SFTP : un secret valide peut être refusé à cause de restrictions de portée ou de périmètre d’accès. <a href="/screenshots/api-key-restrictions-2026-10-10.webp">Voir la capture en taille réelle</a>.</figcaption></figure>
 
-Pour l’assistance, joignez le client et sa version, l’hôte, le port, l’opération, l’espace et le chemin en masquant les noms privés, le statut et le message, la taille, l’heure, le fuseau et l’étape d’échec : connexion, WRITE ou CLOSE. Ne joignez jamais la clé API, le contenu de l’invite de mot de passe ni les octets de fichiers privés.
+Pour l’assistance, indiquez le nom du client et sa version, l’hôte, le port, l’opération, l’espace et le chemin en masquant les noms privés, le statut et le message, la taille, l’heure, le fuseau et l’étape d’échec : connexion, WRITE ou CLOSE. Ne joignez jamais la clé API, le contenu de l’invite de mot de passe ni les octets de fichiers privés.
 
 ## Guides associés
 

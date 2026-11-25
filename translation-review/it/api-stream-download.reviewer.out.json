@@ -1,0 +1,65 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Scarica un file API su disco in streaming",
+    "summary": "Segui il reindirizzamento di download protetto di dosya senza inoltrare la chiave API, scrivi i byte su disco in streaming e verifica il file salvato rispetto ai metadati.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/pages/api/files/[id]/download.ts, apps/api/src/pages/api/files/[id]/download-url.ts, apps/api/src/pages/api/files/[id]/raw.ts e apps/api/src/lib/download-ttl.ts. Non sono stati scaricati dati dalla produzione.",
+    "keyword0": "API download streaming",
+    "keyword1": "flussi di lettura API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la registrazione dei metadati, l'acquisizione dell'URL 302 protetto, lo streaming senza credenziale dosya e la verifica del numero di byte.",
+    "alt8": "Panoramica per sviluppatori dosya con accessi ad API e SDK per scaricare un file API su disco in streaming.",
+    "body0": "L'endpoint standard per il download autorizza la richiesta e restituisce HTTP 302 con un URL di archiviazione prefirmato valido per cinque minuti. L'endpoint raw rimane su dosya e supporta intervalli di byte. I due endpoint funzionano in modo diverso: una risposta 302 non è di per sé un flusso del file.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano la registrazione dei metadati, l'acquisizione dell'URL 302 protetto, lo streaming senza credenziale dosya e la verifica del numero di byte.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Il diagramma mostra la registrazione dei metadati, l'acquisizione dell'URL 302 protetto, lo streaming senza credenziale dosya e la verifica del numero di byte. <a class=\"workflow-map-full\" href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-stream-download-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body4": "## Prima di iniziare",
+    "body6": "- È sufficiente una chiave API con ambito di lettura, ma il ruolo nello spazio di lavoro deve consentire l'accesso alla pagina File e includere `download_files`.\n- Procurati l'ID del file. Aggiungi `version=N` per una versione precedente o `ut=token` solo se il tuo flusso ha ricevuto un token di sblocco.\n- Scrivi in un file locale temporaneo, così una risposta interrotta non sostituirà un file integro.",
+    "body8": "## Passaggi",
+    "body10": "1. Recupera prima i metadati e registra il nome e la dimensione attesi. Interrompi il processo se la versione scelta o il contesto di sblocco non corrispondono a quelli previsti da chi effettua la chiamata.\n2. Richiedi `GET /api/files/file_id/download` senza seguire automaticamente il reindirizzamento. Verifica che la risposta sia 302 e leggi `Location`; l'URL firmato scade normalmente dopo 300 secondi.\n3. Apri `Location` con una richiesta separata, senza `Authorization` né chiave API dosya. Scrivi i blocchi della risposta nel file temporaneo man mano che arrivano, senza tenere l'intero oggetto nel buffer.\n4. In alternativa, chiama `GET /api/files/file_id/download-url`; la risposta JSON contiene `url`, `size`, `name` e `region`. Il TTL richiesto è di 300 secondi per impostazione predefinita ed è limitato a 3600.\n5. Per riprendere il trasferimento dei byte, usa `GET /api/files/file_id/raw` con `Range: bytes=start-`. La risposta prevista è 206 con `Accept-Ranges`; un intervallo fuori dall'oggetto restituisce 416.\n6. Dopo la chiusura del flusso, confronta i byte scritti con i metadati o con `size` di download-url. Rinomina il file temporaneo nella posizione finale solo dopo la verifica.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Panoramica per sviluppatori dosya con accessi ad API e SDK per scaricare un file API su disco in streaming.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Scarica un file API su disco in streaming”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body14": "## Risultato previsto",
+    "body16": "Il client archivia l'oggetto completo senza esporre la credenziale API all'host di archiviazione. Un download completo corrisponde al numero di byte previsto; una richiesta raw ripresa restituisce l'intervallo rimanente corretto.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**La prima risposta è 302.** È la risposta prevista per l'endpoint standard. Segui `Location` con una richiesta priva di credenziali.",
+    "body22": "**L'URL firmato è scaduto.** Richiedi un nuovo URL dopo una nuova autorizzazione; non modificarne la query string.",
+    "body24": "**La richiesta raw restituisce 416.** Confronta la dimensione parziale locale con quella remota attuale. Ricomincia se il file parziale la supera o appartiene a un'altra versione.",
+    "body26": "## Guide correlate",
+    "body28": "- [Elenca i file con l'API](/developers/api-list-files)\n- [Gestisci gli errori API](/developers/api-errors-pagination)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Download è un sostantivo; i byte provengono dallo storage nel contesto."
+    },
+    "keyword0": {
+      "term": "Download è un sostantivo nella ricerca."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I metadati sono quelli del file; i pannelli descrivono il flusso."
+    },
+    "body0": {
+      "term": "Download è un sostantivo e archiviazione qualifica URL."
+    },
+    "body2": {
+      "term": "I metadati sono quelli del file nel contesto."
+    },
+    "body10": {
+      "term": "Download-url è il nome tecnico della route."
+    },
+    "body16": {
+      "term": "Download è un sostantivo e archiviazione qualifica host."
+    },
+    "body20": {
+      "term": "Credential-free significa priva di credenziali, non il piano Gratis."
+    },
+    "body24": {
+      "term": "Remote qualifica la dimensione, non una connessione remota."
+    },
+    "body28": {
+      "term": "Handle significa gestire gli errori."
+    }
+  }
+}

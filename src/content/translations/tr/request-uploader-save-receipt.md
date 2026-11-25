@@ -2,8 +2,8 @@
 {
   "articleId": "hc-request-uploader-save-receipt",
   "locale": "tr",
-  "revision": 1,
-  "title": "Dosya isteği teslim alındısını kaydetme",
+  "revision": 3,
+  "title": "Dosya isteği alındısını kaydedin",
   "summary": "Tarayıcı değiştirmeden veya ziyaretçi geçmişini kaybetmeden dosya adları, toplam bayt sayısı, yerel saat ve istek koduyla sayfadaki teslim damgasını kaydedin.",
   "category": "sharing",
   "articleSlug": "request-uploader-save-receipt",
@@ -30,10 +30,10 @@ dosya.dev en az bir dosya başarıyla ulaşınca sayfada alındı gösterir. Al�
 
 1. Satırlarda etkin yüzde ve aktarılan bayt ilerlemesi varken sekmeyi açık tutun. Kabul edilen eklemeler otomatik başlar. Son Upload düğmesi yoktur. Amaçladığınız her dosyanın başarı işaretini ve alınma kaydını bekleyip damgayı inceleyin. Aktarımda ayrılmak henüz ulaşmayan içeriği kaybettirebilir. Tarayıcı sayfadan çıkarken uyarabilir.
 2. Her dosyanın **Earlier today** veya başka tarih ayırıcısı altında **Received** ile göründüğünü doğrulayın. Hatalı, duraklatılmış veya reddedilmiş satır teslim kanıtı değildir.
-3. Listenin altındaki alındı damgasını okuyun. Dosyaların kimde olduğunu, başarılı sayıyı ve toplam baytı, yerel alınma tarih/saatini ve **reference** olarak istek belirtecinin ilk 12 karakterini gösterir.
+3. Listenin altındaki alındı damgasını okuyun. Dosyaların kimde olduğunu, başarıyla alınan dosya sayısını ve toplam baytı, yerel alınma tarih/saatini ve **reference** olarak istek belirtecinin ilk 12 karakterini gösterir.
 4. Alındıdaki dosya sayısını ve bayt toplamını alınan satırlarla karşılaştırın. Karışık sonuçta alınan ve hatalı sayıları birlikte duyurulabilir. Hataları çözdükten sonra kanıt kaydedin.
 5. Damga ve dosya adlarını ekran görüntüsüyle veya tarayıcının dosyaya yazdır komutuyla saklayın. Destek talebine istek parolası, e-posta kodu veya tam özel URL koymayın.
-6. Sonra dönerseniz aynı tarayıcıyı veya e-postadaki alıcı URL’sini kullanın. Alıcı kimliği cihazlar arasında çalışır. Anonim geçmiş ise en fazla 30 gün yaşayan, isteğe özel ziyaretçi çerezine bağlıdır.
+6. Sonra dönerseniz aynı tarayıcıyı veya e-postadaki alıcı URL’sini kullanın. Alıcı kimliği cihazlar arasında çalışır. Anonim geçmiş ise en fazla 30 gün geçerli olan, isteğe özel ziyaretçi çerezine bağlıdır.
 
 <figure class="help-screenshot"><a href="/screenshots/request-upload-receipt-2026-10-12.webp"><img src="/screenshots/request-upload-receipt-2026-10-12.webp" alt="Yeşil teslim damgası, alınan baytlar, yerel saat ve kısa istek başvuru koduyla herkese açık istek alındısı." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>İncelenen alındı görseli eşleşen teslim damgasını gösterir. Güncel otomatik başlama kontrollerini göstermez veya diğer tüm satırların başarılı olduğunu kanıtlamaz. Tam kayıt gerekiyorsa alınan dosya adlarını da saklayın. <a href="/screenshots/request-upload-receipt-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 

@@ -1,0 +1,74 @@
+{
+  "target": "de",
+  "results": {
+    "batch-delete-files.verification": "Lokal am 2026-11-10 anhand von apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts samt Unit-Tests und apps/desktop/src/renderer/pages/FileBrowserPage.tsx geprüft. Die tägliche Papierkorbbereinigung richtet sich nach dem geltenden Tarif des Workspace-Inhabers: 7 Tage Aufbewahrung bei Free, 30 bei allen anderen. Das Verhalten in der Produktivumgebung wurde bei dieser Überarbeitung nicht getestet.",
+    "batch-delete-files.01": "- Ist eine gewählte Datei gesperrt oder liegt eine aktive Datei in einem gesperrten übergeordneten Ordner, wird ihre ganze Gruppe von bis zu 20 Dateien abgelehnt. Auch die übrigen Dateien dieser Gruppe bleiben dann aktiv. Ausgeblendete Zeilen werden ausgelassen.",
+    "batch-delete-files.02": "- Für aktive WordPress-Aufbewahrungssperren gibt es eine eigene Vorprüfung. Berührt eine Dateigruppe oder ein Ordner den geschützten Baum, lautet die Antwort HTTP 423 mit `error: backup_locked`, und die Gruppe oder der Ordner wird vollständig abgelehnt. Die Desktop-App sendet gewählte Dateien und Ordner in einer einzigen Anfrage. Dort genügt ein geschütztes Element, damit die ganze gemischte Anfrage abgelehnt wird, bevor Dateien oder Ordner geändert werden. Ist diese Prüfung bestanden, überspringt eine solche Anfrage jeden Ordner, der an der Eigentumsprüfung, an einer eigenen oder übergeordneten Sperre oder an der Berechtigung für seinen Teilbaum scheitert. Geeignete Ordner werden weiter verarbeitet.",
+    "batch-delete-files.03": "- Die API erlaubt höchstens 500 Datei-IDs je Anfrage. Die Web-App sendet gewählte Dateien nacheinander in Gruppen von 20 Datei-IDs und verschiebt danach jeden gewählten Ordner einzeln in begrenzten Durchläufen. So geht der Fortschritt auch bei einer großen Auswahl weiter.",
+    "batch-delete-files.04": "4. Drücken Sie **Löschen**. Normales Löschen lässt sich nach dem Start nicht abbrechen. Warten Sie, bis jede Dateigruppe und jeder Ordner abgeschlossen ist.",
+    "batch-delete-files.05": "5. Bei vollem Erfolg erscheint **Gelöscht**, sonst **Einige Elemente ließen sich nicht löschen.** mit der Zahl gelöschter und nicht gelöschter Elemente. Diese Meldung nennt nur Zahlen, nicht den Grund für ein einzelnes Element.",
+    "batch-delete-files.06": "- **Einige Dateien blieben nach einem Teilfehler aktiv.** Eine sichtbare Datei mit `view_only` oder `full_lock` oder eine Datei in einem gesperrten Ordner führt zur Ablehnung aller Dateien ihrer Gruppe von bis zu 20. Wählen Sie die gesperrte Datei ab, lassen Sie den Inhaber die Sperre ändern oder entsperren Sie den übergeordneten Ordner. Wählen Sie danach die übrigen Zeilen erneut. API-Clients erhalten den Grund direkt: „This file is locked and cannot be deleted“ oder „This file is inside a locked folder. Unlock the folder to delete it.“",
+    "batch-delete-files.07": "- **HTTP 423 mit `error: backup_locked`.** Mindestens eine angefragte Datei oder ein Ordner berührt eine aktive geschützte WordPress-Sicherung. Nichts aus dieser Gruppe oder Anfrage wurde gelöscht. Warten Sie bis zur zurückgegebenen Zeit `locked_until`, bevor Sie diese Elemente erneut wählen.",
+    "batch-delete-files.08": "- **Ein Ordner blieb aktiv.** Die Web-App zählt den Ordner als nicht gelöscht, wenn der Rolle die Berechtigung für ein nötiges untergeordnetes Element fehlt, der Baum gesperrt oder der Ordner ausgeblendet ist. Löschen Sie den Ordner einzeln, um den genauen Ablehnungsgrund zu sehen. Eine Anfrage mit Ordnern in `folder_ids`, wie sie die Desktop-App sendet, wird so weit wie möglich ausgeführt: Sie überspringt einen solchen Stammordner, die anderen werden weiter verarbeitet.",
+    "batch-delete-files.09": "- **Ein Teil eines großen Ordners ist noch aktiv.** Die Fehlermeldung nennt die Zahl der bereits entfernten Dateien. Diese Dateien liegen unter **Gelöscht**. Löschen Sie den Ordner erneut, um mit dem Rest fortzufahren.",
+    "batch-delete-files.10": "- **Die Erfolgszahl wirkt höher als die Einträge unter Gelöscht.** Das Web zählt eine erfolgreiche Dateianfrage mit der vollen Größe ihrer Gruppe. Der Endpunkt kann ausgeblendete, fehlende, bereits gelöschte oder unberechtigte Zeilen auslassen. Prüfen Sie die tatsächlichen Papierkorb-Stammelemente. Wiederholen Sie die Aktion nur für sichtbare verbleibende Elemente.",
+    "comments-and-replies.verification": "Aktuelle englische Dateidiskussionsseite, Web-/API-Quellcode und gezielte Kommentartests am 2026-10-12 geprüft. Sendetasten, Antwortsteuerung und Kommentarberechtigungen am 2026-11-10 erneut anhand von apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx und apps/api/src/pages/api/comments/[id].ts geprüft. Screenshots nutzen einen isolierten lokalen Inhaber-Workspace mit kontrollierten Testdaten der aktuellen API und erfundenen Personen und Kommentaren. Bestätigt wurden chronologische Verläufe, Antworten, 5.000-Zeichen-Prüfung, Bearbeiten nur durch Autoren, Löschen durch Autoren, Admins und Inhaber über die API, Bearbeitungskennzeichnungen, Zielsichtbarkeit, Ordnersperren für Lesen und Schreiben und Klartextdarstellung. Benachrichtigungen in der Produktivumgebung und zeitliche Mehrbenutzereffekte nicht getestet.",
+    "comments-and-replies.01": "2. Wählen Sie die Sendeschaltfläche oder drücken Sie **Enter**. Mit **Shift+Enter** beginnen Sie eine neue Zeile. Solange eine Eingabemethode Text zusammensetzt oder die Erwähnungsliste geöffnet ist, bestätigt **Enter** diese Auswahl, statt zu senden.",
+    "comments-and-replies.02": "3. Um gezielt zu antworten, zeigen Sie auf die Nachricht und wählen Sie **Antworten**. Im Kommentarbereich der Dateivorschau erscheint **Antworten** nur bei Hauptkommentaren.",
+    "comments-and-replies.03": "4. Prüfen Sie die Leiste **Antwort an** über dem Eingabefeld. Auf der Kommentarseite zeigt sie Autor und Vorschautext des gewählten Kommentars. Der Vorschaubereich zeigt nur den Namen des Autors.",
+    "comments-and-replies.04": "5. Schreiben und senden Sie Ihre Antwort. Schließen Sie die Antwortleiste oder wählen Sie im Vorschaubereich **Abbrechen**, um wieder einen normalen Hauptkommentar zu schreiben.",
+    "comments-and-replies.05": "4. Die Kommentarseite und der Vorschaubereich zeigen **Bearbeiten** und **Löschen** nur bei Ihren eigenen Kommentaren. Workspace-Inhaber und Admins können fremde Kommentare zusätzlich über eine direkte API-Anfrage `DELETE /api/comments/{id}` löschen, doch keine der beiden Ansichten bietet dafür ein Bedienelement. Andere Mitglieder können fremde Kommentare weder bearbeiten noch löschen.",
+    "comments-and-replies.06": "  <figcaption>Auf der Kommentarseite lässt sich auf jeden sichtbaren Kommentar antworten. Bearbeiten und Löschen erscheinen nur bei Ihren eigenen Nachrichten. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>",
+    "comments-and-replies.07": "Das Lesen und Schreiben von Kommentaren richtet sich nach dem Workspace-Zugriff auf Datei oder Ordner. Das Mitglied muss weiterhin dem Workspace angehören, Zugriff auf Dateien haben, innerhalb seiner Ordnerbeschränkung bleiben und die Prüfungen auf ausgeblendete Elemente sowie übergeordnete Ordnersperren bestehen.",
+    "comments-and-replies.08": "Für das Ändern eines bereits geschriebenen Kommentars gilt eine eigene Regel: Sie müssen ihn selbst verfasst haben und weiterhin Mitglied des Workspaces sein. Wer später beschränkt oder ausgesperrt wurde, kann eigene Texte weiterhin korrigieren oder löschen. Eine neue Erwähnung durchläuft jedoch erneut alle Zugriffsprüfungen. Löscht ein Inhaber oder Admin einen fremden Kommentar, genügt diese Workspace-Rolle.",
+    "comments-and-replies.09": "Die neue Nachricht erscheint in der Diskussion der ausgewählten Datei. Antworten verweisen auf ihren übergeordneten Kommentar, bearbeitete Nachrichten tragen den Zusatz **(bearbeitet)**. **Bearbeiten** und **Löschen** erscheinen nur bei Ihren eigenen Nachrichten. Andere berechtigte Mitglieder sehen denselben Verlauf nach dem Neuladen.",
+    "comments-and-replies.10": "**Bearbeiten oder Löschen fehlt.** Beide Aktionen erscheinen nur bei Ihren eigenen Kommentaren. Zum Löschen fremder Nachrichten brauchen Sie die Inhaber- oder Adminrolle und eine direkte API-Anfrage.",
+    "desktop-one-off-upload.summary": "Wählen Sie auf der Desktop-Uploadseite einen Workspace-Ordner. Ziehen Sie Dateien oder Ordner hinein oder wählen Sie sie aus. Prüfen Sie anschließend das Ergebnis. Eine dauerhafte Ordnerverknüpfung entsteht dabei nicht.",
+    "desktop-one-off-upload.verification": "Aktuelle native macOS-Uploadseite am 2026-10-12 mit isolierter lokaler API/D1/R2 geprüft. Eine 31-Byte-Textdatei wurde auf die oberste Workspace-Ebene hochgeladen und erreichte den Status „Fertig“. Zielauswahl, Wiederholen, Pausieren, Abbrechen, Schwellenwert für mehrteilige Uploads und Abbruch bei Workspace-Wechsel anhand des Quellcodes geprüft, der Ordner-Upload am 2026-11-10 anhand von apps/desktop/src/renderer/pages/UploadPage.tsx und apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux und Produktivumgebung nicht erprobt. Die Screenshots stammen vom 2026-10-12 und sind älter als die aktuelle Beschriftung der Ablagezone und ihre Schaltflächen „Dateien auswählen“ und „Ordner auswählen“.",
+    "desktop-one-off-upload.01": "Öffnen Sie **Hochladen** in der Desktop-Seitenleiste, um Dateien oder Ordner einmalig ohne lokale Ordnerverknüpfung hochzuladen. Wählen Sie das Ziel, bevor Sie sie hinzufügen. Warten Sie, bis jede Zeile der Warteschlange **Fertig** anzeigt, und prüfen Sie die Cloud-Kopie unter Dateien.",
+    "desktop-one-off-upload.02": "Ein einmaliger Upload überträgt die gewählten Dateien oder Ordner in den gewünschten Workspace-Ordner. Spätere Änderungen an den lokalen Originalen werden weder überwacht noch automatisch hochgeladen.",
+    "desktop-one-off-upload.03": "  <figcaption>Wählen Sie zuerst das Ziel unter <strong>Upload options</strong>. Das Beispiel nutzt <strong>Root (top level)</strong>. Sie können Elemente hineinziehen oder die Datei- und Ordnerauswahl nutzen. Aktuelle App-Versionen zeigen in der Ablagezone die Schaltflächen <strong>Dateien auswählen</strong> und <strong>Ordner auswählen</strong>. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Screenshot in voller Größe öffnen</a>.</figcaption>",
+    "desktop-one-off-upload.04": "1. Ziehen Sie Dateien oder Ordner aus dem Dateimanager auf **Dateien oder Ordner zum Hochladen hier ablegen** oder wählen Sie mit **Dateien auswählen** oder **Ordner auswählen** Elemente auf dem Computer aus.",
+    "desktop-one-off-upload.05": "Wenn Sie einen Ordner hinzufügen, legt die App ihn und seine Unterordner zuerst unter dem gewählten Ziel neu an. Ein vorhandener Ordner mit gleichem Namen wird weiterverwendet. Danach stellt sie jede Datei für den passenden Ordner in die Warteschlange. Sie können bis zu 2.000 Dateien auf einmal hinzufügen. Die App meldet, wie viele sie ausgelassen hat.",
+    "desktop-one-off-upload.06": "Das Ziel wird beim Hinzufügen einer Datei zur Warteschlange gespeichert. Eine spätere Ordnerauswahl ändert bestehende Einträge nicht. Wählen Sie das neue Ziel, bevor Sie weitere Dateien hinzufügen.",
+    "desktop-one-off-upload.07": "Alle gewünschten Einträge zeigen **Fertig**. Die Dateien erscheinen im gewählten Workspace-Ordner, gegebenenfalls in den von Ihnen hinzugefügten Ordnern. Es entsteht kein Synchronisierungspaar. Spätere lokale Änderungen aktualisieren die hochgeladenen Cloud-Kopien nicht automatisch.",
+    "desktop-one-off-upload.08": "- Die Seite kopiert Dateien und ihre Ordnerstruktur einmalig. Sie richtet keine fortlaufende Verknüpfung ein und spiegelt spätere Änderungen an einem Ordnerbaum nicht.",
+    "desktop-one-off-upload.09": "**Ein Eintrag meldet einen Fehler.** Prüfen Sie Meldung, Netzwerkverbindung, Speicher und Berechtigung. Wählen Sie **Wiederholen**. Testen Sie bei erneutem Fehler eine kleine unkritische Datei auf der obersten Workspace-Ebene.",
+    "desktop-one-off-upload.10": "**Einige Ordner ließen sich nicht erstellen.** Dateien ohne Zielordner werden übersprungen, und die App nennt ihre Zahl. Prüfen Sie Ihre Berechtigung und die Ordnernamen und fügen Sie den Ordner dann erneut hinzu."
+  },
+  "terms": [],
+  "notes": {
+    "batch-delete-files.verification": {
+      "term": "delete, folder, backup and lock occur only inside file paths; update is the documentation revision (Überarbeitung, as in the existing note); retention is expressed as 7/30 Tage; Free is the plan name as in the existing note."
+    },
+    "batch-delete-files.02": {
+      "term": "ownership means the delete_own_files attribution, phrased Zuordnung as in the surrounding guide; backup lock keeps the guide's WordPress-Aufbewahrungssperre; locked occurs only in the code value backup_locked.",
+      "drift": "subtree authorization is narrowed to permission on the folder's subfolders, while the English subtree also covers the files inside it."
+    },
+    "batch-delete-files.06": {
+      "term": "Remove from the selection is abwählen as in the existing guide; delete occurs only in the API refusals kept in English; view occurs only in the code value view_only."
+    },
+    "batch-delete-files.07": {
+      "term": "locked occurs only in the code values backup_locked and locked_until."
+    },
+    "comments-and-replies.verification": {
+      "decimal": "5.000 is the German thousands separator, not a decimal.",
+      "term": "conversation is Dateidiskussion throughout the existing German guide."
+    },
+    "comments-and-replies.06": {
+      "term": "Edit and Delete name the English labels visible in this screenshot, as the existing caption and alt text do; file occurs only in the URL."
+    },
+    "comments-and-replies.09": {
+      "term": "conversation is Diskussion throughout the existing German guide."
+    },
+    "desktop-one-off-upload.05": {
+      "decimal": "2.000 is the German thousands separator, not a decimal."
+    },
+    "desktop-one-off-upload.07": {
+      "term": "update is the verb aktualisieren here, not the noun Update."
+    },
+    "desktop-one-off-upload.10": {
+      "term": "go is part of the idiom to go in, not the navigation label."
+    }
+  }
+}

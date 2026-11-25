@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-invite-review-pending",
   "locale": "tr",
-  "revision": 1,
-  "title": "Bekleyen tüm çalışma alanı davetlerini inceleme",
+  "revision": 3,
+  "title": "Bekleyen tüm çalışma alanı davetlerini inceleyin",
   "summary": "Bekleyen tüm çalışma alanı davetlerini denetleyin. Beklenmeyen erişimi belirleyin; alıcı kabul etmeden e-postaya bağlı bağlantıları geçersiz kılın veya yenilerini oluşturun.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-review-pending",
@@ -30,7 +30,7 @@ Düzenli davet denetimi, henüz üyeliğe dönüşmemiş erişimleri bulur. Etki
 
 ## Denetime hazırlanma
 
-**Ekip** açmak için **Ekibe erişim** ve **Ekip üyelerini görüntüle** olan hesap kullanın. Erişimi kendiniz iptal etmek veya yeniden vermek için aynı hesapta **Üye davet et** izni de bulunmalıdır. Özellikle birkaç çalışma alanına üyeyseniz sonuçları kaydetmeden çalışma alanı rozetini doğrulayın.
+**Ekip** bölümünü açmak için **Ekibe erişim** ve **Ekip üyelerini görüntüle** izinleri olan bir hesap kullanın. Erişimi kendiniz iptal etmek veya yeniden vermek için aynı hesapta **Üye davet et** izni de bulunmalıdır. Özellikle birkaç çalışma alanına üyeyseniz sonuçları kaydetmeden çalışma alanı rozetini doğrulayın.
 
 Onaylı alıcıyı, istenen rolü, isteğin sorumlusunu ve gereken erişim süresini personel veya tedarikçi kaydından edinin. Ürün göndereni ve kalan süreyi gösterir; ancak iş isteğinin hâlâ geçerli olup olmadığına karar veremez.
 

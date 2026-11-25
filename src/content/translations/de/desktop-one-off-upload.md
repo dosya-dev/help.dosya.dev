@@ -2,14 +2,14 @@
 {
   "articleId": "hc-desktop-one-off-upload",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Einmalig vom Desktop ohne Synchronisierungspaar hochladen",
-  "summary": "Wählen Sie auf der Desktop-Uploadseite einen Workspace-Ordner. Ziehen Sie Dateien hinein oder wählen Sie sie aus. Prüfen Sie den Abschluss, ohne eine dauerhafte Ordnerverknüpfung einzurichten.",
+  "summary": "Wählen Sie auf der Desktop-Uploadseite einen Workspace-Ordner. Ziehen Sie Dateien oder Ordner hinein oder wählen Sie sie aus. Prüfen Sie anschließend das Ergebnis. Eine dauerhafte Ordnerverknüpfung entsteht dabei nicht.",
   "category": "desktop",
   "articleSlug": "upload-without-sync",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Aktuelle native macOS-Uploadseite am 2026-10-12 mit isolierter lokaler API/D1/R2 geprüft. Eine 31-Byte-Textdatei wurde auf die oberste Workspace-Ebene hochgeladen und erreichte Complete. Ordnerauswahl, Wiederholen, Pausieren, Abbrechen, mehrteilige Upload-Grenze und Abbruch bei Workspace-Wechsel anhand des Quellcodes geprüft. Windows/Linux und Produktivumgebung nicht erprobt. Darstellung und wiederholte Texte anhand bestehender Schritte und Screenshot-Inhalte geprüft; Migration: apps/help/scripts/rewrite-task-copy.mjs. Produktverhalten und Bilder unverändert.",
+  "lastReviewed": "2026-11-10",
+  "verification": "Aktuelle native macOS-Uploadseite am 2026-10-12 mit isolierter lokaler API/D1/R2 geprüft. Eine 31-Byte-Textdatei wurde auf die oberste Workspace-Ebene hochgeladen und erreichte den Status „Fertig“. Zielauswahl, Wiederholen, Pausieren, Abbrechen, Schwellenwert für mehrteilige Uploads und Abbruch bei Workspace-Wechsel anhand des Quellcodes geprüft, der Ordner-Upload am 2026-11-10 anhand von apps/desktop/src/renderer/pages/UploadPage.tsx und apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux und Produktivumgebung nicht erprobt. Die Screenshots stammen vom 2026-10-12 und sind älter als die aktuelle Beschriftung der Ablagezone und ihre Schaltflächen „Dateien auswählen“ und „Ordner auswählen“.",
   "related": [
     "hc-upload-files",
     "hc-desktop-sync-folder",
@@ -24,15 +24,15 @@
     "Desktop-App",
     "Ordner auswählen"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "1f9ba51fcbab7cd55902f3e65d8ef2019fc8e70645701b348d2df6273d7af555"
+  "sourceRevision": 4,
+  "sourceHash": "ed7ab8e793010cff1e7c818e5c2875608d2d087276686cf6e5e9543cda42115e"
 }
 ---
-Öffnen Sie **Hochladen** in der Desktop-Seitenleiste, um Dateien einmalig ohne lokale Ordnerverknüpfung zu senden. Wählen Sie das Ziel, bevor Sie Dateien hinzufügen. Warten Sie auf **Fertig** in jeder Warteschlangenzeile und prüfen Sie die Cloud-Kopie unter Dateien.
+Öffnen Sie **Hochladen** in der Desktop-Seitenleiste, um Dateien oder Ordner einmalig ohne lokale Ordnerverknüpfung hochzuladen. Wählen Sie das Ziel, bevor Sie sie hinzufügen. Warten Sie, bis jede Zeile der Warteschlange **Fertig** anzeigt, und prüfen Sie die Cloud-Kopie unter Dateien.
 
 ## Einmaliger Upload und Synchronisierung im Vergleich
 
-Ein einmaliger Upload sendet die gewählte Datei in den gewählten Workspace-Ordner. Spätere Änderungen am lokalen Original werden weder überwacht noch automatisch hochgeladen.
+Ein einmaliger Upload überträgt die gewählten Dateien oder Ordner in den gewünschten Workspace-Ordner. Spätere Änderungen an den lokalen Originalen werden weder überwacht noch automatisch hochgeladen.
 
 Ein Synchronisierungspaar verbindet einen lokalen Ordner fortlaufend mit einem Cloud-Ordner. Je nach Modus werden spätere Änderungen und gegebenenfalls Löschungen übertragen. Nutzen Sie den einmaligen Upload für gelegentliche Übertragungen und die Synchronisierung, wenn Ordner fortlaufend abgeglichen werden sollen.
 
@@ -55,12 +55,12 @@ Ein Synchronisierungspaar verbindet einen lokalen Ordner fortlaufend mit einem C
   <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">
     <img src="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp" alt="Desktop-Seite Upload mit Ablagezone und Root (top level) unter Upload options." width="1100" height="800" loading="lazy" decoding="async" />
   </a>
-  <figcaption>Wählen Sie zuerst das Ziel unter <strong>Upload options</strong>. Das Beispiel nutzt <strong>Root (top level)</strong>. Die Ablagezone nimmt hineingezogene oder per Dateiauswahl gewählte Dateien an. <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
+  <figcaption>Wählen Sie zuerst das Ziel unter <strong>Upload options</strong>. Das Beispiel nutzt <strong>Root (top level)</strong>. Sie können Elemente hineinziehen oder die Datei- und Ordnerauswahl nutzen. Aktuelle App-Versionen zeigen in der Ablagezone die Schaltflächen <strong>Dateien auswählen</strong> und <strong>Ordner auswählen</strong>. <a href="/screenshots/desktop-one-off-upload-empty-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
 ## Dateien hochladen
 
-1. Ziehen Sie Dateien aus dem Dateimanager auf **Drop files here to upload** oder klicken Sie auf die Ablagezone und wählen Sie Dateien auf dem Computer aus.
+1. Ziehen Sie Dateien oder Ordner aus dem Dateimanager auf **Dateien oder Ordner zum Hochladen hier ablegen** oder wählen Sie mit **Dateien auswählen** oder **Ordner auswählen** Elemente auf dem Computer aus.
 2. Verfolgen Sie jeden Eintrag der Warteschlange. Bis zu drei Einträge werden gleichzeitig übertragen.
 3. Pausieren Sie die Warteschlange, damit vorübergehend keine wartenden Einträge starten. Beim Abbrechen werden laufende Einträge auf wartend zurückgesetzt und die Warteschlange pausiert.
 4. Beheben Sie bei einem Fehler die Ursache und wählen Sie **Wiederholen** am Eintrag oder **Fehlgeschlagene wiederholen**.
@@ -78,17 +78,19 @@ Ein Synchronisierungspaar verbindet einen lokalen Ordner fortlaufend mit einem C
 
 Dateien über 50 MiB (50 × 1024 × 1024 Byte) nutzen den fortsetzbaren mehrteiligen Upload der Desktop-App. Kleinere Dateien nutzen eine einzelne Anfrage zum Hochladen. Die aktuellen Upload- und Workspace-Grenzen des Dienstes gelten weiterhin.
 
+Wenn Sie einen Ordner hinzufügen, legt die App ihn und seine Unterordner zuerst unter dem gewählten Ziel neu an. Ein vorhandener Ordner mit gleichem Namen wird weiterverwendet. Danach stellt sie jede Datei für den passenden Ordner in die Warteschlange. Sie können bis zu 2.000 Dateien auf einmal hinzufügen. Die App meldet, wie viele sie ausgelassen hat.
+
 Das Ziel wird beim Hinzufügen einer Datei zur Warteschlange gespeichert. Eine spätere Ordnerauswahl ändert bestehende Einträge nicht. Wählen Sie das neue Ziel, bevor Sie weitere Dateien hinzufügen.
 
 Ein Workspace-Wechsel bei gefüllter Warteschlange bricht diese ab, damit Dateien nicht unbemerkt in den alten Workspace hochgeladen werden. Wählen Sie den neuen Workspace, prüfen Sie das Ziel und fügen Sie die Dateien erneut hinzu.
 
 ## Erwartetes Ergebnis
 
-Alle gewünschten Einträge erreichen **Fertig**. Die Datei erscheint im gewählten Workspace-Ordner. Es entsteht kein Synchronisierungspaar. Spätere lokale Änderungen aktualisieren die hochgeladene Cloud-Kopie nicht automatisch.
+Alle gewünschten Einträge zeigen **Fertig**. Die Dateien erscheinen im gewählten Workspace-Ordner, gegebenenfalls in den von Ihnen hinzugefügten Ordnern. Es entsteht kein Synchronisierungspaar. Spätere lokale Änderungen aktualisieren die hochgeladenen Cloud-Kopien nicht automatisch.
 
 ## Grenzen und Sicherheitshinweise
 
-- Die Seite lädt Dateien hoch. Sie richtet keine fortlaufende Verknüpfung und keine Spiegelung eines Ordnerbaums ein.
+- Die Seite kopiert Dateien und ihre Ordnerstruktur einmalig. Sie richtet keine fortlaufende Verknüpfung ein und spiegelt spätere Änderungen an einem Ordnerbaum nicht.
 - Beim Verlassen der Seite werden laufende Anfragen abgebrochen. Warten Sie vor dem Seitenwechsel auf den Abschluss.
 - Pausieren betrifft diese Upload-Warteschlange, unabhängig von den Pausenschaltern der Desktop-Synchronisierung.
 - Wenn Sie einen wartenden oder fehlerhaften Eintrag entfernen, wird er aus der aktuellen Warteschlange entfernt. Eine bereits vollständig hochgeladene Cloud-Datei wird nicht gelöscht.
@@ -101,7 +103,9 @@ Alle gewünschten Einträge erreichen **Fertig**. Die Datei erscheint im gewähl
 
 **Warteschlange pausiert.** Wählen Sie **Fortsetzen**. War die App oder der Computer offline, stellen Sie die Verbindung wieder her.
 
-**Ein Eintrag meldet einen Fehler.** Prüfen Sie Meldung, Verbindung, Speicher und Berechtigung. Wählen Sie **Wiederholen**. Testen Sie bei erneutem Fehler eine kleine unkritische Datei auf der obersten Workspace-Ebene.
+**Ein Eintrag meldet einen Fehler.** Prüfen Sie Meldung, Netzwerkverbindung, Speicher und Berechtigung. Wählen Sie **Wiederholen**. Testen Sie bei erneutem Fehler eine kleine unkritische Datei auf der obersten Workspace-Ebene.
+
+**Einige Ordner ließen sich nicht erstellen.** Dateien ohne Zielordner werden übersprungen, und die App nennt ihre Zahl. Prüfen Sie Ihre Berechtigung und die Ordnernamen und fügen Sie den Ordner dann erneut hinzu.
 
 **Die Warteschlange ist nach dem Workspace-Wechsel leer.** Das ist beabsichtigt. So werden wartende Dateien nicht in einen inzwischen inaktiven Workspace hochgeladen. Fügen Sie sie im neuen Workspace erneut hinzu.
 

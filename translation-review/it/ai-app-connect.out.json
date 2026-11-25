@@ -1,0 +1,61 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Collegare un’app IA a dosya",
+    "summary": "Collega un client IA a uno spazio di lavoro in lettura, controlla la destinazione verificata e gli ambiti, poi verifica l’autorizzazione salvata prima di usare file privati.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; e {keep00011}. Interfaccia, OAuth e contratti dei permessi nel repository verificati senza inviare richieste di autorizzazione in produzione o usare credenziali reali.",
+    "keyword0": "collegare app IA",
+    "keyword1": "collegamento ChatGPT",
+    "keyword2": "collegamento Claude",
+    "keyword3": "archiviazione cloud",
+    "alt7": "Schema del collegamento IA: dalla richiesta del client all’approvazione di spazio e ambiti, fino all’autorizzazione salvata in dosya.",
+    "alt8": "Finestra delle restrizioni delle chiavi API dosya, sistema di credenziali distinto dalle app IA collegate tramite OAuth.",
+    "body0": "Un client IA si collega a dosya tramite OAuth all’indirizzo {keep00012}. L’approvazione concede accesso in lettura a uno spazio di lavoro; non fornisce all’app la tua password né una chiave API.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Inizia nel client IA, approva uno spazio di lavoro idoneo in dosya e controlla la riga risultante in App IA collegate. {keep00024}Apri lo screenshot a dimensione intera{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Prima di collegare l’app",
+    "body6": "- Inizia dal client che intendi usare e inserisci lì l’URL del server MCP dosya. Visitare l’indirizzo nel browser non equivale a una richiesta di collegamento.\n- Accedi all’account dosya che appartiene allo spazio di lavoro desiderato. La procedura di consenso dura {keep00040}; se la richiesta scade, avviala di nuovo dal client IA.\n- I token di accesso emessi durano {keep00041}. Il rinnovo mantiene attivo il collegamento solo se usato almeno una volta ogni {keep00042}; ogni autorizzazione richiede comunque un nuovo collegamento entro un massimo assoluto di **180 giorni**.\n- Per la prima lettura usa un file non sensibile. Dopo che un’app esterna ha letto il contenuto, scollegarla non può eliminare le copie che conserva già.\n- Uno spazio di lavoro ordinario può essere proposto se ne sei membro. Gli spazi con cifratura end-to-end sono esclusi perché il server non può leggerne i file. L’approvazione non richiede un piano a pagamento e non può aggirare l’appartenenza allo spazio di lavoro.\n- Il catalogo sorgente assegna a ogni collegamento del piano gratuito **100 letture di file di testo** e **25 conversioni di immagini** al giorno UTC. Le impostazioni predefinite attuali dei piani a pagamento non limitano questi due contatori; un cambio di piano viene rilevato alla chiamata successiva.",
+    "body8": "## Passaggi",
+    "body10": "1. In Claude, ChatGPT o un altro client MCP, aggiungi {keep00013} come server e avvia la procedura di collegamento.\n2. Se richiesto, accedi a dosya. Se la pagina mostra {keep00043}, torna al client e ricomincia; non riutilizzare né modificare l’URL.\n3. Controlla il contrassegno di identità. Claude e ChatGPT sono indicati come verificati solo se il codice di autorizzazione torna a un nome host riconosciuto di Claude o ChatGPT. Un altro client remoto mostra **Non verificato · invia a _host_**. Un callback loopback avverte: **Stai concedendo l’accesso a un’app sul tuo computer**.\n4. In {keep00044}, scegli lo spazio di lavoro desiderato. Se è idoneo un solo spazio, dosya lo seleziona automaticamente; se sono più di uno, {keep00045} resta disattivato finché non ne scegli uno. Se nessuno è idoneo, la pagina mostra {keep00046}\n5. Controlla l’elenco degli ambiti. **Ricerca e lettura dei file in “_spazio di lavoro_”** è obbligatorio e non può essere deselezionato. Se il client ha richiesto {keep00014}, {keep00047} compare come permesso facoltativo selezionato, che puoi deselezionare.\n6. Verifica le esclusioni indicate: l’autorizzazione non permette di modificare, condividere o eliminare nulla né di aprire altri spazi di lavoro o il tuo Vault.\n7. Scegli **Consenti a _nome app_**. Per abbandonare la richiesta senza creare un’autorizzazione, seleziona invece {keep00048}. dosya restituisce quindi il risultato dell’autorizzazione all’host di callback mostrato nella pagina.",
+    "body12": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}L’approvazione dell’app IA non usa questo modulo per le chiavi API. Gestisci l’autorizzazione OAuth risultante in App IA collegate, senza creare o esporre un segreto API riutilizzabile. {keep00033}Apri lo screenshot a dimensione intera{keep00034}.{keep00035}{keep00036}",
+    "body14": "## Risultato previsto",
+    "body16": "Il client riprende dopo l’autorizzazione e può trovare e leggere file solo nello spazio di lavoro selezionato. Apri il menu dell’account, scegli {keep00049}, poi {keep00050}. La riga mostra il nome del client, lo spazio di lavoro, l’ora del collegamento e le etichette dei permessi, come {keep00051} e, se concesso, {keep00052}.",
+    "body18": "Prova a leggere un elemento non riservato. Un file di un altro spazio di lavoro, di uno spazio E2EE o del Vault deve restare inaccessibile; il connettore non ha permessi di scrittura, condivisione o eliminazione.",
+    "body20": "## Se il collegamento non riesce",
+    "body22": "- {keep00053} indica che la richiesta di consenso, valida per dieci minuti, è scaduta.\n- {keep00054} segnala un problema imprevisto del client o della rete. Se riprovare non riprende la stessa richiesta, ricomincia dal client.\n- {keep00055} indica che l’host restituito è diverso da quello mostrato prima dell’approvazione. Fermati e avvia un nuovo collegamento; non seguire manualmente un indirizzo sostitutivo.\n- Un {keep00015} durante la procedura ti porta alla pagina di accesso a dosya. L’approvazione deve comunque appartenere allo stesso utente che ha aperto la richiesta di consenso.\n- Se non puoi controllare la riga, **Impossibile caricare le app collegate.** segnala un problema nel caricamento dell’elenco; non dimostra che non esista alcuna autorizzazione. Riprova tra poco.",
+    "body24": "## Guide correlate",
+    "body26": "- [Controllare i permessi delle app IA]({keep00037})\n- [Scollegare un’app IA]({keep00038})\n- [Reagire ad attività sospette]({keep00039})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source refers to code, not file origin."
+    },
+    "keyword1": {
+      "term": "Collegamento describes the app connection, not remote-import connection settings."
+    },
+    "keyword2": {
+      "term": "Collegamento describes the app connection, not remote-import connection settings."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud is a general service category, not quota space."
+    },
+    "alt7": {
+      "term": "Spazio abbreviates spazio di lavoro to fit the alt text; collegamento describes an app connection."
+    },
+    "body6": {
+      "term": "Cifratura end-to-end is the glossary term for Vault encryption; collegamento describes app connection, and source refers to code."
+    },
+    "body10": {
+      "term": "Remoto describes the client, not a remote connection; scegli is an ordinary selection verb, not a TV remote button."
+    },
+    "body16": {
+      "term": "Collegamento describes an app connection."
+    },
+    "body20": {
+      "term": "Collegamento describes an app connection."
+    },
+    "body22": {
+      "term": "Riferimento describes the consent handle; collegamento describes an app connection."
+    }
+  }
+}

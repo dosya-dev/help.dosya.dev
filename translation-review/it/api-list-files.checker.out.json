@@ -1,0 +1,66 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Elenca cartelle e file con l'API REST",
+    "summary": "Chiama GET /api/files con una chiave di lettura, scorri le pagine di uno spazio di lavoro o di una cartella e interpreta gli errori di accesso, blocco, contenuti nascosti e ambito.",
+    "verification": "Sorgente verificata il 2026-10-14. Verificati parametri della query, limiti di paginazione, campi della risposta, ordinamento, controlli di spazio di lavoro e cartella, comportamento di cartelle nascoste e bloccate, permesso del ruolo e applicazione dell'ambito REST in ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; e ⟦KEEPTOKENI⟧. Solo evidenze locali del repository; nessuna richiesta di produzione. Correzione dell'esempio il 2026-10-22: esportato DOSYA_WORKSPACE_ID per l'esempio Python di paginazione; propagazione verificata in una shell locale isolata senza richieste API.",
+    "keyword0": "endpoint GET /api/files",
+    "keyword1": "API elenco file archiviazione cloud",
+    "keyword2": "elenco file API REST",
+    "keyword3": "API paginazione file",
+    "keyword4": "parametro folder_id",
+    "alt8": "Flusso REST per elencare file da un ID dello spazio di lavoro e una chiave di lettura fino ai metadati paginati e ai controlli sui limiti di accesso.",
+    "alt9": "Selettore dei permessi della chiave API dosya con Read only adatto a elencare metadati di cartelle e file tramite REST.",
+    "body0": "Usa ⟦KEEPTOKENM⟧ per elencare cartelle e file visibili in una posizione dello spazio di lavoro. La richiesta restituisce metadati, percorso di navigazione, permessi e paginazione dei file; non restituisce byte né crea un link di condivisione.",
+    "body2": "## Credenziali e accesso richiesti",
+    "body4": "Crea una chiave API **Sola lettura** o ⟦KEEPTOKENCP⟧ con ⟦KEEPTOKENCQ⟧ consentito in ⟦KEEPTOKENCR⟧. Vincolala allo spazio di lavoro previsto se l'integrazione non deve elencarne altri. Le normali chiavi API vincolate a cartelle sono rifiutate su REST: per questo endpoint usa un vincolo allo spazio di lavoro senza vincoli alle cartelle.",
+    "body6": "La chiave limita l'account che l'ha creata. L'account deve comunque essere membro dello spazio di lavoro e il suo ruolo deve avere il permesso ⟦KEEPTOKENN⟧. Limiti sulle cartelle, regole per cartelle nascoste, blocchi completi e appartenenza allo spazio di lavoro sono verificati prima di restituire l'elenco.",
+    "body8": "Una chiave ⟦KEEPTOKENCS⟧ non può chiamare questo endpoint GET. Il rifiuto nomina l'operazione esatta: ⟦KEEPTOKENO⟧.",
+    "body10": "⟦KEEPTOKENBR⟧⟦KEEPTOKENBS⟧⟦KEEPTOKENBT⟧⟦KEEPTOKENBU⟧⟦KEEPTOKENBV⟧⟦KEEPTOKENBW⟧⟦KEEPTOKENBX⟧⟦KEEPTOKENBY⟧Elenca la radice di uno spazio di lavoro noto, scorri le pagine e verifica che i contenuti limitati o nascosti non compaiano nella risposta. ⟦KEEPTOKENBZ⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENCA⟧.⟦KEEPTOKENCB⟧⟦KEEPTOKENCC⟧",
+    "body12": "## Passaggi",
+    "body14": "Imposta il segreto in privato e usa un ID dello spazio di lavoro restituito da ⟦KEEPTOKENP⟧:",
+    "body18": "⟦KEEPTOKENQ⟧ è obbligatorio; se lo ometti, la route restituisce ⟦KEEPTOKENR⟧. Senza ⟦KEEPTOKENS⟧, la route elenca la radice dello spazio di lavoro o quella consentita al membro se l'account umano è limitato a una cartella.",
+    "body20": "La risposta JSON contiene:",
+    "body22": "- ⟦KEEPTOKENT⟧: metadati delle sottocartelle della posizione corrente.\n- ⟦KEEPTOKENU⟧: pagina corrente di metadati dei file, inclusi gli ID usati dalle successive route dei file.\n- ⟦KEEPTOKENV⟧: etichette delle cartelle dalla radice a quella corrente quando si elenca una sottocartella.\n- ⟦KEEPTOKENW⟧ e ⟦KEEPTOKENX⟧ risolto.\n- ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧ e ⟦KEEPTOKENAA⟧ per il ruolo corrente di chi chiama e lo stato della cartella.\n- ⟦KEEPTOKENAB⟧, ⟦KEEPTOKENAC⟧, ⟦KEEPTOKENAD⟧ e ⟦KEEPTOKENAE⟧.",
+    "body24": "Cartelle e file sono array separati. ⟦KEEPTOKENAF⟧ e ⟦KEEPTOKENAG⟧ descrivono la pagina dei file, non il numero di sottocartelle.",
+    "body26": "⟦KEEPTOKENCD⟧⟦KEEPTOKENCE⟧⟦KEEPTOKENCF⟧⟦KEEPTOKENCG⟧⟦KEEPTOKENCH⟧Una chiave **Sola lettura** basta per elencare e impedisce alla stessa credenziale di caricare, spostare, condividere o eliminare contenuti. ⟦KEEPTOKENCI⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENCJ⟧.⟦KEEPTOKENCK⟧⟦KEEPTOKENCL⟧",
+    "body28": "## Elenca una sottocartella o filtra per nome",
+    "body30": "Passa l'ID di una cartella nota per elencarne le sottocartelle e i file diretti:",
+    "body34": "Gli spazi iniziali e finali vengono rimossi da ⟦KEEPTOKENAH⟧, che viene confrontato con i nomi senza distinzione tra maiuscole e minuscole. I caratteri jolly speciali sono trattati come testo di ricerca, non come pattern SQL grezzi. Un membro limitato che specifica una cartella fuori dal sottoalbero consentito riceve ⟦KEEPTOKENAI⟧ con HTTP 403.",
+    "body36": "Chiavi di ordinamento supportate: ⟦KEEPTOKENAJ⟧, ⟦KEEPTOKENAK⟧, ⟦KEEPTOKENAL⟧, ⟦KEEPTOKENAM⟧, ⟦KEEPTOKENAN⟧, ⟦KEEPTOKENAO⟧, ⟦KEEPTOKENAP⟧, ⟦KEEPTOKENAQ⟧, ⟦KEEPTOKENAR⟧, ⟦KEEPTOKENAS⟧, ⟦KEEPTOKENAT⟧, ⟦KEEPTOKENAU⟧ e ⟦KEEPTOKENAV⟧. Usa ⟦KEEPTOKENAW⟧ o ⟦KEEPTOKENAX⟧ con una chiave semplice. Sono accettati anche i valori precedenti ⟦KEEPTOKENAY⟧, ⟦KEEPTOKENAZ⟧, ⟦KEEPTOKENBA⟧ e ⟦KEEPTOKENBB⟧. Un ordinamento sconosciuto mostra prima i più recenti.",
+    "body38": "## Recupera tutte le pagine dei file",
+    "body40": "La dimensione predefinita della pagina è 100. ⟦KEEPTOKENBC⟧ viene limitato a **10–500** e ⟦KEEPTOKENBD⟧ parte da 1. Continua finché la pagina restituita raggiunge ⟦KEEPTOKENBE⟧:",
+    "body44": "I file possono cambiare tra pagine basate su offset. Per un'esportazione stabile evita rinomine, caricamenti ed eliminazioni concorrenti durante l'esecuzione e deduplica le righe raccolte per ID file.",
+    "body46": "## Interpreta le risposte di accesso e blocco",
+    "body48": "| Risposta | Significato e azione successiva |\n| --- | --- |\n| **401**, ⟦KEEPTOKENBF⟧ o testo di chiave non valida | Ripristina il token bearer completo e verifica scadenza o revoca. |\n| **403**, ⟦KEEPTOKENBG⟧ | Crea una chiave la cui selezione dei protocolli includa REST API. |\n| **403**, ⟦KEEPTOKENBH⟧ | Verifica l'ID dello spazio di lavoro e ripristina l'appartenenza; una chiave non può concederla. |\n| **403**, ⟦KEEPTOKENBI⟧ | Il ruolo corrente non ha ⟦KEEPTOKENBJ⟧; chiedi a un amministratore dello spazio di lavoro di modificarlo. |\n| **403** con ⟦KEEPTOKENBK⟧ e ⟦KEEPTOKENBL⟧ | Sblocca la cartella con una procedura autorizzata e fornisci il token ⟦KEEPTOKENBM⟧ corrente se l'integrazione supporta cartelle bloccate. |\n| **404**, ⟦KEEPTOKENBN⟧ | La cartella non esiste per chi effettua la richiesta, anche se è nascosta o sotto un antenato nascosto. Non dedurre contenuti nascosti dalla risposta. |",
+    "body50": "File e cartelle nascosti vengono rimossi dai risultati ordinari, salvo che chi effettua la richiesta abbia il permesso di gestire contenuti nascosti. Una cartella ⟦KEEPTOKENBO⟧ può comunque essere elencata e la risposta imposta ⟦KEEPTOKENBP⟧ affinché i client possano nascondere le azioni di download.",
+    "body52": "## Risultato previsto",
+    "body54": "Ogni richiesta restituisce HTTP 200 con solo cartelle e file che il proprietario della credenziale può vedere nella posizione richiesta. Seguendo ⟦KEEPTOKENBQ⟧ si ottiene l'insieme dei file accessibili senza scaricare byte o modificare lo spazio di lavoro.",
+    "body56": "## Guide correlate",
+    "body58": "- [Inizia con l'API REST](⟦KEEPTOKENCM⟧)\n- [Scegli una chiave API abilitata alla lettura](⟦KEEPTOKENCN⟧)\n- [Gestisci errori e paginazione API](⟦KEEPTOKENCO⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente verificato."
+    },
+    "keyword1": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "keyword4": {
+      "term": "folder_id è il nome tecnico del parametro."
+    },
+    "body4": {
+      "term": "Anchor e pin indicano vincoli; endpoint è la route API."
+    },
+    "body8": {
+      "term": "Endpoint è la route API."
+    },
+    "body50": {
+      "term": "Download è un sostantivo per l’azione."
+    },
+    "body58": {
+      "term": "Handle significa gestire gli errori."
+    }
+  }
+}

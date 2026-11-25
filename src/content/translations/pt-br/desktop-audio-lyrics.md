@@ -2,7 +2,7 @@
 {
   "articleId": "hc-desktop-audio-lyrics",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Mostre letras no player de áudio do computador",
   "summary": "Leia letras incorporadas na pré-visualização de áudio do computador. Acompanhe linhas com marcações de tempo durante a reprodução e entenda por que a aba Letras pode não aparecer.",
   "category": "desktop",
@@ -35,9 +35,9 @@ Escolha uma faixa com metadados ID3 cuja letra caiba nos primeiros **256 KiB**.
 ## Etapas
 
 1. Abra a faixa em **Arquivos** e espere os metadados carregarem.
-2. Selecione a aba **Letras** ao lado de **Up next**. Ela só aparece se houver algum texto de letra incorporado.
-3. Inicie a reprodução. Linhas com marcações de tempo no estilo LRC dentro do metadado de letra são destacadas quando a reprodução chega à marcação de tempo e rolam para o meio do painel.
-4. Para letras sem marcações de tempo, leia as linhas simples em ordem. O texto sem tempos não acompanha uma linha ativa.
+2. Selecione a aba **Letras** ao lado de **A seguir**. Ela só aparece se houver algum texto de letra incorporado.
+3. Inicie a reprodução. Linhas com marcações de tempo no estilo LRC no metadado de letra são destacadas quando a reprodução chega à marcação de tempo e rolam até o meio do painel.
+4. Para letras sem marcações de tempo, leia as linhas simples em ordem. O texto sem marcações de tempo não acompanha uma linha ativa.
 
 <figure class="help-screenshot"><a href="/screenshots/desktop-app-overview-2026-10-13.webp"><img src="/screenshots/desktop-app-overview-2026-10-13.webp" alt="Contexto de arquivos do dosya no computador para escolher uma faixa com metadados de letra incorporados." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Escolha aqui o arquivo de origem com metadados. O painel de áudio não lê um arquivo auxiliar de letra separado. <a href="/screenshots/desktop-app-overview-2026-10-13.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
 

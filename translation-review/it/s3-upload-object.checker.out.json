@@ -1,0 +1,48 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Caricare un oggetto con un client S3",
+    "summary": "Carica un piccolo oggetto tramite l'indirizzo S3 dosya, interpreta l'ETag restituito e verifica chiave, dimensione in byte e comportamento della sovrascrittura in sicurezza.",
+    "verification": "Verificato localmente per “Caricare un oggetto con un client S3” rispetto all'implementazione rilasciata il 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`, `⟦KEEPTOKEND⟧`. La superficie in produzione resta instradata da `⟦KEEPTOKENE⟧` e dai gestori API corrispondenti; non è descritto alcun comportamento non rilasciato.",
+    "keyword0": "S3 caricare oggetto",
+    "keyword1": "operazioni client compatibile S3",
+    "keyword2": "guida di dosya",
+    "keyword3": "integrazione spazio di archiviazione cloud",
+    "alt7": "Flusso in quattro passaggi per caricare un oggetto con client S3: annota dimensione del file di prova e chiave, scegli una destinazione senza sovrascritture. Carica una volta senza segreti nella cronologia della shell usando l'ID dello spazio di lavoro come contenitore. Richiedi HTTP 200 da PutObject e conserva l'ETag restituito come ricevuta. Esegui HEAD sulla stessa chiave e confronta dimensione salvata ed ETag.",
+    "alt8": "Riferimento per “Caricare un oggetto con un client S3”: panoramica dell'accesso compatibile S3 di dosya.",
+    "body0": "Un ⟦KEEPTOKENF⟧ S3 dosya scrive nel contenitore ⟦KEEPTOKENG⟧ alla chiave configurata. I segmenti di prefisso mancanti possono diventare cartelle se il ruolo del membro consente di crearle; caricare su una chiave file esistente crea una nuova versione dosya.",
+    "body2": "⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧Lo schema mostra il caricamento di un oggetto con un client S3: annota dimensione del file di prova e chiave, scegli una destinazione senza sovrascritture; carica una volta senza segreti nella cronologia della shell usando l'ID dello spazio di lavoro come contenitore; richiedi HTTP 200 da PutObject e conserva l'ETag restituito come ricevuta; esegui HEAD sulla stessa chiave e confronta dimensione salvata ed ETag. ⟦KEEPTOKENY⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENZ⟧.⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "Usa l'indirizzo ⟦KEEPTOKENH⟧, la regione ⟦KEEPTOKENI⟧, indirizzamento path-style e una credenziale S3 con ambito di caricamento o completo. Il ruolo del membro deve consentire S3 e caricamenti.",
+    "body8": "Inizia con un oggetto eliminabile inferiore a 50 MB. Le richieste semplici richiedono un ⟦KEEPTOKENJ⟧ valido; i client possono invece usare la suddivisione AWS in blocchi supportata. Restano attivi regole dello spazio di lavoro sulle estensioni, limiti per file, credenziale o ruolo, quota, percorsi nascosti e blocchi delle cartelle.",
+    "body10": "## Passaggi",
+    "body12": "1. Crea un piccolo file di prova locale e annota dimensione esatta in byte e chiave di destinazione, incluse maiuscole e ogni segmento di prefisso.\n2. Verifica che il contenitore sia l'ID dello spazio di lavoro e che la chiave sia nell'eventuale cartella di ancoraggio assegnata alla credenziale.\n3. Carica una volta con il comando client ⟦KEEPTOKENK⟧, ⟦KEEPTOKENL⟧ o ⟦KEEPTOKENM⟧, tenendo le credenziali fuori dalla cronologia dei comandi.\n4. Richiedi una risposta HTTP ⟦KEEPTOKENN⟧ e salva ⟦KEEPTOKENO⟧ restituito; un'intestazione checksum viene restituita solo dopo la verifica dosya.\n5. Esegui ⟦KEEPTOKENP⟧ o un elenco consentito per la stessa chiave e confronta dimensione indicata ed ETag salvato con il risultato del caricamento.\n6. Apri la destinazione in dosya e verifica che esista un solo file; se carichi intenzionalmente di nuovo la stessa chiave, verifica l'avanzamento del numero di versione.",
+    "body14": "⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧Riferimento per “Caricare un oggetto con un client S3”: panoramica dell'accesso compatibile S3 di dosya. ⟦KEEPTOKENAH⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAI⟧.⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧",
+    "body16": "## Risultato previsto",
+    "body18": "L'oggetto è archiviato una sola volta alla chiave richiesta con i byte previsti. I nuovi prefissi annidati creano cartelle solo se consentito e una sovrascrittura conserva la cronologia come nuova versione del file senza creare una seconda riga omonima.",
+    "body20": "I rifiuti esatti identificano il controllo: **API key scope 'read' cannot upload files**, **Upload not allowed**, **Creating folders is not allowed**, **Destination folder is locked**, **Object is locked**, **QuotaExceeded** o **EntityTooLarge**. Correggi il controllo prima di riprovare.",
+    "body22": "## Guide correlate",
+    "body24": "- [Collegare un client S3](⟦KEEPTOKENAL⟧)\n- [Limitare i permessi S3](⟦KEEPTOKENAM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Indirizzo S3 abbrevia indirizzo del servizio S3."
+    },
+    "alt7": {
+      "term": "Issue significa eseguire una richiesta HEAD, non problema."
+    },
+    "body2": {
+      "term": "Issue significa eseguire una richiesta HEAD, non problema."
+    },
+    "body6": {
+      "term": "Indirizzo identifica l’indirizzo del servizio."
+    },
+    "body12": {
+      "term": "Issue significa eseguire una richiesta, non problema."
+    },
+    "body20": {
+      "term": "Folder, upload, scope e destination compaiono nei messaggi inglesi esatti."
+    }
+  }
+}

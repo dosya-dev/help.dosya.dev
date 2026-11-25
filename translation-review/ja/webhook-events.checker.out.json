@@ -1,0 +1,74 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "Webhookで購読するイベントを選ぶ",
+    "summary": "ファイルのアップロード、削除、共有アクセスのイベントを選び、それぞれのペイロードを理解して、受信側が処理する変更をテストします。",
+    "verification": "2026-10-14に実装を確認しました。⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧、⟦KEEPTOKENI⟧、⟦KEEPTOKENJ⟧で受け付ける名前、選択欄のラベル、ペイロード項目、更新の動作、配信ヘッダーを検証しました。ローカルのリポジトリ資料のみを確認し、本番環境へのリクエストは行っていません。",
+    "keyword0": "Webhook イベント",
+    "keyword1": "ファイル アップロード Webhook",
+    "keyword2": "ファイル 削除 Webhook",
+    "keyword3": "共有アクセス Webhook",
+    "keyword4": "Webhook ペイロード",
+    "alt8": "dosyaのWebhookイベントを選択し、購読する各ペイロードの例を検証する判断手順。",
+    "alt9": "dosyaのZapier設定ページ。連携のWebhookにあるカスタムWebhookイベントの選択欄とは別です。",
+    "body0": "dosyaは1つのエンドポイントに⟦KEEPTOKENL⟧、⟦KEEPTOKENM⟧、⟦KEEPTOKENN⟧の3種類のイベントを通知できます。受信側が認証して処理できる変更だけを購読してください。イベントの選択はそのエンドポイントの以後の通知を絞り込みます。購読の保存前に発生したアクティビティは再送しません。",
+    "body2": "## 各イベントの意味",
+    "body4": "| イベント | 発生するタイミング | ⟦KEEPTOKENO⟧内の項目 |\n| --- | --- | --- |\n| ⟦KEEPTOKENP⟧ | 新しいファイルのアップロード、または既存ファイルを置き換える新しいバージョンのアップロードが完了したとき。Webアプリ、CLI、WebDAV、SFTP、S3ゲートウェイ経由のアップロードを含みます。 | ⟦KEEPTOKENQ⟧、⟦KEEPTOKENR⟧、バイト単位の⟦KEEPTOKENS⟧、nullを取り得る⟦KEEPTOKENT⟧、数値の⟦KEEPTOKENU⟧、⟦KEEPTOKENV⟧ |\n| ⟦KEEPTOKENW⟧ | ファイルがゴミ箱に移動されたとき、または完全に消去されたとき。フォルダーを削除すると影響を受ける子孫ファイルごとにイベントが発生します。 | ⟦KEEPTOKENX⟧、⟦KEEPTOKENY⟧、真偽値の⟦KEEPTOKENZ⟧ |\n| ⟦KEEPTOKENAA⟧ | 公開共有の閲覧、共有ファイルのダウンロード、共有フォルダーのアーカイブのダウンロードが行われたとき。 | ⟦KEEPTOKENAB⟧、⟦KEEPTOKENAC⟧、⟦KEEPTOKENAD⟧、⟦KEEPTOKENAE⟧、該当する⟦KEEPTOKENAF⟧または⟦KEEPTOKENAG⟧ |",
+    "body6": "⟦KEEPTOKENAH⟧は「新規ファイル」と「新しいバージョン」の両方として扱ってください。⟦KEEPTOKENAI⟧で処理を分け、イベント名から違いを推測しないでください。削除では⟦KEEPTOKENAJ⟧はゴミ箱への移動、⟦KEEPTOKENAK⟧は完全消去され復元できないことを意味します。共有アクセスは⟦KEEPTOKENAM⟧、⟦KEEPTOKENAN⟧、⟦KEEPTOKENAO⟧などの⟦KEEPTOKENAL⟧値を使用します。閲覧ではファイル、フォルダー、バンドルを識別できます。",
+    "body8": "すべてのペイロードには最上位のイベント⟦KEEPTOKENAP⟧、⟦KEEPTOKENAQ⟧、Unix秒の⟦KEEPTOKENAR⟧時刻、⟦KEEPTOKENAS⟧、⟦KEEPTOKENAT⟧もあります。リクエストヘッダーはイベントの識別情報を⟦KEEPTOKENAU⟧、選択された名前を⟦KEEPTOKENAV⟧として繰り返します。最上位の⟦KEEPTOKENAW⟧を永続的な重複排除キーに使用してください。",
+    "body10": "⟦KEEPTOKENBO⟧⟦KEEPTOKENBP⟧⟦KEEPTOKENBQ⟧⟦KEEPTOKENBR⟧⟦KEEPTOKENBS⟧⟦KEEPTOKENBT⟧⟦KEEPTOKENBU⟧⟦KEEPTOKENBV⟧後続の各ジョブを説明されたイベントに対応させ、本番の処理を有効にする前に代表的なペイロードをテストします。⟦KEEPTOKENBW⟧スクリーンショットを原寸大で開く⟦KEEPTOKENBX⟧。⟦KEEPTOKENBY⟧⟦KEEPTOKENBZ⟧",
+    "body12": "## 手順",
+    "body14": "1. エンドポイントのワークスペースを有効にして[連携 → Webhook](⟦KEEPTOKENCJ⟧)を開いてください。\n2. エンドポイントURLを探し、⟦KEEPTOKENCN⟧を選択します。\n3. ⟦KEEPTOKENCO⟧で⟦KEEPTOKENCP⟧、⟦KEEPTOKENCQ⟧、⟦KEEPTOKENCR⟧を選択します。少なくとも1つを選択したままにする必要があります。そうでない場合は⟦KEEPTOKENAX⟧が表示されます。\n4. ダイアログで⟦KEEPTOKENCS⟧、**説明（任意）**、⟦KEEPTOKENCT⟧を確認し、⟦KEEPTOKENCU⟧を選択してください。\n5. エンドポイントカードに目的のイベント名がバッジとして表示されることを確認します。",
+    "body16": "Webhookの管理にはワークスペースのメンバーシップと⟦KEEPTOKENAY⟧権限が必要です。スコープ付きREST認証情報でエンドポイントを管理するには⟦KEEPTOKENCV⟧が必要です。APIにサポートされない文字列を送ると⟦KEEPTOKENAZ⟧、空のリストを送ると⟦KEEPTOKENBA⟧が返されます。",
+    "body18": "RESTでの対応操作は⟦KEEPTOKENBB⟧です。⟦KEEPTOKENBC⟧は既存リストへの追加項目ではなく、エンドポイントの保存済み購読を表すため、置換後のリスト全体を送信してください。",
+    "body22": "⟦KEEPTOKENBD⟧、⟦KEEPTOKENBE⟧、⟦KEEPTOKENBF⟧は現在のAPIで受け付けるWebhookイベントの種類ではないため、使用しないでください。",
+    "body24": "## 実際の操作で購読を確認する",
+    "body26": "⟦KEEPTOKENCW⟧はエンドポイントが別のイベントだけを購読している場合でも、常に⟦KEEPTOKENBH⟧を含む合成の⟦KEEPTOKENBG⟧ペイロードを送信します。URLへの到達性と署名処理の確認に使用し、その後、選択した種類ごとに無害な実操作を1回行ってください。",
+    "body28": "- 使い捨ての小さなファイルをアップロードし、⟦KEEPTOKENBI⟧を確認します。\n- そのファイルの新しいバージョンをアップロードし、バージョン番号が増えた⟦KEEPTOKENBJ⟧を確認します。\n- テストファイルをゴミ箱に移動し、⟦KEEPTOKENBK⟧を確認します。完全消去はテストデータが使い捨ての場合にのみ行ってください。\n- テスト用の共有を開いてからダウンロードし、受信側が⟦KEEPTOKENBL⟧と⟦KEEPTOKENBM⟧を区別することを確認します。",
+    "body30": "エンドポイントカードで⟦KEEPTOKENCX⟧を開き、⟦KEEPTOKENBN⟧、作成時刻、ステータス、イベントIDを受信側のログと照合します。受信側は生の本文を認証し、イベントIDを永続化して、永続的に受け入れた後にのみ2xxレスポンスを返す必要があります。同じイベントを2回受信しても外部操作を繰り返してはいけません。",
+    "body32": "⟦KEEPTOKENCA⟧⟦KEEPTOKENCB⟧⟦KEEPTOKENCC⟧⟦KEEPTOKENCD⟧⟦KEEPTOKENCE⟧Zapierの設定はZapierの認証情報と招待を管理します。カスタムの送信購読は代わりに⟦KEEPTOKENCY⟧で選択してください。⟦KEEPTOKENCF⟧スクリーンショットを原寸大で開く⟦KEEPTOKENCG⟧。⟦KEEPTOKENCH⟧⟦KEEPTOKENCI⟧",
+    "body34": "## 期待される結果",
+    "body36": "エンドポイントカードには必要なイベント名だけが表示されます。制御された各製品操作は対応する署名付き配信を作成し、受信側は説明されたペイロード項目を含むイベントを1回記録します。選択されていないイベントの種類はそのエンドポイントの配信を作成しません。",
+    "body38": "## 関連ガイド",
+    "body40": "- [Webhookエンドポイントを作成する](⟦KEEPTOKENCK⟧)\n- [Webhookの配信試行を確認する](⟦KEEPTOKENCL⟧)\n- [Webhook署名を検証する](⟦KEEPTOKENCM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "alt8": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "alt9": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body0": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body8": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body10": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body14": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body18": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body24": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body28": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body30": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    },
+    "body32": {
+      "term": "候補は別の文脈向けか固定された画面・技術表記のため、この文脈に合う表現を使用しています。"
+    }
+  }
+}

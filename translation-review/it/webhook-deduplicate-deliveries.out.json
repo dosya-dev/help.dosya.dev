@@ -1,0 +1,32 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Eliminare i duplicati degli invii webhook",
+    "summary": "Usa l'ID evento dosya come chiave di idempotenza transazionale per impedire in sicurezza che tentativi automatici e reinvii manuali ripetano effetti a valle.",
+    "verification": "Codice sorgente verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}. Il comportamento in produzione per “Eliminare i duplicati degli invii webhook” non è stato verificato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "webhook eliminare invii duplicati",
+    "keyword1": "affidabilità ricevitore webhook",
+    "keyword2": "guida di dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro riquadri mostrano la lettura degli ID evento e invio, la registrazione transazionale dell'ID evento, l'esclusione di un evento ripetuto e il tracciamento separato dei tentativi.",
+    "alt8": "Riferimento per “Eliminare i duplicati degli invii webhook”: panoramica API REST di dosya con link Get API Key e View SDKs.",
+    "body0": "Usa l'ID evento per l'idempotenza dell'operazione. I tentativi automatici riutilizzano entrambi gli ID, ma il reinvio manuale crea intenzionalmente un nuovo ID invio mantenendo lo stesso ID evento e il contenuto esatto.",
+    "body2": "{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}Quattro riquadri mostrano la lettura degli ID evento e invio, la registrazione transazionale dell'ID evento, l'esclusione di un evento ripetuto e il tracciamento separato dei tentativi. {keep00018}Apri lo screenshot a dimensione intera{keep00019}.{keep00020}{keep00021}",
+    "body4": "## Passaggi",
+    "body6": "1. Verifica {keep00004} sul corpo grezzo, poi leggi {keep00005} e verifica che corrisponda a {keep00006} al primo livello del corpo. Considera un valore assente o discordante come input non valido.\n2. Avvia una transazione nel database e inserisci l'ID evento in una tabella con vincolo di unicità. Conserva tipo di evento, primo ID invio, ora di ricezione e stato di elaborazione senza esporre il contenuto nei log ordinari.\n3. Se l'inserimento è in conflitto, restituisci 2xx dopo aver verificato che il record esistente sia confermato. Non riapplicare la modifica a valle solo perché {keep00007} è diverso.\n4. Se l'inserimento riesce, applica la modifica di stato e conferma il record di idempotenza nella stessa transazione o flusso atomico. Un arresto tra effetto e marcatore crea l'intervallo di duplicazione che questa struttura elimina.\n5. Conserva ogni ID invio in un registro dei tentativi per la diagnostica. Il tentativo automatico mantiene l'ID invio originale; {keep00033} crea un nuovo valore {keep00008} ma copia l'ID evento {keep00009} originale.\n6. Provoca un errore del ricevitore, consenti un nuovo tentativo e poi usa {keep00034} su quella riga. Verifica che tutte le richieste siano tracciabili mentre la tabella dell'operazione cambia una sola volta per l'ID evento condiviso.",
+    "body8": "Gli ID evento dosya vengono generati una volta per evento emesso. Un evento può raggiungere più destinazioni webhook sottoscritte, quindi la deduplicazione basata sull'evento protegge anche un ricevitore registrato accidentalmente più volte.",
+    "body10": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Riferimento per “Eliminare i duplicati degli invii webhook”: panoramica API REST di dosya con link Get API Key e View SDKs. {keep00027}Apri lo screenshot a dimensione intera{keep00028}.{keep00029}{keep00030}",
+    "body12": "## Risultato previsto",
+    "body14": "Il primo evento verificato conferma un effetto a valle. Tentativi automatici e reinvio manuale in coda ricevono conferme 2xx senza duplicare l'effetto, mentre gli ID invio restano disponibili per il tracciamento operativo.",
+    "body16": "**Compaiono ancora duplicati.** Verifica che la registrazione univoca dell'ID evento e la modifica condividano una transazione; una scrittura separata “elaborato in seguito” può fallire dopo la modifica.",
+    "body18": "**Un reinvio manuale è stato ignorato inaspettatamente.** È corretto per un evento già completato. Crea un nuovo comando se un operatore intende davvero produrre un secondo effetto.",
+    "body20": "## Guide correlate",
+    "body22": "- [Verificare le firme webhook]({keep00031})\n- [Esaminare gli invii]({keep00032})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente."
+    }
+  }
+}

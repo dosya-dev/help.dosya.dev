@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-policy-member-test",
   "locale": "tr",
-  "revision": 1,
-  "title": "İlke değişikliğini normal üye olarak doğrulama",
+  "revision": 3,
+  "title": "İlke değişikliğini normal üye olarak doğrulayın",
   "summary": "Çalışma alanı ilkesini normal üye oturumunda doğrulayın. Ret veya başarı sonucunu aynen kaydedin; rol, sayfa, kapsam ve önbellekteki ayarların etkilerini ayırt edin.",
   "category": "workspaces",
   "articleSlug": "workspace-policy-member-test",
@@ -32,7 +32,7 @@ Sahip erişimi izin sorunlarını gizleyebileceği için ilkeleri yönetici olma
 
 - Üyenin rolünü, kök klasör sınırını, etkin çalışma alanını, kullanılan istemciyi ve değişen ilkeyi kaydedin.
 - Yüklenmesi, paylaşılması, yeniden adlandırılması veya silinmesi başka birini etkilemeyecek gözden çıkarılabilir içerik kullanın.
-- Ayar ve üyelik önbellekleri dağıtık işçilerde kısa süre eski kalabilir.
+- Ayar ve üyelik önbellekleri dağıtık çalışma süreçlerinde kısa süre eski kalabilir.
 
 ## Adımlar
 

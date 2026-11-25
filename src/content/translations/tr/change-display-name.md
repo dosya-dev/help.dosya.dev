@@ -2,8 +2,8 @@
 {
   "articleId": "hc-change-display-name",
   "locale": "tr",
-  "revision": 1,
-  "title": "Hesabınızın görünen adını değiştirme",
+  "revision": 2,
+  "title": "Hesabınızın görünen adını değiştirin",
   "summary": "Her çalışma alanında görünen Ad soyad alanını güncelleyin, 80 karakter sınırını öğrenin ve e-posta adresinizi ya da parolanızı değiştirmeden kaydedilen adı doğrulayın.",
   "category": "account",
   "articleSlug": "change-display-name",

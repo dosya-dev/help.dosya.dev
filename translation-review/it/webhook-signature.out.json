@@ -1,0 +1,65 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Verificare le firme webhook dosya",
+    "summary": "Convalida timestamp e HMAC di X-Dosya-Signature sul corpo originale della richiesta, rifiuta le richieste riprodotte e ruota in sicurezza i segreti esposti.",
+    "verification": "Codice sorgente esaminato il 2026-10-14. Verificati formato dell’intestazione, input HMAC, output SHA-256, visualizzazione unica del segreto, invio della richiesta originale e comportamento della rotazione in {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; e {keep00006}. Solo evidenze del repository locale; nessuna richiesta in produzione.",
+    "keyword0": "intestazione X-Dosya-Signature",
+    "keyword1": "verificare firma webhook",
+    "keyword2": "firma webhook HMAC SHA-256",
+    "keyword3": "chiave segreta di firma webhook",
+    "keyword4": "protezione webhook dalla riproduzione",
+    "alt8": "Sequenza di verifica: conservare il corpo webhook dosya, controllare il timestamp, calcolare HMAC-SHA256 e solo dopo analizzare l’evento.",
+    "alt9": "Pagina Zapier di dosya, distinta dalla chiave segreta di firma di una destinazione webhook personalizzata.",
+    "body0": "Verifica ogni webhook prima di analizzarne il JSON o avviare operazioni. dosya firma il corpo esatto della richiesta con il segreto {keep00009} della destinazione e invia il risultato in {keep00010}. Una firma valida dimostra il possesso del segreto; non sostituisce gli eventuali controlli di autorizzazione necessari all’attività a valle.",
+    "body2": "## Contratto della firma",
+    "body4": "L’intestazione ha esattamente questa forma:",
+    "body8": "Calcola {keep00011} e confronta il digest di 32 byte con {keep00012} tramite un’operazione a tempo costante. {keep00013} indica i byte intatti dell’entità HTTP. Analizzare e serializzare di nuovo il JSON, modificare spazi, normalizzare Unicode o convertire le terminazioni di riga produce un digest diverso.",
+    "body10": "Usa il valore {keep00014} per proteggerti dalla riproduzione. Il riferimento API dosya raccomanda di rifiutare una firma distante oltre **300 secondi** dall’ora attuale del ricevitore. Mantieni sincronizzati gli orologi e valuta il timestamp prima di accodare l’evento. Il controllo dei cinque minuti viene eseguito dal tuo ricevitore; dosya non sa se la tua applicazione lo ha applicato.",
+    "body12": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Acquisisci prima i byte, rifiuta i timestamp scaduti, confronta digest di lunghezza fissa e analizza il JSON solo dopo l’autenticazione riuscita. {keep00034}Apri lo screenshot a dimensione intera{keep00035}.{keep00036}{keep00037}",
+    "body14": "## Passaggi",
+    "body16": "Configura la route per esporre un {keep00015} contenente il corpo originale. Il middleware JSON dei framework spesso lo consuma o trasforma: gestisci il corpo originale su questa route prima del parser JSON globale.",
+    "body20": "Passa un {keep00016}, non un oggetto già analizzato, come {keep00017}. Dopo che la funzione restituisce {keep00018}, interpreta il JSON, richiedi al livello principale {keep00019}, {keep00020}, {keep00021}, {keep00022} e {keep00023}, poi scrivi l’ID evento in un archivio di deduplicazione univoco. Restituisci 2xx dopo l’accettazione persistente. dosya riprova risposte non 2xx e timeout, quindi un ricevitore che autentica correttamente può comunque vedere di nuovo lo stesso evento.",
+    "body22": "## Prova i casi positivi e negativi",
+    "body24": "1. Apri [Integrazioni → Webhook]({keep00047}) per una destinazione controllata e scegli {keep00051}.\n2. Verifica che il ricevitore accetti la richiesta firmata e registri {keep00024}, {keep00025}, tipo di evento e timestamp. Non registrare firma o segreto.\n3. In un test locale, modifica un byte del corpo acquisito mantenendo invariata l’intestazione. La verifica deve fallire prima dell’elaborazione JSON.\n4. Prova un segreto diverso, un’intestazione mancante, dati esadecimali malformati e un timestamp che supera di 301 secondi il limite della finestra consentita. Nessuno deve accodare operazioni.\n5. Invia di nuovo l’evento valido e verifica che il vincolo di unicità dell’ID evento impedisca un’azione duplicata a valle.",
+    "body26": "L’indicatore {keep00052} in dosya significa che la destinazione ha restituito 2xx. Non può dimostrare che il ricevitore abbia controllato la firma. Conserva un test lato ricevitore per casi validi e non validi come prova decisiva.",
+    "body28": "## Individua le cause delle firme non corrispondenti",
+    "body30": "| Sintomo | Correzione |\n| --- | --- |\n| Ogni invio non riesce dopo la distribuzione | Assicurati che la route riceva i byte prima del middleware JSON o form e usi il segreto della destinazione esatta. |\n| Non riescono solo payload non ASCII o formattati | Elimina decodifica del testo e nuova serializzazione dall’input HMAC; calcola l’hash sui byte ricevuti. |\n| Il traffico valido è segnato come scaduto | Sincronizza l’orologio del ricevitore e confronta i secondi Unix, non i millisecondi. |\n| Le vecchie richieste acquisite passano ancora | Aggiungi la finestra di 300 secondi per il timestamp e salva gli ID evento. |\n| Gli errori iniziano subito dopo {keep00053} | Installa il nuovo segreto mostrato; quello precedente smette subito di convalidare nuovi invii. |",
+    "body32": "Il segreto appare in {keep00054} solo alla creazione o rotazione della destinazione. Se lo perdi, serve {keep00055}; il vecchio valore smette di funzionare senza periodo di sovrapposizione. L’endpoint di rotazione consente 10 chiamate per utente all’ora e restituisce il nuovo valore una volta. Se un segreto finisce nel controllo del codice, nei log, in screenshot o chat, ruotalo invece di eliminare solo la copia esposta.",
+    "body34": "{keep00038}{keep00039}{keep00040}{keep00041}{keep00042}Il segreto della destinazione personalizzata viene mostrato da {keep00056}; una chiave API Zapier è una credenziale diversa e non va usata per verificare HMAC. {keep00043}Apri lo screenshot a dimensione intera{keep00044}.{keep00045}{keep00046}",
+    "body36": "## Risultato previsto",
+    "body38": "Una richiesta attuale e intatta firmata con il segreto salvato della destinazione viene accettata. Le richieste mancanti, malformate, scadute, alterate o firmate con una chiave errata vengono rifiutate prima di cambiare stato; un evento valido ripetuto riceve conferma senza ripeterne l’effetto.",
+    "body40": "## Guide correlate",
+    "body42": "- [Creare e provare la destinazione]({keep00048})\n- [Controllare stato degli invii e tentativi]({keep00049})\n- [Ruotare una chiave segreta di firma]({keep00050})\n"
+  },
+  "terms": [],
+  "notes": {
+    "body0": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body10": {
+      "term": "Distante rende away temporale."
+    },
+    "body24": {
+      "term": "Destinazione rende endpoint; scegli riguarda un controllo."
+    },
+    "body26": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body30": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body32": {
+      "term": "Endpoint è termine tecnico; controllo del codice rende source control."
+    },
+    "body34": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body38": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body42": {
+      "term": "Destinazione rende endpoint."
+    }
+  }
+}

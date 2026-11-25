@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-pending-invites",
   "locale": "tr",
-  "revision": 1,
-  "title": "Bekleyen çalışma alanı davetlerini inceleme",
+  "revision": 3,
+  "title": "Bekleyen çalışma alanı davetlerini inceleyin",
   "summary": "Etkin çalışma alanı davetlerini alıcı, davet eden, rol ve süreye göre inceleyin. Yinelenen davet oluşturmadan yeniden gönderin, kopyalayın veya geçersiz kılın.",
   "category": "workspaces",
   "articleSlug": "workspace-pending-invites",
@@ -60,7 +60,7 @@ Bu listeyi görmek için **Ekibe erişim** ve **Ekip üyelerini görüntüle** g
 
 **Yeniden gönder** mevcut daveti yeniden gönderir. Belirteç, e-posta, rol ve ilk geçerlilik süresi korunur. Aynı davet beş dakika içinde birden fazla kez e-postayla gönderilemez.
 
-**Geçersiz kıl** kalıcı geri çekme zamanı kaydeder. Bağlantı hemen çalışmayı bırakır; sonra açılırsa **This invite has been revoked** bildirir. E-posta mevcut dosya.dev hesabına aitse kişiye davetin geri çekildiğine dair uygulama içi bildirim de gider. Hesabı olmayan kişiye ek geri çekme e-postası gönderilmez.
+**Geçersiz kıl** davetin kalıcı olarak geri çekildiği zamanı kaydeder. Bağlantı hemen çalışmayı bırakır; sonra açılırsa **This invite has been revoked** bildirir. E-posta mevcut dosya.dev hesabına aitse kişiye davetin geri çekildiğine dair uygulama içi bildirim de gider. Hesabı olmayan kişiye ek geri çekme e-postası gönderilmez.
 
 Aynı çalışma alanı ve e-posta için ikinci etkin kayıt **An invite is already pending for this email** ile engellenir. **Üyeler** içinde zaten bulunan adresi davet etmek **This person is already a member** döndürür. Süresi dolmuş, geçersiz kılınmış veya önceden kabul edilmiş kayıtlar, kişi artık üye değilse yeni belirteçle değiştirilebilir.
 
@@ -68,7 +68,7 @@ Bekleyen satır üye kontenjanı ayırmaz. Ücretsiz plan çalışma alanlarına
 
 ## Beklenen sonuç
 
-Kalan her davetin geçerli alıcısı ve uygun rolü vardır; süresi anlaşılmıştır. İstenmeyen bağlantılar kabulden önce geçersiz kılınmıştır. Doğru davetler yinelenmeden tek kayıt olarak kalır.
+Kalan her davetin geçerli alıcısı ve uygun rolü vardır; geçerlilik süresi bilinmektedir. İstenmeyen bağlantılar kabulden önce geçersiz kılınmıştır. Doğru davetler yinelenmeden tek kayıt olarak kalır.
 
 ## İlgili rehberler
 

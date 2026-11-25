@@ -1,0 +1,99 @@
+{
+  "title": {
+    "text": "Sposta un file negli elementi eliminati tramite API",
+    "changed": false
+  },
+  "summary": {
+    "text": "Sposta un file nel cestino in modo idempotente con trash_only, verificalo nell'elenco degli eliminati ed evita un secondo DELETE senza parametri che cancella definitivamente ogni versione.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/files/delete-mode.ts, apps/api/src/pages/api/files/index.ts e apps/api/src/lib/access/rest-scope.ts. Non sono stati eliminati dati di produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "API file nel cestino",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "precauzioni per le modifiche tramite API REST",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "assistenza dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "API archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Quattro pannelli mostrano la lettura del file attivo, l'invio di un'eliminazione recuperabile, l'accettazione della ricevuta sicura e la ricerca dello stesso ID negli elementi eliminati.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Panoramica per sviluppatori dosya con accessi ad API e SDK per spostare un file negli elementi eliminati tramite API.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Usa `DELETE /api/files/:id?trash_only=1` quando l'automazione deve eseguire un'eliminazione recuperabile. Questa protezione rende innocuo l'invio ripetuto. Un DELETE senza parametri dipende dallo stato: sposta nel cestino un file attivo, ma elimina definitivamente un file già nel cestino.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano la lettura del file attivo, l'invio di un'eliminazione recuperabile, l'accettazione della ricevuta sicura e la ricerca dello stesso ID negli elementi eliminati.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Il diagramma mostra la lettura del file attivo, l'invio di un'eliminazione recuperabile, l'accettazione della ricevuta sicura e la ricerca dello stesso ID negli elementi eliminati. <a class=\"workflow-map-full\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Prima di iniziare",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Usa una chiave API con accesso completo. Il tuo ruolo nello spazio di lavoro deve includere `delete_own_files` per i tuoi file o `delete_any_file` per quelli di altri proprietari.\n- Registra ID, nome, numero di versioni e cartella padre prima dell'eliminazione.\n- Gli elementi eliminati continuano a occupare spazio di archiviazione fino alla cancellazione definitiva, che è irreversibile.",
+    "changed": false
+  },
+  "body8": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Leggi i metadati del file e verifica che l'ID appartenga allo spazio di lavoro previsto. Fermati se è già eliminato, a meno che il processo non gestisca esplicitamente quello stato.\n2. Invia `DELETE /api/files/file_id?trash_only=1` con la chiave bearer. Escludi `permanent=1` dalla richiesta; i due parametri non devono essere combinati.\n3. Accetta `{ \"ok\": true, \"permanent\": false }` per la prima operazione di spostamento nel cestino. Una richiesta sicura ripetuta può restituire `{ \"ok\": true, \"already_trashed\": true }`.\n4. Interroga `GET /api/files?deleted=1` e trova lo stesso ID. La sola assenza dall'elenco normale non basta come prova: anche filtri e paginazione possono nascondere un elemento.\n5. Conserva la ricevuta dello spostamento nel cestino con il record del processo. Non inviare un secondo DELETE senza parametri come tentativo generico: il server interpreterebbe lo stato nel cestino come autorizzazione a cancellare definitivamente.\n6. Se la rimozione definitiva è esplicitamente approvata, invia `DELETE /api/files/file_id?permanent=1` e verifica la scomparsa dall'elenco degli eliminati. La cancellazione del file e di tutte le sue versioni è irreversibile.",
+    "changed": false
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Panoramica per sviluppatori dosya con accessi ad API e SDK per spostare un file negli elementi eliminati tramite API.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Sposta un file negli elementi eliminati tramite API”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body16": {
+    "text": "La richiesta sicura sposta un file attivo negli elementi eliminati e, se ripetuta, riporta `already_trashed` invece di cancellarlo definitivamente. Lo spazio occupato diminuisce solo dopo una cancellazione definitiva richiesta separatamente.",
+    "changed": false
+  },
+  "body18": {
+    "text": "## Risoluzione dei problemi",
+    "changed": false
+  },
+  "body20": {
+    "text": "**Il file non è nell'elenco degli eliminati.** Controlla paginazione, spazio di lavoro e stato della risposta prima di riprovare.",
+    "changed": false
+  },
+  "body22": {
+    "text": "**Risposta 403.** Verifica l'accesso completo della chiave, i permessi di proprietà e le regole di blocco.",
+    "changed": true,
+    "why": "Rende la frase naturale mantenendo tutti i controlli entro il limite."
+  },
+  "body24": {
+    "text": "**La risposta a un DELETE senza parametri è andata persa.** Esamina gli elenchi normale e degli eliminati prima di una nuova chiamata. Non ripetere la richiesta senza parametri se l'elemento potrebbe essere già nel cestino.",
+    "changed": false
+  },
+  "body26": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body28": {
+    "text": "- [Usa le operazioni sulle cartelle](/developers/api-folder-operations)\n- [Guida rapida all'API REST](/developers/rest-api-quickstart)\n",
+    "changed": false
+  }
+}

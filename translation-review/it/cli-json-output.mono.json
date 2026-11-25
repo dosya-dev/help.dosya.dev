@@ -1,0 +1,106 @@
+{
+  "title": {
+    "text": "Usare l’output JSON della CLI dosya",
+    "changed": false
+  },
+  "summary": {
+    "text": "Usa --json per i risultati specifici dei comandi CLI dosya, tieni gli avvisi fuori da stdout ed esamina l’oggetto documentato per ogni comando anziché uno schema unico.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Verificato localmente il 2026-10-15 rispetto a apps/cli/src/parse-args.ts, apps/cli/src/output.ts, apps/cli/src/commands/whoami.ts e apps/cli/src/commands/config-cmd.ts. Non sono stati eseguiti comandi in produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "output json CLI",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "flussi avanzati CLI dosya",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "assistenza dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "API archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Quattro riquadri mostrano come richiedere JSON separando i flussi, salvare lo stato del processo, analizzare la struttura del comando e verificare i campi richiesti.",
+    "changed": true,
+    "why": "Rende più naturale la descrizione delle azioni."
+  },
+  "alt8": {
+    "text": "Panoramica della CLI dosya con riferimenti per l’installazione e comandi per usare l’output JSON.",
+    "changed": true,
+    "why": "Rende più naturale la descrizione."
+  },
+  "body0": {
+    "text": "Passa `--json` o `-j` per richiedere output JSON formattato su stdout. dosya non racchiude ogni comando in uno schema universale `{ok,data}`: `whoami` restituisce l’oggetto utente, i comandi di elenco mantengono la struttura API e il comando usage crea il proprio rapporto.",
+    "changed": true,
+    "why": "Chiarisce che JSON è il formato dell’output."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-json-output-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" alt=\"Quattro riquadri mostrano come richiedere JSON separando i flussi, salvare lo stato del processo, analizzare la struttura del comando e verificare i campi richiesti.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Il diagramma mostra come richiedere JSON separando i flussi, salvare lo stato del processo, analizzare la struttura del comando e verificare i campi richiesti. <a class=\"workflow-map-full\" href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-json-output-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Allinea il testo alternativo e rende più naturale la didascalia."
+  },
+  "body4": {
+    "text": "## Prima di iniziare",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Verifica che il comando scelto supporti i campi necessari allo script, eseguendolo una volta su dati temporanei o in sola lettura.\n- Acquisisci stderr separatamente: avvisi e informazioni di debug restano lì anche in modalità JSON.\n- `config get` oscura la chiave API salvata: il suo output JSON è sicuro per la diagnosi, ma non permette di recuperare la credenziale.",
+    "changed": true,
+    "why": "Rende più naturale la formulazione e chiarisce il riferimento all’output."
+  },
+  "body8": {
+    "text": "## Procedura",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Esegui una prova in sola lettura, ad esempio `dosya whoami --json`, reindirizzando stdout e stderr in file separati.\n2. Salva il codice di uscita prima dell’analisi. Un comando con codice di uscita diverso da zero può lasciare stdout vuoto o incompleto anche se stderr spiega chiaramente l’errore.\n3. Analizza la struttura effettiva al livello principale. Per `whoami`, leggi direttamente i campi utente; per `ls`, esamina il contenitore dell’elenco invece di aspettarti le stesse chiavi.\n4. Scegli solo i valori necessari con `jq -e`, così lo script segnala un errore se manca un campo. Evita di salvare l’intera risposta dell’account o del file quando basta un ID.\n5. Conserva stderr nel registro del processo e l’output JSON di stdout come ricevuta per il sistema. Non unirli mai con `2>&1` prima di passarli a un parser JSON.\n6. Verifica il significato del risultato, ad esempio l’ID dello spazio di lavoro desiderato o del file restituito, prima di avviare un comando che dipende da esso.",
+    "changed": true,
+    "why": "Corregge alcune costruzioni poco naturali e rende più chiare le istruzioni."
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Panoramica della CLI dosya con riferimenti per l’installazione e comandi per usare l’output JSON.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La panoramica della CLI contiene riferimenti per l’installazione e i comandi usati in questa guida. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Allinea il testo alternativo e rende più naturale la didascalia."
+  },
+  "body14": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body16": {
+    "text": "Un comando eseguito correttamente scrive su stdout un documento JSON valido specifico del comando, mentre avanzamento e avvisi restano su stderr. Lo script controlla sia il codice di uscita sia i campi richiesti.",
+    "changed": true,
+    "why": "Usa una formulazione più naturale per il comando eseguito correttamente."
+  },
+  "body18": {
+    "text": "## Risoluzione dei problemi",
+    "changed": false
+  },
+  "body20": {
+    "text": "**`jq` segnala JSON non valido.** Verifica che stdout e stderr non siano stati uniti, poi controlla il codice di uscita originale.",
+    "changed": false
+  },
+  "body22": {
+    "text": "**Manca un campo presente in un altro comando.** Leggi la struttura dell’output di questo comando: non esiste un contenitore universale dei risultati.",
+    "changed": false
+  },
+  "body24": {
+    "text": "**Il valore della chiave è mascherato.** È previsto per `config get`. Recupera i segreti dall’archivio che li ha forniti, non dall’output diagnostico della CLI.",
+    "changed": false
+  },
+  "body26": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body28": {
+    "text": "- [Installare la CLI](/developers/cli-install)\n- [Trasferire file con la CLI](/developers/cli-transfer)\n",
+    "changed": false
+  }
+}

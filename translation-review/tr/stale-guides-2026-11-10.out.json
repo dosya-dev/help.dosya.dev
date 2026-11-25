@@ -1,0 +1,92 @@
+{
+  "target": "tr",
+  "results": {
+    "batch-delete-files.verification": "2026-11-10 tarihinde yerel olarak şu kaynaklarla karşılaştırılarak incelendi: apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts ve birim testleri, apps/desktop/src/renderer/pages/FileBrowserPage.tsx. Günlük çöp kutusu temizliği, saklama süresinde çalışma alanı sahibinin geçerli planını esas alır: Free için 7 gün, diğer planlar için 30 gün. Üretim davranışı bu doküman güncellemesinde denenmedi.",
+    "batch-delete-files.01": "- Seçilen bir dosya kilitliyse veya silinmemiş bir dosya kilitli bir üst klasörün altındaysa o dosyanın bulunduğu en fazla 20 dosyalık grubun tamamı reddedilir. Bu yüzden gruptaki diğer dosyalar da silinmeden kalır. Gizli satırlar işleme alınmaz.",
+    "batch-delete-files.02": "- Etkin WordPress yedek kilidi ayrı bir ön denetimdir. Korunan ağacı etkileyen dosya grubu veya klasör için `error: backup_locked` ile HTTP 423 döner ve grup veya klasör bütünüyle reddedilir. Masaüstü uygulaması seçili dosya ve klasörleri tek istekte gönderir. Bu yüzden masaüstü uygulamasında korunan tek bir öğe bile olsa dosya veya klasör tarafına hiçbir şey yazılmadan karma isteğin tamamı reddedilir. Bu denetim geçildikten sonra böyle bir karma istekte sahiplik, kendi/üst klasör kilidi veya alt ağaç erişim denetimini geçemeyen klasör atlanır. Uygun klasörler işlenmeye devam eder.",
+    "batch-delete-files.03": "- API istek başına en fazla 500 dosya kimliği kabul eder. Web uygulaması seçilen dosyaları 20 dosya kimliğinden oluşan sıralı gruplar halinde gönderir. Ardından seçilen her klasörü, her seferinde sınırlı sayıda öğe işleyerek ayrı ayrı çöp kutusuna taşır. Böylece büyük seçimlerde de ilerleme sürer.",
+    "batch-delete-files.04": "4. **Sil** düğmesine basın. Geri alınabilir silme başladıktan sonra iptal edilemez. Her dosya grubu ve klasör tamamlanana kadar bekleyin.",
+    "batch-delete-files.05": "5. Tümü silinirse **Silindi**, bazıları silinemezse silinen ve silinemeyen sayılarıyla birlikte **Bazı öğeler silinemedi.** mesajı görünür. Bu mesaj yalnız sayıları bildirir, tek bir öğenin neden silinemediğini söylemez.",
+    "batch-delete-files.06": "- **Kısmi hatadan sonra bazı dosyalar silinmeden kaldı.** `view_only` veya `full_lock` kilidi olan görünür bir dosya ya da kilitli klasördeki bir dosya, en fazla 20 dosyalık grubundaki her dosyanın reddedilmesine yol açar. Kilitli dosyayı seçimden çıkarın, sahibinden kilidi değiştirmesini isteyin veya üst klasörün kilidini açın. Ardından kalan satırları tekrar seçin. API istemcileri nedeni doğrudan alır: “This file is locked and cannot be deleted” veya “This file is inside a locked folder. Unlock the folder to delete it.”",
+    "batch-delete-files.07": "- **Yanıt `error: backup_locked` ile HTTP 423.** İstenen dosya veya klasörlerden en az biri etkin korunan WordPress yedeğini etkiliyor. O gruptaki veya istekteki hiçbir öğe silinmedi. Bu öğeleri yeniden seçmeden önce dönen `locked_until` zamanına kadar bekleyin.",
+    "batch-delete-files.08": "- **Klasör silinmedi.** Rolün gerekli bir alt öğeye izni yoksa, ağaç kilitliyse veya klasör gizliyse web uygulaması o klasörü silinemeyen olarak sayar. Asıl ret nedenini görmek için o klasörü ayrı silin. Masaüstü uygulaması gibi klasörleri `folder_ids` içinde listeleyen bir istek uygun öğelerle devam eder. Böyle bir kök klasörü atlar, diğerleri bundan etkilenmez.",
+    "batch-delete-files.09": "- **Büyük klasörün bir bölümü silinmeden kaldı.** Hata mesajı kaç dosyanın önceden kaldırıldığını belirtir. Bu dosyalar **Silindi** bölümündedir. Kalanlarla devam etmek için klasörü yeniden silin.",
+    "batch-delete-files.10": "- **Başarı sayısı Silindi bölümünden büyük görünüyor.** Web uygulaması başarılı dosya isteğini grubunun tam boyutu olarak sayar. Uç nokta ise gizli, eksik, zaten silinmiş veya izinsiz satırları atlayabilir. Gerçek çöp kutusu köklerini doğrulayın. Yalnız görünür kalanları yeniden deneyin.",
+    "comments-and-replies.verification": "2026-10-12 tarihinde mevcut İngilizce dosya görüşmesi sayfası, web/API kaynakları ve ilgili yorum testleri doğrulandı. 2026-11-10 tarihinde gönderme tuşları, yanıt denetimleri ve yorum izinleri şu kaynaklarla yeniden kontrol edildi: apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx, apps/api/src/pages/api/comments/[id].ts. Ekran görüntülerinde ayrı yerel sahip çalışma alanı, denetimli güncel API test verileri, kurgusal kişiler ve yorumlar kullanıldı. Kronolojik diziler, yanıtlar, 5.000 karakter doğrulaması, yalnızca yazarın düzenlemesi, API üzerinden yazarın, yöneticinin veya sahibin silmesi, düzenlendi etiketleri, okuma ve gönderme için hedef görünürlüğü ve klasör kilidi denetimleri ve düz metin gösterimi doğrulandı. Üretim bildirimleri ve çok kişili zamanlama denenmedi.",
+    "comments-and-replies.01": "2. Gönder düğmesini seçin veya **Enter** tuşuna basın. Yeni satıra geçmek için **Shift+Enter** tuşlarına basın. Giriş yöntemi metin oluştururken veya bahsetme listesi açıkken **Enter** göndermek yerine o seçimi onaylar.",
+    "comments-and-replies.02": "3. Belirli bir yorumu yanıtlamak için mesajın üzerine gelip **Yanıtla** seçeneğini belirleyin. Dosya önizlemesinin yorum panelinde **Yanıtla** yalnızca üst düzey yorumlarda görünür.",
+    "comments-and-replies.03": "4. Mesaj alanının üstündeki **Yanıtlanan:** çubuğunu kontrol edin. Yorumlar sayfasında seçtiğiniz yorumun yazarı ve kısa önizlemesi görünür. Önizleme panelinde yalnızca yazarın adı görünür.",
+    "comments-and-replies.04": "5. Yanıtı yazıp gönderin. Üst düzey normal yoruma dönmek için yanıt çubuğundaki kapatma düğmesini veya önizleme panelindeki **İptal** seçeneğini kullanın.",
+    "comments-and-replies.05": "4. Yorumlar sayfası ve önizleme paneli **Düzenle** ile **Sil** seçeneklerini yalnızca kendi yorumlarınızda gösterir. Çalışma alanı sahipleri ve yöneticileri doğrudan `DELETE /api/comments/{id}` API isteğiyle başkasının yorumunu da silebilir, ancak iki ekranda da bunun için bir seçenek yoktur. Diğer üyeler başkasının metnini düzenleyemez ve silemez.",
+    "comments-and-replies.06": "  <figcaption>Yorumlar sayfasında görünen her yorum yanıtlanabilir. Düzenle ve Sil yalnızca kendi mesajlarınızda görünür. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>",
+    "comments-and-replies.07": "Yorumları okuma ve yazma, ilgili dosya veya klasörün çalışma alanı erişimine tabidir. Kişi hâlâ çalışma alanı üyesi olmalı, Dosyalar erişimine sahip olmalı, klasör kısıtlamasının içinde kalmalı ve öğenin gizlilik ve üst klasör kilidi denetimlerini geçmelidir.",
+    "comments-and-replies.08": "Yazdığınız bir yorumu değiştirmek ayrı bir kurala bağlıdır: yorumun yazarı olmanız ve hâlâ çalışma alanı üyesi olmanız gerekir. Sonradan klasör kısıtlamasına alınan veya kilit nedeniyle erişimi kapanan üye kendi yazdıklarını yine düzeltebilir veya silebilir, ancak yeni bahsetme eklemek tüm erişim denetimlerini yeniden çalıştırır. Başkasının yorumunu silen sahibin veya yöneticinin yalnızca bu çalışma alanı rolüne sahip olması yeterlidir.",
+    "comments-and-replies.09": "Yeni mesaj seçilen dosyanın görüşmesinde görünür. Her yanıtta hangi yoruma verildiği görünür. Düzenlenen mesajlarda **(düzenlendi)** etiketi bulunur. **Düzenle** ve **Sil** yalnızca kendi mesajlarınızda görünür. İzni olan diğer üyeler, yorum dizisi yenilendikten sonra aynı diziyi görür.",
+    "comments-and-replies.10": "**Düzenle veya Sil yok.** İki seçenek de yalnızca kendi yorumlarınızda görünür. Başkasının mesajını yalnızca sahip veya yöneticiler silebilir. Bunun için doğrudan API isteği gerekir.",
+    "desktop-one-off-upload.summary": "Masaüstü Yükle sayfasında çalışma alanı klasörünü seçin. Dosya veya klasörleri bırakın ya da seçiciden ekleyin. Sürekli bir yerel klasör bağlantısı kurmadan yüklemenin tamamlandığını doğrulayın.",
+    "desktop-one-off-upload.verification": "2026-10-12 tarihinde mevcut yerel macOS masaüstü Yükle sayfası ayrı yerel API/D1/R2 ortamında doğrulandı. Seçili çalışma alanı köküne 31 baytlık metin örneği yüklendi, kuyrukta Tamamlandı durumuna ulaştı. Hedef seçimi, yeniden deneme, duraklatma, iptal, çok parçalı yükleme eşiği ve çalışma alanı değişince iptal kaynakta incelendi. Klasör yükleme 2026-11-10 tarihinde apps/desktop/src/renderer/pages/UploadPage.tsx ve apps/desktop/src/renderer/lib/dropped-entries.ts kaynaklarında incelendi. Windows/Linux ve üretim denenmedi. Ekran görüntüleri 2026-10-12 tarihlidir ve güncel bırakma alanı etiketinden, alandaki Dosya seç ve Klasör seç düğmelerinden öncesine aittir.",
+    "desktop-one-off-upload.01": "Yerel klasör eşleştirmeden dosya veya klasörleri bir kez göndermek için masaüstü kenar çubuğunda **Yükle** bölümünü açın. Eklemeden önce hedefi seçin. Kuyruktaki her satır **Tamamlandı** olana kadar bekleyip bulut kopyasını Dosyalar’da doğrulayın.",
+    "desktop-one-off-upload.02": "Tek seferlik yükleme seçilen dosya veya klasörleri çalışma alanı klasörüne gönderir. Yerel orijinallerdeki sonraki değişiklikler izlenmez ve otomatik olarak yüklenmez.",
+    "desktop-one-off-upload.03": "  <figcaption>Önce <strong>Yükleme seçenekleri</strong> içinden hedef seçin. Örnekte <strong>Kök (en üst düzey)</strong> kullanılır. Sürükleyip bırakabilir veya dosya ve klasör seçicilerini kullanabilirsiniz. Uygulamanın güncel sürümlerinde bırakma alanında <strong>Dosya seç</strong> ve <strong>Klasör seç</strong> düğmeleri bulunur. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Tam boy ekran görüntüsünü aç</a>.</figcaption>",
+    "desktop-one-off-upload.04": "1. Dosya yöneticisinden **Yüklemek için dosyaları veya klasörleri buraya bırakın** alanına dosya veya klasörleri sürükleyin. Ya da bilgisayarınıza göz atmak için **Dosya seç** veya **Klasör seç** düğmesini kullanın.",
+    "desktop-one-off-upload.05": "Klasör eklediğinizde uygulama önce klasörü ve alt klasörlerini seçilen hedefin altında yeniden oluşturur. Aynı ada sahip klasör varsa onu kullanır. Ardından her dosyayı ait olduğu klasör için kuyruğa alır. Tek seferde en fazla 2.000 dosya ekleyebilirsiniz. Uygulama kaç dosyayı dışarıda bıraktığını bildirir.",
+    "desktop-one-off-upload.06": "Hedef, dosya kuyruğa girince kaydedilir. Sonradan klasör seçicisini değiştirmek kuyruktakileri başka hedefe yönlendirmez. Sonraki dosyaları eklemeden önce yeni hedefi seçin.",
+    "desktop-one-off-upload.07": "İstenen her satır **Tamamlandı** olur. Dosyalar, seçilen çalışma alanı klasöründe ve varsa eklediğiniz klasörlerin içinde görünür. Senkronizasyon çifti oluşmaz. Yerel orijinallerde sonradan yapılan değişiklikler bulut kopyalarını otomatik olarak güncellemez.",
+    "desktop-one-off-upload.08": "- Sayfa, dosyaları ve klasör yapılarını bir kez kopyalar. Sürekli bağlantı kurmaz, klasör ağacındaki sonraki değişiklikleri yansıtmaz.",
+    "desktop-one-off-upload.09": "**Öğe başarısız.** Hatasını okuyup bağlantıyı, depolama alanını ve izni kontrol edin. **Yeniden dene** kullanın. Tekrarlayan hatada çalışma alanı kökünde zararsız küçük dosya deneyin.",
+    "desktop-one-off-upload.10": "**Bazı klasörler oluşturulamadı.** Gidecek klasörü olmayan dosyalar atlanır, uygulama kaç dosya olduğunu bildirir. İzninizi ve klasör adlarını kontrol edip klasörü yeniden ekleyin."
+  },
+  "terms": [],
+  "notes": {
+    "batch-delete-files.verification": {
+      "term": "delete, folder, backup, desktop and id occur only inside file paths, which stay exact."
+    },
+    "batch-delete-files.01": {
+      "term": "live means not in trash here; the guide uses silinmemiş, canlı is the Live Photo badge term."
+    },
+    "batch-delete-files.02": {
+      "term": "live means active here (etkin), as in the existing guide; canlı is the Live Photo badge term."
+    },
+    "batch-delete-files.06": {
+      "term": "live means not deleted here; canlı is the Live Photo badge term."
+    },
+    "batch-delete-files.07": {
+      "term": "locked occurs only in the code span backup_locked; live means active (etkin) here."
+    },
+    "batch-delete-files.08": {
+      "term": "live means not deleted here; canlı is the Live Photo badge term."
+    },
+    "batch-delete-files.09": {
+      "term": "Part of a folder is not a multipart upload part; rest means remainder, not REST; live means not deleted."
+    },
+    "comments-and-replies.verification": {
+      "term": "id and mention occur only in file paths; the guide consistently calls the file thread görüşme, konuşma is the support chat term.",
+      "decimal": "5.000 is the Turkish thousands separator required by the voice file."
+    },
+    "comments-and-replies.06": {
+      "term": "file occurs only in the screenshot URL, which stays exact."
+    },
+    "comments-and-replies.09": {
+      "term": "The guide consistently calls the file thread görüşme; konuşma is the support chat term.",
+      "drift": "\"After it refreshes\" becomes \"when they reload the page\", adding a specific user action the English does not name."
+    },
+    "desktop-one-off-upload.summary": {
+      "term": "Existing summary phrases browsing as seçiciden ekleyin; kept for consistency with the guide."
+    },
+    "desktop-one-off-upload.verification": {
+      "term": "The guide uses duraklatma; Beklet is the short Takeout button only."
+    },
+    "desktop-one-off-upload.03": {
+      "term": "desktop occurs only in the screenshot URL, which stays exact."
+    },
+    "desktop-one-off-upload.05": {
+      "decimal": "2.000 is the Turkish thousands separator required by the voice file."
+    },
+    "desktop-one-off-upload.09": {
+      "term": "izin appears inflected as izni (vowel drop), which the stem match misses."
+    },
+    "desktop-one-off-upload.10": {
+      "term": "izin appears inflected as İzninizi (vowel drop), which the stem match misses."
+    }
+  }
+}

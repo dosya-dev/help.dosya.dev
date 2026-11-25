@@ -1,0 +1,146 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Usa le chiavi di idempotenza per i caricamenti API"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 189,
+    "text": "Proteggi i caricamenti in una richiesta con una chiave di idempotenza UUID v4, distingui le ripetizioni dalle operazioni in corso e rifiuta riutilizzi accidentali per byte diversi."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 271,
+    "text": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/pages/api/upload/file.ts, apps/api/src/lib/upload/idempotency.ts e apps/api/src/lib/upload/idempotency.unit.test.ts. Non sono stati creati caricamenti in produzione."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "idempotenza caricamento API"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "sessioni di caricamento API REST"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "assistenza dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API per archiviazione cloud"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 198,
+    "text": "Quattro pannelli mostrano il collegamento di una chiave UUID v4, la conservazione della prima ricevuta 201, il riconoscimento di una ripetizione identica e l'arresto al riutilizzo della chiave."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 125,
+    "text": "Panoramica per sviluppatori dosya con accessi ad API e SDK per usare chiavi di idempotenza nei caricamenti API."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 249,
+    "text": "L'idempotenza di dosya si applica alla route `PUT /api/upload/file` per il caricamento con una sola richiesta. Invia un valore UUID v4 in `X-Dosya-Idempotency-Key`; le route di sessione multipart prevedono la ripresa per numero di parte."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1663,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" alt=\"Quattro pannelli mostrano il collegamento di una chiave UUID v4, la conservazione della prima ricevuta 201, il riconoscimento di una ripetizione identica e l'arresto al riutilizzo della chiave.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Il diagramma mostra il collegamento di una chiave UUID v4, la conservazione della prima ricevuta 201, il riconoscimento di una ripetizione identica e l'arresto al riutilizzo della chiave. <a class=\"workflow-map-full\" href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-upload-idempotency-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Prima di iniziare"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 407,
+    "text": "- Genera un nuovo UUID v4 per un singolo caricamento logico e conservalo con il processo fino alla verifica del risultato.\n- Mantieni invariati spazio di lavoro, cartella, nome file originale e `Content-Length` nei tentativi: questi valori formano l'impronta della richiesta.\n- Prima di abilitare i tentativi automatici, verifica che il corpo della richiesta possa essere inviato di nuovo."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Passaggi"
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1333,
+    "text": "1. Crea un UUID v4 come `3fa85f64-5717-4562-b3fc-2c963f66afa6` e associalo al percorso locale di origine e alla destinazione prevista.\n2. Invia `PUT /api/upload/file?file_name=report.pdf&folder_id=folder_id` con `Content-Length` esatto, chiave bearer, corpo e `X-Dosya-Idempotency-Key`.\n3. Quando ricevi la risposta HTTP 201, conserva la ricevuta del file restituita. Il server conserva il record di idempotenza completato per 86.400 secondi, quindi un tentativo corrispondente può recuperare la risposta.\n4. Dopo un errore di trasporto dall'esito incerto, ripeti la richiesta identica con la stessa chiave. HTTP 200 con `X-Dosya-Idempotent-Replay: true` significa che dosya ha restituito il risultato precedente senza creare un secondo file.\n5. Se ricevi HTTP 409 con `Retry-After: 5`, un'altra richiesta corrispondente è ancora in corso. Attendi e riprova; la titolarità di un'operazione in corso abbandonata può essere assunta da un altro processo dopo 600 secondi.\n6. Se ricevi 409 con codice `idempotency_key_reused`, fermati. La chiave era associata a spazio di lavoro, cartella, nome file originale o lunghezza dichiarata diversi; genera una nuova chiave solo per un caricamento logico davvero nuovo."
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 735,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Panoramica per sviluppatori dosya con accessi ad API e SDK per usare chiavi di idempotenza nei caricamenti API.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Usa le chiavi di idempotenza per i caricamenti API”. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risultato previsto"
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 271,
+    "text": "Il primo caricamento accettato restituisce 201. Una ripetizione identica restituisce lo stesso risultato logico con stato 200 e intestazione di ripetizione, mentre una richiesta con un'impronta diversa viene rifiutata senza creare dati dall'esito incerto."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risoluzione dei problemi"
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 151,
+    "text": "**Il corpo non può essere inviato di nuovo.** Salvalo in un file temporaneo prima di inviare la richiesta oppure disabilita i tentativi automatici."
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 185,
+    "text": "**La risposta è 409 senza il codice di riutilizzo.** Rispetta `Retry-After: 5`; non creare una nuova chiave mentre l'operazione originale potrebbe ancora terminare."
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 186,
+    "text": "**I byte del file sono cambiati ma la lunghezza no.** Usa `X-Dosya-Sha256` per verificare l'integrità e una nuova chiave di idempotenza per il nuovo caricamento logico."
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guide correlate"
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 147,
+    "text": "- [Carica tramite API](/developers/api-upload-file)\n- [Guida rapida all'API REST](/developers/rest-api-quickstart)\n"
+  }
+]

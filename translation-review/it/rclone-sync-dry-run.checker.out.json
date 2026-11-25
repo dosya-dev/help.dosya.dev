@@ -1,0 +1,84 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Eseguire una simulazione di rclone sync",
+    "summary": "Prova una copia speculare unidirezionale con rclone sync --dry-run, interpreta trasferimenti ed eliminazioni previsti ed esegui il comando reale solo dopo il controllo.",
+    "verification": "Fonti verificate localmente il 2026-10-15 rispetto a ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; e ⟦KEEPTOKENF⟧. Configurazioni native e S3 alternative ed esempi di simulazione verificati localmente; nessuna sincronizzazione in produzione eseguita.",
+    "keyword0": "simulazione rclone sync",
+    "keyword1": "anteprima copia speculare cloud",
+    "keyword2": "piano eliminazioni rclone",
+    "keyword3": "connessione remota dosya rclone",
+    "alt7": "Verifica rclone in quattro passaggi: scegli il provider dosya integrato o S3 alternativo, registra entrambe le strutture, controlla la simulazione sync e approva il comando reale separatamente.",
+    "alt8": "Pagina di integrazione rclone dosya con provider dosya integrato, campi di configurazione remota, alternativa S3 e comandi di esempio.",
+    "body0": "⟦KEEPTOKENO⟧ rende il secondo percorso uguale al primo. I file presenti solo nella destinazione possono essere rimossi: verifica direzione e anteprima della coppia esatta ogni volta. ⟦KEEPTOKENP⟧ chiede a rclone di indicare le operazioni previste senza applicare copie, sostituzioni o eliminazioni.",
+    "body2": "⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧Configura il backend disponibile nella tua versione di rclone, salva entrambi gli elenchi e approva ogni eliminazione prevista prima di rimuovere ⟦KEEPTOKENAO⟧--dry-run⟦KEEPTOKENAP⟧. ⟦KEEPTOKENAQ⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAR⟧.⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧",
+    "body4": "## Configura rclone senza un fork",
+    "body6": "Il backend dosya è incluso nelle versioni attuali di rclone. Non installare un fork specifico per dosya. Esegui il comando di configurazione standard:",
+    "body10": "Crea una chiave API con i permessi necessari alla direzione scelta. Una destinazione cloud che può ricevere caricamenti ed eliminazioni richiede ⟦KEEPTOKENBI⟧ e i corrispondenti permessi del ruolo nello spazio di lavoro; un’origine cloud usata solo per scaricare in locale può usare **Solo lettura**. Non inserire la chiave nella cronologia del terminale o in log condivisi.",
+    "body12": "Scegli una nuova connessione remota, chiamala ⟦KEEPTOKENQ⟧ e scegli **dosya** nell’elenco dei fornitori di archiviazione. Inserisci l’ID dello spazio di lavoro e la chiave API richiesti. Verifica la connessione nativa prima di pianificare una copia speculare:",
+    "body16": "Se **dosya** non compare nell’elenco dei fornitori, aggiorna rclone oppure configura il backend S3 standard come alternativa descritta nella [documentazione rclone dosya](⟦KEEPTOKENBF⟧):",
+    "body20": "I comandi restanti usano il percorso nativo ⟦KEEPTOKENR⟧. Con S3 usa invece ⟦KEEPTOKENS⟧, perché l’ID dello spazio di lavoro è il bucket.",
+    "body22": "## Passaggi",
+    "body24": "1. Esegui ⟦KEEPTOKENT⟧, scegli il fornitore integrato **dosya** e verifica che ⟦KEEPTOKENU⟧ funzioni. Se manca, configura l’alternativa S3 ed elenca invece ⟦KEEPTOKENV⟧.\n2. Crea un’origine locale piccola e conosciuta, come ⟦KEEPTOKENW⟧, e una destinazione cloud isolata, come ⟦KEEPTOKENX⟧. Fai una copia di sicurezza di ciò che è già nella destinazione.\n3. Elenca ricorsivamente l’origine locale e la destinazione ⟦KEEPTOKENY⟧, poi salva l’output:",
+    "body28": "4. Esegui l’anteprima con righe operative dettagliate:",
+    "body32": "5. Controlla ogni percorso indicato per copia, sostituzione o eliminazione. **Skipped copy as --dry-run is set** conferma la simulazione. Se un file presente solo nella destinazione deve rimanere, fermati e usa ⟦KEEPTOKENZ⟧ o spostalo fuori dalla copia speculare.\n6. Ripeti l’anteprima dopo aver cambiato filtri, contenuto dell’origine, directory attuale o destinazione. Solo dopo questo secondo controllo esegui il comando reale rimuovendo tu stesso ⟦KEEPTOKENAA⟧:",
+    "body36": "⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧⟦KEEPTOKENAW⟧⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧Le versioni attuali di rclone includono il provider nativo ⟦KEEPTOKENAZ⟧dosya:⟦KEEPTOKENBA⟧; il gateway S3 resta disponibile se una versione precedente non lo elenca. ⟦KEEPTOKENBB⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBC⟧.⟦KEEPTOKENBD⟧⟦KEEPTOKENBE⟧",
+    "body38": "## Regole di eliminazione e recupero",
+    "body40": "Un’origine vuota o sbagliata rende tutti gli elementi della destinazione candidati alla rimozione. Anche i filtri ridefiniscono l’insieme speculare; ⟦KEEPTOKENAB⟧ consente di rimuovere anche il contenuto escluso dalla destinazione. Di norma rclone evita l’eliminazione nella destinazione dopo errori di trasferimento, mentre ⟦KEEPTOKENAC⟧ attenua questa protezione. Non aggiungere nessuna delle due opzioni per aggirare un piano non spiegato.",
+    "body42": "Invertire i percorsi cambia il rischio. Questo comando rende una directory locale uguale a dosya e può rimuovere file presenti solo in locale:",
+    "body46": "dosya non può ripristinare dati eliminati solo dal computer. Conserva una copia di sicurezza locale indipendente prima di approvare quella direzione. Una sincronizzazione reale verso la destinazione nativa ⟦KEEPTOKENAD⟧ elimina ogni elemento rimosso due volte: la prima richiesta lo sposta nel cestino dosya, la seconda lo elimina definitivamente per liberare spazio. Il cestino non può recuperare un elemento presente solo nella destinazione rimosso da questo backend: conserva una copia indipendente prima di approvare il comando reale.",
+    "body48": "La simulazione è reversibile perché non scrive nulla. Il comando reale non è transazionale: alcuni trasferimenti possono riuscire prima di un errore successivo e riprovare non annulla le modifiche precedenti.",
+    "body50": "## Verifica l’esecuzione reale",
+    "body52": "Registra lo stato di uscita, elenca di nuovo la destinazione e confronta i byte senza modificare nessuno dei due lati:",
+    "body56": "Uno stato di uscita ⟦KEEPTOKENAE⟧ indica che il comando non ha segnalato errori residui; non prova che i file siano stati trasferiti. Un risultato diverso da zero può lasciare operazioni parziali riuscite. Controlla la cartella dosya e confrontala con l’elenco salvato prima di riprovare; le eliminazioni del backend nativo sono già state rimosse dal cestino.",
+    "body58": "## Risultato previsto",
+    "body60": "La simulazione riporta il piano speculare unidirezionale esatto lasciando invariate entrambe le strutture. Se in seguito esegui il sync reale approvato, la destinazione corrisponde all’origine, inclusa la rimozione intenzionale degli elementi presenti solo nella destinazione, e ⟦KEEPTOKENAF⟧ non trova differenze di contenuto.",
+    "body62": "## Guide correlate",
+    "body64": "- [Copiare con rclone](⟦KEEPTOKENBG⟧)\n- [Scaricare con rclone](⟦KEEPTOKENBH⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "summary": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "verification": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "keyword0": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "keyword1": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "alt7": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "alt8": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body0": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body12": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body20": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body36": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body42": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body46": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    },
+    "body60": {
+      "term": "Sync è il nome del comando; provider è un nome tecnico nelle etichette e bucket è un termine S3. Gli altri avvisi riguardano verbi o espressioni con significato diverso dalle voci del glossario."
+    }
+  }
+}

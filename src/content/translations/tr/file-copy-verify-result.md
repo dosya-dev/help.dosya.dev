@@ -2,9 +2,9 @@
 {
   "articleId": "hc-file-copy-verify-result",
   "locale": "tr",
-  "revision": 1,
-  "title": "Kopyalanan dosyayı bağımsız doğrulayın",
-  "summary": "Kopyalanan dosyayı hedef, önizleme, boyut, kimlik ve Live Photo çiftiyle doğrulayın. Asıl kaynağın kaldığını ve depolamanın arttığını kontrol edin.",
+  "revision": 3,
+  "title": "Dosya kopyasını bağımsız olarak doğrulayın",
+  "summary": "Kopyalanan dosyayı hedef, önizleme, boyut, kimlik ve Live Photo çiftiyle doğrulayın. Asıl kaynağın kaldığını ve kullanılan depolama alanının arttığını kontrol edin.",
   "category": "files",
   "articleSlug": "file-copy-verify-result",
   "status": "published",
@@ -28,7 +28,7 @@ Kopya, içerik bakımından kaynakla eşleşmeli ve ayrı bir dosya kaydı olmal
 
 <figure class="help-screenshot"><a href="/screenshots/file-copy-verify-result-help-workflow-2026-10-14.webp"><img src="/screenshots/file-copy-verify-result-help-workflow-2026-10-14.webp" alt="Kopya hedefini açma, ad/boyut/önizleme/dosya kimliği karşılaştırma ve aynı içerikle ayrı kimliği doğrulamanın dört adımlı haritası." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Harita, dosya kopyaladıktan sonra gereken içerik ve kimlik kontrollerini gösterir. <a href="/screenshots/file-copy-verify-result-help-workflow-2026-10-14.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
-**Kopyalamak ne oluşturur?** Sunucu yeni depolama nesnesi ve dosya kimliği yazar; kaynak bayt boyutunu ayırır, yeni oluşturulma/güncellenme zamanları atar. Yararlı kaynak zamanlarını, içerik özetini ve özet durumunu korur. Mevcut kişi ve istemci yükleyen/kaynak olarak kaydedilir. Yorumlar, paylaşım bağlantıları ve kaynak kimliği yeni öğeye aktarılmaz.
+**Kopyalamak ne oluşturur?** Sunucu yeni depolama nesnesi ve dosya kimliği yazar; kaynak dosyanın bayt boyutu kadar alan ayırır, yeni oluşturulma/güncellenme zamanları atar. Kaynağa ait ilgili zaman bilgilerini, içerik özetini ve özet durumunu korur. Mevcut kişi ve istemci yükleyen/kaynak olarak kaydedilir. Yorumlar, paylaşım bağlantıları ve kaynak kimliği yeni öğeye aktarılmaz.
 
 ## Adımlar
 
@@ -44,7 +44,7 @@ Kopya, içerik bakımından kaynakla eşleşmeli ve ayrı bir dosya kaydı olmal
 
 ## Beklenen sonuç
 
-Kaynak ve kopya aynı içeriği önizler, eşit boyut ve farklı kimlik bildirir. Kaynak korunur; kopya bağımsız yönetilir. Kota ek nesneyi yansıtır.
+Kaynak ve kopyanın önizlemeleri aynı içeriği gösterir; boyutları eşit, kimlikleri farklıdır. Kaynak korunur; kopya bağımsız yönetilir. Kota ek nesneyi yansıtır.
 
 ## İlgili kılavuzlar
 

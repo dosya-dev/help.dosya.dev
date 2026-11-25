@@ -10,15 +10,15 @@ it.skipIf(!inMonorepo)('offers a crawlable card for every shipped integration an
   for(const slug of slugs){
     const card=cards.find(html=>html.includes(`data-product="${slug}"`));
     expect(card,`Missing ${slug} help card`).toBeDefined();
-    expect(card).toMatch(/href="(?:https:\/\/(?:dosya\.dev|app\.dosya\.dev)\/|\/(?:desktop|extension|integrations\/(?:zapier|webdav|rclone))"|#browse-heading)/);
+    expect(card).toMatch(/href="(?:https:\/\/(?:dosya\.dev|app\.dosya\.dev)\/|\/(?:desktop|extension|integrations\/[a-z0-9-]+)"|#browse-heading)/);
   }
   expect(cards.length).toBe(slugs.length+2); // Web and mobile apps accompany the integration catalog.
   expect(home.indexOf('role="search"')).toBeLessThan(home.indexOf('class="help-product-card"'));
   expect(home).toContain('id="browse-heading"');
   expect(home).toContain('sign in first, then open <strong>Integrations</strong>');
   expect(cards.find(html=>html.includes('data-product="remote-download"'))).toContain('href="https://dosya.dev/remote-downloads/"');
-  expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('href="https://app.dosya.dev/integrations/remote-rclone"');
-  expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('Sign in to your Dosya account');
+  expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('href="/integrations/remote-import"');
+  expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('Import from another cloud');
   expect(cards.find(html=>html.includes('data-product="webdav"'))).toContain('href="/integrations/webdav"');
   expect(cards.find(html=>html.includes('data-product="mobile"'))).toContain('href="/mobile"');
   for(const card of cards){
@@ -26,6 +26,14 @@ it.skipIf(!inMonorepo)('offers a crawlable card for every shipped integration an
     if(local)expect(existsSync(`dist${local[1]}/index.html`),local[1]).toBe(true);
     const image=card.match(/src="(\/[^\"]+)"/);
     if(image)expect(existsSync(`dist${image[1]}`),image[1]).toBe(true);
+  }
+});
+
+it('links the cloud import card to the guide in each language',()=>{
+  for(const locale of ['tr','de','fr','es','pt-br','ja','it']){
+    const home=readFileSync(`dist/${locale}/index.html`,'utf8');
+    const card=home.match(/<a\s+[^>]*data-product="remote-rclone"[^>]*>/)?.[0];
+    expect(card).toContain(`href="/${locale}/integrations/remote-import"`);
   }
 });
 

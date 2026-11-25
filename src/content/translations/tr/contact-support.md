@@ -2,36 +2,39 @@
 {
   "articleId": "hc-contact-support",
   "locale": "tr",
-  "revision": 1,
-  "title": "Yararlı bilgilerle destekle iletişime geçin",
-  "summary": "Hesap sırlarını paylaşmadan inceleme yapılabilmesi için yeniden üretme adımları, güvenli tanılama bilgileri ve özel bilgileri gizlenmiş ekran görüntüleriyle destek talebi açın.",
+  "revision": 2,
+  "title": "Destekle yararlı bilgiler paylaşın",
+  "summary": "Yeniden üretilebilir adımlar, güvenli tanılama ve düzenlenmiş ekran görüntüleriyle özel destek talebi oluşturun.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-12 tarihinde mevcut İngilizce Get help sayfası, ayrı örnek hesap ve çalışma alanıyla yerel olarak doğrulandı. Görüntüde New ticket işlemi, teknik kategori, konu ve açıklama alanları, görsel eki denetimi, Open ve Closed sekmeleri doğrulandı. Web ve API kaynaklarında konu ve mesaj uzunlukları, mesaj başına en fazla üç PNG, JPEG, WebP veya GIF görseli ve her biri için en fazla 5 MiB (5.242.880 bayt) sınırı ile ayrı Report a bug tanılaması doğrulandı. Bilerek talep gönderilmedi, üretimde destek kaydı oluşturulmadı. Görsel ve tekrarlanan metinler rehberin mevcut görev adımları ve ekran görüntüsü konusu üzerinden incelendi. Geçiş: apps/help/scripts/rewrite-task-copy.mjs. Ürün davranışı veya görseller değişmedi. Kesin ek sınırı MAX_BYTES = 5 * 1024 * 1024 (5.242.880 bayt), form hata metni ise “under 5 MB” şeklindedir.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 4. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
     "hc-navigate-web-app",
-    "hc-two-factor"
+    "hc-two-factor",
+    "hc-live-chat-support"
   ],
   "keywords": [
-    "destekle iletişime geçme",
+    "destekle iletişim",
     "destek talebi",
-    "hata bildirimi",
-    "tanılama bilgileri",
-    "ekran görüntüsü ekleme",
+    "hata bildir",
+    "tanılama bilgisi",
+    "ekran görüntüsü ekle",
     "teknik sorun",
     "güvenli destek bilgileri"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "e45b8cd978121b701aaadc84f0af2775828f54c1d7094eb8fb3a7ff20c9e6fb2"
+  "sourceRevision": 4,
+  "sourceHash": "d06abc1c60a6657b0874431524801ac87201a75b9f452785170326e7979fb234"
 }
 ---
 Özel hesap, fatura veya teknik sorular için dosya.dev uygulamasında oturum açıp **Yardım al** sayfasını kullanın. Yararlı talep, işi, beklenen sonucu, bunun yerine ne olduğunu ve ne zaman gerçekleştiğini açıklar. Sorunu yeniden oluşturmak için yeterli bağlamı verin. Parolaları, doğrulama kodlarını, anahtarları ve özel bağlantıları mesaja eklemeyin.
 
 Birden fazla sayfa aynı anda çalışmıyorsa önce [status.dosya.dev](https://status.dosya.dev/) sayfasını kontrol edin. Bilinen bir olay davranışı açıklayabilir ve riskli bir işlemi tekrarlamanızı önleyebilir.
+
+Ücretli hesabınızda sohbet açıksa web, masaüstü ve mobil uygulamada [canlı desteği](/troubleshooting/live-chat-support) kullanabilirsiniz. Sohbet yoksa veya sorun uzun inceleme gerektiriyorsa destek talebi açın.
 
 ## Başlamadan önce
 

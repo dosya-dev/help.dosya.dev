@@ -1,0 +1,134 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "dosyaにファイルとフォルダーをアップロードする",
+    "summary": "クラウドのワークスペースとフォルダーを選び、個別のファイルまたはフォルダー全体をアップロードして、完了した各項目をdosyaで確認します。",
+    "verification": "2026-10-14にapps/web/src/pages/uploads.tsx、apps/web/src/pages/role-create.tsx、apps/web/src/lib/dropped-entries.ts、apps/web/src/lib/dropped-entries.test.ts、apps/web/src/lib/folder-upload.ts、apps/web/src/lib/upload-drop.ts、apps/web/src/lib/upload-drop.test.ts、apps/web/src/lib/upload-tree.ts、apps/web/src/lib/upload-concurrency.ts、apps/web/src/lib/upload-runner.ts、apps/api/src/pages/api/folders/batch.ts、apps/api/src/pages/api/workspaces/[id]/upload-limits.ts、apps/api/src/lib/upload/init-gates.tsのローカルコードを確認しました。保存先と選択画面の正確なラベル、Access Upload、Upload files、Create foldersのロール規則、作成に失敗した配下のスキップ、元のフォルダー名の維持、ドロップした空のフォルダーの再作成、展開の2,000ファイル上限と拒否時の正確な文言、ドラッグアンドドロップの代替手段、同時実行の設定、ワークスペースのポリシーチェック、完了した項目の操作を検証しました。3枚のスクリーンショットをすべて現在のUIと照合し、画像の変更はありませんでした。2026-10-23の限定的なコード確認では、apps/web/src/pages/uploads.tsxがドロップ領域にupload.action.selectFilesとupload.action.selectFolderを表示することを確認しました。引用した選択画面の操作名だけをSelect filesとSelect folderに更新しました。本番環境でのアップロードは行っていません。",
+    "keyword0": "アップロード",
+    "keyword1": "フォルダー",
+    "keyword2": "参照",
+    "keyword3": "ドラッグアンドドロップ",
+    "keyword4": "ファイル",
+    "alt8": "サンプルのファイルとフォルダーがある英語版のファイル画面。番号1はFilesナビゲーション、番号2は上部ツールバーのUploadを示します。",
+    "alt9": "ドロップ領域とUpload optionsがある英語版のアップロード画面。番号1はFolder、番号2はRoot (top level)と表示された保存先ボタンを示します。",
+    "alt10": "サンプルファイルのアップロード完了後の英語版アップロードキュー。番号1はDone、番号2はView fileを示します。",
+    "body0": "**アップロード**を開き、**アップロードのオプション → フォルダー**で保存先を選んで、**ファイルを選択**または**フォルダーを選択**を使ってください。アップロードしたファイルを確認または共有する前に、アップロードキューで**完了**になるまで待ってください。",
+    "body2": "## はじめる前に",
+    "body4": "- [dosyaアプリ](https://app.dosya.dev)にサインインし、ファイルの保存先となるワークスペースを選択してください。\n- `/uploads`を開くにはロールに**アップロードへのアクセス**、データを転送するには**ファイルをアップロード**が必要です。フォルダー構造をアップロードする際、存在しないフォルダーをdosyaが作成する場合は**フォルダーを作成**も必要です。\n- ワークスペースに空き容量があり、現在のポリシーでファイルのサイズと拡張子が許可されている必要があります。\n- 転送が終わるまで元のファイルをデバイスに残し、ブラウザを起動したままにしてください。アップロード中は元のファイルを変更しないでください。\n- この手順は通常のワークスペースストレージを対象とします。[Vault](https://dosya.dev/vault/)には別の暗号化手順があります。この画面でファイルを選択しても、自動的にVaultへのアップロードにはなりません。",
+    "body6": "## 保存先を選ぶ",
+    "body8": "1. **アップロード画面を開く。** アプリのナビゲーションで**アップロード**を選択します。ページの見出しは**ファイルをアップロード**です。[アップロード画面](https://app.dosya.dev/uploads)を直接開くか、**ファイル**のツールバーで**アップロード**を選択することもできます。\n2. **ワークスペースを確認する。** アプリのワークスペース切り替えで、選択中のワークスペースを確認します。ファイルは選択中のワークスペースに保存されるため、新しいバッチを始める前に確認してください。\n3. **フォルダーを選ぶ。** **アップロードのオプション**を探し、次に**フォルダー**を確認します。ページを開いたときに保存先が指定されていなければ、フォルダーボタンには最初に**ルート（最上位）**と表示されます。ルートはワークスペースの最上位を意味します。\n4. **必要に応じて別の保存先を確定する。** フォルダーボタンを選択し、**フォルダーを選択**でフォルダーを選んで**フォルダーを選択**で確定します。ファイルを追加する前に、更新されたフォルダー名を確認してください。保存先の変更は新たに追加するファイルに適用され、既にキューに入ったバッチは移動しません。",
+    "body10": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/files-upload-2026-10-10.webp\">\n    <img src=\"/screenshots/files-upload-2026-10-10.webp\" alt=\"サンプルのファイルとフォルダーがある英語版のファイル画面。番号1はFilesナビゲーション、番号2は上部ツールバーのUploadを示します。\" width=\"1440\" height=\"520\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption><strong>1.</strong> 選択したワークスペースでFilesを開きます。<strong>2.</strong> ツールバーのUploadボタンからもアップロードを開始できます。<a href=\"/screenshots/files-upload-2026-10-10.webp\">スクリーンショットを原寸で開く</a>。</figcaption>\n</figure>",
+    "body12": "## ファイルまたはフォルダーを追加する",
+    "body14": "1. **個別のファイルを選ぶ。** ドロップ領域で**ファイルを選択**を選択し、個別のファイルを選んで確定します。ファイルは**フォルダー**で選択した保存先に直接保存されます。\n2. **またはフォルダー全体を選ぶ。** **フォルダーを選択**を選択し、フォルダーを確定します。ブラウザは選択したフォルダー名を含む相対パスを渡すため、`Photos/a.jpg`は`destination/Photos/a.jpg`として保存されます。\n3. **またはドラッグアンドドロップする。** ファイルまたはフォルダーを**アップロードするファイルまたはフォルダーをここにドロップ**にドロップします。フォルダーのドロップに対応したブラウザでは、最上位のフォルダー名と内部の構造が保持されます。内部の空のフォルダーや、ドロップした完全に空のフォルダーも再作成されます。\n4. **キューを確認する。** ファイルを追加すると**アップロードキュー**が表示されます。ファイル名、合計サイズ、各ファイルの進行状況を確認してください。選択したファイルは、行に**完了**と表示されるまでアップロード完了とはなりません。\n5. **必要に応じて同時アップロード数を調整する。** ブラウザの初期値は3ファイルで、1から5まで選択できます。ワークスペースの上限が低い場合、その上限を超える選択肢は表示されません。複数の転送で接続に負荷がかかる場合は、数を減らしてください。",
+    "body16": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/upload-destination-2026-10-10.webp\">\n    <img src=\"/screenshots/upload-destination-2026-10-10.webp\" alt=\"ドロップ領域とUpload optionsがある英語版のアップロード画面。番号1はFolder、番号2はRoot (top level)と表示された保存先ボタンを示します。\" width=\"1160\" height=\"570\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption><strong>1.</strong> Upload optionsの下にあるFolderを確認します。<strong>2.</strong> ファイルを追加する前に保存先を確認または変更します。Root (top level)はワークスペースの最上位を意味します。<a href=\"/screenshots/upload-destination-2026-10-10.webp\">スクリーンショットを原寸で開く</a>。</figcaption>\n</figure>",
+    "body18": "## 完了を確認する",
+    "body20": "1. **完了を待つ。** 必要なすべての行が完了するまでタブを開いたままにします。アプリ内の別のページへ移動しても、アップロードが続行され、アップロードドックを使える場合があります。タブを閉じたり再読み込みしたりする場合は異なります。\n2. **完了したファイルを開く。** 完了した行の横にある**ファイルを表示**でファイルを探すか、**保存場所を開く**で保存先フォルダーを開きます。\n3. **保存先を確認する。** **ファイル**で、目的のワークスペース内で名前とフォルダー構造を確認します。新しい手順を試すときは、小さなテストファイルを開いて確認してください。\n4. **必要に応じて完了したキューを整理する。** **完了分をクリア**で完了したキューの項目を整理します。アップロード済みのファイルはストレージに残ります。",
+    "body22": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/upload-completed-2026-10-10.webp\">\n    <img src=\"/screenshots/upload-completed-2026-10-10.webp\" alt=\"サンプルファイルのアップロード完了後の英語版アップロードキュー。番号1はDone、番号2はView fileを示します。\" width=\"1160\" height=\"460\" loading=\"lazy\" decoding=\"async\" />\n  </a>\n  <figcaption><strong>1.</strong> Doneはアップロードの完了を示します。<strong>2.</strong> View fileを選択して結果を確認するか、Go to locationでフォルダーを開きます。<a href=\"/screenshots/upload-completed-2026-10-10.webp\">スクリーンショットを原寸で開く</a>。</figcaption>\n</figure>",
+    "body24": "## 完了後の状態",
+    "body26": "アップロードが完了した個別のファイルは、選択したワークスペースのフォルダーに直接表示されます。選択またはドロップしたフォルダーは、最上位のフォルダー名と内部のパスが保持され、ファイルは元の階層に保存されます。たとえば`Photos/a.jpg`を`Client delivery`に追加すると、`Client delivery/Photos/a.jpg`になります。",
+    "body28": "dosyaはファイルの行をキューに入れる前に、存在しないフォルダー構造を作成します。フォルダーのドロップに対応したブラウザでは、フォルダーの項目が渡されるため、空のフォルダーも作成されます。フォルダー選択画面はファイルに付随するパスを提供するため、完全に空のフォルダーを選択した場合、dosyaが再作成できる項目が渡されないことがあります。グループから開始したバッチでも、完了したファイルは階層のないコレクションに追加されますが、フォルダー内の保存場所は保持されます。",
+    "body30": "## トラブルシューティングと制限",
+    "body32": "画面に**現在のロールではファイルをアップロードできません。**と表示された場合は、ワークスペースのオーナーまたは管理者にアップロード権限を確認してください。同じファイルを繰り返し選択してもロールは変わりません。",
+    "body34": "行に**エラー**と表示された場合は、その横にある理由を確認してください。接続、ストレージの空き容量、保存先へのアクセスを確認します。利用できる場合はその行の**再試行**を使い、**アップロードできなかった項目をすべて再試行**は共通の原因を解消してから使ってください。完了した行は再試行されません。",
+    "body36": "メッセージに**このフォルダーはロック中です。開くにはパスワードを入力してください。**と表示された場合は、再試行する前にその保存先のロックを解除してください。別の開いているフォルダーを選んでも、既存のキューの行は移動しません。",
+    "body38": "サイズまたは拡張子のルールによってファイルが拒否された場合、その行に理由が表示されたままになり、転送は開始されません。オーナーか管理者がワークスペースのルールを変更するか、条件を満たす元のファイルを選ぶ必要があります。",
+    "body40": "フォルダー選択画面からファイルが返されない場合、ブラウザが相対ファイルパスを渡していません。空のフォルダーをdosyaに作成する必要がある場合は、フォルダーの項目を渡せるブラウザでフォルダーをドロップするか、手動で作成してください。",
+    "body42": "フォルダーの作成時に**You don't have permission to create folders**が返された場合は、オーナーまたは管理者に**フォルダーを作成**の権限を依頼するか、既存の保存先に個別のファイルをアップロードしてください。**一部のフォルダーを作成できませんでした。**はほかの階層が使用できたことを、**フォルダーを作成できませんでした。**はファイルの行をキューに入れられなかったことを意味します。作成に失敗した各フォルダーの配下にあるファイルは、親フォルダーにまとめられず、スキップされた項目として報告されます。",
+    "body44": "選択またはドロップによる展開は2,000ファイルで停止します。フォルダー構造の場合、dosyaは**一度に処理できるファイル数を超えています。**と、**Only the first 2,000 files were queued - _N_ files left out. Drop the rest separately.**の形式の詳細を表示します。スキップされた数を記録し、キューに入った分の完了を待ってから、残りを別のバッチとして追加してください。個別に選択したファイルは直接キューに入るため、**Uploading 2,000 files**だけが表示される場合があります。選択した数とキューの数を比べ、残りがあれば別途追加してください。",
+    "body46": "ブラウザを再読み込みすると、ファイルの転送データを利用できなくなることがあります。**再試行**が無効で、ファイルを再追加するようメッセージが表示された場合は、デバイス上の元のファイルを選んでください。フォルダー全体を不要に再送しないよう、先に完了したファイルを確認してください。",
+    "body48": "行が**中断**に変わった場合は[ネットワーク切断からの復旧手順](/uploading/upload-resume-after-network)を使い、複数の状態が混在するバッチを再開する前に[アップロードの進行状態](/uploading/progress-and-states)を確認してください。",
+    "body50": "ブラウザのフォルダー対応、サービスの制限、ストレージ容量、ワークスペースのポリシーは、いずれもアップロードに影響します。ドロップ領域の例から、すべての形式やサイズが受け付けられると判断しないでください。復旧可能な接続エラーが発生した場合は再試行できますが、操作せずに完了することは保証されません。",
+    "body52": "- ワークスペースではファイルサイズ、メンバーごとのストレージ、拡張子、総ストレージ、同時アップロードのルールを設定できます。エラーの行や選択可能な同時実行数に、適用されるルールが反映されます。\n- ファイル名とフォルダー名はサーバーの名前チェックを通る必要があります。拒否された元の項目の名前をローカルで変更すると、次に新しいアップロードを試みる際に送信される名前が変わります。\n- 1回の選択またはドロップで展開してキューに入れられるのは最大2,000件のファイルです。フォルダー構造の展開ではスキップされた数が報告されます。個別のファイルの場合は、選択した数とキューの数を比較してください。\n- 選択またはドロップしたフォルダーは元のフォルダー名を保持します。個別のファイルには相対フォルダーパスがなく、選択した保存先に直接保存されます。\n- フォルダーのドロップでは空のフォルダーとして渡された項目が保持されます。フォルダー選択画面で再作成できるのは、選択されたファイルに含まれるフォルダーパスに限られます。\n- 項目がキューに入った後で**フォルダー**を変更しても、それ以降に追加する項目にのみ影響します。既存の行は元の保存先IDを保持します。\n- **完了分をクリア**は完了したキューの記録を削除し、クラウド上のファイルは残します。",
+    "body54": "問題が解決しない場合は、[非公開のサポート](https://app.dosya.dev/support)を利用してください。ブラウザ、おおよそのファイルサイズ、問題が起きた手順、正確なエラーを伝えてください。非公開のファイル自体を公開の質問に投稿する必要はありません。",
+    "body56": "## よくある質問",
+    "body58": "### 転送中にアップロード画面を離れてもよいですか？",
+    "body60": "キュー内のアップロードが続行している間、アプリ内を移動できます。ブラウザのタブを開いたままにし、アップロードドックを確認するか、**アップロード**に戻って完了を確認してください。タブを閉じたり再読み込みしたりすると、転送が中断されることがあります。",
+    "body62": "### ファイルが同時にアップロードされず待機するのはなぜですか？",
+    "body64": "**同時アップロード**は同時にアップロードするファイル数を制限し、ワークスペースでさらに低い上限を設定することもできます。待機中のキューの項目は必ずしもエラーではありません。実行中の項目が進んでいるか確認してください。",
+    "body66": "### Clear doneでアップロード済みのファイルは削除されますか？",
+    "body68": "いいえ。完了した項目がキューの表示から削除されます。完了したファイルの保存先を確認する場合は、キューから削除する前に**ファイルを表示**または**保存場所を開く**を使ってください。",
+    "body70": "## 関連ガイド",
+    "body72": "- [共有リンクを作成する](/sharing/create-link)\n- [既存のアップロードチュートリアルを見る](https://dosya.dev/tutorials/upload-files-and-folders/)\n- [大きなアップロードが失敗する理由](https://dosya.dev/blog/why-large-uploads-fail)では、転送に関する幅広い問題を説明します。\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Access Upload is a literal permission name; 元 describes the original file or local code, not a remote-import source; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "alt8": {
+      "term": "English UI text is retained in a screenshot description"
+    },
+    "alt9": {
+      "term": "English UI text is retained in a screenshot description; English screenshot label is retained and its meaning is described in context; English screenshot label is retained; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "alt10": {
+      "term": "English screenshot label is retained"
+    },
+    "body0": {
+      "term": "開く describes a page, link, or file, not opening a package; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body4": {
+      "term": "空き容量 means available storage, not a room; 手順 describes the process in context; 開く describes a page, link, or file, not opening a package; 元 describes the original file or local code, not a remote-import source; 元 describes an earlier item, not an original media file"
+    },
+    "body6": {
+      "term": "保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body8": {
+      "term": "開く describes a page, link, or file, not opening a package; ワークスペース切り替え expresses the same control naturally; キューに入る describes entering the upload queue; 探す means locating an item, not searching text in an editor; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body10": {
+      "term": "手順 describes the process in context; 開く describes a page, link, or file, not opening a package; サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body14": {
+      "term": "キュー refers to uploads, not the playback queue; 保存先 is the upload destination; インポート先 is specific to remote import; サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body16": {
+      "term": "English UI text is retained in a screenshot description; English UI text is retained in a screenshot description; 開く describes a page, link, or file, not opening a package; English screenshot label is retained and its meaning is described in context; 探す means locating an item, not searching text in an editor; 保存先 is the upload destination; インポート先 is specific to remote import; サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body20": {
+      "term": "離れる or continued availability concerns a page, not leaving a workspace; 手順 describes the process in context; 開く describes a page, link, or file, not opening a package; キュー refers to uploads, not the playback queue; 探す means locating an item, not searching text in an editor; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body22": {
+      "term": "English screenshot control label is retained; English screenshot label is retained; English screenshot control label is retained; 開く describes a page, link, or file, not opening a package; サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body34": {
+      "term": "共通 means a common cause, not shared content; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body36": {
+      "term": "開く describes a page, link, or file, not opening a package; キュー refers to uploads, not the playback queue; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body38": {
+      "term": "元 describes the original file or local code, not a remote-import source; サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body42": {
+      "term": "キューに入る describes entering the upload queue; 保存先 is the upload destination; インポート先 is specific to remote import"
+    },
+    "body44": {
+      "term": "direct queue path describes processing rather than a file path; キュー refers to uploads, not the playback queue; キューに入る describes entering the upload queue"
+    },
+    "body46": {
+      "term": "元 describes an earlier item, not an original media file"
+    },
+    "body50": {
+      "term": "対応 means browser capability, not the support team"
+    },
+    "body52": {
+      "term": "元 describes the original file or local code, not a remote-import source; 元 describes an earlier item, not an original media file; キュー refers to uploads, not the playback queue; 残す means leave files in place, not a family-plan place; 保存先 is the upload destination; インポート先 is specific to remote import; サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body54": {
+      "term": "サイズ refers to a file or screenshot, not plan capacity"
+    },
+    "body58": {
+      "term": "離れる or continued availability concerns a page, not leaving a workspace"
+    },
+    "body60": {
+      "term": "キュー refers to uploads, not the playback queue"
+    },
+    "body64": {
+      "term": "キュー refers to uploads, not the playback queue"
+    },
+    "body68": {
+      "term": "キュー refers to uploads, not the playback queue"
+    }
+  }
+}

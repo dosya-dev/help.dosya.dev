@@ -1,0 +1,254 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Copia di sicurezza con Duplicati tramite S3, WebDAV o SFTP"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 185,
+    "text": "Configura dosya come destinazione Duplicati tramite S3, WebDAV o SFTP, mantieni i volumi di caricamento entro i limiti e ripristina i file in una nuova cartella."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1133,
+    "text": "Verifica locale del codice il 2026-11-08 rispetto a src/pages/integration/duplicati.astro, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/pages/integrations/s3.tsx, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/s3/host-style.ts, apps/api/src/lib/s3/router.ts, apps/api/src/lib/s3/operations/subresources.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/pages/api/internal/files/purge-trash.ts e apps/ftp-server/src/vfs.ts. Le etichette Duplicati e le indicazioni sulla dimensione dei volumi seguono la guida del repository per Duplicati 2.4.1. Per questo articolo non sono stati eseguiti installazione, connessione, copia di sicurezza, ripristino o test dall’inizio alla fine con Duplicati."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "copia di sicurezza Duplicati"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Duplicati con S3"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Duplicati con WebDAV"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Duplicati con SFTP"
+  },
+  {
+    "key": "keyword4",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ripristino copia di sicurezza"
+  },
+  {
+    "key": "keyword5",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "dimensione volume remoto"
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 290,
+    "text": "Duplicati viene eseguito sul computer o NAS e gestisce cifratura, pianificazione, conservazione e ripristino delle copie di sicurezza. dosya ne archivia i file. Inizia con una piccola cartella di origine e ripristinala prima di aggiungere gli altri dati."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Passaggi: prepara le credenziali"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1176,
+    "text": "1. Scegli lo spazio di lavoro di destinazione in dosya. Per S3 apri **Integrazioni → S3** e copia **Bucket**, che corrisponde all’ID dello spazio di lavoro.\n2. Apri **Profilo → Chiavi API → Crea una chiave API**. Assegna un nome alla chiave per questa copia e scegli **Accesso completo**. Duplicati deve poter elencare, caricare, scaricare ed eliminare i file della copia durante la verifica o l’applicazione delle regole di conservazione.\n3. In **Restrizioni e scadenza**, scegli **Solo quelli che scelgo** per **Protocolli** e seleziona **Gateway S3**, **WebDAV** o **SFTP** in base alla destinazione. Scegli lo **Spazio di lavoro** di destinazione e controlla eventuali scadenze o limiti di orario.\n4. Scegli **Genera la chiave**. Per WebDAV o SFTP salva subito la chiave API `dos_…` e usala come password di connessione.\n5. Per S3 espandi la riga della chiave salvata e scegli **Attiva** accanto a **Credenziali S3**. Salva **ID chiave di accesso** e **Chiave di accesso segreta** prima di uscire dalla finestra. Il segreto appare solo al momento della generazione."
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 195,
+    "text": "Il tuo ruolo nello spazio di lavoro deve consentire il protocollo scelto e le operazioni sui file necessarie a Duplicati. Usa una cartella di destinazione diversa per ogni attività."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Aggiungi una copia con S3"
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 303,
+    "text": "In Duplicati scegli **Add backup → New backup**. Assegna un nome alla copia, lascia **Encryption** su AES-256 e imposta una frase segreta. Conservala fuori dal computer o NAS. Senza questa frase dosya non può recuperare una copia crittografata."
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 104,
+    "text": "Nel passaggio di destinazione scegli **S3 Compatible** in **Select storage type**."
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 409,
+    "text": "| Campo | Valore |\n| --- | --- |\n| Server | `s3.dosya.dev` |\n| Use TLS (https) | Attivo |\n| Bucket name | ID dello spazio di lavoro da Integrazioni → S3 |\n| Folder path | Un percorso dedicato, per esempio `duplicati/laptop` |\n| Access Key ID | ID della chiave di accesso `DOSYA…` generata |\n| Secret Access Key | Il relativo segreto S3 |"
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 241,
+    "text": "Mantieni **AWS Library** predefinita. MinIO Library rifiuta gli ID degli spazi di lavoro con lettere maiuscole. Usa il bucket esistente dello spazio di lavoro; Duplicati non può creare un nuovo spazio di lavoro dosya."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 280,
+    "text": "Scegli **Test now** e verifica che la connessione riesca prima di continuare. Una destinazione non usata dovrebbe risultare vuota. Se Duplicati chiede di creare un bucket, ricontrolla prima l’ID dello spazio di lavoro e l’accesso della chiave."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Usa invece WebDAV"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 88,
+    "text": "Scegli **WebDAV** come tipo di destinazione e inserisci queste impostazioni."
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 362,
+    "text": "| Campo | Valore |\n| --- | --- |\n| Server | `api.dosya.dev` |\n| Use SSL | Attivo |\n| Path on server | Il percorso dall’indirizzo Integrazioni → WebDAV, seguito da una cartella dedicata alla copia |\n| Username | Email del tuo account dosya |\n| Password | La tua chiave API `dos_…` abilitata per WebDAV |"
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 358,
+    "text": "Per esempio, se l’app mostra `https://api.dosya.dev/webdav/mount/ws_example/Personal/`, usa `webdav/mount/ws_example/Personal/duplicati-laptop` come **Path on server**. Mantieni ID e nome dello spazio di lavoro presenti nel tuo indirizzo. Non incollare l’URL intero nel campo del server."
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 101,
+    "text": "Scegli **Test now**. Ogni nuova cartella della copia va creata nel percorso dello spazio di lavoro."
+  },
+  {
+    "key": "body30",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Usa invece SFTP"
+  },
+  {
+    "key": "body32",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Scegli **SFTP (SSH)** come tipo di destinazione."
+  },
+  {
+    "key": "body34",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 292,
+    "text": "| Campo | Valore |\n| --- | --- |\n| Server | `sftp.dosya.dev` |\n| Port | `2222` |\n| Folder path | `/<workspace name>/duplicati-laptop` |\n| Username | Email del tuo account dosya |\n| Password | La tua chiave API `dos_…` abilitata per SFTP |"
+  },
+  {
+    "key": "body36",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 364,
+    "text": "Usa il nome visualizzato dello spazio di lavoro nel percorso SFTP. La radice del server elenca gli spazi di lavoro, quindi la cartella della copia deve trovarsi all’interno di uno di essi. Per un percorso più profondo crea prima le cartelle superiori. Durante la configurazione Duplicati può creare un livello mancante, non un’intera catena."
+  },
+  {
+    "key": "body38",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 211,
+    "text": "Scegli **Test now**. Se compare un avviso sulla chiave host SSH, segui la [guida alla chiave host SFTP](/integrations/sftp-host-key-warning) prima di accettare una chiave inattesa."
+  },
+  {
+    "key": "body40",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Scegli origini, pianificazione e conservazione"
+  },
+  {
+    "key": "body42",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 800,
+    "text": "1. Scegli file e cartelle di origine in Duplicati, poi imposta una pianificazione compatibile con gli orari di attività del computer o NAS.\n2. Nelle opzioni lascia **Remote volume size** a **50 MB**. Mantienila a **64 MB o meno**. Richieste di caricamento più grandi possono essere rifiutate, quindi aumentare il valore può far fallire le copie.\n3. Scegli **Backup retention**, per esempio **Smart backup retention**, e lascia spazio sufficiente nello spazio di lavoro per le versioni conservate.\n4. Lascia disattivate le opzioni di blocco dei file remoti o S3 Object Lock. Il gateway dosya non supporta S3 Object Lock.\n5. Salva l’attività e avviala. Attendi che Duplicati finisca, poi prova un ripristino."
+  },
+  {
+    "key": "body44",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 338,
+    "text": "I volumi eliminati restano nel cestino di dosya e occupano spazio fino alla rimozione definitiva. La rimozione automatica avviene dopo sette giorni per un proprietario con piano gratuito o 30 giorni per uno a pagamento. Ridurre la conservazione in Duplicati potrebbe quindi non liberare subito spazio dosya."
+  },
+  {
+    "key": "body46",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Ripristina e verifica i file"
+  },
+  {
+    "key": "body48",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 262,
+    "text": "In Duplicati apri **Ripristina**, scegli la copia e una versione, poi indica i file da recuperare. Per la prima prova ripristina in una nuova cartella, quindi apri i file recuperati e controllane il contenuto."
+  },
+  {
+    "key": "body50",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 424,
+    "text": "Se il computer originale non è disponibile, installa Duplicati su un altro computer e scegli **Restore → Direct restore from backup files**. Inserisci la stessa destinazione e frase segreta di cifratura. Una nuova chiave dosya con accesso alla destinazione può sostituire una credenziale di connessione persa, ma non la frase segreta di cifratura."
+  },
+  {
+    "key": "body52",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 142,
+    "text": "Lascia che Duplicati gestisca i file della copia. Rinominare o eliminare singoli volumi in dosya può impedire il ripristino."
+  },
+  {
+    "key": "body54",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risolvi i problemi comuni"
+  },
+  {
+    "key": "body56",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 783,
+    "text": "- **Bucket name cannot have upper case**: riporta il client S3 a **AWS Library**.\n- Connessione rifiutata o autenticazione non riuscita: controlla TLS o SSL, tipo di credenziale, restrizione del protocollo e permessi dello spazio di lavoro. S3 richiede la coppia di chiavi di accesso generata; WebDAV e SFTP richiedono la chiave `dos_…`.\n- Caricamenti non riusciti con volumi grandi: riporta **Remote volume size** a 50 MB e controlla gli errori di caricamento dell’attività.\n- Cartella SFTP non trovata: includi il nome dello spazio di lavoro e crea le cartelle superiori mancanti.\n- Spazio di archiviazione pieno: controlla copie attive, versioni conservate e cestino prima di cambiare la conservazione dell’attività."
+  },
+  {
+    "key": "body58",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risultato previsto"
+  },
+  {
+    "key": "body60",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 185,
+    "text": "Duplicati completa una copia di sicurezza e ripristina i file di prova in una cartella separata. Aprili prima di affidarti all’attività pianificata."
+  },
+  {
+    "key": "body62",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guide correlate"
+  },
+  {
+    "key": "body64",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 263,
+    "text": "- [Collegare un client compatibile con S3](/integrations/s3-connect)\n- [Connettersi con WebDAV](/integrations/webdav)\n- [Connettersi con SFTP](/integrations/sftp-connect)\n- [Creare una copia di sicurezza di un NAS](/integrations/nas-backup)\n"
+  }
+]

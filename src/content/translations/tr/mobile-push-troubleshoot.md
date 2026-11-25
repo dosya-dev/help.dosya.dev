@@ -2,8 +2,8 @@
 {
   "articleId": "hc-mobile-push-troubleshoot",
   "locale": "tr",
-  "revision": 1,
-  "title": "Gelmeyen mobil anlık bildirimleri düzeltin",
+  "revision": 3,
+  "title": "Mobil anlık bildirimler gelmiyorsa sorunu giderin",
   "summary": "dosya.dev kanalı, işletim sistemi izni, fiziksel cihaz kaydı, geçerli hesap ve desteklenen yönlendirme üzerinden anlık bildirim sorununu bulun.",
   "category": "account",
   "articleSlug": "mobile-push-troubleshoot",
@@ -34,7 +34,7 @@ Anlık bildirim teslimatında bağımsız aşamalar vardır: uygun olay, hesap t
 2. **Uygulama** ayarını ayrıca kontrol edin. Kapatıldığında gelen kutusundaki satırlar gizlenir. Ancak teslimat planlayıcısı etkin e-posta veya anlık bildirim kanalından göndermeye devam edebilir; mevcut mobil uyarı bu ilişkiyi olduğundan geniş gösterir.
 3. **Anlık bildirimler** ayarını kapatıp isteğin tamamlanmasını bekleyin. Sonra açın. Bu işlem kanalı kaydeder ve Expo belirtecini kaydetmeden önce işletim sisteminden açıkça izin ister.
 4. Sorulursa bildirimlere izin verin. İzin penceresi gösterilemiyorsa iOS/Android ayarlarında dosya.dev bildirimlerini açın.
-5. Grubu etkin, hassas olmayan bir olayla fiziksel telefonda deneyin. Simülatörlerde **Bildirimler gerçek cihaz gerektirir.** gösterilir.
+5. Etkin bir gruba ait, hassas olmayan bir olayla fiziksel telefonda deneyin. Simülatörlerde **Bildirimler gerçek cihaz gerektirir.** gösterilir.
 6. Bildirim görünmese bile gelen kutusunu açın. Satır varsa bildirim oluşturulmuştur. Ancak anlık bildirim kaydı sorgusu, belirteç doğrulaması, Expo teslimatı veya sistemde gösterim yine de başarısız olabilir.
 
 <figure class="help-screenshot"><a href="/screenshots/mobile-app-overview-2026-10-13.webp"><img src="/screenshots/mobile-app-overview-2026-10-13.webp" alt="Fiziksel cihazdaki anlık bildirim sorunları için dosya.dev mobil uygulama sayfası." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Mağaza ve doğrudan dağıtılan derlemelerin kaydolabilmesi için platformun anlık bildirim ayarı çalışmalıdır. <a href="/screenshots/mobile-app-overview-2026-10-13.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
@@ -45,7 +45,7 @@ Oturum açıldığında dosya.dev bir kez izin isteyerek kayıt yapar. Cihaz gen
 
 ## Beklenen sonuç
 
-Uygun olay hesap gelen kutusunda ve işletim sistemi izin veriyorsa cihaz bildirimi olarak görünür. Seçildiğinde desteklenen mobil kaynağa veya bunun yerine gelen kutusuna yönlendirir.
+Uygun olay hesap gelen kutusunda ve işletim sistemi izin veriyorsa cihaz bildirimi olarak görünür. Seçildiğinde sizi desteklenen mobil kaynağa veya bunun yerine gelen kutusuna yönlendirir.
 
 ## Sorun giderme
 

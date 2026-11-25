@@ -2,7 +2,7 @@
 {
   "articleId": "hc-billing-intervals",
   "locale": "es",
-  "revision": 2,
+  "revision": 3,
   "title": "Compara la facturación mensual y anual",
   "summary": "Compara los carritos Mensual y Anual: total exacto, planes, extras, reglas promocionales y ajuste proporcional estimado de una suscripción existente.",
   "category": "account",
@@ -21,12 +21,12 @@
     "intervalo de facturación"
   ],
   "sourceRevision": 7,
-  "sourceHash": "665041a2676c6d726ad1eb04cccb885387bd5174a5dd2c97858e78a99135d0c3"
+  "sourceHash": "d2649761c39a2371b5420c835bd80030cb903cee4727637b9366847b2150054c"
 }
 ---
 **Mensual** y **Anual** controlan todo el carrito: plan base, extras, promociones y total. Si hay precios anuales, **Anual** muestra en porcentaje cuánto menos cuesta un año para el tamaño elegido: un 16 % en la mayoría de los tamaños y un 22 % en Business. Aun así, compara el total exacto del carrito.
 
-Un plan o extra puede venderse solo en un intervalo. Cambiarlo puede excluir extras no disponibles, invalidar un código limitado a otro periodo o dejar el plan sin disponibilidad. Lee los mensajes antes de enviar.
+Un plan o extra puede estar disponible solo para un intervalo de facturación. Cambiar de intervalo puede excluir extras no disponibles, invalidar un código limitado a otro periodo o hacer que el plan deje de estar disponible. Lee los mensajes antes de confirmar el cambio.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-light-href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/billing-intervals-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/billing-intervals-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" alt="Selector de planes: totales Mensual y Anual, almacenamiento, extras disponibles y ajuste proporcional estimado." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Cambia el intervalo con el mismo plan y compara <strong>Total</strong>, <strong>Nuevo almacenamiento</strong> y los avisos de extras o promociones. <a class="workflow-map-full" href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-light-href="/screenshots/billing-intervals-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/billing-intervals-workflow-map-2026-10-14-dark.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
 
@@ -34,12 +34,12 @@ Un plan o extra puede venderse solo en un intervalo. Cambiarlo puede excluir ext
 
 1. Abre **Facturación** y pulsa **Elegir un plan** o **Cambiar plan**.
 2. Elige **Mensual** y el plan que te interesa.
-3. Anota los precios por elemento, **Descuento** si aparece, **Total …/mo**, **Nuevo almacenamiento** y, con suscripción, **Próxima factura estimada (con ajuste proporcional)**.
-4. Pulsa **Anual** sin cambiar de plan. Anota **Total …/yr** y las mismas filas.
-5. Revisa cada extra. Si no se vende en ese periodo, indica **no está disponible con facturación anual** o **no está disponible con facturación mensual** y se excluye.
+3. Anota los precios por elemento, **Descuento** si aparece, **Total …/mes**, el almacenamiento total que tendrás y, si ya tienes una suscripción, **Próxima factura estimada (con ajuste proporcional)**.
+4. Pulsa **Anual** sin cambiar de plan. Anota **Total …/año** y los datos de las mismas filas.
+5. Revisa cada extra. Si no se vende en ese periodo, el selector indica **no está disponible con facturación anual** o **no está disponible con facturación mensual** y excluye el extra.
 6. Si el cambio retira un código promocional, vuelve a aplicarlo o revisa sus requisitos.
 7. Si ya estás suscrito, compara el ajuste proporcional con el total recurrente. La estimación describe el ajuste de la próxima factura, no el precio anual o mensual recurrente.
-8. Envía solo cuando el intervalo, el almacenamiento y el carrito final correspondan a tu elección.
+8. Confirma el cambio solo cuando el intervalo, el almacenamiento y el carrito final correspondan a tu elección.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Resumen del plan antes de abrir el carrito y comparar los precios mensuales y anuales de la suscripción." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Parte del plan actual de Facturación y compara los precios de los intervalos disponibles en el selector. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
 

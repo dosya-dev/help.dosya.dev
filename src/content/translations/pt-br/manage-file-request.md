@@ -2,7 +2,7 @@
 {
   "articleId": "hc-request-manage",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Edite ou encerre uma solicitação de arquivos",
   "summary": "Altere instruções, senha, prazo, destino ou limites de uma solicitação de arquivos. Revogue-a com segurança sem perder os arquivos já recebidos.",
   "category": "sharing",
@@ -95,7 +95,7 @@ Uma solicitação expirada ainda pode ser editada. Defina **Expira** como um pra
 
 ## Bloqueios e visibilidade do destino
 
-O destino deve estar ativo, na subárvore permitida ao membro limitado a pastas e visível a quem edita. Uma pasta oculta ou ausente é informada como **Folder not found in workspace**. Um **Full lock** configurado no destino ou numa ancestral retorna `folder_locked` e bloqueia a alteração.
+O destino deve estar ativo, na subárvore permitida ao membro com acesso restrito a pastas e visível a quem edita. Uma pasta oculta ou ausente é informada como **Folder not found in workspace**. Um **bloqueio completo** configurado no destino ou em uma pasta ancestral retorna `folder_locked` e bloqueia a alteração.
 
 Desbloquear essa pasta para seu navegador não autoriza um canal de envio público. Autorizações pessoais de desbloqueio valem para a conta conectada e duram uma hora. São ignoradas de propósito ao criar, mover ou usar uma solicitação. Um proprietário autorizado precisa remover ou mudar o bloqueio configurado, ou escolher outro destino.
 

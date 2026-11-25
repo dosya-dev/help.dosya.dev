@@ -1,0 +1,85 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Collegare un client MCP a dosya",
+    "summary": "Collega a dosya un client MCP compatibile con OAuth, autorizza uno spazio di lavoro e verifica gli strumenti di sola lettura. Include ambiti, limiti, durata dei token e disconnessione.",
+    "verification": "Verifica del codice il 2026-10-14; nessun account di produzione o installazione nel client nativo eseguiti. Affermazioni controllate rispetto a {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}; {keep00022}; {keep00023}; {keep00024}; {keep00025}; {keep00026}. Procedura del client esterno verificata rispetto a https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization; https://modelcontextprotocol.io/specification/2025-06-18/basic/transports. Gli schemi chiaro e scuro rappresentano comandi e risultati documentati, non schermate acquisite.",
+    "keyword0": "collegare client MCP allo spazio cloud",
+    "keyword1": "trasporto Streamable HTTP",
+    "keyword2": "OAuth MCP dosya",
+    "keyword3": "strumento list_workspaces",
+    "keyword4": "app IA collegate",
+    "keyword5": "strumenti MCP sola lettura",
+    "alt9": "Procedura OAuth MCP dosya: aggiungi il server HTTPS remoto, controlla il callback, autorizza uno spazio e prova list_workspaces senza leggere file.",
+    "body0": "Collega il client remoto **Model Context Protocol (MCP)** della tua app IA a **{keep00068} dosya usa **Streamable HTTP con autorizzazione OAuth**, non una chiave API. Il connettore attuale è di sola lettura: trova e legge i file consentiti e fornisce link di download, ma non può caricare, modificare, condividere o eliminare file.",
+    "body2": "## Controlla supporto e accesso del client",
+    "body4": "Il client richiede Streamable HTTP remoto su HTTPS, rilevamento OAuth, supporto authorization-code/PKCE e registrazione dinamica del client. Un client che offre solo server locali a comando/stdio o solo intestazioni statiche con chiave API non può completare la connessione. Piani e amministratori del client possono controllare la disponibilità dei connettori remoti; consulta le istruzioni ufficiali attuali dell’app. La pagina di consenso dosya riconosce i domini di callback Claude e ChatGPT, ma questo non certifica ogni versione né rende attendibile un client che si nomina da solo.",
+    "body6": "Usa un account dosya membro dello spazio di lavoro da esporre. Gli **Spaces** crittografati da un capo all’altro e il **Vault** non sono collegati. L’autorizzazione è vincolata a un solo spazio scelto e l’accesso ai file resta soggetto ad appartenenza, confinamento alle cartelle, contenuti nascosti o bloccati e ruolo a ogni chiamata. La connessione IA non può rivelare un file che il tuo account non può leggere.",
+    "body8": "{keep00054}{keep00055}{keep00056}{keep00057}{keep00058}{keep00059}{keep00060}{keep00061}OAuth fissa lo spazio di lavoro all’approvazione; list_workspaces verifica l’autorizzazione senza fornire una chiave API o modificare file. {keep00062}Apri lo screenshot a dimensione intera{keep00063}.{keep00064}{keep00065}",
+    "body10": "## Passaggi: autorizza il server remoto",
+    "body12": "1. Nella configurazione del server remoto o connettore del client, assegna un nome riconoscibile alla connessione e inserisci l’URL completo {keep00028}. Scegli HTTP/Streamable HTTP se puoi scegliere il trasporto. Non configurare un comando shell né sostituire {keep00029} con {keep00030}.\n2. Avvia la connessione o autorizzazione dal client. Questo rileva la risorsa protetta sull’host MCP e il server di autorizzazione su {keep00031}. Registrazione dinamica, scambio e rinnovo dei token sono gestiti dal client. Non incollare chiavi API {keep00032}, token mobile o password dell’account in un campo di intestazione bearer.\n3. Nella schermata di consenso dosya nel browser controlla account e destinazione del callback. Un client ospitato riconosciuto mostra **Verified: …**; un callback locale o sconosciuto mostra **Not verified · sends to …**. I client loopback locali non sono automaticamente verificati: approva solo se hai appena avviato tu l’applicazione. Il nome registrato è autodichiarato.\n4. In {keep00069}, scegli lo spazio di lavoro previsto. {keep00070} ({keep00033}) è obbligatorio. {keep00071} ({keep00034}) è facoltativo se richiesto; lascialo disattivato se il client non ha bisogno dell’utilizzo dell’account. Il consenso elenca anche le capacità escluse: modificare, condividere, eliminare e aprire altri spazi di lavoro o il Vault.\n5. Scegli {keep00072} (o **Allow Claude/ChatGPT** per client riconosciuti), torna al client iniziale e attendi la conclusione. {keep00073} abbandona l’autorizzazione. La richiesta di consenso scade dopo {keep00074}; riavvia dal client se è scaduta.",
+    "body14": "Questi sono valori di connessione, non uno schema JSON universale specifico per client:",
+    "body18": "## Verifica con una chiamata di sola lettura",
+    "body20": "Chiedi al client di eseguire **list_workspaces** con un oggetto argomenti vuoto {keep00035} e mostrare ID e nome restituiti. Il suo {keep00036} dovrebbe identificare solo lo spazio autorizzato. Questo verifica la connessione senza leggere il contenuto di un file. Se indica lo spazio sbagliato, scollega l’autorizzazione e ripeti; aggiungere un altro ID agli argomenti non può ampliarla.",
+    "body22": "Se vuoi, esegui poi **list_folder** con {keep00037}. Omettere la cartella usa la radice accessibile; per un membro confinato si risolve nell’ancoraggio consentito. Confronta i nomi restituiti con File in dosya. Gli elenchi mostrano **25 voci** per pagina per impostazione predefinita e accettano **1–100**. Fermati prima di chiedere al modello di leggere contenuti riservati solo per provare l’accesso.",
+    "body24": "## Cosa può ricevere il client",
+    "body26": "| Strumento | Risultato o capacità |\n| --- | --- |\n| {keep00038} | Identificativi e nomi degli spazi di lavoro autorizzati. |\n| {keep00039}, {keep00040} | Voci di cartelle e file consentite e paginazione; la ricerca usa nome o query, non esplora liberamente tutti gli account. |\n| {keep00041} | Nome, dimensione in byte, tipo, versione corrente, cartella/spazio e URL web senza leggere il contenuto. |\n| {keep00042} | Testo estratto o descrizione immagine, con metadati di sorgente e versione e cursore se troncato. |\n| {keep00043} | URL valido **300 secondi** e {keep00044} per scaricare l’originale. Chiunque lo possieda può usarlo fino alla scadenza. |\n| {keep00045} | Piano e uso dello spazio dell’account; richiede l’ambito facoltativo account.read. |\n| {keep00046}, {keep00047} | Ricerca per nome e testo dei documenti compatibili con la ricerca, con link alle fonti. |",
+    "body28": "Ci sono **9 strumenti** e nessuno scrive, carica o elimina. Emissione di link di download e conversione del testo generano comunque attività di accesso o utilizzo, pur senza modificare i file. Il client riceve il contenuto leggibile che scegli di esporre; questo può entrare nella chat o cronologia dell’app IA secondo le sue impostazioni. Scollegare dopo non richiama byte o conversazioni già ricevuti. Non inserire URL di download firmati in chat o registri pubblici.",
+    "body30": "## Limiti, durata e nuova autorizzazione",
+    "body32": "Il piano gratuito consente **100 letture di file** e **25 conversioni di immagini per connessione per giorno UTC**. I piani a pagamento non hanno un limite giornaliero di queste operazioni MCP; restano applicabili frequenza delle richieste, traffico di download in uscita e altri limiti API. Elenchi e metadati non eseguono la lettura del testo. Ogni finestra di testo richiesta può contare come lettura, anche da estrazione in cache. I conteggi si azzerano alle **00:00 UTC**; attendi l’azzeramento indicato nella risposta invece di riprovare ripetutamente.",
+    "body34": "La finestra di testo predefinita distribuita è di **100.000 caratteri**. La conversione normalmente accetta file sorgente fino a **26.214.400 byte (25 MiB)** con un termine di **45 secondi**; le impostazioni di distribuzione possono cambiare questi limiti. Tipi troppo grandi o non supportati possono usare get_download_link se consentito. {keep00048} restituisce {keep00049}, {keep00050}, {keep00051}, {keep00052}, {keep00053} e informazioni sulla sorgente. Continua con il cursore restituito e riparti senza di esso se cambia la versione; mescolare finestre di versioni diverse viene rifiutato.",
+    "body36": "I token di accesso OAuth durano {keep00075}. Il client li rinnova; la connessione scade dopo **30 giorni senza uso** e comunque entro **180 giorni**, quando serve una nuova autorizzazione. Non c’è una sessione MCP persistente da gestire al posto dell’autorizzazione OAuth. Blocco o eliminazione dell’account e cambi di piano sono verificati alle chiamate; la perdita dell’appartenenza allo spazio blocca gli accessi successivi.",
+    "body38": "## Risolvi errori di autorizzazione e strumenti",
+    "body40": "| Risposta o stato | Passaggio successivo |\n| --- | --- |\n| Il consenso nel browser non si apre | Controlla supporto HTTP remoto/OAuth/DCR e rete verso host MCP e API. Una chiave API non è un’alternativa. |\n| {keep00076} | Usa uno spazio ordinario e appartenenza consentiti, non uno Space crittografato. |\n| **This connection is not authenticated. Sign in to dosya again to reconnect.** | Riavvia l’autorizzazione dopo aver controllato scadenza o revoca. |\n| **dosya could not be reached just now. This is temporary: try again in a moment. Do not reconnect.** | Attendi e riprova; un’interruzione dell’infrastruttura è diversa da una revoca. |\n| Permesso account.read mancante | Concedi l’ambito facoltativo con una nuova autorizzazione se vuoi get_account_info; gli altri strumenti file usano files.read. |\n| **Not visible to this connection.** | Controlla spazio di lavoro, confinamento, ruolo e stato del file in dosya. Non provare l’ID di un altro account. |\n| **dosya is rate limiting this connection right now. Wait a minute, then try again.** | Riduci le chiamate parallele e attendi almeno il minuto indicato. |\n| Rifiuto per conversione, tipo o dimensione | Usa il link di download originale se necessario oppure fornisci un documento supportato più piccolo. |\n| Cursore non valido o scaduto | Riavvia read_file senza il vecchio cursore e usa la versione attuale. |",
+    "body42": "## Scollega e cambia spazio di lavoro",
+    "body44": "Apri {keep00077} in dosya, individua la riga esatta di client e spazio di lavoro e fai clic su {keep00078}. Rimuovi il connettore anche dal client IA se non vuoi più che sia offerto. La revoca ferma i nuovi controlli di autorizzazione, ma un token già validato può funzionare fino a **60 secondi** perché la validazione riuscita è in cache. Byte scaricati, testo esposto e URL di download già emessi non vengono cancellati dalla disconnessione.",
+    "body46": "Per cambiare spazio di lavoro, revoca la vecchia autorizzazione e collegati di nuovo con la nuova scelta. Concedere, negare o scollegare l’app IA non cambia i file archiviati.",
+    "body48": "## Risultato previsto",
+    "body50": "Il client rileva gli strumenti di sola lettura dosya, list_workspaces identifica l’autorizzazione prevista e un elenco consentito corrisponde all’app web. Puoi esaminare e revocare quella connessione in Connected AI apps senza gestire una chiave API.",
+    "body52": "## Guide correlate",
+    "body54": "- [Esaminare i permessi delle app IA]({keep00066})\n- [Provare un’operazione MCP di sola lettura]({keep00067})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica codice sorgente."
+    },
+    "alt9": {
+      "term": "Spazio indica spazio di lavoro e remoto qualifica il server."
+    },
+    "body0": {
+      "term": "Download è sostantivo e remoto qualifica il client."
+    },
+    "body2": {
+      "term": "Support indica compatibilità del client."
+    },
+    "body4": {
+      "term": "Support indica compatibilità tecnica, non assistenza."
+    },
+    "body10": {
+      "term": "Remoto qualifica il server."
+    },
+    "body12": {
+      "term": "Select significa scegliere, non il tasto centrale."
+    },
+    "body20": {
+      "term": "Spazio indica spazio di lavoro nel contesto."
+    },
+    "body28": {
+      "term": "Download è sostantivo."
+    },
+    "body32": {
+      "term": "Download è sostantivo."
+    },
+    "body36": {
+      "term": "Spazio indica spazio di lavoro nel contesto."
+    },
+    "body40": {
+      "term": "Download è sostantivo; sign in è nel messaggio inglese; membro è espresso da appartenenza; support è compatibilità; client e remote sono il client e HTTP remoto; connection è nel messaggio inglese."
+    },
+    "body34": {
+      "decimal": "100.000 e 26.214.400 sono interi con separatori italiani delle migliaia.",
+      "term": "Download è nel nome tecnico e sorgente indica source."
+    }
+  }
+}

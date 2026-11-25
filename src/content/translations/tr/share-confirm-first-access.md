@@ -2,9 +2,9 @@
 {
   "articleId": "hc-share-confirm-first-access",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Alıcının ilk erişimini doğrulayın",
-  "summary": "Paylaşım analizinden ilk açılmayı doğrulayın. Özetlenmiş ziyaretçiyi, alıcı doğrulamasını veya indirme satırını belirli bir kişinin erişim kanıtı saymayın.",
+  "summary": "Paylaşım analizini kullanarak bağlantının ilk kez açıldığını doğrulayın. IP adresi özetiyle gösterilen ziyaretçiyi, alıcı doğrulamasını veya indirme kaydını belirli bir kişinin erişim kanıtı saymayın.",
   "category": "sharing",
   "articleSlug": "share-confirm-first-access",
   "status": "published",
@@ -32,7 +32,7 @@ Analiz ilk açılmayı, indirmeyi ve alıcı doğrulamasını ayırır. Doğru s
 
 1. **Paylaşıldı** → **Paylaştıklarım** bölümünü açıp bağlantıyı seçin. Analiz paylaşan tarafındadır; alıcılar çalışma alanının genel sayaçlarını almaz.
 2. **Zamana göre erişim** altında **7 gün**, **30 gün** veya **90 gün** seçin. Genel bağlantının ilk açılması bir dakika içinde görünmelidir. Aynı özetlenmiş IP’den dönüş yeni ilk açılma sayılmaz.
-3. Genel bağlantıda en yeni **Açıldı** satırını, zamanını, kapalı sekiz karakterlik ziyaretçi tanımını, biliniyorsa ülkesini ve cihazını inceleyin. Hiçbiri kişinin kimliğini belirlemez.
+3. Genel bağlantıda en yeni **Açıldı** satırını, zamanını, içeriği anlaşılamayan sekiz karakterlik ziyaretçi tanıtıcısını, biliniyorsa ülkesini ve cihazını inceleyin. Hiçbiri kişinin kimliğini belirlemez.
 4. Kısıtlı bağlantıda **Davet edilenler** bölümünde **Doğrulandı** durumunu kontrol edin. Zaman damgası, davetli adresinin tek kullanımlık kodla doğrulandığını kanıtlar. Her açılmanın zamanı değildir.
 5. Belirli **Açıldı** veya **İndirildi** olayını davetli adresine atamayın. Olay tablosunda alıcı alanı yoktur. Alıcı erişim izni çerezi de hangi adresin doğrulandığını belirtmez.
 6. Beklenen zamanı ve kanalı alıcıyla ayrı görüşmede karşılaştırın. Açıklanamayan etkinlik varsa görünen satırları saklayıp bağlantıyı geçersiz kılın.

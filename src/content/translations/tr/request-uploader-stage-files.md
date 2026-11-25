@@ -2,8 +2,8 @@
 {
   "articleId": "hc-request-uploader-stage-files",
   "locale": "tr",
-  "revision": 1,
-  "title": "İsteğe birden fazla dosya ekleme",
+  "revision": 3,
+  "title": "Dosya isteğine birden fazla dosya ekleyin",
   "summary": "Seçici, klasör, sürükleme, yapıştırma, galeri veya kamerayla eklemeden önce dosyaları kontrol edin. Ardından otomatik üç dosyalık yükleme kuyruğunu izleyin.",
   "category": "sharing",
   "articleSlug": "request-uploader-stage-files",
@@ -39,7 +39,7 @@ Kabul edilen dosyalar eklenir eklenmez yüklenmeye başlar. Ayrı Upload düğme
 
 Kabul edilen satırlar otomatik kuyruğa girip klasör yapısını korur. Ön kontrolde reddedilenler içerik göndermez. Bekleyen satırı kaldırmak başlamasını engeller. Etkin satırı iptal etmek ise sunucuda kopya olmadığını kanıtlamaz. Yeniden göndermeden veya gönderimi geri çekmeden alınan satırları ve alındıyı kontrol edin.
 
-**Cancel all**, etkin tarayıcı isteklerini iptal edip bekleyen satırları kaldırır. İptal edilen dosyayı, yalnızca sunucunun almadığını kontrol ettikten sonra yeniden ekleyin. Çok parçalı iptal ve kontenjan bırakma olabildiğince denenir, garanti edilmez. Belirsiz tamamlama ve iptal sonuçları için yükleme kılavuzuna bakın.
+**Cancel all**, etkin tarayıcı isteklerini iptal edip bekleyen satırları kaldırır. İptal edilen dosyayı, yalnızca sunucunun almadığını kontrol ettikten sonra yeniden ekleyin. Çok parçalı iptal ve kontenjanı serbest bırakma olabildiğince denenir, garanti edilmez. Belirsiz tamamlama ve iptal sonuçları için yükleme kılavuzuna bakın.
 **Yükleyici klasörleri açıksa dosya.dev sırasıyla adı, taşıyıcı `?r=` belirtecinden çözülen davetli alıcının e-postasını, yazılan e-postayı, bırakılan kök klasörü ve ziyaretçi kodunu kullanarak klasörü seçer.**
 
 ## İlgili kılavuzlar

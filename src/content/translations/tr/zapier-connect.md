@@ -2,7 +2,7 @@
 {
   "articleId": "hc-zapier-connect",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Zapier bağlantısı ve ilk dosya otomasyonu",
   "summary": "Uyumlu API anahtarı oluşturup dosya.dev entegrasyonunu Zapier içinde ekleyin. Yüklenen örnek için paylaşım bağlantısı oluşturan New File otomasyonunu kurun.",
   "category": "integrations",
@@ -54,7 +54,7 @@
   <a href="/screenshots/zapier-key-permission-2026-10-10.webp">
     <img src="/screenshots/zapier-key-permission-2026-10-10.webp" alt="Örnek Zapier otomasyonu için Hangi işlemleri yapabilir? altında Tam erişim seçili Yeni API anahtarı formu." width="512" height="626" loading="lazy" decoding="async" />
   </a>
-  <figcaption>Zapier olay aboneliği için <strong>Tam erişim</strong> seçin. Ekran görüntüsü oluşturma öncesi formu gösterir. API sırrı içermez. <a href="/screenshots/zapier-key-permission-2026-10-10.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption>
+  <figcaption>Zapier olay aboneliği için <strong>Tam erişim</strong> seçin. Ekran görüntüsü oluşturma öncesi formu gösterir. Gizli API anahtarı içermez. <a href="/screenshots/zapier-key-permission-2026-10-10.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption>
 </figure>
 
 <figure class="help-screenshot">
@@ -104,7 +104,7 @@ New File, mevcut dosyanın yerine yeni sürüm yüklenmesini dışlar. Zap yayı
 
 Tetikleyici bir klasör alanına değil, çalışma alanına özeldir. Tek klasör gerekiyorsa Zapier akışınızın desteklediği yerde **Folder ID** ile koşul ekleyin. Ek adımların plan koşullarını kontrol edin.
 
-Olay abonelikleri için Tam erişim gerekir. Uygunsa özel alan ve yalnızca REST anahtarıyla erişimi daraltın. Vault ayrı bir akıştır. Bu örnek normal dosyalar ve paylaşım kullanır. Ekran görüntüleri canlı Zapier düzenleyicisini değil, dosya.dev kurulum kontrollerini gösterir. Bu kılavuzda yayımlanmış sağlayıcı çalışması denenmedi.
+Olay abonelikleri için Tam erişim gerekir. Uygunsa erişimi belirli bir çalışma alanıyla sınırlayın ve yalnızca REST kullanımına izin veren bir anahtar kullanın. Vault ayrı bir akıştır. Bu örnek normal dosyalar ve paylaşım kullanır. Ekran görüntüleri canlı Zapier düzenleyicisini değil, dosya.dev kurulum kontrollerini gösterir. Bu kılavuzda yayımlanmış otomasyonun Zapier üzerinde çalışması denenmedi.
 
 ## Sorun giderme
 
@@ -139,4 +139,4 @@ Zap’i kapatın. Entegrasyonun erişim bilgisini kaldırmak istediğinizde öze
 - [API anahtarı yönetimi](/developers/api-key)
 - [Dosya ve klasör yükleme](/uploading/files-and-folders)
 - [Paylaşım bağlantısı oluşturma](/sharing/create-link)
-- [Paylaşım bağlantısını geçersiz kılma](/sharing/revoke-link)
+- [Paylaşım bağlantısını geçersiz kılın](/sharing/revoke-link)

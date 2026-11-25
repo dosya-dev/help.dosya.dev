@@ -1,0 +1,385 @@
+{
+  "batch": {
+    "target": "ja",
+    "mode": "help",
+    "screen": "Complete help article flow: Acknowledge a webhook delivery promptly. Verify a Dosya webhook signature over the raw body, store the event durably, and return a 2xx response before the ten-second delivery timeout.",
+    "strings": [
+      {
+        "key": "title",
+        "source": "Acknowledge a webhook delivery promptly",
+        "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Acknowledge a webhook delivery promptly. Preserve every limit, condition, permission and consequence.",
+        "max": 80
+      },
+      {
+        "key": "summary",
+        "source": "Verify a Dosya webhook signature over the raw body, store the event durably, and return a 2xx response before the ten-second delivery timeout.",
+        "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Acknowledge a webhook delivery promptly. Preserve every limit, condition, permission and consequence.",
+        "max": 185
+      },
+      {
+        "key": "verification",
+        "source": "Source-reviewed locally on 2026-10-14 against {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}. Production behavior for “Acknowledge a webhook delivery promptly” was not exercised; this revision is awaiting publication.",
+        "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+        "max": 649
+      },
+      {
+        "key": "keyword0",
+        "source": "webhook acknowledge promptly",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Acknowledge a webhook delivery promptly.",
+        "max": 80
+      },
+      {
+        "key": "keyword1",
+        "source": "Webhook consumer reliability",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Acknowledge a webhook delivery promptly.",
+        "max": 80
+      },
+      {
+        "key": "keyword2",
+        "source": "Dosya help",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Acknowledge a webhook delivery promptly.",
+        "max": 80
+      },
+      {
+        "key": "keyword3",
+        "source": "cloud storage API",
+        "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Acknowledge a webhook delivery promptly.",
+        "max": 80
+      },
+      {
+        "key": "alt7",
+        "source": "Four panels show checking the 300-second timestamp and raw-body signature, committing durable work, returning 2xx within ten seconds, and confirming Success.",
+        "context": "HELP MODE: Screenshot alternative text for Acknowledge a webhook delivery promptly. Describe the shown English screen in Japanese; do not claim its controls are localized.",
+        "max": 205
+      },
+      {
+        "key": "alt8",
+        "source": "Reference for “Acknowledge a webhook delivery promptly”: Dosya REST API overview page with Get API Key and View SDKs links.",
+        "context": "HELP MODE: Screenshot alternative text for Acknowledge a webhook delivery promptly. Describe the shown English screen in Japanese; do not claim its controls are localized.",
+        "max": 160
+      },
+      {
+        "key": "body0",
+        "source": "Dosya considers any HTTP 2xx response successful. The receiver has ten seconds to verify and acknowledge the request, so durable intake belongs on the request path and slow business work belongs behind it.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 267
+      },
+      {
+        "key": "body2",
+        "source": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}Four panels show checking the 300-second timestamp and raw-body signature, committing durable work, returning 2xx within ten seconds, and confirming Success. {keep00024}Open full-size screenshot{keep00025}.{keep00026}{keep00027}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1748
+      },
+      {
+        "key": "body4",
+        "source": "## Steps",
+        "context": "HELP MODE: Section heading in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body6",
+        "source": "1. Read the untouched request bytes and the {keep00008} header before parsing JSON. Split its {keep00009} values and compute HMAC-SHA256 with the endpoint signing secret over {keep00010}.\n2. Parse {keep00011} as a safe integer and reject it when it is more than 300 seconds away from the receiver clock. Then compare the computed digest with {keep00012} using a constant-time operation. A stale, malformed, or mismatched signature must not enqueue the payload.\n3. Capture {keep00013}, {keep00014}, and {keep00015}, then commit the verified raw event and its event-ID idempotency record to durable storage.\n4. Return an empty or sanitized 2xx response as soon as that transaction commits. Finish downstream API calls, media work, notifications, and other slow effects in a worker after acknowledgement.\n5. Keep the complete request under ten seconds. A timeout, network error, 3xx that remains after Dosya’s single allowed redirect, or any non-2xx status is recorded as a failed attempt.\n6. In {keep00039}, open {keep00040} and verify {keep00041}, the response status, and one attempt. Dosya stores up to 500 response characters, so never echo a secret or private payload in the acknowledgement body.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 1637
+      },
+      {
+        "key": "body8",
+        "source": "A failed first attempt is due again after 30 seconds, followed by 2 minutes, 10 minutes, 1 hour, and 6 hours. The retry sweep runs every ten minutes, so an attempt may occur after its earliest due time.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 263
+      },
+      {
+        "key": "body10",
+        "source": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Reference for “Acknowledge a webhook delivery promptly”: Dosya REST API overview page with Get API Key and View SDKs links. {keep00033}Open full-size screenshot{keep00034}.{keep00035}{keep00036}",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 782
+      },
+      {
+        "key": "body12",
+        "source": "## Expected result",
+        "context": "HELP MODE: Section heading in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body14",
+        "source": "A valid delivery is durably accepted once and receives a 2xx before the ten-second deadline. {keep00042} shows {keep00043}, while slow processing continues independently without provoking retries.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 268
+      },
+      {
+        "key": "body16",
+        "source": "**Valid requests time out.** Move work after the durable queue commit and inspect proxy or platform timeouts; increasing receiver work does not change Dosya’s ten-second limit.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 229
+      },
+      {
+        "key": "body18",
+        "source": "**The signature differs.** Hash the exact bytes received, including whitespace, rather than re-serialized JSON, and verify with the current endpoint secret.",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 203
+      },
+      {
+        "key": "body20",
+        "source": "## Related guides",
+        "context": "HELP MODE: Section heading in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 80
+      },
+      {
+        "key": "body22",
+        "source": "- [Verify webhook signatures]({keep00037})\n- [Inspect deliveries]({keep00038})\n",
+        "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Acknowledge a webhook delivery promptly. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use です/ます. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+        "max": 153
+      }
+    ]
+  },
+  "assembly": {
+    "meta": {
+      "articleId": "hc-webhook-acknowledge-promptly",
+      "locale": "en",
+      "revision": 5,
+      "title": "Acknowledge a webhook delivery promptly",
+      "summary": "Verify a Dosya webhook signature over the raw body, store the event durably, and return a 2xx response before the ten-second delivery timeout.",
+      "category": "developers",
+      "articleSlug": "webhook-acknowledge-promptly",
+      "status": "published",
+      "lastReviewed": "2026-10-14",
+      "verification": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webhooks/sign.ts, apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/deliver.unit.test.ts, apps/api/src/lib/webhooks/retry.ts, apps/cron/src/index.ts, apps/help/src/content/articles/webhook-signature.md, apps/help/src/content/articles/webhook-create.md, apps/web/src/pages/integrations/webhooks.tsx. Production behavior for “Acknowledge a webhook delivery promptly” was not exercised; this revision is awaiting publication.",
+      "related": [
+        "hc-webhook-signature",
+        "hc-webhook-deliveries"
+      ],
+      "keywords": [
+        "webhook acknowledge promptly",
+        "Webhook consumer reliability",
+        "Dosya help",
+        "cloud storage API"
+      ]
+    },
+    "body": "Dosya considers any HTTP 2xx response successful. The receiver has ten seconds to verify and acknowledge the request, so durable intake belongs on the request path and slow business work belongs behind it.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" alt=\"Four panels show checking the 300-second timestamp and raw-body signature, committing durable work, returning 2xx within ten seconds, and confirming Success.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four panels show checking the 300-second timestamp and raw-body signature, committing durable work, returning 2xx within ten seconds, and confirming Success. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Steps\n\n1. Read the untouched request bytes and the `X-Dosya-Signature` header before parsing JSON. Split its `t=<unix-seconds>,v1=<hex>` values and compute HMAC-SHA256 with the endpoint signing secret over `${t}.${rawBody}`.\n2. Parse `t` as a safe integer and reject it when it is more than 300 seconds away from the receiver clock. Then compare the computed digest with `v1` using a constant-time operation. A stale, malformed, or mismatched signature must not enqueue the payload.\n3. Capture `X-Dosya-Event-Id`, `X-Dosya-Delivery-Id`, and `X-Dosya-Event-Type`, then commit the verified raw event and its event-ID idempotency record to durable storage.\n4. Return an empty or sanitized 2xx response as soon as that transaction commits. Finish downstream API calls, media work, notifications, and other slow effects in a worker after acknowledgement.\n5. Keep the complete request under ten seconds. A timeout, network error, 3xx that remains after Dosya’s single allowed redirect, or any non-2xx status is recorded as a failed attempt.\n6. In **Integrations → Webhooks**, open **Deliveries** and verify **Success**, the response status, and one attempt. Dosya stores up to 500 response characters, so never echo a secret or private payload in the acknowledgement body.\n\nA failed first attempt is due again after 30 seconds, followed by 2 minutes, 10 minutes, 1 hour, and 6 hours. The retry sweep runs every ten minutes, so an attempt may occur after its earliest due time.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Reference for “Acknowledge a webhook delivery promptly”: Dosya REST API overview page with Get API Key and View SDKs links.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Reference for “Acknowledge a webhook delivery promptly”: Dosya REST API overview page with Get API Key and View SDKs links. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\n## Expected result\n\nA valid delivery is durably accepted once and receives a 2xx before the ten-second deadline. **Recent deliveries** shows **Success**, while slow processing continues independently without provoking retries.\n\n**Valid requests time out.** Move work after the durable queue commit and inspect proxy or platform timeouts; increasing receiver work does not change Dosya’s ten-second limit.\n\n**The signature differs.** Hash the exact bytes received, including whitespace, rather than re-serialized JSON, and verify with the current endpoint secret.\n\n## Related guides\n\n- [Verify webhook signatures](/developers/webhook-signatures)\n- [Inspect deliveries](/developers/webhook-deliveries)\n",
+    "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}",
+    "protectedValues": {
+      "keep00000": {
+        "value": "apps/api/src/lib/webhooks/sign.ts",
+        "sourceValue": "apps/api/src/lib/webhooks/sign.ts",
+        "kind": "source file path"
+      },
+      "keep00001": {
+        "value": "apps/api/src/lib/webhooks/deliver.ts",
+        "sourceValue": "apps/api/src/lib/webhooks/deliver.ts",
+        "kind": "source file path"
+      },
+      "keep00002": {
+        "value": "apps/api/src/lib/webhooks/deliver.unit.test.ts",
+        "sourceValue": "apps/api/src/lib/webhooks/deliver.unit.test.ts",
+        "kind": "source file path"
+      },
+      "keep00003": {
+        "value": "apps/api/src/lib/webhooks/retry.ts",
+        "sourceValue": "apps/api/src/lib/webhooks/retry.ts",
+        "kind": "source file path"
+      },
+      "keep00004": {
+        "value": "apps/cron/src/index.ts",
+        "sourceValue": "apps/cron/src/index.ts",
+        "kind": "source file path"
+      },
+      "keep00005": {
+        "value": "apps/help/src/content/articles/webhook-signature.md",
+        "sourceValue": "apps/help/src/content/articles/webhook-signature.md",
+        "kind": "source file path"
+      },
+      "keep00006": {
+        "value": "apps/help/src/content/articles/webhook-create.md",
+        "sourceValue": "apps/help/src/content/articles/webhook-create.md",
+        "kind": "source file path"
+      },
+      "keep00007": {
+        "value": "apps/web/src/pages/integrations/webhooks.tsx",
+        "sourceValue": "apps/web/src/pages/integrations/webhooks.tsx",
+        "kind": "source file path"
+      },
+      "keep00008": {
+        "value": "`X-Dosya-Signature`",
+        "sourceValue": "`X-Dosya-Signature`",
+        "kind": "inline code"
+      },
+      "keep00009": {
+        "value": "`t=<unix-seconds>,v1=<hex>`",
+        "sourceValue": "`t=<unix-seconds>,v1=<hex>`",
+        "kind": "inline code"
+      },
+      "keep00010": {
+        "value": "`${t}.${rawBody}`",
+        "sourceValue": "`${t}.${rawBody}`",
+        "kind": "inline code"
+      },
+      "keep00011": {
+        "value": "`t`",
+        "sourceValue": "`t`",
+        "kind": "inline code"
+      },
+      "keep00012": {
+        "value": "`v1`",
+        "sourceValue": "`v1`",
+        "kind": "inline code"
+      },
+      "keep00013": {
+        "value": "`X-Dosya-Event-Id`",
+        "sourceValue": "`X-Dosya-Event-Id`",
+        "kind": "inline code"
+      },
+      "keep00014": {
+        "value": "`X-Dosya-Delivery-Id`",
+        "sourceValue": "`X-Dosya-Delivery-Id`",
+        "kind": "inline code"
+      },
+      "keep00015": {
+        "value": "`X-Dosya-Event-Type`",
+        "sourceValue": "`X-Dosya-Event-Type`",
+        "kind": "inline code"
+      },
+      "keep00016": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00017": {
+        "value": "<a class=\"workflow-map-link\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-link\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00018": {
+        "value": "<picture class=\"workflow-map\">",
+        "sourceValue": "<picture class=\"workflow-map\">",
+        "kind": "HTML tag"
+      },
+      "keep00019": {
+        "value": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "sourceValue": "<source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" />",
+        "kind": "HTML tag"
+      },
+      "keep00020": {
+        "value": "<img src=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" alt=\"{text_alt7}\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" alt=\"Four panels show checking the 300-second timestamp and raw-body signature, committing durable work, returning 2xx within ten seconds, and confirming Success.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00021": {
+        "value": "</picture>",
+        "sourceValue": "</picture>",
+        "kind": "HTML tag"
+      },
+      "keep00022": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00023": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00024": {
+        "value": "<a class=\"workflow-map-full\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">",
+        "sourceValue": "<a class=\"workflow-map-full\" href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-acknowledge-promptly-help-workflow-2026-10-14-dark.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00025": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00026": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00027": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00028": {
+        "value": "<figure class=\"help-screenshot\">",
+        "sourceValue": "<figure class=\"help-screenshot\">",
+        "kind": "HTML tag"
+      },
+      "keep00029": {
+        "value": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00030": {
+        "value": "<img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"{text_alt8}\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "sourceValue": "<img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Reference for “Acknowledge a webhook delivery promptly”: Dosya REST API overview page with Get API Key and View SDKs links.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" />",
+        "kind": "HTML tag"
+      },
+      "keep00031": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00032": {
+        "value": "<figcaption>",
+        "sourceValue": "<figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00033": {
+        "value": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "sourceValue": "<a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">",
+        "kind": "HTML tag"
+      },
+      "keep00034": {
+        "value": "</a>",
+        "sourceValue": "</a>",
+        "kind": "HTML tag"
+      },
+      "keep00035": {
+        "value": "</figcaption>",
+        "sourceValue": "</figcaption>",
+        "kind": "HTML tag"
+      },
+      "keep00036": {
+        "value": "</figure>",
+        "sourceValue": "</figure>",
+        "kind": "HTML tag"
+      },
+      "keep00037": {
+        "value": "/developers/webhook-signatures",
+        "sourceValue": "/developers/webhook-signatures",
+        "kind": "link destination"
+      },
+      "keep00038": {
+        "value": "/developers/webhook-deliveries",
+        "sourceValue": "/developers/webhook-deliveries",
+        "kind": "link destination"
+      },
+      "keep00039": {
+        "value": "**連携 → Webhook**",
+        "sourceValue": "**Integrations → Webhooks**",
+        "kind": "catalog UI label"
+      },
+      "keep00040": {
+        "value": "**配信**",
+        "sourceValue": "**Deliveries**",
+        "kind": "catalog UI label"
+      },
+      "keep00041": {
+        "value": "**成功**",
+        "sourceValue": "**Success**",
+        "kind": "catalog UI label"
+      },
+      "keep00042": {
+        "value": "**最近の配信**",
+        "sourceValue": "**Recent deliveries**",
+        "kind": "catalog UI label"
+      },
+      "keep00043": {
+        "value": "**成功**",
+        "sourceValue": "**Success**",
+        "kind": "catalog UI label"
+      }
+    },
+    "sourceHash": "01184590b80c5b7b8174fa2243e09f34225ce42089dab600d3a5378beeff2d16",
+    "translationDate": "2026-11-09"
+  }
+}

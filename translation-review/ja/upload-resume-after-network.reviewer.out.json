@@ -1,0 +1,81 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "ネットワークの中断後にアップロードを再開する",
+    "summary": "ネットワークの中断で止まったクラウドへのアップロードを、同じタブでの再試行またはブラウザ再読み込み後の元ファイルの再選択で復旧します。",
+    "verification": "2026-10-14にapps/web/src/lib/upload-runner.ts、apps/web/src/lib/upload-persistence.ts、apps/web/src/stores/uploads.ts、apps/web/src/components/uploads/upload-dock.tsx、apps/web/src/lib/upload-runner.test.ts、apps/web/src/lib/upload-persistence.test.ts、apps/api/src/lib/upload/body-pipeline.ts、apps/api/src/pages/api/upload/[sessionId]/status.tsのローカルのコードを確認しました。Network errorの処理、再読み込み後の最終的なError状態の保持、QueuedとUploadingからInterruptedへの状態復元、保持されたFileオブジェクトがない場合のRetry all failedによる待機、Resume時の正確な名前と容量の検証、50 MiBのマルチパートしきい値、10 MiBのパートの再利用、単一リクエストの再開始動作、ファイルへのショートカットが付かない完了済みセッションの行、キャンセルされた項目の処理を確認しました。既存の失敗行のスクリーンショットを確認し、画像は変更していません。",
+    "keyword0": "ネットワーク切断後のアップロード再開",
+    "keyword1": "失敗したクラウドアップロードを再試行",
+    "keyword2": "ネットワークで中断したファイルのアップロード",
+    "keyword3": "dosyaのアップロードキュー",
+    "alt7": "Network errorの後、recovery-example.txtがErrorとなり、失敗した行でRetryを利用できるdosyaのUpload filesページ。",
+    "body0": "転送が失敗すると、**エラー**の行の下に**ネットワークエラーが発生しました。**が表示される場合があります。同じタブに元のファイルが残っている場合、**再試行**でその行を再びキューに追加できます。再読み込みすると失敗した**エラー**の行は残りますが、ファイルのデータは失われます。**アップロードできなかった項目をすべて再試行**を選んで行を**中断**に変更し、**再開**で元のファイルを再選択してください。再読み込み時に**待機中**または**アップロード中**だった行は、すぐに**中断**になります。",
+    "body2": "## 始める前に",
+    "body4": "- 元のファイルの名前と容量を変更しないでください。別のファイルを選択すると、Resumeは**ファイルが一致しません。名前またはサイズが異なります。**を表示して受け付けません。\n- 続行する前に行のワークスペースと保存場所を確認してください。Retryを使っても、現在開いているフォルダーにアップロード先は変わりません。\n- 操作を選ぶ前に安定した接続を確保してください。再試行を繰り返しても利用できないネットワークは修復されません。",
+    "body6": "## 手順：ネットワークの中断後にアップロードを再開する",
+    "body8": "1. **アップロード**を開くか、右下のアップロード一覧を展開してください。\n2. ファイル名、容量、ワークスペース、保存場所を確認して、失敗した行を特定してください。操作する前にエラーを記録します。\n3. 接続を回復し、通常のページリクエストで**ネットワークエラーが発生しました。**の状態が解消したことを確認してください。\n4. タブを開いたままで、**エラー**の行の**再試行**が有効な場合は選択してください。dosyaは古いエラーを消去し、同じ項目を**待機中**に戻します。\n5. 再読み込み後、失敗した行は**エラー**のままでRetryは無効です。失敗したすべての行を確認し、**アップロードできなかった項目をすべて再試行**を選択してください。元ファイルが保持されていない行は**中断**に移り、以前のエラーが参照用に残ります。\n6. 対象の**中断**行で**再開**を選び、変更していない元のファイルを選択して、ファイル選択画面で確定してください。再読み込み時にQueuedまたはUploadingだった行は、状態復元ですでにInterruptedになっているため、この手順から始められます。\n7. 行が**待機中**または**アップロード中**に戻ることを確認してください。**完了**になるまで待ち、**ファイルを表示**または**保存場所を開く**で保存結果を確認します。",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/upload-error-retry-2026-10-11.webp\"><img src=\"/screenshots/upload-error-retry-2026-10-11.webp\" alt=\"Network errorの後、recovery-example.txtがErrorとなり、失敗した行でRetryを利用できるdosyaのUpload filesページ。\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption><strong>Network error</strong>が対象のファイルの下に表示されます。接続を回復してから、その行の<strong>Retry</strong>を選択してください。<a href=\"/screenshots/upload-error-retry-2026-10-11.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "body12": "まず対象の1件を再試行してください。**アップロードできなかった項目をすべて再試行**は、このタブでまだファイルを利用できる行だけを再びキューに追加します。再読み込みされた行は、再選択できるよう**中断**で待機します。",
+    "body14": "## 操作結果",
+    "body16": "元のキューの行が**完了**になり、元の保存場所に1件のファイルが表示されます。50 MiBを超えるファイルは10 MiBのパートによるマルチパート転送を使い、サーバーがアップロード済みと報告するパートを再利用できます。50 MiB以下のファイルは、再選択後に単一リクエストを最初からやり直します。",
+    "body18": "再開したセッションがすでに完了しているとサーバーが報告した場合、再アップロードせずに行が**完了**に変わります。復旧した行には**ファイルを表示**または**保存場所を開く**の直接開くショートカットがない場合があります。**ファイル**を開き、記録された保存場所を手動で確認してください。",
+    "body20": "## 制限と詳細",
+    "body22": "- Retryは同じキュー項目を続行します。メインのアップロード領域にファイルをドロップすると別の項目が作成され、重複や名前の競合が生じる場合があります。\n- 50 MiBを超えるファイルは10 MiBのマルチパートを使用し、サーバーが保持していると報告するパートから再開できます。Resumeはブラウザに保存された割合ではなく、サーバーの状態を確認します。\n- 50 MiB以下のファイルは1回のリクエストを使用します。再利用できるパートの境界がないため、再開時にそのリクエストを最初からやり直します。\n- Resumeが選択時に検証するのは名前と容量だけです。別のファイルでも両方が一致する場合があるため、元ファイルを変更しないでください。\n- ページの再読み込みでは、そのブラウザの最新のキュー記録が最大50件保持されます。保持されるのはメタデータで、ローカルファイルの内容ではありません。\n- 行が**待機中**または**アップロード中**の場合、dosyaは終了や再読み込みの前に警告します。それでもブラウザやデバイスの終了により中断される場合があります。\n- 意図的に**キャンセル済み**にした行は再開できません。ファイル画面を確認し、完了済みコピーがなければ新しいアップロードを開始してください。",
+    "body24": "## トラブルシューティング",
+    "body26": "**再読み込み後にRetryが無効な場合** 失敗した行は正しく**エラー**のままですが、ブラウザは元ファイルのデータを保持していません。**アップロードできなかった項目をすべて再試行**を選んで行を**中断**に移し、**再開**を選んで同じ名前と容量の元ファイルを再選択してください。",
+    "body28": "**再読み込み後にすでにInterruptedになっている場合** ページの再読み込み時にQueuedまたはUploadingだった行です。**再開**を直接選択してください。**アップロードできなかった項目をすべて再試行**は保持されたError行を待機状態に移す場合にのみ必要です。",
+    "body30": "**Resumeでファイルが一致しないと表示される場合** 元の名前とバイト単位の容量が同じファイルを選択してください。元ファイルを編集または置き換えた場合は、中断された行を参照用に残し、意図的に新しいアップロードを開始してください。",
+    "body32": "**すぐに再び失敗する場合** 新しいメッセージをコピーしてください。ストレージ、拡張子、権限、保存場所のロック、ワークスペースの制限によって失敗した場合は、ネットワークの再試行前に表示された原因を解消する必要があります。",
+    "body34": "**同じファイルの行が2つ表示される場合** 両方を再試行し続けないでください。どちらかのコピーがファイル画面に届いたか確認し、不要な実行中の試行をキャンセルして、保存場所が正しい行を残してください。",
+    "body36": "## 関連ガイド",
+    "body38": "- [アップロード失敗のトラブルシューティング](/troubleshooting/failed-upload)\n- [ブラウザの更新後にアップロードを復旧する](/uploading/upload-recover-after-refresh)\n- [アップロードをキャンセルする](/uploading/cancel-upload)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "元のファイル refers to the local upload source; import and download source terms do not apply. 元のファイル expresses the original source naturally."
+    },
+    "verification": {
+      "term": "元のファイル refers to the local upload source; import and download source terms do not apply. Queued is retained as the English state label; 待機 describes the state elsewhere."
+    },
+    "alt7": {
+      "term": "Upload is part of the untranslated English screenshot label."
+    },
+    "body0": {
+      "term": "元のファイル refers to the local upload source; import and download source terms do not apply."
+    },
+    "body4": {
+      "term": "Resume is retained as an English UI action. 開く applies to a page or tab; 開封 applies to messages. 回復 describes restoring a network connection; 復元 is used for data or versions. 元のファイル expresses the original source naturally. 保存場所 refers to an upload destination; インポート先 is specific to remote import."
+    },
+    "body8": {
+      "term": "開く applies to a page or tab; 開封 applies to messages. 元のファイル refers to the local upload source; import and download source terms do not apply. 元のファイル expresses the original source naturally. Queued is retained as the English state label; 待機 describes the state elsewhere. 照らし合わせる or 特定 describes matching a row; 一致箇所 is a text-search result. 保存場所 refers to an upload destination; インポート先 is specific to remote import."
+    },
+    "body10": {
+      "term": "開く applies to a page or tab; 開封 applies to messages. 回復 describes restoring a network connection; 復元 is used for data or versions. 原寸 refers to screenshot display size, not storage capacity."
+    },
+    "body16": {
+      "term": "元のファイル expresses the original source naturally. キュー refers to uploads; 再生キュー is specific to media playback. 保存場所 refers to an upload destination; インポート先 is specific to remote import."
+    },
+    "body18": {
+      "term": "開く applies to a page or tab; 開封 applies to messages. 保存場所 refers to an upload destination; インポート先 is specific to remote import."
+    },
+    "body22": {
+      "term": "元のファイル refers to the local upload source; import and download source terms do not apply. キュー refers to uploads; 再生キュー is specific to media playback."
+    },
+    "body26": {
+      "term": "元のファイル refers to the local upload source; import and download source terms do not apply. 元のファイル expresses the original source naturally."
+    },
+    "body28": {
+      "term": "Queued is retained as the English state label; 待機 describes the state elsewhere."
+    },
+    "body30": {
+      "term": "Resume is retained as an English UI action. 元のファイル refers to the local upload source; import and download source terms do not apply. 元のファイル expresses the original source naturally. 照らし合わせる or 特定 describes matching a row; 一致箇所 is a text-search result."
+    },
+    "body32": {
+      "term": "保存場所 refers to an upload destination; インポート先 is specific to remote import."
+    },
+    "body34": {
+      "term": "保存場所 refers to an upload destination; インポート先 is specific to remote import."
+    }
+  }
+}

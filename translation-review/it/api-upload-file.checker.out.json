@@ -1,0 +1,88 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Carica un file con l'API REST",
+    "summary": "Inizializza un caricamento REST, invia i byte in una richiesta o con multipart riprendibile, verifica il file archiviato e gestisci limiti, conflitti e risposte perse.",
+    "verification": "Sorgente verificata il 2026-10-14. Evidenze: ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧; ⟦KEEPTOKENM⟧; ⟦KEEPTOKENN⟧; ⟦KEEPTOKENO⟧; ⟦KEEPTOKENP⟧; ⟦KEEPTOKENQ⟧; ⟦KEEPTOKENR⟧; ⟦KEEPTOKENS⟧; ⟦KEEPTOKENT⟧; ⟦KEEPTOKENU⟧; ⟦KEEPTOKENV⟧; ⟦KEEPTOKENW⟧; ⟦KEEPTOKENX⟧; ⟦KEEPTOKENY⟧; ⟦KEEPTOKENZ⟧; ⟦KEEPTOKENAA⟧; ⟦KEEPTOKENAB⟧; ⟦KEEPTOKENAC⟧; ⟦KEEPTOKENAD⟧; ⟦KEEPTOKENAE⟧. Contratti e test del repository verificati localmente; nessuna richiesta o credenziale di produzione utilizzata.",
+    "keyword0": "API REST",
+    "keyword1": "caricamento file",
+    "keyword2": "archiviazione cloud",
+    "keyword3": "caricamento multipart",
+    "keyword4": "autenticazione API",
+    "alt8": "Flusso per “Carica un file con l'API REST”: crea il caricamento, trasferisci i byte e completalo; verifica che il file restituito appaia nella cartella di destinazione.",
+    "body0": "Carica un file con l'API REST aprendo una sessione, inviando i byte e leggendo la risposta finale del file. Una risposta di inizializzazione riserva un trasferimento, ma **non** significa che un file archiviato sia pronto. Il caricamento dei file piccoli termina con una PUT; i caricamenti multipart richiedono una chiamata di completamento separata.",
+    "body2": "## Credenziale e destinazione",
+    "body4": "Apri [Profilo → Chiavi API](⟦KEEPTOKENDX⟧), seleziona ⟦KEEPTOKENEA⟧, scegli ⟦KEEPTOKENEB⟧, poi apri ⟦KEEPTOKENEC⟧, scegli ⟦KEEPTOKENED⟧ e spunta ⟦KEEPTOKENEE⟧. Conserva in un luogo sicuro il token mostrato una sola volta dopo ⟦KEEPTOKENEF⟧. Puoi limitare una chiave a uno spazio di lavoro; tramite REST non puoi limitare una chiave ordinaria a una cartella.",
+    "body6": "Ti servono ⟦KEEPTOKENAJ⟧ della destinazione e, per una sottocartella, ⟦KEEPTOKENAK⟧. Una chiave solo caricamento può aprire e interrogare le sessioni di caricamento, ma non elencare i file o gli spazi di lavoro. Ottieni gli ID con una credenziale di lettura autorizzata e distinta o dalle richieste dell'app autenticata. Non ampliare temporaneamente una chiave di caricamento di produzione solo per scoprire la destinazione.",
+    "body8": "Per trovare gli ID con una chiave di lettura autorizzata, impostala in modo sicuro come ⟦KEEPTOKENAL⟧ e richiedi l'elenco degli spazi di lavoro:",
+    "body12": "Copia ⟦KEEPTOKENAM⟧ dello spazio di lavoro previsto da ⟦KEEPTOKENAN⟧. Poi richiedi ⟦KEEPTOKENAO⟧ con la stessa autorizzazione di lettura per esaminarne l'elenco alla radice; copia l'ID della cartella di destinazione dalle cartelle restituite. Per esaminare una cartella annidata fornisci anche ⟦KEEPTOKENAP⟧. Usa questi ID con la credenziale di caricamento; i nomi leggibili non sono ID API.",
+    "body14": "Il tuo ruolo nello spazio di lavoro deve consentire **upload_files** e l'accesso alla pagina di caricamento. La destinazione deve rientrare nei limiti del membro, essergli visibile e consentire nuovi contenuti. Un blocco di cartella o file, una regola sulle estensioni, la quota del proprietario, il limite di spazio del membro o l'impostazione di concorrenza dello spazio di lavoro possono fermare il trasferimento.",
+    "body16": "⟦KEEPTOKENDL⟧⟦KEEPTOKENDM⟧⟦KEEPTOKENDN⟧⟦KEEPTOKENDO⟧⟦KEEPTOKENDP⟧⟦KEEPTOKENDQ⟧⟦KEEPTOKENDR⟧⟦KEEPTOKENDS⟧Flusso per “Carica un file con l'API REST”: crea il caricamento, trasferisci i byte e completalo; verifica che il file restituito appaia nella cartella di destinazione. ⟦KEEPTOKENDT⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENDU⟧.⟦KEEPTOKENDV⟧⟦KEEPTOKENDW⟧",
+    "body18": "## Passaggi: carica un piccolo file di prova con curl",
+    "body20": "Imposta ⟦KEEPTOKENAQ⟧ in modo sicuro e sostituisci il segnaposto dello spazio di lavoro con un ID reale autorizzato. L'esempio richiede curl e Python 3. Crea un file di **12 byte** e lo carica alla radice dello spazio di lavoro:",
+    "body24": "Fermati se l'inizializzazione non riesce; non eseguire la PUT con un percorso non aggiornato rimasto da un tentativo precedente. Aggiungi ⟦KEEPTOKENAR⟧ al JSON di inizializzazione per una cartella nota. I nomi vengono ripuliti da separatori di percorso, sequenze di attraversamento delle directory e caratteri di controllo, poi verificati rispetto al limite di **255 caratteri**. Indica in ⟦KEEPTOKENAS⟧ il numero effettivo intero di byte, non MB o una stringa formattata.",
+    "body26": "L'inizializzazione restituisce **201** con ⟦KEEPTOKENAT⟧, ⟦KEEPTOKENAU⟧, ⟦KEEPTOKENAV⟧, ⟦KEEPTOKENAW⟧, ⟦KEEPTOKENAX⟧, ⟦KEEPTOKENAY⟧, ⟦KEEPTOKENAZ⟧, ⟦KEEPTOKENBA⟧ e ⟦KEEPTOKENBB⟧. Per un file fino a **52.428.800 byte (50 MiB)** inclusi, ⟦KEEPTOKENBC⟧ è nullo salvo richiesta di ⟦KEEPTOKENBD⟧. La regione proviene dallo spazio di lavoro; una regione fornita dal client non sposta il file.",
+    "body28": "La risposta **201** della PUT contiene ⟦KEEPTOKENBE⟧ e ⟦KEEPTOKENBF⟧, inclusi ⟦KEEPTOKENBG⟧, ⟦KEEPTOKENBH⟧, ⟦KEEPTOKENBI⟧, ⟦KEEPTOKENBJ⟧, ⟦KEEPTOKENBK⟧, ⟦KEEPTOKENBL⟧, ⟦KEEPTOKENBM⟧ e ⟦KEEPTOKENBN⟧. Confronta ⟦KEEPTOKENBO⟧ con il file locale e conserva l'ID. Una chiave solo caricamento può verificare il completamento dallo stato della sessione; usa l'elenco file dell'app autenticata o una chiave di lettura per esaminare indipendentemente il file risultante. Il solo caricamento non crea un link pubblico né invia email a un destinatario.",
+    "body30": "## Trasferimento multipart e ripresa",
+    "body32": "Oltre 50 MiB usa i valori ⟦KEEPTOKENBP⟧ restituiti. Le parti sono di **10.485.760 byte (10 MiB)**, tranne l'ultima, che può essere più corta. ⟦KEEPTOKENBQ⟧ è la dimensione dichiarata divisa per la dimensione della parte e arrotondata per eccesso. Per un file di dimensione positiva puoi richiedere anche ⟦KEEPTOKENBR⟧; il multipart forzato a zero byte viene rifiutato.",
+    "body34": "Per un file locale più grande crea un nuovo corpo di inizializzazione dalla sua dimensione effettiva anziché mantenere i valori di prova da 12 byte. Questo comando Python sostituisce ⟦KEEPTOKENBS⟧ usando lo spazio di lavoro già scelto; modifica ⟦KEEPTOKENBT⟧ e aggiungi un ⟦KEEPTOKENBU⟧ noto se necessario:",
+    "body38": "Esegui il precedente ⟦KEEPTOKENBV⟧ con quel corpo, salva la risposta in ⟦KEEPTOKENBW⟧ e usa lo stesso file locale invariato nel programma seguente, che permette di riprendere il caricamento. Conserva il JSON dell'inizializzazione riuscita affinché un'esecuzione interrotta possa riprendere la stessa sessione. Il programma Python 3 seguente invia in sequenza le parti mancanti e completa il caricamento. Salvalo come ⟦KEEPTOKENBX⟧, imposta in modo sicuro la variabile d'ambiente ⟦KEEPTOKENBY⟧ ed esegui ⟦KEEPTOKENBZ⟧. Richiede un'inizializzazione con ⟦KEEPTOKENCA⟧ non nullo:",
+    "body42": "Mantieni invariato il file locale; dimensioni uguali non garantiscono contenuti uguali. I numeri delle parti iniziano da uno e non devono superare ⟦KEEPTOKENCB⟧. Inviare di nuovo una parte già registrata restituisce l'ETag salvato con ⟦KEEPTOKENCC⟧; non sostituisce i byte della parte. HTTP **413** con ⟦KEEPTOKENCD⟧ indica un blocco troppo grande. Le parti vuote sono rifiutate come ⟦KEEPTOKENCE⟧.",
+    "body44": "Per completare il caricamento, invia una richiesta ⟦KEEPTOKENCF⟧ a ⟦KEEPTOKENCG⟧; il server traccia già le parti, quindi non serve un array di ETag del client. Se mancano delle parti, la risposta dice ⟦KEEPTOKENCH⟧ Interroga lo stato, invia i numeri mancanti e completa di nuovo. Non ripetere l'inizializzazione come operazione idempotente: apre un'altra sessione e nessuna intestazione ⟦KEEPTOKENCI⟧ protegge questo endpoint.",
+    "body46": "## Scadenze, conflitti e recupero sicuro",
+    "body48": "⟦KEEPTOKENCJ⟧ restituisce ⟦KEEPTOKENCK⟧, ⟦KEEPTOKENCL⟧, ⟦KEEPTOKENCM⟧, ⟦KEEPTOKENCN⟧, ⟦KEEPTOKENCO⟧, ⟦KEEPTOKENCP⟧ e ⟦KEEPTOKENCQ⟧. ⟦KEEPTOKENCR⟧ è nullo fino al completamento. Se non ricevi la risposta finale, controlla prima questo endpoint: una sessione ⟦KEEPTOKENCS⟧ e il suo ID permettono di recuperare il file senza caricare un'altra versione.",
+    "body50": "Una sessione in attesa mai avviata può essere dismessa dopo ⟦KEEPTOKENEG⟧ senza attività. Le sessioni multipart avviate diventano idonee alla rimozione dopo ⟦KEEPTOKENEH⟧ senza scritture ricevute; la pulizia non garantisce un'ora di scadenza esatta. Riavvia una sessione dismessa con una nuova inizializzazione e reinvia tutte le parti. Uno slot di concorrenza della credenziale abbandonato scade dopo ⟦KEEPTOKENEI⟧ senza rinnovo; le richieste delle parti rinnovano lo slot di un caricamento attivo.",
+    "body52": "| Errore | Soluzione |\n| --- | --- |\n| **403**, ⟦KEEPTOKENCT⟧ | Chiedi all'amministratore dello spazio di lavoro il permesso necessario o scegli una destinazione consentita. |\n| **403**, ⟦KEEPTOKENCU⟧ | Il ruolo deve consentire l’accesso alla pagina oltre al caricamento tramite REST. |\n| **404**, ⟦KEEPTOKENCV⟧ | Verifica che l'ID appartenga allo spazio di lavoro e sia visibile; non sostituirlo con un nome. |\n| **403**, ⟦KEEPTOKENCW⟧ | Risolvi il blocco della destinazione con un amministratore autorizzato prima di riprovare. |\n| **400**, ⟦KEEPTOKENCX⟧ | Usa un file più piccolo o chiedi all'amministratore di cambiare la regola dello spazio di lavoro. |\n| **413** per limite di dimensione della credenziale | Sostituisci la chiave solo se è autorizzato un limite maggiore; il server controlla anche i byte effettivamente ricevuti. |\n| **400** con ⟦KEEPTOKENCY⟧ | Completa o annulla altri trasferimenti; esamina ⟦KEEPTOKENCZ⟧ nella risposta. |\n| **409**, ⟦KEEPTOKENDA⟧ | Interroga lo stato e recupera l’ID del file archiviato. |\n| **429** o **503** riprovabile | Rispetta ⟦KEEPTOKENDB⟧; conserva lo stato multipart e riprova le parti mancanti anziché aprire sessioni sostitutive parallele. |",
+    "body54": "I controlli su spazio, dimensione ed estensione, limiti per membro e caricamenti simultanei precedono la verifica della destinazione e della versione. Il completamento ricontrolla i limiti applicabili sui byte ricevuti, quindi l'esito positivo dell'inizializzazione non garantisce la riuscita finale.",
+    "body56": "Un caricamento con lo stesso nome può diventare una nuova versione di un file esistente se il tuo accesso lo consente; non sempre crea soltanto nuovi file. Per una sostituzione intenzionale invia ⟦KEEPTOKENDC⟧ e l'ultimo ⟦KEEPTOKENDD⟧ osservato all'inizializzazione. Una versione non aggiornata produce **409** ⟦KEEPTOKENDE⟧; aggiorna e decidi se sostituire i dati più recenti. Usa un nome di prova univoco per evitare modifiche accidentali delle versioni. La regola max_versions dello spazio di lavoro può eliminare definitivamente oggetti delle versioni precedenti dopo una sostituzione riuscita; se assente, il valore predefinito è **10 versioni conservate**. Salva prima le revisioni precedenti necessarie, senza presumere che ogni caricamento conservi una cronologia illimitata.",
+    "body58": "Per abbandonare una sessione non completata invia ⟦KEEPTOKENDF⟧ con la stessa autorizzazione. La richiesta interrompe l'archiviazione parziale e dismette la sessione; sessioni assenti o fallite restituiscono ⟦KEEPTOKENDG⟧ con ⟦KEEPTOKENDH⟧. Le sessioni completate restituiscono **409** e non vengono eliminate da questo endpoint. L'annullamento scarta i progressi non salvati; non annulla un file o una versione completati.",
+    "body60": "Per la PUT singola puoi inviare ⟦KEEPTOKENDI⟧ con esattamente 64 caratteri esadecimali dello SHA-256 atteso. Un digest corrispondente imposta ⟦KEEPTOKENDJ⟧; una differenza restituisce **400** ⟦KEEPTOKENDK⟧ con hash atteso e ricevuto. Senza intestazione, false significa che non è stato fornito un digest client, non che la verifica sia fallita. Il completamento multipart non offre la stessa garanzia sulla verifica dell’hash offerta dalla richiesta singola; se l'integrità è essenziale verifica separatamente i byte scaricati.",
+    "body62": "Tieni i token fuori dalle tracce di debug e conserva in modo sicuro i metadati della sessione. Un token perso non può essere recuperato dalla riga mascherata nell'elenco. Revoca credenziali compromesse; non inviare intestazioni di autorizzazione del caricamento all'assistenza.",
+    "body64": "## Risultato previsto",
+    "body66": "Una sessione completata identifica un file archiviato nello spazio di lavoro e nella cartella scelti. Il numero di byte restituito riflette il corpo ricevuto; un file esistente con lo stesso nome può invece avere una nuova versione. Verifica ID, dimensione e versione prima di considerare riuscito il trasferimento.",
+    "body68": "## Guide correlate",
+    "body70": "- [Crea una credenziale API con ambito limitato](⟦KEEPTOKENDY⟧)\n- [Verifica i byte del file scaricandolo](⟦KEEPTOKENDZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente verificato."
+    },
+    "keyword2": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt8": {
+      "term": "Trasferisci descrive il trasferimento."
+    },
+    "body4": {
+      "term": "Anchor e pin indicano vincoli; select significa scegliere un controllo."
+    },
+    "body16": {
+      "term": "Trasferisci descrive il trasferimento."
+    },
+    "body24": {
+      "term": "La cartella nota è la destinazione nel contesto."
+    },
+    "body44": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body48": {
+      "term": "Endpoint è il termine tecnico per la route API."
+    },
+    "body52": {
+      "term": "Il nome si riferisce alla cartella; select significa scegliere."
+    },
+    "body56": {
+      "term": "Retain indica le versioni conservate."
+    },
+    "body58": {
+      "term": "Archiviazione è la memorizzazione parziale; endpoint è la route; progresso è quello del trasferimento."
+    },
+    "body26": {
+      "decimal": "I punti separano le migliaia nei numeri interi italiani."
+    },
+    "body32": {
+      "decimal": "I punti separano le migliaia nei numeri interi italiani."
+    }
+  }
+}

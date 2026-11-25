@@ -2,9 +2,9 @@
 {
   "articleId": "hc-request-uploader-confirm-invite",
   "locale": "tr",
-  "revision": 1,
-  "title": "Yüklemeden önce dosya isteği davetini doğrulama",
-  "summary": "İstemci yükleme davetiyle dosya göndermeden göndereni, çalışma alanını, alıcı adresini ve kuralları doğrulayın. Son teslim alındı belgesini kontrol edin.",
+  "revision": 3,
+  "title": "Yüklemeden önce dosya isteği davetini doğrulayın",
+  "summary": "İstemci yükleme davetiyle dosya göndermeden göndereni, çalışma alanını, alıcı adresini ve kuralları doğrulayın. Son alındıyı kontrol edin.",
   "category": "sharing",
   "articleSlug": "request-uploader-confirm-invite",
   "status": "published",
@@ -30,7 +30,7 @@
   "sourceHash": "4539f6d4288a41fb81d301e6651ba62b75847f9a9c2180b7070a6007d7d243db"
 }
 ---
-Dosya isteği davetiyle başkasının dosya.dev çalışma alanına katılmadan dosya gönderebilirsiniz. Dosya seçmeden göndereni ve isteğin bağlamını doğrulayın. Alıcıya özel URL, onu taşıyana erişim veren bilgidir. Gönderimleri davetli adresiyle etiketleyebilir ama e-postayı kimin açtığını kanıtlamaz.
+Dosya isteği davetiyle başkasının dosya.dev çalışma alanına katılmadan dosya gönderebilirsiniz. Dosya seçmeden göndereni ve isteğin bağlamını doğrulayın. Alıcıya özel URL, elinde bulundurana erişim sağlayan bir bilgidir. Gönderimleri davetli adresiyle etiketleyebilir ama e-postayı kimin açtığını kanıtlamaz.
 
 ## Adımlar: davet mesajını kontrol edin
 
@@ -64,7 +64,7 @@ Parolalı istek başlangıçta sınırlı bilgi gösterir: başlık, varsa istey
 
 İstek parolasını gönderenden anlaştığınız kanalla alın. Bu, dosya.dev hesap parolanız değildir. **Password** alanına girin. Varsa insan doğrulamasını tamamlayıp **Unlock** seçin.
 
-İstek belirteci ve istemci IP’si için 15 dakikada beş deneme tanınır. Başarılı kilit açma, tarayıcıya 30 dakikalık erişim verir. Aktarımda **Your access timed out** görünürse mevcut sırrı girip **Unlock and continue** seçin.
+İstek belirteci ve istemci IP’si için 15 dakikada beş deneme tanınır. Başarılı kilit açma, tarayıcıya 30 dakikalık erişim verir. Aktarımda **Your access timed out** görünürse mevcut parolayı girip **Unlock and continue** seçin.
 
 Kilit açılınca göndereni, alıcıyı ve dosya kurallarını tekrar kontrol edin. Bu ayrıntılar öncesinde gizliydi.
 
@@ -85,9 +85,9 @@ Tanımadığınız bir toplama isteğinde küçük, gizli olmayan örnekle bekle
 
 ## dosya.dev’in ne aldığını doğrulayın
 
-Aktarımda her satır bayt ve yüzde gösterir. Tamamlanınca dosya tarihli listeye taşınır. İsteyenin dosyayı veya dosyaları aldığını belirten damga oluşur. Toplam alınan bayt, yerel tarih/saat ve istek başvuru kodunu içerir.
+Aktarımda her satır bayt ve yüzde gösterir. Tamamlanınca dosya tarihli listeye taşınır. İstekte bulunanın dosyayı veya dosyaları aldığını belirten damga oluşur. Toplam alınan bayt, yerel tarih/saat ve istek başvuru kodunu içerir.
 
-Alındı, dosya.dev’in dosyayı istek için kaydettiğini belirtir. İsteyenin içeriği açtığı, onayladığı veya sakladığı anlamına gelmez.
+Alındı, dosya.dev’in dosyayı istek için kaydettiğini belirtir. İstekte bulunanın içeriği açtığı, onayladığı veya sakladığı anlamına gelmez.
 
 Aynı alıcı URL’siyle dönünce dosya.dev o davetli adrese bağlı önceki dosyaları başka cihazda gösterebilir. Anonim ana bağlantı ziyaretçisi tarayıcı çereziyle tanınır. Tarayıcı değiştirmek anonim geçmişi kaybettirebilir.
 
@@ -101,7 +101,7 @@ Kaldırma kalıcıdır. Dosyayı, sürümleri ve ilişkili paylaşım bağlantı
 
 Kontrol başkasının dosyasını geri çekemez. İstek süresi dolunca veya geçersiz kılınınca da çalışmaz. Kapalı istekte yanlış gönderim varsa hemen sahibine ulaşın.
 
-Çalışma alanı sahibinin daha sonra **Dosyalar** içinden silmesi farklıdır. Saklama süresince kurtarılabilir silmedir. Depolama alanını kullanmayı sürdürür, dosya isteği kontenjanını geri vermez.
+Çalışma alanı sahibinin daha sonra **Dosyalar** içinden silmesi farklıdır. Dosya, saklama süresi boyunca geri yüklenebilir. Depolama alanını kullanmayı sürdürür, dosya isteği kontenjanını geri vermez.
 
 ## Şu durumlarda durup bağımsız doğrulayın
 
@@ -113,7 +113,7 @@ Kontrol başkasının dosyasını geri çekemez. İstek süresi dolunca veya ge�
 - Sayfa isteğe özel parola yerine hesap erişim bilgileri istiyor.
 - **No request at this link**, **This request has expired** veya **This request was closed** görünüyor.
 
-Süresi dolan isteğe sahibi ileri tarih koyabilir. Geçersiz kılınan istek yeniden açılamaz. Sahibi başka belirteç oluşturmalıdır.
+Sahibi, süresi dolan istek için daha ileri bir geçerlilik tarihi belirleyebilir. Geçersiz kılınan istek yeniden açılamaz. Sahibi başka belirteç oluşturmalıdır.
 
 ## Sorun giderme
 

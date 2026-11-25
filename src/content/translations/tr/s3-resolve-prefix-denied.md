@@ -2,8 +2,8 @@
 {
   "articleId": "hc-s3-resolve-prefix-denied",
   "locale": "tr",
-  "revision": 1,
-  "title": "S3 öneki için reddedilen erişimi çözme",
+  "revision": 2,
+  "title": "S3 önekine erişim reddediliyorsa sorunu giderin",
   "summary": "Erişimi genişletmeden kova ve göreli öneki API anahtarının çalışma alanı/kök klasörü, rol izinleri ve okuma kapsamıyla eşleştirin.",
   "category": "integrations",
   "articleSlug": "s3-resolve-prefix-denied",

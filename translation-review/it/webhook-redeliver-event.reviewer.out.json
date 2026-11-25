@@ -1,0 +1,41 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Reinviare un evento webhook non riuscito",
+    "summary": "Metti in coda un nuovo invio per un evento webhook registrato, distingui il nuovo ID dell'invio dall'ID evento conservato e verifica il risultato sul ricevitore.",
+    "verification": "Codice sorgente verificato localmente il 2026-10-14 rispetto a apps/api/src/pages/api/webhooks/[id]/deliveries/[did]/redeliver.ts, apps/web/src/pages/integrations/webhooks.tsx, apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/retry.ts. Il comportamento in produzione per “Reinviare un evento webhook non riuscito” non è stato verificato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "webhook reinviare evento",
+    "keyword1": "gestione destinazione webhook",
+    "keyword2": "guida di dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro riquadri mostrano la scelta di un invio non riuscito, Redeliver in coda, la distinzione tra ID evento conservato e nuovo ID invio e la verifica della nuova riga.",
+    "alt8": "Riferimento per “Reinviare un evento webhook non riuscito”: panoramica API REST di dosya con link Get API Key e View SDKs.",
+    "body0": "Il reinvio manuale crea un nuovo record di tentativo per l'evento registrato. Copia esattamente il contenuto e l'ID evento, assegna un nuovo ID invio e avvia un altro normale ciclo di tentativi.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" alt=\"Quattro riquadri mostrano la scelta di un invio non riuscito, Redeliver in coda, la distinzione tra ID evento conservato e nuovo ID invio e la verifica della nuova riga.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro riquadri mostrano la scelta di un invio non riuscito, Redeliver in coda, la distinzione tra ID evento conservato e nuovo ID invio e la verifica della nuova riga. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-redeliver-event-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body4": "## Passaggi",
+    "body6": "1. Ripara il ricevitore e verifica l'idempotenza basata sull'ID evento prima di ripetere qualsiasi invio. Un reinvio manuale può ripetere un effetto a valle se il sistema ricevente elimina i duplicati solo in base all'ID invio.\n2. Apri **Integrazioni → Webhook**, scegli la destinazione webhook ed espandi **Invii**. Identifica la riga **Errore** richiesta tramite tipo di evento, ora di creazione, risposta o errore e numero di tentativi.\n3. Controlla se l'evento ha già cambiato lo stato a valle nonostante il mancato riconoscimento. In tal caso conserva quello stato e lascia che il record di idempotenza gestisca il reinvio.\n4. Scegli **Invia di nuovo** sulla riga scelta. Anche se l'interfaccia offre questa azione per ogni stato, non reinviare una riga **Completato** se non è sicuro effettuare intenzionalmente un secondo invio.\n5. Considera **Redelivery queued — A new delivery attempt has been scheduled** una conferma di pianificazione. Il percorso crea un nuovo invio `whd_…` con zero tentativi, mantenendo ID `evt_…` e corpo originali.\n6. Aggiorna la pagina 1 di **Invii recenti** ed esamina la nuova riga finché mostra **Completato** o un nuovo tentativo pianificato. Confronta il nuovo ID invio con quello sul ricevitore e verifica che l'ID evento non abbia prodotto effetti duplicati.",
+    "body8": "Ogni reinvio manuale può ricevere sei tentativi secondo l'intervallo progressivo standard. dosya limita l'azione a 20 richieste per utente in cinque minuti per evitare che la destinazione webhook diventi fonte di un flusso eccessivo in uscita.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per “Reinviare un evento webhook non riuscito”: panoramica API REST di dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per “Reinviare un evento webhook non riuscito”: panoramica API REST di dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body12": "## Risultato previsto",
+    "body14": "Un nuovo record di invio contiene l'evento originale e raggiunge il ricevitore riparato. L'ID invio cambia per il tracciamento, l'ID evento resta stabile per l'idempotenza e il risultato a valle esiste una sola volta.",
+    "body16": "**Impossibile inviare di nuovo** indica che non è stata restituita una conferma affidabile del reinvio. Ricarica l'elenco degli invii prima di riprovare, per evitare che una richiesta ritardata metta in coda un duplicato inutile.",
+    "body18": "**La nuova riga resta Pending.** Leggi **Prossimo tentativo**; una risposta diversa da 2xx o un'attesa scaduta dopo dieci secondi segue la normale pianificazione invece di diventare subito un successo.",
+    "body20": "## Guide correlate",
+    "body22": "- [Creare un webhook](/developers/webhook-create)\n- [Esaminare gli invii](/developers/webhook-deliveries)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente."
+    },
+    "body6": {
+      "term": "Endpoint indica la destinazione webhook; select significa scegliere, non il tasto centrale."
+    },
+    "body8": {
+      "term": "Endpoint indica la destinazione webhook; source significa fonte del flusso."
+    },
+    "body16": {
+      "term": "Conferma rende receipt nel contesto della pianificazione."
+    }
+  }
+}

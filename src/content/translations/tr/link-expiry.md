@@ -2,7 +2,7 @@
 {
   "articleId": "hc-link-expiry",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Bağlantı süresini ayarlayıp gerçek son tarihi kontrol edin",
   "summary": "Hazır veya özel süre seçin. Çalışma alanı ve plan sınırlarını inceleyip oluşturulan paylaşım bağlantısının ne zaman kapanacağını doğrulayın.",
   "category": "sharing",
@@ -50,7 +50,7 @@ Süre dolması o URL’den yeni erişimi durdurur. Çalışma alanındaki asıl 
 
 <figure class="help-screenshot">
   <a href="/screenshots/share-custom-expiry-2026-10-12.webp"><img src="/screenshots/share-custom-expiry-2026-10-12.webp" alt="Kurmaca Launch review PDF için dosya.dev Paylaş kutusu: Bağlantıyla, Bağlantı süresi altında Özel tarih seçili ve tarih-saat alanı görünür." width="1440" height="1000" loading="lazy" decoding="async" /></a>
-  <figcaption>Hazır süre uygun değilse Özel tarih seçin. Değer, tarayıcınızın yerel tarih ve saatini kullanır. Alıcı erişimi, kayıtlı kesin ana göre denetlenir. <a href="/screenshots/share-custom-expiry-2026-10-12.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption>
+  <figcaption>Hazır süre uygun değilse Özel tarih seçin. Değer, tarayıcınızın yerel tarih ve saatini kullanır. Alıcı erişimi, kayıtlı kesin zamana göre denetlenir. <a href="/screenshots/share-custom-expiry-2026-10-12.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption>
 </figure>
 
 ## Gerçek son tarihi kontrol edin
@@ -109,4 +109,4 @@ Planlanmış son tarih olmamasını ister. Çalışma alanı veya ücretsiz plan
 - [Paylaşım bağlantısı oluşturma](/sharing/create-link)
 - [Belirtilen e-posta alıcılarıyla paylaşma](/sharing/named-recipients)
 - [Bağlantı erişim ve indirme etkinliğini okuma](/sharing/link-activity)
-- [Paylaşım bağlantısını geçersiz kılma](/sharing/revoke-link)
+- [Paylaşım bağlantısını geçersiz kılın](/sharing/revoke-link)

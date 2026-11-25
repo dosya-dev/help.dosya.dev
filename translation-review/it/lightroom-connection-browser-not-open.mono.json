@@ -1,0 +1,75 @@
+{
+  "title": {
+    "text": "Risolvere il mancato avvio della pagina di collegamento Lightroom",
+    "changed": false
+  },
+  "summary": {
+    "text": "Se Lightroom non apre il browser per l’approvazione, ricostruisci l’URL ufficiale con il codice, completa l’approvazione e lascia aperta la finestra di attesa.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Verificato rispetto a apps/lightroom/dosya.lrdevplugin/DosyaUI.lua, apps/lightroom/dosya.lrdevplugin/DosyaAccount.lua, apps/lightroom/dosya.lrdevplugin/DosyaHttp.lua, apps/api/src/lib/lightroom/connect.ts, apps/web/src/pages/connect/lightroom.tsx il 2026-10-14. Il comportamento in produzione non è stato verificato; questa revisione è in attesa di pubblicazione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "lightroom browser collegamento non si apre",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "problemi di connessione e pubblicazione Lightroom",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "Guida di dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "integrazione spazio di archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Schema in quattro passaggi per la pagina di collegamento Lightroom che non si apre: lascia aperta la finestra e copia a mano il codice XXXX-XXXX. Accedi alla pagina ufficiale mantenendo il codice nell’URL. Torna alla finestra di attesa e aspetta la conferma di connessione a dosya. Dopo dieci minuti sostituisci la richiesta scaduta senza riusare il vecchio codice.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Lightroom chiede al sistema operativo di aprire l’URL di approvazione, ma se l’avvio non riesce il plugin non mostra l’URL né offre un pulsante per copiarlo. La finestra mostra però il codice utente, così puoi ricostruire il percorso ufficiale senza annullare la richiesta attiva.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14.webp\" alt=\"Schema in quattro passaggi per la pagina di collegamento Lightroom che non si apre: lascia aperta la finestra e copia a mano il codice XXXX-XXXX. Accedi alla pagina ufficiale mantenendo il codice nell’URL. Torna alla finestra di attesa e aspetta la conferma di connessione a dosya. Dopo dieci minuti sostituisci la richiesta scaduta senza riusare il vecchio codice.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Lo schema inizia con “Lascia aperta la finestra di collegamento e copia a mano il codice XXXX-XXXX” e termina con “Sostituisci una richiesta scaduta dopo dieci minuti, senza riusare il vecchio codice”. <a class=\"workflow-map-full\" href=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/lightroom-connection-browser-not-open-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. Lascia aperta la finestra **Connect to dosya** e copia a mano il codice `XXXX-XXXX` mostrato. L’annullamento interrompe il controllo locale, anche se la richiesta può restare in attesa sul server.\n2. Apri tu un browser aggiornato e inserisci `https://app.dosya.dev/connect/lightroom?code=XXXX-XXXX`, sostituendo il segnaposto con il codice esatto di Lightroom.\n3. Accedi con una normale sessione del proprietario dell’account. Se la pagina indica che la richiesta è incompleta, controlla il valore `code=` nella query e mantieni il trattino oppure inserisci gli stessi otto caratteri.\n4. Confronta il codice grande nel browser con quello di Lightroom, scegli lo spazio di lavoro richiesto e usa **Consenti** solo se il nome del dispositivo corrisponde al tuo computer con Lightroom Classic.\n5. Torna a Lightroom lasciando aperta la finestra di avanzamento. Il controllo avviene ogni 3 secondi e, ricevuta la chiave monouso, dovrebbe apparire **Connected to dosya**.\n6. Se la richiesta raggiunge 10 minuti, avvia una nuova procedura **Connect...**; un URL scaduto non può essere riattivato e il suo codice non va riutilizzato.",
+    "changed": false
+  },
+  "body8": {
+    "text": "**Perché il browser può restare chiuso.** Il plugin delega direttamente a `LrHttp.openUrlInBrowser` di Lightroom. Non c’è né un browser interno al plugin né un callback verso Lightroom, quindi i problemi del browser predefinito o del gestore URL del sistema operativo sono esterni al servizio di approvazione.",
+    "changed": true,
+    "why": "Corregge la costruzione grammaticale."
+  },
+  "body10": {
+    "text": "**Non condividere l’URL.** La pagina avverte che chiunque riceva il link dovrebbe scegliere **Nega**. Confrontare il codice su entrambe le schermate lega l’azione locale intenzionale all’approvazione nel browser.",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body14": {
+    "text": "La pagina di approvazione aperta manualmente accetta il codice ancora valido, Lightroom riceve l’approvazione prima della scadenza e la sezione dell’account mostra lo spazio di lavoro scelto.",
+    "changed": false
+  },
+  "body16": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body18": {
+    "text": "- [Collegare Lightroom](/integrations/lightroom-connect-catalog)\n- [Pubblicare una galleria Lightroom](/integrations/lightroom-publish-gallery)\n",
+    "changed": false
+  }
+}

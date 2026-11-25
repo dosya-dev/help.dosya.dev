@@ -2,9 +2,9 @@
 {
   "articleId": "hc-workspace-invite-correct-email",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Workspace-Einladung an eine falsche E-Mail-Adresse korrigieren",
-  "summary": "Widerrufen Sie die falsche offene Einladung und prüfen Sie den alten Link. Erstellen Sie dann eine neue Einladung mit richtiger Adresse, Rolle und Ordnerzugriff.",
+  "summary": "Widerrufen Sie die falsche offene Einladung und prüfen Sie den alten Link. Erstellen Sie dann eine neue Einladung mit der richtigen Adresse und Rolle. Den Ordnerzugriff richten Sie separat ein, nachdem die Person dem Workspace beigetreten ist.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-correct-email",
   "status": "published",
@@ -50,7 +50,7 @@ Die E-Mail-Adresse einer offenen dosya-Einladung lässt sich nicht direkt änder
 
 1. Wählen Sie **Zum Workspace einladen**.
 2. Geben Sie die geprüfte E-Mail-Adresse exakt ein.
-3. Wählen Sie die vorgesehene Rolle und gegebenenfalls eine Ordnerbeschränkung.
+3. Wählen Sie die vorgesehene Rolle. Den Ordnerzugriff richten Sie separat ein, nachdem die Person dem Workspace beigetreten ist.
 4. Senden Sie die Einladung. Prüfen Sie, ob genau eine neue Zeile für die richtige Adresse erscheint.
 5. Bitten Sie den Empfänger, vor Annahme Workspace-Name und Rolle zu prüfen.
 
@@ -58,7 +58,7 @@ Die E-Mail-Adresse einer offenen dosya-Einladung lässt sich nicht direkt änder
 
 ## Erwartetes Ergebnis
 
-Die falsche Einladung ist widerrufen; über ihre alte URL ist keine Annahme mehr möglich. Unter **Ausstehende Einladungen** erscheint eine Ersatz-Einladung an die richtige Adresse mit der vorgesehenen Rolle und Zugriffsgrenze.
+Die falsche Einladung ist widerrufen; über ihre alte URL ist keine Annahme mehr möglich. Unter **Ausstehende Einladungen** erscheint eine Ersatz-Einladung an die richtige Adresse mit der vorgesehenen Rolle. Den Ordnerzugriff richten Sie separat ein, nachdem die Person dem Workspace beigetreten ist.
 
 ## Grenzen und wichtige Details
 

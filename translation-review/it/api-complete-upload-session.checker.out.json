@@ -1,0 +1,47 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Completa e verifica un caricamento API",
+    "summary": "Carica ogni segmento multipart, completa la sessione una volta, recupera una risposta persa tramite lo stato e verifica in sicurezza il record del file restituito.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧ e ⟦KEEPTOKENE⟧. Stato produzione: il flusso di completamento rivisto non è ancora stato ricontrollato sul servizio attivo.",
+    "keyword0": "completare sessione di caricamento API",
+    "keyword1": "sessioni di caricamento API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano il controllo dei numeri delle parti caricate, l'invio del completamento multipart, il recupero di una ricevuta persa tramite lo stato e la verifica dell'ID file e dei byte restituiti.",
+    "alt8": "Riferimento per “Completa e verifica un caricamento API”: pagina REST API dosya con link Get API Key e View SDKs.",
+    "body0": "Il completamento multipart trasforma le parti caricate in un record di file. Si applica solo se la creazione della sessione ha restituito un oggetto ⟦KEEPTOKENF⟧ non nullo; un piccolo caricamento con una sola PUT termina invece sull'URL di caricamento.",
+    "body2": "⟦KEEPTOKENAN⟧⟦KEEPTOKENAO⟧⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧Quattro pannelli mostrano il controllo dei numeri delle parti caricate, l'invio del completamento multipart, il recupero di una ricevuta persa tramite lo stato e la verifica dell'ID file e dei byte restituiti. ⟦KEEPTOKENAV⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAW⟧.⟦KEEPTOKENAX⟧⟦KEEPTOKENAY⟧",
+    "body4": "## Prima del completamento",
+    "body6": "Carica le parti su ⟦KEEPTOKENG⟧. I numeri delle parti iniziano da 1 e non possono superare ⟦KEEPTOKENH⟧. Prepara ogni corpo, tranne l'ultimo, con l'esatta dimensione ⟦KEEPTOKENI⟧ restituita; l'ultimo non deve essere vuoto e può essere più corto. La dimensione attuale è 10 MiB e nessun corpo può superare tale limite. Ripetere un numero di parte già accettato restituisce ⟦KEEPTOKENJ⟧ con l'ETag archiviato invece di inviare di nuovo i byte.",
+    "body8": "⟦KEEPTOKENK⟧ riporta ⟦KEEPTOKENL⟧, ⟦KEEPTOKENM⟧, ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧, ⟦KEEPTOKENP⟧, l'array numerico ⟦KEEPTOKENQ⟧ e ⟦KEEPTOKENR⟧. Il suo ⟦KEEPTOKENS⟧ rimane nullo fino al completamento riuscito.",
+    "body10": "## Passaggi",
+    "body12": "1. Recupera lo stato della sessione e confronta ⟦KEEPTOKENT⟧ con ogni numero da 1 a ⟦KEEPTOKENU⟧.\n2. Reinvia solo le parti mancanti, rispettando la dimensione esatta ⟦KEEPTOKENV⟧ delle parti non finali e accettando ⟦KEEPTOKENW⟧ come conferma del successo di un tentativo precedente.\n3. Chiama ⟦KEEPTOKENX⟧ senza corpo JSON dopo che tutte le parti richieste sono presenti.\n4. Salva dalla risposta HTTP 201 ⟦KEEPTOKENY⟧, ⟦KEEPTOKENZ⟧ effettivo, ⟦KEEPTOKENAA⟧, ⟦KEEPTOKENAB⟧, nome, estensione, tipo MIME, regione e ora di creazione.\n5. Se perdi la risposta di completamento, richiedi lo stato prima di riprovare; ⟦KEEPTOKENAC⟧ e il suo ⟦KEEPTOKENAD⟧ non nullo permettono di recuperare l'esito.\n6. Esegui ⟦KEEPTOKENAE⟧ con una credenziale abilitata alla lettura o verifica il risultato in dosya, poi confronta destinazione, nome file e numero effettivo di byte.",
+    "body14": "## Risposte al completamento",
+    "body16": "Un completamento multipart riuscito restituisce ⟦KEEPTOKENAF⟧ e ⟦KEEPTOKENAG⟧. Quel valore booleano significa che le parti assemblate non sono state confrontate con un digest del client; non indica una mancata corrispondenza del checksum.",
+    "body18": "dosya rifiuta una sessione sconosciuta con ⟦KEEPTOKENAH⟧. Restituisce ⟦KEEPTOKENAI⟧ se non esiste un multipart nello spazio di archiviazione e ⟦KEEPTOKENAJ⟧ per un insieme incompleto. Un completamento ripetuto restituisce 409 ⟦KEEPTOKENAK⟧. Una richiesta di acquisizione scaduta può rispondere ⟦KEEPTOKENAL⟧.",
+    "body20": "Una sessione multipart in attesa, in caricamento o fallita diventa idonea alla pulizia dopo 24 ore senza attività; non è garantito un momento preciso per la rimozione. Una successiva inizializzazione può programmare la pulizia e il processo orario di fatturazione esegue un ciclo limitato per le sessioni basate su D1. Quelle basate su Durable Object dipendono dalla successiva attività dei membri; il ciclo di vita dello storage interrompe le sessioni multipart non completate sette giorni dopo l'avvio come tutela aggiuntiva.",
+    "body22": "Per gli spazi di lavoro basati su D1, il processo di fatturazione rimuove le righe delle sessioni completate e fallite dopo sette giorni: il recupero di una risposta persa tramite lo stato è quindi limitato a tale periodo. Il percorso di pulizia citato non stabilisce lo stesso periodo di conservazione per le sessioni basate su Durable Object; recupera subito una ricevuta persa finché la route di stato trova la sessione. Le righe in attesa hanno una soglia separata di 600 secondi nei percorsi di pulizia e uno slot di trasferimento della credenziale non rinnovato si ripristina dopo 15 minuti. Il completamento libera lo slot. La scrittura finale nello storage e nel database non può essere annullata tramite la sessione; la rimozione successiva usa il normale flusso di cestino e cancellazione definitiva dei file.",
+    "body24": "Un file attivo con lo stesso nome può essere adottato come nuova versione. Usa un nome di destinazione univoco se serve un file separato.",
+    "body26": "## Risultato previsto",
+    "body28": "Una risposta HTTP 201 identifica il file completato e riporta i byte conteggiati dalle parti caricate. Una successiva richiesta di stato restituisce ⟦KEEPTOKENAM⟧ e lo stesso identificatore del file.",
+    "body30": "⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧⟦KEEPTOKENBB⟧⟦KEEPTOKENBC⟧⟦KEEPTOKENBD⟧Riferimento per “Completa e verifica un caricamento API”: pagina REST API dosya con link Get API Key e View SDKs. ⟦KEEPTOKENBE⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENBF⟧.⟦KEEPTOKENBG⟧⟦KEEPTOKENBH⟧",
+    "body32": "## Guide correlate",
+    "body34": "- [Carica tramite API](⟦KEEPTOKENBI⟧)\n- [Guida rapida all'API REST](⟦KEEPTOKENBJ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "body12": {
+      "term": "Lo stato si richiede tramite la route indicata nel contesto."
+    },
+    "body20": {
+      "term": "Storage indica il servizio di archiviazione degli oggetti."
+    },
+    "body22": {
+      "term": "La sessione è quella di caricamento già identificata nel contesto."
+    }
+  }
+}

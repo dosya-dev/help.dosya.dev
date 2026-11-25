@@ -1,0 +1,76 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Limitare le credenziali S3 e verificare l’accesso",
+    "summary": "Limita una credenziale S3 per permessi, protocollo, spazio di lavoro, cartella, indirizzo, orari e utilizzo, poi verifica operazioni consentite e negate sugli oggetti.",
+    "verification": "Codice verificato il 2026-10-14. Controllati comandi delle chiavi API, creazione delle credenziali S3, controlli dei ruoli, cartelle di ancoraggio, errori di ambito, impostazioni dell’endpoint e limiti delle richieste in {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; e {keep00012}. Solo evidenze del repository locale; nessuna richiesta di produzione. Correzione circoscritta verificata sul codice il 2026-10-22 rispetto a {keep00013}, {keep00014}, {keep00015} e {keep00016}: distinti i rifiuti di utilizzo XML dai limiti separati delle richieste JSON, corretto l’ordine dei controlli del gateway e legati i consigli sui nuovi tentativi al motivo del rifiuto. La data di revisione dell’intero articolo e le immagini mantengono l’ambito originale. Nessuna richiesta remota è stata eseguita.",
+    "keyword0": "permessi S3",
+    "keyword1": "errore S3 AccessDenied",
+    "keyword2": "chiave S3 limitata alla cartella",
+    "keyword3": "chiave S3 sola lettura",
+    "keyword4": "credenziali S3 privilegio minimo",
+    "alt8": "Procedura S3 a privilegi minimi: permessi della chiave API, ambito della cartella, test consentito sull’oggetto e test negato oltre il limite.",
+    "alt9": "Restrizioni della nuova chiave API dosya: protocolli, spazio di lavoro, ambito della cartella e scadenza.",
+    "body0": "Una richiesta S3 deve superare tutti i limiti della credenziale e dello spazio di lavoro. Il permesso della chiave API limita l’operazione, {keep00076} deve consentire il gateway S3, le impostazioni di spazio di lavoro e cartella limitano la posizione e il ruolo attuale del chiamante può restringere ulteriormente l’accesso. La creazione della credenziale non prevale su una successiva modifica del ruolo o dell’appartenenza.",
+    "body2": "## Passaggi",
+    "body4": "dosya offre tre permessi per le chiavi API S3:",
+    "body6": "| Permesso | Uso S3 previsto | Operazioni rifiutate intenzionalmente |\n| --- | --- | --- |\n| **Solo lettura** | Elencare bucket e oggetti, controllare i metadati e scaricare oggetti. | I caricamenti restituiscono {keep00019}; anche eliminazione e copia richiedono Accesso completo. |\n| {keep00077} | Aggiungere nuovi oggetti senza esporre il contenuto salvato. | L’elenco restituisce {keep00020}; le letture restituiscono {keep00021}. |\n| {keep00078} | Leggere, caricare, copiare, spostare tramite le operazioni client supportate ed eliminare se anche il ruolo lo consente. | Continuano a valere permessi del ruolo, blocchi, ancoraggi, limiti d’uso e criteri dello spazio di lavoro. |",
+    "body8": "L’eliminazione di un oggetto S3 sposta il file dosya nel cestino e restituisce 204; non libera subito spazio di archiviazione. La chiave deve avere {keep00079} e il ruolo richiede {keep00022} o {keep00023} per l’oggetto. Considera {keep00024} un’azione distruttiva anche se il recupero dal cestino può restare disponibile.",
+    "body10": "## Creare una chiave con ambito ristretto",
+    "body12": "1. Accedi a [Profilo → Chiavi API]({keep00072}) e scegli {keep00080}.\n2. Inserisci un nome specifico per il client in {keep00081} e scegli **Solo lettura**, {keep00082} o {keep00083} in {keep00084}.\n3. Espandi {keep00085}, poi apri {keep00086}.\n4. In {keep00087}, scegli {keep00088} e seleziona {keep00089}. Se S3 resta deselezionato, l’attivazione delle credenziali mostra {keep00090} e il gateway restituisce {keep00025}.\n5. Scegli lo {keep00091} esatto. Scegli {keep00092} se il client deve vedere solo quella cartella e le sue sottocartelle; per una chiave vincolata, la cartella scelta diventa la radice S3.\n6. Aggiungi {keep00093}, {keep00094} o limiti in {keep00095} se le esigenze del client sono stabili. Campi d’uso vuoti indicano nessun limite esplicito per la chiave, ma possono valere i limiti del piano e del ruolo.\n7. Scegli una scadenza, controlla la frase che descrive la chiave e scegli {keep00096}. Salva il valore {keep00026} mostrato una sola volta.\n8. Espandi la nuova chiave. Accanto a {keep00097}, scegli {keep00098} e salva {keep00027} e {keep00028} dalla finestra. Il segreto non può essere recuperato in seguito.",
+    "body14": "Le credenziali S3 ereditano permessi, ambito di accesso, condizioni di origine, scadenza e limiti d’uso della chiave. Se le credenziali esistono già, l’attivazione restituisce {keep00029} Le chiavi API non si possono modificare dopo la creazione; usa {keep00099}, crea la sostituta corretta, provala e revoca la vecchia chiave.",
+    "body16": "{keep00051}{keep00052}{keep00053}{keep00054}{keep00055}{keep00056}{keep00057}{keep00058}Verifica un’operazione S3 necessaria e una richiesta innocua fuori dai limiti dichiarati della chiave prima di spostare dati di produzione. {keep00059}Apri lo screenshot a dimensione intera{keep00060}.{keep00061}{keep00062}",
+    "body18": "{keep00063}{keep00064}{keep00065}{keep00066}{keep00067}Scegli esplicitamente il gateway S3, poi vincola la credenziale allo spazio di lavoro o alla cartella più circoscritti necessari al client. {keep00068}Apri lo screenshot a dimensione intera{keep00069}.{keep00070}{keep00071}",
+    "body20": "## Configurare il client",
+    "body22": "Usa l’endpoint {keep00030}, la regione {keep00031} e l’ID dello spazio di lavoro come nome del bucket. Il nome visualizzato non identifica il bucket.",
+    "body26": "Per una chiave vincolata a una cartella, i percorsi partono dalla cartella scelta. Non anteporre il percorso della cartella nell’app web: cercheresti una sottocartella con lo stesso nome all’interno della cartella di ancoraggio.",
+    "body28": "## Verificare entrambi i lati del limite",
+    "body30": "Usa un file non riservato e comandi adatti ai permessi scelti:",
+    "body34": "Invia poi una richiesta innocua che dovrebbe fallire: elenca con una chiave di solo caricamento, carica con una chiave di sola lettura, usa un altro ID dello spazio di lavoro con una chiave vincolata o richiedi un percorso adiacente fuori dalla cartella di ancoraggio. Aspettati un errore S3 XML con HTTP 403 e {keep00032}. Un tentativo su un altro spazio di lavoro restituisce {keep00033}.",
+    "body36": "Il ruolo nello spazio di lavoro deve includere {keep00100}. L’elenco degli oggetti richiede anche l’accesso alla pagina dei file, il download richiede {keep00034}, il caricamento {keep00035} e la creazione automatica di cartelle mancanti nel percorso {keep00036}. Tra i rifiuti pertinenti ci sono {keep00037}, {keep00038}, {keep00039}, {keep00040} e {keep00041}.",
+    "body38": "Limiti separati consentono 600 richieste al minuto per utente e 1.200 al minuto per IP. Il gateway controlla i limiti espliciti di utilizzo delle richieste per chiave e ruolo prima di questi limiti di frequenza. Un rifiuto per utilizzo della chiave o del ruolo restituisce HTTP {keep00042} con XML {keep00043} e {keep00044}. I limiti separati delle richieste restituiscono HTTP {keep00045} con JSON {keep00046} e {keep00047}. Leggi il motivo della risposta e rispetta {keep00048}; riduci la concorrenza in caso di rifiuto per concorrenza. Attendere o sostituire una credenziale valida non ripristina una quota di byte esaurita.",
+    "body40": "## Scadenza, ancoraggi e revoca",
+    "body42": "Una chiave API scaduta non può autenticarsi né generare credenziali S3. Se la cartella di ancoraggio scelta è nel cestino o viene rimossa, le richieste falliscono con {keep00049}. Un membro successivamente limitato a un’altra cartella non può usare un ancoraggio della credenziale fuori dal sottoalbero consentito.",
+    "body44": "La revoca della chiave API impedisce l’autenticazione del suo token bearer e della chiave di accesso S3 associata. La revoca è irreversibile: aggiorna il client S3 con una sostituta verificata prima di rimuovere una credenziale usata per copie di sicurezza o automazioni. I file già caricati restano in dosya; la revoca non li elimina né li richiama.",
+    "body46": "## Risultato previsto",
+    "body48": "L’operazione necessaria riesce nel bucket e nella cartella scelti, mentre la richiesta prevista fuori dai limiti o con permessi errati restituisce {keep00050}. La riga della chiave ne indica permesso, protocollo S3, ambito di accesso, scadenza e ultimo utilizzo, permettendo di controllare e revocare la credenziale in modo indipendente.",
+    "body50": "## Guide correlate",
+    "body52": "- [Connettere un client compatibile con S3]({keep00073})\n- [Scegliere permessi di lettura, caricamento o accesso completo]({keep00074})\n- [Vincolare una chiave a una cartella]({keep00075})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Endpoint è tecnico; remota qualifica la richiesta."
+    },
+    "alt8": {
+      "term": "Procedura rende workflow e ambito della cartella abbrevia ambito di accesso."
+    },
+    "alt9": {
+      "term": "Ambito della cartella abbrevia ambito di accesso."
+    },
+    "body12": {
+      "term": "Select significa scegliere, non il tasto del telecomando."
+    },
+    "body18": {
+      "term": "Vincola rende pin e scegli rende select; non indicano PIN o telecomando."
+    },
+    "body22": {
+      "term": "Endpoint e bucket sono termini tecnici S3."
+    },
+    "body30": {
+      "term": "Permessi rende scope nel contesto."
+    },
+    "body34": {
+      "term": "Invia rende issue come verbo."
+    },
+    "body48": {
+      "term": "Bucket è il termine tecnico S3."
+    },
+    "body52": {
+      "term": "Vincolare rende anchor come verbo."
+    },
+    "body38": {
+      "decimal": "1.200 usa il separatore italiano delle migliaia."
+    }
+  }
+}

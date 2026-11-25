@@ -1,0 +1,69 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Esaminare il piano della prima sincronizzazione",
+    "summary": "Scegli cartelle, direzione e regole di conflitto ed esclusione prima della prima sincronizzazione desktop, poi verifica il confronto immediato senza sovrascritture silenziose.",
+    "verification": "Esaminati la procedura guidata e il primo confronto in `{keep00000}`, `main/sync/index.ts`, `first-sync.test.ts`, `planner.ts` e `deletion-guard.ts` il 2026-10-14. Il comportamento in produzione non è stato provato.",
+    "keyword0": "prima sincronizzazione desktop",
+    "keyword1": "sincronizzazione desktop avanzata",
+    "keyword2": "assistenza dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Mappa della prima sincronizzazione: scelta delle cartelle locali e cloud, controllo di modalità ed esclusioni e avvio del confronto.",
+    "alt8": "Sync Activity desktop mostra i messaggi per seguire il confronto iniziale delle cartelle.",
+    "body0": "La procedura guidata desktop ti permette di controllare cartelle, direzione, gestione dei conflitti ed esclusioni prima del primo avvio. **Non** mostra un’anteprima delle operazioni file per file. Scegliendo {keep00028} crei una coppia attiva e avvii subito il confronto.",
+    "body2": "{keep00005}\n  {keep00006}\n    {keep00007}{keep00008}{keep00009}{keep00010}\n  {keep00011}\n  {keep00012}Considera le scelte guidate come il piano iniziale: l’operazione inizia appena scegli Start syncing. {keep00013}Apri lo screenshot a dimensione intera{keep00014}.{keep00015}\n{keep00016}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Conserva una copia indipendente dei file importanti e prova prima con cartelle piccole.\n- Confronta i contenuti locali e cloud esistenti. Nomi uguali con byte diversi possono creare conflitti; nome e dimensione uguali possono essere considerati lo stesso elemento durante la creazione dello stato iniziale.\n- Assicurati che il membro connesso possa accedere alla destinazione cloud ed eseguire caricamenti, download o eliminazioni richiesti dalla modalità scelta.\n- Decidi come gestire le eliminazioni. {keep00029} le applica in entrambe le direzioni; {keep00030} applica nel cloud quelle locali; {keep00031} applica in locale quelle cloud. {keep00032} conserva le copie cloud e {keep00033} quelle locali.",
+    "body8": "## Procedura",
+    "body10": "1. Apri {keep00034}. In {keep00035}, scegli {keep00036} o {keep00037}, poi imposta {keep00038} con {keep00039}. Desktop, Documenti, Immagini e Download possono apparire tra le scelte rapide se il sistema operativo le fornisce.\n2. Scegli {keep00040} e una delle cinque modalità. La scelta iniziale è {keep00041}: carica le modifiche locali e non elimina mai una copia cloud perché l’origine locale è scomparsa.\n3. Se scegli {keep00042}, scegli {keep00043} o {keep00044} in {keep00045}. Conserva entrambe è l’impostazione predefinita e mantiene i contenuti concorrenti in copie separate; la scelta dell’ultima scrittura può sostituire la versione sull’altro lato.\n4. Continua a {keep00046} e controlla i modelli di esclusione. I filesystem virtuali {keep00001}, {keep00002}, {keep00003} e {keep00004} sono sempre saltati anche se cambi l’elenco visibile.\n5. Leggi la stima delle dimensioni. A **50.000 file** o quando il conteggio viene troncato, la procedura avvisa **This folder contains about … files.** o **This folder contains more than … files.** Indica anche che cartelle grandi possono richiedere molte ore e usare molta memoria e larghezza di banda. Conferma {keep00047} prima che il pulsante finale sia disponibile.\n6. Ricontrolla entrambe le destinazioni e la modalità, poi scegli {keep00048} una volta. In caso di successo appare {keep00049}. Un errore di creazione riporta il proprio messaggio o quello alternativo {keep00050}.\n7. Controlla Panoramica e Attività. La prima sincronizzazione completa può passare per {keep00051}, {keep00052}, {keep00053} e {keep00054} prima di mostrare l’avanzamento del trasferimento. Non considerare il confronto bloccato a meno che Attività non segnali assenza di avanzamento.",
+    "body12": "{keep00017}\n  {keep00018}{keep00019}{keep00020}\n  {keep00021}Attività registra le fasi iniziali di confronto e trasferimento; verifica la destinazione quando la coppia diventa inattiva. {keep00022}Apri lo screenshot a dimensione intera{keep00023}.{keep00024}\n{keep00025}",
+    "body14": "Nel primo confronto con stato vuoto, i contenuti presenti solo nel cloud vengono scaricati nelle modalità che lo consentono e quelli presenti solo in locale vengono caricati nelle modalità che lo consentono. I test confermano che i contenuti preesistenti su un solo lato non vengono eliminati silenziosamente e che contenuti diversi sullo stesso percorso creano un conflitto invece di una sovrascrittura automatica.",
+    "body16": "## Risultato previsto",
+    "body18": "La nuova riga mostra cartella cloud scelta, percorso locale e {keep00055}. I file idonei raggiungono le destinazioni consentite dalla modalità, mentre esclusioni e conflitti restano visibili per il controllo. L’intervallo iniziale di controllo è 30 secondi, ma il primo confronto parte alla creazione senza attenderlo.",
+    "body20": "Per le modalità di caricamento che consentono eliminazioni, una protezione sospende una scomparsa locale sospetta quando una coppia con oltre 10 file monitorati rischia di perdere più di 5 file e più della metà dei file monitorati. Scegli {keep00056} per lasciare invariato il server o autorizza l’eliminazione cloud mostrata, che sposta gli elementi nel cestino cloud. L’eliminazione locale avviata dal cloud prova prima il cestino del sistema operativo e può eliminare definitivamente se non è disponibile.",
+    "body22": "## Risoluzione dei problemi",
+    "body24": "**Sincronizza è disabilitato.** Scegli entrambe le cartelle e una modalità, completa i passaggi precedenti e conferma {keep00057} quando appare l’avviso per cartelle grandi.",
+    "body26": "**La riga resta sul confronto.** Controlla il conteggio corrente in Attività. L’inattività deve superare 30 secondi e il motore valuta la condizione al successivo controllo di recupero ogni 30 secondi: la prima voce **Still working:** appare normalmente circa 30–60 secondi dopo l’ultimo avanzamento. Mantieni l’app attiva e connessa; strutture grandi possono richiedere ore.",
+    "body28": "**Compare un conflitto.** Confronta entrambe le copie prima di risolverlo. Conservare entrambe mantiene il contenuto per il controllo manuale; la scelta dell’ultima modifica potrebbe non conservare la versione desiderata.",
+    "body30": "**La destinazione è sbagliata.** Metti subito in pausa la riga. {keep00058} interrompe la relazione senza eliminare file locali o cloud esistenti, ma ricrearla avvia un nuovo confronto e non annulla i trasferimenti già completati.",
+    "body32": "## Guide correlate",
+    "body34": "- [Diagnosi sincronizzazione]({keep00026})\n- [Modalità di sincronizzazione]({keep00027})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Nomi tecnici e percorsi sono mantenuti esatti."
+    },
+    "body10": {
+      "term": "Gli avvisi inglesi non presenti nel catalogo sono conservati.",
+      "decimal": "Il punto separa le migliaia in 50.000."
+    },
+    "body24": {
+      "term": "Start syncing è la dicitura inglese riportata nel titolo del problema."
+    },
+    "body26": {
+      "term": "Still working è il prefisso letterale della voce di attività."
+    },
+    "alt7": {
+      "term": "Mappa rende il flusso descritto."
+    },
+    "alt8": {
+      "term": "Sync Activity è la dicitura inglese nell’immagine."
+    },
+    "body2": {
+      "term": "Start syncing è la dicitura inglese della mappa."
+    },
+    "body6": {
+      "term": "Membro connesso indica il membro dello spazio di lavoro."
+    },
+    "body14": {
+      "term": "Pin significa confermare con un test, non il codice PIN."
+    },
+    "body18": {
+      "term": "Reach è il verbo raggiungere, non un ambito di accesso."
+    },
+    "body28": {
+      "term": "Select significa scegliere, non il tasto centrale del telecomando."
+    }
+  }
+}

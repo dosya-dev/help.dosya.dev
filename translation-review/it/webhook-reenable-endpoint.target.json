@@ -1,0 +1,128 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Riattivare un webhook dopo errori ripetuti"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 185,
+    "text": "Ripara e verifica un ricevitore webhook disattivato automaticamente prima di riattivarlo, poi reinvia solo gli eventi non riusciti ancora necessari al sistema a valle."
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 502,
+    "text": "Codice sorgente verificato localmente il 2026-10-14 rispetto a apps/api/src/lib/webhooks/deliver.ts, apps/api/src/lib/webhooks/retry.ts, apps/api/src/pages/api/webhooks/[id]/index.ts, apps/api/src/pages/api/webhooks/[id]/test.ts, apps/web/src/pages/integrations/webhooks.tsx. Il comportamento in produzione per “Riattivare un webhook dopo errori ripetuti” non è stato verificato; questa revisione è in attesa di pubblicazione."
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "webhook riattivare destinazione"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "gestione destinazione webhook"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "guida di dosya"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "API spazio di archiviazione cloud"
+  },
+  {
+    "key": "alt7",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 205,
+    "text": "Quattro riquadri mostrano la riparazione del ricevitore disattivato automaticamente, l'invio di una prova mentre resta disattivato, la conferma Success e Re-enable per gli eventi futuri."
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 166,
+    "text": "Riferimento per “Riattivare un webhook dopo errori ripetuti”: panoramica API REST di dosya con link Get API Key e View SDKs."
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 242,
+    "text": "dosya disattiva automaticamente un webhook dopo 15 tentativi di invio falliti consecutivi. Verifica prima il ricevitore: il percorso di prova può chiamare una destinazione disattivata senza riaprire il normale traffico degli eventi."
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1716,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14.webp\" alt=\"Quattro riquadri mostrano la riparazione del ricevitore disattivato automaticamente, l'invio di una prova mentre resta disattivato, la conferma Success e Re-enable per gli eventi futuri.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro riquadri mostrano la riparazione del ricevitore disattivato automaticamente, l'invio di una prova mentre resta disattivato, la conferma Success e Re-enable per gli eventi futuri. <a class=\"workflow-map-full\" href=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-reenable-endpoint-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Passaggi"
+  },
+  {
+    "key": "body6",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1408,
+    "text": "1. Apri **Integrazioni → Webhook** nello spazio di lavoro interessato e trova la scheda **Disattivata** con **Disattivata automaticamente dopo errori ripetuti**. Annota il numero di errori e l'ora di disattivazione riportati.\n2. Ripara DNS, TLS, instradamento, verifica della firma, accodamento persistente e percorso della risposta. L'URL deve restare HTTPS pubblico e il ricevitore deve rispondere con 2xx entro dieci secondi.\n3. Scegli **Invia un evento di prova** mentre la destinazione webhook è ancora disattivata. dosya crea un esempio firmato `file.uploaded` e mostra **Test event sent — Check the deliveries log below for the result.**\n4. Apri **Invii** e attendi che la nuova riga mostri **Completato**. La notifica prova solo la creazione; **In attesa**, **Errore**, `Error` o una risposta diversa da 2xx indicano che il ricevitore non è pronto.\n5. Scegli **Riattiva**. Il server attiva la destinazione, azzera `consecutive_failures`, rimuove `disabled_at` e mostra **Webhook riattivato**.\n6. Attiva un evento controllato tra quelli sottoscritti e verifica un altro **Completato**. Esamina separatamente le vecchie righe **Errore**, perché l'attivazione non le ripristina né le reinvia."
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 327,
+    "text": "La soglia conta i tentativi dell'intera destinazione webhook: più eventi non riusciti possono raggiungere 15 prima che uno esaurisca i propri sei tentativi. Una prova riuscita cancella l'incidente di errore attivo, ma non riattiva da sola la destinazione disattivata."
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 792,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"Riferimento per “Riattivare un webhook dopo errori ripetuti”: panoramica API REST di dosya con link Get API Key e View SDKs.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per “Riattivare un webhook dopo errori ripetuti”: panoramica API REST di dosya con link Get API Key e View SDKs. <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Risultato previsto"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 263,
+    "text": "Il ricevitore dimostra che una richiesta firmata riesce prima della ripresa del traffico futuro. La destinazione torna a **Attiva** con lo stato di errore azzerato e vengono rieseguiti solo gli eventi precedenti reinviati esplicitamente."
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 205,
+    "text": "**Impossibile riattivare il webhook** lascia la destinazione disattivata. Ricarica la scheda, verifica che il ruolo abbia ancora `manage_settings` e riprova senza inviare ripetutamente prove."
+  },
+  {
+    "key": "body18",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 214,
+    "text": "**La destinazione si disattiva di nuovo.** Esamina lo stato della risposta più recente o l'errore di trasporto e smetti di riattivarla finché il problema del ricevitore non viene corretto."
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## Guide correlate"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use tu for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 136,
+    "text": "- [Creare un webhook](/developers/webhook-create)\n- [Esaminare gli invii](/developers/webhook-deliveries)\n"
+  }
+]

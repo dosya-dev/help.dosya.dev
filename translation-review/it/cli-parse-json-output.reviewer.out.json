@@ -1,0 +1,47 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Analizzare il JSON della CLI dosya in uno script",
+    "summary": "Conserva il codice di uscita della CLI dosya, analizza il JSON valido del comando anche in caso di errori parziali e avvia le attività dipendenti solo dopo aver verificato il successo.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a apps/cli/src/output.ts, apps/cli/src/commands/whoami.ts, apps/cli/src/commands/ls.ts, apps/cli/src/commands/rm.ts, apps/cli/src/commands/mv.ts, apps/cli/src/commands/download.ts e apps/cli/src/commands/sync.ts. Non sono stati eseguiti comandi in produzione.",
+    "keyword0": "analizzare output JSON CLI",
+    "keyword1": "dettagli automazione CLI dosya",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro riquadri mostrano separazione dell’output, conservazione della categoria di uscita CLI, verifica del JSON specifico e analisi delle ricevute di errori nelle operazioni collettive.",
+    "alt8": "Panoramica CLI dosya con riferimenti di installazione e comandi per analizzare il JSON della CLI in uno script.",
+    "body0": "Uno script wrapper affidabile conserva lo stato del processo dosya prima di eseguire `jq`. L’output JSON dipende dal comando e i comandi collettivi normalmente producono risultati utilizzabili per successi ed errori prima di terminare con 1 se almeno un elemento non è riuscito.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" alt=\"Quattro riquadri mostrano separazione dell’output, conservazione della categoria di uscita CLI, verifica del JSON specifico e analisi delle ricevute di errori nelle operazioni collettive.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Il diagramma illustra la separazione dell’output, la conservazione della categoria di uscita della CLI, la verifica del JSON specifico del comando e l’esame delle ricevute di errori nelle operazioni collettive prima delle attività dipendenti. <a class=\"workflow-map-full\" href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-parse-json-output-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body4": "## Prima di iniziare",
+    "body6": "- Usa file temporanei con permessi restrittivi per gli output che possono contenere nomi o ID.\n- Mantieni `set -o pipefail` quando usi una pipeline, oppure evita la pipeline affinché il parser non possa nascondere lo stato della CLI.\n- Scegli un’asserzione `jq -e` precisa per la risposta documentata del comando.",
+    "body8": "## Procedura",
+    "body10": "1. Crea file separati per stdout e stderr, poi esegui il comando con `--json`; ad esempio `dosya whoami --json >result.json 2>result.err`.\n2. Acquisisci subito `status=$?` e classificalo senza sostituirlo con lo stato di `jq`. Conserva stderr insieme al risultato numerico originale.\n3. Se stdout non è vuoto, esegui `jq -e . result.json` anche dopo un’uscita diversa da zero. Conserva l’output valido del comando; se l’analisi non riesce, segnalalo separatamente senza perdere lo stato di dosya.\n4. Applica un selettore specifico del comando, ad esempio l’identificativo utente richiesto da `whoami` o la raccolta di elementi attesa da `ls`. Non esiste un contenitore universale delle risposte.\n5. Per i comandi collettivi `mv`, `rm`, download ricorsivo, cestino, preferiti o sincronizzazione, esamina le voci `failures` e il numero di successi del comando. Un’operazione parziale normalmente produce JSON valido e termina con 1.\n6. Avvia le attività dipendenti solo se lo stato di dosya è 0 e la condizione finale specifica del comando è soddisfatta. Conserva un risultato parziale depurato per il recupero, poi elimina i file temporanei sensibili.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"Panoramica CLI dosya con riferimenti di installazione e comandi per analizzare il JSON della CLI in uno script.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>La panoramica CLI fornisce riferimenti per l’installazione e i comandi usati nella guida all’analisi del JSON della CLI dosya in uno script. <a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body14": "## Risultato previsto",
+    "body16": "Il wrapper conserva la categoria di errore della CLI, estrae risultati utili da JSON valido anche con codice di uscita diverso da zero e avvia le attività dipendenti solo dopo l’uscita 0 e il superamento della condizione finale del comando.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Il file JSON è vuoto.** Leggi stderr e lo stato del processo salvato; evita di segnalare `jq` come causa dell’errore.",
+    "body22": "**Un comando collettivo termina con 1 e produce JSON valido.** Conserva il numero di successi e le voci di errore, correggi o segnala ogni elemento non riuscito e considera l’attività complessiva non riuscita.",
+    "body24": "**Gli avvisi interrompono l’analisi.** Dovrebbero essere su stderr. Non unire i flussi e verifica che il wrapper invochi il binario CLI corrente.",
+    "body26": "## Guide correlate",
+    "body28": "- [Autenticare la CLI dosya](/developers/cli-authenticate)\n- [Usare l’output JSON della CLI](/developers/cli-json-output)\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud è una locuzione di ricerca naturale."
+    },
+    "alt7": {
+      "term": "I riquadri descrivono le fasi della procedura, non un flusso di automazione nominato."
+    },
+    "body0": {
+      "term": "Member è un elemento di un’operazione collettiva, non un membro dello spazio di lavoro."
+    },
+    "body10": {
+      "term": "Download è un sostantivo tecnico; il riepilogo parziale è la ricevuta del comando."
+    },
+    "body22": {
+      "term": "Member è un elemento di un’operazione collettiva, non un membro dello spazio di lavoro."
+    }
+  }
+}

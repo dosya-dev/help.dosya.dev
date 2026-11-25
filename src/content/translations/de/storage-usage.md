@@ -2,8 +2,8 @@
 {
   "articleId": "hc-storage-usage",
   "locale": "de",
-  "revision": 1,
-  "title": "Speichernutzung und abgelehnte Quotenprüfungen verstehen",
+  "revision": 3,
+  "title": "Speichernutzung und Ablehnungen aufgrund von Speicherlimits verstehen",
   "summary": "Prüfen Sie den Gesamtspeicher des aktiven Workspaces samt Versionen und Papierkorb. Wählen Sie dann eine sichere Bereinigung oder Kapazitätserweiterung.",
   "category": "uploading",
   "articleSlug": "storage-usage",
@@ -20,7 +20,7 @@
   "keywords": [
     "Speicher voll",
     "Speichernutzung",
-    "Quote überschritten",
+    "Kontingent überschritten",
     "Papierkorbspeicher",
     "Versionsspeicher",
     "Workspace-Grenze",
@@ -31,7 +31,7 @@
   "sourceHash": "a5b149847355f531a3c404ec83c92ba1f80b5bd1c23514cba5fa01dcf7bb2523"
 }
 ---
-Die Speicheranzeige gilt für den aktiven Workspace. Das Kontingent seines Inhabers ist aber ein gemeinsamer Pool aller Workspaces in dessen Inhaberschaft. Neue Daten nimmt der Server nur bei genügend Speicher im Kontopool und im aktiven Workspace an. **Speicher pro Mitglied** kann zusätzlich begrenzen.
+Die Speicheranzeige gilt für den aktiven Workspace. Das Kontingent seines Inhabers ist aber ein gemeinsamer Pool aller Workspaces in dessen Inhaberschaft. Neue Daten nimmt der Server nur bei genügend Speicher im Kontopool und im aktiven Workspace an. **Speicher pro Mitglied** kann die Nutzung zusätzlich begrenzen.
 
 Jede aufbewahrte Dateiversion zählt mit voller gespeicherter Größe. Auch Elemente unter **Gelöscht** belegen für die Wiederherstellung weiterhin Speicher. Automatische Papierkorbaufbewahrung: **7 Tage** bei Inhabern mit effektivem Free-Tarif, **30 Tage** bei bezahltem Tarif. Manuelles **Endgültig löschen** beendet die Wiederherstellbarkeit früher.
 
@@ -52,7 +52,7 @@ Jede aufbewahrte Dateiversion zählt mit voller gespeicherter Größe. Auch Elem
 5. Prüfen Sie bei Team-Workspaces **Team-Nutzung** und Regeln zum Speicher pro Mitglied. Nicht nur Ihre sichtbaren Dateien können den Pool nutzen.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="Dosya-Dashboard im fiktiven Workspace Storage review: 5 GB belegt, 1 GB im Papierkorb und Balken zur Kategorieaufteilung." width="1160" height="900" loading="lazy" decoding="async" /></a>
+  <a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="dosya-Dashboard im fiktiven Workspace Storage review: 5 GB belegt, 1 GB im Papierkorb und Balken zur Kategorieaufteilung." width="1160" height="900" loading="lazy" decoding="async" /></a>
   <figcaption>Dieses kontrollierte Beispiel ist mit 5 GB voll und nennt ausdrücklich 1 GB im Papierkorb. Die aufbewahrte ältere Archivversion erklärt die Nutzung über die zwei aktuellen Dateien hinaus. <a href="/screenshots/storage-breakdown-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
@@ -63,10 +63,10 @@ Jede aufbewahrte Dateiversion zählt mit voller gespeicherter Größe. Auch Elem
 3. Nennt die Meldung **this workspace** und eine Speichergrenze, bitten Sie den Inhaber oder einen Admin um Prüfung von **Einstellungen → Obergrenzen → Gesamte Workspace-Speicherobergrenze**.
 4. Bei einer Mitgliedergrenze prüfen Sie **Speicher pro Mitglied** und wer die aufbewahrten Daten hochgeladen hat.
 5. Bei maximaler Dateigröße oder gesperrtem Typ hilft Speicherbereinigung nicht. Beachten Sie stattdessen die genannte Regel.
-6. Wiederholen Sie nach Anpassung der zutreffenden Grenze einmal die Fehlerzeile, solange das Original verfügbar ist.
+6. Wiederholen Sie nach Anpassung der zutreffenden Grenze einmal den Upload aus der Fehlerzeile, solange das Original verfügbar ist.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/storage-quota-error-2026-10-12.webp"><img src="/screenshots/storage-quota-error-2026-10-12.webp" alt="Dosya-Upload-Warteschlange mit genauer kontoweiter Speicherablehnung für fiktives new-export-ZIP im vollen 5 GB-Konto." width="1160" height="900" loading="lazy" decoding="async" /></a>
+  <a href="/screenshots/storage-quota-error-2026-10-12.webp"><img src="/screenshots/storage-quota-error-2026-10-12.webp" alt="dosya-Upload-Warteschlange mit genauer kontoweiter Speicherablehnung für fiktives new-export-ZIP im vollen 5 GB-Konto." width="1160" height="900" loading="lazy" decoding="async" /></a>
   <figcaption>Der Fehler nennt die kontoweite Grenze: <strong>5 GB of 5 GB across all your workspaces</strong>. Lesen Sie die aktuelle Meldung. Vorgeschlagener Tarif und Werte können sich ändern. <a href="/screenshots/storage-quota-error-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
@@ -74,13 +74,13 @@ Jede aufbewahrte Dateiversion zählt mit voller gespeicherter Größe. Auch Elem
 
 1. **Aktuelle Dateien prüfen.** Laden Sie gemäß Aufbewahrungsrichtlinie benötigte Daten herunter oder sichern Sie sie anders.
 2. **Versionsverlauf prüfen.** Wählen Sie im Dateimenü **Versionsverlauf**. Standardmäßig bleiben höchstens **10 Versionen pro Datei**, sofern keine andere positive Obergrenze oder unbegrenzte Aufbewahrung eingestellt ist. Versionen im Free-Tarif älter als **7 Tage** kommen zusätzlich für Bereinigung infrage. Die neueste Version bleibt immer erhalten.
-3. **Gelöscht prüfen.** Öffnen Sie **Dateien → Gelöscht**. Normales Löschen verschob diese Elemente in den Papierkorb und gab ihre Datenmenge nicht frei.
+3. **Gelöscht prüfen.** Öffnen Sie **Dateien → Gelöscht**. Normales Löschen verschob diese Elemente in den Papierkorb und gab den belegten Speicher nicht frei.
 4. **Versehentlich Gelöschtes vor der Bereinigung wiederherstellen.** Die Wiederherstellung benötigt kein zusätzliches Kontingent, weil Papierkorbdaten weiter zählen.
-5. **Nur geprüfte Elemente endgültig löschen.** Nutzen Sie für gewählte Papierkorbeinträge **Endgültig löschen**, wenn sofortige Entfernung gewünscht ist. Die Bereinigung entfernt gespeicherte Versionen und gibt deren gemessene Bytes frei. Dosya kann dies nicht rückgängig machen.
+5. **Nur geprüfte Elemente endgültig löschen.** Nutzen Sie für gewählte Papierkorbeinträge **Endgültig löschen**, wenn sofortige Entfernung gewünscht ist. Die Bereinigung entfernt gespeicherte Versionen und gibt deren gemessene Bytes frei. dosya kann dies nicht rückgängig machen.
 6. Laden Sie die Workspace-Werte nach Abschluss neu. Müssen Daten bleiben, erweitern Sie die Kapazität oder bitten Sie den Inhaber um Änderung einer engeren Workspace-Zuteilung, statt zu löschen.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/file-versions-2026-10-10.webp"><img src="/screenshots/file-versions-2026-10-10.webp" alt="Dosya-Dialog Version history mit aufbewahrten Versionen einer Beispieldatei samt Nummern, Größen und Aktionen." width="400" height="560" loading="lazy" decoding="async" /></a>
+  <a href="/screenshots/file-versions-2026-10-10.webp"><img src="/screenshots/file-versions-2026-10-10.webp" alt="dosya-Dialog Version history mit aufbewahrten Versionen einer Beispieldatei samt Nummern, Größen und Aktionen." width="400" height="560" loading="lazy" decoding="async" /></a>
   <figcaption>Prüfen Sie aufbewahrte Versionen vor der Bereinigung. Die neueste Datei und alle gemäß Richtlinie aufbewahrten älteren Versionen belegen Speicher. <a href="/screenshots/file-versions-2026-10-10.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ Nach erfolgreicher endgültiger Bereinigung oder Kapazitätsänderung wächst di
 - Das Tarifkontingent des Inhabers gilt kontoweit für dessen Workspaces. Eine ausdrückliche Workspace-Grenze schränkt die Nutzung zusätzlich ein. Sie schafft keinen zusätzlichen Tarifspeicher und reserviert keine Bytes gegenüber anderen Workspaces.
 - Jede aufbewahrte Version zählt. Neue Versionen addieren ihre gesamte Größe, nicht nur die Differenz zur vorigen.
 - Im Papierkorb liegende Dateien und Ordner zählen bis zur endgültigen Bereinigung. Ihre Wiederherstellung braucht so keine inzwischen anderweitig genutzte Kapazität.
-- Die geplante Aufbewahrungsbereinigung entfernt Free-Versionen älter als 7 Tage und behält immer die neueste Version. Papierkorbeinträge kommen nach 7 Tagen auf Free oder 30 Tagen bei bezahlten Tarifen infrage. Der tägliche Auftrag garantiert keine minutengenaue Löschung.
+- Die geplante Aufbewahrungsbereinigung entfernt Versionen im Free-Tarif, die älter als 7 Tage sind, und behält immer die neueste Version. Papierkorbeinträge kommen nach 7 Tagen auf Free oder 30 Tagen bei bezahlten Tarifen infrage. Der tägliche Auftrag garantiert keine minutengenaue Löschung.
 - Workspace-Speicherhinweise und Quotenzeilen können bis zu **60 Sekunden** gecacht sein. Laden Sie nach abgeschlossener Bereinigung neu und lösen Sie währenddessen keine doppelten Bereinigungen aus.
 - Vorschau-Caches und Übertragungsfragmente sind technische Details. Nutzen Sie den im Produkt angezeigten Speicherwert und den genauen Ablehnungstext statt einer bloßen Schätzung anhand von Dateinamen.
 - Speicherkapazität ist von täglichen Übertragungs- oder Anfragekontingenten getrennt. Free-Protokoll- und Freigabelink-Grenzen können Übertragungen ohne vollen Speicher pausieren.
@@ -104,9 +104,9 @@ Nach erfolgreicher endgültiger Bereinigung oder Kapazitätsänderung wächst di
 
 **Der Gesamtwert in der Übersicht ist größer als meine aktuellen Dateien.** Prüfen Sie aufbewahrte Versionen, Gelöscht, andere Teammitglieder und Dateikategorien. Versionen und Papierkorb können erklären, warum Daten Speicher belegen, obwohl sie in der aktiven Dateiliste nicht sichtbar sind.
 
-**Gelöschte Dateien senken die Speichernutzung nicht.** Normales **Löschen** verschiebt nach Gelöscht. Dort zählen sie weiter. Nutzen Sie **Endgültig löschen** erst nach Prüfung und warten Sie die Quoten-Cache-Zeit ab, bevor Sie einen veralteten Zähler annehmen.
+**Gelöschte Dateien senken die Speichernutzung nicht.** Normales **Löschen** verschiebt die Dateien nach Gelöscht. Dort zählen sie weiter. Nutzen Sie **Endgültig löschen** erst nach Prüfung und warten Sie die Quoten-Cache-Zeit ab, bevor Sie einen veralteten Zähler annehmen.
 
-**Der aktive Workspace ist leer, aber der Fehler nennt alle Workspaces.** Der Inhabertarif gilt gemeinsam für alle eigenen Workspaces. Wechseln Sie durch diese und prüfen Sie Speicher, Versionen und Papierkorb.
+**Der aktive Workspace ist leer, aber der Fehler nennt alle Workspaces.** Der Inhabertarif gilt gemeinsam für alle eigenen Workspaces. Öffnen Sie diese nacheinander und prüfen Sie Speicher, Versionen und Papierkorb.
 
 **Downloads gehen, Uploads nicht.** Downloads lesen vorhandene Objekte. Uploads brauchen neue Kapazität und müssen die Workspace-Richtlinienprüfungen bestehen. Lesen Sie die begrenzende Bedingung im Upload-Fehler.
 
@@ -114,7 +114,7 @@ Nach erfolgreicher endgültiger Bereinigung oder Kapazitätsänderung wächst di
 
 **Nach endgültiger Löschung stimmt der Wert noch nicht.** Laden Sie nach Abschluss einmal neu und prüfen Sie den aktiven Workspace. Notieren Sie Zeitpunkt, Workspace, gelöschte Elemente und aktuelle Werte. [Kontaktieren Sie den Support](/troubleshooting/contact-support), ohne private Dateiinhalte zu senden.
 
-**Die Ablehnung nennt eine Workspace-Grenze.** Der genaue Text lautet `This workspace has a N GB storage limit and this doesn't fit.` Inhaber oder eine Rolle mit **Gesamte Speicherobergrenze ändern** können den Wert nur innerhalb des noch nicht zugeteilten Inhaberkontingents anheben.
+**Die Ablehnung nennt eine Workspace-Grenze.** Der genaue Text lautet `This workspace has a N GB storage limit and this doesn't fit.` Inhaber oder Mitglieder mit der Rollenberechtigung **Gesamte Speicherobergrenze ändern** können den Wert nur innerhalb des noch nicht zugeteilten Inhaberkontingents anheben.
 
 **Die Meldung nennt alle Ihre Workspaces.** Das bezeichnet den Pool des Inhaberkontos. Das Löschen im aktiven Workspace hilft. Daten in anderen eigenen Workspaces nutzen jedoch samt Versionen und Inhalten unter Gelöscht dasselbe Kontingent.
 

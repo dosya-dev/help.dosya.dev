@@ -1,0 +1,90 @@
+{
+  "title": {
+    "text": "デスクトップアプリを安全に再起動する",
+    "changed": false
+  },
+  "summary": {
+    "text": "dosyaを通常の終了手順で終了し、再び開きます。同期状態が保持され、中断した操作が再びキューに入り、受信途中のファイルが削除されます。",
+    "changed": true,
+    "why": "文のつながりを自然にしました。"
+  },
+  "verification": {
+    "text": "apps/desktop/src/main/index.ts、apps/desktop/src/main/quit-state.ts、apps/desktop/src/main/sync/index.ts、apps/desktop/src/main/lan-receive.ts、apps/desktop/src/main/vault-save.tsをもとにローカルで確認しました。本番クライアントのプロセスは再起動していません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "デスクトップを安全に再起動",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "デスクトップアプリのライフサイクル詳細",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "クラウドストレージ",
+    "changed": false
+  },
+  "alt7": {
+    "text": "現在の同期状態の記録、Quit dosyaの選択、5秒間の終了処理、再起動後の操作のキューへの再投入を示す4つのパネル。",
+    "changed": true,
+    "why": "文のつながりを自然にしました。"
+  },
+  "alt8": {
+    "text": "完全に終了して再起動した後のdosyaデスクトップの概要。セッションと再開した同期の状態を確認します。",
+    "changed": false
+  },
+  "body0": {
+    "text": "ウィンドウを閉じると通常はdosyaがトレイに隠れるため、実際に再起動するには**「dosya」を終了**またはアプリの終了コマンドを使います。この終了方法では、同期エンジンと受信先に限られた終了処理時間が与えられます。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14.webp\" alt=\"現在の同期状態の記録、Quit dosyaの選択、5秒間の終了処理、再起動後の操作の再キュー投入を示す4つのパネル。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>明示的な終了操作を行い、終了処理を待ってから、中断された作業が保留に戻ったことを確認してください。<a class=\"workflow-map-full\" href=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-restart-safely-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": true,
+    "why": "文のつながりを自然にしました。"
+  },
+  "body4": {
+    "text": "**始める前に**",
+    "changed": false
+  },
+  "body6": {
+    "text": "- 他のエディターでの作業を保存してください。dosyaは他のアプリに属する未保存の変更を保持できません。\n- 再起動後の状態と比較できるよう、対象のペアの状態と`N files not synced`の件数を記録してください。",
+    "changed": false
+  },
+  "body8": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. **同期 → 概要**を開き、実行中の転送、ペアの状態、ファイルエラーの件数を記録します。必要に応じて一時停止できますが、エンジンは変更を随時保存するため、一時停止は必須ではありません。\n2. トレイまたはメニューバーのメニューを開いて**「dosya」を終了**を選ぶか、OSのアプリ終了コマンドを使います。ウィンドウを閉じただけではプロセスの終了を確認できません。\n3. 終了まで最大5秒待ちます。dosyaは監視とポーリングを停止し、フォルダーへのアクセスを解放して、LAN受信とVaultの平文の書き込み先を中断してから、制限時間内の終了処理を完了します。\n4. dosyaを再び起動し、セッションが無効になっている場合はサインインします。セッションがないと同期エンジンは起動しません。アカウントを変更すると、別のアカウントにデータが見えるのを防ぐため、古いペアが外されます。\n5. **同期 → 概要**に戻ります。停止したプロセスで`running`のまま残ったデータベース操作は起動時に保留に戻り、同期が全体で一時停止されていなければ、有効なペアが再開します。\n6. 記録したペアの状態とエラー一覧を確認します。中断したLANまたはVaultの転送先に、完了したように見える不完全なファイルは残らないはずです。まだ転送が必要な元の操作は再試行してください。",
+    "changed": true,
+    "why": "文のつながりを自然にしました。"
+  },
+  "body12": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\"><img src=\"/screenshots/desktop-app-overview-2026-10-13.webp\" alt=\"完全に終了して再起動した後のdosyaデスクトップの概要。セッションと再開した同期の状態を確認します。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>再起動後、アカウント、ワークスペース、ペアの状態、保留中の作業を終了前に記録した内容と比較してください。<a href=\"/screenshots/desktop-app-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body14": {
+    "text": "## 完了後の状態",
+    "changed": false
+  },
+  "body16": {
+    "text": "エンジンは変更をその都度書き込むため、完了した同期の変更は記録されたままです。中断したキュー内の操作は、プロセス終了時の保存に依存せず、保留状態から再開します。",
+    "changed": false
+  },
+  "body18": {
+    "text": "dosyaがトレイに隠れただけの場合は、**「dosya」を終了**をもう一度選択してください。OSで強制終了すると通常の5秒間の終了処理が行われないことがありますが、次回起動時には実行中のまま残ったデータベース操作が再びキューに入ります。",
+    "changed": false
+  },
+  "body20": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body22": {
+    "text": "- [デスクトップアプリをインストールしてサインインする](/desktop/install-and-sign-in)\n- [デスクトップの更新を確認する](/desktop/desktop-check-updates)\n",
+    "changed": false
+  }
+}

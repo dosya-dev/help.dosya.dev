@@ -1,0 +1,47 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Confermare rapidamente la ricezione di un webhook",
+    "summary": "Verifica la firma del webhook dosya sul corpo originale, salva l’evento in modo persistente e restituisci una risposta 2xx entro il limite di dieci secondi.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}. Il comportamento in produzione per “Confermare rapidamente la ricezione di un webhook” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "confermare rapidamente webhook",
+    "keyword1": "affidabilità del ricevitore webhook",
+    "keyword2": "guida dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la verifica del timestamp entro 300 secondi e della firma sul corpo originale, il salvataggio persistente, la risposta 2xx entro dieci secondi e Success.",
+    "alt8": "Riferimento per la conferma rapida di un webhook: pagina panoramica REST API di dosya con link Get API Key e View SDKs.",
+    "body0": "dosya considera riuscita qualsiasi risposta HTTP 2xx. Il destinatario ha dieci secondi per verificare e confermare la richiesta: salva quindi i dati in modo persistente durante la richiesta e sposta il lavoro più lento a una fase successiva.",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}I quattro pannelli mostrano la verifica del timestamp entro 300 secondi e della firma sul corpo originale, il salvataggio persistente, la risposta 2xx entro dieci secondi e la conferma Success. {keep00024}Apri lo screenshot a dimensione intera{keep00025}.{keep00026}{keep00027}",
+    "body4": "## Passaggi",
+    "body6": "1. Leggi i byte intatti della richiesta e l’intestazione {keep00008} prima di analizzare il JSON. Separa i valori {keep00009} e calcola HMAC-SHA256 con il segreto di firma dell’endpoint su {keep00010}.\n2. Interpreta {keep00011} come intero sicuro e rifiutalo se differisce di oltre 300 secondi dall’orologio del destinatario. Confronta poi il digest calcolato con {keep00012} mediante un’operazione a tempo costante. Una firma scaduta, malformata o non corrispondente non deve mettere il payload in coda.\n3. Registra {keep00013}, {keep00014} e {keep00015}, poi salva in modo persistente l’evento originale verificato e il record di idempotenza del suo ID evento.\n4. Restituisci una risposta 2xx vuota o priva di dati sensibili appena la transazione è confermata. Completa chiamate API successive, elaborazione multimediale, notifiche e altri effetti lenti in un worker dopo la conferma.\n5. Mantieni l’intera richiesta sotto i dieci secondi. Un timeout, un errore di rete, un 3xx rimasto dopo l’unico reindirizzamento consentito da dosya o qualsiasi stato diverso da 2xx viene registrato come tentativo non riuscito.\n6. In {keep00039}, apri {keep00040} e verifica {keep00041}, lo stato della risposta e un tentativo. dosya conserva fino a 500 caratteri della risposta: non ripetere mai segreti o payload privati nel corpo di conferma.",
+    "body8": "Dopo un primo tentativo non riuscito, i nuovi tentativi sono previsti dopo 30 secondi, 2 minuti, 10 minuti, 1 ora e 6 ore. La scansione dei tentativi avviene ogni dieci minuti, quindi un tentativo può avvenire dopo il primo momento previsto.",
+    "body10": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}Riferimento per la conferma rapida di un webhook: pagina panoramica REST API di dosya con link Get API Key e View SDKs. {keep00033}Apri lo screenshot a dimensione intera{keep00034}.{keep00035}{keep00036}",
+    "body12": "## Risultato previsto",
+    "body14": "Un invio valido viene accettato una sola volta in modo persistente e riceve una risposta 2xx entro dieci secondi. {keep00042} mostra {keep00043}, mentre l’elaborazione lenta prosegue indipendentemente senza provocare nuovi tentativi.",
+    "body16": "**Le richieste valide scadono.** Sposta il lavoro dopo la conferma della coda persistente e controlla i timeout del proxy o della piattaforma; aumentare il lavoro del destinatario non cambia il limite di dieci secondi di dosya.",
+    "body18": "**La firma è diversa.** Calcola l’hash sui byte esatti ricevuti, inclusi gli spazi, invece che sul JSON serializzato di nuovo, e verifica con il segreto attuale dell’endpoint.",
+    "body20": "## Guide correlate",
+    "body22": "- [Verificare le firme webhook]({keep00037})\n- [Controllare gli invii]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Ricezione di un webhook rende webhook delivery nel contesto della conferma."
+    },
+    "verification": {
+      "term": "Conferma del webhook rende webhook delivery; codice sorgente rende source."
+    },
+    "alt8": {
+      "term": "Conferma di un webhook rende webhook delivery nel contesto."
+    },
+    "body6": {
+      "term": "Salva in modo persistente rende durable storage; endpoint è tecnico, separa è verbo e differisce rende away temporale."
+    },
+    "body10": {
+      "term": "Conferma di un webhook rende webhook delivery nel contesto."
+    },
+    "body18": {
+      "term": "Endpoint è un termine tecnico."
+    }
+  }
+}

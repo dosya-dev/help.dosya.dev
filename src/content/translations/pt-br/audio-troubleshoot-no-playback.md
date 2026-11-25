@@ -2,7 +2,7 @@
 {
   "articleId": "hc-audio-troubleshoot-no-playback",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Resolva a falha de um áudio que não começa a tocar",
   "summary": "Diagnostique áudio que não inicia no navegador, separando reprodução automática, acesso, transferência, decodificação, fila e arquivo de origem com verificações precisas.",
   "category": "files",
@@ -39,9 +39,9 @@ O navegador pode recusar áudio antes da permissão para tocar, ao buscar bytes 
 1. Abra o áudio afetado no visualizador web e pressione o controle visível **Tocar** uma vez. O navegador pode exigir uma ação direta sua antes de tocar.
 2. Confira se o tempo decorrido muda e se **Silenciar** está desligado, com volume acima de zero. Pressione M uma vez só se o ícone indicar áudio silenciado.
 3. Procure no player a mensagem **Este navegador não consegue decodificar este formato de áudio. Baixe o arquivo para reproduzir em outro app.** Ela indica que o navegador recusou o formato ou os bytes da mídia.
-4. Abra o MP3 válido pela mesma conta e pasta. Se tocar, baixe o arquivo de origem afetado e examine-o localmente. Se ambos falharem, teste novamente a sessão do navegador e o caminho de rede.
-5. Se **Up next** destacar outra linha, selecione diretamente a faixa desejada. Nome do arquivo, título incorporado e conteúdo audível podem divergir quando metadados foram copiados de outro arquivo.
-6. Compare num app para celular compatível quando for útil. Lembre que decodificadores e montagem da fila diferem entre plataformas.
+4. Abra um MP3 válido usando a mesma conta e a mesma pasta. Se tocar, baixe o arquivo de origem afetado e examine-o localmente. Se ambos falharem, teste novamente a sessão do navegador e o caminho de rede.
+5. Se **A seguir** destacar outra linha, selecione diretamente a faixa desejada. Nome do arquivo, título incorporado e conteúdo audível podem divergir quando metadados foram copiados de outro arquivo.
+6. Quando for útil, compare o comportamento em um app para celular compatível. Lembre que decodificadores e montagem da fila diferem entre plataformas.
 
 
 ### Recuperação e efeitos no arquivo

@@ -1,0 +1,190 @@
+{
+  "title": {
+    "text": "Caricare file tramite una richiesta di file",
+    "changed": false
+  },
+  "summary": {
+    "text": "Invia file senza account dosya, rispetta regole su estensioni, dimensioni e posti, recupera trasferimenti interrotti e conserva la ricevuta.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Fonti verificate localmente il 2026-10-14 rispetto a src/pages/upload-request/[token].astro, apps/api/src/pages/api/upload-request/[token].ts, apps/api/src/pages/api/upload-request/[token]/upload.ts, apps/api/src/pages/api/upload-request/[token]/files.ts, apps/api/src/pages/api/upload-request/[token]/unlock.ts, apps/api/src/pages/api/upload-request/[token]/multipart/init.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/part/[partNumber].ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/complete.ts, apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts, apps/api/src/lib/upload-request/guard.ts, apps/api/src/lib/upload-request/visitor.ts e test unitari mirati. Verificati scelta delle origini, stati esatti di chiusura ed errore, concorrenza di tre file e tre parti, soglia multipart di 50 MiB, parti da 10 MiB, riuso della sessione solo nella stessa pagina con tutte le richieste ripartite dalla parte uno, conferma server delle parti registrate senza nuovo caricamento nell’object storage, recupero da risposta persa tramite invii precedenti e ricevuta, interruzione multipart e rilascio del posto senza garanzia, esiti di annullamento con sessione completata o autorizzazione scaduta, autorizzazioni password di 30 minuti, identità visitatore di 30 giorni, controlli server su posti, estensioni, dimensione, quota e blocco cartella, contenuto della ricevuta ed eliminazione per ritiro. La precedente acquisizione di staging è obsoleta e rimossa nella correzione seguente; la ricevuta illustra ancora il timbro corrispondente. Correzione circoscritta del caricamento automatico verificata nelle fonti il 2026-10-22 rispetto a src/pages/upload-request/[token].astro (addFiles, start, render, percorsi di annullamento e ricevuta), apps/api/src/pages/api/upload-request/[token]/multipart/[sessionId]/abort.ts e test mirati. Le aggiunte accettate partono automaticamente, le righe attive mostrano percentuale e byte, l’annullamento rimuove le righe attive e Cancel all elimina quelle in attesa. Acquisizioni e mappe storiche controllate visivamente; riferimenti obsoleti rimossi e immagini conservate descrivono solo lo stato verificato. Data della revisione completa invariata. Nessuna richiesta o caricamento in produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "caricare file senza account",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "caricamento cliente richiesta di file",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "caricamento cloud ospite",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "limiti richiesta di file",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "riprendere caricamento file richiesto",
+    "changed": false
+  },
+  "keyword5": {
+    "text": "ricevuta caricamento file",
+    "changed": false
+  },
+  "keyword6": {
+    "text": "inviare cartella a dosya",
+    "changed": false
+  },
+  "alt10": {
+    "text": "Richiesta di file dosya completata con ricevuta verde che indica richiedente, ora di ricezione, dimensione totale e riferimento.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Una richiesta di file dosya ti permette di caricare nella cartella cloud scelta dal mittente senza creare un account. I file accettati iniziano a caricarsi appena li aggiungi; non c’è un pulsante di caricamento separato. Controlla richiesta e file scelti prima di aggiungerli. Il mittente riceve un file quando la sua riga è completa e la pagina mostra una ricevuta timbrata.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body4": {
+    "text": "### Verifica la richiesta prima di inviare",
+    "changed": false
+  },
+  "body6": {
+    "text": "- Se il link è inatteso, conferma il mittente tramite un canale affidabile.\n- Leggi nome dello spazio di lavoro, richiedente, titolo, messaggio e condizioni mostrate.\n- Controlla estensioni accettate, dimensione massima per file e posti rimasti.\n- Mantieni aperta la pagina finché ogni riga desiderata è ricevuta o mostra un errore chiaro.\n- Usa il file originale. Rinominare un’estensione non converte il contenuto.",
+    "changed": false
+  },
+  "body8": {
+    "text": "Una pagina scaduta indica **This request has expired**. Una richiesta revocata indica **This request was closed**. Un URL sconosciuto o errato indica **No request at this link**. In tutti i casi chiedi al mittente un link aggiornato invece di inviare ripetutamente il vecchio indirizzo.",
+    "changed": false
+  },
+  "body10": {
+    "text": "### Sblocca una richiesta protetta",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. Inserisci la password della richiesta in **Password** e scegli **Sblocca**.\n2. Se il valore è errato, la pagina mostra l’errore del server senza rivelare le regole della richiesta.\n3. **Too many attempts. Unlocking is paused for 15 minutes - ask the sender for the password rather than guessing.** Smetti di inserire password finché la pausa non termina.",
+    "changed": false
+  },
+  "body14": {
+    "text": "Un’autorizzazione riuscita dura 30 minuti. Se scade durante un trasferimento, la pagina mostra **Your access timed out** e **Unlock and continue**. Inserire di nuovo la password attuale permette ai file rimanenti di continuare; le righe già ricevute non vengono reinviate.",
+    "changed": false
+  },
+  "body16": {
+    "text": "### Aggiungi file o una cartella",
+    "changed": false
+  },
+  "body18": {
+    "text": "1. Prima di aggiungere file, inserisci **Your name (optional)** se utile. Su un link pubblico puoi anche inserire **Your email (optional)**; questi dati digitati non verificano l’identità.\n2. Se il mittente ha attivato le cartelle per mittente, controlla **La tua cartella** e **Your code**. dosya li usa per separare gli invii senza mostrare la struttura dello spazio di lavoro.\n3. Controlla nomi, contenuti, dimensioni e struttura delle cartelle nel selettore del dispositivo prima di confermare. Su desktop usa **Drop files here**, **Browse files** o **Choose a folder**. I dispositivi touch supportati offrono **Photo library**, **Take a photo** e **Browse files**. Anche trascinare o incollare file li aggiunge subito.\n4. I file accettati partono automaticamente. Controlla **This transfer**: le righe attive mostrano percentuale e byte trasferiti; quelle rifiutate mantengono il motivo.\n5. Rimuovi una riga in attesa o rifiutata indesiderata con il controllo annunciato come **Remove _filename_**. Una riga attiva offre invece **Cancel _filename_**. L’invio potrebbe essere già iniziato: l’annullamento non garantisce che nessun byte sia arrivato al server. Controlla ricevute o invii precedenti prima di decidere se ritirare il file.",
+    "changed": false
+  },
+  "body20": {
+    "text": "Una cartella scelta mantiene sottocartelle relative sicure sotto la destinazione del mittente. Un percorso che tenta di uscire dalla destinazione è rifiutato con **That folder path is not accepted - upload the files directly instead.**",
+    "changed": false
+  },
+  "body22": {
+    "text": "### Carica e attendi la ricevuta",
+    "changed": false
+  },
+  "body24": {
+    "text": "1. Aggiungere file accettati avvia automaticamente la coda. Mantieni aperta la pagina; non c’è un pulsante Upload con conteggio da premere.\n2. Controlla byte e percentuale di ogni riga. La pagina invia fino a tre file alla volta.\n3. Usa **Annulla** su una riga per fermare il trasferimento e rimuoverla. **Annulla tutto** annulla i trasferimenti attivi e rimuove le righe in attesa. Per inviare di nuovo un file annullato, aggiungilo solo dopo aver verificato che non esista già una copia ricevuta.\n4. Per una riga non riuscita leggi il messaggio esatto e scegli **Riprova** solo dopo aver corretto la causa.\n5. Attendi il timbro verde che indica che il richiedente **has this file** o **has these _N_ files**. Include dimensione totale ricevuta, data e ora locali e un riferimento composto dai primi 12 caratteri del token della richiesta.\n6. Scegli **Add more files** solo se restano posti ed è previsto un altro invio.",
+    "changed": false
+  },
+  "body26": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/request-upload-receipt-2026-10-12.webp\"><img src=\"/screenshots/request-upload-receipt-2026-10-12.webp\" alt=\"Richiesta di file dosya completata con ricevuta verde che indica richiedente, ora di ricezione, dimensione totale e riferimento.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>La ricevuta timbrata segnala la consegna. Un nome in coda o una percentuale da soli non dimostrano che il mittente abbia ricevuto il file nel cloud. <a href=\"/screenshots/request-upload-receipt-2026-10-12.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body28": {
+    "text": "## File grandi e tentativi",
+    "changed": false
+  },
+  "body30": {
+    "text": "I file fino a 50 MiB inclusi usano una richiesta. Una connessione interrotta può mostrare **The connection dropped. Nothing was saved.**, ma il messaggio del client non dimostra che il server non abbia registrato il file prima di perdere la risposta. Controlla ricevuta ed elenco degli invii precedenti e chiedi al mittente di verificare la destinazione prima di ripetere un caricamento dall’esito incerto. Se non esiste una copia ricevuta, **Riprova** reinvia il file intero.",
+    "changed": false
+  },
+  "body32": {
+    "text": "I file oltre 50 MiB usano multipart riprendibile con parti da 10 MiB. La pagina può inviare tre parti dello stesso file contemporaneamente. Finché la stessa pagina caricata conserva file sorgente e ID sessione, **Riprova** riusa la sessione ma ricomincia le richieste delle parti dalla parte 1. Il browser ritenta ogni richiesta; per una parte già registrata, il server restituisce il risultato salvato senza ricaricare quei byte nell’object storage. Il completamento verifica il totale ricevuto prima di registrare il file. Aggiornare la pagina perde coda in memoria, byte del file e contesto di ripresa; riselezionare dopo avvia un nuovo caricamento invece di riprendere la sessione. Un errore dopo la richiesta finale di completamento ha esito incerto: prima di scegliere **Riprova**, apri la stessa richiesta in un’altra scheda per controllare gli invii precedenti e chiedi al mittente se nessuna ricevuta conferma l’esito.",
+    "changed": false
+  },
+  "body34": {
+    "text": "Annullare o scartare una riga multipart ferma le richieste del browser e invia un tentativo di interruzione al server senza garanzia. Un’interruzione accettata tenta due scritture separate: terminare la sessione di caricamento e liberare il posto riservato nella richiesta. Entrambe possono restare in sospeso, quindi l’annullamento locale o una risposta riuscita non garantiscono il recupero immediato del posto. Un’autorizzazione password scaduta può impedire alla richiesta di interruzione di arrivare a quelle scritture; una sessione già completata restituisce un conflitto perché il file salvato mantiene legittimamente il posto conteggiato. Controlla lo stato della richiesta invece di presumere che l’annullamento locale abbia annullato il completamento sul server.",
+    "changed": false
+  },
+  "body36": {
+    "text": "## Limiti e controlli del server",
+    "changed": false
+  },
+  "body38": {
+    "text": "Il mittente sceglie estensioni, dimensione massima per file e numero massimo di file. dosya ricontrolla le regole al caricamento perché un altro visitatore può occupare l’ultimo posto dopo l’apertura della pagina.",
+    "changed": false
+  },
+  "body40": {
+    "text": "Tra le risposte esatte comuni:",
+    "changed": false
+  },
+  "body42": {
+    "text": "- **This request has reached its file limit.** Il proprietario può aumentare o rimuovere il massimo o creare un’altra richiesta. Se occorre rimuovere un invio indesiderato, la persona che lo ha caricato può ritirarlo definitivamente dalla pagina pubblica ancora attiva; la normale eliminazione del proprietario non restituisce quel posto.\n- **File type ._ext_ is not allowed. Accepted: ...** Scegli un file consentito o chiedi al mittente di cambiare la regola.\n- **File is too large. Maximum size is _N.N_ MB.** Usa un file più piccolo o una richiesta con un massimo per file più alto.\n- **This upload request can no longer accept files.** La destinazione è stata bloccata dopo la creazione della richiesta.\n- Un messaggio di quota indica che lo spazio di lavoro destinatario non ha abbastanza capacità del piano o dello spazio. Solo il proprietario può liberare o aggiungere spazio.",
+    "changed": false
+  },
+  "body44": {
+    "text": "Il server misura i byte ricevuti invece di fidarsi della dimensione dichiarata dal browser. Una richiesta può quindi rifiutare un file dopo un primo controllo del browser se il trasferimento finale viola una regola attuale.",
+    "changed": false
+  },
+  "body46": {
+    "text": "## Torna ai tuoi invii",
+    "changed": false
+  },
+  "body48": {
+    "text": "Per un normale link pubblico, dosya salva un segreto visitatore ad alta entropia in un cookie HttpOnly del browser per 30 giorni e conserva solo il suo hash con il caricamento. Riaprendo la stessa richiesta in quel browser puoi elencare e ritirare solo gli invii precedenti di quel visitatore. Un URL di invito usa il token destinatario per la stessa separazione.",
+    "changed": false
+  },
+  "body50": {
+    "text": "Cancellare i cookie, cambiare browser o perdere l’URL specifico del destinatario può rimuovere quella vista senza eliminare i file già consegnati. La pagina pubblica non elenca mai i file di un altro mittente o il resto dello spazio di lavoro di destinazione.",
+    "changed": false
+  },
+  "body52": {
+    "text": "Ritirare un caricamento precedente elimina quel file ricevuto dallo spazio di lavoro. La pagina pubblica non permette di annullare l’azione. Fallo solo se il mittente concorda che la copia consegnata debba essere rimossa.",
+    "changed": false
+  },
+  "body54": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body56": {
+    "text": "Ogni riga desiderata raggiunge lo stato ricevuto, il timbro registra la consegna e il mittente vede i file nel dettaglio della richiesta e nella destinazione scelta in File. Non serviva un account e la pagina pubblica non ha mostrato altri contenuti dello spazio di lavoro.",
+    "changed": false
+  },
+  "body58": {
+    "text": "## Risoluzione dei problemi",
+    "changed": false
+  },
+  "body60": {
+    "text": "**Una riga è rossa prima del caricamento.** Correggi il problema mostrato di estensione, file vuoto, dimensione o posti. Scegliere di nuovo la stessa origine non valida non cambia la regola.",
+    "changed": false
+  },
+  "body62": {
+    "text": "**Alcuni file sono riusciti e altri no.** Conserva la ricevuta per le righe completate. Riprova solo quelle non riuscite dopo aver risolto i rispettivi messaggi.",
+    "changed": false
+  },
+  "body64": {
+    "text": "**L’accesso è scaduto durante il gruppo di file.** Scegli **Unlock and continue**. Dopo una password valida i file rimanenti continuano; le righe ricevute restano tali.",
+    "changed": false
+  },
+  "body66": {
+    "text": "**La ricevuta esiste ma il mittente non trova il file.** Invia riferimento privato, nome, dimensione e ora della ricevuta. Il proprietario dovrebbe controllare dettaglio della richiesta, spazio di lavoro attivo e destinazione configurata.",
+    "changed": false
+  },
+  "body68": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body70": {
+    "text": "- [Creare una richiesta di file](/sharing/file-request)\n- [Impostare i limiti della richiesta](/sharing/request-limits)\n- [Proteggere una richiesta con password](/sharing/request-password)\n- [Invitare e seguire i mittenti](/sharing/request-recipients)\n- [Risolvere un caricamento rifiutato](/sharing/troubleshoot-file-request)\n- [Salvare una ricevuta di invio](/sharing/request-uploader-save-receipt)\n",
+    "changed": false
+  }
+}

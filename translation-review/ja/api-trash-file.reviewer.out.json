@@ -1,0 +1,50 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "APIでファイルをゴミ箱に移動する",
+    "summary": "trash_onlyを使用してファイルを冪等にゴミ箱へ移動し、削除済み一覧で確認します。2回目にフラグなしのDELETEを送ると全バージョンが完全に消去されるため避けてください。",
+    "verification": "2026-10-15にapps/api/src/pages/api/files/[id]/index.ts、apps/api/src/lib/files/delete-mode.ts、apps/api/src/pages/api/files/index.ts、apps/api/src/lib/access/rest-scope.tsをもとにローカルで確認しました。本番環境でのデータは削除していません。",
+    "keyword0": "API ファイル ゴミ箱",
+    "keyword1": "REST API変更操作の安全対策",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージAPI",
+    "alt7": "削除前の対象の読み取り、復元可能な削除の送信、安全な受領情報の確認、削除済みで同じIDを探す流れを4つのパネルで示しています。",
+    "alt8": "APIとSDKへのリンクがあるdosyaの開発者向け概要画面です。",
+    "body0": "自動処理で復元可能な削除を行う場合は`DELETE /api/files/:id?trash_only=1`を使用してください。この保護により繰り返し送信しても問題は起きません。フラグなしのDELETEの動作は状態に依存します。削除前のファイルはゴミ箱に移動し、既にゴミ箱にあるファイルは完全に消去します。",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" alt=\"削除前の対象の読み取り、復元可能な削除の送信、安全な受領情報の確認、削除済みで同じIDを探す流れを4つのパネルで示しています。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>削除前の対象の読み取り、復元可能な削除の送信、安全な受領情報の確認、削除済みで同じIDを探す流れを図で示しています。 <a class=\"workflow-map-full\" href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/api-trash-file-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body4": "## 始める前に",
+    "body6": "- フルアクセスのAPIキーを使用してください。ワークスペースのロールには、呼び出し元のファイルの場合は`delete_own_files`、他のオーナーのファイルの場合は`delete_any_file`が必要です。\n- 削除前にファイルID、名前、バージョン数、現在の親を記録してください。\n- 削除済みの項目は完全に消去するまでストレージを使用します。消去は取り消せません。",
+    "body8": "## 手順",
+    "body10": "1. 対象のメタデータを読み取り、IDが意図したワークスペースに属することを確認してください。既に削除済みの場合は、ジョブがその状態を明示的に扱う場合を除き停止します。\n2. Bearerキーを使用して`DELETE /api/files/file_id?trash_only=1`を送信してください。`permanent=1`は含めないでください。2つのフラグを併用することはできません。\n3. 最初のゴミ箱への移動では`{ \"ok\": true, \"permanent\": false }`を受け取ります。安全なリクエストを繰り返すと`{ \"ok\": true, \"already_trashed\": true }`が返る場合があります。\n4. `GET /api/files?deleted=1`を照会し、同じIDを探してください。フィルターやページ分割でも項目が見えなくなるため、通常の一覧にないことだけでは十分な証拠になりません。\n5. ゴミ箱への移動の受領情報をジョブの記録とともに保存してください。フラグなしの2回目のDELETEを一般的な再試行として送らないでください。サーバーはゴミ箱にある状態を消去の許可と解釈します。\n6. 完全な削除が明示的に承認された場合は`DELETE /api/files/file_id?permanent=1`を送信し、削除済み一覧から消えたことを確認してください。この操作は取り消せず、すべてのバージョンを復元できません。",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-api-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-api-overview-2026-10-13.webp\" alt=\"APIとSDKへのリンクがあるdosyaの開発者向け概要画面です。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>開発者向け概要画面には、このガイドで参照するAPIとSDKへのリンクがあります。 <a href=\"/screenshots/developer-api-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "body14": "## 期待される結果",
+    "body16": "安全なリクエストは削除前のファイルをゴミ箱に移動し、繰り返すと消去せずに`already_trashed`を返します。ストレージ使用量が減るのは、別途完全な削除をリクエストした後だけです。",
+    "body18": "## トラブルシューティング",
+    "body20": "**削除済み一覧にファイルがない場合** 再試行する前にページ分割、ワークスペース、レスポンスのステータスを確認してください。",
+    "body22": "**403が返る場合** キーのフルスコープ、オーナーの権限、ロックのルールを確認してください。",
+    "body24": "**フラグなしのDELETEのレスポンスが失われた場合** 次の呼び出しを行う前に通常の一覧と削除済み一覧の両方を確認してください。既にゴミ箱にある可能性がある項目に対してフラグなしで再試行しないでください。",
+    "body26": "## 関連ガイド",
+    "body28": "- [フォルダー操作を使用する](/developers/api-folder-operations)\n- [REST APIクイックスタート](/developers/rest-api-quickstart)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt7": {
+      "term": "文脈に合う訳を使用。用語集の別の意味や原文の別の語義には該当しません。"
+    },
+    "alt8": {
+      "term": "文脈に合う訳を使用。用語集の別の意味や原文の別の語義には該当しません。"
+    },
+    "body0": {
+      "term": "文脈に合う訳を使用。用語集の別の意味や原文の別の語義には該当しません。"
+    },
+    "body2": {
+      "term": "文脈に合う訳を使用。用語集の別の意味や原文の別の語義には該当しません。"
+    },
+    "body10": {
+      "term": "文脈に合う訳を使用。用語集の別の意味や原文の別の語義には該当しません。"
+    },
+    "body12": {
+      "term": "文脈に合う訳を使用。用語集の別の意味や原文の別の語義には該当しません。"
+    }
+  }
+}

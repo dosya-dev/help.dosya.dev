@@ -1,0 +1,89 @@
+{
+  "title": {
+    "text": "Creare una connessione remota rclone dedicata",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "summary": {
+    "text": "Crea una connessione remota WebDAV di rclone dedicata a un'attività con una chiave limitata per protocollo e spazio di lavoro, poi verifica la radice senza esporre il segreto salvato.",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "verification": {
+    "text": "Codice sorgente verificato localmente il 2026-10-14 rispetto a apps/help/src/content/articles/rclone-copy.md, apps/web/src/pages/integrations/webdav.tsx, apps/api/src/lib/webdav/auth.ts e apps/api/src/pages/webdav/[...path].ts. Il comportamento in produzione per “Creare una connessione remota rclone dedicata” non è stato verificato; questa revisione è in attesa di pubblicazione.",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "keyword0": {
+    "text": "rclone creare connessione remota dedicata",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "dettagli automazione rclone",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "guida di dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "integrazione spazio di archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Flusso in quattro passaggi: crea una chiave dedicata, copia l'URL WebDAV, configura il fornitore other con utente e password nascosta ed elenca la radice della connessione remota.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Riferimento per “Creare una connessione remota rclone dedicata”: pagina panoramica rclone di dosya.",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "body0": {
+    "text": "Crea una connessione remota WebDAV separata per ogni attività automatica o ambito di fiducia. Un nome descrittivo e una chiave API limitata per protocollo e spazio di lavoro permettono di verificare la destinazione effettiva senza condividere una credenziale con accesso esteso.",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14.webp\" alt=\"Flusso in quattro passaggi: crea una chiave dedicata, copia l'URL WebDAV, configura il fornitore other con utente e password nascosta ed elenca la radice della connessione remota.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Flusso in quattro passaggi: crea una chiave dedicata, copia l'URL WebDAV, configura il fornitore other con utente e password nascosta ed elenca la radice della connessione remota. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-create-dedicated-remote-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. In **Profilo → Chiavi API** di dosya, crea una chiave con un nome che identifichi il computer e l'attività. Scegli **Read only** per recuperare file o **Accesso completo** se l'attività carica, sposta o elimina file.\n2. In **Restrizioni e scadenza**, consenti **WebDAV**, vincola la chiave allo spazio di lavoro desiderato e aggiungi una scadenza se prevedi di sostituirla periodicamente. Salva la chiave completa quando viene mostrata.\n3. Apri **Integrazioni → WebDAV** in quello spazio di lavoro e copia l'intero indirizzo HTTPS di montaggio, inclusi percorso, caratteri codificati e barra finale.\n4. Esegui `rclone config`, scegli **New remote** e usa un nome univoco, ad esempio `dosya-archive`. Scegli `webdav`, il fornitore `other`, l'URL copiato, l'email del proprietario della chiave e la chiave API nel campo di immissione nascosta della password.\n5. Lascia vuoto **Bearer token**, rifiuta le modifiche avanzate per il primo test, salva la connessione remota e poi esegui `rclone config redacted dosya-archive` prima di condividere qualsiasi diagnostica.\n6. Esegui `rclone lsf dosya-archive:`. Una radice ordinaria elenca **Tutto**, **Documenti**, **Video**, **Immagini**, **Condiviso** e **Eliminato**; una chiave ancorata espone direttamente la cartella consentita.",
+    "changed": false
+  },
+  "body8": {
+    "text": "La password oscurata nella configurazione di rclone è protetta in modo reversibile, non crittografata. Limita il file di configurazione all'account dell'attività e non incollare mai una chiave in chiaro nei log o negli argomenti dei comandi.",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Riferimento per “Creare una connessione remota rclone dedicata”: pagina panoramica rclone di dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per “Creare una connessione remota rclone dedicata”: pagina panoramica rclone di dosya. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "body12": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body14": {
+    "text": "La connessione remota elenca solo l'ambito di accesso previsto in dosya, usa l'email del proprietario della chiave dedicata e non può operare fuori dall'ambito della chiave, dai protocolli scelti, dal vincolo a spazio di lavoro o cartella o dai permessi di appartenenza.",
+    "changed": false
+  },
+  "body16": {
+    "text": "`401 Unauthorized` indica un problema con la coppia email e chiave, la scadenza o la revoca. **This API key is not permitted to use WebDAV** e **This role is not permitted to use WebDAV** indicano controlli distinti. L'assenza di **Tutto** può essere corretta per una connessione remota ancorata.",
+    "changed": true,
+    "why": "Corregge la concordanza di genere."
+  },
+  "body18": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body20": {
+    "text": "- [Usare rclone con dosya](/integrations/rclone)\n- [Eseguire una prova di sincronizzazione con rclone](/integrations/rclone-sync-dry-run)\n",
+    "changed": false
+  }
+}

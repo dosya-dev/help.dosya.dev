@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-member-verify-accepted",
   "locale": "tr",
-  "revision": 1,
-  "title": "Daveti yeni kabul eden çalışma alanı üyesini doğrulama",
+  "revision": 3,
+  "title": "Daveti yeni kabul eden çalışma alanı üyesini doğrulayın",
   "summary": "Davetin etkin çalışma alanı üyeliğine dönüştüğünü, atanan rolü ve klasör kapsamını doğrulayın. Erişimi alıcının kendi oturumundan sınayın.",
   "category": "workspaces",
   "articleSlug": "workspace-member-verify-accepted",
@@ -26,7 +26,7 @@
 ---
 Kabul yalnızca e-postası davetle eşleşen oturum açmış hesapta başarılı olur. Sunucu üyeliği oluşturup daveti aynı işlemde kabul edildi olarak işaretler; ardından genel bakış sayfasına yönlendirir.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" alt="Kabul öncesi sayıları, bekleyen satırın kalkmasını, tam üye satırını ve izin verilen/verilmeyen erişim testlerini gösteren dört adımlı kabul edilen üye şeması." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Kabulü hem Ekip içinde hem alıcı oturumunda doğrulayın. Bekleyen satırın kaybolması tek başına geçerli izinleri kanıtlamaz. <a class="workflow-map-full" href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" alt="Kabul öncesi sayıları, bekleyen satırın kalkmasını, tam üye satırını ve izin verilen/verilmeyen erişim testlerini gösteren davet kabulünü doğrulayan dört adımlı şema." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Kabulü hem Ekip içinde hem alıcı oturumunda doğrulayın. Bekleyen satırın kaybolması tek başına geçerli izinleri kanıtlamaz. <a class="workflow-map-full" href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-accepted-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Başlamadan önce
 

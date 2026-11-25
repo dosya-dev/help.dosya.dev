@@ -1,0 +1,171 @@
+{
+  "title": {
+    "text": "dosya CLIでフォルダーをダウンロードする",
+    "changed": false
+  },
+  "summary": {
+    "text": "リモートフォルダーを特定して空のローカルフォルダーにツリーをダウンロードし、一部の失敗を確認して、名前とサイズを安全に比較します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14にソースを確認しました。apps/cli/src/commands/download.ts、apps/cli/src/resolver.ts、apps/cli/src/sync/remote.ts、apps/cli/src/sync/safe-path.ts、apps/api/src/pages/api/sync/download-manifest.ts、apps/cli/tests/unit/sync-safe-path.test.ts、apps/cli/tests/unit/sync-safe-path-symlink.test.ts、apps/cli/README.mdで再帰コマンドの構文、フォルダーの解決、スナップショット、相対パスの格納先の制限、500ファイルごとのマニフェスト、一時ファイル、出力と失敗時の動作を確認しました。ローカルリポジトリの証拠のみを使用し、本番環境へのリクエストは行っていません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "dosya CLI フォルダーダウンロード",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "再帰フォルダーダウンロード",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "クラウドフォルダーのダウンロード",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "dosya 再帰ダウンロード",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "フォルダーバックアップ CLI",
+    "changed": false
+  },
+  "alt8": {
+    "text": "確認済みのリモートパスから空の保存先にdosya CLIでフォルダーを再帰的にダウンロードし、ツリーとサイズを比較する流れ。",
+    "changed": false
+  },
+  "alt9": {
+    "text": "ターミナルの利用者向けに再帰フォルダーダウンロードコマンドを記載したdosya CLIの概要。",
+    "changed": false
+  },
+  "body0": {
+    "text": "`dosya download --recursive`を使うと、dosyaの1つのフォルダー以下にある表示可能なすべてのファイルを、相対ツリーを維持してローカルフォルダーにコピーできます。空の保存先から始めてください。再帰モードでは、返された各パスに書き込む際、ファイルごとの上書き確認は行われません。",
+    "changed": false
+  },
+  "body2": {
+    "text": "## コピー元と保存先を準備する",
+    "changed": false
+  },
+  "body4": {
+    "text": "認証情報にはワークスペースの読み取りアクセスが必要で、ワークスペースのロールはファイルへのアクセスとダウンロードを許可している必要があります。フォルダーへのアクセス制限、非表示のコンテンツ、ロックによって、スナップショットで取得できる範囲は狭まることがあります。",
+    "changed": false
+  },
+  "body6": {
+    "text": "まず親フォルダーを一覧表示し、フォルダーIDをコピーするか、正確なパスを確認してください。",
+    "changed": false
+  },
+  "body10": {
+    "text": "新しいローカルの保存先を作成し、空であることを確認してください。",
+    "changed": false
+  },
+  "body14": {
+    "text": "最後のコマンドに何か表示された場合は、別のフォルダーを選んでください。再帰ダウンロードでは、単一ファイル用コマンドの対話的な上書き確認、`--force`の確認、分割ダウンロードの再開用ファイル、ETagの整合性検証は適用されません。",
+    "changed": false
+  },
+  "body16": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\" alt=\"確認済みのリモートパスから空の保存先にdosya CLIでフォルダーを再帰的にダウンロードし、ツリーとサイズを比較する流れ。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>まずリモートフォルダーを特定し、ローカルの保存先を空に保ち、コマンドの終了後に完成したツリーをコピー元と比較してください。<a href=\"/screenshots/cli-download-folder-help-workflow-2026-10-14.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body18": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body20": {
+    "text": "ワークスペースからの相対パスを使います。",
+    "changed": false
+  },
+  "body24": {
+    "text": "代わりにフォルダーIDを使うか、参照にワークスペースを含めることもできます。",
+    "changed": false
+  },
+  "body28": {
+    "text": "`ws_ID:path`形式は`--workspace`より優先され、`--workspace`は保存済みの標準設定より優先されます。パスを解決できない場合は`No such folder: …`または`No such file or folder: …`が表示されます。再帰モードにファイルを指定すると失敗します。解決処理がフォルダーを明示的に要求するためです。",
+    "changed": true,
+    "why": "日本語として自然で明確な表現に整えました。"
+  },
+  "body30": {
+    "text": "コマンドはリモートのスナップショットを1回取得し、選択したフォルダー以下のパスを構築して、最大**500件のファイルID**ごとに一時ダウンロードURLを要求します。各オブジェクトはまず`.dosya-partial`のパスに書き込まれ、レスポンスが完了してから名前が変更されます。パストラバーサルや安全でないシンボリックリンクなど、保存先の外に出るサーバー提供パスは拒否されます。",
+    "changed": false
+  },
+  "body32": {
+    "text": "リモートフォルダーが空の場合、`No files to download.`と表示して正常に終了します。フォルダーはダウンロードしたファイルのパスによって表されるため、空の入れ子のサブフォルダーはローカルに作成されないことがあります。",
+    "changed": true,
+    "why": "日本語として自然で明確な表現に整えました。"
+  },
+  "body34": {
+    "text": "## 完了結果を確認する",
+    "changed": false
+  },
+  "body36": {
+    "text": "対話形式の出力は`Downloaded N file(s) to DEST/`で終わります。ファイルが1件失敗すると、`Failed: relative/path: HTTP STATUS`のような行を表示し、残りのファイルを処理して、完了したダウンロードの概要を表示した後、非ゼロで終了します。",
+    "changed": false
+  },
+  "body38": {
+    "text": "自動処理では構造化された出力を要求してください。",
+    "changed": false
+  },
+  "body42": {
+    "text": "JSONには`ok`、`downloaded`、`failures`があります。`ok: false`または失敗項目がある場合は、ローカルコピーが不完全と判断してください。完了したファイルは保存先に残るため、新しい空のフォルダーに再試行するか、部分的なツリーを意図的に調整するかを決めてください。2回目の実行がアトミックな置き換えになるとは限りません。",
+    "changed": false
+  },
+  "body44": {
+    "text": "## リモートとローカルの内容を比較する",
+    "changed": false
+  },
+  "body46": {
+    "text": "ローカルのツリーとサイズを変更せずに記録してください。",
+    "changed": false
+  },
+  "body50": {
+    "text": "件数、相対名、バイトサイズをdosyaフォルダーと比較してください。バックアップをより確実に検証するには、重要なファイルを`dosya download FILE -o NEW_PATH`で個別にダウンロードしてください。このコマンドはCLIが対応するETagの内容確認を行います。または、信頼できるアプリケーションレベルのチェックサムを計算して比較してください。再帰モードはHTTPの完了と報告された失敗を確認しますが、保存された全ファイルのハッシュは計算しません。",
+    "changed": false
+  },
+  "body52": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-cli-overview-2026-10-13.webp\" alt=\"ターミナルの利用者向けに再帰フォルダーダウンロードコマンドを記載したdosya CLIの概要。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>ローカルにインストールされたバージョンにここで示した再帰フラグがない場合は、最新のCLIビルドと`dosya download --help`を使ってください。<a href=\"/screenshots/developer-cli-overview-2026-10-13.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body54": {
+    "text": "## よくある失敗から復旧する",
+    "changed": false
+  },
+  "body56": {
+    "text": "**`Folder required.`** `--recursive`の後にリモートフォルダーを指定してください。例：`dosya download -r reports -o ./backup`。",
+    "changed": false
+  },
+  "body58": {
+    "text": "**`No workspace for \"…\".`** パスに`ws_ID:`を追加するか、`--workspace`を渡すか、標準のワークスペースを設定してください。",
+    "changed": false
+  },
+  "body60": {
+    "text": "**HTTPエラーがないのに一部のパスがない場合** キーまたはメンバーのアクセスがフォルダーに制限されていないか、コンテンツが非表示でないか、現在のロールにダウンロード権限があるかを確認してください。",
+    "changed": true,
+    "why": "日本語として自然で明確な表現に整えました。"
+  },
+  "body62": {
+    "text": "**ローカルファイルがすでに存在していた場合** 再帰モードは準備済みの保存先向けで、各パスの上書き確認は行いません。以前のローカルコピーが置き換えられた場合はバックアップから復元し、空のフォルダーでやり直してください。",
+    "changed": true,
+    "why": "日本語として自然で明確な表現に整えました。"
+  },
+  "body64": {
+    "text": "**途中で処理が止まった場合** 失敗の配列または標準エラー出力を確認して診断用に保存し、クリーンな検証には新しい保存先を使ってください。単一ファイルの`.dosya-download`による再開動作はフォルダーの再帰処理には適用されません。",
+    "changed": true,
+    "why": "日本語として自然で明確な表現に整えました。"
+  },
+  "body66": {
+    "text": "## 確認できる結果",
+    "changed": false
+  },
+  "body68": {
+    "text": "コマンドは失敗0件で正常終了し、保存先には選択したリモートサブツリーの表示可能なファイルと同じパスとバイトサイズが含まれます。既存のローカルフォルダーは、この管理されたダウンロードが始まるまで空のままでした。",
+    "changed": false
+  },
+  "body70": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body72": {
+    "text": "- [ファイルを個別にアップロード・ダウンロード](/developers/cli-transfer)\n- [CLIのワークスペースを確認](/developers/cli-workspace)\n- [Webアプリからフォルダーをダウンロード](/uploading/download-folder-archive)\n",
+    "changed": false
+  }
+}

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-workspace-storage-allocation",
   "locale": "de",
-  "revision": 1,
+  "revision": 3,
   "title": "Workspace-Speicherzuteilung prüfen",
   "summary": "Vergleichen Sie Kontospeicheranspruch, eigene Workspace-Belegung und gesetzte Obergrenzen. Erkennen Sie, welche Grenze den nächsten Upload blockiert.",
   "category": "workspaces",
@@ -25,22 +25,22 @@
   "sourceHash": "347bbc368829ced0c1d53638a0a227ebbb8692964b6285d2a3bf39171ac1af17"
 }
 ---
-dosya prüft bei zusätzlichen Bytes zwei Speichergrenzen: den Kontoanspruch des Inhabers und die optionale **Gesamte Workspace-Speicherobergrenze** des aktiven Workspace. Ein Upload muss beide einhalten.
+Wenn zusätzliche Bytes gespeichert werden sollen, prüft dosya zwei Speichergrenzen: den Kontoanspruch des Inhabers und die optionale **Gesamte Workspace-Speicherobergrenze** des aktiven Workspaces. Ein Upload muss beide einhalten.
 
 Eine gesetzte Workspace-Obergrenze begrenzt Uploads, reserviert aber keine Kapazität. Ein unbeschränkter anderer Workspace kann den gemeinsamen Inhaberspeicher nutzen. Alle gesetzten Obergrenzen zusammen dürfen den wirksamen Speicheranspruch des Inhabers nicht übersteigen.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-light-href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/storage-allocation-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/storage-allocation-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" alt="Speicherzuteilung prüfen: Kontoanspruch und Belegung mit der optionalen Gesamtspeicherobergrenze eines Workspace vergleichen." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Prüfen Sie vor Grenzänderung oder großer Übertragung, ob Kontospeicher oder Workspace-Obergrenze weniger verfügbare Kapazität lässt. <a class="workflow-map-full" href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-light-href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/storage-allocation-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-light-href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/storage-allocation-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/storage-allocation-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" alt="Speicherzuteilung prüfen: Kontoanspruch und Belegung mit der optionalen Gesamtspeicherobergrenze eines Workspaces vergleichen." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Prüfen Sie vor einer Änderung der Grenzen oder einer großen Übertragung, ob der Kontospeicher oder die Workspace-Obergrenze die verfügbare Kapazität stärker begrenzt. <a class="workflow-map-full" href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-light-href="/screenshots/storage-allocation-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/storage-allocation-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
 ## Zu vergleichende Werte
 
 | Anzeige | Bedeutung |
 | --- | --- |
-| **Ihr Speicher** in der Workspace-Übersicht | Kontogrenze, belegte Bytes aller eigenen Workspaces und übriger Anspruch. Geteilte Workspaces nutzen nicht Ihren Speicher. |
+| **Ihr Speicher** in der Workspace-Übersicht | Kontogrenze, belegte Bytes aller eigenen Workspaces und verbleibender Anspruch. Geteilte Workspaces nutzen nicht Ihren Speicher. |
 | **Zusammensetzung Ihres Speichers** | Grundtarif plus zulässige Pakete, Sonderspeicher, aktive Lizenzansprüche und Empfehlungen. Die Summe ist die durchgesetzte Kontogrenze. |
-| Workspace **belegt** | Dort berechnete Bytes, auch Inhalt im Papierkorb. |
-| **Gesamte Workspace-Speicherobergrenze** | Optionale feste Grenze dieses Workspace. Leer heißt keine eigene Obergrenze. Die Kontogrenze bleibt. |
-| **Noch zuzuteilen: … GB** | Ganze GB, die noch unter gesetzten Workspace-Obergrenzen zuteilbar sind. Nicht gleich freier Uploadkapazität. |
-| **Speicher pro Mitglied** | Zusätzliche Grenze der einem hochladenden Mitglied zugerechneten Bytes, unabhängig von der Workspace-Gesamtgrenze. |
+| Workspace **belegt** | Die diesem Workspace zugerechneten Bytes, einschließlich der Inhalte im Papierkorb. |
+| **Gesamte Workspace-Speicherobergrenze** | Optionale feste Grenze dieses Workspaces. Ein leeres Feld bedeutet, dass keine eigene Obergrenze gilt. Die Kontogrenze gilt weiterhin. |
+| **Noch zuzuteilen: … GB** | Ganze GB, die im Rahmen der festgelegten Workspace-Obergrenzen noch zugeteilt werden können. Dieser Wert entspricht nicht der freien Uploadkapazität. |
+| **Speicher pro Mitglied** | Zusätzliche Grenze für die Bytes, die einem hochladenden Mitglied zugerechnet werden, unabhängig von der Workspace-Gesamtgrenze. |
 
 
 Die Einstellungen nennen die Einheit **GB**. Durchgesetzt wird 1 GB = 1.073.741.824 Bytes. Obergrenzen werden als ganze GB gespeichert. Neue Uploads über einer Grenze werden abgewiesen. Gleichheit ist erlaubt.
@@ -55,7 +55,7 @@ Die Einstellungen nennen die Einheit **GB**. Durchgesetzt wird 1 GB = 1.073.741
 6. Der kleinere nicht negative Wert steht hier zur Verfügung. Ein paralleler Upload an anderer Stelle kann den verbleibenden Kontospeicher vor Ihrer Übertragung verringern.
 7. Tragen Sie nötige Änderungen als ganze GB ein und speichern Sie die Zeile. Inhaber und Admins sind dazu berechtigt. Für eine eigene Rolle sind **Einstellungen aufrufen** und **Gesamte Speicherobergrenze ändern** erforderlich.
 
-<figure class="help-screenshot"><a href="/screenshots/workspace-policy-security-2026-10-12.webp"><img src="/screenshots/workspace-policy-security-2026-10-12.webp" alt="Workspace-Obergrenzen als Referenz für Gesamtspeicher, Speicher pro Mitglied und noch zuzuteilende GB." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Die Obergrenzen des aktiven Workspace gelten getrennt vom Inhaberanspruch in der Workspace-Übersicht. <a href="/screenshots/workspace-policy-security-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/workspace-policy-security-2026-10-12.webp"><img src="/screenshots/workspace-policy-security-2026-10-12.webp" alt="Workspace-Obergrenzen als Referenz für Gesamtspeicher, Speicher pro Mitglied und noch zuzuteilende GB." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Die Obergrenzen des aktiven Workspaces gelten getrennt vom Inhaberanspruch in der Workspace-Übersicht. <a href="/screenshots/workspace-policy-security-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
 ## Nach Änderung einer Obergrenze
 
@@ -69,11 +69,11 @@ Die Einstellungen nennen die Einheit **GB**. Durchgesetzt wird 1 GB = 1.073.741
 
 **All … GB of your plan is already allocated to workspace limits. Lower another workspace's limit or upgrade your plan.** Die gesetzten Obergrenzen belegen den ganzen Anspruch. Senken Sie eine Grenze in einem anderen eigenen Workspace oder ergänzen Sie Speicher.
 
-**You can allocate at most … GB more (… of … GB already allocated to workspace limits).** Tragen Sie höchstens den Rest ein. Beim Bearbeiten wird die alte Zuteilung dieses Workspace vor Prüfung des Ersatzes wieder freigegeben.
+**You can allocate at most … GB more (… of … GB already allocated to workspace limits).** Tragen Sie höchstens den verbleibenden Betrag ein. Beim Bearbeiten wird die alte Zuteilung dieses Workspaces vor der Prüfung der neuen Zuteilung wieder freigegeben.
 
 **This workspace has a … GB storage limit and this doesn't fit. Empty the trash here or raise the limit in workspace settings.** Löschen Sie genug Papierkorbinhalt endgültig, verringern Sie die Übertragung oder erhöhen Sie die Grenze.
 
-**You've used … of … across all your workspaces.** Der Kontoanspruch begrenzt zuerst. Inhalt des aktiven Workspace hilft erst nach endgültiger Löschung. Verschieben in einen anderen eigenen Workspace senkt die Kontobelegung nicht.
+**You've used … of … across all your workspaces.** Hier begrenzt der Kontoanspruch den verfügbaren Speicher zuerst. Inhalte des aktiven Workspaces geben erst nach endgültiger Löschung Speicher frei. Das Verschieben in einen anderen eigenen Workspace senkt die Kontobelegung nicht.
 
 ## Erwartetes Ergebnis
 

@@ -1,0 +1,59 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Caricare un file tramite SFTP",
+    "summary": "Carica un file tramite SFTP di dosya, attendi che CLOSE lo completi, verifica i byte remoti ed evita la ripresa o i file vuoti non supportati.",
+    "verification": "Codice verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} e {keep00005}. Nessun file di produzione è stato caricato.",
+    "keyword0": "caricare file sftp",
+    "keyword1": "operazioni client SFTP",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Procedura in quattro passaggi: scegliere una cartella dosya scrivibile, controllare il limite attivo del file, caricare un nome univoco dal byte zero e attendere il risultato CLOSE finale.",
+    "alt8": "Panoramica SFTP di dosya con la fase Transfer che mostra il comando put per inviare un file locale.",
+    "body0": "SFTP riceve le parti di scrittura durante il trasferimento ma non avvia il caricamento nel cloud dosya finché il client non chiude l’handle del file. La conferma decisiva è un CLOSE riuscito, seguito da nome e dimensione remoti previsti. Una barra al 100% prima di quella risposta non è una conferma finale.",
+    "body2": "{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}Procedura in quattro passaggi: scegliere una cartella dosya scrivibile, controllare il limite attivo del file, caricare un nome univoco dal byte zero e attendere il risultato CLOSE finale. {keep00017}Apri lo screenshot a dimensione intera{keep00018}.{keep00019}{keep00020}",
+    "body4": "Usa una chiave {keep00032} per un normale client che deve navigare e caricare. Una chiave {keep00033} può inviare byte ma non scaricare e spesso non può eseguire gli elenchi attesi da un client grafico. Il ruolo dello spazio di lavoro deve consentire separatamente SFTP e i caricamenti di file.",
+    "body6": "## Passaggi",
+    "body8": "1. Connettiti a {keep00006}, apri lo spazio di lavoro desiderato ed entra in una cartella scrivibile esistente. Verifica il percorso di destinazione prima di scegliere il file locale.\n2. Scegli un’origine non vuota che non superi il limite SFTP attivo per file. Il servizio distribuito imposta 352 MiB; regole di dimensione dello spazio di lavoro, limiti di chiave o ruolo, quota e regole sulle estensioni possono ridurre il limite effettivo.\n3. Carica con un nome univoco usando {keep00007} o l’azione {keep00034} del client. Non usare append o ripresa: un handle di scrittura inizia senza il vecchio prefisso e le modalità non supportate di lettura-scrittura o aggiunta vengono rifiutate.\n4. Mantieni aperta la sessione dopo il completamento del contatore dei byte. Attendi il risultato CLOSE finale, che può ancora segnalare {keep00035}, {keep00008}, dettagli su regole o quota oppure **access to this workspace was revoked while the upload was in flight**.\n5. Elenca di nuovo la cartella e confronta la dimensione remota con l’origine locale. Apri {keep00036} di dosya nello stesso spazio di lavoro e verifica nome e posizione; la cache della cartella viene invalidata dopo il completamento riuscito.\n6. Se conta l’integrità, scarica l’oggetto caricato in un percorso locale diverso e confronta SHA-256. Rimuovi il file di prova sacrificabile solo tramite un percorso di eliminazione approvato dopo il confronto.",
+    "body10": "{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}Panoramica SFTP di dosya con la fase Transfer che mostra il comando put per inviare un file locale. {keep00026}Apri lo screenshot a dimensione intera{keep00027}.{keep00028}{keep00029}",
+    "body12": "Caricare su un nome di file esistente passa il suo ID al percorso di caricamento con versioni, cambiando i byte correnti e aggiungendo una versione invece di creare una copia indipendente. Conserva l’originale o usa un nuovo nome prima di sostituirlo. Un CLOSE a zero byte attualmente non crea alcun file.",
+    "body14": "Il gateway riprova risposte sicure ai limiti di frequenza e alcune parti multipart, ma non può garantire la ripresa persistente di un caricamento tra sessioni disconnesse. Se il risultato della chiusura è ambiguo, controlla destinazione e stato delle versioni prima di ripetere la scrittura.",
+    "body16": "## Risultato previsto",
+    "body18": "Il CLOSE finale riesce, l’elenco remoto e File di dosya mostrano nome, cartella e dimensione in byte previsti e una copia scaricata per verifica corrisponde all’origine locale. Un’eventuale sovrascrittura è riconosciuta come nuova versione corrente.",
+    "body20": "## Guide correlate",
+    "body22": "- [Connettere un client SFTP]({keep00030})\n- [Connettersi con SFTP usando una chiave limitata]({keep00031})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Remoti qualifica i byte."
+    },
+    "verification": {
+      "term": "Codice rende source."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "alt7": {
+      "term": "Procedura rende workflow."
+    },
+    "alt8": {
+      "term": "Transfer è il testo dello screenshot inglese."
+    },
+    "body0": {
+      "term": "Handle è termine SFTP e remoti qualifica nome e dimensione."
+    },
+    "body2": {
+      "term": "Procedura rende workflow."
+    },
+    "body8": {
+      "term": "Handle è termine SFTP, remota qualifica la dimensione e scegli rende select, non telecomando."
+    },
+    "body10": {
+      "term": "Transfer è il testo dello screenshot inglese."
+    },
+    "body18": {
+      "term": "Remoto qualifica l’elenco."
+    }
+  }
+}

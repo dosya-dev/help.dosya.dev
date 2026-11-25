@@ -1,0 +1,96 @@
+{
+  "title": {
+    "text": "通知設定が元に戻る問題を解決する",
+    "changed": true,
+    "why": "自然で分かりやすい表現に整えました。"
+  },
+  "summary": {
+    "text": "先行表示される保存状態、セッションとネットワークのエラー、端末の登録、サーバーで確認された値を調べ、元に戻る通知スイッチを修正します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14にapps/mobile/app/notification-settings.tsx、apps/mobile/src/notifications/api.ts、apps/web/src/pages/profile/notifications.tsx、apps/api/src/pages/api/me/notifications.tsと設定エンドポイントのテストを使ってローカルで検証しました。本番環境のスイッチは変更していません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "通知設定 元に戻る 修正",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "通知配信の診断",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "安全なクラウドストレージ",
+    "changed": false
+  },
+  "alt7": {
+    "text": "先行表示されたスイッチから保存失敗時のロールバック、サーバーからの再取得までの通知設定の復旧手順。",
+    "changed": false
+  },
+  "alt8": {
+    "text": "先行表示された変更を保存できなかった後、通知設定を開き直すためのdosyaプロフィール画面。",
+    "changed": false
+  },
+  "body0": {
+    "text": "通知スイッチはすぐに切り替わり、その後dosyaが1つのキーをサーバーに保存します。リクエストが失敗すると、クライアントは保存されなかった変更を以前の値に戻します。",
+    "changed": true,
+    "why": "自然で分かりやすい表現に整えました。"
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/notifications-fix-reverting-preferences-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/notifications-fix-reverting-preferences-help-workflow-2026-10-14.webp\" alt=\"先行表示されたスイッチから保存失敗時のロールバック、サーバーからの再取得までの通知設定の復旧手順。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>1項目を変更したら再読み込みし、保存された設定と一時的な表示を区別します。<a href=\"/screenshots/notifications-fix-reverting-preferences-help-workflow-2026-10-14.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. アカウントのメールアドレスを確認し、安定した接続で通知設定を開きます。\n2. グループまたは配信方法を1つだけ変更します。モバイルでは変更が先行表示され、ウェブでもPUTの応答前にスイッチが切り替わります。\n3. モバイルでは**保存できませんでした。もう一度お試しください。**、ウェブではサーバーエラーを伴う**Couldn’t save**の通知が表示されないか確認します。\n4. エラーが表示されなければ、設定画面を離れて開き直し、`/api/me/notifications`からGETで再取得します。\n5. プッシュ通知では端末の許可も確認します。モバイルでは端末を登録する前にサーバーに配信方法が保存されます。OSで許可を拒否しても正常に応答が返り、設定の通知が表示され、クエリが再取得されます。保存済みのアカウント値は元に戻らず、先行表示も明示的には削除されません。\n6. 認証済みセッションまたはネットワークを復旧してから再試行します。1件の書き込み失敗を調べている間は、複数の値を素早く切り替えないでください。",
+    "changed": false
+  },
+  "body8": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-profile-identity-2026-10-12.webp\"><img src=\"/screenshots/account-profile-identity-2026-10-12.webp\" alt=\"先行表示された変更を保存できなかった後、通知設定を開き直すためのdosyaプロフィール画面。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>アカウント設定を再取得すると、サーバーに保存されたスイッチの状態を確認できます。<a href=\"/screenshots/account-profile-identity-2026-10-12.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body10": {
+    "text": "エンドポイントは部分的なマップを受け付け、認識された配信方法、14個のグループキー、または対応する`type:`の個別設定のみを保存します。APIキーではこれらのアカウント設定を変更できません。このルートにはセッション認証が必要です。別の開いているセッションでの編集を上書きしないよう、クライアントはリクエストごとに変更したキーを1つだけ送信します。",
+    "changed": false
+  },
+  "body12": {
+    "text": "## 確認できる結果",
+    "changed": false
+  },
+  "body14": {
+    "text": "画面を開き直すと、サーバーで確認された意図どおりの値が表示されます。プッシュ通知では、OSの許可と端末の登録もアカウントの配信設定と一致します。",
+    "changed": false
+  },
+  "body16": {
+    "text": "## トラブルシューティング",
+    "changed": false
+  },
+  "body18": {
+    "text": "**値がすぐに元に戻る場合** 保存リクエストが失敗し、先行表示された画面が元に戻りました。必要に応じて再認証し、再接続して、1項目の変更をやり直してください。",
+    "changed": false
+  },
+  "body20": {
+    "text": "**許可を拒否した後もプッシュ通知が有効と表示される場合** 端末の設定で通知を許可し、プッシュ通知をオフにしてからオンにしてください。配信設定の保存と端末への登録は別の操作です。",
+    "changed": false
+  },
+  "body22": {
+    "text": "**別の端末で設定が変更された場合** 両方のセッションを再読み込みしてください。部分的な書き込みにより、古い画面から古い設定マップ全体が意図的に送信されることはありませんが、同じキーには最後に保存された値が適用されます。",
+    "changed": false
+  },
+  "body24": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body26": {
+    "text": "- [ロールバック後に設定の仕組みを確認する](/account/notification-preferences)\n- [設定の保存後に配信をテストする](/troubleshooting/notifications)\n",
+    "changed": false
+  }
+}

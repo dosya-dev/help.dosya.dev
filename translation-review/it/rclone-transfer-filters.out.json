@@ -1,0 +1,76 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Filtrare file in un trasferimento rclone",
+    "summary": "Escludi file con le regole rclone, controlla i percorsi selezionati, simula una copia WebDAV dosya e verifica i byte senza eliminazioni sync accidentali.",
+    "verification": "Verificato il 2026-10-14 rispetto all’implementazione e ai test del repository locale. Evidenze: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}. Riferimenti ufficiali: https://rclone.org/filtering/; https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_check/; https://rclone.org/docs/; https://rclone.org/commands/rclone_obscure/. I comandi esterni derivano dalle fonti e sono verificati su dati locali temporanei dove indicato; nessuna credenziale di produzione o scrittura remota usata. Le acquisizioni esistenti mantengono l’ambito originale. Correzione: sostituita l’illustrazione precedente con un diagramma derivato dalle fonti e dalla guida attuale; controllati entrambi i temi 1200x675 senza testo tagliato e il comportamento a pagina stretta e a dimensione intera. I diagrammi mostrano le fasi dei comandi, non un’interfaccia inventata.",
+    "keyword0": "escludere file dal trasferimento rclone",
+    "keyword1": "filtro rclone filter-from",
+    "keyword2": "regole inclusione ed esclusione",
+    "keyword3": "caricamento WebDAV",
+    "alt7": "Diagramma: elenca i percorsi scelti da transfer.rules, prova ed esegui la stessa copia filtrata, poi confronta i byte selezionati nella destinazione.",
+    "body0": "Usa i filtri rclone per escludere da un trasferimento copie di sicurezza, cartelle temporanee o estensioni indesiderate. Elenca prima i percorsi selezionati, poi prova {keep00082} con le stesse regole. Un filtro limita un comando client; non limita ciò a cui può accedere una credenziale dosya rubata.",
+    "body2": "{keep00067}{keep00068}{keep00069}{keep00070}{keep00071}{keep00072}{keep00073}{keep00074}Diagramma: elenca i percorsi scelti da transfer.rules, prova ed esegui la stessa copia filtrata, poi confronta i byte selezionati nella destinazione. {keep00075}Apri lo screenshot a dimensione intera{keep00076}.{keep00077}{keep00078}",
+    "body4": "## Prima di iniziare",
+    "body6": "Gli esempi caricano il {keep00083} di {keep00014} in una cartella esistente {keep00015} tramite una connessione WebDAV chiamata {keep00016}. Crea una struttura di origine innocua con {keep00017}, {keep00018}, {keep00019} e {keep00020}; scegli una destinazione senza file importanti.",
+    "body8": "Per configurare una nuova connessione, crea una chiave in {keep00084}. Scegli {keep00085}, seleziona {keep00086} e in {keep00087} consenti **WebDAV**. Salva la chiave completa {keep00021} quando la generi. In **Integrazioni → WebDAV** copia l’intero URL HTTPS di montaggio. Esegui {keep00022}, scegli una nuova connessione {keep00023}, Vendor {keep00024}, quell’URL, l’email del proprietario come User e la chiave API nella richiesta nascosta Password. Mantieni privata la configurazione: l’offuscamento della password rclone è reversibile.",
+    "body10": "Un montaggio normale elenca sei raccolte; scrivi tramite {keep00025}, non in una vista intelligente come {keep00026}. Con una chiave ancorata a una cartella, gli elementi della cartella scelta sono già alla radice: sostituisci {keep00027} sotto con {keep00028}. Crea prima la destinazione in File o con {keep00029}. Permessi della chiave e ruolo nello spazio di lavoro devono entrambi consentire WebDAV e il trasferimento; l’accesso completo non può ampliare il ruolo.",
+    "body12": "## Passaggi: escludi file e prova il trasferimento",
+    "body14": "1. **Verifica i due percorsi.** Il primo argomento di copy è l’origine; il secondo riceve i file. Per scaricare, inverti i percorsi e scegli una destinazione locale vuota. Questi esempi non usano mai {keep00030}.\n2. **Elenca i file di origine selezionati.** Le opzioni {keep00031} ripetute omettono file {keep00032} ovunque e la struttura {keep00033} al primo livello:",
+    "body18": "Nella struttura di esempio attenditi {keep00034} e {keep00035}. Non dovrebbero apparire {keep00036} o {keep00037}. Una {keep00038} iniziale ancora la regola alla **radice dell’argomento di origine**; {keep00039} non esclude {keep00040}. {keep00041} attraversa i separatori di directory, mentre {keep00042} resta in un segmento del percorso. Usa barre oblique nei pattern su ogni piattaforma. Maiuscole e minuscole contano, a meno che tu non aggiunga volutamente {keep00043}.",
+    "body20": "3. **Prova senza scrivere.** Mantieni esattamente gli stessi filtri:",
+    "body24": "Leggi percorsi previsti ed eventuali errori. Una simulazione può contattare o elencare la destinazione, ma non carica i file previsti; i contatori simulati non provano che i byte siano arrivati. Se è selezionato un nome inatteso, correggi la regola e ripeti elenco e anteprima.",
+    "body26": "4. **Esegui la copia verificata.** Rimuovi solo {keep00044} e mantieni percorsi e regole:",
+    "body30": "Racchiudi i pattern tra virgolette affinché la shell passi il carattere jolly a rclone. Le virgolette singole funzionano negli esempi con shell POSIX e PowerShell; usa le doppie nel Prompt dei comandi Windows. Non usare {keep00045} al posto di un filtro.",
+    "body32": "## Includi tipi selezionati o ordina regole miste",
+    "body34": "Per i soli PDF usa la famiglia di inclusione da sola:",
+    "body38": "{keep00046} aggiunge implicitamente una regola finale che esclude tutto. Se servono sia tipi consentiti sia eccezioni, usa **solo** la famiglia filter, senza mescolare {keep00047}, {keep00048} e {keep00049}. Crea {keep00050} fuori dalla struttura di origine con questo contenuto:",
+    "body42": "Le regole sono eseguite dall’alto verso il basso; vince la prima corrispondenza. {keep00051} da solo non rifiuta tutto il resto, quindi qui {keep00052} finale è essenziale. Sono supportati commenti {keep00053} e {keep00054} su righe intere; un commento sulla stessa riga diventa parte del pattern. Mantieni lo stesso file per tutta la procedura:",
+    "body46": "Per la struttura di esempio il file di regole seleziona {keep00055} e {keep00056}. {keep00057} legge i byte per confrontarli e consuma la quota di download. {keep00058} controlla i file selezionati dall’origine senza richiedere che la destinazione sia priva di elementi aggiuntivi. Uscita zero, elenco previsto e verifica dei byte riuscita attestano il risultato della copia filtrata; un’uscita diversa richiede indagine.",
+    "body48": "## Risultato previsto e rischi di eliminazione",
+    "body50": "Vengono copiati solo i file scelti dalle regole verificate. I file locali esclusi restano sul computer e il normale {keep00088} non elimina gli oggetti presenti solo nella destinazione. Nomi corrispondenti possono comunque essere sostituiti se rclone decide di trasferirli; dosya scrive una nuova versione con conservazione limitata, senza garantire un recupero permanente.",
+    "body52": "Se cambi il comando in {keep00089}, i file della destinazione nell’ambito selezionato possono essere eliminati per corrispondere all’origine. Di norma i percorsi esclusi sono protetti dall’eliminazione sync; {keep00059} rimuove la protezione e può eliminare proprio i file nascosti dai filtri. {keep00060} ignora i filtri. Non usarli come scorciatoia per pulire questa prova. L’eliminazione remota sposta i file idonei nel cestino e ne revoca i link di condivisione; un’eliminazione nella destinazione locale non è recuperabile dal cestino dosya.",
+    "body54": "## Risoluzione dei problemi",
+    "body56": "**Non è selezionato nulla.** Controlla barra relativa alla radice, maiuscole e minuscole e se hai indicato solo una directory ({keep00061}) invece dei suoi file ({keep00062}). {keep00063} mostra le regole applicate; non cambiare direzione del trasferimento mentre controlli i pattern.",
+    "body58": "**Un’eccezione viene ignorata.** Metti l’esclusione prima dell’inclusione più ampia nel file dei filtri. Mescolare famiglie di filtri non conserva l’ordine visivo della riga di comando; converti il comando in un unico file {keep00064}.",
+    "body60": "**403, blocco o rifiuto per quota.** I filtri non aggirano restrizioni di ruolo o chiave, destinazioni bloccate, estensioni vietate o spazio disponibile. Il caricamento WebDAV richiede Content-Length e una cartella superiore esistente. Per un 429 rispetta Retry-After e riduci la concorrenza del client; più flussi GET di intervallo possono richiedere {keep00065} oltre a {keep00066} durante il download.",
+    "body62": "## Guide correlate",
+    "body64": "- [Configurare una connessione rclone dosya]({keep00079})\n- [Capire le eliminazioni di copy e sync]({keep00080})\n- [Regole ufficiali dei filtri rclone]({keep00081})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "verification": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "alt7": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body2": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body6": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body8": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body42": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body46": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body50": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body52": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    },
+    "body64": {
+      "term": "Sync è il comando letterale; remoto qualifica un’operazione o un percorso, download è sostantivo e select significa scegliere. Gli altri avvisi riguardano parole con significato diverso nel contesto."
+    }
+  }
+}

@@ -2,7 +2,7 @@
 {
   "articleId": "hc-vault-transfer-stalled",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Takılan Vault aktarımını teşhis edin",
   "summary": "Takılmış görünen Vault yükleme/indirmesini teşhis edin. Bellek işlemesini ve sıralı dosyaları dikkate alın; tamamlanan işlemi tekrarlamadan yeniden deneyin.",
   "category": "files",
@@ -24,9 +24,9 @@
   "sourceHash": "65bc8c4cb4f22292e193f4d1909feef619d22c339191b344424e2da56121ce77"
 }
 ---
-Mevcut Vault, dosya bazında ilerleme yerine ortak tek meşgul durumu gösterir. Seçilen her yüklemeyi tarayıcı belleğine okur; sırayla şifreleyip yükler, klasörü yeniler, tek başarı veya hata bildirir.
+Mevcut Vault, dosya bazında ilerleme yerine tüm dosyalar için işlemin sürdüğünü belirten tek bir durum gösterir. Seçilen her yüklemeyi tarayıcı belleğine okur; sırayla şifreleyip yükler, klasörü yeniler, tek başarı veya hata bildirir.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-light-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" alt="Vault meşgul durumunu bekleme, bağlantı/depolama kontrolü, tam hatayı okuma ve tek dosyayı yeniden denemenin temaya uyumlu dört adımı." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Harita, var olmayan kuyruk yerine mevcut tek meşgul durumlu aktarımı yansıtır. <a class="workflow-map-full" href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-light-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-light-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" alt="Vault meşgul durumunu bekleme, bağlantı/depolama kontrolü, tam hatayı okuma ve tek dosyayı yeniden denemenin temaya uyumlu dört adımı." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Harita, var olmayan kuyruk yerine işlemin sürdüğünü tek bir durumla gösteren mevcut aktarımı yansıtır. <a class="workflow-map-full" href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-light-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/vault-transfer-stalled-workflow-map-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
 ## Adımlar
 
@@ -37,13 +37,13 @@ Mevcut Vault, dosya bazında ilerleme yerine ortak tek meşgul durumu gösterir.
 5. Tekrar denemeden klasörü yenileyin. Son yenileme/bildirim hata verse de önceki işlem kaydedilmiş olabilir. Adın zaten bulunduğunu kontrol edin.
 6. Bir seferde küçük tek dosya yüklemeyi veya indirmeyi deneyin. Vault açık metni en fazla 4 MiB’lik parçalara böler. Web durum yönetimi yine seçili dosyayı veya yeniden oluşturulan indirmeyi bellekte tutar.
 
-**Eşzamanlılıkta kurtarma.** Çalışma alanı anahtarı yenilenirse şifrelenmiş istemci anahtar korumasını yenileyip dosya kaydını en fazla beş kez deneyebilir. Sürekli değişen yoğun çalışma alanı sonsuz beklemek yerine sonunda hata döndürebilir.
+**Eşzamanlılıkta kurtarma.** Çalışma alanı anahtarı yenilenirse istemci, anahtarın şifreleme korumasını yenileyip dosya kaydını en fazla beş kez deneyebilir. Sürekli değişen yoğun çalışma alanı sonsuz beklemek yerine sonunda hata döndürebilir.
 
 **Arka planda sürme garantisi yoktur.** Tarayıcı Vault akışı, sekme kapandıktan veya cihaz uyuduktan sonra aktarımın süreceğini vaat etmez. Büyük dosyada tarayıcı etkin kalsın. Çok sayıda sekmenin oluşturduğu bellek yükünden kaçının.
 
 ## Beklenen sonuç
 
-Yeniden denenen öğe yenilenmiş şifreli klasörde bir kez görünür veya bildirilebilecek belirli hata üretir. Mevcut Vault’un sunmadığı ilerleme yüzdesi veya sürdürülebilir kuyruğa dayanmazsınız.
+Yeniden denenen öğe, şifreli klasör yenilendiğinde bir kez görünür veya bildirebileceğiniz belirli bir hata verir. Mevcut Vault'un sunmadığı ilerleme yüzdesini veya devam edilebilir kuyruğu esas almazsınız.
 
 ## İlgili kılavuzlar
 

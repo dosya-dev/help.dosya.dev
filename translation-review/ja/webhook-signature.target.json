@@ -1,0 +1,182 @@
+[
+  {
+    "key": "title",
+    "context": "HELP MODE: title metadata. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "dosyaのWebhook署名を検証する"
+  },
+  {
+    "key": "summary",
+    "context": "HELP MODE: summary metadata. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 190,
+    "text": "変更されていないリクエスト本文に対してX-Dosya-SignatureのタイムスタンプとHMACを検証し、再送されたリクエストを拒否して、公開されたシークレットを安全にローテーションします。"
+  },
+  {
+    "key": "verification",
+    "context": "HELP MODE: verification metadata. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 678,
+    "text": "2026-10-14に実装を確認しました。apps/api/src/lib/webhooks/sign.ts、apps/api/src/lib/webhooks/sign.unit.test.ts、apps/api/src/lib/webhooks/deliver.ts、apps/api/src/lib/webhooks/deliver.unit.test.ts、apps/api/src/pages/api/webhooks/[id]/roll-secret.ts、apps/web/src/pages/integrations/webhooks.tsx、src/pages/developer/api.astroでヘッダー形式、HMACの入力、SHA-256の出力、1回だけのシークレット表示、生のリクエスト配信、ローテーションの動作を検証しました。ローカルのリポジトリ資料のみを確認し、本番環境へのリクエストは行っていません。"
+  },
+  {
+    "key": "keyword0",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "X-Dosya-Signature 署名ヘッダー"
+  },
+  {
+    "key": "keyword1",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook 署名 検証"
+  },
+  {
+    "key": "keyword2",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook HMAC SHA-256"
+  },
+  {
+    "key": "keyword3",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook 署名シークレット"
+  },
+  {
+    "key": "keyword4",
+    "context": "HELP MODE: Search keyword. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "Webhook 再送 防止"
+  },
+  {
+    "key": "alt8",
+    "context": "HELP MODE: Screenshot alternative text. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 180,
+    "text": "dosyaのWebhook本文を保持し、タイムスタンプを確認してHMAC-SHA256を計算し、その後にイベントを解析する検証手順。"
+  },
+  {
+    "key": "alt9",
+    "context": "HELP MODE: Screenshot alternative text. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 123,
+    "text": "dosyaのZapier設定ページ。カスタムWebhookエンドポイントに表示される署名シークレットとは別です。"
+  },
+  {
+    "key": "body0",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 396,
+    "text": "JSONを解析したり処理を開始したりする前に、すべてのWebhookを検証してください。dosyaはエンドポイントの`whsec_`シークレットで正確なリクエスト本文に署名し、その結果を`X-Dosya-Signature`で送信します。有効な署名はそのシークレットの所持を証明しますが、後続のジョブに必要な認可チェックの代わりにはなりません。"
+  },
+  {
+    "key": "body2",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 署名の仕様"
+  },
+  {
+    "key": "body4",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "ヘッダーは次の正確な形式です。"
+  },
+  {
+    "key": "body8",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 402,
+    "text": "`HMAC-SHA256(secret, timestamp + \".\" + raw_body)`を計算し、32バイトのダイジェストを`v1`と定数時間の操作で比較してください。`raw_body`は変更されていないHTTPエンティティのバイトデータを意味します。JSONの解析と再シリアライズ、空白の変更、Unicodeの正規化、改行コードの変換は異なるダイジェストを生成します。"
+  },
+  {
+    "key": "body10",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 467,
+    "text": "再送の防止には`t`の値を使用してください。dosyaのAPIリファレンスは、受信側の現在時刻から**300秒**を超えて離れた署名を拒否することを推奨しています。受信側の時計を同期し、イベントをキューに追加する前にタイムスタンプを評価してください。この5分間の確認を行うのは受信側です。dosyaはアプリケーションが確認を実施したかを把握できません。"
+  },
+  {
+    "key": "body12",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 1573,
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webhook-signatures-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-signatures-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-signatures-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webhook-signatures-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webhook-signatures-workflow-map-2026-10-14.webp\" alt=\"dosyaのWebhook本文を保持し、タイムスタンプを確認してHMAC-SHA256を計算し、その後にイベントを解析する検証手順。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>まずバイトデータを取得し、古いタイムスタンプを拒否して固定長のダイジェストを比較し、認証成功後にのみJSONを解析します。<a class=\"workflow-map-full\" href=\"/screenshots/webhook-signatures-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/webhook-signatures-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/webhook-signatures-workflow-map-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>"
+  },
+  {
+    "key": "body14",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 手順"
+  },
+  {
+    "key": "body16",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 259,
+    "text": "元の本文を含む`Buffer`を取得できるようルートを設定してください。フレームワークのJSONミドルウェアは本文を消費または変換することが多いため、全体に適用されるJSONパーサーより前にこのルートで生の本文を扱う設定を行います。"
+  },
+  {
+    "key": "body20",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 548,
+    "text": "`rawBody`には解析済みのオブジェクトではなく`Buffer`を渡してください。関数が`ok: true`を返したらJSONを解析し、期待する最上位の`id`、`type`、`created`、`workspace_id`、`data`を確認して、イベントIDを一意の重複排除ストアに書き込みます。永続的な受け入れ後に2xxを返してください。dosyaは2xx以外のレスポンスとタイムアウトを再試行するため、正しく認証する受信側にも同じイベントが再び届く場合があります。"
+  },
+  {
+    "key": "body22",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 正常系と異常系をテストする"
+  },
+  {
+    "key": "body24",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 908,
+    "text": "1. 制御されたエンドポイントの[連携 → Webhook](https://app.dosya.dev/integrations/webhooks)を開き、**テストイベントを送信**を選択してください。\n2. 受信側が署名付きリクエストを受け入れ、`X-Dosya-Event-Id`、`X-Dosya-Delivery-Id`、イベントの種類、タイムスタンプを記録することを確認します。署名やシークレットはログに記録しないでください。\n3. ローカルテストでヘッダーを変えずに記録した本文の1バイトを変更します。JSONの処理前に検証が失敗する必要があります。\n4. 別のシークレット、欠落したヘッダー、不正なhex値、許可範囲から301秒外れたタイムスタンプをテストしてください。いずれも処理をキューに追加してはいけません。\n5. 有効なイベントを再配信し、一意のイベントID制約が後続操作の重複を防ぐことを確認してください。"
+  },
+  {
+    "key": "body26",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 257,
+    "text": "dosyaの**成功**バッジはエンドポイントが2xxを返したことを意味します。受信側が署名を確認した証拠にはなりません。有効と無効の両方のケースについて、受信側のテストを判断の根拠として保持してください。"
+  },
+  {
+    "key": "body28",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 署名の不一致を調べる"
+  },
+  {
+    "key": "body30",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 901,
+    "text": "| 症状 | 修正方法 |\n| --- | --- |\n| デプロイ後にすべての配信が失敗する | ルートがJSONまたはフォームのミドルウェアより前にバイトデータを受け取り、対象のエンドポイントのシークレットを使用することを確認してください。 |\n| 非ASCIIや整形されたペイロードだけが失敗する | HMACの入力からテキストのデコードと再シリアライズを取り除き、受信したバイトデータをハッシュしてください。 |\n| 有効な通信が古いと判定される | 受信側の時計を同期し、ミリ秒ではなくUnix秒を比較してください。 |\n| 保存した古いリクエストが通ってしまう | 300秒のタイムスタンプ範囲を追加し、イベントIDを永続化してください。 |\n| **シークレットをローテーション**の直後から失敗する | 新しく表示されたシークレットを設定してください。以前の値では新しい配信を直ちに検証できなくなります。 |"
+  },
+  {
+    "key": "body32",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 505,
+    "text": "シークレットはエンドポイントの作成時またはローテーション時にのみ**署名シークレット**に表示されます。失った場合は**シークレットをローテーション**が必要です。古い値は併用期間なしで使えなくなります。ローテーションのエンドポイントはユーザーごとに1時間あたり10回までで、新しい値は1回だけ返されます。シークレットがコード管理、ログ、スクリーンショット、チャットに漏れた場合は、公開されたコピーを削除するだけでなくローテーションしてください。"
+  },
+  {
+    "key": "body34",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 752,
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"dosyaのZapier設定ページ。カスタムWebhookエンドポイントに表示される署名シークレットとは別です。\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>カスタムエンドポイントのシークレットは**Integrations → Webhooks**から表示されます。ZapierのAPIキーは別の認証情報であり、HMACの検証に使用してはいけません。<a href=\"/screenshots/zapier-setup-2026-10-10.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>"
+  },
+  {
+    "key": "body36",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 期待される結果"
+  },
+  {
+    "key": "body38",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 342,
+    "text": "保存済みエンドポイントシークレットで署名された、時刻が有効で変更されていないリクエストが受け入れられます。署名がない、不正、古い、変更された、または誤った署名のリクエストは状態を変更する前に拒否されます。同じ有効なイベントが繰り返された場合は業務処理を繰り返さずに応答します。"
+  },
+  {
+    "key": "body40",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 80,
+    "text": "## 関連ガイド"
+  },
+  {
+    "key": "body42",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use です/ます for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 255,
+    "text": "- [エンドポイントを作成してテストする](/developers/webhook-create)\n- [配信ステータスと再試行を確認する](/developers/webhook-deliveries)\n- [署名シークレットをローテーションする](/developers/webhook-rotate-secret)\n"
+  }
+]

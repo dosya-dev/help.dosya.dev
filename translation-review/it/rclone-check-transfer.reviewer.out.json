@@ -1,0 +1,40 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Verificare un trasferimento rclone con le somme di controllo",
+    "summary": "Confronta i byte scaricati dopo un trasferimento rclone WebDAV, annota i percorsi mancanti o diversi e considera l’uscita corretta del comando come una delle verifiche.",
+    "verification": "Sorgente verificata localmente il 2026-10-14 rispetto a apps/help/src/content/articles/rclone-download.md, apps/api/src/lib/webdav/methods/get.ts, apps/api/src/lib/webdav/xml.ts e apps/api/src/lib/webdav/methods/get.content-headers.unit.test.ts. I comandi non sono stati eseguiti sullo spazio di archiviazione in produzione.",
+    "keyword0": "rclone verifica trasferimento",
+    "keyword1": "flussi avanzati rclone",
+    "keyword2": "Guida di dosya",
+    "keyword3": "integrazione spazio di archiviazione cloud",
+    "alt7": "Flusso in quattro passaggi: conserva entrambi i percorsi, confronta i byte scaricati, registra lo stato delle differenze e verifica un file scaricato.",
+    "alt8": "Riferimento per verificare un trasferimento rclone con somme di controllo: panoramica rclone di dosya.",
+    "body0": "Un riepilogo di copia riuscita non confronta i byte. Per il flusso dosya WebDAV disponibile, usa una destinazione locale separata e `rclone check --download`, affinché il backend generico `other` legga i contenuti senza presumere un hash remoto compatibile.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" alt=\"Flusso in quattro passaggi: conserva entrambi i percorsi, confronta i byte scaricati, registra lo stato delle differenze e verifica un file scaricato.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Flusso in quattro passaggi: conserva entrambi i percorsi, confronta i byte scaricati, registra lo stato delle differenze e verifica un file scaricato. <a class=\"workflow-map-full\" href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/rclone-check-transfer-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "body4": "## Passaggi",
+    "body6": "1. Salva l’origine e la destinazione esatte del trasferimento completato, incluso se un collegamento remoto ordinario richiede il prefisso `All/` o se uno vincolato espone direttamente la propria cartella.\n2. Elenca ricorsivamente entrambe le strutture e conserva i risultati prima della verifica: `rclone lsf ./sample-source --recursive` e `rclone lsf dosya-webdav:All/rclone-checks --recursive`.\n3. Esegui un confronto in sola lettura: `rclone check ./sample-source dosya-webdav:All/rclone-checks --download`.\n4. Aggiungi `--one-way` solo quando sono previsti file presenti solo nella destinazione e non devono contare come errori. Non usarlo per nascondere i file di origine mancanti nella destinazione.\n5. Leggi ogni percorso mancante, diverso o illeggibile, poi acquisisci subito lo stato del processo con `echo $?` o `$LASTEXITCODE` di PowerShell.\n6. Verifica un file scaricato prima di rimuovere l’originale locale. Il controllo `--download` rilegge i byte remoti e consuma la quota disponibile.",
+    "body8": "dosya WebDAV può esporre date, ETag e una proprietà SHA-256 memorizzata, ma il backend generico `other` non garantisce un confronto completo con hash compatibili. Il confronto esplicito tramite download non modifica nessuna delle due strutture.",
+    "body10": "<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-rclone-overview-2026-10-13.webp\" alt=\"Riferimento per verificare un trasferimento rclone con somme di controllo: panoramica rclone di dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per verificare un trasferimento rclone con somme di controllo: panoramica rclone di dosya. <a href=\"/screenshots/developer-rclone-overview-2026-10-13.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "body12": "## Risultato previsto",
+    "body14": "La verifica termina correttamente solo quando ogni percorso di origine richiesto ha byte corrispondenti nella destinazione. Gli elementi previsti solo nella destinazione sono ignorati solo se hai scelto `--one-way`; tutte le differenze restano registrate per la correzione.",
+    "body16": "Gli errori HTTP `401`, `403`, `404`, `423` e `429` sono errori di verifica, non contenuti corrispondenti. Risolvi problemi di credenziali, permessi, percorso, blocco o Retry-After prima di ripetere la verifica.",
+    "body18": "## Guide correlate",
+    "body20": "- [Copiare con rclone](/integrations/rclone)\n- [Scaricare con rclone](/integrations/rclone-download)\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Source indica il codice sorgente, non l’origine di un’importazione."
+    },
+    "body0": {
+      "term": "Remote qualifica l’hash, non una connessione remota."
+    },
+    "body6": {
+      "term": "Remote qualifica il collegamento o i byte, non la connessione remota del glossario."
+    },
+    "body8": {
+      "term": "Download è usato come sostantivo, non come comando scarica."
+    }
+  }
+}

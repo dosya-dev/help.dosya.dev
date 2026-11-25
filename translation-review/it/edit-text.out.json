@@ -1,0 +1,65 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Modificare un file di testo nel browser",
+    "summary": "Modifica nel browser dosya i file di testo supportati fino a 2 MiB, salva il contenuto completo come nuova versione e gestisci in sicurezza gli errori di salvataggio online.",
+    "verification": "Verifica locale rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Il comportamento in produzione non è stato riprovato. Controllo mirato del codice il 2026-10-23 rispetto a {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009} e al percorso di inizializzazione del caricamento: distinzione tra editor a pagina intera per testo non formattato/Markdown e pannello sovrapposto del visualizzatore, inclusi caricamento del contenuto attuale, comandi di salvataggio, bozze e controlli dei conflitti sul client. Mantenuta la data originale di revisione completa; la produzione non è stata interrogata.",
+    "keyword0": "modificare file di testo",
+    "keyword1": "editor nel browser",
+    "keyword2": "salvare testo",
+    "keyword3": "archiviazione cloud",
+    "keyword4": "gestione file",
+    "alt8": "Flusso di modifica del testo nel browser: apertura di un file supportato, salvataggio e verifica della nuova versione.",
+    "alt9": "Riferimento del visualizzatore file: posizione del comando Edit nell’intestazione e controllo della versione nei dettagli.",
+    "body0": "Il visualizzatore nel browser può modificare i file di testo riconosciuti fino a 2 MiB. Il salvataggio carica tutto il contenuto dell’editor come nuova versione dello stesso file dosya; non salva automaticamente ogni digitazione.",
+    "body2": "{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}Apporta una modifica controllata nell’editor a schermo intero, salva l’intero documento e verifica la versione risultante prima di concludere. {keep00025}Apri lo screenshot a dimensione intera{keep00026}.{keep00027}{keep00028}",
+    "body4": "## File supportati e permessi",
+    "body6": "Il riconoscimento comprende estensioni comuni per testo non formattato, codice sorgente, configurazione, markup, dati, sottotitoli, shell e diff. Sono idonei anche nomi senza estensione come {keep00010}, {keep00011}, {keep00012}, {keep00013} e file nascosti noti; un’altra possibilità sono i tipi MIME testuali riconosciuti. L’editor offre modalità sintattiche per TypeScript e JavaScript, Python, JSON, Markdown, CSS, HTML, SQL, YAML, Rust e Go, con testo non formattato come alternativa.",
+    "body8": "Il comando {keep00040} è disponibile se il testo viene riconosciuto, la dimensione archiviata è al massimo 2 MiB e il file non è bloccato completamente. Il salvataggio deve comunque superare i controlli di caricamento: appartenenza allo spazio di lavoro, permesso {keep00041}, restrizione alla cartella, destinazione attiva, regole di blocco, dimensione ed estensione, quota di spazio e trasferimenti simultanei. Un file in sola lettura o altrimenti limitato può quindi aprirsi nell’editor ma non essere salvato.",
+    "body10": "## Passaggi",
+    "body12": "1. Apri il file da {keep00042} in un browser web. Controlla il nome nell’intestazione prima di scegliere {keep00043}.\n2. Per {keep00014}, {keep00015} e {keep00016}, Files apre un editor CodeMirror a pagina intera con il contenuto attuale, anche se era stata visualizzata una versione precedente. Gli altri testi leggibili riconosciuti si aprono nel pannello sovrapposto del visualizzatore con la versione selezionata in anteprima. Entrambi mandano a capo le righe lunghe; l’editor a pagina intera segue il tema dell’app, mentre il pannello usa un tema scuro per il codice.\n3. Apporta la modifica necessaria. Usa il normale comando Annulla dell’editor per annullare una digitazione non salvata.\n4. Scegli {keep00044} nell’editor a pagina intera o {keep00045} nel pannello. Il pulsante diventa {keep00046} mentre dosya invia il testo completo. A pagina intera salva anche Ctrl+S o Command+S. Se il controllo prima del salvataggio segnala un’altra versione, esamina il conflitto prima di procedere.\n5. In caso di successo, l’editor a pagina intera mostra {keep00047}, aggiorna lo stato salvato e resta aperto. Il pannello mostra **Saved — File saved as new version.**, si chiude e aggiorna il visualizzatore.\n6. Riapri il file, verifica il passaggio modificato e usa {keep00048} se devi confrontare il contenuto precedente.",
+    "body14": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}Questo riferimento mostra il percorso nel pannello del visualizzatore. Testo semplice e Markdown aprono ora un editor separato a pagina intera; usa il comando Version history o torna a Files per verificare la versione salvata. {keep00034}Apri lo screenshot a dimensione intera{keep00035}.{keep00036}{keep00037}",
+    "body16": "## Salvataggio e recupero",
+    "body18": "La chiusura non carica il contenuto corrente del buffer. L’editor a pagina intera offre {keep00049} o {keep00050} quando esci con modifiche non salvate e richiede l’avviso del browser se ricarichi o chiudi la scheda. Se l’archiviazione del browser è disponibile, salva bozze locali e può offrire {keep00051} o {keep00052} a una successiva apertura compatibile; non è un salvataggio automatico nel cloud né un recupero garantito. Il pannello non ha conferma dedicata per modifiche non salvate né recupero di bozze locali: copia altrove il testo importante prima di chiuderlo.",
+    "body20": "L’editor a pagina intera controlla la presenza di un’altra versione salvata prima del caricamento e può offrire {keep00053}, {keep00054} o {keep00055}. Sovrascrivi aggiunge la bozza come nuova versione corrente; Salva come copia crea un file separato nella stessa cartella e lo apre. Il pannello non ha questo controllo dei conflitti. Nessuna delle due richieste di salvataggio include una verifica atomica della versione attesa: coordina le modifiche simultanee anche senza avvisi.",
+    "body22": "Un errore di caricamento a pagina intera resta visibile con {keep00056}; nel pannello, un errore di caricamento lo chiude e mostra **Editor unavailable — Could not open the text editor.** Controlla accesso e connessione prima di riaprire. Gli errori di salvataggio appaiono come {keep00057} nell’editor a pagina intera o {keep00058} nel pannello, con dettagli come {keep00059} o {keep00060}. Conserva il buffer e risolvi la causa legata a permessi, regole, quota, blocco o rete. Dopo una risposta incerta controlla il contenuto attuale prima di presumere che non sia stato salvato. La pulizia delle sessioni scadute recupera quelle di caricamento abbandonate; l’interfaccia non garantisce il rilascio immediato dei posti di trasferimento occupati.",
+    "body24": "Il salvataggio non modifica l’oggetto di archiviazione sul posto: registra una nuova versione dello stesso file. Le versioni precedenti restano secondo i limiti di conservazione e di versione dello spazio di lavoro e possono essere ripristinate finché disponibili. Un ripristino successivo è una modifica separata; l’uscita senza salvare non crea una versione.",
+    "body26": "## Risultato previsto",
+    "body28": "Il contenuto modificato si riapre con la stessa identità del file e la cronologia mostra una nuova versione salvata. Se il salvataggio è stato rifiutato prima di ogni scrittura, la versione precedente resta quella corrente. Conserva la bozza separatamente e verifica il contenuto attuale se la risposta era incerta.",
+    "body30": "## Guide correlate",
+    "body32": "- [Anteprima dei file]({keep00038})\n- [Cronologia delle versioni]({keep00039})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Viewer indica il visualizzatore di file, non il ruolo lettore."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud indica lo spazio di archiviazione nel cloud."
+    },
+    "alt9": {
+      "term": "Viewer è il visualizzatore di file e workflow il flusso mostrato."
+    },
+    "body0": {
+      "term": "Viewer indica il visualizzatore di file, non il ruolo lettore."
+    },
+    "body6": {
+      "term": "Source code indica codice sorgente, non l’origine di importazione."
+    },
+    "body8": {
+      "term": "Reach significa arrivare all’editor, non ambito di accesso."
+    },
+    "body12": {
+      "term": "Viewer è il visualizzatore; new compare nel messaggio inglese mostrato e select significa scegliere."
+    },
+    "body14": {
+      "term": "Viewer è il visualizzatore e saved version la versione salvata, non una copia offline."
+    },
+    "body18": {
+      "term": "Browser storage indica archiviazione del browser; navigating away significa uscire, non stato Offline."
+    },
+    "body28": {
+      "term": "Saved version indica una versione salvata, non una copia offline."
+    }
+  }
+}

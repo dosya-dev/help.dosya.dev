@@ -2,19 +2,20 @@
 {
   "articleId": "hc-rclone-copy",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Dateien mit rclone über WebDAV kopieren",
   "summary": "Richten Sie rclone-WebDAV mit Workspace-API-Schlüssel ein. Prüfen Sie Testkopie und Upload-Ergebnis sowie Stammpfade und Grenzen beim Ersetzen.",
   "category": "integrations",
   "articleSlug": "rclone",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 quellengeprüft: src/pages/developer/rclone.astro; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/lib/webdav/auth.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/views.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/mkcol.ts; apps/api/src/lib/webdav/xml.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/internal/files/trim-versions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/plans.ts. Offizielle externe Referenzen: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/docs/. Prüfung vom 2026-10-11 beibehalten: Prüfsumme des offiziellen rclone 1.75.2 für macOS ARM64 und native Konfiguration, isolierte HTTPS-Testdaten mit aktuellem Quellcode, sechs Stammsammlungen, echter 56-Byte-Upload mit Erhalt reiner Remote-Datei, separater Download mit gleichen Quellbytes sowie Probelauf mit Rückgabecode null ohne Änderung. Aufnahmen behalten diese Testdaten. Quellgeprüfte Grenzen und Ersetzungsregeln ergänzt. Synchronisierungslöschung und Produktion bleiben ungeprüft. Prüfanpassung: Nutzungsslotbelegung je GET in apps/api/src/lib/webdav/methods/get.ts geprüft. Parallele Dateien und Bereichsstreams je Datei anhand von https://rclone.org/docs/#multi-thread-streams-int und #multi-thread-cutoff-sizesuffix geprüft. Flags des seriellen Downloadbefehls und Inhalte an temporären lokalen Testdaten geprüft, nicht an einem Produktions-Remote.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 4, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein zusätzlicher Test mit einem echten Konto oder Dienst.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key",
     "hc-upload-files",
-    "hc-desktop-sync-folder"
+    "hc-desktop-sync-folder",
+    "hc-remote-import"
   ],
   "keywords": [
     "rclone-WebDAV-Einrichtung",
@@ -25,10 +26,12 @@
     "Probelauf",
     "Cloud-Speicher-Upload"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "75a2be2ac5ecb64612cc96a46c5f8eeaea7e349693d7625a7ebf6f08724ee9fa"
+  "sourceRevision": 4,
+  "sourceHash": "188ab6fdc47edb487adddce0572cfe1c636427289fa81d62eec91e319a12988e"
 }
 ---
+Diese Anleitung führt rclone auf Ihrem Computer aus. Er muss während des Kopierens verfügbar bleiben. Für einen Kopiervorgang aus einer anderen Cloud auf den Servern von dosya nutzen Sie [Import aus einer anderen Cloud](/integrations/remote-import).
+
 Erstellen Sie einen rclone-Remote mit **WebDAV**, kopierter Workspace-HTTPS-Adresse, Konto-E-Mail und API-Schlüssel. Senden Sie bei normaler Workspace-Verbindung die erste Testdatei an **All** oder einen Unterordner. Prüfen Sie mit `--dry-run` vor, starten Sie `copy` und prüfen Sie Ziel sowie separate Downloadkopie.
 
 ## Vor dem Start

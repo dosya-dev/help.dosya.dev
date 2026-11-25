@@ -1,0 +1,78 @@
+{
+  "title": {
+    "text": "Associare un identificativo di file dosya in Zapier",
+    "changed": false
+  },
+  "summary": {
+    "text": "Associa l’ID stabile di un file dosya in Zapier, distingui la radice da una cartella sconosciuta e indirizza le azioni al file desiderato anche tra versioni diverse.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Sorgente verificata localmente il 2026-10-14 rispetto a apps/zapier/src/lib/file-row.js, apps/zapier/src/triggers/new-file.js, apps/zapier/src/searches/find-file.js, apps/zapier/src/lib/files.js. Il comportamento in produzione per “Map a Dosya file identifier in Zapier” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "zapier associare identificativo file",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "Affidabilità dei flussi Zapier",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "Guida di dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "integrazione spazio di archiviazione cloud",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Quattro riquadri mostrano il test di un file univoco, l’associazione di File ID o file_id, il valore nullo di folder_id come radice e il confronto dell’ID successivo con l’origine.",
+    "changed": false
+  },
+  "alt8": {
+    "text": "Riferimento per associare un identificativo di file dosya in Zapier: panoramica dell’integrazione Zapier di dosya.",
+    "changed": false
+  },
+  "body0": {
+    "text": "I nomi dei file dosya possono ripetersi e cambiare. Zapier restituisce l’identificativo stabile sia come `id` sia come `file_id`; entrambi identificano lo stesso record del file, mentre `name` è un dato visualizzato.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14.webp\" alt=\"Quattro riquadri mostrano il test di un file univoco, l’associazione di File ID o file_id, il valore nullo di folder_id come radice e il confronto dell’ID successivo con l’origine.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Quattro riquadri mostrano il test di un file univoco, l’associazione di File ID o file_id, il valore nullo di folder_id come radice e il confronto dell’ID successivo con l’origine. <a class=\"workflow-map-full\" href=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/zapier-map-file-identifier-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Passaggi",
+    "changed": false
+  },
+  "body6": {
+    "text": "1. Nell’evento di attivazione dosya di origine o nel passaggio **Find a File**, esegui un test con un file non riservato dal nome univoco ed esamina i campi restituiti.\n2. Associa **File ID** (`file_id`) alle successive azioni dosya che richiedono un file. Anche `id` al primo livello è identico ed è presente affinché Zapier possa eliminare i duplicati delle consegne dell’evento di attivazione.\n3. Non usare **Nome file** come identificativo. Due cartelle possono contenere lo stesso nome e una successiva ridenominazione non cambia l’ID stabile del file.\n4. Usa `folder_id` solo per l’instradamento. Un ID cartella `null` indica esplicitamente la radice dello spazio di lavoro; non significa che l’integrazione non abbia potuto esaminare la cartella.\n5. Quando la versione è rilevante, usa `version` da un webhook **New File** o da un campione dell’evento di attivazione. **Find a File** non garantisce una versione perché i suoi due percorsi di ricerca non restituiscono un campo versione coerente.\n6. Esegui un test dell’azione successiva e confronta l’ID del file restituito con il risultato di origine. Se usi un campione salvato, aggiornalo prima di pubblicare per verificare che il record esista ancora e appartenga allo spazio di lavoro scelto.",
+    "changed": false
+  },
+  "body8": {
+    "text": "Il campo `file` di un evento di attivazione è un puntatore differito. Zapier scarica i byte solo quando un passaggio successivo usa quel campo; associare solo nome o ID non trasferisce il file né consuma traffico in uscita per il download.",
+    "changed": false
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-integration-overview-2026-10-13.webp\"><img src=\"/screenshots/zapier-integration-overview-2026-10-13.webp\" alt=\"Riferimento per associare un identificativo di file dosya in Zapier: panoramica dell’integrazione Zapier di dosya.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Riferimento per associare un identificativo di file dosya in Zapier: pagina di panoramica dell’integrazione Zapier di dosya. <a href=\"/screenshots/zapier-integration-overview-2026-10-13.webp\">Apri lo screenshot a dimensioni originali</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body14": {
+    "text": "L’azione riceve l’ID stabile esatto del file dosya e punta al record desiderato anche se i nomi si ripetono o il file acquisisce nuove versioni. L’instradamento delle cartelle considera `null` come radice e i flussi non inventano una versione se manca nella risposta della ricerca.",
+    "changed": false
+  },
+  "body16": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body18": {
+    "text": "- [Collegare dosya a Zapier](/integrations/zapier)\n- [Risolvere i problemi di Zapier](/troubleshooting/zapier)\n",
+    "changed": false
+  }
+}

@@ -2,19 +2,20 @@
 {
   "articleId": "hc-rclone-copy",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Copiar arquivos com rclone por WebDAV",
   "summary": "Configure o WebDAV no rclone com uma chave de API do espaço de trabalho, simule uma cópia de teste, confira os arquivos enviados e entenda caminhos de raiz e limites de substituição.",
   "category": "integrations",
   "articleSlug": "rclone",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Código revisado em 2026-10-14: src/pages/developer/rclone.astro, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/lib/webdav/auth.ts, apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/views.ts, apps/api/src/lib/webdav/methods/get.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/mkcol.ts, apps/api/src/lib/webdav/xml.ts, apps/api/src/lib/versioned-write.ts, apps/api/src/pages/api/internal/files/trim-versions.ts, apps/api/src/lib/usage/plan-limits.ts e apps/api/src/lib/plans.ts. Referências externas oficiais: https://rclone.org/webdav/, https://rclone.org/commands/rclone_copy/, https://rclone.org/commands/rclone_sync/, https://rclone.org/commands/rclone_obscure/ e https://rclone.org/docs/. Verificação de 2026-10-11 preservada: soma de verificação do rclone oficial 1.75.2 macOS ARM64 e configuração nativa, ambiente isolado HTTPS com o código atual, seis coleções na raiz, envio real de 56 bytes preservando arquivo exclusivo remoto, download separado com bytes iguais à origem e simulação com saída zero e nenhuma alteração. As capturas mantêm essa amostra. Acrescentadas regras de limites/substituição verificadas no código. Exclusão por sync e produção não verificadas. Correção da revisão: aquisição de vaga de uso por GET conferida em apps/api/src/lib/webdav/methods/get.ts, arquivos paralelos versus fluxos de intervalos por arquivo conferidos em https://rclone.org/docs/#multi-thread-streams-int e #multi-thread-cutoff-sizesuffix. Interpretação das opções e conteúdo do comando de download serial verificados em ambiente local temporário, não em conexão remota de produção.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Código revisado em 2026-10-14: src/pages/developer/rclone.astro, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/api/src/lib/webdav/auth.ts, apps/api/src/pages/webdav/[...path].ts, apps/api/src/lib/webdav/views.ts, apps/api/src/lib/webdav/methods/get.ts, apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/mkcol.ts, apps/api/src/lib/webdav/xml.ts, apps/api/src/lib/versioned-write.ts, apps/api/src/pages/api/internal/files/trim-versions.ts, apps/api/src/lib/usage/plan-limits.ts e apps/api/src/lib/plans.ts. Referências externas oficiais: https://rclone.org/webdav/, https://rclone.org/commands/rclone_copy/, https://rclone.org/commands/rclone_sync/, https://rclone.org/commands/rclone_obscure/ e https://rclone.org/docs/. Verificação de 2026-10-11 preservada: soma de verificação do rclone oficial 1.75.2 macOS ARM64 e configuração nativa, ambiente isolado HTTPS com o código atual, seis coleções na raiz, envio real de 56 bytes preservando arquivo exclusivo remoto, download separado com bytes iguais à origem e simulação com saída zero e nenhuma alteração. As capturas mantêm essa amostra. Acrescentadas regras de limites/substituição verificadas no código. Exclusão por sync e produção não verificadas. Correção da revisão: aquisição de vaga de uso por GET conferida em apps/api/src/lib/webdav/methods/get.ts, arquivos paralelos versus fluxos de intervalos por arquivo conferidos em https://rclone.org/docs/#multi-thread-streams-int e #multi-thread-cutoff-sizesuffix. Interpretação das opções e conteúdo do comando de download serial verificados em ambiente local temporário, não em conexão remota de produção. Distinção entre os fluxos adicionada em 2026-11-08 após consultar apps/web/src/components/rclone-import/remote-import-wizard.tsx e apps/rclone-worker/src/args.ts. Nenhuma importação nos servidores foi executada.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key",
     "hc-upload-files",
-    "hc-desktop-sync-folder"
+    "hc-desktop-sync-folder",
+    "hc-remote-import"
   ],
   "keywords": [
     "configuração WebDAV no rclone",
@@ -25,10 +26,12 @@
     "simulação",
     "envio ao armazenamento na nuvem"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "75a2be2ac5ecb64612cc96a46c5f8eeaea7e349693d7625a7ebf6f08724ee9fa"
+  "sourceRevision": 4,
+  "sourceHash": "188ab6fdc47edb487adddce0572cfe1c636427289fa81d62eec91e319a12988e"
 }
 ---
+Este guia executa rclone no seu computador, que precisa permanecer disponível durante a cópia. Para copiar de outra nuvem nos servidores do dosya, use [Importar de outra nuvem](/integrations/remote-import).
+
 Crie uma conexão remota rclone com **WebDAV**, o endereço HTTPS copiado do espaço de trabalho, seu e-mail e uma chave de API. Em uma conexão comum, envie a primeira amostra para **All** ou uma subpasta. Simule com `--dry-run`, execute `copy` e confira o destino e uma cópia baixada separadamente.
 
 ## Antes de começar
@@ -55,7 +58,7 @@ Crie uma conexão remota rclone com **WebDAV**, o endereço HTTPS copiado do esp
 
 <figure class="help-screenshot">
   <a href="/screenshots/rclone-endpoint-2026-10-11.webp"><img src="/screenshots/rclone-endpoint-2026-10-11.webp" alt="Página de integração WebDAV do espaço de trabalho de exemplo com endereço de montagem completo e credenciais de e-mail da conta/chave de API." width="1160" height="850" loading="lazy" decoding="async" /></a>
-  <figcaption>Copie o endereço em <strong>Integrations → WebDAV</strong> do espaço de trabalho atual. O e-mail da conta é o nome de usuário, e a chave de API é a senha. <a href="/screenshots/rclone-endpoint-2026-10-11.webp">Abrir captura de tela em tamanho real</a>.</figcaption>
+  <figcaption>Copie o endereço em <strong>Integrações → WebDAV</strong> do espaço de trabalho atual. O e-mail da conta é o nome de usuário, e a chave de API é a senha. <a href="/screenshots/rclone-endpoint-2026-10-11.webp">Abrir captura de tela em tamanho real</a>.</figcaption>
 </figure>
 
 

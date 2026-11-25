@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-assign-custom-role",
   "locale": "tr",
-  "revision": 1,
-  "title": "Çalışma alanı üyesine özel rol atama",
+  "revision": 2,
+  "title": "Çalışma alanı üyesine özel rol atayın",
   "summary": "Başka bir üyeye mevcut özel rolü atayın. Verebileceğiniz izinlerin sınırını aşmayın; önbellekler yenilendikten sonra erişimi doğrulayın.",
   "category": "workspaces",
   "articleSlug": "workspace-assign-custom-role",

@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-member-verify-role-change",
   "locale": "tr",
-  "revision": 1,
-  "title": "Üye rolü değiştikten sonra erişimi inceleme",
+  "revision": 3,
+  "title": "Üyenin rolü değiştikten sonra erişimini inceleyin",
   "summary": "Rol değişikliğinden sonra üyenin gerçek erişimini inceleyin. İzin önbelleğinin yenilenme süresini hesaba katıp hem korunan hem kaldırılan izinleri doğrulayın.",
   "category": "workspaces",
   "articleSlug": "workspace-member-verify-role-change",
@@ -26,7 +26,7 @@
 ---
 Başarılı rol değişikliği üyeliği hemen günceller, kök klasör sınırını korur ve etkilenen kişiye önceki rolü, yeni rolü ve kaybedilen izinleri açıklayan bildirim gönderir.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" alt="Kaydedilen rozeti, korunan klasör sınırını, bir dakikalık önbellek yenilenmesini ve yeni kaldırılan bir işlemi gösteren dört adımlı rol değiştirme şeması." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Yalnızca rolün değişmesinin kapsamı koruduğunu doğrulayın. Güncellemelerin yayılmasını bekleyip kaldırılan izin için ret iletisini aynen kaydedin. <a class="workflow-map-full" href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" alt="Kaydedilen rozeti, korunan klasör sınırını, bir dakikalık önbellek yenilenmesini ve yeni kaldırılan bir işlemi gösteren dört adımlı rol değiştirme şeması." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Yalnızca rol değiştirildiğinde mevcut kapsamın korunduğunu doğrulayın. Güncellemelerin yayılmasını bekleyip kaldırılan izin için ret iletisini aynen kaydedin. <a class="workflow-map-full" href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-light-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/workspace-member-verify-role-change-help-workflow-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Başlamadan önce
 

@@ -2,8 +2,8 @@
 {
   "articleId": "hc-plan-estimate-storage-upgrade",
   "locale": "es",
-  "revision": 2,
-  "title": "Calcula cuánto almacenamiento necesitas antes de mejorar",
+  "revision": 3,
+  "title": "Calcula cuánto almacenamiento necesitas antes de ampliar el plan",
   "summary": "Calcula la capacidad según el uso de tus espacios de trabajo, plan base, extras, licencias y recomendaciones antes de elegir un plan o una cantidad de almacenamiento.",
   "category": "account",
   "articleSlug": "plan-estimate-storage-upgrade",

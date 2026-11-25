@@ -1,0 +1,54 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "S3クライアントでオブジェクトをアップロードする",
+    "summary": "dosyaのS3エンドポイントから小さなオブジェクトをアップロードし、返されたETagを確認して、キー、バイトサイズ、上書き時の動作を安全に検証します。",
+    "verification": "2026-10-14にリリース済みの実装と照合し、「S3クライアントでオブジェクトをアップロードする」をローカルで確認しました：`{keep00000}`、`{keep00001}`、`{keep00002}`、`{keep00003}`。本番環境は引き続き`{keep00004}`と対応するAPIハンドラーで処理されます。未リリースの動作は記載していません。",
+    "keyword0": "S3オブジェクトのアップロード",
+    "keyword1": "S3互換クライアントの操作",
+    "keyword2": "dosyaヘルプ",
+    "keyword3": "クラウドストレージ連携",
+    "alt7": "S3クライアントでオブジェクトをアップロードする4段階の手順図。テストファイルのサイズとオブジェクトキーを記録し、上書きの心配がない保存先を選びます。シークレットをシェル履歴に残さず、ワークスペースIDをバケットに指定して一度アップロードします。PutObjectのHTTP 200とETagを確認し、同じキーにHEADを発行して保存サイズとETagを比較します。",
+    "alt8": "「S3クライアントでオブジェクトをアップロードする」の参照画面：dosyaのS3互換アクセスの概要ページ。",
+    "body0": "dosya S3の{keep00005}は、バケット{keep00006}の設定されたキーに書き込みます。メンバーのロールでフォルダーの作成が許可されている場合、存在しないプレフィックスの各部分がフォルダーになることがあります。既存のファイルキーにアップロードすると、dosyaの新しいバージョンが作成されます。",
+    "body2": "{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}このS3の図は、テストファイルのサイズとキーを記録し、上書きの心配がない保存先を選ぶところから始まります。シークレットをシェル履歴に残さず、ワークスペースIDをバケットに指定して一度アップロードし、PutObjectのHTTP 200と返されたETagを確認します。最後に同じキーにHEADを発行し、保存サイズとETagを比較します。{keep00024}スクリーンショットを原寸で開く{keep00025}。{keep00026}{keep00027}",
+    "body4": "## 始める前に",
+    "body6": "エンドポイント{keep00007}、リージョン{keep00008}、パス形式のアドレス指定、アップロードまたはフルスコープのS3認証情報を使用してください。メンバーのロールでS3とアップロードが許可されている必要があります。",
+    "body8": "まず50 MB未満の使い捨てのオブジェクトを使用してください。通常のリクエストには有効な{keep00009}が必要です。クライアントは代わりに対応するAWSチャンク形式を使用できます。ワークスペースの拡張子ポリシー、ファイルごとの制限、認証情報やロールの制限、容量制限、非表示パス、フォルダーロックはすべて引き続き適用されます。",
+    "body10": "## 手順",
+    "body12": "1. 小さなローカルテストファイルを作成し、正確なバイトサイズと保存先のキーを、大文字と小文字やプレフィックスの各部分を含めて記録します。\n2. バケットがワークスペースIDであり、キーが認証情報に割り当てられたフォルダーアンカーの内側にあることを確認します。\n3. 認証情報をコマンド履歴に残さず、クライアントの{keep00010}、{keep00011}、または{keep00012}コマンドで一度アップロードします。\n4. HTTP {keep00013}の応答を確認し、返された{keep00014}を保存します。チェックサムヘッダーはdosyaが検証した後にのみ返されます。\n5. 同じキーに対して{keep00015}または許可された一覧取得を行い、報告されたサイズと保存されたETagをアップロード結果と比較します。\n6. dosyaで保存先を開き、ファイルが1件あることを確認します。意図的に同じキーに再度アップロードする場合は、バージョン番号が進むことを確認します。",
+    "body14": "{keep00028}{keep00029}{keep00030}{keep00031}{keep00032}「S3クライアントでオブジェクトをアップロードする」の参照画面：dosyaのS3互換アクセスの概要ページ。{keep00033}スクリーンショットを原寸で開く{keep00034}。{keep00035}{keep00036}",
+    "body16": "## 期待される結果",
+    "body18": "指定したキーに、期待どおりのバイト内容でオブジェクトが1つ保存されます。新しい入れ子のプレフィックスに対応するフォルダーは、許可されている場合にのみ作成されます。上書きすると同名の行がもう1つ作られるのではなく、新しいファイルバージョンとして履歴が保持されます。",
+    "body20": "拒否のメッセージから原因となる制限を特定できます：**API key scope 'read' cannot upload files**、**Upload not allowed**、**Creating folders is not allowed**、**Destination folder is locked**、**Object is locked**、**QuotaExceeded**、**EntityTooLarge**。再試行する前に該当する制限を解消してください。",
+    "body22": "## 関連ガイド",
+    "body24": "- [S3クライアントを接続する]({keep00037})\n- [S3権限を制限する]({keep00038})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "verification": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "alt7": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "body2": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "body8": {
+      "nbsp": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "body12": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "body14": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    },
+    "body20": {
+      "term": "Context checked: the suggested term applies to a different sense, or the exact English protocol/error text is preserved."
+    }
+  }
+}

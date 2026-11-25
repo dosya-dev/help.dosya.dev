@@ -2,19 +2,20 @@
 {
   "articleId": "hc-rclone-copy",
   "locale": "en",
-  "revision": 3,
+  "revision": 4,
   "title": "Copying files with rclone over WebDAV",
   "summary": "Set up rclone WebDAV with a workspace API key, preview a sample copy, verify the uploaded files, and understand root paths and replacement limits.",
   "category": "integrations",
   "articleSlug": "rclone",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14: src/pages/developer/rclone.astro; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/lib/webdav/auth.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/views.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/mkcol.ts; apps/api/src/lib/webdav/xml.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/internal/files/trim-versions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/plans.ts. Official external references: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/docs/. Preserved 2026-10-11 verification: official rclone 1.75.2 macOS ARM64 checksum and native configuration, HTTPS isolated current-source fixture, six root collections, actual 56-byte upload plus remote-only-file preservation, separate download matching source bytes and dry-run zero exit/no mutation. Screenshots retain that sample. Added source-reviewed limits/replacement rules; sync deletion and production remain unverified. Review correction: per-GET usage-slot acquisition checked in apps/api/src/lib/webdav/methods/get.ts; parallel files versus per-file range streams checked against https://rclone.org/docs/#multi-thread-streams-int and #multi-thread-cutoff-sizesuffix. Serial-download command flag parsing and content verified on a temporary local fixture, not a production remote.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Source-reviewed 2026-10-14: src/pages/developer/rclone.astro; apps/web/src/pages/integrations/webdav.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/api/src/lib/webdav/auth.ts; apps/api/src/pages/webdav/[...path].ts; apps/api/src/lib/webdav/views.ts; apps/api/src/lib/webdav/methods/get.ts; apps/api/src/lib/webdav/methods/put.ts; apps/api/src/lib/webdav/methods/mkcol.ts; apps/api/src/lib/webdav/xml.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/internal/files/trim-versions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/plans.ts. Official external references: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/docs/. Preserved 2026-10-11 verification: official rclone 1.75.2 macOS ARM64 checksum and native configuration, HTTPS isolated current-source fixture, six root collections, actual 56-byte upload plus remote-only-file preservation, separate download matching source bytes and dry-run zero exit/no mutation. Screenshots retain that sample. Added source-reviewed limits/replacement rules; sync deletion and production remain unverified. Review correction: per-GET usage-slot acquisition checked in apps/api/src/lib/webdav/methods/get.ts; parallel files versus per-file range streams checked against https://rclone.org/docs/#multi-thread-streams-int and #multi-thread-cutoff-sizesuffix. Serial-download command flag parsing and content verified on a temporary local fixture, not a production remote. Added workflow distinction on 2026-11-08 after reading apps/web/src/components/rclone-import/remote-import-wizard.tsx and apps/rclone-worker/src/args.ts. No server import was run.",
   "related": [
     "hc-webdav-connect",
     "hc-api-key",
     "hc-upload-files",
-    "hc-desktop-sync-folder"
+    "hc-desktop-sync-folder",
+    "hc-remote-import"
   ],
   "keywords": [
     "rclone WebDAV setup",
@@ -27,6 +28,8 @@
   ]
 }
 ---
+This guide runs rclone on your computer, which must remain available during the copy. To copy from another cloud on dosya's servers, use [Import from another cloud](/integrations/remote-import).
+
 Create an rclone remote with **WebDAV**, your workspace's copied HTTPS address, your account email and an API key. For an ordinary workspace connection, send your first sample to **All** or a folder beneath it. Preview with `--dry-run`, run `copy`, then check the destination and a separate downloaded copy.
 
 ## Before you start

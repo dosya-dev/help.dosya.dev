@@ -2,79 +2,72 @@
 {
   "articleId": "hc-mobile-biometric-lock",
   "locale": "de",
-  "revision": 1,
-  "title": "Biometrische App-Sperre aktivieren",
-  "summary": "Sichern Sie die angemeldete App mit eingerichteter Gerätebiometrie. Testen Sie die Sperre nach dem Hintergrundwechsel. Stellen Sie bei nicht verfügbarer Biometrie den Zugriff sicher wieder her.",
+  "revision": 2,
+  "title": "Mobile App mit PIN und Biometrie sperren",
+  "summary": "Schützen Sie die Mobil-App mit sechsstelliger PIN, ergänzen Sie Face ID oder Fingerabdruck und stellen Sie den Zugriff bei vergessener PIN wieder her.",
   "category": "account",
   "articleSlug": "mobile-biometric-lock",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 anhand lokaler Quellen apps/mobile/app/security.tsx, apps/mobile/src/auth/biometric.ts, apps/mobile/src/auth/BiometricGate.tsx, apps/mobile/src/auth/purge.ts und ihrer gezielten Jest-Tests geprüft. Biometrieabfrage und Betriebssystem-Ersatzweg wurden weder auf einem physischen Gerät noch im produktiven Dienst getestet.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 7, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein Test auf einem physischen Gerät.",
   "related": [
     "hc-mobile-signin",
     "hc-sessions",
     "hc-mobile-switch-account"
   ],
   "keywords": [
-    "biometrische Dosya-Sperre",
-    "Face-ID-Cloud-Speicher-App",
-    "Android-App-Sperre per Fingerabdruck",
-    "mobile Kontosicherheit",
-    "Dosya entsperren"
+    "mobile app mit pin und biometrie sperren"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1674ebc8d5784b7d71cb6711bf51fa759eca64c013bd17160c64d4f2cc5bda22"
+  "sourceRevision": 7,
+  "sourceHash": "3c6e6dc7e9aa0ee2656c91f8b577798ec3932c64805ca95717a90ecd826541f7"
 }
 ---
-Die Funktion **Mit Biometrie entsperren** sichert die angemeldete Dosya-Oberfläche auf einem Telefon. Sie nutzt bereits im Betriebssystem eingerichtete biometrische Hardware. Sie ersetzt kein Kontopasswort, aktiviert keine Zwei-Faktor-Authentifizierung, verschlüsselt Cloud-Dateien nicht anders und widerruft keine Sitzung.
+**App-Sperre** schützt die angemeldete dosya-App auf diesem Telefon mit einer sechsstelligen PIN. Nach dem Einrichten der PIN können Sie Face ID oder einen Fingerabdruck hinzufügen. Die App-Sperre ist unabhängig vom Kontopasswort und der Zwei-Faktor-Authentifizierung.
 
-Die Steuerung steht jedem angemeldeten Konto unabhängig von Tarif oder Workspace-Rolle zur Verfügung. Meldet das Gerät keine biometrische Hardware oder eingerichtete Identität, blendet Dosya den gesamten Bereich **App-Sperre** aus.
+## Schritte: PIN einrichten
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" alt="Biometrische App-Sperre: vom Schalter Security zum Entsperrtest nach Hintergrundwechsel und Rückkehr." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Aktivieren Sie die lokale Einstellung, schicken Sie Dosya in den Hintergrund und prüfen Sie nach Rückkehr die tatsächliche Sperrfunktion. <a class="workflow-map-full" href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-biometric-lock-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+1. Öffnen Sie **Einstellungen → Sicherheit**. Die Ansicht heißt **Passwort und 2FA**.
+2. Aktivieren Sie unter **App-Sperre** die Option **PIN verlangen**.
+3. Geben Sie unter **6-stellige PIN wählen** Ihre neue PIN ein.
+4. Geben Sie unter **PIN erneut eingeben** dieselbe PIN ein. Wenn beide Eingaben nicht übereinstimmen, beginnen Sie erneut.
+5. Wählen Sie unter **Sperren nach** zwischen **Sofort**, **1 Minute**, **5 Minuten**, **15 Minuten** und **1 Stunde**. Standardmäßig gilt **1 Minute**.
+6. Wechseln Sie mindestens für die gewählte Dauer in eine andere App. Kehren Sie zu dosya zurück und geben Sie die PIN ein, um die Sperre zu prüfen.
 
-## Bevor Sie beginnen
+Bei einem neuen App-Start ist die Entsperrung auch dann nötig, wenn Sie eine längere Verzögerung gewählt haben. Eine PIN lässt sich ohne biometrische Hardware einrichten.
 
-- Richten Sie Face ID, Touch ID oder eine unterstützte Android-Biometrie in den Sicherheitseinstellungen des Telefons ein.
-- Melden Sie sich in dem Dosya-Konto an, dessen geöffnete App Sie absichern möchten.
-- Merken Sie sich das Kontopasswort und halten Sie die 2FA-Wiederherstellung bereit. Die App-Sperre stellt kein Konto wieder her.
-- Beenden oder pausieren Sie die Arbeit mit vertraulichen Dateien vor dem Test, damit eine abgebrochene Biometrieabfrage keine gerade geprüfte Aktion unterbricht.
+## Face ID oder Fingerabdruck hinzufügen
 
-## Schritte
+1. Richten Sie Face ID, Touch ID oder einen unterstützten Fingerabdruck in den Telefoneinstellungen ein.
+2. Richten Sie mit den obigen Schritten eine dosya-PIN ein.
+3. Öffnen Sie erneut **Einstellungen → Sicherheit → App-Sperre** und aktivieren Sie **Mit Biometrie entsperren**.
+4. Bestätigen Sie die Systemprüfung. Erst nach einer erfolgreichen Prüfung wird die Option aktiviert.
+5. Lassen Sie die App für die gewählte Sperrdauer im Hintergrund und testen Sie die Entsperrung bei der Rückkehr.
 
-1. Öffnen Sie in Dosya **Einstellungen**.
-2. Wählen Sie **Sicherheit** mit der Beschreibung **Passwort, 2FA, Biometrie-Entsperrung**. Die Zielansicht heißt **Passwort und 2FA**.
-3. Aktivieren Sie unter **App-Sperre** den Schalter **Mit Biometrie entsperren**. Die Einstellung wird sofort gespeichert. Derzeit erscheint dabei keine Abfrage zur Bestätigung der Einrichtung.
-4. Öffnen Sie eine andere App, um Dosya vollständig in den Hintergrund zu schicken. Das Biometriefenster des Systems versetzt die App lediglich in einen inaktiven Zustand. Deshalb startet Dosya nach erfolgreichem Entsperren bewusst keine weitere Abfrageschleife.
-5. Kehren Sie zu Dosya zurück. Das Betriebssystem zeigt die Abfrage **dosya.dev entsperren**.
-6. Bestätigen Sie die eingerichtete Biometrie. Bei Abbruch oder gescheiterter Prüfung zeigt Dosya **Gesperrt** mit **Entsperren**. Tippen Sie für einen neuen Versuch darauf.
-7. Öffnen Sie erneut **Einstellungen → Sicherheit**. Prüfen Sie, ob **Mit Biometrie entsperren** nach einem normalen App-Neustart aktiv bleibt.
+Wenn die biometrische Prüfung scheitert oder abgebrochen wird, geben Sie Ihre dosya-PIN ein. Der Gerätecode des Telefons ersetzt diese PIN nicht. Fehlt die biometrische Option, prüfen Sie, ob eine dosya-PIN eingerichtet und eine unterstützte Biometrie registriert ist. Das Entfernen der biometrischen Registrierung deaktiviert eine bestehende PIN-Sperre nicht.
 
-<figure class="help-screenshot"><a href="/screenshots/account-profile-identity-2026-10-12.webp"><img src="/screenshots/account-profile-identity-2026-10-12.webp" alt="Dosya-Profilidentität zur Prüfung, welches angemeldete Konto die lokale App-Sperre absichert." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Prüfen Sie vor dem Test einer Gerätesperre auf einem gemeinsam genutzten Telefon die Profilidentität. <a href="/screenshots/account-profile-identity-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+Eine ältere Installation mit rein biometrischer App-Sperre kann nach einer erfolgreichen biometrischen Entsperrung **PIN für App-Sperre festlegen** anzeigen. Legen und bestätigen Sie dort eine PIN oder wählen Sie **App-Sperre ausschalten**, wenn Sie die Sperre nicht mehr möchten.
+
+## Sperre ändern oder ausschalten
+
+Öffnen Sie **Einstellungen → Sicherheit → App-Sperre → PIN ändern**, geben Sie die bisherige PIN ein und legen Sie die neue PIN zweimal fest.
+
+Zum Ausschalten deaktivieren Sie **PIN verlangen** und geben die bisherige PIN ein. Damit wird auch die biometrische Entsperrung ausgeschaltet. Beim Abmelden wird die App-Sperre gelöscht. Nach der nächsten Anmeldung auf diesem Telefon gilt die alte PIN nicht mehr.
+
+## PIN vergessen
+
+1. Wählen Sie auf der PIN-Ansicht **PIN vergessen?**.
+2. Lesen Sie die Bestätigung. Wenn Sie fortfahren, werden Sie auf diesem Telefon abgemeldet. Die App-Sperre und lokale Kontodaten einschließlich Offline-Kopien werden gelöscht. Die Dateien in Ihrem Cloud-Konto bleiben erhalten.
+3. Wählen Sie **Abmelden** erst, wenn Sie bereit sind, sich mit Ihrem normalen Anmeldeweg und gegebenenfalls Zwei-Faktor-Authentifizierung erneut anzumelden.
+4. Melden Sie sich an und richten Sie unter **Einstellungen → Sicherheit** eine neue PIN ein. Speichern Sie benötigte Offline-Dateien erneut.
+
+Nach zehn falschen PIN-Eingaben meldet dosya Sie auf diesem Telefon ab und löscht die App-Sperre. Ein App-Neustart setzt den Zähler nicht zurück. Nutzen Sie **PIN vergessen?**, statt weiter zu raten.
 
 ## Erwartetes Ergebnis
 
-Nachdem Dosya tatsächlich im Hintergrund war, erfolgt die lokale Authentifizierung, bevor Dosya die Tabs der angemeldeten Sitzung darstellt. Eine erfolgreiche Prüfung öffnet die App sofort. Bei Abbruch oder erfolglosem Versuch bleibt **Gesperrt** sichtbar und bietet erneut **Entsperren**.
-
-## Folgen für Gerät und Konto
-
-- Die Einstellung liegt installationsbezogen im sicheren Gerätespeicher. Beim Abmelden und bei der Bereinigung für einen Kontowechsel bleibt sie bewusst erhalten. Auch das nächste angemeldete Konto auf diesem Telefon wird abgesichert.
-- Fehlt biometrische Hardware oder wurden alle gespeicherten Biometriedaten entfernt, öffnet Dosya ohne Sperre, statt einen unüberwindbaren Zugang zu verlangen. Richten Sie Biometrie im Betriebssystem neu ein und prüfen Sie den Schalter.
-- Die App sendet keine biometrische Vorlage an Dosya. Die lokale Expo-Authentifizierung liefert nur, ob die Systemprüfung erfolgreich war.
-- Die Sperre gilt beim Start und nach der Rückkehr aus dem Hintergrund. Sie ist unabhängig vom einstündigen Zugriffstoken und der erneuerbaren 60-tägigen Mobilsitzung.
-- Ausschalten entfernt die lokale Einstellung sofort und verlangt keine Workspace-Berechtigung.
-
-## Fehlerbehebung
-
-**Der Bereich App-Sperre fehlt.** Er erscheint nur, wenn das Betriebssystem kompatible Hardware und eingerichtete Biometrie meldet. Richten Sie diese in den Systemsicherheitseinstellungen ein und öffnen Sie **Passwort und 2FA** erneut.
-
-**Beim Umschalten erschien keine Abfrage.** Das ist normal. Schicken Sie Dosya in den Hintergrund, öffnen Sie es wieder und testen Sie die Sperre bei der Rückkehr.
-
-**Die Ansicht bleibt gesperrt.** Tippen Sie auf **Entsperren** und bestätigen Sie den Systemdialog. Funktioniert die eingerichtete Biometrie nicht mehr, schließen Sie Dosya. Beheben Sie das Problem oder entfernen Sie die Biometrie in den Systemeinstellungen. Öffnen Sie die App neu. Ohne nutzbare Biometrie öffnet Dosya ohne Sperre, damit Sie den Schalter prüfen können.
-
-**Kontowechsel hat die Einstellung nicht deaktiviert.** Die App-Sperre gilt bewusst geräteweit. Deaktivieren Sie **Mit Biometrie entsperren** in der neuen Sitzung, falls die Sperre für die neue Person nicht geeignet ist.
+Nach der gewählten Sperrdauer verlangt dosya beim Zurückkehren eine Entsperrung. Ihre PIN funktioniert, und eine aktivierte Biometrie bietet einen zweiten Weg zur selben angemeldeten App.
 
 ## Weitere Anleitungen
 
-- [Auf dem Mobilgerät bei Dosya anmelden](/account/mobile-sign-in)
+- [Auf dem Mobilgerät bei dosya anmelden](/account/mobile-sign-in)
 - [Sitzungen prüfen und widerrufen](/account/sessions)
-- [Konten in der mobilen App wechseln](/account/mobile-switch-account)
+- [Konten in der Mobil-App wechseln](/account/mobile-switch-account)

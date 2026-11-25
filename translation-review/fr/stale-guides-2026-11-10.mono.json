@@ -1,0 +1,152 @@
+{
+  "batch-delete-files.verification": {
+    "text": "Vérification locale du 10/11/2026 avec apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts et ses tests unitaires, ainsi que apps/desktop/src/renderer/pages/FileBrowserPage.tsx. Le nettoyage quotidien de la corbeille applique le forfait en vigueur du propriétaire de l’espace de travail : conservation de 7 jours avec Free, 30 jours avec les autres forfaits. Le comportement en production n’a pas été testé lors de cette mise à jour.",
+    "changed": true,
+    "why": "Forfait effectif is a calque."
+  },
+  "batch-delete-files.01": {
+    "text": "- Si un fichier sélectionné est verrouillé, ou si un fichier actif se trouve dans un dossier parent verrouillé, tout son groupe de 20 fichiers au plus est refusé : les autres fichiers de ce groupe restent donc actifs. Les lignes masquées sont exclues du traitement.",
+    "changed": true,
+    "why": "Noun subject chain replaced by a natural condition."
+  },
+  "batch-delete-files.02": {
+    "text": "- Le verrou d’une sauvegarde WordPress active fait l’objet d’un contrôle préalable distinct. Un groupe de fichiers ou un dossier qui touche l’arborescence protégée renvoie HTTP 423 avec `error: backup_locked` et est refusé en entier. L’application de bureau envoie les fichiers et dossiers sélectionnés dans une seule requête : un seul élément protégé y provoque donc le refus de toute la requête mixte avant toute écriture. Une fois ce contrôle passé, tout dossier d’une telle requête mixte qui ne passe pas le contrôle de propriété, de verrouillage (le sien ou celui d’un parent) ou d’autorisation sur son arborescence est ignoré ; les autres dossiers sont traités.",
+    "changed": true,
+    "why": "Compressed list was hard to read."
+  },
+  "batch-delete-files.03": {
+    "text": "- L’API accepte au plus 500 identifiants de fichiers par requête. L’application web envoie les fichiers sélectionnés par groupes séquentiels de 20 identifiants de fichiers, puis déplace chaque dossier sélectionné séparément en passes limitées : la progression continue ainsi d’avancer sur une grande sélection.",
+    "changed": true,
+    "why": "Le web is not the app."
+  },
+  "batch-delete-files.04": {
+    "text": "4. Appuyez sur **Supprimer**. La suppression réversible ne peut plus être annulée une fois lancée ; attendez la fin de chaque groupe de fichiers et de chaque dossier.",
+    "changed": false
+  },
+  "batch-delete-files.05": {
+    "text": "5. Vous voyez **Supprimé** en cas de réussite complète, ou **Certains éléments n’ont pas pu être supprimés** avec le nombre d’éléments supprimés et le nombre d’échecs. Ce message n’indique que des nombres : il ne précise pas pourquoi un élément donné a échoué.",
+    "changed": true,
+    "why": "Lisez + label was literal."
+  },
+  "batch-delete-files.06": {
+    "text": "- **Certains fichiers restent actifs après un échec partiel.** Un fichier visible en mode `view_only` ou `full_lock`, ou un fichier dans un dossier verrouillé, provoque le refus de tous les fichiers de son groupe de 20 au plus. Retirez le fichier verrouillé de la sélection, demandez au propriétaire de modifier le verrou ou déverrouillez le dossier parent, puis sélectionnez à nouveau les lignes restantes. Les clients de l’API reçoivent directement le motif : « This file is locked and cannot be deleted » ou « This file is inside a locked folder. Unlock the folder to delete it. »",
+    "changed": false
+  },
+  "batch-delete-files.07": {
+    "text": "- **La réponse est HTTP 423 avec `error: backup_locked`.** Au moins un fichier ou dossier demandé touche une sauvegarde WordPress dont la protection est active. Rien n’a été supprimé dans ce groupe ou cette requête ; attendez l’heure `locked_until` renvoyée avant de sélectionner à nouveau ces éléments.",
+    "changed": true,
+    "why": "Stacked adjectives were unnatural."
+  },
+  "batch-delete-files.08": {
+    "text": "- **Un dossier reste actif.** L’application web compte ce dossier comme en échec si le rôle n’a pas les droits sur un élément enfant requis, si l’arborescence est verrouillée ou si le dossier est masqué. Supprimez-le séparément pour connaître le motif exact du refus. Une requête qui liste des dossiers dans `folder_ids`, comme le fait l’application de bureau, se poursuit malgré certains refus : elle ignore un tel dossier racine sans faire échouer les autres.",
+    "changed": true,
+    "why": "Literal web, descendant and refus précis."
+  },
+  "batch-delete-files.09": {
+    "text": "- **Une partie d’un gros dossier est encore active.** Le message d’échec indique combien de fichiers ont déjà été retirés. Ces fichiers se trouvent dans **Supprimé** ; supprimez à nouveau le dossier pour traiter le reste.",
+    "changed": false
+  },
+  "batch-delete-files.10": {
+    "text": "- **Le nombre de réussites dépasse celui de la vue Supprimé.** L’application web compte une requête de fichiers réussie pour la taille complète de son groupe, mais l’API peut omettre les lignes masquées, absentes, déjà supprimées ou non autorisées. Vérifiez ce qui se trouve réellement au premier niveau de la corbeille et réessayez uniquement avec les éléments encore visibles.",
+    "changed": true,
+    "why": "Literal web and racines; réessayer needs avec."
+  },
+  "comments-and-replies.verification": {
+    "text": "Page de conversation de fichier anglaise actuelle, code source web/API et tests ciblés vérifiés le 12/10/2026, puis touches d’envoi, commandes de réponse et droits sur les commentaires revérifiés le 10/11/2026 avec apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx et apps/api/src/pages/api/comments/[id].ts. Les captures utilisent un espace de travail propriétaire local isolé, des données contrôlées de l’API actuelle et des personnes et commentaires fictifs. Vérification : ordre chronologique, réponses, limite de 5 000 caractères, modification par l’auteur seul, suppression par auteur/admin/propriétaire via l’API, indication de modification, visibilité de la cible, verrous de dossier pour la lecture et la publication, et rendu en texte simple. Les notifications et délais entre utilisateurs en production n’ont pas été testés.",
+    "changed": false
+  },
+  "comments-and-replies.01": {
+    "text": "2. Sélectionnez le bouton d’envoi ou appuyez sur **Entrée**. Appuyez sur **Maj+Entrée** pour aller à la ligne. Pendant la composition d’un texte avec une méthode de saisie, ou lorsque la liste des mentions est ouverte, **Entrée** confirme ce choix au lieu d’envoyer le message.",
+    "changed": false
+  },
+  "comments-and-replies.02": {
+    "text": "3. Pour répondre à un commentaire précis, survolez-le et choisissez **Répondre**. Dans le panneau de commentaires de l’aperçu du fichier, **Répondre** n’apparaît que sur les commentaires de premier niveau.",
+    "changed": false
+  },
+  "comments-and-replies.03": {
+    "text": "4. Vérifiez la barre **Réponse à** au-dessus du champ de saisie. Sur la page des commentaires, elle indique l’auteur et un aperçu du commentaire choisi. Le panneau d’aperçu n’indique que le nom de l’auteur.",
+    "changed": true,
+    "why": "La saisie alone is not a place."
+  },
+  "comments-and-replies.04": {
+    "text": "5. Rédigez et envoyez la réponse. Fermez la barre de réponse, ou choisissez **Annuler** dans le panneau d’aperçu, pour revenir à un commentaire ordinaire de premier niveau.",
+    "changed": false
+  },
+  "comments-and-replies.05": {
+    "text": "4. La page des commentaires et le panneau d’aperçu n’affichent **Modifier** et **Supprimer** que sur vos propres commentaires. Les propriétaires et admins de l’espace de travail peuvent aussi supprimer un commentaire d’autrui par une requête API directe `DELETE /api/comments/{id}`, mais aucun de ces écrans ne propose de commande pour cela. Les autres membres ne peuvent ni modifier ni supprimer les commentaires d’autrui.",
+    "changed": true,
+    "why": "Texte d’autrui is unidiomatic here."
+  },
+  "comments-and-replies.06": {
+    "text": "  <figcaption>Sur la page des commentaires, tout commentaire visible peut recevoir une réponse. Modifier et Supprimer n’apparaissent que sur vos propres messages. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>",
+    "changed": false
+  },
+  "comments-and-replies.07": {
+    "text": "La lecture et la publication des commentaires dépendent de l’accès au fichier ou au dossier dans l’espace de travail. Le membre doit toujours appartenir à cet espace, accéder à Fichiers, respecter les restrictions de dossier et passer les contrôles de masquage et de verrouillage des parents.",
+    "changed": true,
+    "why": "Suivent and franchir were literal."
+  },
+  "comments-and-replies.08": {
+    "text": "La modification d’un commentaire déjà écrit obéit à sa propre règle : vous devez en être l’auteur et toujours faire partie de l’espace de travail. Un membre soumis ensuite à une restriction de dossier ou à un verrou peut encore corriger ou supprimer ses propres propos, mais l’ajout d’une nouvelle mention déclenche à nouveau tous les contrôles d’accès. Un propriétaire ou un admin qui supprime le commentaire d’autrui n’a besoin que de ce rôle dans l’espace de travail.",
+    "changed": false
+  },
+  "comments-and-replies.09": {
+    "text": "Le nouveau message apparaît dans la conversation du fichier choisi. Les réponses indiquent le commentaire d’origine, les messages modifiés portent la mention **(modifié)**, et **Modifier** et **Supprimer** n’apparaissent que sur vos propres messages. Les autres membres autorisés voient le même fil après actualisation.",
+    "changed": true,
+    "why": "Parent and modifications were literal."
+  },
+  "comments-and-replies.10": {
+    "text": "**Modifier ou Supprimer manque.** Ces deux commandes n’apparaissent que sur vos propres commentaires. Supprimer le message d’autrui exige l’autorité de propriétaire ou d’admin et une requête API directe.",
+    "changed": false,
+    "why": "discarded: rewrite altered a protected token"
+  },
+  "desktop-one-off-upload.summary": {
+    "text": "Choisissez un dossier de l’espace de travail sur la page d’importation de l’application de bureau, déposez ou sélectionnez des fichiers ou des dossiers, puis vérifiez le résultat. Aucune liaison durable avec un dossier local n’est créée.",
+    "changed": true,
+    "why": "Trailing fragment was a literal list."
+  },
+  "desktop-one-off-upload.verification": {
+    "text": "Page d’importation native macOS vérifiée le 12/10/2026 avec un environnement local API/D1/R2 isolé. Un fichier texte de 31 octets a été importé à la racine de l’espace de travail choisi et a atteint l’état Terminé. Sélection de la destination, relance, pause, annulation, seuil multipart et annulation au changement d’espace de travail vérifiés dans le code source ; importation de dossiers vérifiée dans le code source le 10/11/2026 avec apps/desktop/src/renderer/pages/UploadPage.tsx et apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux et la production non testés. Les captures datent du 12/10/2026, avant le libellé actuel de la zone de dépôt et ses boutons Sélectionner des fichiers et Sélectionner un dossier.",
+    "changed": false
+  },
+  "desktop-one-off-upload.01": {
+    "text": "Ouvrez **Importer** dans la barre latérale de l’application de bureau pour envoyer des fichiers ou des dossiers une seule fois, sans associer de dossier local. Choisissez la destination avant de les ajouter, attendez l’état **Terminé** pour chaque ligne et vérifiez la copie cloud dans Fichiers.",
+    "changed": false
+  },
+  "desktop-one-off-upload.02": {
+    "text": "Une importation ponctuelle envoie les fichiers ou dossiers sélectionnés dans le dossier choisi de l’espace de travail. Les modifications ultérieures des originaux locaux ne sont ni suivies ni importées automatiquement.",
+    "changed": false
+  },
+  "desktop-one-off-upload.03": {
+    "text": "  <figcaption>Choisissez d’abord la destination dans <strong>Options d’importation</strong>. Cet exemple utilise <strong>Dossier racine</strong>. Vous pouvez glisser-déposer ou utiliser les sélecteurs de fichiers et de dossiers. Les versions actuelles de l’application affichent dans la zone de dépôt un bouton <strong>Sélectionner des fichiers</strong> et un bouton <strong>Sélectionner un dossier</strong>. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>",
+    "changed": false
+  },
+  "desktop-one-off-upload.04": {
+    "text": "1. Glissez des fichiers ou des dossiers depuis votre gestionnaire de fichiers sur **Déposez des fichiers ou des dossiers ici pour les importer**, ou utilisez **Sélectionner des fichiers** ou **Sélectionner un dossier** pour parcourir votre ordinateur.",
+    "changed": false
+  },
+  "desktop-one-off-upload.05": {
+    "text": "Lorsque vous ajoutez un dossier, l’application le recrée d’abord avec ses sous-dossiers dans la destination choisie, en réutilisant tout dossier portant déjà le même nom, puis place chaque fichier dans la file à destination du dossier correspondant. Vous pouvez ajouter jusqu’à 2 000 fichiers à la fois ; l’application indique combien elle en a laissé de côté.",
+    "changed": false
+  },
+  "desktop-one-off-upload.06": {
+    "text": "La destination est enregistrée à l’ajout du fichier à la file. Changer ensuite le dossier ne modifie pas la destination des éléments déjà en attente. Choisissez la nouvelle destination avant d’ajouter les fichiers suivants.",
+    "changed": false
+  },
+  "desktop-one-off-upload.07": {
+    "text": "Chaque ligne concernée atteint l’état **Terminé** et les fichiers apparaissent dans le dossier choisi de l’espace de travail, à l’intérieur des dossiers que vous avez ajoutés, le cas échéant. Aucune paire de synchronisation n’est créée. Les modifications des originaux locaux ne mettent pas automatiquement à jour les copies cloud importées.",
+    "changed": false
+  },
+  "desktop-one-off-upload.08": {
+    "text": "- La page copie une seule fois les fichiers et leur structure de dossiers. Elle ne crée pas de liaison durable et ne reproduit pas les modifications ultérieures d’une arborescence de dossiers.",
+    "changed": false
+  },
+  "desktop-one-off-upload.09": {
+    "text": "**Un élément est en erreur.** Lisez l’erreur, vérifiez la connexion, le stockage et les droits, puis utilisez Réessayer. Si le problème persiste, testez un petit fichier sans risque à la racine de l’espace de travail.",
+    "changed": false
+  },
+  "desktop-one-off-upload.10": {
+    "text": "**Certains dossiers n’ont pas pu être créés.** Les fichiers restés sans dossier de destination sont ignorés, et l’application indique leur nombre. Vérifiez vos droits et les noms des dossiers, puis ajoutez à nouveau le dossier.",
+    "changed": false
+  }
+}

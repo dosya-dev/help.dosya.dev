@@ -1,0 +1,41 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Separare i profili della CLI dosya",
+    "summary": "Isola le credenziali della CLI dosya con directory XDG separate o chiavi nell’ambiente, poi verifica account e spazio di lavoro di destinazione prima di ogni processo.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003}. I profili in produzione non sono stati modificati.",
+    "keyword0": "separare profili CLI",
+    "keyword1": "automazione della CLI dosya",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro riquadri mostrano la creazione di radici XDG private, l’accesso senza opzione profilo non supportata, il controllo di whoami e il vincolo allo spazio di lavoro.",
+    "alt8": "Panoramica CLI dosya con riferimenti di installazione e comandi per separare i profili CLI.",
+    "body0": "La CLI non dispone di un archivio di profili con nome né dell’opzione {keep00004}. Isola le identità con directory {keep00005} diverse oppure fornisci valori {keep00006} diversi a ogni processo.",
+    "body2": "{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Il diagramma illustra la creazione di radici XDG private, l’accesso senza opzione profilo non supportata, il controllo di whoami e il vincolo allo spazio di lavoro. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}{keep00033}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Il file di configurazione XDG si trova in {keep00007}; senza configurazione XDG si usa {keep00008}.\n- La precedenza della chiave è {keep00009} da riga di comando, poi {keep00010}, quindi la configurazione. L’URL base nell’ambiente prevale sul valore salvato e sul valore predefinito incorporato.\n- La CLI crea la directory di configurazione con permessi 0700 e il file con permessi 0600; permessi esistenti meno restrittivi producono un avviso.",
+    "body8": "## Procedura",
+    "body10": "1. Crea una radice di configurazione privata per ogni identità, ad esempio {keep00011} e {keep00012}, e limita ogni directory superiore al proprietario dell’account.\n2. Imposta {keep00013} per l’identità desiderata, poi salva la chiave tramite stdin invece di un argomento letterale. Non usare {keep00014}: l’analisi degli argomenti non lo supporta.\n3. Esegui {keep00015} e verifica che l’identificativo dell’account sia quello previsto prima di apportare modifiche.\n4. Passa esplicitamente lo spazio di lavoro desiderato ai comandi che lo accettano oppure verifica quello corrente restituito dal comando di lettura pertinente. L’isolamento della configurazione non sceglie uno spazio di lavoro per te.\n5. Per processi temporanei, preferisci {keep00016} dall’archivio dei segreti dello scheduler e una radice XDG vuota e isolata. Ricorda che {keep00017} prevale su entrambi.\n6. Registra l’etichetta non segreta del profilo, la radice di configurazione, l’ID account verificato e l’ID dello spazio di lavoro. Rifiuta l’esecuzione se un valore differisce dalla definizione del processo.",
+    "body12": "{keep00034}{keep00035}{keep00036}{keep00037}{keep00038}La panoramica CLI fornisce riferimenti per installazione e comandi usati nella guida alla separazione dei profili CLI dosya. {keep00039}Apri lo screenshot a dimensione intera{keep00040}.{keep00041}{keep00042}",
+    "body14": "## Risultato previsto",
+    "body16": "Ogni processo usa la chiave prevista da una radice di configurazione privata o dall’ambiente, verifica il proprio account e opera solo nello spazio di lavoro verificato esplicitamente. Non serve un’opzione profilo non supportata.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Compare l’account sbagliato.** Controlla se {keep00018} o {keep00019} hanno precedenza prima di modificare il file di configurazione.",
+    "body22": "**La CLI segnala un problema con i permessi.** Ripristina 0700 sulla directory e 0600 su {keep00020}, poi verifica il proprietario.",
+    "body24": "**Due processi interferiscono ancora.** Assegna loro valori {keep00021} diversi ed evita di esportare una chiave condivisa nella shell principale.",
+    "body26": "## Guide correlate",
+    "body28": "- [Autenticare la CLI dosya]({keep00043})\n- [Usare l’output JSON della CLI]({keep00044})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud è una locuzione di ricerca naturale."
+    },
+    "alt7": {
+      "term": "I riquadri mostrano le fasi della procedura, non un flusso di automazione nominato."
+    },
+    "body10": {
+      "term": "Support indica compatibilità dell’opzione, non assistenza clienti."
+    }
+  }
+}

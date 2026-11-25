@@ -2,7 +2,7 @@
 {
   "articleId": "hc-plan-choose",
   "locale": "pt-br",
-  "revision": 2,
+  "revision": 3,
   "title": "Escolher um plano para seu armazenamento",
   "summary": "Compare capacidades, preços e limites operacionais atuais dos planos dosya. Escolha o período de cobrança no catálogo atual antes da finalização da compra.",
   "category": "account",
@@ -25,7 +25,7 @@
     "armazenamento na nuvem"
   ],
   "sourceRevision": 7,
-  "sourceHash": "2836559e07d09b06f7d4a382bcd7966d0510060b0a9e357664598e39129f1c6f"
+  "sourceHash": "e8874c33cafacf0f33ddd6f60e57b3b260b9594ddb5d28a10a244d6eea68885d"
 }
 ---
 Use o seletor de planos atual: o dosya carrega os planos e preços ativos do catálogo de cobrança. As capacidades fixas usadas como alternativa são Free 5 GB, Starter 100 GB, Plus 500 GB, Pro 1 TB, Business 2 TB e, depois, 4 TB, 6 TB, 8 TB, 10 TB e 20 TB.

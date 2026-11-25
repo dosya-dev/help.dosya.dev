@@ -2,19 +2,20 @@
 {
   "articleId": "hc-preview-files",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Prévisualiser des fichiers sans les télécharger",
   "summary": "Ouvrez les images, PDF, médias, documents, textes, livres et archives compatibles dans le navigateur, puis utilisez la solution de repli sûre si un format n’a pas d’aperçu.",
   "category": "files",
   "articleSlug": "preview-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Visionneuse Fichiers anglaise et code web/API actuels vérifiés le 2026-10-14. Les captures utilisent un espace local isolé avec compte propriétaire, données API maîtrisées et fichiers fictifs. La vérification confirme visionneuse d’images, panneaux de détails et versions, navigation suivant/précédent, message de format incompatible, replis Ouvrir en tant que texte et Télécharger, échec de codec vidéo, limite de taille du texte, limite de conversion Office, lecteur PDF et branches d’archives. Les services de conversion en production, tous les codecs et tous les cas limites d’archives n’ont pas été testés. Ajout d’un schéma d’interface issu des commandes vérifiées, propre à la tâche.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 3 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
   "related": [
     "hc-search-files",
     "hc-download-files",
     "hc-version-history",
-    "hc-contact-support"
+    "hc-contact-support",
+    "hc-preview-calendar"
   ],
   "keywords": [
     "aperçu de fichier",
@@ -27,8 +28,8 @@
     "fichier incompatible",
     "ouvrir en tant que texte"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "a21f991a75807b9d3225f3667593f48a52164195530ee781f4c4cdc7768f3032"
+  "sourceRevision": 3,
+  "sourceHash": "3f1f630dc90d9cbd35cb2ce9c06796c078d3e979248a65f4082fa91897ffebe4"
 }
 ---
 Ouvrez **Fichiers** dans l’espace voulu, puis choisissez un nom de fichier ou son menu → **Voir**. Si dosya dispose d’une visionneuse web, le fichier s’ouvre en superposition. Il reste dans l’espace ; l’aperçu ne crée pas de téléchargement et ne modifie pas le fichier stocké.
@@ -67,6 +68,7 @@ Ouvrez **Fichiers** dans l’espace voulu, puis choisissez un nom de fichier ou 
 | Vidéo et audio | Lecture intégrée si le navigateur reconnaît le codec. Une extension connue ne garantit pas le décodage dans tous les navigateurs. |
 | Documents Office | DOCX, XLSX, PPTX et les autres formats Office/OpenDocument répertoriés peuvent préparer un aperçu PDF intégré et proposer **Ouvrir dans l’éditeur**. |
 | Texte et code | Les formats compatibles s’ouvrent en texte, avec coloration syntaxique pour les petits fichiers. Markdown, CSV et TSV ont des vues structurées. |
+| Calendriers | Les fichiers ICS ouvrent une liste Agenda, une grille mensuelle ou une fiche d’événement unique. Consultez [l’aperçu des calendriers](/files/preview-calendar) pour les dates, les détails et les limites. |
 | Livres et contacts | EPUB, MOBI, AZW3, FB2, CBZ et vCard ont des lecteurs dédiés. |
 | Archives et images disque | ZIP, ISO et IMG compatibles ouvrent un navigateur d’entrées. Les autres formats peuvent proposer le téléchargement en repli. |
 

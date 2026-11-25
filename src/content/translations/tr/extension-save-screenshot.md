@@ -2,8 +2,8 @@
 {
   "articleId": "hc-extension-save-screenshot",
   "locale": "tr",
-  "revision": 1,
-  "title": "Görünür sayfa ekran görüntüsünü dosya.dev üzerine kaydedin",
+  "revision": 3,
+  "title": "Sayfanın görünen bölümünün ekran görüntüsünü dosya.dev'e kaydedin",
   "summary": "Etkin sekmenin görünür alanını zaman damgalı PNG olarak yakalayın. Yüklemeyi Recent saves üzerinden izleyin. Tamamlanan bulut dosyasını doğrulayın.",
   "category": "extension",
   "articleSlug": "extension-save-screenshot",
@@ -28,7 +28,7 @@
 ---
 **Save visible screenshot**, etkin tarayıcı sekmesinin o anda görünen alanını yakalayıp PNG olarak yükler. İşlem hemen başlar. Uzantıda kırpma veya önizleme adımı yoktur. Seçmeden önce sayfayı hazırlayın.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/extension-save-screenshot-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" alt="Görünür tarayıcı alanını hazırlamadan Recent saves yükleme satırına ve dosya.dev üzerindeki tamamlanmış PNG dosyasına ekran görüntüsü akışı." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Önce görünür alanı hazırlayın. <strong>Save visible screenshot</strong> tetikleyin. Kuyruk satırını ve açılan dosya.dev dosyasını iki doğrulama noktası olarak kullanın. <a class="workflow-map-full" href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/extension-save-screenshot-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" alt="Görünür tarayıcı alanını hazırlamadan Recent saves yükleme satırına ve dosya.dev üzerindeki tamamlanmış PNG dosyasına ekran görüntüsü akışı." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Önce görünür alanı hazırlayın. <strong>Save visible screenshot</strong> seçeneğini kullanın. Kuyruk satırını ve açılan dosya.dev dosyasını iki doğrulama noktası olarak kullanın. <a class="workflow-map-full" href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-light-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/extension-save-screenshot-workflow-map-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
 ## Sayfayı hazırlayın
 
@@ -65,13 +65,13 @@ Recent saves, seçilen klasör adı ve yeşil tamamlanma işaretiyle tek zaman d
 
 **Ekranın altındaki içerik eksik.** Komut belgeyi kaydırmaz. Tek görünür alanı kaydeder. Eksik bölüme geçip başka PNG oluşturun.
 
-**Satırda Waiting for network veya Upload interrupted yazıyor.** Otomatik denemeler için tarayıcıyı açık tutun veya bağlantı gelince **Retry now** seçeneğini seçin. Yeniden başlatma kurtarması kesilen yüklemeyi bilerek ikinci yakalama oluşturmadan kuyruğa döndürür.
+**Satırda Waiting for network veya Upload interrupted yazıyor.** Otomatik denemeler için tarayıcıyı açık tutun veya bağlantı gelince **Retry now** seçeneğini seçin. Tarayıcı yeniden başlatıldığında kurtarma işlemi, ikinci bir yakalama oluşturmadan kesilen yüklemeyi kuyruğa döndürür.
 
 **Öğede Rate limited yazıyor.** Mevcut satırı yerinde bırakın. Sunucu yeniden deneme süresini kullanır. Süre verilmezse varsayılan 30 saniyedir.
 
 **Recent saves altında Signed out var.** Uzantıyı yeniden bağlayın. E-posta ve hedefi doğrulayıp korunan yakalamada **Retry now** seçeneğini kullanın.
 
-**Sunucu dosyayı reddediyor.** Tam satır mesajını okuyun. Depolama kotası, çalışma alanı yükleme izni, hedef erişimi, `.png` ilkesi ve çalışma alanı boyut sınırı ayrı geçitlerdir. Yeniden denemeden önce belirtilen kuralı düzeltin.
+**Sunucu dosyayı reddediyor.** Tam satır mesajını okuyun. Depolama kotası, çalışma alanı yükleme izni, hedef erişimi, `.png` ilkesi ve çalışma alanı boyut sınırı ayrı ayrı denetlenir. Yeniden denemeden önce belirtilen kuralı düzeltin.
 
 **Görüntü özel veri içeriyor.** Dosyayı dosya.dev üzerinde silin. Hassas katmanı kaldırıp yeniden çekin. PNG üretildikten sonra uzantı içeriği karartamaz.
 

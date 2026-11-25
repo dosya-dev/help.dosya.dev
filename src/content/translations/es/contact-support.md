@@ -2,19 +2,20 @@
 {
   "articleId": "hc-contact-support",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Contacta con soporte y aporta información útil",
   "summary": "Abre una solicitud privada con pasos reproducibles, datos de diagnóstico seguros y capturas con datos ocultos para que soporte investigue sin recibir secretos de tu cuenta.",
   "category": "troubleshooting",
   "articleSlug": "contact-support",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Página actual Get help en inglés verificada localmente el 12/10/2026 con una cuenta y un espacio de trabajo de prueba aislados. Se confirmaron New ticket, la categoría técnica, asunto y descripción, el control para adjuntar imágenes y las pestañas Open y Closed. El código web y API confirmó la validación de longitud de asunto y mensaje, hasta tres imágenes PNG, JPEG, WebP o GIF por mensaje de hasta 5 MiB (5.242.880 bytes) cada una y los diagnósticos separados de Report a bug. No se envió la solicitud ni se creó ningún registro de soporte en producción. Se revisaron imagen y textos repetidos según las instrucciones de esta guía y el tema de la captura; migración: apps/help/scripts/rewrite-task-copy.mjs. No cambió el comportamiento del producto ni las imágenes. El límite exacto es MAX_BYTES = 5 * 1024 * 1024 (5.242.880 bytes); el error del formulario dice «under 5 MB».",
+  "lastReviewed": "2026-11-08",
+  "verification": "Traducción española cotejada el 08/11/2026 con la revisión 4 en inglés, el glosario es-ES y las etiquetas traducidas del producto. La versión inglesa detalla las fuentes y los límites de la comprobación. No se probó este procedimiento en un dispositivo físico ni en una cuenta real.",
   "related": [
     "hc-failed-upload",
     "hc-sessions",
     "hc-navigate-web-app",
-    "hc-two-factor"
+    "hc-two-factor",
+    "hc-live-chat-support"
   ],
   "keywords": [
     "contactar con soporte",
@@ -25,13 +26,15 @@
     "problema técnico",
     "datos seguros para soporte"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "e45b8cd978121b701aaadc84f0af2775828f54c1d7094eb8fb3a7ff20c9e6fb2"
+  "sourceRevision": 4,
+  "sourceHash": "d06abc1c60a6657b0874431524801ac87201a75b9f452785170326e7979fb234"
 }
 ---
 Usa **Obtener ayuda** tras iniciar sesión en dosya para consultas privadas de cuenta, facturación o problemas técnicos. Explica la tarea, el resultado esperado, qué ocurrió y cuándo. Aporta contexto suficiente para reproducir el problema sin incluir contraseñas, códigos de verificación, claves ni enlaces privados.
 
 Consulta primero [status.dosya.dev](https://status.dosya.dev/) si fallan varias páginas a la vez. Una incidencia conocida puede explicar lo ocurrido y evitar que repitas una acción arriesgada.
+
+Si tu cuenta de pago tiene el chat activado, también puedes usar el [chat en directo](/troubleshooting/live-chat-support) en la web, la app de escritorio y el móvil. Usa una solicitud de soporte si el chat no está disponible o el caso necesita una investigación más larga.
 
 ## Antes de empezar
 

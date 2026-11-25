@@ -2,9 +2,9 @@
 {
   "articleId": "hc-review-duplicates",
   "locale": "fr",
-  "revision": 1,
+  "revision": 3,
   "title": "Examiner les doublons exacts avant de retirer des copies",
-  "summary": "Comparez les groupes de fichiers identiques octet par octet, gardez la bonne copie, placez les autres dans Supprimé le et ne les purgez définitivement qu’après vérification.",
+  "summary": "Comparez les groupes de fichiers identiques octet par octet, gardez la bonne copie, placez les copies sélectionnées à la corbeille et ne les purgez définitivement qu’après vérification.",
   "category": "files",
   "articleSlug": "review-duplicates",
   "status": "published",
@@ -32,7 +32,7 @@
 ---
 La page Doublons de dosya regroupe les fichiers dont les octets stockés ont la même empreinte cryptographique. Les noms et les dossiers peuvent différer. Des photos ressemblantes, exports redimensionnés ou documents modifiés séparément ne sont des doublons que si leurs octets sont strictement identiques.
 
-Les copies mises à la corbeille restent récupérables, mais leurs octets comptent dans le stockage jusqu’à suppression définitive depuis **Supprimé le**. Vérifiez la copie à garder dans chaque groupe avant l’une ou l’autre action.
+Les copies mises à la corbeille restent récupérables, mais leurs octets comptent dans le stockage jusqu’à suppression définitive depuis la corbeille. Vérifiez la copie à garder dans chaque groupe avant l’une ou l’autre action.
 
 ## Avant de commencer
 
@@ -65,37 +65,37 @@ Les copies mises à la corbeille restent récupérables, mais leurs octets compt
 4. Vérifiez le nombre sélectionné et les lignes surlignées avant de continuer.
 5. Si toutes les copies d’un groupe sont cochées, arrêtez-vous et décochez-en au moins une. La confirmation vous avertit, sans choisir la copie à garder.
 
-## Étapes : placez les copies choisies dans Supprimé le
+## Étapes : placez les copies choisies à la corbeille
 
 1. Choisissez **Mettre à la corbeille (_n_)**.
 2. Lisez le nombre confirmé et l’estimation des octets sélectionnés.
 3. Choisissez **Mettre à la corbeille**.
 4. Attendez le message de fin et l’actualisation de Doublons.
 5. Ouvrez la copie gardée dans son dossier et vérifiez qu’elle fonctionne.
-6. Ouvrez **Fichiers** → **Supprimé le** et vérifiez que seules les copies voulues y sont arrivées.
-7. Restaurez toute sélection erronée. Après vérification, supprimez définitivement les copies inutiles pour libérer réellement le stockage de l’espace de travail.
+6. Ouvrez la rubrique des fichiers supprimés dans **Fichiers** et vérifiez que seules les copies voulues y ont été placées.
+7. Restaurez toute copie sélectionnée par erreur. Après vérification, supprimez définitivement les copies inutiles pour libérer réellement le stockage de l’espace de travail.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/duplicate-cleanup-confirmation-2026-10-12.webp"><img src="/screenshots/duplicate-cleanup-confirmation-2026-10-12.webp" alt="Confirmation dosya pour mettre trois fichiers en doublon à la corbeille, avec estimation de 55 Mo d’octets sélectionnés." width="1440" height="1000" loading="lazy" decoding="async" /></a>
-  <figcaption>Le dialogue confirme le nombre de copies mises à la corbeille et leurs octets sélectionnés. Les fichiers restent récupérables et comptent dans le stockage jusqu’à suppression définitive. <a href="/screenshots/duplicate-cleanup-confirmation-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
+  <a href="/screenshots/duplicate-cleanup-confirmation-2026-10-12.webp"><img src="/screenshots/duplicate-cleanup-confirmation-2026-10-12.webp" alt="Confirmation dosya pour mettre trois fichiers en doublon à la corbeille, avec un volume estimé à 55 Mo pour les fichiers sélectionnés." width="1440" height="1000" loading="lazy" decoding="async" /></a>
+  <figcaption>Le dialogue confirme le nombre de copies mises à la corbeille et le volume de données sélectionné. Les fichiers restent récupérables et comptent dans le stockage jusqu’à suppression définitive. <a href="/screenshots/duplicate-cleanup-confirmation-2026-10-12.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
 </figure>
 
 ## Résultat attendu
 
-Les copies choisies passent dans **Supprimé le** ; la copie décochée reste dans son dossier d’origine. Doublons s’actualise et retire les groupes n’ayant plus au moins deux copies actives visibles.
+Les copies choisies passent dans la corbeille ; la copie décochée reste dans son dossier d’origine. Doublons s’actualise et retire les groupes qui comptent désormais moins de deux copies actives visibles.
 
-Le stockage de l’espace de travail n’est libéré qu’après suppression définitive des copies inutiles depuis Supprimé le. Jusque-là, la corbeille offre un délai de récupération.
+Le stockage de l’espace de travail n’est libéré qu’après suppression définitive des copies inutiles depuis la corbeille. Jusque-là, la corbeille offre un délai de récupération.
 
 ## Limites d’analyse des doublons et droits
 
 - Le regroupement des doublons dépend de l’empreinte du contenu stocké, pas du nom, de l’extension, de l’apparence ou de métadonnées similaires.
-- L’analyse s’active par espace de travail et s’exécute en arrière-plan. Inachevée, elle peut omettre temporairement des groupes.
+- L’analyse s’active par espace de travail et s’exécute en arrière-plan. Tant qu’elle est inachevée, certains groupes peuvent temporairement manquer.
 - L’analyseur actuel ne calcule pas l’empreinte d’un fichier de plus de 256 Mio. Sans empreinte complète, il ne figure pas dans les groupes : une page vide ne prouve pas que toutes les copies possibles ont été comparées.
-- La page affiche jusqu’aux 100 plus grands groupes, avec les totaux des groupes et des octets récupérables sur tous les résultats. D’autres groupes peuvent apparaître après nettoyage.
+- La page affiche au maximum les 100 plus grands groupes, avec les totaux des groupes et des octets récupérables sur tous les résultats. D’autres groupes peuvent apparaître après nettoyage.
 - Le masquage et la restriction aux dossiers s’appliquent avant le regroupement. Seules les copies accessibles à votre rôle sont visibles.
-- **Le plus récent** désigne l’enregistrement de copie créé le plus récemment dans dosya. À octets identiques, c’est un choix pratique par défaut, pas un jugement sur le meilleur nom, dossier ou historique d’activité.
-- L’estimation des octets sélectionnés compte chaque copie entière. La mettre dans Supprimé le ne réduit pas encore le compteur de stockage.
-- La suppression est envoyée en lots limités. Un échec peut laisser une partie d’une grande sélection à la corbeille et l’autre active ; consultez la page actualisée pour voir ce qui reste.
+- **Le plus récent** désigne l’enregistrement de copie créé le plus récemment dans dosya. Lorsque les octets sont identiques, c’est un choix pratique par défaut, pas un jugement sur le meilleur nom, dossier ou historique d’activité.
+- L’estimation des octets sélectionnés compte chaque copie entière. La mettre à la corbeille ne réduit pas encore le compteur de stockage.
+- Les demandes de suppression sont envoyées par lots de taille limitée. Un échec peut laisser une partie d’une grande sélection à la corbeille et laisser l’autre active ; consultez la page actualisée pour voir ce qui reste.
 
 ## Dépannage
 
@@ -105,9 +105,9 @@ Le stockage de l’espace de travail n’est libéré qu’après suppression d�
 
 **Des photos similaires sont séparées ou absentes.** Redimensionner, recompresser, recadrer, modifier les métadonnées ou réexporter change les octets. La recherche de doublons vise les copies exactes, pas la ressemblance visuelle.
 
-**J’ai choisi toutes les copies.** Décochez-en au moins une avant confirmation. Si elles ont déjà été déplacées, restaurez celle à garder depuis Supprimé le avant toute suppression définitive.
+**J’ai choisi toutes les copies.** Décochez-en au moins une avant confirmation. Si elles ont déjà été déplacées, restaurez celle à garder depuis la corbeille avant toute suppression définitive.
 
-**L’espace récupérable n’a pas réduit le compteur.** La corbeille conserve les fichiers, qui continuent d’occuper du stockage. Supprimez définitivement les copies inutiles vérifiées depuis Supprimé le pour libérer ces octets.
+**L’espace récupérable n’a pas réduit le compteur.** La corbeille conserve les fichiers, qui continuent d’occuper du stockage. Supprimez définitivement les copies inutiles vérifiées depuis la corbeille pour libérer ces octets.
 
 **Des copies sélectionnées restent visibles.** Lisez le message de fin et actualisez. Résolvez les refus liés à la propriété, au verrou ou aux droits, puis réessayez uniquement les copies restantes.
 
@@ -123,11 +123,11 @@ La première copie de chaque groupe, la plus récente dans dosya, reste décoch�
 
 ### Mettre à la corbeille libère-t-il immédiatement les octets affichés ?
 
-Non. La corbeille permet la récupération. Après vérification de la copie gardée, supprimez définitivement les copies inutiles depuis Supprimé le.
+Non. La corbeille permet la récupération. Après vérification de la copie gardée, supprimez définitivement les copies inutiles depuis la corbeille.
 
 ## Guides associés
 
 - [Supprimer définitivement et libérer du stockage](/files/permanently-delete-files)
 - [Restaurer un fichier ou dossier supprimé](/files/restore-deleted)
 - [Organiser les fichiers en dossiers, favoris et groupes](/files/organize-files)
-- [Comprendre le stockage utilisé et les contrôles de quota refusés](/uploading/storage-usage)
+- [Comprendre le stockage utilisé et les refus liés aux quotas](/uploading/storage-usage)

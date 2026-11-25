@@ -2,8 +2,8 @@
 {
   "articleId": "hc-plan-cancel-downgrade",
   "locale": "tr",
-  "revision": 1,
-  "title": "Dosyaları takip ederek iptal edin veya daha düşük plana geçin",
+  "revision": 3,
+  "title": "Aboneliği iptal ederken veya alt plana geçerken dosyalarınızı takip edin",
   "summary": "İptali zamanlayın veya küçük planı onaylayın. Orantılı ücretlendirme ve depolama etkilerini öğrenin. Yüklemeler yeniden duraklamadan önce durumu güvenle düzeltin.",
   "category": "account",
   "articleSlug": "cancel-or-downgrade",
@@ -28,10 +28,10 @@
   "sourceHash": "962e14e231a155be0772ac8f64f875acc4038b1ca7759e45e8b6850e9f670170"
 }
 ---
-İptal etmek ve daha düşük plan seçmek farklı işlemlerdir. **Aboneliği iptal et** tüm abonelik öğelerinin bitişini zamanlar. **Planı değiştir**, Stripe orantılı ücretlendirmesiyle yeni öğe kümesini hemen gönderir.
+İptal etmek ve daha düşük plan seçmek farklı işlemlerdir. **Aboneliği iptal et** tüm abonelik öğelerinin bitişini zamanlar. **Planı değiştir**, Stripe orantılı ücretlendirmesiyle yeni abonelik kalemlerini hemen gönderir.
 
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" alt="Aboneliği iptal et ile Planı değiştir işlemlerini dönem sonu ve anlık güncelleme sonuçlarıyla ayıran Faturalandırma karar haritası." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>İptalde İptal ediliyor durumu ve bitiş tarihi görünür. Onaylanan düşük seviye, abonelik güncelleme akışıyla etkin planın yerini alır. <a class="workflow-map-full" href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" alt="Aboneliği iptal et ile Planı değiştir işlemlerini dönem sonu ve anlık güncelleme sonuçlarıyla ayıran Faturalandırma karar haritası." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>İptalde İptal ediliyor durumu ve bitiş tarihi görünür. Onaylanan daha düşük plan, abonelik güncelleme akışıyla etkin planın yerini alır. <a class="workflow-map-full" href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cancel-or-downgrade-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Adımlar
 
@@ -44,11 +44,11 @@
 İptal veya kota aşımı nedeniyle dosyalar hiçbir zaman otomatik silinmez. Kullanım geçerli sınırı aşınca alan açılana veya kapasite geri gelene kadar sahip olunan tüm çalışma alanlarında yüklemeler duraklar.
 
 
-<figure class="help-screenshot"><a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="İptal veya plan düşürme sonrası kalan kapasiteyi sahip olunan alanların kullanımıyla karşılaştırmak için Depolama alanı dökümü ve Toplam sınır." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Yeni yüklemeleri duraklatabilecek daha küçük kapasiteyi seçmeden önce her kapasite katkısını ve kalın toplamı kaydedin. <a href="/screenshots/storage-breakdown-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/storage-breakdown-2026-10-12.webp"><img src="/screenshots/storage-breakdown-2026-10-12.webp" alt="İptal veya plan düşürme sonrası kalan kapasiteyi sahip olunan alanların kullanımıyla karşılaştırmak için Depolama alanı dökümü ve Toplam sınır." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Yeni yüklemeleri duraklatabilecek daha küçük kapasiteyi seçmeden önce kapasiteyi oluşturan her kalemi ve kalın yazıyla gösterilen toplamı kaydedin. <a href="/screenshots/storage-breakdown-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Beklenen sonuç
 
-Abonelikte geri alınabilir dönem sonu iptali bulunur veya onaylanan daha küçük plan uygulanır. Mevcut dosyalar olağan izinleri kapsamında okunabilir kalır.
+Abonelik için geri alınabilir bir dönem sonu iptali planlanır veya onaylanan daha küçük plan uygulanır. Mevcut dosyalar olağan izinleri kapsamında okunabilir kalır.
 
 İptali geri almak için sona erme tarihinden önce **Aboneliği sürdür** kullanın. Yanlışlıkla daha düşük plan seçtiyseniz **Planı değiştir** tekrar açıp istediğiniz seviyeyi seçin. Düzeltme başka Stripe orantılı ücretlendirmesi oluşturabilir.
 

@@ -1,9 +1,14 @@
 ---
 import {localeFromPath,localePath} from '../lib/locales';
 import {translator} from '../lib/i18n';
+import {publishedRoutes} from '../lib/localized-content';
 const locale=localeFromPath(Astro.url.pathname);
 const t=translator(locale);
-const l=(path:string)=>localePath(path,locale);
+const routes=await publishedRoutes();
+const l=(path:string)=>{
+  const localized=localePath(path,locale);
+  return path.startsWith('/')&&!routes.has(localized)?path:localized;
+};
 
 import {helpProducts} from '../lib/home-navigation';
 
@@ -38,5 +43,5 @@ const icons = {
       </li>
     ))}
   </ul>
-  <p class="product-directory-note" id="product-sign-in">{t("For “Setup in Dosya”, sign in first, then open")} <strong>{t("Integrations")}</strong> {t("in the sidebar and choose")} <strong>OneDrive</strong> {t("or")} <strong>Dropbox</strong>.</p>
+  <p class="product-directory-note" id="product-sign-in">{t("For “Setup in Dosya”, sign in first, then open")} <strong>{t("Integrations")}</strong> {t("in the sidebar and choose")} <strong>OneDrive</strong> {t("or")} <strong>Dropbox</strong>{t(".")}</p>
 </section>

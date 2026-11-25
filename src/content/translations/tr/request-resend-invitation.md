@@ -2,8 +2,8 @@
 {
   "articleId": "hc-request-resend-invitation",
   "locale": "tr",
-  "revision": 1,
-  "title": "Alınmayan dosya isteği davetini kurtarın",
+  "revision": 3,
+  "title": "Dosya isteği daveti ulaşmadıysa sorunu giderin",
   "summary": "Bekleyen isteğin davetini yeniden gönderin. Gönderim zamanını kontrol edin, teslim edilen hatırlatmayı kutu veya adres sorunundan ayırın.",
   "category": "sharing",
   "articleSlug": "request-resend-invitation",
@@ -34,7 +34,7 @@
 2. İlgili e-posta satırını bulun. **Yeniden gönder** yalnızca **Bekliyor** durumunda görünür, **Yüklendi** sonrasında sunulmaz.
 3. Göndermeden adresi doğrulayın. Yanlışsa satırı kaldırıp **E-posta adresi ekleyin…** ve **Ekle ve gönder** kullanın. Tekrar adres **This email is already a recipient** döndürür.
 4. Tek adres için **Yeniden gönder**, bekleyen tüm adresleri sırayla denemek için **Tümünü yeniden gönder** seçin. Aynı kişisel istek URL adresi ve güncel süre kullanılır.
-5. **Alıcılar** yeniden açıp satırda yakın göreli zamanla **Gönderilme:** göründüğünü kontrol edin. Sunucu, e-posta yardımcısı tamamlanınca yazar. Baskılanan adres ve işlenen sağlayıcı/ağ hatası dahildir. Kayıt sağlayıcı kabulünü veya kutu teslimini kanıtlamaz.
+5. **Alıcılar** yeniden açıp satırda yakın zamanda gönderildiğini belirten göreli bir zamanla **Gönderilme:** göründüğünü kontrol edin. Sunucu, e-posta yardımcısı tamamlanınca yazar. Baskılanan adres ve işlenen sağlayıcı/ağ hatası dahildir. Kayıt sağlayıcı kabulünü veya kutu teslimini kanıtlamaz.
 6. Alıcıdan istenmeyen posta klasörünü kontrol edip en yeni mesajı açmasını isteyin. **Tümünü yeniden gönder** başarı bildirse de tekil satırı ve kutuyu doğrulayın. Toplu denetim hatalı gönderimi atlar; mesaj, denenen gönderim sayısını bildirir.
 
 <figure class="help-screenshot"><a href="/screenshots/file-request-overview-2026-10-13.webp"><img src="/screenshots/file-request-overview-2026-10-13.webp" alt="Etkin istekte Alıcılar penceresinin açıldığı Dosya istekleri genel bakışı." width="1200" height="630" loading="lazy" decoding="async" /></a><figcaption>Genel bakıştan **Alıcılar** açın. Bekleyen satırda **Yeniden gönder** vardır, **Tümünü yeniden gönder** tüm bekleyen daveti dener. <a href="/screenshots/file-request-overview-2026-10-13.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>

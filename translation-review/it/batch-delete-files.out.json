@@ -1,0 +1,40 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Eliminare più elementi insieme",
+    "summary": "Elimina più file e cartelle in sicurezza in dosya, scopri i limiti dei blocchi, i rifiuti dovuti a elementi bloccati e i risultati parziali, poi verifica ogni elemento in Eliminati.",
+    "verification": "Esaminato localmente rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, ai relativi test unitari e a {keep00006}. La pulizia giornaliera del cestino applica il periodo di conservazione previsto dal piano effettivo del proprietario dello spazio di lavoro: 7 giorni per il piano gratuito e 30 per gli altri. Il comportamento in produzione non è stato testato durante questo aggiornamento.",
+    "keyword0": "eliminare più file",
+    "keyword1": "azioni collettive sui file",
+    "keyword2": "assistenza dosya",
+    "keyword3": "archiviazione cloud",
+    "keyword4": "gestione file",
+    "alt8": "Eliminazione collettiva in dosya: conteggi degli elementi selezionati, conferma, avanzamento per blocchi e verifica in Deleted.",
+    "alt9": "Elenco Files in dosya con caselle di selezione e area delle azioni collettive prima di un’eliminazione recuperabile.",
+    "body0": "Una normale eliminazione collettiva è recuperabile: sposta i file e le cartelle selezionati con le loro intere sottostrutture in {keep00037}. I dati continuano a occupare spazio nello spazio di lavoro fino alla loro eliminazione definitiva.",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}{keep00021}L’eliminazione recuperabile conferma la selezione visibile, elabora blocchi di dimensione limitata e lascia nel cestino elementi radice recuperabili da verificare. {keep00022}Apri lo screenshot a dimensione intera{keep00023}.{keep00024}{keep00025}",
+    "body4": "## Prima di iniziare",
+    "body6": "- {keep00007} consente di eliminare gli elementi indipendentemente da chi li ha creati. {keep00008} vale solo per gli elementi dell’utente connesso e per le sottostrutture i cui contenuti superano lo stesso controllo di proprietà.\n- Un file selezionato bloccato o un file attivo all’interno di una cartella superiore bloccata provoca il rifiuto dell’intero blocco da parte dell’API. Le righe nascoste sono escluse dall’elaborazione.\n- Il blocco di una copia di sicurezza WordPress attiva è un controllo preliminare separato. Se un file o una cartella selezionati interessano l’albero protetto, l’API restituisce HTTP 423 con {keep00009} e rifiuta l’intera richiesta mista senza scrivere nessuna delle due parti. Superato il controllo, una cartella viene saltata se non supera il controllo di proprietà, se è bloccata o si trova in una cartella bloccata, oppure se la sottostruttura non è autorizzata. Le altre cartelle idonee vengono elaborate.\n- La selezione di una cartella include tutte le cartelle e i file figli attivi nella sua istantanea autorizzata. La conferma indica le radici selezionate, non ogni discendente.\n- L’API accetta al massimo 500 ID di file per richiesta. Sul web la selezione complessiva viene divisa in blocchi sequenziali di 20 ID tra file e cartelle per mostrare l’avanzamento.",
+    "body8": "## Passaggi",
+    "body10": "1. In {keep00038}, seleziona le righe da rimuovere. Quando selezioni una Live Photo, anche il video abbinato viene incluso automaticamente nella richiesta di eliminazione; la conferma indica quanti video aggiuntivi sono inclusi.\n2. Scegli {keep00039} nella barra di selezione.\n3. Leggi {keep00040} e verifica i conteggi separati di file e cartelle. Se ci sono cartelle, leggi l’avviso che anche tutto ciò che contengono viene eliminato.\n4. Premi {keep00041}. Una volta iniziata, l’eliminazione recuperabile non può essere annullata; attendi il completamento di tutti i blocchi.\n5. Se tutto è riuscito, vedrai {keep00042}; altrimenti vedrai {keep00043}, con i conteggi degli elementi eliminati e non eliminati per blocco.\n6. Apri {keep00044} e verifica ogni file o cartella radice che cercavi. I discendenti di una cartella restano associati alla radice nel cestino e vengono ripristinati con essa, anziché apparire come radici indipendenti.",
+    "body12": "{keep00026}{keep00027}{keep00028}{keep00029}{keep00030}Dopo l’operazione, confronta le righe selezionate con Eliminati, soprattutto se un ruolo può eliminare solo i propri caricamenti. {keep00031}Apri lo screenshot a dimensione intera{keep00032}.{keep00033}{keep00034}",
+    "body14": "## Risultato previsto",
+    "body16": "Gli elementi eliminati scompaiono dall’elenco attivo e restano recuperabili per il periodo di conservazione nel cestino previsto dal piano effettivo del proprietario dello spazio di lavoro: 7 giorni per il piano gratuito o 30 per gli altri. Una pulizia giornaliera elimina definitivamente i dati idonei dopo tale periodo, anche se eventuali operazioni in arretrato possono ritardarne l’eliminazione. Fino ad allora, i dati occupano spazio nello spazio di lavoro. I link di condivisione di file e cartelle vengono revocati durante lo spostamento nel cestino. Puoi scegliere prima {keep00045}: questa azione separata rimuove i dati ed è irreversibile.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "- **“This file is locked and cannot be deleted.”** Un file visibile nel blocco ha {keep00010} o {keep00011}. Rimuovilo dalla selezione o chiedi al proprietario di cambiare il blocco.\n- **“This file is inside a locked folder. Unlock the folder to delete it.”** Sblocca la cartella superiore, poi seleziona di nuovo le righe rimanenti.\n- **La risposta è HTTP 423 con {keep00012}.** Almeno un file o una cartella richiesti interessano una copia di sicurezza WordPress attiva e protetta. Nessun elemento della richiesta mista è stato eliminato; attendi l’ora {keep00013} restituita prima di selezionare di nuovo il gruppo.\n- **Una cartella è rimasta attiva anche se la richiesta è terminata.** L’eliminazione collettiva delle cartelle procede per quanto possibile. Una radice viene saltata se il ruolo non ha i diritti su un discendente richiesto, se l’albero è bloccato o se la cartella è nascosta. Eliminala separatamente per ricevere il motivo specifico del rifiuto.\n- **Il numero di elementi eliminati sembra superiore a quello in Eliminati.** Sul web una richiesta riuscita da 20 elementi viene conteggiata come l’intero blocco, mentre l’indirizzo del servizio può escludere righe nascoste, mancanti, già eliminate o non autorizzate. Verifica le radici effettive nel cestino e riprova solo con gli elementi visibili rimasti.\n- **Ti serve spazio subito.** Apri {keep00046}, seleziona gli elementi nel cestino confermati e scegli {keep00047}. Questa azione separata è irreversibile e le cartelle grandi possono richiedere più passaggi di cancellazione limitati.",
+    "body22": "## Guide correlate",
+    "body24": "- [Organizzare i file]({keep00035})\n- [Spostare e rinominare i file]({keep00036})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud is a service category, not quota space."
+    },
+    "body10": {
+      "term": "Extra describes paired videos, not family places; select is a file selection verb, not a TV remote button."
+    },
+    "body20": {
+      "term": "Select refers to choosing files, not a TV remote button."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Correggere endpoint o regione S3 non corrispondenti",
+    "summary": "Correggi il percorso di base S3 di dosya, l’indirizzamento path, il bucket dello spazio di lavoro e i dati di firma; usa us-east-1 come valore client pubblicato e verificato.",
+    "verification": "Revisione locale di “Correggere endpoint o regione S3 non corrispondenti” rispetto all’implementazione rilasciata il 2026-10-14: `⟦KEEPTOKENA⟧`, `⟦KEEPTOKENB⟧`, `⟦KEEPTOKENC⟧`, `⟦KEEPTOKEND⟧`. L’interfaccia di produzione è instradata da `⟦KEEPTOKENE⟧` e dai relativi gestori API; non sono descritti comportamenti non rilasciati.",
+    "keyword0": "correggere endpoint regione s3",
+    "keyword1": "dettagli affidabilità connessione compatibile S3",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Mappa S3 in quattro passaggi: imposta l’endpoint https://api.dosya.dev/s3 mantenendo il percorso base /s3. Usa il valore pubblicato us-east-1; è accettata anche un’altra regione firmata in modo coerente. Attiva l’indirizzamento path del bucket e invia ⟦KEEPTOKENAO⟧. Elenca un prefisso consentito dopo la correzione e verifica le chiavi degli oggetti restituiti.",
+    "alt8": "Riferimento per correggere endpoint o regione S3: pagina panoramica dell’accesso compatibile con S3 di dosya.",
+    "body0": "Il gateway S3 di dosya si trova sotto l’host API. La configurazione client rilasciata usa l’endpoint ⟦KEEPTOKENF⟧, la regione pubblicata ⟦KEEPTOKENG⟧, l’indirizzamento path e un nome di bucket uguale all’ID dello spazio di lavoro, ad esempio ⟦KEEPTOKENH⟧. La regione soddisfa un campo obbligatorio del client; il gateway non impone una sola regione di firma.",
+    "body2": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧La mappa mostra come correggere endpoint o regione S3: imposta l’endpoint ⟦KEEPTOKENAM⟧ mantieni il percorso base /s3; usa il valore pubblicato us-east-1, oppure un’altra regione firmata in modo coerente; attiva l’indirizzamento path del bucket e invia ⟦KEEPTOKENAO⟧; infine elenca un prefisso consentito e verifica le chiavi degli oggetti restituiti. ⟦KEEPTOKENX⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENY⟧.⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "Usa una credenziale S3 la cui chiave API principale consenta il ⟦KEEPTOKENAN⟧. L’utente deve ancora appartenere allo spazio di lavoro del bucket e il suo ruolo deve consentire l’accesso S3; per elencare gli oggetti serve anche l’accesso ai file.",
+    "body8": "La regione del firmatario è una configurazione del protocollo, non la posizione fisica in cui sono salvati i byte caricati. dosya salva i nuovi oggetti nella regione configurata per lo spazio di lavoro. Le istruzioni per il client e la risposta di compatibilità indicano ⟦KEEPTOKENI⟧, mentre la verifica della firma deriva la chiave di firma dalla regione e dal servizio riportati nell’ambito delle credenziali di ogni richiesta.",
+    "body10": "## Passaggi",
+    "body12": "1. Apri il profilo del client senza esporne il segreto e confronta l’endpoint carattere per carattere con ⟦KEEPTOKENJ⟧.\n2. Usa ⟦KEEPTOKENK⟧ per la configurazione client pubblicata e verificata in produzione. Una regione diversa non è di per sé un errore se il client usa lo stesso valore in modo coerente nell’ambito delle credenziali e nella chiave di firma.\n3. Attiva l’indirizzamento path affinché la richiesta abbia la forma ⟦KEEPTOKENL⟧ invece di un sottodominio dello spazio di lavoro.\n4. Imposta come bucket l’ID esatto dello spazio di lavoro restituito da dosya, non il nome visualizzato, lo slug o il nome di una cartella.\n5. Riprova con un elenco limitato della radice o una richiesta ⟦KEEPTOKENM⟧. Per **SignatureDoesNotMatch**, controlla insieme segreto, percorso canonico, query, intestazioni firmate, hash del corpo, data, regione e servizio; cambiare solo la regione non corregge un altro errore di firma.\n6. Se la richiesta riesce, elenca un prefisso di prova consentito e verifica i nomi delle chiavi restituite prima di riprendere il normale carico di lavoro del client.",
+    "body14": "⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧Riferimento per correggere endpoint o regione S3: pagina panoramica dell’accesso compatibile con S3 di dosya. ⟦KEEPTOKENAG⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAH⟧.⟦KEEPTOKENAI⟧⟦KEEPTOKENAJ⟧",
+    "body16": "## Risultato previsto",
+    "body18": "Il client firma il percorso reale della richiesta ⟦KEEPTOKENN⟧ e raggiunge il bucket dello spazio di lavoro previsto. Un elenco valido restituisce solo spazi di lavoro e oggetti consentiti da chiave API, ruolo del membro ed eventuale cartella di ancoraggio.",
+    "body20": "**InvalidAccessKeyId** indica un ID di accesso S3 sconosciuto o revocato. **SignatureDoesNotMatch** indica che client e gateway hanno calcolato richieste canoniche o chiavi di firma diverse; non prova che il problema sia causato da una regione diversa da ⟦KEEPTOKENO⟧. **NoSuchBucket** indica che l’ID dello spazio di lavoro è errato o non disponibile per questo utente.",
+    "body22": "## Guide correlate",
+    "body24": "- [Connettersi con strumenti compatibili con S3](⟦KEEPTOKENAK⟧)\n- [Risolvere i problemi di accesso S3](⟦KEEPTOKENAL⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "summary": {
+      "term": "Bucket è il termine tecnico S3."
+    },
+    "verification": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "keyword0": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "alt7": {
+      "term": "Mappa rende workflow; endpoint e bucket sono termini tecnici S3."
+    },
+    "alt8": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "body0": {
+      "term": "Endpoint e bucket sono termini tecnici S3."
+    },
+    "body2": {
+      "term": "Endpoint e bucket sono termini tecnici S3."
+    },
+    "body6": {
+      "term": "Bucket è il termine tecnico S3."
+    },
+    "body12": {
+      "term": "Bucket è il termine tecnico S3."
+    },
+    "body14": {
+      "term": "Endpoint è il termine tecnico S3."
+    },
+    "body18": {
+      "term": "Bucket è il termine tecnico S3."
+    }
+  }
+}

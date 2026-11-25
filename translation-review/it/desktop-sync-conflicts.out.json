@@ -1,0 +1,97 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Risolvere i conflitti di sincronizzazione desktop mantenendo entrambe le copie",
+    "summary": "Riconosci una copia in conflitto automatica, usa Mantieni entrambe per un conflitto non risolto e verifica le due versioni prima di decidere cosa conservare.",
+    "verification": "Esaminati il codice attuale di riconciliazione SQLite, la sicurezza della cronologia acquisita, la denominazione e la risoluzione dei conflitti il 2026-10-11. Esecuzioni native macOS su API/D1/R2 isolati hanno verificato un effettivo errore di risoluzione per permesso negato, la riuscita di Mantieni entrambe manuale e di quella automatica dopo un nuovo avvio. I campioni manuali da 36/46 byte e automatici da 41/56 byte coincidevano con entrambe le copie locali e cloud scaricate, con esattamente una copia conservata per originale e tre cicli richiesti senza errori dopo ogni recupero. Scelte distruttive, nuovi tentativi durante trasferimenti attivi simultanei, altre modalità, Windows, Linux e comportamento in produzione non sono stati provati manualmente. Le relative correzioni desktop devono essere rilasciate prima di pubblicare queste istruzioni.",
+    "keyword0": "conflitto sincronizzazione",
+    "keyword1": "mantieni entrambe",
+    "keyword2": "copia in conflitto",
+    "keyword3": "mantieni la versione locale",
+    "keyword4": "mantieni la versione remota",
+    "keyword5": "sincronizzazione completa",
+    "keyword6": "due versioni",
+    "alt10": "Sincronizzazione desktop: file originale e copia in conflitto con un nome distinto.",
+    "alt11": "Issues desktop mostra l’avviso Show both versions dopo la conservazione automatica, senza scheda di conflitto irrisolto.",
+    "alt12": "Scheda di conflitto desktop non risolto con dettagli Local e Remote e pulsanti Keep local, Keep remote e Keep both.",
+    "body0": "Con {keep00040}, l’app desktop di solito conserva automaticamente un conflitto e lo segnala in {keep00041}. La versione locale viene rinominata come **copia in conflitto** con data; quella cloud torna con il nome originale in un ciclo successivo. Se resta una scheda di conflitto non risolto, scegli {keep00042}, lascia finire la sincronizzazione e verifica entrambi i file prima di rimuoverne uno.",
+    "body2": "## Prima di iniziare",
+    "body4": "- Scegli lo spazio di lavoro e la coppia che contengono il file interessato. Controlla cartella cloud, percorso locale e {keep00043} in {keep00044}.\n- Questi passaggi usano {keep00045}, dove le modifiche possono viaggiare in entrambe le direzioni. Le [modalità unidirezionali]({keep00034}) hanno regole diverse; non cambiare la modalità della coppia come prima risposta a un conflitto.\n- Chiudi il file nelle applicazioni che potrebbero continuare a salvarlo durante la risoluzione. Chiedi agli altri collaboratori di finire le modifiche prima di scegliere una versione finale.\n- Conserva copie separate delle versioni importanti prima di scegliere un’azione che possa sostituirne o rimuoverne una. Se non sai quale versione tenere, conserva entrambe.\n- Lascia aperta l’app desktop, con l’unità interessata collegata e una rete funzionante, affinché la copia rinominata possa essere caricata e l’originale scaricato.",
+    "body6": "## Perché si verifica un conflitto",
+    "body8": "Un conflitto può verificarsi quando lo stesso file cambia su questo computer e nel cloud prima che ciascun lato abbia ricevuto la modifica dell’altro. Può verificarsi anche quando lo stesso percorso esiste già su entrambi i lati senza una cronologia di sincronizzazione condivisa.",
+    "body10": "Per una nuova coppia in Sincronizzazione completa, la procedura guidata usa per impostazione predefinita {keep00046} in {keep00047}. Le coppie esistenti mantengono la regola salvata. {keep00048} può scegliere un aggiornamento in base agli orari di modifica; non crea sempre una seconda copia. Un orario più recente non stabilisce quale versione contenga il lavoro desiderato.",
+    "body12": "## Trovare una copia in conflitto conservata automaticamente",
+    "body14": "1. **Apri Sincronizzazione → Problemi.** Trova l’avviso per la cartella interessata. Un avviso che entrambe le versioni sono state conservate indica che l’app ha gestito il conflitto senza attendere una scelta manuale. Può comparire senza una scheda con pulsanti di risoluzione.\n2. **Scegli Mostra entrambe.** Si apre la cartella locale sincronizzata. La stessa cartella è disponibile da **Panoramica → menu a tre punti della riga → Apri cartella**. Accanto al nome originale cerca un nome che contenga **conflict copy**, data e ora e nome del dispositivo.\n3. **Attendi il termine del ciclo successivo.** La versione locale è stata rinominata, quindi il nome originale può essere temporaneamente assente. In Sincronizzazione completa la versione cloud viene scaricata nel percorso originale in un ciclo successivo. Controlla {keep00049} o usa {keep00050} sulla riga se serve un nuovo ciclo. Controlla i file non riusciti in Panoramica se un trasferimento non è completato.\n4. **Verifica entrambe le versioni.** Apri i tuoi file e controlla le modifiche contenute in ogni file. La copia in conflitto con data rappresenta la versione locale al momento della rinomina; il nome originale riceve la versione cloud. Verifica che entrambi i file compaiano anche nella cartella cloud prevista prima di fare affidamento su quella destinazione come copia.",
+    "body16": "{keep00001}\n  {keep00002}\n    {keep00003}\n  {keep00004}\n  {keep00005}L’esempio dell’elenco File mostra {keep00006}il nome originale e la copia in conflitto con data{keep00007}. Controlla entrambe le versioni e gli eventuali problemi residui prima di rimuoverne una. {keep00008}Apri lo screenshot a dimensione intera{keep00009}.{keep00010}\n{keep00011}",
+    "body18": "{keep00012}\n  {keep00013}\n    {keep00014}\n  {keep00015}\n  {keep00016}Dopo la conservazione automatica, {keep00017}Mostra entrambe{keep00018} apre la cartella locale. L’avviso può restare dopo la risoluzione; controlla anche Panoramica e le copie di destinazione. {keep00019}Apri lo screenshot a dimensione intera{keep00020}.{keep00021}\n{keep00022}",
+    "body20": "## Usare Mantieni entrambe su un conflitto non risolto",
+    "body22": "1. **Trova la scheda del conflitto in Problemi.** Confronta nome file e percorso locale con la coppia interessata. La scheda mostra i dettagli {keep00051} e {keep00052} e tre pulsanti: {keep00053}, {keep00054} e {keep00055}. Locale indica questo computer; Remoto indica la controparte cloud.\n2. **Verifica che la cartella locale sia disponibile.** Ricollega l’unità e risolvi eventuali errori di accesso. Se non è stato possibile creare la copia automatica, correggi la causa prima di riprovare. Dimensioni e orari mostrati aiutano a identificare le versioni; non dimostrano quale debba prevalere.\n3. **Scegli Mantieni entrambe.** La versione locale viene conservata con un nome separato per la copia in conflitto e caricata. In Sincronizzazione completa lascia che un ciclo successivo ripristini la versione cloud con il nome originale. Non scegliere Mantieni la versione locale o Mantieni la versione remota solo per rimuovere la scheda.",
+    "body24": "{keep00023}\n  {keep00024}\n    {keep00025}\n  {keep00026}\n  {keep00027}Per un conflitto non risolto, {keep00028}Mantieni entrambe{keep00029} conserva una copia separata invece di scegliere una versione che sostituisca l’altra. Verifica i file risultanti dopo l’azione. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}\n{keep00033}",
+    "body26": "4. **Conferma il risultato.** Torna a Panoramica e Attività, lascia terminare i trasferimenti e controlla le cartelle locali e cloud. La scheda del conflitto dovrebbe sparire dopo la risoluzione. Verifica che entrambe le versioni siano presenti e contengano le modifiche previste. Una sola notifica {keep00056} non basta come prova.",
+    "body28": "## Risultato previsto",
+    "body30": "Dopo che Sincronizzazione completa si è stabilizzata, la cartella contiene la versione cloud con il nome originale e quella locale con un nome come {keep00000}. Data, ora e nome del dispositivo effettivi variano. L’estensione del file viene mantenuta; un suffisso numerato aggiuntivo può distinguere copie create nello stesso momento.",
+    "body32": "Entrambe le versioni dovrebbero essere disponibili nelle destinazioni previste, senza conflitti non risolti o voci di file non riusciti per i relativi trasferimenti. Un avviso informativo sulla copia in conflitto può restare dopo la scomparsa della scheda. Apri e controlla le tue copie prima di considerare completo il recupero.",
+    "body34": "## Scegliere una versione finale dopo averle conservate entrambe",
+    "body36": "Se vuoi confrontare o unire le versioni, metti in pausa la coppia in Panoramica mentre lavori sulle tue copie. Conserva una copia di sicurezza separata di entrambi gli originali, poi crea la versione desiderata con l’applicazione adatta. Riprendi la coppia quando sei pronto a trasferire le modifiche risultanti e verifica di nuovo la copia cloud.",
+    "body38": "Eliminare una copia in conflitto è facoltativo. In Sincronizzazione completa, eliminare un file locale può eliminare la controparte cloud e viceversa. Conserva entrambe le copie finché non hai verificato la versione finale e non hai più bisogno dell’altra.",
+    "body40": "## Cosa fanno gli altri pulsanti",
+    "body42": "{keep00057} invia la versione locale attuale per sostituire quella cloud. Usa questa opzione solo dopo aver verificato che questo computer contenga la versione desiderata. Non conserva automaticamente una copia in conflitto separata.",
+    "body44": "{keep00058} sceglie la versione cloud. Può rimuovere il file locale tracciato prima di scaricare la versione cloud. L’app tenta prima il cestino del sistema operativo, ma può eliminare definitivamente il file locale se il cestino non è disponibile. Se quella versione è importante, conservane una copia locale separata prima di scegliere questa azione.",
+    "body46": "Queste scelte non uniscono le modifiche. Se una versione è già stata sostituita, cerca una versione precedente disponibile nella [cronologia delle versioni]({keep00035}). Si applicano disponibilità e limiti di conservazione; non presumere che ogni versione sostituita sia recuperabile.",
+    "body48": "## Limitazioni",
+    "body50": "Mantieni entrambe serve a conservare le copie, non a decidere quale versione sia corretta. Per completare i trasferimenti servono spazio cloud, spazio su disco locale e permessi adeguati. Se la copia o il caricamento fallisce, un conflitto può rimanere o ripresentarsi.",
+    "body52": "Dimensioni e orari relativi della scheda aiutano a identificare le versioni. Gli orari possono dipendere dagli orologi, dalla gestione delle date e dall’ultimo stato di sincronizzazione noto. Non usarli come unico motivo per scartare una versione.",
+    "body54": "Il download con il nome originale riguarda Sincronizzazione completa. Le modalità di solo caricamento e solo download si comportano diversamente: non presumere che Mantieni entrambe trasformi una coppia unidirezionale in uno specchio bidirezionale. Questa guida riguarda la normale sincronizzazione delle cartelle, non Vault.",
+    "body56": "## Risoluzione dei problemi",
+    "body58": "**Vedo Mostra entrambe ma non il pulsante Mantieni entrambe.** La regola predefinita può risolvere automaticamente il conflitto. Usa l’avviso per aprire la cartella e verificare le copie risultanti.",
+    "body60": "**Il nome originale manca dopo Mantieni entrambe.** La versione locale è stata rinominata. Lascia aperta l’app per il ciclo successivo di Sincronizzazione completa, controlla Attività e cerca file non riusciti in Panoramica. Non eliminare la copia rinominata durante l’attesa.",
+    "body62": "**Il conflitto ritorna dopo un messaggio di successo.** Controlla i file effettivi e l’elenco dei file non riusciti. Se esiste già una copia in conflitto con data, conservala e controlla il suo trasferimento prima di scegliere di nuovo Mantieni entrambe. La copia può essere creata prima che il caricamento fallisca, quindi ripetere la scelta può interessare un file diverso ora presente nel percorso originale. Ripristina accesso alla cartella, connessione o spazio disponibile e usa i controlli di recupero dei file non riusciti per completare il trasferimento della copia conservata. Se non è stata creata alcuna copia e la versione locale originale è ancora presente, riprova a risolvere il conflitto dopo aver corretto la causa. Ulteriori modifiche su uno dei lati possono creare un altro conflitto.",
+    "body64": "**Non trovo la copia in conflitto.** Apri il percorso locale esatto mostrato per la coppia, non un’altra cartella con lo stesso nome. Cerca **conflict copy** nel nome del file e controlla la cartella cloud prevista. Usa [Problemi e Attività]({keep00036}) per diagnosticare un trasferimento incompleto.",
+    "body66": "**Continuano a comparire copie in conflitto.** Interrompi le modifiche su entrambi i lati contemporaneamente mentre risolvi le versioni. Coordinati con i collaboratori, metti in pausa la coppia mentre unisci le tue copie e riprendila quando la versione finale desiderata è pronta. Se appaiono nuove copie senza ulteriori modifiche, metti in pausa la coppia e usa {keep00059} per segnalare nome file, modalità e messaggi pertinenti in Problemi/Attività prima di eliminare le copie.",
+    "body68": "**Un aggiornamento è stato sostituito senza creare una copia.** La coppia potrebbe usare Vince l’ultima modifica. Controlla la cronologia delle versioni disponibile e conserva la versione corrente prima di ripristinarne una precedente. Non ricreare la coppia per annullare l’operazione.",
+    "body70": "## Domande frequenti",
+    "body72": "### La versione locale mantiene il nome originale?",
+    "body74": "Con Mantieni entrambe, il motore desktop attuale rinomina la versione locale come copia in conflitto. In Sincronizzazione completa, la versione cloud torna con il nome originale in un ciclo successivo.",
+    "body76": "### Mantieni entrambe unisce le modifiche?",
+    "body78": "No. Conserva file separati, così puoi confrontare o unire le tue versioni nell’applicazione adatta.",
+    "body80": "### Devo eliminare la copia aggiuntiva?",
+    "body82": "No. Puoi conservarle entrambe. Se in seguito ne rimuovi una, controlla come la tua modalità gestisce le eliminazioni e conserva una copia di sicurezza separata se ti serve ancora.",
+    "body84": "### Ogni conflitto avrà una scheda con tre pulsanti?",
+    "body86": "No. Tieni entrambe normalmente gestisce automaticamente un conflitto e lascia un avviso. Se il conflitto rimane, una scheda non risolta offre le scelte manuali.",
+    "body88": "## Guide correlate",
+    "body90": "- [Diagnosticare la sincronizzazione desktop con Problemi e Attività]({keep00037})\n- [Scegliere una modalità di sincronizzazione desktop]({keep00038})\n- [Usare la cronologia delle versioni e ripristinare una versione precedente]({keep00039})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword4": {
+      "term": "Remota qualifica la versione, non una connessione."
+    },
+    "alt10": {
+      "term": "Procedura indica il flusso di lavoro."
+    },
+    "alt12": {
+      "term": "Desktop indica il contesto della sincronizzazione; Remote è la dicitura inglese mostrata."
+    },
+    "body0": {
+      "term": "Scegli indica la selezione, non il tasto centrale del telecomando."
+    },
+    "body4": {
+      "term": "Viaggiare esprime il trasferimento delle modifiche; scegliere non indica il tasto centrale del telecomando."
+    },
+    "body14": {
+      "term": "Scegli indica la selezione, non il tasto centrale del telecomando."
+    },
+    "body22": {
+      "term": "Remoto indica la controparte cloud; confronta è un verbo, non un risultato; scegli indica la selezione."
+    },
+    "body36": {
+      "term": "Trasferire è il verbo relativo al trasferimento."
+    },
+    "body54": {
+      "term": "Download è un sostantivo; riguarda descrive il flusso della modalità."
+    },
+    "body80": {
+      "term": "Aggiuntiva indica la copia in più."
+    }
+  }
+}

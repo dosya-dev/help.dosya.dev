@@ -1,0 +1,95 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Creare una destinazione webhook",
+    "summary": "Registra un webhook dello spazio di lavoro tramite app o REST, verifica eventi firmati e invii e gestisci tentativi, limiti, rotazione dei segreti ed eliminazione.",
+    "verification": "Codice sorgente esaminato il 2026-10-14. Evidenze: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}; {keep00014}; {keep00015}; {keep00016}; {keep00017}; {keep00018}; {keep00019}; {keep00020}; {keep00021}; {keep00022}; {keep00023}; {keep00024}; {keep00025}; {keep00026}. Contratti e test del repository verificati localmente; nessuna richiesta o credenziale di produzione utilizzata.",
+    "keyword0": "creare webhook",
+    "keyword1": "destinazione webhook",
+    "keyword2": "segreto webhook",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Procedura per creare una destinazione webhook: inserire URL ed eventi documentati, generare un evento innocuo e controllarne l’invio.",
+    "body0": "Configura un webhook dello spazio di archiviazione cloud per ricevere notifiche JSON firmate sul tuo ricevitore HTTPS pubblico. dosya supporta {keep00030}, {keep00031} e {keep00032}. La creazione attiva subito la destinazione: distribuisci il ricevitore e prepara la conservazione privata del segreto prima di affidarti agli eventi di produzione.",
+    "body2": "## Requisiti di accesso e del ricevitore",
+    "body4": "Scegli lo spazio di lavoro la cui attività deve raggiungere il server. Amministrare i webhook richiede appartenenza allo spazio e **manage_settings**: i ruoli predefiniti di proprietario e amministratore sono idonei, come un ruolo personalizzato con quel permesso. Una credenziale REST richiede anche {keep00110}, accesso al protocollo REST API e un vincolo di spazio compatibile con la destinazione. Una chiave di sola lettura o solo caricamento non può amministrare webhook.",
+    "body6": "L’URL del ricevitore deve usare HTTPS e risolversi in indirizzi pubblicamente raggiungibili. Localhost, destinazioni di rete privata e indirizzi non consentiti vengono rifiutati, anche se il DNS cambia dopo la creazione. Puoi usare un tunnel HTTPS pubblico di sviluppo se la destinazione supera la convalida; {keep00033} non può essere registrato.",
+    "body8": "Il limite è **16 per spazio di lavoro**, incluse le destinazioni inattive. Gli utenti del piano gratuito possono crearne **3 in totale tra i propri spazi di lavoro**, conteggiate per creatore. Il limite dello spazio viene controllato prima di quello del piano gratuito. Elimina una destinazione inutilizzata solo dopo aver deciso se ti serve la cronologia degli invii.",
+    "body10": "{keep00095}{keep00096}{keep00097}{keep00098}{keep00099}{keep00100}{keep00101}{keep00102}Procedura per creare una destinazione webhook: inserisci URL ed eventi documentati, genera un evento innocuo e controllane l’invio. {keep00103}Apri lo screenshot a dimensione intera{keep00104}.{keep00105}{keep00106}",
+    "body12": "## Passaggi: crea la destinazione nell’app",
+    "body14": "1. Apri [Integrazioni → Webhook]({keep00107}) con attivo lo spazio di lavoro previsto.\n2. Scegli {keep00111}. In {keep00112}, inserisci {keep00113}.\n3. In {keep00114}, scegli almeno uno tra {keep00115}, {keep00116} e {keep00117}. Aggiungi **Descrizione (facoltativa)** se aiuta a identificare il ricevitore in seguito.\n4. Scegli {keep00118}. Il modulo rifiuta un indirizzo non HTTPS con {keep00034} e una selezione vuota di eventi con {keep00035}\n5. In {keep00119}, scegli {keep00120} e salva il valore {keep00036} nella configurazione segreta del ricevitore prima di uscire dalla finestra. Non verrà mostrato di nuovo.\n6. La scheda dovrebbe mostrare {keep00121} e i nomi degli eventi sottoscritti. Scegli {keep00122}, poi controlla {keep00123} e i log del ricevitore.",
+    "body16": "Il pulsante di prova invia un evento sintetico {keep00037} con {keep00038}, {keep00039}, {keep00040} e {keep00041}. Non crea un file reale. Il test viene inviato anche se la destinazione è sottoscritta solo a un altro evento: gestiscilo consapevolmente nel ricevitore. La notifica {keep00124} conferma l’avvio; un invio riuscito e il record verificato del ricevitore confermano la ricezione.",
+    "body18": "## Registra e prova tramite REST",
+    "body20": "Imposta {keep00042} privatamente su una chiave autorizzata con accesso completo. Sostituisci gli esempi di spazio di lavoro e ricevitore con i tuoi valori:",
+    "body24": "{keep00043} è un segnaposto non funzionante. La risposta **201** contiene {keep00044} e {keep00045} con {keep00046}, {keep00047}, {keep00048}, {keep00049}, {keep00050}, {keep00051}, {keep00052}, {keep00053} e {keep00054}. Copia {keep00055} nella configurazione privata del ricevitore, mai nel campo della chiave API. Una chiave segreta di firma webhook verifica gli eventi in uscita; non è un token di autenticazione REST.",
+    "body26": "Leggi {keep00056} e invia il test dopo aver salvato il segreto:",
+    "body30": "La risposta al test restituisce {keep00057}; l’invio può essere ancora in corso quando arriva. L’elenco ne mostra stato, tentativi, codice di risposta ed eventuale errore registrato. Rimuovi {keep00058} dopo aver salvato il segreto mostrato una volta. {keep00059} elenca le destinazioni senza rivelarne i segreti.",
+    "body32": "## Verifica ogni richiesta ricevuta",
+    "body34": "Il ricevitore riceve una **POST** HTTP con {keep00060}, {keep00061} e queste intestazioni:",
+    "body36": "- {keep00062}\n- {keep00063}: ID evento stabile\n- {keep00064}: nome dell’evento\n- {keep00065}: ID del record di invio",
+    "body38": "L’involucro JSON contiene {keep00066}, {keep00067}, {keep00068} in secondi Unix, {keep00069} e {keep00070}. Un evento di caricamento fornisce {keep00071}, {keep00072}, {keep00073} in byte, {keep00074}, {keep00075} e {keep00076}. Notifica il ricevitore; non include i byte del file né concede diritti di download.",
+    "body40": "Verifica HMAC-SHA256 usando la chiave segreta di firma su {keep00077}. Conserva i byte originali prima di analizzare il JSON; serializzarlo di nuovo può cambiare la firma. Confronta a tempo costante e rifiuta timestamp distanti oltre **300 secondi** dal tuo orologio. Questa funzione Node.js usa solo il modulo crittografico integrato:",
+    "body44": "Analizza e accoda l’evento solo dopo la verifica riuscita. Salva un record di deduplicazione indicizzato da {keep00078} dell’involucro prima di applicare effetti: i tentativi automatici conservano l’identità di evento e invio, mentre il reinvio manuale usa un nuovo ID invio per lo stesso evento e payload. Restituire 2xx prima dell’accettazione persistente rischia di confermare lavoro poi perso.",
+    "body46": "## Tempi di invio e recupero",
+    "body48": "Ogni risposta **2xx** indica un invio riuscito. Il ricevitore ha un limite di **10 secondi**; accetta rapidamente e sposta l’elaborazione lunga in una coda persistente. Risposte non 2xx, timeout ed errori di convalida URL contano come tentativi non riusciti. Si può seguire un reindirizzamento consentito; un secondo è un errore. Un URL diretto e stabile è più facile da diagnosticare di una catena di reindirizzamenti.",
+    "body50": "Ci sono **6 tentativi in totale**, non sei nuovi tentativi dopo il primo. Il primo è immediato; dopo errori successivi, le attese sono **30 secondi, 2 minuti, 10 minuti, 1 ora e 6 ore**, misurate dal tentativo non riuscito precedente. Pianificazione e rete possono aggiungere ritardo; non sono scadenze di consegna garantite.",
+    "body52": "Una destinazione si disattiva automaticamente dopo **15 tentativi consecutivi non riusciti tra gli eventi**. Un tentativo riuscito azzera la sequenza. Correggi il ricevitore, controlla {keep00125}, poi usa {keep00126} sulla scheda disattivata; la riattivazione azzera il contatore. Non riattivare un ricevitore ancora difettoso.",
+    "body54": "Per un invio conservato usa {keep00127} nel log espanso o {keep00079}. Viene creato un altro record mantenendo ID evento e payload originali. Mantieni la deduplicazione affinché un nuovo tentativo non duplichi attività, fatture o azioni esterne. Le route di test e reinvio consentono ciascuna **20 chiamate per utente ogni 300 secondi**; rispetta {keep00080} di una risposta **429**.",
+    "body56": "## Errori di configurazione e modifiche irreversibili",
+    "body58": "| Errore | Soluzione |\n| --- | --- |\n| **400**, {keep00081} | Correggi HTTPS, DNS o il problema di convalida dell’indirizzo indicato. L’URL viene controllato alla registrazione e all’invio. |\n| **400**, {keep00082} | Invia almeno una stringa di evento supportata. |\n| **400**, {keep00083} | Usa esattamente {keep00084}, {keep00085} o {keep00086}. |\n| **403**, {keep00087} | Usa una credenziale autorizzata con accesso completo; cambiare ruolo non amplia da solo una chiave limitata. |\n| **403**, {keep00088} | Richiedi **manage_settings** all’amministratore dello spazio di lavoro. |\n| **400**, {keep00089} | Controlla le destinazioni dello spazio, comprese quelle disattivate. |\n| **403**, {keep00090} | Controlla le destinazioni create da te in tutti gli spazi di lavoro. |\n| **404**, {keep00091} o {keep00092} | Verifica gli ID e l’associazione alla destinazione prima di riprovare. |",
+    "body60": "{keep00128} genera una nuova chiave segreta di firma e fa smettere subito di funzionare quella precedente, senza periodo di tolleranza. Prepara il ricevitore ad accettare subito la sostituzione, salva il nuovo valore mostrato e rimuovi quello vecchio. L’equivalente REST è {keep00093}, che restituisce {keep00094} una volta e consente **10 rotazioni per utente all’ora**. Se perdi il valore mostrato devi ruotare di nuovo.",
+    "body62": "{keep00129} può cambiare URL, eventi, descrizione e stato attivo. {keep00130} chiede conferma e rimuove definitivamente la destinazione **e la sua cronologia degli invii**; l’azione non può essere annullata. L’eliminazione ferma gli invii futuri a quella destinazione ma non può richiamare eventi o dati già ricevuti da un altro server.",
+    "body64": "Un estratto della risposta del ricevitore può essere conservato nel log fino a **500 caratteri**. Restituisci una breve conferma neutra senza credenziali o dati riservati. Registra ID evento, ID invio ed errori privi di dati sensibili invece di segreti, firme o payload sensibili completi. Dopo il test sintetico invia un evento reale innocuo sottoscritto e verifica che sia accettato una volta prima di abilitare azioni di produzione a valle.",
+    "body66": "## Risultato previsto",
+    "body68": "La destinazione è attiva nello spazio di lavoro scelto, il ricevitore verifica la firma e salva un solo record evento e Invii mostra il successo del test sintetico e di un evento innocuo sottoscritto. Il segreto salvato è conservato privatamente dal ricevitore; gli elenchi delle destinazioni non lo rivelano.",
+    "body70": "## Guide correlate",
+    "body72": "- [Configurare l’autenticazione REST]({keep00108})\n- [Creare o revocare una chiave API di integrazione]({keep00109})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Gestisci rende handle come verbo; destinazione è implicita nei limiti."
+    },
+    "verification": {
+      "term": "Codice sorgente rende source."
+    },
+    "alt7": {
+      "term": "Procedura rende workflow e generare rende trigger come verbo."
+    },
+    "body0": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body4": {
+      "term": "manage_settings è letterale; raggiungere è un verbo, vincolo rende pin e scegli riguarda uno spazio; destinazione rende endpoint."
+    },
+    "body8": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body10": {
+      "term": "Procedura rende workflow e genera rende trigger come verbo."
+    },
+    "body14": {
+      "term": "Destinazione rende endpoint; scegli riguarda un controllo."
+    },
+    "body16": {
+      "term": "Gestisci rende handle, destinazione rende endpoint e avvio rende trigger."
+    },
+    "body38": {
+      "term": "Download è un sostantivo."
+    },
+    "body40": {
+      "term": "Node.js è un nome tecnico; distante rende away temporale."
+    },
+    "body52": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body58": {
+      "term": "manage_settings è letterale; destinazione rende endpoint."
+    },
+    "body62": {
+      "term": "Destinazione rende endpoint."
+    },
+    "body68": {
+      "term": "Destinazione rende endpoint."
+    }
+  }
+}

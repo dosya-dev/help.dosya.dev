@@ -2,9 +2,9 @@
 {
   "articleId": "hc-s3-list-prefixes",
   "locale": "tr",
-  "revision": 1,
-  "title": "S3 üzerinden klasör ve önek listeleme",
-  "summary": "Çalışma alanını önek ve eğik çizgi ayıracıyla listeleyin. Her 1.000 anahtarlık sayfayı izleyin. Dosya nesnelerini klasör ortak öneklerinden ayırın.",
+  "revision": 3,
+  "title": "S3 üzerinden klasör ve önekleri listeleyin",
+  "summary": "Çalışma alanını önek ve eğik çizgi ayıracıyla listeleyin. Her 1.000 anahtarlık sayfayı izleyin. Dosya nesnelerini klasörleri temsil eden ortak öneklerden ayırın.",
   "category": "integrations",
   "articleSlug": "s3-list-prefixes",
   "status": "published",

@@ -2,8 +2,8 @@
 {
   "articleId": "hc-carplay-recents",
   "locale": "tr",
-  "revision": 1,
-  "title": "Son çalınan dosya.dev ses dosyalarını açma",
+  "revision": 3,
+  "title": "dosya.dev'de son çalınan ses dosyalarını açın",
   "summary": "iPhone'da CarPlay'in ana listesindeki geçmişi kullanın; devam eden ve baştan başlayan sesleri ayırt edin, erişilemeyen bulut parçalarını doğrulayın.",
   "category": "files",
   "articleSlug": "carplay-recents",
@@ -32,7 +32,7 @@ dosya.dev, çalma geçmişini CarPlay ana listesinin en üstünde gösterir. Ayr
 
 CarPlay yalnızca iPhone'da çalışır; Apple ses yetkisi, geri yüklenebilir bir oturum ve etkin çalışma alanı gerekir.
 
-Ses etkinleştiğinde dosya.dev, ses dosyasının kimliğini ve kaynağını yerel olarak kaydeder. Konum kontrol noktaları 2 saniyede bir güncellenir. Cihaz tüm çalışma alanlarında en fazla 20 son dosya kimliğini tutar, ardından yalnızca etkin çalışma alanına ait öğeleri gösterir.
+Ses etkinleştiğinde dosya.dev, ses dosyasının kimliğini ve kaynağını yerel olarak kaydeder. Konum kontrol noktaları 2 saniyede bir güncellenir. Cihaz, tüm çalışma alanlarındaki son dosyalardan en fazla 20 tanesinin kimliğini tutar, ardından yalnızca etkin çalışma alanına ait öğeleri gösterir.
 
 **Dinlemeye devam et**, devam ettirilebilen tek geçerli öğeyi kaydedilmiş ve sıfırdan büyük konumundan sürdürür. Geçmişteki diğer satırlar 0:00'dan başlar. Her iki seçenek de yalnızca seçilen dosyayı getirip tek başına çalar; önceki klasör kuyruğunu yeniden oluşturmaz.
 

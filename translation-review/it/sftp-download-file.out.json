@@ -1,0 +1,65 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Scaricare un file tramite SFTP",
+    "summary": "Scarica un file dosya tramite SFTP, verifica il numero di byte locali o il checksum e scopri letture con offset, permessi ed errori dovuti a percorsi non aggiornati.",
+    "verification": "Codice verificato localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Nessun oggetto di produzione è stato scaricato.",
+    "keyword0": "scaricare file sftp",
+    "keyword1": "operazioni client SFTP",
+    "keyword2": "guida dosya",
+    "keyword3": "integrazione archiviazione cloud",
+    "alt7": "Procedura in quattro passaggi: annotare percorso e dimensione remoti, scaricare in un nuovo percorso locale, confrontare byte e SHA-256 e riprendere solo se il file è invariato.",
+    "alt8": "Panoramica SFTP di dosya con una scheda Transfer che mostra i comandi put e get, incluso get per il download.",
+    "body0": "SFTP di dosya supporta letture ordinarie e con offset. I file sotto 64 MiB usano un percorso di lettura in memoria; quelli da 64 MiB in su usano richieste a intervalli limitati, quindi un download grande può avviarsi più lentamente o procedere a velocità diversa. Non esiste un limite di dimensione del download SFTP, ma limiti di ruolo, chiave, traffico in uscita e concorrenza possono comunque rifiutare la richiesta.",
+    "body2": "{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}{keep00020}Procedura in quattro passaggi: annotare percorso e dimensione remoti, scaricare in un nuovo percorso locale, confrontare byte e SHA-256 e riprendere solo se il file è invariato. {keep00021}Apri lo screenshot a dimensione intera{keep00022}.{keep00023}{keep00024}",
+    "body4": "Usa una chiave API **Solo lettura** o {keep00036} che includa il protocollo SFTP e lo spazio di lavoro desiderato. Il nome utente deve coincidere esattamente con l’email del proprietario della chiave, incluse maiuscole e minuscole. In {keep00005}, scegli un nome o slug dello spazio di lavoro elencato prima di accedere alle sue cartelle.",
+    "body6": "## Passaggi",
+    "body8": "1. Connettiti a {keep00006} sulla porta {keep00007}, esegui {keep00008} ed entra nello spazio di lavoro che contiene il file. Annota il percorso remoto e la dimensione indicata da {keep00009} o dall’elenco del client.\n2. Scegli una nuova destinazione locale per non confondere una copia parziale precedente con questo tentativo. In OpenSSH usa {keep00010}; un client grafico può usare {keep00037}.\n3. Attendi il completamento senza una risposta {keep00011}, {keep00038} o **No such file**. Se la cache della cartella segnalava un percorso mancante, questo viene controllato ancora una volta.\n4. Confronta il numero di byte locali con l’elenco remoto. Per verificare l’integrità, calcola SHA-256 sul file scaricato e confrontalo con un checksum attendibile o una copia originale verificata separatamente.\n5. Se il trasferimento si è fermato ma il file remoto non è cambiato, riprendilo con un client che esegue letture con offset. Ricomincia da zero se nome, dimensione o versione corrente del file remoto sono cambiati durante l’interruzione.\n6. Apri il file locale completo, poi elenca di nuovo la cartella remota. Conserva il registro del client e l’operazione esatta se un secondo download restituisce byte diversi; SFTP non offre una shell né un comando hash sul server.",
+    "body10": "{keep00025}{keep00026}{keep00027}{keep00028}{keep00029}Panoramica SFTP di dosya con una scheda Transfer che mostra i comandi put e get, incluso get per il download. {keep00030}Apri lo screenshot a dimensione intera{keep00031}.{keep00032}{keep00033}",
+    "body12": "{keep00039} può indicare che il ruolo nello spazio di lavoro non consente SFTP o il download. **No such file** comprende percorsi assenti o nascosti e un file sostituito può rendere obsoleto un identificativo in cache; il gateway aggiorna il percorso una volta quando il vecchio oggetto restituisce 404. Le letture soggette a limiti di frequenza rispettano {keep00012} per un massimo di tre nuovi tentativi, mentre gli errori temporanei di rete GET o 500/502/504 ricevono al massimo due nuovi tentativi.",
+    "body14": "Un download riuscito crea solo una copia locale. Non rimuove, condivide o modifica il file remoto dosya e un’eliminazione locale non può influire sullo spazio di archiviazione cloud, a meno che il client non invii un’eliminazione remota separata.",
+    "body16": "## Risultato previsto",
+    "body18": "Un file locale completo si trova nella destinazione scelta, la sua dimensione corrisponde all’elenco remoto attuale e l’eventuale confronto del checksum usa i byte effettivamente scaricati. L’originale resta nello stesso spazio di lavoro e nella stessa cartella dosya.",
+    "body20": "## Guide correlate",
+    "body22": "- [Connettere un client SFTP]({keep00034})\n- [Connettersi con SFTP usando una chiave limitata]({keep00035})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Codice rende source."
+    },
+    "keyword3": {
+      "term": "Archiviazione cloud indica il servizio."
+    },
+    "alt7": {
+      "term": "Procedura rende workflow e remoti qualifica percorso e dimensione."
+    },
+    "alt8": {
+      "term": "Download è sostantivo; Transfer è testo dello screenshot inglese."
+    },
+    "body0": {
+      "term": "Download è sostantivo."
+    },
+    "body2": {
+      "term": "Procedura rende workflow e remoti qualifica percorso e dimensione."
+    },
+    "body4": {
+      "term": "Coincidere rende match come verbo."
+    },
+    "body8": {
+      "term": "Remoto qualifica percorso o elenco, non la connessione."
+    },
+    "body10": {
+      "term": "Download è sostantivo; Transfer è testo dello screenshot inglese."
+    },
+    "body12": {
+      "term": "Download è sostantivo."
+    },
+    "body14": {
+      "term": "Download è sostantivo; remoto qualifica file o eliminazione."
+    },
+    "body18": {
+      "term": "Remoto qualifica l’elenco."
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Riprendi un caricamento API interrotto",
+    "summary": "Riprendi caricamenti API multipart dai numeri di parte registrati, invia di nuovo i blocchi mancanti in sicurezza e completa solo dopo l'arrivo di tutte le parti previste da 10 MiB.",
+    "verification": "Verificato localmente il 2026-10-15 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} e {keep00007}. La produzione non è stata utilizzata per la prova.",
+    "keyword0": "riprendere sessione di caricamento API",
+    "keyword1": "sessioni di caricamento API REST",
+    "keyword2": "assistenza dosya",
+    "keyword3": "API archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano il caricamento dello stato della sessione, l'invio dei numeri di parte mancanti, l'accettazione sicura di una parte ripetuta e il completamento dopo tutte le parti previste.",
+    "alt8": "Panoramica per sviluppatori dosya con accessi ad API e SDK per riprendere un caricamento API interrotto.",
+    "body0": "dosya sceglie il caricamento multipart per i file oltre 50 MiB. Un client può richiederlo per un file più piccolo non vuoto con {keep00008}. Le sessioni multipart usano parti da 10 MiB e riprendono dal numero di parte caricato, non da un offset espresso in byte.",
+    "body2": "{keep00029}{keep00030}{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}{keep00036}Il diagramma mostra il caricamento dello stato della sessione, l'invio dei numeri di parte mancanti, l'accettazione sicura di una parte ripetuta e il completamento dopo tutte le parti previste. {keep00037}Apri lo screenshot a dimensione intera{keep00038}.{keep00039}{keep00040}",
+    "body4": "## Prima di iniziare",
+    "body6": "- Conserva {keep00009}, il file sorgente, il {keep00010} dichiarato e qualsiasi hash del contenuto finché il completamento non riesce.\n- Riprendi come lo stesso utente dosya nello stesso spazio di lavoro, usando la sessione originale e il file invariato. Puoi usare una chiave API sostitutiva autorizzata; non deve necessariamente essere quella che ha inizializzato la sessione.\n- Una sessione in attesa mai avviata può essere rimossa dopo 10 minuti; un caricamento multipart può essere eliminato dopo 24 ore senza ricevere parti. Il ciclo di vita multipart di sette giorni del bucket è solo una tutela aggiuntiva, mentre le righe delle sessioni completate o fallite possono essere eliminate dopo sette giorni. Fa fede lo stato, non una scadenza garantita.",
+    "body8": "## Passaggi",
+    "body10": "1. Chiama {keep00011}. Leggi {keep00012}, {keep00013}, {keep00014}, {keep00015}, {keep00016}, {keep00017}, {keep00018} e, se il completamento ha già prodotto un file, {keep00019}.\n2. Se lo stato indica già il completamento e {keep00020} è presente, verifica quel file invece di caricare altro. Per una sessione attiva, calcola i numeri interi mancanti da 1 a {keep00021}.\n3. Posiziona la lettura della sorgente locale su {keep00022} e carica ogni parte mancante su {keep00023}. L'ultima parte può essere più corta di 10 MiB.\n4. Considera una risposta riuscita a una parte ripetuta con {keep00024} come una conferma: non viene creata una copia. Rileggi lo stato dopo errori di trasporto perché il server può aver archiviato la parte prima dell'interruzione della connessione.\n5. Invia {keep00025} solo quando lo stato elenca tutte le parti previste. Se indica {keep00026}, torna al calcolo delle parti mancanti.\n6. Verifica che la ricevuta di completamento contenga l'ID del file, recupera i metadati e confronta la dimensione finale misurata o l'hash configurato. Elimina il record locale di ripresa solo dopo questa verifica.",
+    "body12": "{keep00041}{keep00042}{keep00043}{keep00044}{keep00045}La panoramica per sviluppatori fornisce i punti di accesso ad API e SDK citati in “Riprendi un caricamento API interrotto”. {keep00046}Apri lo screenshot a dimensione intera{keep00047}.{keep00048}{keep00049}",
+    "body14": "## Risultato previsto",
+    "body16": "Ogni numero di parte previsto compare nello stato, il completamento restituisce la ricevuta del file archiviato e la lettura dei metadati mostra l'oggetto completato. Reinviare una parte registrata non ne crea una copia.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Lo stato non è disponibile o è scaduto.** Avvia una nuova sessione solo dopo aver verificato che quella precedente non possa più essere ripresa.",
+    "body22": "**Il file sorgente locale è cambiato.** Interrompi la ripresa. I numeri di parte di una sequenza di byte non possono completarne un'altra in sicurezza.",
+    "body24": "**Il completamento segnala parti mancanti.** Consulta {keep00027}, carica solo le parti mancanti e richiama il completamento. Non interpretare {keep00028} come un offset in byte da cui riprendere.",
+    "body26": "## Guide correlate",
+    "body28": "- [Carica tramite API]({keep00050})\n- [Guida rapida all'API REST]({keep00051})\n"
+  },
+  "terms": [],
+  "notes": {
+    "keyword3": {
+      "term": "Archiviazione cloud descrive il servizio."
+    },
+    "alt7": {
+      "term": "I pannelli descrivono le fasi del flusso."
+    },
+    "body6": {
+      "term": "Bucket è il contenitore tecnico dello storage multipart."
+    },
+    "body10": {
+      "term": "Source indica il file sorgente locale."
+    },
+    "body22": {
+      "term": "Source indica il file sorgente locale."
+    }
+  }
+}

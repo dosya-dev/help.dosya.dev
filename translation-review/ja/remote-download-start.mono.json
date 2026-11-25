@@ -1,0 +1,103 @@
+{
+  "title": {
+    "text": "直接URLからリモートダウンロードを開始する",
+    "changed": false
+  },
+  "summary": {
+    "text": "HTTPSファイルの直接URLからサーバー側でリモートダウンロードを開始し、dosyaの保存先フォルダーを選択します。権限、サイズ、容量、URLによる開始拒否にも対処します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-10-14にapps/web/src/pages/integrations/remote-download.tsx、apps/api/src/pages/api/remote-downloads/index.ts、apps/api/src/lib/remote-download/probe.ts、apps/api/src/lib/remote-download/types.ts、apps/api/src/lib/ingest/register.tsのコードをローカルで確認しました。外部URLや本番ワークスペースへの取得は行っていません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "リモートダウンロード 直接URL",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "サーバー側 ファイルアップロード",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "クラウドストレージ URL取得",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "dosya リモートダウンロード 制限",
+    "changed": false
+  },
+  "alt7": {
+    "text": "HTTPSファイルの直接URL、Homeまたは選択したフォルダーの保存先、Fetch fileボタン、待機中のジョブ行を示すリモートダウンロードの開始画面。",
+    "changed": false
+  },
+  "alt8": {
+    "text": "URL入力欄、Homeの保存先選択、Fetch fileの操作、ジョブ一覧を示すdosyaのRemote Downloadsページ。",
+    "changed": false
+  },
+  "body0": {
+    "text": "リモートダウンロードでは、公開されたHTTPSファイルをdosyaのサーバーで取得し、選択したワークスペースのフォルダーに登録します。ファイル転送にブラウザの接続は使われません。ジョブ開始後はページを閉じられます。",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-download-start-help-workflow-2026-10-14.webp\"><img src=\"/screenshots/remote-download-start-help-workflow-2026-10-14.webp\" alt=\"HTTPSファイルの直接URL、Homeまたは選択したフォルダーの保存先、Fetch fileボタン、待機中のジョブ行を示すリモートダウンロードの開始画面。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>直接ダウンロードできるHTTPSオブジェクトを目的のフォルダーに送信し、dosyaがサーバー側に待機中のジョブを作成したことを確認します。<a href=\"/screenshots/remote-download-start-help-workflow-2026-10-14.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## 要件と制限",
+    "changed": false
+  },
+  "body6": {
+    "text": "保存先にファイルを追加できる権限がロールに必要です。フォルダーにアクセスを限定されたメンバーは、許可されたフォルダー階層にのみ取得できます。ワークスペースのストレージ容量、ファイルごとの上限、許可またはブロックされた拡張子、ロックされたバックアップのルールは、完了前または完了時に適用されます。",
+    "changed": false
+  },
+  "body8": {
+    "text": "取得元は、公開ネットワークから名前解決でき、ファイルのバイトデータと正のサイズを返す`https` URLである必要があります。Google DriveやDropboxの共有ページはHTMLなので拒否されます。代わりに直接ダウンロードできるアドレスを取得してください。dosyaは最大**5回のリダイレクト**をたどり、各転送先をプライベートアドレスの制限に照らして再確認します。",
+    "changed": false
+  },
+  "body10": {
+    "text": "1つのワークスペースで同時に実行できるリモートジョブは最大**3件**で、直近**24時間**に開始できるジョブは**20件**です。古い行を非表示にしても、その日の使用枠は空きません。範囲取得に対応し強いETagを持つ取得元は最大**1 TB**、再開できない取得元は最大**10 GiB**です。いずれの場合も、ワークスペースのポリシーでさらに小さい上限が設定されていれば拒否されることがあります。",
+    "changed": false
+  },
+  "body12": {
+    "text": "## 手順",
+    "changed": false
+  },
+  "body14": {
+    "text": "1. 保存先のワークスペースに切り替え、**連携 → Remote Downloads**を開きます。\n2. `https://example.com/big-file.zip`が表示されている欄に直接URLを貼り付けます。\n3. ワークスペースのルートを保存先にするにはフォルダーボタンを**ホーム**のままにします。別の保存先にするにはボタンを選択して**フォルダーにダウンロード**を開き、有効なフォルダーを選んで**選択**を押します。\n4. **ファイルを取得**を選択します。dosyaはまずURL、報告されたサイズ、コンテンツタイプ、範囲取得への対応、容量、ワークスペースのポリシーを確認します。\n5. **ダウンロードを開始しました。**が表示されるまで待ちます。メッセージには**「dosya」がファイルを取得中です。このページを閉じても問題ありません。**と表示されます。ステータスが**待機中**の新しい行が現れます。",
+    "changed": false
+  },
+  "body16": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"URL入力欄、Homeの保存先選択、Fetch fileの操作、ジョブ一覧を示すdosyaのRemote Downloadsページ。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>開始ページでは、URLの送信、保存先の選択、最初の待機中ステータスをワークスペースごとの画面で確認できます。<a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": false
+  },
+  "body18": {
+    "text": "## 開始が拒否された場合",
+    "changed": false
+  },
+  "body20": {
+    "text": "- **Could not start download – You don't have permission to add files**が表示された場合は、ロールまたは保存先を変更する必要があります。\n- **That looks like a web page, not a file – paste a direct link to the file itself**は、取得元がHTMLを返したことを示します。\n- **The server didn't report a file size, so this link can't be fetched**は、必要な正のサイズをdosyaが確認できなかったことを示します。\n- **This address isn't allowed**は、プライベート、ループバックなど許可されていないネットワークへの接続を防ぐものです。\n- **This file is too large to fetch**は、転送方式の上限である再開可能な場合の1 TBまたはストリームの10 GiBを超えたことを示します。\n- **Only 3 downloads can run at once - wait for one to finish**は同時実行数の上限です。**Daily limit of 20 remote downloads reached**は、以前の開始が直近1日の対象外になると解除されます。\n- **Folder not found in this workspace**は、選択した保存先が古い、ゴミ箱にある、または別のワークスペースに属していることを示します。",
+    "changed": false
+  },
+  "body22": {
+    "text": "保存されるファイル名は、利用可能な場合は`Content-Disposition`から、それ以外は最終URLから取得され、最大200文字の単一パスセグメントに整形されます。同名の有効なファイルがある場合は、新しいファイルに`report (2).pdf`のような接尾辞を付けます。既存のファイルは上書きされません。",
+    "changed": false
+  },
+  "body24": {
+    "text": "## 操作後の状態",
+    "changed": false
+  },
+  "body26": {
+    "text": "開始通知が表示され、最新のジョブ行に整形されたファイル名、`queued`のステータス、転送済み0バイト、選択したワークスペースの保存先が記録されます。ジョブが**完了**になり、サーバーが完了したオブジェクトを登録するまで、ファイルはファイル一覧に表示されません。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "body28": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body30": {
+    "text": "- [リモートURLをダウンロードする](/integrations/remote-download)\n- [ストレージの制限を理解する](/uploading/storage-usage)\n",
+    "changed": false
+  }
+}

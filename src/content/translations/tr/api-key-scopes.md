@@ -2,7 +2,7 @@
 {
   "articleId": "hc-api-key-scopes",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "API anahtarı için okuma, yükleme veya tam erişim izni seçin",
   "summary": "İstemcinin işlemine göre Salt okunur, Yalnızca yükleme veya Tam erişim seçin. İzinli isteğin çalıştığını ve kapsam dışı isteğin reddedildiğini doğrulayın.",
   "category": "developers",
@@ -33,7 +33,7 @@ dosya.dev izinleri kademeli değildir. Ayrı işlem sınıflarıdır. **Yalnızc
 
 ## İzin modeli
 
-**Salt okunur** listeler ve indirir. **Yalnızca yükleme** yükleme işlemlerini yürütür, hedef klasör oluşturabilir. Mevcut veriyi listeleyemez veya silemez. **Tam erişim** okuma, yükleme, taşıma, silme ve diğer yönetim değişikliklerini kapsar. Üye rolü ve kısıtlamalar yine geçerlidir.
+**Salt okunur** anahtar dosyaları listeler ve indirir. **Yalnızca yükleme** anahtarı yükleme işlemlerini yürütür, hedef klasör oluşturabilir. Mevcut veriyi listeleyemez veya silemez. **Tam erişim** okuma, yükleme, taşıma, silme ve diğer yönetim değişikliklerini kapsar. Üye rolü ve kısıtlamalar yine geçerlidir.
 
 REST için GET, HEAD ve OPTIONS normalde okuma ister. Tüm `/api/upload/*` yolları ve `POST /api/folders` yazma ister. Sınıflandırılmamış değişiklikler Tam erişim gerektiren işlem sayılır. Bu izin yoksa reddedilir.
 
@@ -56,12 +56,12 @@ Anahtarlar oluşturulduktan sonra düzenlenemez. Üretimdeki erişimi daraltmak 
 
 ## Beklenen sonuç
 
-Seçilen anahtar gereken işlem sınıfını çalıştırır. Bilerek kapsam dışında gönderilen istek, kapsamı belirten ret yanıtını alır. Hiçbir kısıtlama ek erişim izni sanılmaz.
+Seçilen anahtar gereken işlem sınıfını çalıştırır. Bilerek kapsam dışında gönderilen istek, kapsamı belirten ret yanıtını alır. Kısıtlamaların hiçbiri ek erişim izni vermez.
 
 <figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="En az izinli erişim için okuma, yükleme ve tam erişim seçeneklerini gösteren dosya.dev API anahtarı adımı." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>En dar izni seçip sınırın iki tarafını da doğrulayın. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## İlgili rehberler
 
-- [API anahtarı oluşturma ve yönetme](/developers/api-key)
+- [API anahtarı oluşturun ve yönetin](/developers/api-key)
 - [Anahtarı bir klasörle sınırlama](/developers/api-key-folder-access)
 - [Protokolleri sınırlama](/developers/api-key-protocols)

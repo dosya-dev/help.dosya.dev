@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "リモートの転送元ファイルが変わった場合に再試行する",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "dosyaが長さや検証情報の変更を検出したら、変更される可能性のある転送元URLを差し替えます。新しいジョブを開始し、最初から転送したファイルを確認します。",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "「リモートの転送元ファイルが変わった場合に再試行する」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/lib/remote-download/chunks.ts`、`apps/api/src/lib/remote-download/durable-object.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "リモートダウンロード 転送元 変更",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "リモートダウンロードの失敗の詳細",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "dosyaヘルプ",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "クラウドストレージ連携",
+    "changed": false,
+    "why": ""
+  },
+  "alt7": {
+    "text": "リモートの転送元ファイルが変わった場合に再試行する4段階のフロー図。予定サイズと現在の進捗を記録し、失敗した行を証拠として残します。変更される最新ファイルのリンクを避け、変更されない1つのリビジョンのURLを取得します。新しい転送をゼロバイトから開始します。転送元が変わった部分データは再開できません。保存された長さを最終的な転送元と比較し、バイト数が一致してから片付けます。",
+    "changed": false,
+    "why": ""
+  },
+  "alt8": {
+    "text": "リモートの転送元ファイルが変わった場合の再試行に関する参考画面：dosyaのRemote Downloads概要ページ。",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosyaは転送前に転送元を事前確認し、完了まで同じオブジェクトであることを前提とします。範囲ジョブは`If-Range`を通じて強いETagを送信します。`206`を想定したところ`200`のレスポンスが返された場合、検証情報が一致しなくなったことを示します。ストリームモードでも受信したバイト数を事前確認時のサイズと比較します。",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" alt=\"リモートの転送元ファイルが変わった場合に再試行する4段階のフロー図。予定サイズと現在の進捗を記録し、失敗した行を証拠として残します。変更される最新ファイルのリンクを避け、変更されない1つのリビジョンのURLを取得します。新しい転送をゼロバイトから開始します。転送元が変わった部分データは再開できません。保存された長さを最終的な転送元と比較し、バイト数が一致してから片付けます。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>この図は、予定サイズと現在の進捗を記録し、失敗した行を証拠として残すところから始まります。変更される最新ファイルのリンクを避け、変更されない1つのリビジョンのURLを取得します。新しい転送をゼロバイトから開始します。転送元が変わった部分データは再開できません。保存された長さを最終的な転送元と比較し、バイト数が一致してから片付けます。<a class=\"workflow-map-full\" href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/remote-download-source-changed-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "## 始める前に",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "**ダウンロード元のサーバーでファイルが変更されました**は終了した状態として扱ってください。dosyaは部分オブジェクトを片付け、2つのリビジョンのバイトを混ぜて転送を続けることはありません。",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "署名付きURLも、提供元が同じアドレスの内容を再生成すると変更される可能性があります。変更されないバージョンのURLか、転送中ずっと内容が変わらない新しいエクスポートを選んでください。",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "## 手順",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "1. 失敗した行のファイル名、予定された合計、進捗を記録し、転送元を確認する間は行を表示したままにします。\n2. dosyaのジョブ開始後にオブジェクトが置き換えられた、再生成された、切り詰められたか、またはまだアップロード中だったかを転送元の所有者に確認します。\n3. 転送元ファイルの作成を完了し、変更されるエンドポイントを再利用せず、最終バージョンに紐付いた新しい公開HTTPS URLを取得します。\n4. URLを非公開でテストし、2回のリクエストで報告される合計が変わらないことを確認します。範囲リクエストに対応する転送元は合計と強いETagを伴う`206`を返す必要があります。\n5. 意図したフォルダーに向けて新しいリモートダウンロードジョブを開始します。失敗した行には部分データから再開する操作はありません。\n6. **完了**を確認し、保存されたバイト数を最終的な転送元と比較してから、終了した行のXで古い行を消します。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\"><img src=\"/screenshots/remote-downloads-overview-2026-10-13.webp\" alt=\"リモートの転送元ファイルが変わった場合の再試行に関する参考画面：dosyaのRemote Downloads概要ページ。\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>リモートの転送元ファイルが変わった場合の再試行に関する参考画面：dosyaのRemote Downloads概要ページ。<a href=\"/screenshots/remote-downloads-overview-2026-10-13.webp\">スクリーンショットを原寸大で開く</a>。</figcaption></figure>",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## 期待される結果",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "新しい転送はゼロバイトから始まり、1つの転送元リビジョンだけから全体が転送されます。変更されたジョブの部分データがdosyaのファイルになることはありません。",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "提供元が同じURLを継続的に書き換える場合は、完成したオブジェクトをローカルにダウンロードしてからdosyaでアップロードしてください。不安定なアドレスに新しいリモートジョブを送ると、同じエラーが再発することがあります。",
+    "changed": true,
+    "why": "自然な日本語になるよう表現を整えました。"
+  },
+  "body22": {
+    "text": "## 関連ガイド",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "- [リモートダウンロードの問題を解決する](/integrations/remote-download-errors)\n- [リモートダウンロードを開始する](/integrations/remote-download-start)\n",
+    "changed": false,
+    "why": ""
+  }
+}

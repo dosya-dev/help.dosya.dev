@@ -1,0 +1,118 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "拒否または未完了のファイルリクエストへのアップロードを修正する",
+    "summary": "ファイルリクエストの正確なエラーと原因を照合し、中断した転送を復旧して、再試行前にdosyaがファイルを受け取ったか確認します。",
+    "verification": "2026-10-14に⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧、⟦KEEPTOKENI⟧、⟦KEEPTOKENJ⟧と関連する単体テストをローカルで確認しました。訪問者向けの正確なメッセージ、50 MiBでのマルチパート選択、10 MiBのパート、3件のファイルとファイルごとに3件のパートの同時処理、同じページでパート1から再試行し既存パートを冪等に確認する動作、アクセスの再ロック解除、セッション終了とスロット解放の別々のベストエフォート処理、別タブでの受領確認、訪問者による完全な取り消しを確認しました。既存の画像を確認し、引き続き正確です。",
+    "keyword0": "ファイルリクエストのアップロード失敗",
+    "keyword1": "ファイルリクエストの拒否",
+    "keyword2": "未完了のクライアントアップロード",
+    "keyword3": "中断したアップロードを再試行",
+    "keyword4": "リクエストのファイル数制限",
+    "keyword5": "アップロードのエラーメッセージ",
+    "keyword6": "クラウドストレージの容量枠",
+    "alt10": "転送可能なSVGと、拡張子のルールで拒否されたEXEを示す公開ファイルリクエスト。",
+    "alt11": "受信ファイルの許可された拡張子、ファイルごとの最大容量、最大ファイル数を設定したファイルリクエストフォーム。",
+    "body0": "別の転送を始める前にファイルの横のメッセージを確認してください。dosyaはファイル名、バイト容量、リクエストの残りスロット、状態、格納先のロック、ワークスペースのストレージをそれぞれ異なる時点で確認します。再試行が役立つのは接続障害の後だけで、ルールの回避や終了したリクエストの再開はできません。",
+    "body2": "## 手順：アップロードが停止した段階を特定する",
+    "body4": "| 段階 | ページの表示 | 意味 |\n| --- | --- | --- |\n| アップロード前 | 追加されたファイル名の下に赤い理由が表示される | そのファイルのバイトデータは送られていません |\n| アップロード中 | 行に割合が表示された後、⟦KEEPTOKENAI⟧とエラーが表示される | ブラウザは転送を完了していません |\n| アップロード後 | ファイルが日付付き受領一覧に移り、依頼者が受け取ったと表示される | dosyaがファイルを記録しました |\n| 開き直した後 | 以前の日付の下にファイルと⟦KEEPTOKENAJ⟧が表示される | このブラウザまたは受信者リンクで完了した提出を確認できます |",
+    "body6": "接続が切れると**The connection dropped. Nothing was saved.**と表示される場合があります。これはブラウザのネットワークエラーの文言であり、応答が失われる前にサーバーが完了しなかった証拠ではありません。元のページを開いたままにして、選択したファイルとマルチパートセッションを保持してください。別のタブで同じリクエストを開いて再訪問時の受領履歴を確認し、完了を示す受領確認がない場合に限り元のページで再試行してください。",
+    "body8": "## 転送前に拒否されたファイルを修正する",
+    "body10": "公開ページは追加時に基本的な確認を行い、受け入れられたファイルのアップロードを自動で開始します。",
+    "body12": "- ⟦KEEPTOKENBB⟧は、リクエストに許可された拡張子の一覧があり、ファイル名に拡張子がないことを意味します。提供すべき実際の形式をオーナーに確認してください。\n- **.exe is not accepted here - send .pdf, .docx**のようなメッセージは、ファイル名の最後の拡張子が**Accepts**の対象外であることを意味します。無関係な内容の名前を変えても変換されません。\n- **84 MB is over the 50 MB limit for this request**のようなメッセージは1件のファイルを表示された**Per file**の上限と比較します。\n- ⟦KEEPTOKENBC⟧は0バイトの項目を拒否します。\n- **There is no slot left on this request**は、完了したファイルと予約済みの実行中セッションによって⟦KEEPTOKENAK⟧の枠が使い切られたことを意味します。公開ページでは残り枠が**Slots**として表示されます。",
+    "body14": "拒否された行を外し、示された問題を修正してからファイルを選び直してください。許可された拡張子の比較では大文字と小文字は区別されません。別のアップロード者が最後のスロットを使った場合やページの読み込み後にオーナーがルールを変更した場合は、サーバーで拒否されることもあります。",
+    "body16": "⟦KEEPTOKENK⟧\n  ⟦KEEPTOKENL⟧\n    ⟦KEEPTOKENM⟧\n  ⟦KEEPTOKENN⟧\n  ⟦KEEPTOKENO⟧この画像では受け入れられたファイルと、修正が必要な拡張子のルールを示す拒否行が表示されています。⟦KEEPTOKENP⟧スクリーンショットを原寸で開く⟦KEEPTOKENQ⟧。⟦KEEPTOKENR⟧\n⟦KEEPTOKENS⟧",
+    "body18": "## サーバーエラーとオーナーの対処を照合する",
+    "body20": "| エラーまたはページの状態 | 変更されたこと | 復旧方法 |\n| --- | --- | --- |\n| **This request has expired** | 期限が過ぎました | オーナーが期限を未来に変更するか⟦KEEPTOKENAL⟧を使用できます |\n| **This request was closed** | オーナーが無効化しました | 無効化は元に戻せません。オーナーが別のリクエストを作成する必要があります |\n| **This request has reached its file limit.** | アトミックなスロット予約で空きがありませんでした | オーナーが⟦KEEPTOKENAM⟧を引き上げるか解除するか、代替を作成します |\n| **This upload request can no longer accept files.** | 格納先または祖先が完全ロックされました | オーナーが設定されたロックを解除または変更するか、格納先を編集します |\n| **File is too large. Maximum size is N MB** | 測定または申告されたファイルが現在の上限を超えています | 許可された小さいファイルを送るか、オーナーに上限の変更を依頼します |\n| **File type .ext is not allowed. Accepted: ...** | サーバーが最後の拡張子を拒否しました | 一覧の形式で送ってください |\n| ワークスペースのストレージ上限に関するメッセージ | 受信側のワークスペースに空き容量がありません | オーナーがストレージを完全に解放する、容量枠を変更する、別のワークスペースを選ぶ必要があります |",
+    "body22": "オーナーは⟦KEEPTOKENAN⟧を確認してリクエストを開き、⟦KEEPTOKENAO⟧で⟦KEEPTOKENAP⟧、⟦KEEPTOKENAQ⟧、⟦KEEPTOKENAR⟧、⟦KEEPTOKENAS⟧、⟦KEEPTOKENAT⟧を確認できます。編集しても無効化されたトークンは復元できません。",
+    "body24": "⟦KEEPTOKENT⟧\n  ⟦KEEPTOKENU⟧\n    ⟦KEEPTOKENV⟧\n  ⟦KEEPTOKENW⟧\n  ⟦KEEPTOKENX⟧再試行前に、失敗したファイルをオーナーの現在の拡張子、ファイルごとの容量、総ファイル数の制限と比較してください。⟦KEEPTOKENY⟧スクリーンショットを原寸で開く⟦KEEPTOKENZ⟧。⟦KEEPTOKENAA⟧\n⟦KEEPTOKENAB⟧",
+    "body26": "## 中断した転送を復旧する",
+    "body28": "50 MiBを超えるファイルは再開可能なセッションを使用します。dosyaは10 MiBのパートに分割し、1ファイルにつき最大3パート、同時に最大3ファイルを処理します。同じ読み込み済みページが元ファイルとセッションIDを保持している間、⟦KEEPTOKENAU⟧は同じセッションを使いますが、パート1からリクエストをやり直します。ブラウザはすべてのパートリクエストを再送し、サーバーがすでにパート番号を記録している場合は、オブジェクトストレージにバイトデータを再書き込みせず保存済みの結果を返します。",
+    "body30": "1. リクエストのタブを開いたままにし、元ファイルをデバイスで利用できる状態にしてください。\n2. 行が失敗状態になったら正確なエラーを確認してください。\n3. 安定した接続に戻し、その行の⟦KEEPTOKENAV⟧を選択してください。\n4. パスワード付きのリクエストで**Your access timed out**が表示された場合は、現在のリクエストパスワードを入力し、**Unlock and continue**を選択してください。残りのファイルは続行し、受領済みの行は完了したままです。\n5. 日付付きの受領確認と、依頼者がファイルを受け取ったというメッセージを待ってください。",
+    "body32": "更新するとブラウザのメモリ内のキューが閉じ、選択したFileオブジェクトへのアクセスが失われます。新しいページは同じ再開可能なセッションをディスクから再構築できません。更新後は受領確認を調べ、ファイルがなければ選び直して新しくアップロードを開始してください。",
+    "body34": "小さいファイルはマルチパートセッションではなく1回のリクエストを使用します。途中のバイト位置から進行を再開できません。受領一覧にないことを確認してから再試行すると、ファイル全体が再送されます。",
+    "body36": "## キャンセル、破棄、取り消し",
+    "body38": "- ⟦KEEPTOKENAW⟧は実行中のブラウザリクエストを停止し、待機中の行も削除します。再送する場合は受領済みコピーがないことを確認してからファイルを追加し直してください。\n- 失敗したマルチパートの行を外すと、サーバーでの中止をベストエフォートで試みます。セッションの終了とリクエストのスロット解放は別々のベストエフォート書き込みです。中止エンドポイントが成功を返しても、いずれかが保留のままになる場合があります。パスワードが拒否された場合やリクエストが無効な場合は、両方の書き込み前に呼び出しが止まる場合があります。終了に失敗すると待機中またはアップロード中のセッションは古いセッションのクリーンアップに残ります。スロット解放に失敗すると、1スロットが使用中のまま自動では期限切れにならない場合があり、リクエストのオーナーまたはdosyaサポートによる調整が必要になることがあります。セッションがすでに完了していれば中止は競合を返し、記録済みファイルは正当にスロットを維持します。\n- 開始前の追加された項目を外す操作はブラウザの一覧だけを変更します。\n- 以前の⟦KEEPTOKENAX⟧項目の横の削除操作は提出の取り消しです。アップロードした同じ受信者専用トークンまたはブラウザ訪問者の識別情報でのみ使用できます。",
+    "body40": "取り消すとワークスペースのファイル、そのバージョン、関連する共有が完全に消去され、リクエスト数が減り、測定されたストレージが解放されます。⟦KEEPTOKENAY⟧には移動しないため、アップロード者もオーナーもdosyaのゴミ箱から復元できません。ワークスペースのオーナーが⟦KEEPTOKENAZ⟧から受信ファイルを削除する場合は異なります。通常の削除は保持中は復元可能で、ストレージを使い続け、リクエストのスロットも返しません。",
+    "body42": "公開ページの取り消し操作はリクエストが期限切れまたは無効化されると使えなくなります。すでに終了している場合は保持についてオーナーに確認してください。",
+    "body44": "## パスワードと招待の確認",
+    "body46": "リクエストのパスワードはdosyaアカウントのパスワードとは別です。リクエストトークンとクライアントIPごとに15分間で5回ロック解除を試せます。上限に達すると15分間ロック解除が一時停止されたと表示されます。成功するとそのブラウザに30分間のアクセスが付与されます。",
+    "body48": "メールの招待はURLに受信者トークンを追加します。受信箱のコードを送信または確認せず、アップロードを招待先アドレスに紐付けます。そのためURLが転送されると別の人の提出が招待先アドレスに紐付く場合があります。正しい追跡には受信者の元のリンクを使用し、⟦KEEPTOKENBA⟧を本人確認の証拠としないでください。",
+    "body50": "## 期待される結果",
+    "body52": "日付付きの一覧に受信ファイルが表示され、受領スタンプに件数、受信容量、時刻、リクエストの参照番号が含まれて初めて転送は完了です。オーナーもリクエストのアップロードテーブルと格納先フォルダーで確認できます。",
+    "body54": "許可された小さなテストも失敗する場合は、リクエスト名、日時とタイムゾーン、ブラウザ、おおよその容量、実際の拡張子、機密情報を除いた正確なメッセージをオーナーに送ってください。リクエストURL、パスワード、ファイルの内容は公開しないでください。オーナーは[dosyaサポート](⟦KEEPTOKENAC⟧)に連絡する前にリクエストの状態、格納先へのアクセス、ワークスペースのストレージを確認してください。",
+    "body56": "## 関連ガイド",
+    "body58": "- [ファイルリクエストからアップロードする](⟦KEEPTOKENAD⟧)\n- [ファイルリクエストの形式、容量、件数を設定する](⟦KEEPTOKENAE⟧)\n- [ファイルリクエストをパスワードで保護する](⟦KEEPTOKENAF⟧)\n- [ファイルリクエストを編集または終了する](⟦KEEPTOKENAG⟧)\n- [ワークスペースのストレージ使用量を理解する](⟦KEEPTOKENAH⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "文脈を確認済み。'match' in source but none of [一致箇所] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "verification": {
+      "term": "文脈を確認済み。'receipt' in source but none of [領収書, 受領票, 受領情報] found in target；'source' in source but none of [ダウンロード元, ソース, インポート元] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body0": {
+      "term": "文脈を確認済み。'destination' in source but none of [インポート先] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body4": {
+      "term": "文脈を確認済み。'recipient' in source but none of [宛先] found in target；'receipt' in source but none of [領収書, 受領票, 受領情報] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body6": {
+      "term": "文脈を確認済み。'open' in source but none of [開封, 開封] found in target；'receipt' in source but none of [領収書, 受領票, 受領情報] found in target；'original' in source but none of [オリジナル] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body10": {
+      "term": "文脈を確認済み。'upload' in source but none of [アップロード, アップロード] found in target。実際のラベルまたは文脈に合う語義を使用しています。",
+      "source": "英語原文のUpload N filesボタンは旧仕様です。src/pages/upload-request/[token].astroのaddFilesは受け入れたファイルのstartを自動で呼びます。"
+    },
+    "body12": {
+      "nbsp": "文脈を確認済み。use a non-breaking space between number and unit。実際のラベルまたは文脈に合う語義を使用しています。",
+      "term": "文脈を確認済み。'allowlist' in source but none of [許可リスト] found in target。実際のラベルまたは文脈に合う語義を使用しています。",
+      "source": "公開ページの残り枠はSlotsです。保護されたMax filesはオーナーが設定する最大数を指すものとして明確にしました。"
+    },
+    "body14": {
+      "term": "文脈を確認済み。'remove' in source but none of [外す] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body16": {
+      "term": "文脈を確認済み。'open' in source but none of [開封, 開封] found in target；'size' in source but none of [容量, 容量] found in target。実際のラベルまたは文脈に合う語義を使用しています。",
+      "source": "画像は以前の待機画面です。現在も待機し続けるという英語の記述は自動開始の実装と異なるため、画像の描写に限定しました。"
+    },
+    "body18": {
+      "term": "文脈を確認済み。'match' in source but none of [一致箇所] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body20": {
+      "term": "文脈を確認済み。'upload' in source but none of [アップロード, アップロード] found in target；'destination' in source but none of [インポート先] found in target；'reservation' in source but none of [確保分] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body22": {
+      "term": "文脈を確認済み。'open' in source but none of [開封, 開封] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body24": {
+      "term": "文脈を確認済み。'open' in source but none of [開封, 開封] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body28": {
+      "term": "文脈を確認済み。'source' in source but none of [ダウンロード元, ソース, インポート元] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body30": {
+      "term": "文脈を確認済み。'leave' in source but none of [退出] found in target；'open' in source but none of [開封, 開封] found in target；'receipt' in source but none of [領収書, 受領票, 受領情報] found in target；'access' in source but none of [アクセス権] found in target；'restore' in source but none of [復元] found in target；'original' in source but none of [オリジナル] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body32": {
+      "term": "文脈を確認済み。'receipt' in source but none of [領収書, 受領票, 受領情報] found in target；'queue' in source but none of [再生キュー, 再生キュー] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body34": {
+      "term": "文脈を確認済み。'receipt' in source but none of [領収書, 受領票, 受領情報] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body38": {
+      "term": "文脈を確認済み。'leave' in source but none of [退出] found in target；'recipient' in source but none of [宛先] found in target。実際のラベルまたは文脈に合う語義を使用しています。",
+      "source": "英語原文は旧仕様です。現在のCancel allは実行中を中止し待機行を削除します。"
+    },
+    "body48": {
+      "term": "文脈を確認済み。'recipient' in source but none of [宛先] found in target；'inbox' in source but none of [受信トレイ] found in target；'original' in source but none of [オリジナル] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body52": {
+      "term": "文脈を確認済み。'destination folder' in source but none of [保存先フォルダー] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    },
+    "body54": {
+      "term": "文脈を確認済み。'destination' in source but none of [インポート先] found in target。実際のラベルまたは文脈に合う語義を使用しています。"
+    }
+  }
+}

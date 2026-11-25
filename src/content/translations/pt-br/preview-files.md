@@ -2,19 +2,20 @@
 {
   "articleId": "hc-preview-files",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Ver prévias de arquivos sem baixar",
   "summary": "Abra imagens, PDFs, mídia, documentos, textos, livros e arquivos compactados compatíveis no navegador e use a alternativa segura quando o formato não permitir prévia.",
   "category": "files",
   "articleSlug": "preview-files",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Visualizador atual de Arquivos em inglês e código-fonte web/API atual verificados em 2026-10-14. Capturas usam espaço de trabalho local isolado de proprietário, dados controlados da API atual e arquivos fictícios. A revisão confirmou visualizador de imagens, painel de detalhes e versões, navegação seguinte/anterior, mensagem de formato incompatível, alternativas Open as text e Download, erro de codec de vídeo no navegador, limites de texto e conversão Office, leitor de PDF e caminhos de arquivos compactados. Não foram testados serviços de conversão em produção, todos os codecs de navegador nem todos os casos extremos de arquivos compactados. Adicionado mapa da interface específico da tarefa, derivado dos controles verificados.",
+  "lastReviewed": "2026-11-08",
+  "verification": "Visualizador atual de Arquivos em inglês e código-fonte web/API atual verificados em 2026-10-14. Capturas usam espaço de trabalho local isolado de proprietário, dados controlados da API atual e arquivos fictícios. A revisão confirmou visualizador de imagens, painel de detalhes e versões, navegação seguinte/anterior, mensagem de formato incompatível, alternativas Open as text e Download, erro de codec de vídeo no navegador, limites de texto e conversão Office, leitor de PDF e caminhos de arquivos compactados. Não foram testados serviços de conversão em produção, todos os codecs de navegador nem todos os casos extremos de arquivos compactados. Adicionado mapa da interface específico da tarefa, derivado dos controles verificados. Adição de calendário revisada no código em 2026-11-08: apps/web/src/components/file-viewer.tsx, apps/web/src/components/calendar-viewer.tsx e apps/web/src/lib/calendar-read.ts. O calendário não foi testado no navegador nem em aparelho físico.",
   "related": [
     "hc-search-files",
     "hc-download-files",
     "hc-version-history",
-    "hc-contact-support"
+    "hc-contact-support",
+    "hc-preview-calendar"
   ],
   "keywords": [
     "prévia de arquivo",
@@ -27,8 +28,8 @@
     "arquivo incompatível",
     "abrir como texto"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "a21f991a75807b9d3225f3667593f48a52164195530ee781f4c4cdc7768f3032"
+  "sourceRevision": 3,
+  "sourceHash": "3f1f630dc90d9cbd35cb2ce9c06796c078d3e979248a65f4082fa91897ffebe4"
 }
 ---
 Abra **Arquivos** no espaço de trabalho desejado. Escolha o nome de um arquivo ou abra seu menu e escolha **Ver**. O dosya abre o arquivo em uma sobreposição se houver visualizador no navegador. O arquivo fica no espaço de trabalho. Abrir a prévia não cria um download nem altera o arquivo armazenado.
@@ -67,6 +68,7 @@ Abra **Arquivos** no espaço de trabalho desejado. Escolha o nome de um arquivo 
 | Vídeo e áudio | Abrem em um reprodutor integrado se o navegador aceitar o codec do arquivo. Uma extensão conhecida não garante que todo navegador decodifique seu conteúdo. |
 | Documentos Office | DOCX, XLSX, PPTX e outros formatos Office/OpenDocument listados podem preparar uma prévia integrada em PDF e oferecer **Abrir no editor**. |
 | Texto e código | Formatos de texto compatíveis abrem como texto, com realce de sintaxe em arquivos menores. Markdown, CSV e TSV têm visualizações estruturadas. |
+| Calendários | Arquivos ICS abrem uma agenda, uma grade mensal ou um cartão de evento único. Consulte a [prévia de calendário](/files/preview-calendar) para datas, detalhes e limites. |
 | Livros e contatos | EPUB, MOBI, AZW3, FB2, CBZ e arquivos vCard têm leitores próprios. |
 | Arquivos compactados e imagens de disco | ZIP, ISO e imagens IMG compatíveis abrem um navegador de entradas. Outros formatos compactados podem oferecer download como alternativa. |
 

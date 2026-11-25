@@ -1,0 +1,59 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Bloccare una cartella con password",
+    "summary": "Imposta una password per la cartella di almeno otto caratteri, comprendi i blocchi ereditati e prova lo sblocco personale di un’ora senza condividere il segreto.",
+    "verification": "Verifica del codice il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006}, {keep00007}, {keep00008}, {keep00009}, {keep00010} e {keep00011}. Verificati etichette, minimo di otto caratteri dopo la rimozione degli spazi esterni, permesso lock_files, limitazioni separate per isolato e persistenti, comportamento ereditato del blocco completo, token personale di un’ora ed effetti su condivisione e sincronizzazione. Solo codice locale e test mirati; nessuna cartella di produzione bloccata.",
+    "keyword0": "bloccare cartella",
+    "keyword1": "protezione file e cartelle",
+    "keyword2": "guida di dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "keyword4": "gestione file",
+    "alt8": "Flusso password cartella con menu Lock, modalità Password, minimo di otto caratteri e sblocco dosya di un’ora per membro.",
+    "alt9": "Finestra Lock folder dosya con opzioni Unlocked, View only e Password e campi per la password.",
+    "body0": "La password di una cartella protegge questa e i suoi discendenti dai membri che non hanno sbloccato quella cartella superiore. Agisce insieme ad appartenenza, permessi del ruolo, confinamento alle cartelle e regole di occultamento; conoscere la password non crea appartenenza né aggiunge capacità mancanti al ruolo.",
+    "body2": "{keep00019}{keep00020}{keep00021}{keep00022}{keep00023}{keep00024}{keep00025}{keep00026}Applica {keep00042} a una cartella nota, poi prova sia il blocco sia lo sblocco personale di un’ora prima di affidarti alla protezione. {keep00027}Apri lo screenshot a dimensione intera{keep00028}.{keep00029}{keep00030}",
+    "body4": "## Passaggi",
+    "body6": "1. In {keep00043}, fai clic destro sulla cartella e scegli {keep00044}. Il menu è disponibile solo se l’elenco indica che il tuo ruolo può bloccare elementi; l’API richiede **Blocca file** e altrimenti restituisce {keep00012}.\n2. Controlla l’etichetta della cartella in {keep00045}: indica nome, numero di file e dimensione totale nota. Se esiste già un blocco, lo stato può mostrare {keep00046} oppure il membro e il tempo trascorso dall’impostazione.\n3. Scegli {keep00047}. La descrizione indica che la cartella si apre solo con password, non si può aggiungere nulla mentre è bloccata, i link ai contenuti smettono di funzionare e lo sblocco dura un’ora.\n4. Inserisci una password di almeno otto caratteri dopo la rimozione degli spazi iniziali e finali. Gli spazi interni contano. Il client indica **Use at least 8 characters.** e il server rifiuta un valore ripulito più corto con {keep00013}.\n5. Conserva il segreto in un gestore di password approvato, poi scegli {keep00048}. Il successo appare come {keep00049} e indica che ora serve una password per aprire la cartella.\n6. Esci dalla cartella e riaprila. La pagina mostra **“_Folder_” is locked** o {keep00050}, un campo {keep00051}, {keep00052} e {keep00053}.\n7. Inserisci la password corretta. Quel membro riceve un token personale valido 3.600 secondi. Prova separatamente un secondo membro: il token di un’altra persona non apre la cartella per lui.",
+    "body8": "{keep00031}{keep00032}{keep00033}{keep00034}{keep00035}La stessa finestra offre anche {keep00054}, che consente navigazione e anteprima bloccando i download, e {keep00055}, che rimuove il blocco. {keep00036}Apri lo screenshot a dimensione intera{keep00037}.{keep00038}{keep00039}",
+    "body10": "Un blocco completo si propaga in tutte le sottocartelle. Finché la persona non sblocca la cartella superiore protetta, letture ordinarie, operazioni sui metadati, spostamenti, eliminazioni e nuovi contenuti nel sottoalbero sono soggetti al controllo. Le istantanee di sincronizzazione attuali escludono i sottoalberi con password e quelli in sola visualizzazione. Creazione e accesso ai link pubblici non usano il token personale di un membro: i link ai discendenti protetti restano bloccati finché la cartella superiore mantiene la password.",
+    "body12": "Un membro che ha già **Blocca file** non deve fornire la password per cambiare la protezione nella finestra. Scegliere di nuovo {keep00056} su un blocco con password richiede {keep00057} e {keep00058}; il nuovo valore sostituisce il precedente. {keep00059} cambia la modalità salvata in {keep00060}, operazione diversa dall’inserire la password per accesso temporaneo.",
+    "body14": "L’endpoint di sblocco applica prima un limite per isolato di cinque richieste per la stessa cartella e IP in 900 secondi. Questo livello può rispondere {keep00014} con HTTP 429 e intestazione {keep00015}; poiché i contatori non sono condivisi tra isolati Worker, è separato dal blocco persistente seguente.",
+    "body16": "Ogni password errata incrementa anche il conteggio degli errori salvato per la cartella, indipendentemente dal tempo tra tentativi o dall’indirizzo IP. La quinta imposta un blocco di 900 secondi, ma risponde ancora {keep00016}; le richieste successive che raggiungono il controllo salvato restituiscono {keep00017} Una password corretta, la sostituzione della password o la rimozione del blocco azzera questo conteggio persistente. {keep00018} può invece indicare che la cartella è fuori dal sottoalbero assegnato o nascosta a te.",
+    "body18": "## Risultato previsto",
+    "body20": "La cartella mantiene la modalità {keep00061}, i membri non verificati non possono entrare nel suo albero e una credenziale corretta lo apre solo al membro richiedente per un’ora. Rimuovere o sostituire il blocco resta un’azione esplicita separata.",
+    "body22": "## Guide correlate",
+    "body24": "- [Bloccare e nascondere file]({keep00040})\n- [Regole dello spazio di lavoro]({keep00041})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Viewer indica il membro che visualizza, non il ruolo lettore; source indica codice."
+    },
+    "alt9": {
+      "term": "Lock folder è il titolo inglese visibile della finestra."
+    },
+    "body0": {
+      "term": "Appartenenza è quella allo spazio di lavoro nel contesto."
+    },
+    "body2": {
+      "term": "Personale indica lo sblocco specifico del membro."
+    },
+    "body6": {
+      "decimal": "3.600 usa il separatore italiano delle migliaia.",
+      "term": "Select significa scegliere, non il tasto centrale."
+    },
+    "body10": {
+      "term": "Letture ordinarie sono letture di file."
+    },
+    "body12": {
+      "term": "Protezione nella finestra è quella della cartella."
+    },
+    "body14": {
+      "term": "Endpoint è il termine tecnico dell’API."
+    },
+    "body16": {
+      "term": "Reach significa raggiungere il controllo, non ambito di accesso."
+    }
+  }
+}

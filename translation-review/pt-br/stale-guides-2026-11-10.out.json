@@ -1,0 +1,89 @@
+{
+  "target": "pt-BR",
+  "results": {
+    "batch-delete-files.verification": "Revisado localmente em 2026-11-10 com base em apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts e seus testes unitários, e apps/desktop/src/renderer/pages/FileBrowserPage.tsx. A limpeza diária da lixeira usa o plano vigente do proprietário do espaço de trabalho: retenção de 7 dias no Free e 30 nos demais. O comportamento em produção não foi testado nesta atualização da documentação.",
+    "batch-delete-files.01": "- Se um arquivo selecionado estiver bloqueado, ou se um arquivo ativo estiver em uma pasta superior bloqueada, todo o seu grupo de até 20 arquivos será recusado, e os outros arquivos desse grupo também continuarão ativos. Linhas ocultas não são processadas.",
+    "batch-delete-files.02": "- Um bloqueio ativo de backup do WordPress tem uma verificação prévia separada. Um grupo de arquivos ou uma pasta que atinja a árvore protegida retorna HTTP 423 com `error: backup_locked` e é recusado por inteiro. O app para computador envia os arquivos e as pastas selecionados em uma única requisição. Por isso, nele, um único item protegido causa a recusa de toda a requisição mista antes de gravar qualquer parte. Depois dessa verificação, qualquer pasta dessa requisição mista que não passe na checagem de propriedade, de bloqueio (próprio ou de uma pasta superior) ou de autorização da subárvore é ignorada. As pastas aptas continuam sendo processadas.",
+    "batch-delete-files.03": "- A API aceita no máximo 500 IDs de arquivos por requisição. O app web envia os arquivos selecionados em grupos sequenciais de 20 IDs de arquivos. Depois, move cada pasta selecionada separadamente, em etapas com limites de processamento, para que o progresso continue avançando em uma seleção grande.",
+    "batch-delete-files.04": "4. Pressione **Excluir**. O envio à lixeira não pode ser cancelado após começar. Aguarde o término de cada grupo de arquivos e de cada pasta.",
+    "batch-delete-files.05": "5. Se tudo der certo, você verá **Excluído**. Caso contrário, verá **Não foi possível excluir alguns itens.** com as contagens de excluídos e falhas. Essa mensagem informa apenas as contagens e não diz por que cada item falhou.",
+    "batch-delete-files.06": "- **Alguns arquivos continuaram ativos após uma falha parcial.** Um arquivo visível com `view_only` ou `full_lock`, ou um arquivo dentro de uma pasta bloqueada, causa a recusa de todos os arquivos do seu grupo de até 20. Remova o arquivo bloqueado da seleção, peça ao proprietário para mudar o bloqueio ou desbloqueie a pasta superior. Depois, selecione as linhas restantes de novo. Os clientes da API recebem o motivo diretamente: “This file is locked and cannot be deleted” ou “This file is inside a locked folder. Unlock the folder to delete it.”",
+    "batch-delete-files.07": "- **A resposta é HTTP 423 com `error: backup_locked`.** Ao menos um arquivo ou pasta solicitado atinge um backup protegido ativo do WordPress. Nada nesse grupo ou requisição foi excluído. Aguarde até o horário retornado em `locked_until` antes de selecionar esses itens novamente.",
+    "batch-delete-files.08": "- **Uma pasta continuou ativa.** O app web conta essa pasta como falha quando a função não tem direitos sobre um item necessário dentro dela, a árvore está bloqueada ou a pasta está oculta. Exclua essa pasta separadamente para ver o motivo exato da recusa. Uma requisição que lista pastas em `folder_ids`, como faz o app para computador, tenta processar cada uma e ignora uma pasta raiz nessas condições sem causar falha nas outras.",
+    "batch-delete-files.09": "- **Parte de uma pasta grande continua ativa.** A mensagem de falha informa quantos arquivos já foram removidos. Esses arquivos estão em **Excluídos**. Exclua a pasta de novo para continuar com o restante.",
+    "batch-delete-files.10": "- **A contagem de sucesso parece maior que Excluídos.** O app web conta uma requisição de arquivos bem-sucedida pelo tamanho total do grupo. O endpoint pode omitir linhas ocultas, ausentes, já excluídas ou não autorizadas. Confira o que realmente está no nível superior da lixeira e repita só para os itens visíveis que restam.",
+    "comments-and-replies.verification": "Verificados a página atual de conversa em inglês, o código web/API e os testes específicos de comentários em 2026-10-12. As teclas de envio, os controles de resposta e as permissões de comentários foram conferidos de novo em 2026-11-10 com base em apps/web/src/pages/comments.tsx, apps/web/src/components/comments/comments-panel.tsx, apps/web/src/components/comments/mention-composer.tsx e apps/api/src/pages/api/comments/[id].ts. As capturas usam espaço de trabalho local isolado de proprietário, dados de teste controlados da API atual e pessoas e comentários fictícios. A revisão confirmou ordem cronológica, respostas, limite de 5.000 caracteres, edição só pelo autor, exclusão por autor/admin/proprietário pela API, marcadores de edição, visibilidade do alvo, bloqueios de pasta para ler e publicar e texto simples. Notificações em produção e comportamento temporal com vários usuários não foram testados.",
+    "comments-and-replies.01": "2. Selecione o botão de enviar ou pressione **Enter**. Pressione **Shift+Enter** para começar uma nova linha. Enquanto um método de entrada estiver compondo texto, ou com a lista de menções aberta, **Enter** confirma essa escolha em vez de enviar.",
+    "comments-and-replies.02": "3. Para responder a um comentário específico, passe o ponteiro sobre a mensagem e escolha **Responder**. No painel de comentários da prévia do arquivo, **Responder** aparece apenas em comentários principais.",
+    "comments-and-replies.03": "4. Confira a barra **Respondendo a** acima do campo. Na página de comentários, ela mostra o autor e uma prévia do comentário escolhido. O painel de prévia mostra apenas o nome do autor.",
+    "comments-and-replies.04": "5. Escreva e envie a resposta. Feche a barra de resposta, ou escolha **Cancelar** no painel de prévia, se quiser voltar a escrever um comentário principal.",
+    "comments-and-replies.05": "4. A página de comentários e o painel de prévia mostram **Editar** e **Excluir** apenas nos seus comentários. Proprietários e admins do espaço de trabalho também podem excluir comentários de outras pessoas com uma requisição direta `DELETE /api/comments/{id}` à API, mas nenhuma das telas oferece um controle para isso. Outros membros não podem editar nem excluir comentários de outras pessoas.",
+    "comments-and-replies.06": "  <figcaption>Na página de comentários, é possível responder a qualquer comentário visível. Editar e Excluir aparecem apenas nas suas mensagens. <a href=\"/screenshots/file-comment-author-controls-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>",
+    "comments-and-replies.07": "A leitura e a publicação de comentários seguem o acesso ao arquivo ou à pasta no espaço de trabalho. O membro precisa continuar no espaço, ter acesso a Arquivos, estar dentro do limite de pasta e passar pelas verificações de item oculto e bloqueio da pasta superior.",
+    "comments-and-replies.08": "Alterar um comentário que você já escreveu segue uma regra própria: você precisa ser o autor e continuar sendo membro do espaço de trabalho. Um membro que depois foi restrito a uma pasta ou perdeu o acesso por um bloqueio ainda pode corrigir ou excluir o que escreveu, mas adicionar uma nova menção repete todas as verificações de acesso. Um proprietário ou admin que exclui o comentário de outra pessoa precisa apenas dessa função no espaço de trabalho.",
+    "comments-and-replies.09": "A nova mensagem aparece na conversa do arquivo escolhido. As respostas indicam a mensagem de origem, as mensagens editadas têm o marcador **editado**, e **Editar** e **Excluir** aparecem apenas nas suas mensagens. Outros membros com acesso veem a mesma conversa depois que ela é atualizada.",
+    "comments-and-replies.10": "**Editar ou Excluir não aparece.** Os dois controles aparecem apenas nos seus comentários. Para excluir mensagens alheias, é preciso ser proprietário ou admin e fazer uma requisição direta à API.",
+    "desktop-one-off-upload.summary": "Escolha uma pasta do espaço de trabalho em Enviar no app para computador. Arraste arquivos ou pastas, ou procure-os no computador, e confirme que o envio terminou. Nenhum vínculo contínuo com a pasta local é criado.",
+    "desktop-one-off-upload.verification": "Página Enviar atual do app nativo para macOS verificada com API/D1/R2 locais isolados em 2026-10-12. Amostra de texto de 31 bytes enviada à raiz escolhida do espaço de trabalho chegou a Concluído. Seleção de destino, nova tentativa, pausa, cancelamento, limite de envio em várias partes e cancelamento ao trocar de espaço foram conferidos no código. O envio de pastas foi conferido no código em 2026-11-10 com base em apps/desktop/src/renderer/pages/UploadPage.tsx e apps/desktop/src/renderer/lib/dropped-entries.ts. Windows/Linux e produção não foram testados. As capturas de tela são de 2026-10-12, anteriores ao rótulo atual da área para soltar arquivos e aos botões Escolher arquivos e Escolher pasta.",
+    "desktop-one-off-upload.01": "Abra **Enviar** na barra lateral do app para computador para enviar arquivos ou pastas uma vez, sem vincular uma pasta local. Escolha o destino antes de adicioná-los. Espere cada linha chegar a **Concluído** e confira a cópia na nuvem em Arquivos.",
+    "desktop-one-off-upload.02": "Um envio avulso transfere os arquivos ou as pastas selecionados para a pasta escolhida do espaço de trabalho. Edições posteriores nos originais locais não são monitoradas nem enviadas automaticamente.",
+    "desktop-one-off-upload.03": "  <figcaption>Escolha o destino em <strong>Upload options</strong> primeiro. O exemplo usa <strong>Root (top level)</strong>. Você pode arrastar e soltar ou usar os seletores de arquivos e pastas. As versões atuais do app mostram os botões <strong>Escolher arquivos</strong> e <strong>Escolher pasta</strong> na área para soltar arquivos. <a href=\"/screenshots/desktop-one-off-upload-empty-2026-10-12.webp\">Abrir captura de tela em tamanho original</a>.</figcaption>",
+    "desktop-one-off-upload.04": "1. Arraste arquivos ou pastas do gerenciador de arquivos para **Solte arquivos ou pastas aqui para enviar** ou use **Escolher arquivos** ou **Escolher pasta** para procurar no computador.",
+    "desktop-one-off-upload.05": "Ao adicionar uma pasta, o app primeiro recria essa pasta e as subpastas no destino escolhido, reutilizando uma pasta que já tenha o mesmo nome. Depois, coloca cada arquivo na fila da pasta correspondente. Você pode adicionar até 2.000 arquivos de uma vez. O app informa quantos ficaram de fora.",
+    "desktop-one-off-upload.06": "O destino é registrado quando o arquivo entra na fila. Mudar o seletor de pasta depois não muda o destino dos itens já enfileirados. Escolha o novo destino antes de adicionar os próximos arquivos.",
+    "desktop-one-off-upload.07": "Cada linha desejada chega a **Concluído** e os arquivos aparecem na pasta escolhida do espaço de trabalho, dentro das pastas que você tiver adicionado. Nenhuma vinculação de pastas é criada. Alterações posteriores nos originais locais não atualizam automaticamente as cópias enviadas à nuvem.",
+    "desktop-one-off-upload.08": "- A página copia os arquivos e a estrutura de pastas uma vez. Não cria um vínculo contínuo nem espelha alterações posteriores em uma árvore de pastas.",
+    "desktop-one-off-upload.09": "**Um item falhou.** Leia o erro, confira a conexão, o armazenamento e a permissão e use Repetir. Se a falha voltar, teste um arquivo pequeno e inofensivo na raiz do espaço de trabalho.",
+    "desktop-one-off-upload.10": "**Não foi possível criar algumas pastas.** Os arquivos que ficaram sem pasta de destino são ignorados, e o app informa quantos. Confira suas permissões e os nomes das pastas e adicione a pasta novamente."
+  },
+  "terms": [],
+  "notes": {
+    "batch-delete-files.verification": {
+      "term": "\"folder\" and \"renderer\" only occur inside file paths, which stay exact."
+    },
+    "batch-delete-files.06": {
+      "term": "\"Select\" is the ordinary verb here, not the TV remote center button term."
+    },
+    "batch-delete-files.10": {
+      "term": "\"file request\" here is an API request for files, not the file request feature, so requisição is correct."
+    },
+    "comments-and-replies.verification": {
+      "decimal": "5.000 is a thousands separator per the pt-BR voice file.",
+      "term": "\"file\" is the English adjective phrase rendered as conversa, and in paths; \"source\" means source code, rendered código."
+    },
+    "comments-and-replies.01": {
+      "term": "\"new line\" is nova linha, lowercase running text; \"Select\" is the ordinary verb."
+    },
+    "comments-and-replies.06": {
+      "term": "\"file\" only occurs in the screenshot URL, which stays exact."
+    },
+    "comments-and-replies.08": {
+      "term": "\"new mention\" is ordinary running text, not the Novo button."
+    },
+    "comments-and-replies.09": {
+      "term": "\"new message\" is ordinary running text, not the Novo button.",
+      "drift": "\"After it refreshes\" becomes \"after reloading the page\", adding a specific user action the English does not name."
+    },
+    "desktop-one-off-upload.verification": {
+      "term": "\"source reviewed\" is rendered conferido no código; \"renderer\" only occurs in file paths; \"Select\" labels use the catalog Escolher."
+    },
+    "desktop-one-off-upload.01": {
+      "term": "\"reach\" is the verb chegar a here, not the noun alcance."
+    },
+    "desktop-one-off-upload.03": {
+      "term": "Upload options and Root (top level) stay English as in the existing caption because the screenshot shows English; Select labels use the catalog Escolher."
+    },
+    "desktop-one-off-upload.04": {
+      "term": "\"Select\" labels use the catalog value Escolher, not the remote control term."
+    },
+    "desktop-one-off-upload.05": {
+      "decimal": "2.000 is a thousands separator per the pt-BR voice file."
+    },
+    "desktop-one-off-upload.07": {
+      "term": "\"sync pair\" is the fixed term vinculação de pastas used throughout this guide."
+    },
+    "desktop-one-off-upload.08": {
+      "term": "\"mirror\" is the verb here, espelha, not the noun espelhamento."
+    }
+  }
+}

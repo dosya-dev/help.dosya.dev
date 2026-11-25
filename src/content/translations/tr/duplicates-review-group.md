@@ -2,9 +2,9 @@
 {
   "articleId": "hc-duplicates-review-group",
   "locale": "tr",
-  "revision": 1,
-  "title": "Temizlemeden yinelenen dosya grubunu inceleyin",
-  "summary": "Tek birebir yinelenen dosya grubunda tutulacak kopyayı seçmeden veya çöp kutusuna taşımadan ad, klasör, boyut, yaş ve yükleyeni inceleyin.",
+  "revision": 3,
+  "title": "Temizlemeden önce yinelenen dosya grubunu inceleyin",
+  "summary": "Birebir aynı dosyalardan oluşan bir grupta tutulacak kopyayı seçmeden veya çöp kutusuna taşımadan ad, klasör, boyut, yaş ve yükleyeni inceleyin.",
   "category": "files",
   "articleSlug": "duplicates-review-group",
   "status": "published",
@@ -24,11 +24,11 @@
   "sourceHash": "b217efaed738a192fe20a57238e3b79677cfcf602701a50305e581062bfa82c7"
 }
 ---
-Yinelenen dosya grubu, aynı içerik özeti ve bayt boyutundaki dosyalardan oluşur. Tutulacak kopyayı seçmeden konumlarını ve işte nasıl kullanıldıklarını inceleyin. `newest` işareti kaliteyi veya önemi değil oluşturulma sırasını belirtir.
+Yinelenen dosya grubu, içerik özeti ve bayt cinsinden boyutu aynı olan dosyalardan oluşur. Tutulacak kopyayı seçmeden konumlarını ve işte nasıl kullanıldıklarını inceleyin. `newest` işareti kaliteyi veya önemi değil oluşturulma sırasını belirtir.
 
 <figure class="help-screenshot"><a href="/screenshots/duplicates-review-group-help-workflow-2026-10-14.webp"><img src="/screenshots/duplicates-review-group-help-workflow-2026-10-14.webp" alt="Yinelenen dosyalar’ı açma, kopyaların ad/klasörünü karşılaştırma, tutulacak kopyayı seçme ve grubu tekrar kontrol etme haritası." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Harita, yinelenen dosyalarda yıkıcı işlemden önce incelenecek kanıtları gösterir. <a href="/screenshots/duplicates-review-group-help-workflow-2026-10-14.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
-**Sayfanın saydıkları.** Her grupta en az iki birebir eş bulunur. Kopyalar `created_at` değerine göre en yeniden en eskiye sıralanır; eşitlikte dosya kimliği kullanılır. Boşaltılabilir boyut, bir dosyanın boyutuyla biri dışındaki kopya sayısının çarpımıdır. Sayfa en çok alan boşaltabilecek grupları öne alıp en fazla 100 gösterir; toplamlar tüm grupları kapsar.
+**Sayfanın saydıkları.** Her grupta en az iki birebir eş bulunur. Kopyalar `created_at` değerine göre en yeniden en eskiye sıralanır; eşitlikte dosya kimliği kullanılır. Boşaltılabilir boyut, bir dosyanın boyutuyla biri dışındaki kopya sayısının çarpımıdır. Sayfa en çok alan boşaltabilecek grupları öne alıp en fazla 100 grup gösterir; toplamlar tüm grupları kapsar.
 
 ## Adımlar
 

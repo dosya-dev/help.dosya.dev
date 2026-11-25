@@ -1,0 +1,47 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Confermare rapidamente la ricezione di un webhook",
+    "summary": "Verifica la firma del webhook dosya sul corpo originale, salva l’evento in modo persistente e restituisci una risposta 2xx entro il limite di dieci secondi.",
+    "verification": "Codice sorgente esaminato localmente il 2026-10-14 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧, ⟦KEEPTOKENF⟧, ⟦KEEPTOKENG⟧, ⟦KEEPTOKENH⟧. Il comportamento in produzione per “Confermare rapidamente la ricezione di un webhook” non è stato provato; questa revisione è in attesa di pubblicazione.",
+    "keyword0": "confermare rapidamente webhook",
+    "keyword1": "affidabilità del ricevitore webhook",
+    "keyword2": "guida dosya",
+    "keyword3": "API spazio di archiviazione cloud",
+    "alt7": "Quattro pannelli mostrano la verifica del timestamp entro 300 secondi e della firma sul corpo originale, il salvataggio persistente, la risposta 2xx entro dieci secondi e Success.",
+    "alt8": "Riferimento per la conferma rapida di un webhook: pagina panoramica REST API di dosya con link Get API Key e View SDKs.",
+    "body0": "dosya considera riuscita qualsiasi risposta HTTP 2xx. Il destinatario ha dieci secondi per verificare e confermare la richiesta: salva quindi i dati in modo persistente durante la richiesta e sposta il lavoro più lento a una fase successiva.",
+    "body2": "⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧⟦KEEPTOKENU⟧⟦KEEPTOKENV⟧⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧I quattro pannelli mostrano la verifica del timestamp entro 300 secondi e della firma sul corpo originale, il salvataggio persistente, la risposta 2xx entro dieci secondi e la conferma Success. ⟦KEEPTOKENY⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENZ⟧.⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧",
+    "body4": "## Passaggi",
+    "body6": "1. Leggi i byte intatti della richiesta e l’intestazione ⟦KEEPTOKENI⟧ prima di analizzare il JSON. Separa i valori ⟦KEEPTOKENJ⟧ e calcola HMAC-SHA256 con il segreto di firma dell’endpoint su ⟦KEEPTOKENK⟧.\n2. Interpreta ⟦KEEPTOKENL⟧ come intero sicuro e rifiutalo se differisce di oltre 300 secondi dall’orologio del destinatario. Confronta poi il digest calcolato con ⟦KEEPTOKENM⟧ mediante un’operazione a tempo costante. Una firma scaduta, malformata o non corrispondente non deve mettere il payload in coda.\n3. Registra ⟦KEEPTOKENN⟧, ⟦KEEPTOKENO⟧ e ⟦KEEPTOKENP⟧, poi salva in modo persistente l’evento originale verificato e il record di idempotenza del suo ID evento.\n4. Restituisci una risposta 2xx vuota o priva di dati sensibili appena la transazione è confermata. Completa chiamate API successive, elaborazione multimediale, notifiche e altri effetti lenti in un worker dopo la conferma.\n5. Mantieni l’intera richiesta sotto i dieci secondi. Un timeout, un errore di rete, un 3xx rimasto dopo l’unico reindirizzamento consentito da dosya o qualsiasi stato diverso da 2xx viene registrato come tentativo non riuscito.\n6. In ⟦KEEPTOKENAN⟧, apri ⟦KEEPTOKENAO⟧ e verifica ⟦KEEPTOKENAP⟧, lo stato della risposta e un tentativo. dosya conserva fino a 500 caratteri della risposta: non ripetere mai segreti o payload privati nel corpo di conferma.",
+    "body8": "Dopo un primo tentativo non riuscito, i nuovi tentativi sono previsti dopo 30 secondi, 2 minuti, 10 minuti, 1 ora e 6 ore. La scansione dei tentativi avviene ogni dieci minuti, quindi un tentativo può avvenire dopo il primo momento previsto.",
+    "body10": "⟦KEEPTOKENAC⟧⟦KEEPTOKENAD⟧⟦KEEPTOKENAE⟧⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧Riferimento per la conferma rapida di un webhook: pagina panoramica REST API di dosya con link Get API Key e View SDKs. ⟦KEEPTOKENAH⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAI⟧.⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧",
+    "body12": "## Risultato previsto",
+    "body14": "Un invio valido viene accettato una sola volta in modo persistente e riceve una risposta 2xx entro dieci secondi. ⟦KEEPTOKENAQ⟧ mostra ⟦KEEPTOKENAR⟧, mentre l’elaborazione lenta prosegue indipendentemente senza provocare nuovi tentativi.",
+    "body16": "**Le richieste valide scadono.** Sposta il lavoro dopo la conferma della coda persistente e controlla i timeout del proxy o della piattaforma; aumentare il lavoro del destinatario non cambia il limite di dieci secondi di dosya.",
+    "body18": "**La firma è diversa.** Calcola l’hash sui byte esatti ricevuti, inclusi gli spazi, invece che sul JSON serializzato di nuovo, e verifica con il segreto attuale dell’endpoint.",
+    "body20": "## Guide correlate",
+    "body22": "- [Verificare le firme webhook](⟦KEEPTOKENAL⟧)\n- [Controllare gli invii](⟦KEEPTOKENAM⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "Ricezione di un webhook rende webhook delivery nel contesto della conferma."
+    },
+    "verification": {
+      "term": "Conferma del webhook rende webhook delivery; codice sorgente rende source."
+    },
+    "alt8": {
+      "term": "Conferma di un webhook rende webhook delivery nel contesto."
+    },
+    "body6": {
+      "term": "Salva in modo persistente rende durable storage; endpoint è tecnico, separa è verbo e differisce rende away temporale."
+    },
+    "body10": {
+      "term": "Conferma di un webhook rende webhook delivery nel contesto."
+    },
+    "body18": {
+      "term": "Endpoint è un termine tecnico."
+    }
+  }
+}

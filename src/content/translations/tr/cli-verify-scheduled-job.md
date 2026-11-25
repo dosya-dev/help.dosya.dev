@@ -2,9 +2,9 @@
 {
   "articleId": "hc-cli-verify-scheduled-job",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Zamanlanmış CLI işini doğrulayın",
-  "summary": "dosya.dev CLI işini açık yollar, gizli anahtar ve çalışma alanıyla çalıştırın. JSON ve çıkış kanıtını saklayın. Başarılı saymadan uzak sonucu doğrulayın.",
+  "summary": "Yolları, gizli anahtarı ve çalışma alanını açıkça belirterek dosya.dev CLI işini çalıştırın. JSON çıktısını ve çıkış kodunu saklayın. Başarılı saymadan önce uzak hedefteki sonucu doğrulayın.",
   "category": "developers",
   "articleSlug": "cli-verify-scheduled-job",
   "status": "published",
@@ -37,7 +37,7 @@ Zamanlayıcılar kısıtlı ortam sağlar. Beklenmedik klasörden çalışabilir
 ## Adımlar
 
 1. İş başında UTC zamanı, CLI sürümü, tam dosya yolu, gizli olmayan iş adı ve beklenen alanı kaydedin. Gizli anahtarı veya tüm ortamı günlüğe koymayın.
-2. Zamanlanmış erişim bilgisiyle `whoami --json` çalıştırın. Beklenmedik hesabı reddedin. Hedef alanı açık okumayla doğrulayın.
+2. Zamanlanmış erişim bilgisiyle `whoami --json` çalıştırın. Beklenmedik hesabı reddedin. Hedef alanı doğrudan bir okuma isteğiyle doğrulayın.
 3. İş komutunu tam yollar, `--json` ve onaylı süreyle çağırın. stdout ve stderr ayrı korunan dosyalara yazılsın.
 4. İlk işlem durumunu saklayın. 3 doğrulama, 4 ağ, 5 izin reddi, 75 bakım, 130 veya 143 iptaldir. Yalnız tekrarı güvenli işlemleri deneyin.
 5. Komuta özel yanıtı ayrıştırıp kaynak kimliğini alın. Genel başarı varsaymak yerine kısmi grup hatalarını kontrol edin.
@@ -47,7 +47,7 @@ Zamanlayıcılar kısıtlı ortam sağlar. Beklenmedik klasörden çalışabilir
 
 ## Beklenen sonuç
 
-Zamanlayıcı kimliği, komut yanıtını, çıkış durumunu ve salt okunur uzak son durumu kaydeder. Beklenen uzak durum doğrulanmadan yerelde sıfır çıkış alınması işi başarılı yapmaz.
+Zamanlayıcı kimliği, komut yanıtını, çıkış durumunu ve salt okunur uzak son durumu kaydeder. Beklenen uzak durum doğrulanmadan yerel işlemin sıfır çıkış koduyla sonlanması işi başarılı yapmaz.
 
 ## Sorun giderme
 

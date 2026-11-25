@@ -2,9 +2,9 @@
 {
   "articleId": "hc-mobile-move-file",
   "locale": "de",
-  "revision": 1,
+  "revision": 3,
   "title": "Datei auf dem Mobilgerät verschieben",
-  "summary": "Verschieben Sie eine Cloud-Datei in einen sichtbaren Ordner desselben Workspace. Klären Sie Ordnerbeschränkungen, Sperren und Namenskonflikte und prüfen Sie die reine Metadatenänderung.",
+  "summary": "Verschieben Sie eine Cloud-Datei in einen sichtbaren Ordner desselben Workspaces. Prüfen Sie Ordnerbeschränkungen und Sperren, beheben Sie Namenskonflikte und kontrollieren Sie, dass sich nur die Metadaten geändert haben.",
   "category": "files",
   "articleSlug": "mobile-move-file",
   "status": "published",
@@ -25,9 +25,9 @@
   "sourceHash": "f20737d1b506147608771fee977aec1bd3b829ed443a8eb264d079b0ab65befe"
 }
 ---
-Beim Verschieben wechselt eine gespeicherte Datei den Ordner innerhalb ihres aktuellen Workspace. Dabei ändern sich Cloud-Metadaten. Dateidaten werden weder heruntergeladen noch verdoppelt. Die mobile Auswahl kann kein Objekt in einen anderen Workspace übertragen.
+Beim Verschieben wechselt eine gespeicherte Datei den Ordner innerhalb ihres aktuellen Workspaces. Dabei ändern sich Cloud-Metadaten. Dateidaten werden weder heruntergeladen noch verdoppelt. Die mobile Auswahl kann kein Objekt in einen anderen Workspace übertragen.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" alt="Mobiles Verschieben: vom Aktionsfenster der Quelldatei über reine Ordnernavigation bis zu serverseitigen Zielprüfungen." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Navigieren Sie im Ordnerbaum des aktuellen Workspace, wählen Sie den angezeigten Ordner und lassen Sie Quelle und Ziel von der API prüfen. <a class="workflow-map-full" href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" alt="Mobiles Verschieben: vom Aktionsfenster der Quelldatei über reine Ordnernavigation bis zu serverseitigen Zielprüfungen." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Navigieren Sie im Ordnerbaum des aktuellen Workspaces, wählen Sie den angezeigten Ordner und lassen Sie Quelle und Ziel von der API prüfen. <a class="workflow-map-full" href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-light-href="/screenshots/mobile-move-file-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/mobile-move-file-workflow-map-2026-10-14-dark.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
 ## Schritte
 

@@ -2,9 +2,9 @@
 {
   "articleId": "hc-billing-request-refund",
   "locale": "tr",
-  "revision": 1,
-  "title": "İade isteyin ve değişecekleri öğrenin",
-  "summary": "Uygun dosya.dev iadesini Faturalandırma bölümünden isteyin. Kapsanan tüm tahsilatları inceleyin ve ücretsiz plan depolama kurallarına hemen dönüşe hazırlanın.",
+  "revision": 3,
+  "title": "İade isteyin ve etkilerini öğrenin",
+  "summary": "İade koşullarını karşılıyorsanız dosya.dev iadenizi Faturalandırma bölümünden isteyin. Kapsanan tüm tahsilatları inceleyin ve ücretsiz plan depolama kurallarına hemen dönüşe hazırlanın.",
   "category": "account",
   "articleSlug": "request-refund",
   "status": "published",
@@ -30,7 +30,7 @@
 ---
 dosya.dev ücretli plan veya depolama paketinde, yenileme ödemesi dâhil **ödemeden sonraki 14 gün içinde** tam iade sunar. Uygun hesap destek beklemeden **Faturalandırma** üzerinden isteği tamamlayabilir. İade ücretli planı hemen bitirir. Bu yüzden onaylamadan önce etki özetini okuyun.
 
-İade, onay penceresinde gösterilen yakın tarihli uygun tahsilatları kapsar. Para **5 ile 10 iş günü içinde özgün ödeme yöntemine** döner. Gumroad gibi bir satıcı üzerinden yapılan satın alma, aynı satıcı üzerinden iade edilmelidir.
+İade, onay penceresinde gösterilen yakın tarihli uygun tahsilatları kapsar. Para **5 ila 10 iş günü içinde ödemeyi yaptığınız yönteme** döner. Gumroad gibi bir satıcı üzerinden yapılan satın alma, aynı satıcı üzerinden iade edilmelidir.
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/billing-request-refund-workflow-map-2026-10-15.webp" data-light-href="/screenshots/billing-request-refund-workflow-map-2026-10-15.webp" data-dark-href="/screenshots/billing-request-refund-workflow-map-2026-10-15-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/billing-request-refund-workflow-map-2026-10-15-dark.webp" type="image/webp" /><img src="/screenshots/billing-request-refund-workflow-map-2026-10-15.webp" alt="Faturalandırmada uygunluğu, tahsilat incelemesini, planın hemen bitmesini ve ödeme iade süresini gösteren dört aşamalı iade haritası." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Planı sonlandıran iade düğmesini seçmeden önce listelenen tahsilatları ve ücretsiz plana hemen geçişin sonuçlarını inceleyin. <a class="workflow-map-full" href="/screenshots/billing-request-refund-workflow-map-2026-10-15.webp" data-light-href="/screenshots/billing-request-refund-workflow-map-2026-10-15.webp" data-dark-href="/screenshots/billing-request-refund-workflow-map-2026-10-15-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
@@ -39,13 +39,13 @@ dosya.dev ücretli plan veya depolama paketinde, yenileme ödemesi dâhil **öde
 1. Planın ödemesini yapan hesapta oturum açıp **Faturalandırma** bölümünü açın.
 2. Mevcut abonelik kartında **İade iste** seçin. Sayfa bunun yerine **İade için destek ekibine ulaş** diyorsa bu bağlantıyı kullanın. İadeyi doğrudan tamamlama seçeneği kullanılamaz.
 3. **[total] iade edilip planınız sonlandırılsın mı?** penceresinde her tarihi, açıklamayı ve tutarı geri almak istediğiniz ödemelerle karşılaştırın.
-4. Penceredeki depolama, çöp kutusu, aile ve ödeme zamanı bildirimlerini okuyun. Sonuçlardan birini incelemeniz gerekiyorsa **Planımı koru** seçin.
+4. Penceredeki depolama, çöp kutusu, aile ve ödeme zamanı bildirimlerini okuyun. Sonuçlardan birini incelemeniz gerekiyorsa **Planımı sürdür** seçin.
 5. **İade et: [total]** düğmesini bir kez seçin. İşlenirken pencereyi açık tutun. Kısmi sonuç ikinci tıklamayı devre dışı bırakır.
-6. Tamamlanınca Faturalandırma sayfasını yeniden yükleyip ücretli planın bittiğini doğrulayın. Belirtilen 5 ile 10 iş günlük sürede özgün ödeme yöntemini denetleyin.
+6. Tamamlanınca Faturalandırma sayfasını yeniden yükleyip ücretli planın bittiğini doğrulayın. Belirtilen 5 ile 10 iş günlük sürede başlangıçta kullandığınız ödeme yöntemini denetleyin.
 
 ## Hemen değişenler
 
-Hesabınız **5 GB** depolamalı ücretsiz plana döner. Yalnız plan bitti diye mevcut dosyalar silinmez. Hesapta 5 GB üzeri veri varsa yeterli saklanan veriyi kaldırana veya yeniden kapasite alana kadar yüklemeler durur. Zaten çöp kutusundaki öğelere ücretsiz plan kuralı uygulanır. **7 gün** süresinden eski olanlar kaldırılır.
+Hesabınız **5 GB** depolamalı ücretsiz plana döner. Yalnız plan bitti diye mevcut dosyalar silinmez. Hesapta 5 GB üzeri veri varsa yeterli miktarda saklanan veriyi kaldırana veya yeniden kapasite alana kadar yüklemeler durur. Zaten çöp kutusundaki öğelere ücretsiz plan kuralı uygulanır. **7 gün** süresinden eski olanlar kaldırılır.
 
 Ödeyen kişi ortak aboneliği iade ettiğinde etkin aile üyeleri kendi ücretsiz planlarına döner. Dosyaları hesaplarında kalır. Ancak herkes 5 GB ücretsiz sınırına uymalıdır. Başkaları için ödeme yapan hesapta iade istemeden önce [aile planının işleyişini](/account/family-plan) inceleyin.
 
@@ -69,7 +69,7 @@ Hayır. Zamanlanmış iptalde plan ödenen dönem boyunca etkin kalır. **İade 
 
 ### Destek iadeyi başka karta gönderebilir mi?
 
-Normal iade özgün ödeme yöntemine gider. Belirtilen süre içinde ne zaman görüneceğini bankanın işlem süreci belirler.
+Normal iade, başlangıçta kullanılan ödeme yöntemine yapılır. Belirtilen süre içinde ne zaman görüneceğini bankanın işlem süreci belirler.
 
 ## İlgili kılavuzlar
 

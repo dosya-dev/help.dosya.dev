@@ -1,0 +1,40 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Verificare una chiave di recupero Vault",
+    "summary": "Prova una chiave di recupero Vault con la procedura reale di sblocco su dispositivo mobile, individua il messaggio di errore esatto e conserva l’unica copia offline.",
+    "verification": "Esaminato localmente rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. Il comportamento in produzione non è stato provato durante questo aggiornamento. Controllo circoscritto del codice il 2026-10-23: il riferimento rimosso a RecoveryKeyCard è stato sostituito con l’attuale onboarding/RecoveryKeyStep.tsx. Confermato che UnlockCard.tsx gestisce opzione, campo e invio della chiave di recupero e cancella il valore prima di ogni tentativo asincrono; RecoveryKeyStep.tsx mostra la chiave una sola volta e la cancella a Finish setup. Le istruzioni esistenti restano invariate. Data originale di revisione dell’intero articolo mantenuta; nessuna prova di recupero in produzione.",
+    "keyword0": "verificare chiave di recupero Vault",
+    "keyword1": "recupero e diagnostica Vault",
+    "keyword2": "guida dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Procedura mobile di verifica della chiave di recupero con Use recovery key e Unlock with recovery key.",
+    "alt8": "Schermata di sblocco di dosya Vault con campo Recovery key e azione per inviare la chiave.",
+    "body0": "dosya non dispone di uno strumento separato per verificare la chiave di recupero. La verifica supportata consiste nello sbloccare realmente l’identità Vault esistente con la chiave salvata. La riuscita dimostra che la chiave può sbloccare la stessa identità cifrata usata dai tuoi spazi; non sostituisce la chiave né verifica una copia stampata che non hai inserito.",
+    "body2": "⟦KEEPTOKENG⟧⟦KEEPTOKENH⟧⟦KEEPTOKENI⟧⟦KEEPTOKENJ⟧⟦KEEPTOKENK⟧Verifica la chiave rispetto all’identità dell’account esistente, conservando il supporto originale offline. ⟦KEEPTOKENL⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENM⟧.⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧",
+    "body4": "## Prima di iniziare",
+    "body6": "- Lascia al suo posto la chiave di recupero offline di riferimento. Prepara una copia temporanea da inserire; non spostare né distruggere l’unica copia durante il controllo.\n- Verifica che l’account attivo sia quello che ha creato la chiave. Una chiave corretta di un altro account dosya non supera l’autenticazione.\n- Il segreto di recupero generato è composto da 32 byte casuali mostrati come 64 caratteri esadecimali minuscoli. Il parser mobile accetta spazi, interruzioni di riga e trattini attorno al valore.\n- Collegati alla rete affinché l’app possa recuperare il pacchetto di chiavi cifrate dell’account. Lo sblocco con recupero non invia la chiave a dosya e non chiama l’endpoint OPRF della password del Vault.",
+    "body8": "## Passaggi",
+    "body10": "1. Se Vault è aperto, tocca ⟦KEEPTOKENAA⟧. L’azione cancella la sessione attiva e la cache decifrata del Vault senza modificare i dati nel cloud o l’involucro di recupero salvato.\n2. In ⟦KEEPTOKENAB⟧, tocca ⟦KEEPTOKENAC⟧.\n3. Incolla la copia temporanea in ⟦KEEPTOKENAD⟧. Confronta visivamente il primo e l’ultimo gruppo con l’originale offline.\n4. Tocca ⟦KEEPTOKENAE⟧. Il campo viene cancellato appena invii la chiave, sia in caso di riuscita sia di errore.\n5. Verifica che compaiano le voci previste ⟦KEEPTOKENAF⟧ e ⟦KEEPTOKENAG⟧. Apri uno spazio noto e una cartella per verificare che l’identità recuperata possa usare le autorizzazioni esistenti.\n6. Blocca di nuovo il Vault, rimuovi la copia temporanea dagli appunti o dalle note e conserva l’originale offline protetto.",
+    "body12": "⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧Uno sblocco con recupero riuscito ripristina in memoria la stessa identità per questa sessione. ⟦KEEPTOKENU⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENV⟧.⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧",
+    "body14": "## Risultato previsto",
+    "body16": "Il Vault si sblocca e i contenuti dello spazio noto vengono decifrati con l’identità esistente. La verifica non cambia password del Vault, involucro di recupero, chiavi pubbliche, appartenenze, file o piano. La chiave di recupero resta l’unica alternativa se in seguito perdi la password.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "**Vedi “La chiave di recupero non ha sbloccato Vault.”** Controlla l’account e tutti i 64 caratteri esadecimali. Spazi e trattini vengono rimossi automaticamente, ma un carattere esadecimale mancante o non valido, una chiave di un altro account o un involucro salvato alterato impediscono l’autenticazione.",
+    "body22": "**Vedi “Impossibile verificare lo stato della cifratura.”** Errore nel recupero delle chiavi dell’account prima della verifica. Ripristina la connessione e tocca ⟦KEEPTOKENAH⟧; non scegliere la configurazione finché lo stato dell’identità è sconosciuto.",
+    "body24": "**Lo sblocco riesce ma manca uno spazio.** La chiave di recupero ripristina l’identità dell’account, non un’appartenenza revocata. Aggiorna l’elenco degli spazi e, se era condiviso, chiedi a un membro attuale di controllare l’accesso.",
+    "body26": "**Hai ignorato “Salva la chiave di recupero” durante la configurazione senza conservarla.** La scheda mostra il valore generato una sola volta, poi l’archivio mobile lo dimentica. dosya non può mostrarlo né ricostruirlo dopo. Conserva la password del Vault: se perdi entrambi i segreti, l’identità cifrata e i suoi dati sono irrecuperabili.",
+    "body28": "**Ti aspettavi che il recupero impostasse una nuova password.** La procedura mobile attuale sblocca solo una sessione con la chiave derivata dal recupero. Non ricifra l’identità con un nuovo involucro né sostituisce la vecchia password del Vault.",
+    "body30": "## Guide correlate",
+    "body32": "- [Recuperare il Vault](⟦KEEPTOKENY⟧)\n- [Risolvere i problemi di sblocco del Vault](⟦KEEPTOKENZ⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "alt8": {
+      "term": "Recovery key è il testo inglese dello screenshot."
+    },
+    "body6": {
+      "term": "Endpoint OPRF è un termine tecnico relativo all’API."
+    }
+  }
+}

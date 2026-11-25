@@ -1,0 +1,157 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "アップロードの問題を解決する",
+    "summary": "アップロードできなかった項目のメッセージを読み、元ファイルが利用可能な間に再試行するか、再読み込み後にResumeで再開して完了したコピーを確認します。",
+    "verification": "2026-10-11に独立したAPI/D1/R2環境で現在のChrome Webアプリを検証。実際のアップロードPUTを意図的に中断してNetwork errorを発生させ、接続を復旧して再試行しました。別の保留中のPUTで再読み込みし、一致しないファイルを拒否した後、元ファイルを使ってResumeで再開しました。ダウンロードした49バイトのサンプル2件はいずれも元ファイルと一致しました。実際のローカルスクリーンショットにはキュー、ドックのResume、完了した転送が表示されています。マルチパートの復旧、すべてのブラウザ、ワークスペースによる拒否、本番環境の動作は手動で試さずソースを確認しました。",
+    "keyword0": "アップロードの問題",
+    "keyword1": "アップロードが止まる",
+    "keyword2": "再試行",
+    "keyword3": "再開",
+    "keyword4": "中断",
+    "keyword5": "再読み込み",
+    "keyword6": "元ファイル",
+    "keyword7": "接続",
+    "keyword8": "容量",
+    "keyword9": "権限",
+    "alt13": "実際のUpload filesページ。recovery-example.txtにNetwork errorが表示され、Upload queueにRetry操作とRetry all failedがあります。",
+    "alt14": "再読み込み後のアップロードページ。resume-example.txtがInterruptedと表示され、右下のアップロード一覧にResumeボタンがあります。",
+    "alt15": "実際のUpload queueに完了したサンプルのアップロードが2件表示され、それぞれDoneとView file、Go to locationの操作があります。",
+    "body0": "{keep00050}でアップロードできなかった項目のメッセージを読んでください。示された原因を解決し、現在のタブが元ファイルを保持している間に{keep00051}を選択します。再読み込みによってアップロードが中断された場合は、右下の小さなアップロード一覧で{keep00052}を使い、元ファイルを再選択します。元ファイルを削除する前に、保存先の完了したコピーを確認してください。",
+    "body2": "## 始める前に",
+    "body4": "- 元ファイルをデバイスで使える状態にしておきます。キューの項目や進捗バーだけでは、クラウドへのコピーが完了したとは確認できません。\n- 正確なエラー、おおよその時刻、ファイル名、目的のワークスペースとフォルダーを記録します。必要に応じて省略されたキューのエラーにポインターを重ね、メッセージ全体を読んでください。\n- 選択中のワークスペースと{keep00053}を確認します。既存のキュー項目は元の保存先を保持し、フォルダーの変更は新しいアップロードに適用されます。\n- この手順は通常のサインインした状態でのアップロードを対象とします。匿名の[ファイルリクエスト]({keep00043})には別の有効期限、ファイル形式、サイズ、件数のルールがあります。\n- 再試行のテスト中はタブを開き、コンピューターをスリープさせないでください。止まった進捗表示を更新するためだけにページを閉じると、元ファイルの再選択が必要になる場合があります。",
+    "body6": "## 手順：アップロードの問題や停止を調べる",
+    "body8": "1. **サイドバーでUploadsを開きます。** {keep00054}で該当する行を探します。エラー行には原因と{keep00055}が表示されます。右下の小さなアップロード一覧にも進捗と操作があり、必要に応じて矢印で展開できます。\n2. **Queued、Error、Interruptedを区別します。** Queuedは別のアップロードが使用可能な転送枠を使っていることを示す場合があります。転送中はバイト数または進捗率が表示されます。Errorは示された原因の解決が必要です。右下の一覧のInterruptedは、このタブで元ファイルを再び指定する必要があることを示します。\n3. **接続とアカウントを確認します。** 接続を回復し、アプリに求められた場合はサインインを完了します。小さなテストアップロードがすべてできない場合は[サービスの状態]({keep00044})も確認してください。1件の問題だけではサービス障害とは判断できません。\n4. **再試行前に拒否の理由を確認します。** 権限やフォルダーのエラーがある場合は、ワークスペースのオーナーにアップロード権限と保存先の確認を依頼します。ストレージ、サイズ、ファイル形式の制限は、まず示された上限を解決します。Retryではロールやストレージの利用枠は変更できません。\n5. **重複した試行を避けます。** 保存先と結果が分かるまで元のエラー行を残します。別の試行が転送中の可能性がある間に、同じ大きなファイルを繰り返し追加しないでください。",
+    "body10": "{keep00000}\n  {keep00001}\n    {keep00002}\n  {keep00003}\n  {keep00004}サンプルには{keep00005}Network error{keep00006}が発生しました。{keep00007}Upload queue{keep00008}で理由を読み、接続を回復してから行の{keep00009}Retry{keep00010}を使ってください。{keep00011}スクリーンショットを原寸大で開く{keep00012}。{keep00013}\n{keep00014}",
+    "body12": "## 手順：現在のタブで再試行する",
+    "body14": "1. **原因を解決します。** ネットワークが中断された場合は、まず再接続します。ワークスペースによる拒否の場合は、再試行前に権限やポリシーの問題を解決します。\n2. **行のRetryを選択します。** Upload queueでエラーになったファイル名の横にある{keep00056}、または右下の一覧にある円形矢印のRetry操作を使います。\n3. **Retry all failedは適切な場合にだけ使います。** この操作は、このタブで元ファイルがまだ利用可能なエラー項目を再試行します。再読み込み後に残ったエラー行は一括操作で{keep00057}になり、Resumeで元ファイルを再選択できます。\n4. **Doneになるまで待ちます。** 完了したキューの行から{keep00058}または{keep00059}で目的の保存先を確認します。完了したコピーを開き、目的のバージョンであることを確認してください。",
+    "body16": "個別のRetryボタンが無効な場合、このタブは元ファイルを保持していません。ツールチップにはファイルを再び追加する必要があると表示されます。{keep00060}を使って保持されたエラー行をドックのInterrupted状態にし、下記のResumeの手順に進むこともできます。右クリック時にRetryと表示されるだけでは、元ファイルがまだ利用できる証拠にはなりません。",
+    "body18": "## 手順：再読み込み後に再開する",
+    "body20": "1. **右下のアップロード一覧でInterruptedを探します。** 再読み込み後も最近のキュー項目は残りますが、ブラウザのメモリ内のFileオブジェクトは残りません。Upload queueページでは状態を示さない行が表示される場合があります。右下の一覧には明示的な{keep00061}操作があります。",
+    "body22": "{keep00015}\n  {keep00016}\n    {keep00017}\n  {keep00018}\n  {keep00019}{keep00022}右下のアップロード一覧{keep00023}で{keep00020}Interrupted → Resume{keep00021}を探してください。メインのキューには同じ元ファイルの選択画面はありません。{keep00024}スクリーンショットを原寸大で開く{keep00025}。{keep00026}\n{keep00027}",
+    "body24": "2. **Resumeを選択します。** OSのファイル選択画面で、デバイス上の元ファイルを選びます。\n3. **続行前に不一致を確認します。** 選択したファイルはキュー項目と同じファイル名とサイズである必要があります。異なる場合、アプリに{keep00062}と表示されます。正しい元ファイルを再選択してください。無関係なファイルの名前を変えて通過させないでください。\n4. **アップロードの完了を待ちます。** 小さいファイルの単一リクエストによるアップロードは転送を最初からやり直します。有効な保存済みセッションを持つマルチパートアップロードは、サーバーに記録されたパートを再利用できます。Resumeは中断されたすべてのセッションが有効なままであることを保証しません。\n5. **完了したコピーを確認します。** {keep00063}を探し、View fileまたはGo to locationを使います。重要な作業では、元ファイルを削除する前に保存先のコピーと比較してください。",
+    "body26": "{keep00028}\n  {keep00029}\n    {keep00030}\n  {keep00031}\n  {keep00032}両方のサンプル転送に{keep00033}Done{keep00034}と表示されています。{keep00035}View file{keep00036}と{keep00037}Go to location{keep00038}で目的の保存先の結果を確認できます。{keep00039}スクリーンショットを原寸大で開く{keep00040}。{keep00041}\n{keep00042}",
+    "body28": "## 想定される結果",
+    "body30": "再試行可能なアップロードは原因を解決すると完了するか、調査に役立つより具体的なエラーを表示します。中断されたアップロードは元ファイルを再選択すると続行できます。ただし、セッションと保存先が引き続き有効である必要があります。完了したファイルは正しいワークスペースとフォルダーに表示されます。",
+    "body32": "完了を確かめるには、実際の保存先を確認する必要があります。進捗が100%であること、キュー項目があること、エラーを閉じたことだけでは、正しいファイルとバージョンがそこにあるとは確認できません。",
+    "body34": "## 上限と操作上の注意",
+    "body36": "- **Resumeが確認するのは名前とサイズであり、同一性ではありません。** 名前とサイズが同じ別のファイルでも確認を通過できます。実際の元ファイルを選び、復旧中に編集されたファイルは避けてください。\n- 最近のキュー項目はこのブラウザに保存されます。ブラウザのストレージを利用できない場合や消去される場合があり、最新の項目だけが保持されます。サインアウトするとアップロード状態は消去されます。別のブラウザからこのブラウザの一覧を使って再開することはできません。\n- キューの{keep00064}とドックの{keep00065}（終了・エラーなどのキュー項目を消去する操作）はエラーやキャンセル済みの項目も消去します。原因を解決したり、成功を確認したりする操作ではありません。必要な情報を記録するまでメッセージを残してください。\n- {keep00066}はその転送を終了します。復旧可能なInterruptedの項目とは異なります。意図的にキャンセルした後もファイルが必要な場合は、新しいアップロードを開始してください。\n- 保存されたマルチパートセッションは期限切れになったり、後から拒否されたりする場合があります。元ファイルの変更、権限の削除、保存先の消失後に復旧できるとは限りません。\n- 通常のアップロードはVaultのクライアント側暗号化の処理とは別です。これらのキュー復旧操作でファイルがVaultのコンテンツに変換されることはありません。",
+    "body38": "## トラブルシューティング",
+    "body40": "**Retryで同じエラーが表示されます。** 原因が残っている可能性があります。メッセージ、ワークスペース、フォルダー、ロール、適用されるストレージやファイルのポリシーを再確認してください。繰り返しクリックしても拒否の理由は解消されません。",
+    "body42": "**進捗が止まっているように見えます。** バイト数、接続、使用中の転送枠を確認してください。キューの項目が別のアップロードを待っている場合があります。タブを開いたままにし、制限を解決した後、同じ保存先で小さな、問題のないテストファイルを使ってください。",
+    "body44": "**Resumeが見つかりません。** 右下の一覧を展開してください。再読み込み後に古い行がErrorの場合はRetry all failedを使うと元ファイルを選択できます。項目が消去またはキャンセルされた場合や以前サインインしていたアカウントに属する場合は、保存先に完了したコピーがないか確認してからUploadsで元ファイルを追加してください。",
+    "body46": "**ファイルの名前とサイズは一致しますが内容が変わっています。** 名前とサイズの確認を証拠としないでください。利用できる場合は変更していない元ファイルを使います。特定できない場合は、利用可能なバージョンを残し、部分的な復旧を頼りにする前に非公開でサポートを受けてください。",
+    "body48": "**ファイルリクエストで同じファイルが拒否されます。** リクエストに記載されたルールを確認し、オーナーに連絡してください。サインインしたワークスペースへのアップロードと受信者によるリクエストへのアップロードでは制限が異なります。",
+    "body50": "**小さなサンプルは成功しますが元ファイルはアップロードできません。** その違い、正確なエラー、おおよそのサイズと形式、ブラウザとOSのバージョン、時刻、保存先を報告してください。まず[非公開サポート]({keep00045})を使い、サインインできない場合は[サポートに問い合わせ]({keep00046})してください。公開の質問にパスワード、キー、非公開の共有リンク、元ファイルを含めないでください。",
+    "body52": "## よくある質問",
+    "body54": "### 再読み込みするとアップロードは自動的に続行しますか？",
+    "body56": "いいえ。再読み込みするとブラウザのメモリ内の元ファイルは失われます。転送中の項目はInterruptedになり、元ファイルを使ってResumeする必要があります。",
+    "body58": "### アップロードできなかったファイルはすべて再選択する必要がありますか？",
+    "body60": "いいえ。現在のタブがFileオブジェクトを保持している間はRetryを使えます。再読み込み後にその元ファイルを使って再転送するには、再選択が必要です。",
+    "body62": "### Clear doneで完了したクラウドファイルも削除されますか？",
+    "body64": "いいえ。キュー項目が消去されます。クラウドファイルの削除はFilesで行う別の操作です。",
+    "body66": "### バーが100%になったら元ファイルを削除できますか？",
+    "body68": "キューに完了が表示され、保存先のコピーと目的のバージョンを確認するまで残してください。",
+    "body70": "## 関連ガイド",
+    "body72": "- [ファイルとフォルダーをアップロードする]({keep00047})\n- [ファイルリクエストでクライアントからファイルを受け取る]({keep00048})\n- [大きなアップロードができない理由]({keep00049})\n"
+  },
+  "terms": [],
+  "notes": {
+    "title": {
+      "term": "The title describes resolving the upload problem naturally."
+    },
+    "summary": {
+      "term": "元ファイル refers to the original source file."
+    },
+    "verification": {
+      "term": "保留中 describes the held PUT request, not a UI status. 元ファイル refers to the original source file. キュー refers to an upload queue, not a playback queue."
+    },
+    "keyword6": {
+      "term": "元ファイル refers to the upload source file, not a remote import source."
+    },
+    "alt13": {
+      "term": "Upload queue is preserved as the English screen title."
+    },
+    "alt14": {
+      "term": "Resume is preserved as an English control name."
+    },
+    "alt15": {
+      "term": "Location occurs in the preserved English control name. File occurs in a preserved English control name or technical File object."
+    },
+    "body0": {
+      "term": "元ファイル refers to the original source file. 保存先 refers to an upload location, not remote import."
+    },
+    "body4": {
+      "term": "開く refers to opening a page or file, not opening a message. 元ファイル refers to the upload source file, not a remote import source. 元ファイル refers to the original source file. キュー refers to an upload queue, not a playback queue. キューの項目 describes an upload entry; Queued is preserved where used as a status. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body8": {
+      "term": "開く refers to opening a page or file, not opening a message. 回復 refers to restoring network connectivity, not restoring files. 元ファイル refers to the upload source file, not a remote import source. 元ファイル refers to the original source file. キューの項目 describes an upload entry; Queued is preserved where used as a status. 探す means locate an item, not a search feature. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body10": {
+      "term": "開く refers to opening a page or file, not opening a message. Upload queue is preserved as the English screen title. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body14": {
+      "term": "Resume is preserved as an English control name. 開く refers to opening a page or file, not opening a message. Upload queue is preserved as the English screen title. 元ファイル refers to the upload source file, not a remote import source. 保存先 refers to an upload location, not remote import."
+    },
+    "body16": {
+      "term": "Resume is preserved as an English control name. 元ファイル refers to the upload source file, not a remote import source."
+    },
+    "body20": {
+      "term": "File occurs in a preserved English control name or technical File object. 探す means locate an item, not a search feature."
+    },
+    "body22": {
+      "term": "Resume is preserved as an English control name. 開く refers to opening a page or file, not opening a message. 元ファイル refers to the upload source file, not a remote import source. キュー refers to an upload queue, not a playback queue. 探す means locate an item, not a search feature. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body24": {
+      "term": "Location occurs in the preserved English control name. Resume is preserved as an English control name. 元ファイル refers to the upload source file, not a remote import source. 元ファイル refers to the original source file. キューの項目 describes an upload entry; Queued is preserved where used as a status. 探す means locate an item, not a search feature. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body26": {
+      "term": "Location occurs in the preserved English control name. File occurs in a preserved English control name or technical File object. 開く refers to opening a page or file, not opening a message. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body30": {
+      "term": "元ファイル refers to the original source file. 保存先 refers to an upload location, not remote import."
+    },
+    "body32": {
+      "term": "キューの項目 describes an upload entry; Queued is preserved where used as a status. 保存先 refers to an upload location, not remote import."
+    },
+    "body36": {
+      "term": "処理 describes the encryption workflow naturally. 元ファイル refers to the upload source file, not a remote import source. 元ファイル refers to the original source file. キュー refers to an upload queue, not a playback queue. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body40": {
+      "term": "Remove means delete files or eliminate a refusal, not detach."
+    },
+    "body42": {
+      "term": "開く refers to opening a page or file, not opening a message. 制限 refers to an upload restriction, not restricted processing. キューの項目 describes an upload entry; Queued is preserved where used as a status. 保存先 refers to an upload location, not remote import."
+    },
+    "body44": {
+      "term": "Resume is preserved as an English control name. 元ファイル refers to the upload source file, not a remote import source. 元ファイル refers to the original source file. 保存先 refers to an upload location, not remote import."
+    },
+    "body46": {
+      "term": "元ファイル refers to the original source file. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body48": {
+      "term": "連絡 and 問い合わせ are verbs, not a contact record. 受信者 means the request recipient, not an address field."
+    },
+    "body50": {
+      "term": "連絡 and 問い合わせ are verbs, not a contact record. 非公開の共有リンク means a private link, not the named invite-only sharing option. 元ファイル refers to the original source file. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+    },
+    "body56": {
+      "term": "Resume is preserved as an English control name. 元ファイル refers to the upload source file, not a remote import source. 元ファイル refers to the original source file."
+    },
+    "body60": {
+      "term": "元ファイル refers to the upload source file, not a remote import source."
+    },
+    "body62": {
+      "term": "Remove means delete files or eliminate a refusal, not detach."
+    },
+    "body64": {
+      "term": "キュー refers to an upload queue, not a playback queue."
+    },
+    "body66": {
+      "term": "元ファイル refers to the original source file."
+    },
+    "body68": {
+      "term": "キュー refers to an upload queue, not a playback queue. 保存先 refers to an upload location, not remote import."
+    }
+  }
+}

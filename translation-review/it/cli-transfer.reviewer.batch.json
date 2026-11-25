@@ -1,0 +1,211 @@
+{
+  "target": "it",
+  "mode": "help",
+  "screen": "Complete help article flow: Upload and download files with the Dosya CLI. Transfer a test file with explicit workspace and paths, understand resume, concurrency and overwrite behavior, then verify the downloaded bytes safely.",
+  "strings": [
+    {
+      "key": "title",
+      "source": "Upload and download files with the Dosya CLI",
+      "context": "HELP MODE: Plain-text title metadata of the developers guide; no Markdown formatting. Article flow: Upload and download files with the Dosya CLI. Preserve every limit, condition, permission and consequence.",
+      "max": 80
+    },
+    {
+      "key": "summary",
+      "source": "Transfer a test file with explicit workspace and paths, understand resume, concurrency and overwrite behavior, then verify the downloaded bytes safely.",
+      "context": "HELP MODE: Plain-text summary metadata of the developers guide; no Markdown formatting. Article flow: Upload and download files with the Dosya CLI. Preserve every limit, condition, permission and consequence.",
+      "max": 197
+    },
+    {
+      "key": "verification",
+      "source": "Source-reviewed on 2026-10-14. Verified command flags, path resolution, upload screening, retry and multipart thresholds, sidecar resume, download segmentation, URL refresh, overwrite prompts, ETag verification, JSON output and exit behavior in apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/commands/download.ts; apps/cli/src/resolver.ts; apps/cli/tests/integration/upload.test.ts; apps/cli/tests/integration/download.test.ts; apps/cli/tests/unit/multipart.test.ts; and apps/cli/README.md. Local repository evidence only; no production request was made. Unit correction source-reviewed locally on 2026-10-22 against apps/api/src/pages/api/upload/init.ts and apps/api/src/lib/upload/body-pipeline.ts: multipart threshold is 50 × 1024 × 1024 bytes, so the prose now uses MiB. No production request was made.",
+      "context": "HELP MODE: Plain-text verification metadata of the developers guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
+      "max": 1121
+    },
+    {
+      "key": "keyword0",
+      "source": "Dosya CLI upload",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload and download files with the Dosya CLI.",
+      "max": 80
+    },
+    {
+      "key": "keyword1",
+      "source": "Dosya CLI download",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload and download files with the Dosya CLI.",
+      "max": 80
+    },
+    {
+      "key": "keyword2",
+      "source": "resumable file upload",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload and download files with the Dosya CLI.",
+      "max": 80
+    },
+    {
+      "key": "keyword3",
+      "source": "command line file transfer",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload and download files with the Dosya CLI.",
+      "max": 80
+    },
+    {
+      "key": "keyword4",
+      "source": "file upload",
+      "context": "HELP MODE: Search keyword for this same guide, not a visible application label. Flow: Upload and download files with the Dosya CLI.",
+      "max": 80
+    },
+    {
+      "key": "alt8",
+      "source": "Dosya CLI file round trip with an explicit workspace, upload result, separate download path, and size or integrity comparison.",
+      "context": "HELP MODE: Screenshot alternative text for Upload and download files with the Dosya CLI. Describe the shown English screen in Italian; do not claim its controls are localized.",
+      "max": 164
+    },
+    {
+      "key": "alt9",
+      "source": "Dosya Zapier setup page, separate from the terminal commands and API key used by the Dosya CLI.",
+      "context": "HELP MODE: Screenshot alternative text for Upload and download files with the Dosya CLI. Describe the shown English screen in Italian; do not claim its controls are localized.",
+      "max": 124
+    },
+    {
+      "key": "body0",
+      "source": "Start with one non-confidential file, an explicit workspace, and separate local source and download paths. A successful upload creates stored content in Dosya; a download with `--force` can replace a local file. Verify the round trip before putting either command into automation.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 364
+    },
+    {
+      "key": "body2",
+      "source": "## Steps",
+      "context": "HELP MODE: Section heading in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body4",
+      "source": "Choose a workspace and, optionally, a destination folder ID:",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body8",
+      "source": "Omit `--folder` to upload to the workspace root. If neither `--workspace` nor a saved default is available, the command stops with `Workspace ID required. Use -w <id> or set default: dosya workspace use <id>`. A missing local path produces `File not found: …`; a directory without `--recursive` is refused instead of being flattened unexpectedly.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 450
+    },
+    {
+      "key": "body10",
+      "source": "The CLI reads current workspace upload rules before transferring when that endpoint is available. Blocked extensions and files over the configured maximum are rejected locally with the server's rule. A total larger than remaining storage produces a warning, while the server remains the final quota authority. The role and key must both permit uploads.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 458
+    },
+    {
+      "key": "body12",
+      "source": "Files above **50 MiB** use multipart upload. Individual parts are retried, and a `<filename>.dosya-upload` sidecar records the resumable session. Re-run the same command after interruption; the sidecar is used only when the file size and modification time still match, and it is removed after success. Smaller files use one streamed request with retry delays of 1, 3, and 8 seconds for retryable failures.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 527
+    },
+    {
+      "key": "body14",
+      "source": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" alt=\"Dosya CLI file round trip with an explicit workspace, upload result, separate download path, and size or integrity comparison.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Keep the original file, upload once, download to a new name, and compare the result before scaling the command. <a class=\"workflow-map-full\" href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1471
+    },
+    {
+      "key": "body16",
+      "source": "## Capture the uploaded file ID",
+      "context": "HELP MODE: Section heading in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body18",
+      "source": "For scripts, use JSON rather than parsing progress text:",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body22",
+      "source": "The single-file response contains `file.id` and `file.name`. Preserve `upload-result.json` only if its metadata is needed; it does not contain the API key. To upload a deliberate replacement as a new version, use `--version-of` with an existing file ID or path:",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 340
+    },
+    {
+      "key": "body26",
+      "source": "Version upload changes the stored file's current version; keep the local source until the new version appears in Dosya. Do not use `--version-of` when creating a separate file.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 229
+    },
+    {
+      "key": "body28",
+      "source": "## Download to a new local path",
+      "context": "HELP MODE: Section heading in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body30",
+      "source": "Address the file by returned ID or by a workspace-relative path:",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 84
+    },
+    {
+      "key": "body34",
+      "source": "When `--output` names a directory, the server's filename is used inside it. With no output flag, the current directory is used. An existing destination prompts before overwrite on an interactive terminal; JSON or non-interactive execution stops with `already exists. Use --force to overwrite.` `--force` replaces that local path without another confirmation.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 466
+    },
+    {
+      "key": "body36",
+      "source": "Downloads use one connection for small files and up to **8 parallel connections by default** for larger objects; `--connections` accepts 1–16. Interrupted segmented downloads persist `<output>.dosya-download`; rerun the same command with the same file and path to continue completed ranges. Expired temporary URLs are refreshed up to three times.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 450
+    },
+    {
+      "key": "body38",
+      "source": "After transfer, the CLI checks the saved content against a recognized origin ETag: a normal MD5 or Dosya's multipart composite form. Unknown ETag formats are skipped rather than guessed. `--no-verify` disables this integrity check and should be reserved for a diagnosed compatibility problem. Size alone does not detect every corruption.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 439
+    },
+    {
+      "key": "body40",
+      "source": "<figure class=\"help-screenshot\"><a href=\"/screenshots/zapier-setup-2026-10-10.webp\"><img src=\"/screenshots/zapier-setup-2026-10-10.webp\" alt=\"Dosya Zapier setup page, separate from the terminal commands and API key used by the Dosya CLI.\" width=\"1160\" height=\"800\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>The CLI uses its own REST-enabled API key; the Zapier invitation and setup controls do not configure terminal transfers. <a href=\"/screenshots/zapier-setup-2026-10-10.webp\">Open full-size screenshot</a>.</figcaption></figure>",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 702
+    },
+    {
+      "key": "body42",
+      "source": "## Transfer folders and multiple files",
+      "context": "HELP MODE: Section heading in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body44",
+      "source": "Upload a directory with `--recursive`; by default Dosya creates a top-level folder named after the local directory. Add `--contents` to place only its contents into the selected destination:",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 247
+    },
+    {
+      "key": "body48",
+      "source": "Upload concurrency defaults to 3 and is capped at 16, then reduced further when the workspace has a smaller concurrent-upload limit. For a remote folder download, use the dedicated recursive workflow. For several specific files in one archive, use `dosya download --zip FILE... -o bundle.zip`.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 381
+    },
+    {
+      "key": "body50",
+      "source": "## Expected result",
+      "context": "HELP MODE: Section heading in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body52",
+      "source": "The upload reports a concrete file ID in the intended workspace and folder. Downloading that ID to a new local path completes without overwrite ambiguity, and `cmp` or the CLI integrity check confirms the received bytes match the source.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 309
+    },
+    {
+      "key": "body54",
+      "source": "## Related guides",
+      "context": "HELP MODE: Section heading in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 80
+    },
+    {
+      "key": "body56",
+      "source": "- [Select the correct CLI workspace](/developers/cli-workspace)\n- [Download an entire folder tree](/developers/cli-download-folder)\n- [Upload files in the web app](/uploading/files-and-folders)\n",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in developers. Flow: Upload and download files with the Dosya CLI. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 253
+    }
+  ]
+}

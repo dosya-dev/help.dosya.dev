@@ -2,14 +2,14 @@
 {
   "articleId": "hc-batch-delete-files",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Elimina varios elementos a la vez",
   "summary": "Elimina archivos y carpetas de dosya con seguridad. Conoce los límites de lote, rechazos por bloqueo y resultados parciales y verifica cada elemento eliminado.",
   "category": "files",
   "articleSlug": "batch-delete-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revisado localmente con apps/web/src/pages/files.tsx, apps/web/src/lib/bulk-run.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts y sus pruebas unitarias, y apps/desktop/src/renderer/pages/FileBrowserPage.tsx. La limpieza diaria de la papelera aplica el plan efectivo del propietario del espacio de trabajo para la conservación: 7 días en Free y 30 en los demás. No se probó en producción en esta actualización.",
+  "lastReviewed": "2026-11-10",
+  "verification": "Revisado localmente el 10/11/2026 con apps/web/src/pages/files.tsx (runBulkDelete), apps/web/src/lib/folder-trash.ts, apps/web/src/lib/folder-purge.ts, apps/api/src/pages/api/files/batch-delete.ts, apps/api/src/pages/api/folders/[id].ts, apps/api/src/lib/backup-lock.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts y sus pruebas unitarias, y apps/desktop/src/renderer/pages/FileBrowserPage.tsx. La limpieza diaria de la papelera conserva los elementos según el plan vigente del propietario del espacio de trabajo: 7 días en Free y 30 en los demás. No se probó en producción en esta actualización.",
   "related": [
     "hc-organize-files",
     "hc-move-rename"
@@ -21,8 +21,8 @@
     "almacenamiento en la nube",
     "gestión de archivos"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "a67bef9bf12ae5a6747839871162828a7f4dfce54678f2b713944228d39c1443"
+  "sourceRevision": 8,
+  "sourceHash": "5b9d42d8872502b99579448d7213dc34ae308c1594c2cfbb57554f1cc6707ae3"
 }
 ---
 El borrado normal en lote es recuperable: mueve los archivos y las ramas de carpetas completas seleccionados a **Eliminado**. Sus bytes siguen contando en el almacenamiento del espacio de trabajo hasta la eliminación definitiva.
@@ -32,18 +32,18 @@ El borrado normal en lote es recuperable: mueve los archivos y las ramas de carp
 ## Antes de empezar
 
 - `delete_any_file` permite borrar sin importar el creador. `delete_own_files` solo cubre elementos del usuario conectado y ramas cuyo contenido cumple esa misma regla de propiedad.
-- Un archivo seleccionado bloqueado o un archivo activo bajo un antecesor bloqueado provoca el rechazo de todo el lote de API. Las filas ocultas se omiten.
-- Las copias de seguridad de WordPress activas bloqueadas tienen una comprobación previa aparte. Si alguno de los archivos o carpetas seleccionados afecta al árbol protegido, la API devuelve HTTP 423 con `error: backup_locked` y rechaza toda la solicitud mixta antes de escribir ninguna de las dos partes. Tras esa comprobación, se omiten las carpetas que incumplen la propiedad, sus bloqueos, los de antecesores o la autorización de la rama. Las aptas continúan.
+- Si un archivo seleccionado está bloqueado o un archivo activo está dentro de una carpeta superior bloqueada, se rechaza todo su grupo de hasta 20 archivos, así que los demás archivos de ese grupo también siguen activos. Las filas ocultas se omiten.
+- El bloqueo activo de una copia de seguridad de WordPress es una comprobación previa aparte. Un grupo de archivos o una carpeta que afecte al árbol protegido devuelve HTTP 423 con `error: backup_locked` y se rechaza por completo. La aplicación de escritorio envía los archivos y carpetas seleccionados en una sola solicitud, así que allí un solo elemento protegido provoca el rechazo de toda la solicitud mixta antes de escribir ninguna de las dos partes. Superada esa comprobación, en una solicitud mixta de ese tipo se omite toda carpeta que no pase el control de propiedad, de bloqueo (propio o de una carpeta superior) o de autorización sobre su rama. Las demás carpetas se siguen procesando.
 - Elegir una carpeta incluye todos los archivos y subcarpetas activos de la instantánea autorizada. La confirmación nombra las raíces, no cada descendiente.
-- La API admite hasta 500 ID de archivos por solicitud. La web divide la selección en lotes secuenciales de 20 ID combinados de archivos y carpetas para mostrar el progreso.
+- La API admite hasta 500 ID de archivos por solicitud. La aplicación web envía los archivos seleccionados en grupos secuenciales de 20 ID de archivos y después mueve cada carpeta seleccionada por separado en pasadas limitadas, para que el progreso siga avanzando en selecciones grandes.
 
 ## Pasos
 
 1. En **Archivos**, selecciona las filas. Elegir la imagen de una Foto en directo incluye automáticamente su vídeo en la solicitud. La confirmación indica cuántos vídeos extra incluye.
 2. Elige **Eliminar** en la barra de selección.
 3. Lee **¿Eliminar los elementos seleccionados?** y verifica los recuentos separados de archivos y carpetas. Si hay carpetas, lee el aviso de que también se elimina todo su contenido.
-4. Pulsa **Eliminar**. El borrado recuperable no se puede cancelar una vez iniciado. Espera a que se resuelvan todos los lotes.
-5. Lee **Eliminado** si todo sale bien o **No se pudieron eliminar algunos elementos.** con los recuentos de eliminados y errores por lote.
+4. Pulsa **Eliminar**. El borrado recuperable no se puede cancelar una vez iniciado. Espera a que terminen todos los grupos de archivos y todas las carpetas.
+5. Si todo sale bien, verás **Eliminado**. Si no, verás **No se pudieron eliminar algunos elementos.** con los recuentos de eliminados y errores. Ese mensaje solo da recuentos. No indica por qué falló cada elemento.
 6. Abre **Eliminado** y confirma cada archivo o carpeta raíz previstos. Los descendientes siguen ligados a esa raíz de la papelera y se restauran con ella. No se muestran como raíces independientes.
 
 <figure class="help-screenshot"><a href="/screenshots/organize-files-overview-2026-10-12.webp"><img src="/screenshots/organize-files-overview-2026-10-12.webp" alt="Lista Archivos de dosya con casillas por fila y acciones en lote antes de un borrado recuperable." width="1440" height="1000" loading="lazy" decoding="async" /></a><figcaption>Compara las filas seleccionadas con los eliminados después de la operación, sobre todo si el rol solo puede borrar sus propias subidas. <a href="/screenshots/organize-files-overview-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
@@ -54,11 +54,11 @@ Los elementos borrados correctamente salen de la lista activa y se pueden recupe
 
 ## Solución de problemas
 
-- **«This file is locked and cannot be deleted.»** Un archivo visible del lote tiene `view_only` o `full_lock`. Quítalo de la selección o pide al propietario que cambie el bloqueo.
-- **«This file is inside a locked folder. Unlock the folder to delete it.»** Desbloquea el antecesor y vuelve a seleccionar las filas restantes.
-- **La respuesta es HTTP 423 con `error: backup_locked`.** Algún archivo o carpeta toca una copia de seguridad de WordPress protegida activa. No se ha borrado nada de esa solicitud mixta. Espera hasta la hora `locked_until` devuelta antes de volver a elegir el lote.
-- **Una carpeta sigue activa aunque la solicitud acabó.** El borrado en lote continúa con las carpetas que puede borrar. Omite una raíz si el rol carece de derechos sobre algún descendiente requerido, el árbol está bloqueado o la carpeta está oculta. Elimínala por separado para recibir el rechazo específico.
-- **El recuento de éxito supera los eliminados.** La web cuenta cada solicitud correcta de 20 elementos como el tamaño del lote. El punto de conexión puede omitir filas ocultas, ausentes, ya eliminadas o no autorizadas. Verifica las raíces reales de la papelera y reintenta solo con los elementos visibles que sigan activos.
+- **Algunos archivos siguen activos tras un fallo parcial.** Un archivo visible con `view_only` o `full_lock`, o un archivo dentro de una carpeta bloqueada, provoca el rechazo de todos los archivos de su grupo de hasta 20. Quita el archivo bloqueado de la selección, pide al propietario que cambie el bloqueo o desbloquea la carpeta superior, y vuelve a seleccionar las filas restantes. Los clientes de la API reciben el motivo directamente: «This file is locked and cannot be deleted» o «This file is inside a locked folder. Unlock the folder to delete it.»
+- **La respuesta es HTTP 423 con `error: backup_locked`.** Algún archivo o carpeta afecta a una copia de seguridad protegida activa de WordPress. No se ha borrado nada de ese grupo o solicitud. Espera hasta la hora indicada en `locked_until` antes de volver a seleccionar esos elementos.
+- **Una carpeta sigue activa.** La aplicación web cuenta esa carpeta como fallida si el rol carece de derechos sobre algún elemento interior necesario, el árbol está bloqueado o la carpeta está oculta. Elimínala por separado para ver el motivo concreto del rechazo. Una solicitud que incluye carpetas en `folder_ids`, como hace la aplicación de escritorio, continúa con las que puede borrar: omite esa carpeta raíz sin que fallen las demás.
+- **Parte de una carpeta grande sigue activa.** El mensaje de error indica cuántos archivos se habían quitado ya. Esos archivos están en **Eliminado**. Vuelve a eliminar la carpeta para continuar con el resto.
+- **El recuento de éxito supera los eliminados.** La web cuenta cada solicitud de archivos correcta como el tamaño completo de su grupo. El punto de conexión puede omitir filas ocultas, ausentes, ya eliminadas o no autorizadas. Verifica las raíces reales de la papelera y reintenta solo con los elementos visibles que sigan activos.
 - **Necesitas almacenamiento de inmediato.** Abre **Eliminado**, selecciona los elementos confirmados y elige **Eliminar permanentemente**. Es irreversible. Las carpetas grandes pueden requerir varias pasadas limitadas de eliminación definitiva.
 
 ## Guías relacionadas

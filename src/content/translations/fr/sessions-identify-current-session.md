@@ -2,9 +2,9 @@
 {
   "articleId": "hc-sessions-identify-current-session",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Identifier la session actuelle dans dosya",
-  "summary": "Repérez le badge Current dans dosya, comprenez la correspondance entre les cookies et les jetons mobiles et évitez de révoquer l’identifiant utilisé sur cet appareil.",
+  "summary": "Repérez le badge Actuelle dans dosya, découvrez comment le serveur identifie la session actuelle à partir du cookie du navigateur ou du jeton mobile et évitez de révoquer l’identifiant utilisé sur cet appareil.",
   "category": "account",
   "articleSlug": "sessions-identify-current-session",
   "status": "published",

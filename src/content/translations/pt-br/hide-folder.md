@@ -2,8 +2,8 @@
 {
   "articleId": "hc-hide-folder",
   "locale": "pt-br",
-  "revision": 1,
-  "title": "Ocultar uma pasta de funções selecionadas",
+  "revision": 3,
+  "title": "Ocultar uma pasta para funções selecionadas",
   "summary": "Oculte uma pasta de todos, usuários ou funções selecionados. Entenda a visibilidade herdada, verificações de permissão, limites de alvos e recuperação.",
   "category": "files",
   "articleSlug": "hide-folder",
@@ -30,7 +30,7 @@ Ocultar muda quem pode encontrar uma pasta e seus descendentes. É uma ação se
 
 **Modos disponíveis**
 
-O diálogo **Ocultar pasta** oferece **Visível**, **Oculto para todos**, **Oculto para pessoas específicas** e **Oculto para funções específicas**. Modos direcionados aceitam até 200 usuários ou funções. Seu próprio usuário ou função fica desativado para impedir que você oculte a pasta da sua identidade atual. É necessária a capacidade **Hide files**. Caso contrário, a API retorna **You don't have permission to hide folders**.
+O diálogo **Ocultar pasta** oferece **Visível**, **Oculto para todos**, **Oculto para pessoas específicas** e **Oculto para funções específicas**. Modos direcionados aceitam até 200 usuários ou funções. A opção correspondente ao seu próprio usuário ou à sua função fica desativada para impedir que você oculte a pasta da sua identidade atual. É necessária a permissão **Ocultar arquivos e pastas**. Caso contrário, a API retorna **You don't have permission to hide folders**.
 
 ## Passos
 

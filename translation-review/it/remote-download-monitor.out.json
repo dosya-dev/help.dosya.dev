@@ -1,0 +1,78 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Monitorare l’avanzamento di un download remoto",
+    "summary": "Leggi stati, byte trasferiti, errori e aggiornamenti del download remoto; annulla un’attività o rimuovi una riga conclusa senza eliminarne il file.",
+    "verification": "Fonti verificate localmente il 2026-10-14 rispetto a {keep00000}, {keep00001}, {keep00002}, {keep00003} e {keep00004}. Nessuna attività di produzione è stata avviata o annullata.",
+    "keyword0": "avanzamento download remoto",
+    "keyword1": "stato download sul server",
+    "keyword2": "annullare trasferimento file remoto",
+    "keyword3": "errori trasferimento cloud",
+    "alt7": "Sequenza di monitoraggio di un file remoto dalla coda al download e alla finalizzazione, fino a Done, Failed o Cancelled.",
+    "alt8": "Tabella Remote Downloads con colonne File, Status, Progress, Started e controlli per annullare o rimuovere ogni attività sul server.",
+    "body0": "La tabella Download remoti mostra le attività sul server per lo spazio di lavoro attivo. Le righe attive passano da {keep00005}, {keep00006} e {keep00007}; quelle finali mostrano {keep00034}, {keep00035} o {keep00036}. Un file riuscito viene creato solo dopo la finalizzazione.",
+    "body2": "{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}Usa insieme stato e byte trasferiti: anche al cento per cento la finalizzazione può essere ancora in corso prima della registrazione del file. {keep00019}Apri lo screenshot a dimensione intera{keep00020}.{keep00021}{keep00022}",
+    "body4": "## Leggi ogni stato",
+    "body6": "- {keep00008} indica che la riga esiste ed è in attesa di esecuzione sul server.\n- {keep00009} mostra {keep00010} e una percentuale arrotondata per difetto. L’avanzamento può fermarsi mentre dosya riprova dopo un errore temporaneo di rete o origine.\n- {keep00011} indica che tutti i byte di origine possono essere già presenti mentre si completano quota, blocchi della destinazione, registrazione e riga finale del file. Non considerare il 100% come {keep00037}.\n- {keep00038} mostra la dimensione finale e salva un ID file. Solo questo stato dimostra che il file è stato registrato in File di dosya.\n- {keep00039} conserva un messaggio di errore e non registra un oggetto incompleto come file.\n- {keep00040} indica che il trasferimento restante si è fermato e nessun file incompleto è stato registrato o mostrato in File di dosya. La rimozione degli oggetti temporanei è tentata senza garanzia: la riga non dimostra che tutte le chiamate di pulizia siano riuscite.",
+    "body8": "La pagina Download remoti aperta aggiorna i dati ogni **3 secondi** finché una riga è attiva. L’indicatore della barra laterale si aggiorna separatamente ogni **5 secondi**, aggrega le attività con dimensione nota, elenca fino a quattro nomi e aggiunge {keep00012} per gli altri trasferimenti attivi. Nessun intervallo stima velocità dell’origine o tempo di completamento.",
+    "body10": "## Passaggi",
+    "body12": "1. Apri **Integrazioni → Download remoto** nello spazio di lavoro in cui è stata inviata l’attività.\n2. Confronta la colonna {keep00041} con il nome ripulito del file di origine. Passando sul nome abbreviato appare l’URL inviato.\n3. Segui {keep00042}, {keep00043} e {keep00044}. Confronta i byte trasferiti con il totale invece di basarti solo sull’indicatore circolare.\n4. Quando lo stato diventa {keep00045}, apri la cartella scelta in File e verifica nome finale e dimensione in byte. Un conflitto può aver aggiunto un suffisso come {keep00013} prima dell’estensione.\n5. Se la riga diventa {keep00046}, annota il motivo mostrato prima di riprovare con origine o destinazione corrette.",
+    "body14": "{keep00023}{keep00024}{keep00025}{keep00026}{keep00027}La tabella aggiorna i trasferimenti attivi e, allo stato finale, cambia la X da annullamento a rimozione dall’elenco. {keep00028}Apri lo screenshot a dimensione intera{keep00029}.{keep00030}{keep00031}",
+    "body16": "## Annulla o rimuovi una riga",
+    "body18": "Per un’attività attiva la X è etichettata {keep00047}. Può usarla solo chi ha avviato l’attività; un altro membro riceve **Only the person who started this download can remove it**. L’annullamento può coincidere con il completamento. Se prevale la registrazione finale, la risposta lascia l’attività completata e il file rimane.",
+    "body20": "Per {keep00048}, {keep00049} o {keep00050}, la stessa X è etichettata {keep00051}. Nasconde solo la riga. Non elimina un file completato, non cancella il registro conservato e non restituisce uno dei 20 avvii giornalieri su finestra mobile dello spazio di lavoro. Elimina separatamente un file completato indesiderato in File con i normali controlli.",
+    "body22": "L’elenco restituisce le **50** attività più recenti non nascoste dello spazio di lavoro. Rimuovere una riga dalla vista è irreversibile nell’interfaccia attuale perché non esiste un controllo per ripristinarla.",
+    "body24": "## Messaggi di errore e recupero",
+    "body26": "- {keep00052} o {keep00053} richiede un’altra origine HTTPS pubblica.\n- {keep00054} indica che l’origine non ha fornito una lunghezza positiva utilizzabile.\n- {keep00055} riflette il limite della strategia di trasferimento scelta.\n- {keep00056} può verificarsi all’avvio o di nuovo durante la finalizzazione, perché la capacità viene ricontrollata.\n- {keep00057} indica che il validatore o la dimensione verificati non corrispondono più; ottieni un URL stabile e crea una nuova attività.\n- {keep00058} segue l’esaurimento dei tentativi di rete. **Source returned HTTP N** conserva il codice HTTP finale dell’origine.\n- {keep00059} richiede un’altra destinazione attiva; riprovare non aggira il blocco.",
+    "body28": "Una riga non riuscita o annullata non ha un file parziale registrato o visibile da riprendere. dosya tenta di interrompere le operazioni multipart e rimuovere un oggetto completato senza riferimenti, ma queste chiamate di pulizia ignorano intenzionalmente eventuali errori. Dopo aver risolto la causa indicata, avvia una nuova attività. Una riga completata è poi indipendente dall’origine e rimuoverla dall’elenco non influisce sullo spazio nel cloud.",
+    "body30": "## Risultato previsto",
+    "body32": "L’attività raggiunge {keep00060} e produce un file completo nella cartella registrata, oppure termina con un errore o annullamento specifico senza un file incompleto. Rimuovere una riga influisce solo sulla visualizzazione della cronologia; eliminare il file è un’azione separata.",
+    "body34": "## Guide correlate",
+    "body36": "- [Scaricare un URL remoto]({keep00032})\n- [Capire i limiti di spazio]({keep00033})\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "verification": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "keyword1": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "keyword2": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "keyword3": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "alt7": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "alt8": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body0": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body6": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body8": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body12": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body18": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body22": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    },
+    "body36": {
+      "term": "Download remoto è il nome della funzione; download è sostantivo. Gli altri avvisi riguardano etichette originali o parole con significato diverso in questo contesto."
+    }
+  }
+}

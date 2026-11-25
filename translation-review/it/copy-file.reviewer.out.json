@@ -1,0 +1,46 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Copiare un file in un’altra cartella",
+    "summary": "Copia un file dosya in un’altra cartella, considera l’intero spazio richiesto dalla copia e risolvi errori di nome, permesso, blocco, quota o Live Photo.",
+    "verification": "Esaminati localmente apps/web/src/pages/files.tsx, apps/mobile/app/pick-destination.tsx, apps/mobile/src/files/mutations.ts, apps/desktop/src/renderer/pages/FileBrowserPage.tsx, apps/api/src/pages/api/files/[id]/copy.ts e i relativi test su conflitti, quota, destinazione e metadati. Il comportamento in produzione non è stato provato durante questo aggiornamento della documentazione.",
+    "keyword0": "copiare file",
+    "keyword1": "dettagli e copia file",
+    "keyword2": "assistenza dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "keyword4": "gestione file",
+    "alt8": "Flusso di copia dosya: file di origine, scelta della destinazione, spazio riservato e due righe di file indipendenti.",
+    "alt9": "Anteprima file dosya per confrontare i dettagli dell’origine con il nuovo elemento copiato nella destinazione.",
+    "body0": "La copia crea un nuovo ID file e un secondo oggetto archiviato nello stesso spazio di lavoro. L’origine rimane invariata e lo spazio occupato aumenta della dimensione completa in byte del file originale.",
+    "body2": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/copy-file-workflow-map-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/copy-file-workflow-map-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" alt=\"Flusso di copia dosya: file di origine, scelta della destinazione, spazio riservato e due righe di file indipendenti.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Una copia riuscita riserva altro spazio pari alla dimensione del file prima di aggiungere la riga indipendente nella destinazione. <a class=\"workflow-map-full\" href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-light-href=\"/screenshots/copy-file-workflow-map-2026-10-14.webp\" data-dark-href=\"/screenshots/copy-file-workflow-map-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body4": "## Prima di iniziare",
+    "body6": "- La copia richiede `upload_files`, l’appartenenza allo spazio di lavoro di origine e l’accesso a origine e destinazione entro eventuali limitazioni alle cartelle.\n- Un file con un proprio blocco non può essere copiato e un blocco completo su una cartella superiore può impedire l’accesso all’origine. È consentito copiare da una copia di sicurezza WordPress bloccata, ma non copiare in una copia di sicurezza protetta.\n- Controlla la quota e la dimensione massima per file della credenziale. La copia equivale alla creazione di un file e può essere rifiutata prima del trasferimento dei byte.\n- Scegli una destinazione senza il nome previsto per la copia. dosya non sovrascrive mai un file esistente.",
+    "body8": "## Procedura",
+    "body10": "1. Scegli il percorso per la piattaforma:\n   - Su mobile, apri le azioni del file, scegli **Crea una copia**, esplora **Copia in…** e tocca **Copia qui**.\n   - Su desktop, scegli **Copia in…**, seleziona una cartella in **Copy “filename”**, poi premi **Copia qui**.\n   - Sul web, **Copia** aggiunge subito una copia alla cartella aperta. Per collocarla altrove, copia prima e usa **Sposta in…** sulla nuova riga.\n2. Per una destinazione diversa, verifica che la cartella scelta sia attiva e appartenga allo stesso spazio di lavoro.\n3. Invia la copia una volta e attendi **Copiato**, **Copiato** o **A copy has been added to this folder**.\n4. Apri la destinazione e confronta nome, dimensione e contenuto con l’origine.\n5. Verifica che l’origine esista ancora. Ora puoi rinominare, spostare, condividere, gestire le versioni o eliminare le due righe in modo indipendente.",
+    "body12": "<figure class=\"help-screenshot\"><a href=\"/screenshots/preview-supported-image-2026-10-12.webp\"><img src=\"/screenshots/preview-supported-image-2026-10-12.webp\" alt=\"Anteprima file dosya per confrontare i dettagli dell’origine con il nuovo elemento copiato nella destinazione.\" width=\"1440\" height=\"1000\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Confronta contenuto e dimensione in byte, poi usa ID e posizioni distinte per distinguere origine e copia. <a href=\"/screenshots/preview-supported-image-2026-10-12.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "body14": "## Risultato previsto",
+    "body16": "Nella destinazione esistono un’altra riga di file e un altro oggetto. La copia in un’altra cartella mantiene il nome originale; una copia nella stessa posizione senza nome esplicito diventa **Copy of filename**. Hash del contenuto e date dell’origine sono conservati, ma condivisioni e modifiche successive non collegano i due file.",
+    "body18": "## Risoluzione dei problemi",
+    "body20": "- **“You don’t have permission to copy files.”** Il ruolo non ha `upload_files`.\n- **“A file with this name already exists in the target folder.”** Rinomina o sposta l’elemento esistente oppure scegli un’altra destinazione. Ripetere una copia nella stessa posizione può entrare in conflitto con la riga **Copy of …** esistente.\n- **“Target folder not found.”** Aggiorna il selettore: la cartella può essere nel cestino, nascosta, non più aggiornata o fuori dallo spazio di lavoro.\n- **Rifiuto per spazio o dimensione massima.** Libera spazio, aumenta l’allocazione dello spazio di lavoro se consentito o usa una credenziale con un limite per file sufficiente.\n- **Un avviso Live Photo indica che è stata copiata solo la foto.** Web e desktop inviano una seconda richiesta per il video associato. Se fallisce, la foto è già copiata; elimina la copia incompleta o copia il video separatamente prima di riprovare.\n- **“Source file not found in storage.”** I metadati esistono ma l’oggetto archiviato non è leggibile. Riprovare non ripara i byte mancanti: ripristina una versione integra o contatta l’assistenza.",
+    "body22": "## Guide correlate",
+    "body24": "- [Visualizzare l’anteprima dei file](/files/preview-files)\n- [Organizzare i file](/files/organize-files)\n"
+  },
+  "terms": [],
+  "notes": {
+    "body10": {
+      "term": "Le diciture inglesi non sono presenti nel catalogo e restano invariate."
+    },
+    "body16": {
+      "term": "Copy of filename è un esempio letterale del nome generato."
+    },
+    "body20": {
+      "term": "I messaggi inglesi e Copy of sono riportati come valori letterali non presenti nel catalogo."
+    },
+    "body6": {
+      "term": "Move indica il trasferimento dei byte; nuovo è riferito alla creazione di un file."
+    },
+    "body12": {
+      "term": "Match significa confrontare, non un risultato di ricerca."
+    }
+  }
+}

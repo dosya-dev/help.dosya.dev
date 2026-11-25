@@ -2,7 +2,7 @@
 {
   "articleId": "hc-api-key-protocols",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "API anahtarını seçilen protokollerle sınırlayın",
   "summary": "API anahtarını seçilen REST, WebDAV, SFTP veya S3 protokolleriyle sınırlayın. İzinli ve reddedilen erişimi sınayın. Sunucunun uygulayamadığı birleşimlerden kaçının.",
   "category": "developers",
@@ -64,6 +64,6 @@ Kaydedilen erişim bilgileri değiştirilemez. Protokol erişimini değiştirmek
 
 ## İlgili rehberler
 
-- [API anahtarı oluşturma ve yönetme](/developers/api-key)
+- [API anahtarı oluşturun ve yönetin](/developers/api-key)
 - [WebDAV ile bağlanma](/integrations/webdav)
 - [rclone kullanma](/integrations/rclone)

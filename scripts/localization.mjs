@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 
-export const locales=['en','tr','de','fr','es','pt-br'];
+export const locales=['en','tr','de','fr','es','pt-br','ja','it'];
 export const contentHash=body=>createHash('sha256').update(body).digest('hex');
 export function localePath(path,locale='en'){
   if(!locales.includes(locale))throw Error(`Unsupported help locale: ${locale}`);

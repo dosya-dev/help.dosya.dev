@@ -1,13 +1,13 @@
-export const locales=['en','tr','de','fr','es','pt-br'] as const;
+export const locales=['en','tr','de','fr','es','pt-br','ja','it'] as const;
 export type Locale=typeof locales[number];
-export const languageNames:Record<Locale,string>={en:'English',tr:'Türkçe',de:'Deutsch',fr:'Français',es:'Español','pt-br':'Português (Brasil)'};
-export const languageTags:Record<Locale,string>={en:'en',tr:'tr',de:'de',fr:'fr',es:'es','pt-br':'pt-BR'};
-export const openGraphLocales:Record<Locale,string>={en:'en_US',tr:'tr_TR',de:'de_DE',fr:'fr_FR',es:'es_ES','pt-br':'pt_BR'};
+export const languageNames:Record<Locale,string>={en:'English',tr:'Türkçe',de:'Deutsch',fr:'Français',es:'Español','pt-br':'Português (Brasil)',ja:'日本語',it:'Italiano'};
+export const languageTags:Record<Locale,string>={en:'en',tr:'tr',de:'de',fr:'fr',es:'es','pt-br':'pt-BR',ja:'ja',it:'it'};
+export const openGraphLocales:Record<Locale,string>={en:'en_US',tr:'tr_TR',de:'de_DE',fr:'fr_FR',es:'es_ES','pt-br':'pt_BR',ja:'ja_JP',it:'it_IT'};
 export const localeFromPath=(path:string):Locale=>locales.find(locale=>locale!=='en'&&new RegExp(`^/${locale}(?:/|$|[?#])`).test(path))??'en';
 export function localePath(path:string,locale:Locale='en'):string {
   if(path==='/favicon.svg')return path;
   if(!path.startsWith('/')||path.startsWith('//')||/^\/(?:screenshots|fonts|integrations|og)\/.*\.[a-z0-9]+(?:[?#]|$)/i.test(path))return path;
-  const base=path.replace(/^\/(?:tr|de|fr|es|pt-br)(?=\/|$|\?|#)/,'')||'/';
+  const base=path.replace(/^\/(?:tr|de|fr|es|pt-br|ja|it)(?=\/|$|\?|#)/,'')||'/';
   return locale==='en'?base:`/${locale}${base==='/'?'':base}`;
 }
 export function translationLinks(path:string,publishedRoutes:Set<string>) {

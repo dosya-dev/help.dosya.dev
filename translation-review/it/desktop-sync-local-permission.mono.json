@@ -1,0 +1,86 @@
+{
+  "title": {
+    "text": "Correggere un errore di permesso locale nella sincronizzazione desktop",
+    "changed": false
+  },
+  "summary": {
+    "text": "Distingui un’autorizzazione macOS alla cartella non più valida da un file illeggibile, ripristina l’accesso e verifica che il percorso desktop possa sincronizzarsi di nuovo.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Esaminato localmente nel codice il 2026-10-15 rispetto a apps/desktop/src/main/sync/bookmarks.ts, apps/desktop/src/main/sync/index.ts e apps/desktop/src/renderer/pages/SyncPage.tsx; il recupero dei permessi macOS non è stato riprovato in produzione.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "permesso locale sincronizzazione desktop",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "dettagli errori sincronizzazione desktop",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "aiuto dosya",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "spazio di archiviazione cloud desktop",
+    "changed": false
+  },
+  "alt7": {
+    "text": "Schema in quattro passaggi: distinguere il permesso della coppia dai file non riusciti, riselezionare un’autorizzazione persa, usare Retry per la coppia dopo la correzione e verificare.",
+    "changed": false
+  },
+  "body0": {
+    "text": "Un problema di autorizzazione macOS alla cartella si risolve in modo diverso rispetto a un file bloccato o illeggibile. Leggi lo stato della coppia e il messaggio dell’elemento non riuscito prima di cambiare i permessi del sistema operativo.",
+    "changed": false
+  },
+  "body2": {
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14.webp\" alt=\"Schema in quattro passaggi: distinguere il permesso della coppia dai file non riusciti, riselezionare un’autorizzazione persa, usare Retry per la coppia dopo la correzione e verificare.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Segui lo stato esatto, correggi ogni causa elencata, poi usa Riprova per la coppia e verifica il file di destinazione. <a class=\"workflow-map-full\" href=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/desktop-sync-local-permission-help-workflow-2026-10-14-dark.webp\">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>",
+    "changed": false
+  },
+  "body4": {
+    "text": "## Prima di iniziare",
+    "changed": false
+  },
+  "body6": {
+    "text": "Un’installazione macOS in sandbox può mostrare **Permesso richiesto** con **macOS richiede di nuovo il permesso per questa cartella.** L’azione è **Riseleziona cartella**. Gli errori di accesso ordinari appaiono in **N file non sincronizzati**, dove la riga include percorso locale, errore e stato dei tentativi.",
+    "changed": false
+  },
+  "body8": {
+    "text": "Chiudi editor, applicazioni multimediali, strumenti di backup o scanner di sicurezza che potrebbero tenere occupato l’elemento. Non concedere un accesso esteso al disco prima di aver identificato il percorso specifico e il rifiuto del sistema operativo.",
+    "changed": false
+  },
+  "body10": {
+    "text": "## Procedura",
+    "changed": false
+  },
+  "body12": {
+    "text": "1. Apri **Sincronizzazione** e verifica se la coppia indica **Permesso richiesto** o se un singolo file appare nell’elenco dei file non riusciti.\n2. Per **Permesso richiesto**, scegli **Riseleziona cartella** e autorizza la cartella originale o la sua nuova posizione se è stata spostata o rinominata.\n3. Per un elemento di sincronizzazione illeggibile, chiudi il processo che lo occupa e ripristina l’accesso desktop in lettura o scrittura per l’utente del sistema operativo che ha effettuato l’accesso.\n4. Riapri la coppia e verifica che la radice locale mostrata sia il percorso desiderato prima di consentire la ripresa dei trasferimenti.\n5. Leggi lo stato **si riprova** o **non si riprova** di ogni riga, correggi ogni causa elencata e scegli l’unico controllo **Riprova** della coppia per azzerare e riprovare tutti gli errori elencati.\n6. Controlla che la coppia esca dallo stato **Permesso richiesto** o che la riga non riuscita scompaia, poi verifica il file sul lato di destinazione.",
+    "changed": false
+  },
+  "body14": {
+    "text": "Fuori dalla procedura dei segnalibri macOS, una radice non accessibile può apparire come **Cartella di sincronizzazione non trovata: <path>**. Verifica che l’unità sia montata e che la cartella esista prima di ricreare una coppia.",
+    "changed": false
+  },
+  "body16": {
+    "text": "## Risultato previsto",
+    "changed": false
+  },
+  "body18": {
+    "text": "Il processo desktop può di nuovo leggere o scrivere nel percorso scelto. La coppia riprende con l’associazione originale e l’elemento precedentemente bloccato raggiunge la destinazione prevista.",
+    "changed": false
+  },
+  "body20": {
+    "text": "I percorsi di trasferimento non classificano tutti gli errori di accesso allo stesso modo: i rami per file grandi e monitoraggio in tempo reale possono segnare come permanenti i messaggi contenenti `permission` o `EPERM`, mentre altri usano un classificatore più ristretto degli errori di caricamento. Fa fede l’etichetta **si riprova** o **non si riprova** della riga; dopo la correzione, **Riprova** della coppia azzera anche le righe permanenti elencate.",
+    "changed": false
+  },
+  "body22": {
+    "text": "## Guide correlate",
+    "changed": false
+  },
+  "body24": {
+    "text": "- [Diagnosticare problemi di sincronizzazione](/desktop/sync-issues)\n- [Risolvere i conflitti](/desktop/sync-conflicts)\n",
+    "changed": false
+  }
+}

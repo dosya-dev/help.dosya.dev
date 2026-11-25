@@ -2,9 +2,9 @@
 {
   "articleId": "hc-cloud-import-compare-counts",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Buluttan içe aktarmada öğe sayılarını karşılaştırın",
-  "summary": "Keşfedilen toplamı, tamamlanan, tamamlanamayan ve atlanan sayıları uzlaştırın; çalışma alanı köküne ulaşan dosyaları doğrulayın.",
+  "summary": "Buluttan içe aktarmada bulunan toplam öğe sayısını tamamlanan, tamamlanamayan ve atlanan öğe sayılarıyla karşılaştırın. Çalışma alanının köküne aktarılan dosyaları doğrulayın.",
   "category": "integrations",
   "articleSlug": "cloud-import-compare-counts",
   "status": "published",
@@ -26,7 +26,7 @@
 ---
 **seçildi** yanındaki sayı, sağlayıcı seçicisindeki işaretli kök sayısıdır; gelecek dosya sayısı değildir. İşaretli klasörde çok sayıda alt öğe bulunabilir. dosya.dev önce alt ağacı keşfeder, sonra aktarımda kullanılan dosya toplamını belirler.
 
-<figure class="help-screenshot"><a href="/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp"><img src="/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp" alt="Seçili kökleri, keşfedilen, tamamlanan, tamamlanamayan dosyaları ve desteklenmediği için atlanan öğeleri ayıran içe aktarma uzlaştırma akışı." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Keşiften sonra aktarım toplamlarını uzlaştırın; desteklenmeyen atlananları desteklenen dosya toplamından ayrı tutun. <a href="/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp"><img src="/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp" alt="Seçili kökleri, keşfedilen, tamamlanan, tamamlanamayan dosyaları ve desteklenmediği için atlanan öğeleri ayıran içe aktarma sayılarını karşılaştırma akışı." width="1200" height="675" loading="lazy" decoding="async" /></a><figcaption>Keşiften sonra aktarım toplamlarının tutarlılığını kontrol edin; desteklenmediği için atlanan öğeleri desteklenen dosya toplamından ayrı tutun. <a href="/screenshots/cloud-import-compare-counts-help-workflow-2026-10-14.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
 ## Her sayının anlamını öğrenin
 
@@ -59,7 +59,7 @@ Sağlayıcıya özgü belgelerde **.pdf olarak içe aktarılacak**, `.xlsx`, `.d
 
 ## Beklenen sonuç
 
-Kaydedilen desteklenen toplam, tamamlanan ve tamamlanamayanların toplamına eşittir. Atlananlar ayrı belgelenir; hedef ağacı tamamlandı sayılan dosyaları içerir. Her fark, ilk kök sayısıyla değil, adı belirli hata, atlama, dışa aktarma veya önce ulaşan öğeyle açıklanır.
+Kaydedilen desteklenen toplam, tamamlanan ve tamamlanamayanların toplamına eşittir. Atlananlar ayrı belgelenir; hedef ağacı tamamlandı sayılan dosyaları içerir. Her fark, ilk kök sayısıyla değil, belirli bir dosyaya ait hata, atlama, dışa aktarma veya daha önce ulaşan bir öğeyle açıklanır.
 
 ## İlgili kılavuzlar
 

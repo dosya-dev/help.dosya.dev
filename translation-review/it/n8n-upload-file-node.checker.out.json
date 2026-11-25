@@ -1,0 +1,71 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Caricare un file da un flusso n8n",
+    "summary": "Configura File → Upload con dati binari, una chiave con accesso completo e il tuo spazio di lavoro. Verifica metadati, trasferimenti multipart, tentativi e versioni.",
+    "verification": "Fonti verificate il 2026-10-14; non sono stati usati account di produzione né installati client nativi. Affermazioni sul prodotto confrontate con ⟦KEEPTOKENA⟧; ⟦KEEPTOKENB⟧; ⟦KEEPTOKENC⟧; ⟦KEEPTOKEND⟧; ⟦KEEPTOKENE⟧; ⟦KEEPTOKENF⟧; ⟦KEEPTOKENG⟧; ⟦KEEPTOKENH⟧; ⟦KEEPTOKENI⟧; ⟦KEEPTOKENJ⟧; ⟦KEEPTOKENK⟧; ⟦KEEPTOKENL⟧. Procedura del client esterno verificata rispetto a https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httpRequest/; https://docs.n8n.io/integrations/community-nodes/installation/gui-install/; https://docs.n8n.io/code/expressions/. I diagrammi chiaro/scuro rappresentano controlli e risultati documentati, non schermate acquisite.",
+    "keyword0": "caricare file nel cloud con n8n",
+    "keyword1": "nome del campo dei dati in ingresso",
+    "keyword2": "dati binari n8n",
+    "keyword3": "caricamento multipart n8n",
+    "keyword4": "nessuno spazio di lavoro selezionato",
+    "alt8": "Caricamento binario n8n: HTTP Request restituisce dati, File Upload di dosya punta a una cartella e l’output include ID, dimensione e versione.",
+    "body0": "Il nodo n8n **dosya.dev** carica un file binario da una fase precedente del flusso in uno spazio di lavoro dosya scelto. Scegli ⟦KEEPTOKENBD⟧ e **Operation → Upload**. Un URL in un campo JSON non è l’input binario richiesto da questa operazione.",
+    "body2": "## Configura il nodo e la credenziale",
+    "body4": "In un’istanza n8n ospitata da te, un proprietario o amministratore può aprire **Settings → Community Nodes → Install**, inserire **n8n-nodes-dosya**, leggere l’avviso sul codice della community e scegliere ⟦KEEPTOKENBE⟧. L’istanza deve consentire i pacchetti community. Il pacchetto attuale è **0.1.1** e richiede Node.js **20.15 o successivo**. Se il nodo manca, verifica installazione e regole dell’amministratore n8n invece di cercare il campo di destinazione in un altro nodo.",
+    "body6": "Crea una credenziale di tipo **dosya.dev API**. L’unico campo segreto è **API Key**. In ⟦KEEPTOKENBF⟧ di dosya crea una chiave con ambito ⟦KEEPTOKENBG⟧, ⟦KEEPTOKENBH⟧ attivato e senza ancoraggio a una cartella; puoi vincolarla allo spazio di lavoro usato dal flusso. Inserisci il segreto completo, non il prefisso mostrato. Il test rifiuta una chiave di sola lettura con **This key is read-only. Uploads, folders and share links need a key with Full access scope.** Le chiavi per il solo caricamento non superano le operazioni di account ed elenco usate dal nodo.",
+    "body8": "Il ruolo del proprietario della chiave nello spazio di lavoro deve consentire i caricamenti e la destinazione scelta deve rispettare le limitazioni alle cartelle del membro. L’accesso completo è un ambito della credenziale, non un ruolo di amministratore. Valgono scadenza, indirizzi e orari consentiti, quota di archiviazione, regole sui tipi di file e limiti espliciti di dimensione o trasferimento. Il nodo non può aggirarli.",
+    "body10": "⟦KEEPTOKENAP⟧⟦KEEPTOKENAQ⟧⟦KEEPTOKENAR⟧⟦KEEPTOKENAS⟧⟦KEEPTOKENAT⟧⟦KEEPTOKENAU⟧⟦KEEPTOKENAV⟧⟦KEEPTOKENAW⟧Il nome della proprietà binaria proviene dalla scheda Binary del nodo precedente; è distinto dal nome del file caricato, File Name. ⟦KEEPTOKENAX⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAY⟧.⟦KEEPTOKENAZ⟧⟦KEEPTOKENBA⟧",
+    "body12": "## Passaggi: crea un flusso per un file piccolo",
+    "body14": "1. Aggiungi un trigger manuale e un nodo **HTTP Request**. Usa **GET** con un URL HTTPS diretto a un piccolo file di esempio sotto il tuo controllo. In **Options → Response**, imposta **Response Format → File** e **Put Output in Field → data**. Esegui il nodo e apri la scheda **Binary** del suo output. Verifica che ⟦KEEPTOKENM⟧ contenga i byte, il nome e il tipo previsti. Non includere segreti nell’URL di esempio.\n2. Collega un nodo **dosya.dev** e scegli la credenziale salvata **dosya.dev API**. Imposta ⟦KEEPTOKENBI⟧ e **Operation → Upload**.\n3. Imposta ⟦KEEPTOKENBJ⟧ con **From List** o **By ID** (⟦KEEPTOKENN⟧). Imposta ⟦KEEPTOKENBK⟧ sulla destinazione; lascialo vuoto o scegli ⟦KEEPTOKENBL⟧ per il primo livello. Gli ID cartella iniziano con ⟦KEEPTOKENO⟧. Un membro con accesso limitato deve scegliere una cartella in cui può scrivere, senza presumere che la radice sia accessibile.\n4. Imposta **Input Data Field Name** su ⟦KEEPTOKENP⟧. Se il nodo precedente usa ⟦KEEPTOKENQ⟧ o un altro nome, inserisci l’esatto nome della proprietà nella scheda Binary. È il nome del campo, non il nome del file né un’espressione JSON che restituisce un URL.\n5. Imposta ⟦KEEPTOKENBM⟧ su un nome di prova univoco con estensione, per esempio ⟦KEEPTOKENR⟧. Se lo lasci vuoto viene mantenuto il nome in ingresso; se manca, si usa ⟦KEEPTOKENS⟧. Se il nome sostitutivo non ha estensione, viene aggiunta quella dei dati binari quando disponibile.\n6. Esegui una volta il nodo dosya. Confronta ⟦KEEPTOKENT⟧, ⟦KEEPTOKENU⟧, ⟦KEEPTOKENV⟧, ⟦KEEPTOKENW⟧ e ⟦KEEPTOKENX⟧ restituiti con la destinazione prevista prima di attivare esecuzioni pianificate o basate su eventi.",
+    "body16": "Per nomi variabili, imposta ⟦KEEPTOKENBN⟧ su un’espressione come ⟦KEEPTOKENY⟧ quando il JSON in ingresso contiene effettivamente ⟦KEEPTOKENZ⟧. I selettori di spazio di lavoro e cartella supportano valori **By ID** ricavati da fasi precedenti. I parametri del nodo vengono risolti per ogni elemento in ingresso; un’espressione vuota non sceglie una destinazione. Resource e Operation sono opzioni fisse, non espressioni di dati.",
+    "body18": "## Verifica il risultato",
+    "body20": "Apri ⟦KEEPTOKENBO⟧ in dosya nello spazio di lavoro e nella cartella scelti. Verifica nome univoco del file di prova, dimensione e contenuto. L’output del caricamento contiene metadati JSON, non i byte caricati né un URL pubblico di condivisione. Include ⟦KEEPTOKENAA⟧, ⟦KEEPTOKENAB⟧, ⟦KEEPTOKENAC⟧, ⟦KEEPTOKENAD⟧, ⟦KEEPTOKENAE⟧, ⟦KEEPTOKENAF⟧, ⟦KEEPTOKENAG⟧, ⟦KEEPTOKENAH⟧, ⟦KEEPTOKENAI⟧, ⟦KEEPTOKENAJ⟧, ⟦KEEPTOKENAK⟧ e ⟦KEEPTOKENAL⟧. Un caricamento nella radice ha ⟦KEEPTOKENAM⟧.",
+    "body22": "Un nome nuovo crea un file; un nome visibile già presente nella stessa cartella crea un’altra versione di quel file. ⟦KEEPTOKENAN⟧ indica se la versione restituita è maggiore di 1. Un nome di prova diverso evita che la verifica sostituisca il contenuto attuale di un file esistente. Il caricamento non crea un link di condivisione per i destinatari; usa una fase ⟦KEEPTOKENBP⟧ solo quando intendi condividere.",
+    "body24": "## Dimensioni, tempi ed esecuzioni ripetute",
+    "body26": "I file fino a **52.428.800 byte (50 MiB)** usano una sola richiesta. Per dati binari più grandi si usa una sessione multipart con parti sequenziali della dimensione indicata dalla risposta di dosya. I dati binari n8n archiviati vengono letti come flusso per il multipart; i dati base64 incorporati sono già in memoria. Questo elimina il limite della singola richiesta, ma valgono ancora i limiti di piano, spazio di lavoro e chiave e la capacità dell’host n8n.",
+    "body28": "Le richieste di caricamento, parte e completamento consentono ⟦KEEPTOKENBQ⟧ ciascuna; le richieste API ordinarie usano **60 secondi**. Le richieste sicure in caso di errori temporanei vengono tentate al massimo **3 volte**. Le attese per limiti di frequenza superiori a **30 secondi** vengono segnalate al flusso affinché le gestisca, senza bloccare il nodo indefinitamente. Usa un nodo Wait o una strategia di ripetizione esplicita per attese più lunghe.",
+    "body30": "Il caricamento con una sola richiesta deriva una chiave di idempotenza da esecuzione, nodo, elemento, destinazione, nome e contenuto. Un nuovo tentativo dello stesso caricamento può restituire il risultato salvato con ⟦KEEPTOKENAO⟧. Una nuova esecuzione del flusso ha una chiave diversa; lo stesso nome può quindi creare una nuova versione. Le parti multipart possono essere ritentate in sicurezza, ma un’inizializzazione o un completamento dal risultato incerto non vengono inviati di nuovo automaticamente. In caso di errore il nodo tenta di interrompere la sessione multipart aperta. Controlla dosya prima di ripetere un’esecuzione scaduta; non presumere che nessun file sia stato salvato.",
+    "body32": "## Risolvi il problema del campo o della risposta",
+    "body34": "| Errore | Azione |\n| --- | --- |\n| **No workspace selected** | Scegli Workspace o correggi l’ID mappato. **Workspace IDs start with ws_** indica un ID manuale non valido. |\n| Input binario mancante | Esegui la fase precedente che produce il file e controlla Binary. Copia il nome della proprietà in Input Data Field Name; gli elementi solo JSON non possono essere caricati. |\n| **dosya.dev did not accept the API key** | Sostituisci nella credenziale una chiave digitata male, scaduta o revocata. |\n| 403 con **anchored at a folder** | Usa una chiave abilitata per API senza ancoraggio a cartella; gli ancoraggi funzionano con WebDAV/S3, non con questo nodo REST. |\n| Altro 403 o destinazione invisibile | Controlla il vincolo della chiave allo spazio di lavoro, il ruolo del membro e l’accesso alla cartella. Cambiare File Name non ripristina un permesso scaduto. |\n| 413 | Controlla il limite effettivo di dimensione del file per piano, spazio di lavoro o chiave. Il multipart non lo supera. |\n| Rifiuto per limite di spazio | Libera spazio adeguato o chiedi all’amministratore dello spazio di lavoro di aumentare il limite; un limite dello spazio non richiede necessariamente un piano superiore. |\n| **dosya.dev did not open a multi-part upload** | Riprova dopo aver verificato lo stato del servizio. Se il problema persiste, conserva i dettagli dell’esecuzione per l’assistenza. |\n| 429 | Rispetta l’attesa indicata, riduci le esecuzioni parallele del flusso o inserisci un Wait tra i gruppi. |",
+    "body36": "## Risultato previsto",
+    "body38": "Ogni elemento in ingresso elaborato correttamente produce metadati del file per la destinazione giusta e può essere confrontato con i dati binari originali. Disconnettere la credenziale n8n o revocarne la chiave interrompe l’uso futuro dell’API; i file già caricati restano in dosya, comprese le versioni create dalle esecuzioni precedenti.",
+    "body40": "## Guide correlate",
+    "body42": "- [Connettere dosya a n8n](⟦KEEPTOKENBB⟧)\n- [Creare un flusso n8n](⟦KEEPTOKENBC⟧)\n"
+  },
+  "terms": [],
+  "notes": {
+    "summary": {
+      "term": "Upload è una voce letterale del nodo n8n."
+    },
+    "verification": {
+      "term": "Source-reviewed è reso con fonti verificate."
+    },
+    "keyword0": {
+      "term": "Cloud indica la destinazione del caricamento, non una quota."
+    },
+    "body4": {
+      "decimal": "Le versioni mantengono la notazione ufficiale.",
+      "term": "Settings è parte del percorso n8n; ospitata da te rende self-hosted e select significa scegliere."
+    },
+    "body6": {
+      "term": "Pin indica il vincolo allo spazio di lavoro, non il PIN."
+    },
+    "body14": {
+      "term": "Workspace è il nome di un campo n8n; Upload è voce letterale, trigger è un tipo di nodo e select significa scegliere."
+    },
+    "body16": {
+      "term": "Support significa essere compatibile e select scegliere, non assistenza o tasto centrale."
+    },
+    "body26": {
+      "decimal": "I punti separano le migliaia nel numero intero di byte.",
+      "term": "Upload è reso tramite richieste, dati binari e multipart nel contesto."
+    },
+    "body28": {
+      "term": "Handle è il verbo gestire, non identificativo."
+    },
+    "body34": {
+      "term": "Free è il verbo liberare e pin indica il vincolo allo spazio di lavoro."
+    }
+  }
+}

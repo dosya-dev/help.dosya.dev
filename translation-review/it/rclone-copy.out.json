@@ -1,0 +1,166 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Copiare file con rclone tramite WebDAV",
+    "summary": "Configura rclone WebDAV con una chiave API dello spazio di lavoro, prova una copia, verifica i file caricati e comprendi percorsi radice e limiti di sostituzione.",
+    "verification": "Fonti verificate il 2026-10-14: {keep00000}; {keep00001}; {keep00002}; {keep00003}; {keep00004}; {keep00005}; {keep00006}; {keep00007}; {keep00008}; {keep00009}; {keep00010}; {keep00011}; {keep00012}; {keep00013}. Riferimenti esterni ufficiali: https://rclone.org/webdav/; https://rclone.org/commands/rclone_copy/; https://rclone.org/commands/rclone_sync/; https://rclone.org/commands/rclone_obscure/; https://rclone.org/{keep00014}. Verifica del 2026-10-11 mantenuta: checksum ufficiale rclone 1.75.2 macOS ARM64 e configurazione nativa, ambiente di prova HTTPS isolato basato sulle fonti attuali, sei raccolte alla radice, caricamento effettivo di 56 byte con conservazione di un file solo remoto, download separato identico ai dati originali e simulazione con uscita zero e nessuna modifica. Gli screenshot conservano tale esempio. Aggiunti limiti e regole di sostituzione verificati nelle fonti; eliminazione sync e produzione non verificate. Correzione: acquisizione di uno slot per ogni GET verificata in {keep00015}; file paralleli e flussi per file controllati con https://rclone.org/docs/#multi-thread-streams-int e #multi-thread-cutoff-sizesuffix. Sintassi e contenuto del comando di download seriale verificati su dati locali temporanei, non da remoto in produzione. Aggiunta distinzione dei flussi il 2026-11-08 dopo la lettura di {keep00016} e {keep00017}. Nessuna importazione sul server eseguita.",
+    "keyword0": "configurazione rclone WebDAV",
+    "keyword1": "comando rclone copy",
+    "keyword2": "connessione remota dosya",
+    "keyword3": "chiave API WebDAV",
+    "keyword4": "raccolta All",
+    "keyword5": "simulazione",
+    "keyword6": "caricamento su cloud",
+    "alt10": "Modulo di esempio per la chiave API rclone con protocollo WebDAV e spazio di lavoro rclone help samples selezionato.",
+    "alt11": "Pagina di integrazione WebDAV dello spazio di lavoro di esempio con indirizzo completo e credenziali email e chiave API.",
+    "alt12": "Output reale del Terminale con connessione WebDAV, credenziali oscurate da rclone e sei raccolte radice dosya.",
+    "alt13": "Output nativo della simulazione rclone che indica il salto della copia di esempio da 56 byte perché è attiva la simulazione.",
+    "alt14": "Copia rclone reale completata con uscita zero ed elenco del nuovo esempio e di un file già presente solo da remoto.",
+    "alt15": "File dosya nella cartella rclone-checks con l’esempio caricato da 56 byte e il file existing-remote-only.txt conservato.",
+    "alt16": "Download rclone reale dalla cartella di prova dello spazio di lavoro a sample-download, con due trasferimenti e uscita zero.",
+    "body0": "Questa guida esegue rclone sul tuo computer, che deve restare disponibile durante la copia. Per copiare da un altro cloud sui server dosya usa [Importare da un altro cloud]({keep00141}).",
+    "body2": "Crea una connessione remota rclone con **WebDAV**, l’indirizzo HTTPS copiato dello spazio di lavoro, l’email dell’account e una chiave API. Per una connessione ordinaria invia il primo esempio a {keep00158} o a una sua cartella. Prova con {keep00023}, esegui {keep00024}, poi verifica destinazione e copia scaricata separatamente.",
+    "body4": "## Prima di iniziare",
+    "body6": "- Installa rclone per il tuo sistema dalla [pagina ufficiale dei download]({keep00142}) e verifica che {keep00025} funzioni nel terminale. Questa procedura è stata verificata con la versione 1.75.2 su macOS; le richieste possono variare.\n- Accedi a dosya e scegli lo spazio di lavoro. Il ruolo deve consentire WebDAV e le operazioni previste.\n- Prepara una cartella locale {keep00026} con un esempio innocuo, non vuoto e dal nome univoco. Conserva l’originale. Esegui i comandi dalla directory che la contiene o usa il percorso reale.\n- Scegli una destinazione di prova separata. La guida usa una cartella esistente {keep00027}; creala in {keep00159} se serve.\n- Questa procedura accede ai normali file dello spazio di lavoro. Vault ha una procedura propria.",
+    "body8": "## Passaggi: prepara chiave e indirizzo",
+    "body10": "1. **Crea una chiave dedicata in Profilo → Chiavi API.** Assegna un nome riconoscibile, per esempio **rclone su questo Mac**. Scegli {keep00160} per la procedura di caricamento. Questo permesso consente anche di spostare ed eliminare nell’ambito consentito all’account. **Solo lettura** basta per elencare e scaricare; {keep00161} non può esplorare le cartelle.\n2. **Limita l’ambito di accesso.** Apri {keep00162}, scegli {keep00163} in {keep00164}, spunta **WebDAV** e scegli {keep00165}. Controlla gli altri limiti prima di generare la chiave.",
+    "body12": "{keep00064}\n  {keep00065}{keep00066}{keep00067}\n  {keep00068}Per questa connessione WebDAV scegli {keep00069}WebDAV{keep00070} e lo spazio di lavoro desiderato. Permesso, protocollo e limitazione dello spazio di lavoro sono impostazioni separate. {keep00071}Apri lo screenshot a dimensione intera{keep00072}.{keep00073}\n{keep00074}",
+    "body14": "3. **Conserva la chiave completa in modo riservato.** Scegli {keep00166} e copiala prima di uscire dalla finestra del risultato. La inserirai nella richiesta della password di rclone. Nome o prefisso salvato non possono autenticare il client. Consulta [Gestione delle chiavi API]({keep00143}).\n4. **Copia l’indirizzo WebDAV dello spazio di lavoro.** Apri **Integrazioni → WebDAV** e copia l’URL completo sotto {keep00167}, inclusi percorso di montaggio, spazi codificati e barra finale.",
+    "body16": "{keep00075}\n  {keep00076}{keep00077}{keep00078}\n  {keep00079}Copia l’indirizzo da {keep00080}Integrations → WebDAV{keep00081} per lo spazio di lavoro attuale. L’email dell’account è il nome utente; la chiave API è la password. {keep00082}Apri lo screenshot a dimensione intera{keep00083}.{keep00084}\n{keep00085}",
+    "body18": "## Passaggi: configura la connessione remota",
+    "body20": "1. **Avvia la configurazione guidata.** Esegui {keep00028}, scegli **New remote** e chiamala {keep00029}. Se il nome esiste già, scegline uno nuovo e usalo coerentemente nei comandi seguenti.\n2. **Scegli backend e credenziali.** Digita i valori testuali delle opzioni invece di copiare il numero di un fornitore dallo screenshot: i numeri possono cambiare. Segui la [configurazione WebDAV di rclone]({keep00144}) con questi valori:",
+    "body22": "| Richiesta | Cosa inserire |\n| --- | --- |\n| Storage | {keep00030} |\n| URL | L’indirizzo HTTPS di montaggio dosya completo copiato |\n| Vendor | {keep00031} |\n| User | L’email dell’account proprietario della chiave API |\n| Password | Scegli di inserire una password, poi inserisci la chiave API completa e confermala |\n| Bearer token | Lascia vuoto |\n| Edit advanced config? | No per questa prima connessione |\n| Keep this remote? | Sì, poi esci dalla procedura |",
+    "body24": "Usa le richieste di password nascoste. Mantieni riservato il file di configurazione risultante: l’offuscamento della password rclone è reversibile e non protegge il file come un archivio cifrato dei segreti. Consulta la [spiegazione di rclone]({keep00145}). Non inserire la chiave in argomenti dei comandi, frammenti di configurazione condivisi o screenshot.",
+    "body26": "3. **Controlla connessione ed elenco delle cartelle.** Esegui:",
+    "body30": "Per una connessione ordinaria allo spazio di lavoro attenditi {keep00168}, {keep00169}, {keep00170}, {keep00171}, {keep00172} e {keep00173}. I due punti separano il nome della connessione dal percorso. Una chiave limitata a una cartella ha una radice diversa; vedi i limiti sotto.",
+    "body32": "{keep00086}\n  {keep00087}{keep00088}{keep00089}\n  {keep00090}Il client reale elenca sei raccolte. Questa acquisizione diagnostica usa {keep00091}rclone config redacted{keep00092}, che nasconde nome utente e password. Sostituisci l’URL locale di esempio con l’indirizzo HTTPS dosya copiato. {keep00093}Apri lo screenshot a dimensione intera{keep00094}.{keep00095}\n{keep00096}",
+    "body34": "## Passaggi: prova e copia l’esempio",
+    "body36": "1. **Controlla entrambi i percorsi.** La cartella locale {keep00032} deve esistere nella directory attuale del terminale. {keep00033} indica la cartella {keep00034} sotto la raccolta scrivibile {keep00174}. Racchiudi tra virgolette i percorsi con spazi.\n2. **Prova l’operazione.** Esegui:",
+    "body40": "Controlla nomi e direzione. Una simulazione può mostrare totali previsti o avanzamento al 100%. Cerca il messaggio **Skipped copy as --dry-run is set**: è un’anteprima, non la prova che il file sia arrivato.",
+    "body42": "{keep00097}\n  {keep00098}{keep00099}{keep00100}\n  {keep00101}{keep00102}Skipped copy as --dry-run is set{keep00103} identifica la simulazione. L’esempio compare nel piano ma non è stato caricato da questo comando. {keep00104}Apri lo screenshot a dimensione intera{keep00105}.{keep00106}\n{keep00107}",
+    "body44": "3. **Esegui la copia.** Quando percorsi e anteprima sono corretti, rimuovi {keep00035}:",
+    "body48": "Attendi la fine del comando ed esamina gli errori. {keep00036} può aggiornare i file con lo stesso nome nella destinazione, ma non elimina gli altri. Inserisce i file dentro {keep00037} nella destinazione scelta; non vi aggiunge un’altra cartella {keep00038}. Il [riferimento copy di rclone]({keep00146}) spiega questo comportamento.",
+    "body50": "{keep00108}\n  {keep00109}{keep00110}{keep00111}\n  {keep00112}La copia completata è seguita da un elenco della destinazione. {keep00113}existing-remote-only.txt{keep00114} è ancora presente accanto al nuovo esempio. {keep00115}Apri lo screenshot a dimensione intera{keep00116}.{keep00117}\n{keep00118}",
+    "body52": "4. **Verifica in dosya.** Apri **File → rclone-checks** nello stesso spazio di lavoro e aggiorna se necessario. Controlla nome e dimensione dell’esempio. La raccolta WebDAV {keep00175} corrisponde alla struttura ordinaria dello spazio di lavoro in File.",
+    "body54": "{keep00119}\n  {keep00120}{keep00121}{keep00122}\n  {keep00123}L’esempio compare nella cartella desiderata dello spazio di lavoro come {keep00124}rclone-upload-check.txt{keep00125}, di 56 byte. Il file remoto esistente resta accanto. {keep00126}Apri lo screenshot a dimensione intera{keep00127}.{keep00128}\n{keep00129}",
+    "body56": "5. **Controlla una copia scaricata separatamente.** Scegli una nuova cartella locale vuota e copia dalla connessione remota:",
+    "body60": "Questa direzione scarica sul computer i file presenti nella cartella remota. Apri l’esempio scaricato e verifica che sia il file atteso. Conserva l’origine durante il controllo.",
+    "body62": "{keep00130}\n  {keep00131}{keep00132}{keep00133}\n  {keep00134}L’origine è ora la cartella remota e la destinazione è una directory locale separata. L’esempio scarica entrambi i file da {keep00135}rclone-checks{keep00136}. {keep00137}Apri lo screenshot a dimensione intera{keep00138}.{keep00139}\n{keep00140}",
+    "body64": "## Risultato previsto",
+    "body66": "L’esempio desiderato appare nell’elenco di destinazione rclone e nella pagina {keep00176} di dosya. I file di destinazione assenti dall’origine rimangono dopo {keep00039} e l’esempio scaricato corrisponde all’originale.",
+    "body68": "## Limiti e scelta di un’altra operazione",
+    "body70": "- **Copy e sync hanno effetti diversi.** {keep00040} aggiorna la destinazione per farla corrispondere all’origine, eliminando quando necessario. Esegui una simulazione e controlla direzione e destinazione prima di sceglierlo. Questa guida usa {keep00041}; consulta il [riferimento sync]({keep00147}) prima di creare una copia speculare.\n- **La radice normale è una directory di raccolte.** Carica in {keep00177} o in una sua cartella. La radice della connessione e {keep00178}, {keep00179}, {keep00180}, {keep00181} e {keep00182} sono viste in sola lettura.\n- **Le radici limitate a una cartella sono diverse.** Con una chiave ancorata, gli elementi della cartella consentita appaiono direttamente e non esiste la raccolta {keep00183}. Non aggiungere {keep00042} automaticamente. Consulta [Restrizioni delle cartelle WebDAV]({keep00148}).\n- **Il supporto dei metadati varia.** Con vendor {keep00043}, rclone usa WebDAV standard e non dispone di tutte le funzioni di confronto di hash e date di modifica. dosya fornisce date, ETag e proprietà SHA-256 salvata quando disponibile, ma ciò non significa che il backend le usi per un controllo completo del contenuto. Confronta un esempio scaricato prima di fidarti delle decisioni sui trasferimenti ripetuti.\n- **Altri backend usano altre impostazioni.** La pagina dosya **Integrazioni → rclone** descrive la configurazione del backend nativo. Questa guida sceglie {keep00044}; una connessione {keep00045}, S3 o SFTP usa credenziali, opzioni e percorsi diversi.\n- **Un comando copy non si pianifica da solo.** Attività automatiche, montaggi e sincronizzazione bidirezionale richiedono una configurazione propria. Questa procedura non crea un abbinamento di sincronizzazione delle cartelle desktop.",
+    "body72": "## Regole, limiti e sostituzioni dello spazio di lavoro",
+    "body74": "Una chiave non può concedere permessi che la tua appartenenza non ha. Elencare richiede accesso ai file; scaricare richiede anche il permesso di download, mentre caricare e creare cartelle richiedono permessi propri del ruolo. Sia chiave sia ruolo devono consentire **WebDAV**. Il vincolo a uno spazio di lavoro non permette di raggiungerne un altro e l’ancoraggio a una cartella limita la connessione a quella struttura. File o cartelle superiori bloccati possono restituire HTTP **423 Locked** anche se i permessi ordinari consentono l’operazione.",
+    "body76": "Per una connessione limitata a una cartella usa prima {keep00046}. Se {keep00047} è al suo interno, indicalo come {keep00048}, senza {keep00049}. Una chiave con radice direttamente nella cartella di prova ne indica il contenuto come {keep00050}. Le raccolte intelligenti sono viste virtuali in un montaggio ordinario; non tentare di sincronizzarne la radice come file system scrivibile.",
+    "body78": "Un file trasferito con un nome già presente nella cartella reale scelta sostituisce il contenuto attuale come **nuova versione di quel file**. Le versioni precedenti occupano spazio e sono soggette ai limiti della cronologia: il limite predefinito dello spazio di lavoro è **10 versioni**, mentre un valore configurato non positivo elimina il limite numerico. Le vecchie versioni dei proprietari del piano gratuito possono essere rimosse dopo {keep00184}, mantenendo la più recente. Copy è quindi più sicuro di una copia speculare per i file solo remoti, ma non garantisce che i nomi corrispondenti restino invariati.",
+    "body80": "A WebDAV si applicano regole sulle estensioni, dimensione massima dei file dello spazio di lavoro, limiti di dimensione di credenziale e ruolo e spazio disponibile. Una richiesta deve contenere {keep00051}; uno streaming di lunghezza sconosciuta può ricevere **Content-Length header is required** invece di completare il caricamento. Anche i download consumano la quota giornaliera di traffico in uscita. Il valore di riserva del piano gratuito è **100 GiB al giorno**, ma il catalogo attivo o limiti espliciti di chiave e ruolo possono imporre una soglia diversa. I limiti espliciti di concorrenza per richieste e trasferimenti continuano a valere anche se quelli imposti dal piano non si applicano al traffico WebDAV.",
+    "body82": "Rclone usa per impostazione predefinita **4 file in parallelo**; {keep00052} riduce il numero di file, ma da solo non rende seriale un download grande. Per file remoti scaricati in locale oltre la soglia predefinita multithread di **256 MiB**, il client può aprire **4 flussi di intervallo per un file**. dosya usa uno slot per ogni GET in streaming, quindi un file può superare il limite di uno slot della chiave o del ruolo. Per riprovare un download in modo controllato, disattiva anche il multithreading per file:",
+    "body86": "Consulta [l’impostazione dei file paralleli]({keep00149}) e [quella dei flussi per file]({keep00150}) di rclone. Questi controlli riducono i download simultanei; non aggirano i limiti di frequenza o traffico in uscita. HTTP **429** include un’indicazione di attesa quando prevista dalla politica di utilizzo. Rileggere un file scaricato per verificarlo consuma altro traffico, quindi usa un esempio piccolo.",
+    "body88": "Dopo la copia controlla subito lo stato di uscita: {keep00053} in una shell POSIX o {keep00054} in PowerShell. L’uscita **0** indica che non restano errori; può anche significare che non serviva trasferire nulla. Per un valore diverso da zero esamina il registro degli errori prima che un’attività pianificata consideri completata l’esecuzione. Consulta [i codici di uscita]({keep00151}) e [i controlli di trasferimento]({keep00152}) di rclone.",
+    "body90": "## Risoluzione dei problemi",
+    "body92": "**Comando non trovato.** Controlla installazione dell’eseguibile e PATH seguendo le istruzioni ufficiali. Apri un nuovo terminale se il PATH è cambiato.",
+    "body94": "**Connessione sconosciuta o file di configurazione non trovato.** Esegui {keep00055} e {keep00056} nello stesso account e ambiente del comando. Controlla nome scelto, due punti e percorso {keep00057} personalizzato. Un’altra shell, attività pianificata o container può usare una configurazione diversa.",
+    "body96": "**Directory di origine non trovata.** Controlla la directory attuale del terminale e il percorso della cartella locale. Un percorso relativo come {keep00058} viene risolto dalla directory attuale. Racchiudi tra virgolette i percorsi con spazi.",
+    "body98": "**Non autorizzato o errori di autenticazione ripetuti.** Usa l’email del proprietario della chiave e la chiave API completa nella richiesta della password. Controlla scadenza e revoca e aggiorna la connessione se la chiave è stata sostituita. Incollare una chiave grezza nel campo {keep00059} della configurazione non equivale a completare la richiesta della password.",
+    "body100": "**Vietato o caricamento rifiutato.** **This API key is not permitted to use WebDAV**, **This role is not permitted to use WebDAV**, **Upload not allowed** e **API key scope 'read' cannot upload files** indicano controlli diversi. Verifica l’impostazione corrispondente invece di sostituire una password funzionante. Per una connessione ordinaria usa {keep00185} invece di una vista intelligente. Restano valide restrizioni su indirizzo, orari, utilizzo e destinazione.",
+    "body102": "**Errore del certificato.** Controlla l’indirizzo HTTPS copiato e l’host desiderato. Non disattivare i controlli del certificato per far sparire un errore di produzione inspiegato. Condividi l’errore privatamente con l’assistenza.",
+    "body104": "**La simulazione indica 100%, ma non appare alcun file.** La simulazione ha pianificato il trasferimento. Esegui la copia verificata senza {keep00060}, poi controlla la destinazione effettiva.",
+    "body106": "Se il problema persiste, invia all’[assistenza privata]({keep00153}) versione rclone, backend, operazione ed errore. Rimuovi credenziali e percorsi privati dalla diagnostica; ricontrolla anche una configurazione oscurata prima di condividerla.",
+    "body108": "## Domande frequenti",
+    "body110": "### WebDAV è uguale al backend nativo dosya?",
+    "body112": "Sono backend rclone diversi. Questa guida usa {keep00061}, l’indirizzo WebDAV dello spazio di lavoro e il percorso {keep00186} per una radice ordinaria.",
+    "body114": "### Copy rimuove i file presenti solo in dosya?",
+    "body116": "{keep00062} lascia gli altri file nella destinazione. Può comunque aggiornare un nome corrispondente. {keep00063} può eliminare, quindi valuta separatamente quell’operazione.",
+    "body118": "### Dove carico se All manca?",
+    "body120": "Verifica se la chiave o l’appartenenza allo spazio di lavoro è limitata a una cartella. La cartella consentita è la radice e i suoi elementi compaiono direttamente.",
+    "body122": "## Guide correlate",
+    "body124": "- [Connettersi a dosya con WebDAV]({keep00154})\n- [Gestire le chiavi API]({keep00155})\n- [Caricare file e cartelle]({keep00156})\n- [Configurare la sincronizzazione desktop]({keep00157})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario.",
+      "decimal": "Le versioni mantengono la notazione ufficiale."
+    },
+    "keyword6": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "alt12": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "alt14": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "alt15": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "alt16": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body6": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario.",
+      "decimal": "La versione rclone mantiene la notazione ufficiale."
+    },
+    "body10": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body12": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body14": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body20": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body22": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body26": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body30": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body40": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body50": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body54": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body60": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body62": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body70": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body74": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body78": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body80": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body82": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body94": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body98": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    },
+    "body100": {
+      "term": "Remote può indicare file o destinazione remota; le etichette, i comandi e i nomi tecnici restano letterali. Gli altri avvisi riguardano significati contestuali diversi dalla voce del glossario."
+    }
+  }
+}

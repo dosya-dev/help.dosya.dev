@@ -2,9 +2,9 @@
 {
   "articleId": "hc-extension-capture-visible-page",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "Uzantıyla görünür sayfayı yakalayın",
-  "summary": "Görünür tarayıcı alanını yakalayın. 50 MiB üstündeki kaldığı yerden sürdürülebilen yükleme reddini tanıyın. Tamamlanan PNG dosyasını Recent saves üzerinden doğrulayın.",
+  "summary": "Tarayıcıda sayfanın görünen bölümünün ekran görüntüsünü alın. 50 MiB üzerindeki dosyalar için gereken devam edilebilir yüklemenin neden reddedildiğini öğrenin. Tamamlanan PNG dosyasını Recent saves bölümünden doğrulayın.",
   "category": "extension",
   "articleSlug": "extension-capture-visible-page",
   "status": "published",
@@ -26,7 +26,7 @@
 ---
 Görünür sayfa yakalama **Save visible screenshot** seçeneğini seçtiğiniz andaki tarayıcı görünüm alanını aynen kaydeder. Uzantı PNG dosyasını hemen kuyruğa alır. Kaydetmeden önce sayfayı düzenleyin.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-light-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" alt="Dört panel: görünür alanı hazırlama, Saving to doğrulama, Save visible screenshot seçimi ve 50 MiB üstü kaldığı yerden sürdürülebilen yükleme reddi." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Görünür alanı ve hedefi hazırlayın. Bir kez yakalayın. Boyutu aşan tek istek reddini tamamlanmış PNG dosyasından ayırın. <a class="workflow-map-full" href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-light-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-light-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" alt="Dört panel: görünür alanı hazırlama, Saving to doğrulama, Save visible screenshot seçimi ve 50 MiB üstü kaldığı yerden sürdürülebilen yükleme reddi." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Görünür alanı ve hedefi hazırlayın. Bir kez yakalayın. Boyut sınırını aştığı için reddedilen tek istekle yüklemeyi tamamlanmış PNG dosyasından ayırın. <a class="workflow-map-full" href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-light-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/extension-capture-visible-page-help-workflow-2026-10-14-dark.webp">Tam boy ekran görüntüsünü aç</a>.</figcaption></figure>
 
 ## Adımlar
 

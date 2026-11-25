@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Enviar arquivos grandes com o armazenamento disponível",
   "summary": "Confira o armazenamento e os limites do espaço de trabalho, mantenha a transferência ativa e verifique o arquivo concluído antes de remover o original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisão do código em 2026-10-14 com base em apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts e seus testes específicos. As capturas de tela controladas usam dados locais fictícios. Nenhum arquivo de produção foi transferido. Verificação pontual do código em 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 e PART_SIZE como 10 × 1024 × 1024 bytes. As unidades explicativas foram corrigidas para 50 MiB e 10 MiB. O navegador continua enviando até quatro partes de cada arquivo ao mesmo tempo. Não houve transferência em produção.",
+  "lastReviewed": "2026-11-22",
+  "verification": "Revisão do código em 2026-10-14 com base em apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts e seus testes específicos. As capturas de tela controladas usam dados locais fictícios. Nenhum arquivo de produção foi transferido. Verificação pontual do código em 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 e PART_SIZE como 10 × 1024 × 1024 bytes. As unidades explicativas foram corrigidas para 50 MiB e 10 MiB. O navegador continua enviando até quatro partes de cada arquivo ao mesmo tempo. Não houve transferência em produção. Verificação do código em 2026-11-22: apps/api/src/lib/upload/part-size.ts usa partes de 10 MiB até chegar a 10.000 partes; acima disso, aumenta o tamanho das partes em MiB inteiros, até no máximo 32 MiB. Assim, um arquivo pode ter no máximo 10.000 × 32 MiB = 312,5 GiB; apps/api/src/pages/api/upload/init.ts recusa arquivos maiores com HTTP 413. O teto de 10.000 partes é o limite multipart documentado do armazenamento subjacente.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,11 +25,11 @@
     "envio retomável",
     "cota de armazenamento"
   ],
-  "sourceRevision": 3,
-  "sourceHash": "3451aa4b0a7eae16000b5a4d2c586715fd9772a4d754d2a5393116a79af83319"
+  "sourceRevision": 4,
+  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
 }
 ---
-O dosya não impõe ao plano um tamanho máximo fixo por arquivo. Vale o menor limite aplicável: armazenamento restante da conta do proprietário, cota restante do espaço de trabalho, **Tamanho máximo de arquivo enviado**, **Armazenamento por membro** ou limite da credencial. Regras de tipo de arquivo e função podem recusar um arquivo mesmo que haja espaço suficiente.
+O dosya não limita o tamanho dos arquivos por plano: contas gratuitas e pagas podem enviar arquivos do mesmo tamanho. Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB). Abaixo desse teto, vale o menor dos seguintes limites: armazenamento restante da conta do proprietário, cota restante do espaço de trabalho, **Tamanho máximo de arquivo enviado**, **Armazenamento por membro** ou limite da credencial. Regras de tipo de arquivo e função podem recusar um arquivo mesmo que haja espaço suficiente.
 
 No app web, arquivos maiores que **50 MiB** usam uma sessão retomável de envio em várias partes. São partes de **10 MiB**, e o navegador envia até **quatro partes desse arquivo ao mesmo tempo**. Arquivos menores usam uma requisição e recomeçam do zero após recarregar a página. Mantenha o original disponível e sem alterações até terminar a verificação.
 
@@ -88,7 +88,8 @@ Se o arquivo não chegar a Concluído, mantenha o original e investigue o estado
 
 ## Limites e expectativas de recuperação
 
-- Vale o menor limite aplicável: armazenamento disponível, tamanho máximo de arquivo do espaço de trabalho, armazenamento por membro e total, regras de tipo de arquivo e sua permissão de envio.
+- Um único arquivo pode ter no máximo **312,5 GiB** em qualquer plano. Arquivos maiores são recusados antes do início da transferência, com a mensagem `File is too large. The maximum size for a single file is 312.5 GiB.`
+- Abaixo desse teto, vale o menor dos seguintes limites: armazenamento disponível, tamanho máximo de arquivo do espaço de trabalho, armazenamento por membro e total, regras de tipo de arquivo e sua permissão de envio.
 - Uma sessão de envio em várias partes preserva as partes confirmadas pelo servidor. Ao retomar, o app consulta quais partes chegaram e envia as que faltam. Um envio em uma só requisição não reaproveita bytes parciais.
 - Após recarregar, o navegador não tem mais o objeto do arquivo original. Uma linha **Interrompido** pode pedir que você selecione o original novamente. O dosya confere nome e tamanho, o que não garante a integridade do conteúdo.
 - Só as **50** transferências mais recentes ficam neste navegador. Considere o destino em **Arquivos**, e não o histórico da fila, como o registro duradouro do envio concluído.
@@ -113,8 +114,7 @@ Se o arquivo não chegar a Concluído, mantenha o original e investigue o estado
 
 ### Qual é o tamanho máximo de arquivo?
 
-O dosya não publica um limite por arquivo para cada plano. Na prática, vale o armazenamento disponível para o arquivo, salvo se o espaço de trabalho definir um limite menor ou aplicar outra regra.
-
+Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB), e o limite é o mesmo nos planos gratuitos e pagos. Abaixo disso, o que vale na prática é o armazenamento disponível, a menos que o espaço de trabalho defina um limite menor ou outra regra.
 ### O proprietário do espaço de trabalho pode definir um limite menor?
 
 Sim. O proprietário ou administrador configura **Tamanho máximo de arquivo enviado** em Limites rigorosos, com as regras por membro, armazenamento total, simultaneidade e tipos de arquivo.

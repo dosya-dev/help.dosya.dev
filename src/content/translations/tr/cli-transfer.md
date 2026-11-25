@@ -2,9 +2,9 @@
 {
   "articleId": "hc-cli-transfer",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "dosya.dev CLI ile dosya yükleyip indirin",
-  "summary": "Açık çalışma alanı ve yollarla deneme dosyası aktarın. Sürdürme, eşzamanlılık ve üstüne yazmayı öğrenin. İndirilen baytları güvenle doğrulayın.",
+  "summary": "Çalışma alanını ve yolları açıkça belirterek deneme dosyası aktarın. Aktarımı sürdürme, eşzamanlılık ve üzerine yazma davranışını öğrenin. İndirilen baytları güvenle doğrulayın.",
   "category": "developers",
   "articleSlug": "cli-transfer",
   "status": "published",
@@ -18,7 +18,7 @@
   "keywords": [
     "dosya.dev CLI yükleme",
     "dosya.dev CLI indirme",
-    "sürdürülebilir dosya yükleme",
+    "devam edilebilir dosya yükleme",
     "komut satırı dosya aktarımı",
     "dosya yükleme"
   ],
@@ -26,7 +26,7 @@
   "sourceHash": "8ee67f68bcd13283faa88e7e2da8dab1d8e2aaa33c7edfc0bcb6ae9f684ff8cf"
 }
 ---
-Gizli olmayan tek dosya, açık çalışma alanı ve ayrı yerel kaynak/indirme yollarıyla başlayın. Başarılı yükleme dosya.dev üzerinde içerik oluşturur. `--force` ile indirme yerel dosyanın üstüne yazabilir. Otomasyona almadan gidiş dönüşü doğrulayın.
+Gizli olmayan tek dosya, açıkça belirtilmiş çalışma alanı ve ayrı yerel kaynak/indirme yollarıyla başlayın. Başarılı yükleme dosya.dev üzerinde içerik oluşturur. `--force` ile indirme yerel dosyanın üstüne yazabilir. Otomasyona almadan gidiş dönüşü doğrulayın.
 
 ## Adımlar
 
@@ -48,7 +48,7 @@ Uç nokta erişilebiliyorsa CLI aktarımdan önce güncel yükleme kurallarını
 
 **50 MiB** üzeri çok parçalı yüklenir. Parçalar yeniden denenir. `<filename>.dosya-upload` sürdürme kayıt dosyası oturumu saklar. Kesilince aynı komutu çalıştırın. Kayıt yalnız boyut ve değiştirme zamanı eşleşirse kullanılır. Başarıdan sonra kaldırılır. Küçük dosyalar tek akış isteği kullanır. Geçici hatalarda 1, 3 ve 8 saniye bekleyip dener.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" alt="Açık çalışma alanı, yükleme sonucu, ayrı indirme yolu ve boyut veya bütünlük karşılaştırmasıyla dosya.dev CLI gidiş dönüşü." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Asıl dosyayı koruyun. Bir kez yükleyip yeni ada indirin. Komutu büyütmeden sonucu karşılaştırın. <a class="workflow-map-full" href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" alt="Açıkça belirtilmiş çalışma alanı, yükleme sonucu, ayrı indirme yolu ve boyut veya bütünlük karşılaştırmasıyla dosya.dev CLI gidiş dönüşü." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Asıl dosyayı koruyun. Bir kez yükleyip yeni ada indirin. Komutun kapsamını genişletmeden sonucu karşılaştırın. <a class="workflow-map-full" href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-light-href="/screenshots/cli-transfer-workflow-map-2026-10-14.webp" data-dark-href="/screenshots/cli-transfer-workflow-map-2026-10-14-dark.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Yüklenen dosya kimliğini alın
 
@@ -84,7 +84,7 @@ cmp ./cli-transfer-check.txt ./dosya-transfer-check/received.txt
 
 `--output` klasörse sunucu dosya adı onun içinde kullanılır. Çıktı bayrağı yoksa mevcut klasör kullanılır. Etkileşimli terminalde hedef varsa üstüne yazma onayı istenir. JSON veya etkileşimsiz çalışma `already exists. Use --force to overwrite.` ile durur. `--force` tekrar onay sormadan o yerel yolun üstüne yazar.
 
-Küçük indirme tek bağlantı kullanır. Büyük nesnede varsayılan en fazla **8 paralel bağlantıdır**. `--connections` 1–16 kabul eder. Kesilen bölümlü indirme `<output>.dosya-download` saklar. Bitmiş aralıklardan sürdürmek için aynı dosya ve yolla aynı komutu çalıştırın. Süresi dolmuş URL en fazla üç kez yenilenir.
+Küçük indirme tek bağlantı kullanır. Büyük nesnede varsayılan en fazla **8 paralel bağlantıdır**. `--connections` 1–16 kabul eder. Kesilen bölümlü indirme, `<output>.dosya-download` dosyasını saklar. Bitmiş aralıklardan sürdürmek için aynı dosya ve yolla aynı komutu çalıştırın. Süresi dolmuş URL en fazla üç kez yenilenir.
 
 Aktarımdan sonra CLI, kayıtlı içeriği tanınan kaynak ETag değeriyle kontrol eder. Normal MD5 veya dosya.dev çok parçalı birleşik biçimi olabilir. Tanınmayan ETag tahmin edilmez, atlanır. `--no-verify` bütünlük kontrolünü kapatır. Yalnız tanılanmış uyumluluk sorununda kullanın. Boyut tek başına her bozulmayı yakalamaz.
 
@@ -103,7 +103,7 @@ Yükleme eşzamanlılığı varsayılan 3, en fazla 16 olur. Çalışma alanı s
 
 ## Beklenen sonuç
 
-Yükleme hedef çalışma alanı ve klasörde somut dosya kimliği bildirir. O kimlik yeni yerel yola üstüne yazma belirsizliği olmadan indirilir. `cmp` veya CLI bütünlük kontrolü alınan baytların kaynakla eşleştiğini doğrular.
+Yükleme hedef çalışma alanı ve klasörde somut dosya kimliği bildirir. O kimliğe sahip dosya yeni yerel yola üstüne yazma belirsizliği olmadan indirilir. `cmp` veya CLI bütünlük kontrolü alınan baytların kaynakla eşleştiğini doğrular.
 
 ## İlgili rehberler
 

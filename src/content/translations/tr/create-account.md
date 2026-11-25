@@ -2,8 +2,8 @@
 {
   "articleId": "hc-create-account",
   "locale": "tr",
-  "revision": 1,
-  "title": "Hesap oluşturma ve e-posta adresini doğrulama",
+  "revision": 2,
+  "title": "Hesap oluşturun ve e-posta adresinizi doğrulayın",
   "summary": "Kimlik sağlayıcısıyla veya e-posta ve parolayla dosya.dev hesabı oluşturun. Altı haneli doğrulama kodunu girin. İleti ulaşmazsa kurtarma adımlarını izleyin.",
   "category": "account",
   "articleSlug": "create-and-verify-account",

@@ -1,0 +1,32 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Diagnosticare un trasferimento Vault bloccato",
+    "summary": "Diagnostica caricamenti e download Vault apparentemente bloccati, considera l’elaborazione in memoria e i file sequenziali e riprova senza duplicare operazioni riuscite.",
+    "verification": "Verificato rispetto a {keep00000}, {keep00001}, {keep00002} e {keep00003} il 2026-10-14. Il comportamento in produzione non è stato verificato; questa revisione è in attesa di pubblicazione. Controllo mirato del codice il 2026-10-23: verificato che fileDeps di {keep00004} acquisisce i riferimenti di sessione e spazio per ogni caricamento o download asincrono, mentre il blocco cancella i riferimenti attivi del motore e dell’archivio senza segnale di annullamento; distinto il blocco dalla cancellazione garantita del trasferimento. Conservata la data originale della revisione completa; nessuna azione Vault in produzione.",
+    "keyword0": "vault trasferimento bloccato",
+    "keyword1": "recupero e diagnostica Vault",
+    "keyword2": "Guida di dosya",
+    "keyword3": "spazio di archiviazione cloud",
+    "alt7": "Schema in quattro passaggi adattato al tema: attendi lo stato occupato del Vault, controlla connessione e spazio, leggi l’errore esatto e riprova un file.",
+    "body0": "L’interfaccia Vault attuale mostra un solo stato occupato condiviso, senza avanzamento per file. Legge ogni file scelto nella memoria del browser, cifra e carica i file in sequenza, aggiorna la cartella e mostra una notifica di successo o errore.",
+    "body2": "{keep00008}{keep00009}{keep00010}{keep00011}{keep00012}{keep00013}{keep00014}{keep00015}Lo schema riflette il trasferimento con un unico stato occupato, senza una coda inesistente. {keep00016}Apri lo screenshot a dimensioni originali{keep00017}.{keep00018}{keep00019}",
+    "body4": "## Passaggi",
+    "body6": "1. Lascia aperta la scheda Vault finché è visibile la schermata di caricamento. Ricaricare o cancellare i dati del sito può interrompere l’operazione e non offre una coda da riprendere. Bloccare cancella la sessione attiva nell’interfaccia ma non garantisce l’annullamento: un’operazione che ha già lo stato di cifratura o una richiesta già in corso può ancora completarsi. Sblocca e aggiorna la destinazione prima di riprovare.\n2. Per un caricamento di più file, attendi che i precedenti finiscano prima di presumere che l’ultimo sia fermo. {keep00005} elabora l’elenco scelto un file alla volta e segnala il successo solo dopo l’aggiornamento della cartella.\n3. Controlla connessione del browser, spazio disponibile nello spazio di lavoro attivo, regole di caricamento e associazione dello spazio Vault a uno spazio di lavoro attivo. Se viene rifiutato per mancanza dell’ambito richiesto, l’archivio web associa lo spazio Vault a quello di lavoro attivo e riprova una volta.\n4. Leggi l’errore Vault rosso e la notifica. Gli errori di caricamento usano {keep00022} con l’azione {keep00023}; quelli di download usano {keep00024}. I messaggi di ripiego sono {keep00006} e {keep00007}\n5. Aggiorna la cartella prima di riprovare. Un’operazione precedente potrebbe essere stata completata anche se l’aggiornamento finale o la notifica è fallita; verifica quindi se il nome del file esiste già.\n6. Riprova un piccolo file o un download alla volta. Vault divide i dati in chiaro in blocchi di massimo 4 MiB, ma l’archivio web mantiene comunque in memoria il file scelto o il download ricostruito.",
+    "body8": "**Recupero in caso di concorrenza.** Il client cifrato può cifrare nuovamente e ritentare la registrazione di un file fino a cinque volte quando la chiave dello spazio di lavoro ruota. Uno spazio molto attivo che continua a cambiare può infine restituire un errore invece di attendere all’infinito.",
+    "body10": "**Nessuna garanzia in background.** Il flusso Vault nel browser non promette che il trasferimento continui dopo la chiusura della scheda o la sospensione del dispositivo. Per file grandi mantieni attivo il browser ed evita la pressione sulla memoria causata da molte schede simultanee.",
+    "body12": "## Risultato previsto",
+    "body14": "L’elemento riprovato appare una sola volta nella cartella cifrata aggiornata oppure produce un errore visibile specifico da segnalare. Non ti affidi a percentuali di avanzamento o a una coda riprendibile che l’interfaccia Vault attuale non offre.",
+    "body16": "## Guide correlate",
+    "body18": "- [Recuperare e riaprire un’identità Vault]({keep00020})\n- [Risolvere problemi di sblocco con password del Vault e chiave di recupero]({keep00021})\n"
+  },
+  "terms": [],
+  "notes": {
+    "verification": {
+      "term": "Download è un sostantivo, non il comando scarica."
+    },
+    "body6": {
+      "term": "Download è un sostantivo; transfer qualifica annullamento e viene ripreso nel contesto."
+    }
+  }
+}

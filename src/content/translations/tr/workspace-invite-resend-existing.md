@@ -2,8 +2,8 @@
 {
   "articleId": "hc-workspace-invite-resend-existing",
   "locale": "tr",
-  "revision": 1,
-  "title": "Bekleyen çalışma alanı davetini yeniden gönderme",
+  "revision": 3,
+  "title": "Bekleyen çalışma alanı davetini yeniden gönderin",
   "summary": "Etkin yedi günlük daveti belirteç, rol ve geçerlilik süresini değiştirmeden yeniden gönderin. Beş dakikalık bekleme süresine uyup bekleyen satırı doğrulayın.",
   "category": "workspaces",
   "articleSlug": "workspace-invite-resend-existing",
@@ -63,7 +63,7 @@ dosya.dev **Davet yeniden gönderildi** bildirir. Tek bekleyen kayıt kalır. Al
 
 **This invite has expired. Send a new one.** Adresi ve rolü yeniden kontrol edip yeni davet oluşturun.
 
-**The email could not be sent. Try again later.** Teslimat gerçekleşmedi; bekleme başlangıcı ilerletilmedi. Kontrollü tek denemeden önce bekleyin.
+**The email could not be sent. Try again later.** Teslimat gerçekleşmedi; bekleme süresinin başlangıcı ileri alınmadı. Kontrollü tek denemeden önce bekleyin.
 
 **Alıcı e-posta uyuşmazlığı görüyor.** Davet edilen tam adresle oturum açmalıdır. Yeniden gönderme davetin alıcısını değiştirmez.
 
