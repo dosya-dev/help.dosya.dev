@@ -1,5 +1,7 @@
 # dosya help center
 
+dosya.dev is cloud storage for photographers, video editors and small teams who work with large files, with no download fees.
+
 The source of [help.dosya.dev](https://help.dosya.dev), the help center for
 [dosya.dev](https://dosya.dev). Every guide on the site is a Markdown file in this
 repository, so you can read how an article was written, see when it last changed, and
