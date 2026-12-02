@@ -12,7 +12,7 @@ it.skipIf(!inMonorepo)('offers a crawlable card for every shipped integration an
     expect(card,`Missing ${slug} help card`).toBeDefined();
     expect(card).toMatch(/href="(?:https:\/\/(?:dosya\.dev|app\.dosya\.dev)\/|\/(?:desktop|extension|integrations\/[a-z0-9-]+)"|#browse-heading)/);
   }
-  expect(cards.length).toBe(slugs.length+2); // Web and mobile apps accompany the integration catalog.
+  expect(cards.length).toBe(slugs.length+3); // Web, mobile and VPN apps accompany the integration catalog.
   expect(home.indexOf('role="search"')).toBeLessThan(home.indexOf('class="help-product-card"'));
   expect(home).toContain('id="browse-heading"');
   expect(home).toContain('sign in first, then open <strong>Integrations</strong>');
@@ -21,6 +21,7 @@ it.skipIf(!inMonorepo)('offers a crawlable card for every shipped integration an
   expect(cards.find(html=>html.includes('data-product="remote-rclone"'))).toContain('Import from another cloud');
   expect(cards.find(html=>html.includes('data-product="webdav"'))).toContain('href="/integrations/webdav"');
   expect(cards.find(html=>html.includes('data-product="mobile"'))).toContain('href="/mobile"');
+  expect(cards.find(html=>html.includes('data-product="vpn"'))).toContain('href="/vpn"');
   for(const card of cards){
     const local=card.match(/href="(\/[^\"]+)"/);
     if(local)expect(existsSync(`dist${local[1]}/index.html`),local[1]).toBe(true);

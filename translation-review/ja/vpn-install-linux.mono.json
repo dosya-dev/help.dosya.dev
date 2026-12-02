@@ -1,0 +1,137 @@
+{
+  "title": {
+    "text": "Linuxでdosya VPNを設定する",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Linuxにdosya VPNをdeb、rpm、AppImage、snapのいずれかでインストールし、snapにネットワークの権限を付与し、サインインしてNetworkManager経由で接続します。",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-11-27にapps/vpn-linux/Cargo.toml、apps/vpn-linux/build/package.sh、apps/vpn-linux/snap/snapcraft.yaml、apps/vpn-linux/src/tunnel/nm.rs、apps/vpn-linux/src/display.rs、apps/vpn-linux/src/tray.rs、apps/vpn-linux/src/store.rs、apps/vpn-linux/ui/auth.slintと照合してローカルで確認しました。このガイドのために、Linuxコンピューターへのパッケージのインストールは行っていません。",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "Linux VPN",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "NetworkManagerのWireGuard対応",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "snap connectコマンド",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "deb rpm AppImageパッケージ",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "UbuntuのVPN",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "Linuxアプリは小さなネイティブウィンドウで、WireGuardトンネルの実行をNetworkManagerに依頼します。接続にrootのパスワードは必要ありません。",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## 要件",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "- Ubuntu 22.04、Debian 12、Fedora 38、または同様のディストリビューションのそれ以降のリリース。\n- x64またはArm64のコンピューター。\n- WireGuardに対応した**NetworkManager**。ほとんどのデスクトップ向けディストリビューションでは、すでに使われています。別の方法でネットワークを管理しているシステムでは、[WireGuardアプリまたはルーターでdosya VPNを使う](/vpn/wireguard-profiles)の方法を代わりに使えます。\n- アカウントに、dosyaの有料プランまたはVPNサブスクリプションが必要です。Linuxアプリには購入画面がありません。",
+    "changed": true,
+    "why": "「すでにこれを使っています」は直訳調のため、受け身の自然な文にしました。"
+  },
+  "body6": {
+    "text": "## 手順：パッケージをインストールする",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "[dosya VPNのページ](https://dosya.dev/vpn/)から、お使いのシステム用のファイルをダウンロードします。",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "- **Debian、Ubuntu、Mint：** ソフトウェアインストーラーで`.deb`ファイルをインストールするか、`sudo apt install ./`に続けてファイル名を指定して実行します。\n- **Fedora、openSUSE：** ソフトウェアインストーラーで`.rpm`ファイルをインストールするか、`sudo dnf install ./`に続けてファイル名を指定して実行します。\n- **すべてのディストリビューション：** AppImageをダウンロードし、`chmod +x`で実行可能にしてから実行します。",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## 手順：snapをインストールする",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. `sudo snap install dosya-vpn`を実行します。\n2. snapにネットワーク接続を管理する権限を付与します：",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "手順2が必要なのは1回だけです。行っていない場合、接続は失敗し、このコマンドを示すメッセージが表示されます。",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## 手順：サインインして接続する",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "1. アプリケーションメニューから**dosya VPN**を開きます。\n2. **I already have an account**を選び、**Continue with Google**、**Continue with GitHub**、**Sign in with email**のいずれかを選びます。\n3. **Connect**をクリックします。先に別の都市を選ぶには、**Location**カードの**Change**を使います。",
+    "changed": false,
+    "why": ""
+  },
+  "body24": {
+    "text": "## 期待される結果",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "ウィンドウに**You're protected**と、タイマー付きの**Connected**が表示されます。デスクトップのネットワークメニューでは、**dosya VPN**という名前の接続が有効になっています。",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## 知っておきたいこと",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- トンネルは接続中にのみ存在します。鍵は自分の設定フォルダー（`~/.config/dosya-vpn`）に保存され、本人だけが読み取れます。システムのネットワーク設定に書き込まれることはありません。\n- デスクトップにシステムトレイがある場合、ウィンドウを閉じてもVPNは動作し続けます。トレイメニューには**Open dosya VPN**、**Disconnect**、**Quit dosya VPN**があります。トレイがない場合は、ウィンドウを閉じるとアプリが終了します。\n- Linuxアプリには、VPNが切れたときに通信をブロックする設定がありません。また、コンピューターへのサインイン時に自動で接続することもありません。",
+    "changed": false,
+    "why": ""
+  },
+  "body32": {
+    "text": "## 接続に失敗する場合",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "- **dosya VPN needs NetworkManager with WireGuard support:** NetworkManagerがインストールされていないか、停止しているか、バージョン1.20より古い状態です。インストールまたは起動してください。\n- **Your system didn't let dosya VPN add a network connection:** SSHなどのリモートセッションで接続している可能性があります。コンピューターに直接サインインした状態で接続してください。",
+    "changed": false,
+    "why": ""
+  },
+  "body36": {
+    "text": "## 関連ガイド",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "- [dosya VPNの接続と切断](/vpn/connect-and-disconnect)\n- [VPNのロケーションを選択または変更する](/vpn/choose-location)\n- [WireGuardアプリまたはルーターでdosya VPNを使う](/vpn/wireguard-profiles)\n",
+    "changed": false,
+    "why": ""
+  }
+}

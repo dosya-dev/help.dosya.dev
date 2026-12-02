@@ -1,0 +1,137 @@
+{
+  "title": {
+    "text": "Configura dosya VPN en Linux",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "Instala dosya VPN en Linux desde un paquete deb, rpm, AppImage o snap, concede al snap el permiso de red, inicia sesión y conéctate mediante NetworkManager.",
+    "changed": true,
+    "why": "«Instala como deb» y «da al snap su permiso» son calcos; en español se instala desde un paquete y se concede un permiso."
+  },
+  "verification": {
+    "text": "Revisión local del código el 2026-11-27 frente a apps/vpn-linux/Cargo.toml, apps/vpn-linux/build/package.sh, apps/vpn-linux/snap/snapcraft.yaml, apps/vpn-linux/src/tunnel/nm.rs, apps/vpn-linux/src/display.rs, apps/vpn-linux/src/tray.rs, apps/vpn-linux/src/store.rs y apps/vpn-linux/ui/auth.slint. Los paquetes no se instalaron en un ordenador con Linux para esta guía.",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "VPN para Linux",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "NetworkManager con WireGuard",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "comando snap connect",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "paquetes deb, rpm y AppImage",
+    "changed": false,
+    "why": ""
+  },
+  "keyword4": {
+    "text": "VPN Ubuntu",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "La aplicación de Linux es una pequeña ventana nativa que pide a NetworkManager que gestione el túnel de WireGuard. No necesitas la contraseña de root para conectarte.",
+    "changed": false,
+    "why": ""
+  },
+  "body2": {
+    "text": "## Requisitos",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "- Ubuntu 22.04, Debian 12, Fedora 38 o una versión posterior de una distribución similar.\n- Un ordenador x64 o Arm64.\n- **NetworkManager** compatible con WireGuard. La mayoría de las distribuciones de escritorio ya lo usan. Los sistemas que gestionan la red de otra forma pueden usar en su lugar [perfiles de WireGuard](/vpn/wireguard-profiles).\n- Un plan de pago de dosya o una suscripción de VPN en tu cuenta. La aplicación de Linux no tiene pantalla de compra.",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "## Pasos: instala un paquete",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "Descarga el archivo para tu sistema desde la [página de dosya VPN](https://dosya.dev/vpn/).",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "- **Debian, Ubuntu, Mint:** instala el `.deb` con tu instalador de software, o ejecuta `sudo apt install ./` seguido del nombre del archivo.\n- **Fedora, openSUSE:** instala el `.rpm` con tu instalador de software, o ejecuta `sudo dnf install ./` seguido del nombre del archivo.\n- **Cualquier distribución:** descarga el AppImage, hazlo ejecutable con `chmod +x` y ábrelo.",
+    "changed": false,
+    "why": ""
+  },
+  "body12": {
+    "text": "## Pasos: instala el snap",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "1. Ejecuta `sudo snap install dosya-vpn`.\n2. Da permiso al snap para gestionar conexiones de red:",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "El paso 2 solo hace falta una vez. Sin él, la conexión falla con un mensaje que repite este comando.",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## Pasos: inicia sesión y conéctate",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "1. Abre **dosya VPN** desde el menú de aplicaciones.\n2. Elige **I already have an account** y luego **Continue with Google**, **Continue with GitHub** o **Sign in with email**.\n3. Haz clic en **Connect**. Si antes quieres elegir otra ciudad, usa **Change** en la tarjeta **Location**.",
+    "changed": true,
+    "why": "El posesivo sobra en español; se dice «el menú de aplicaciones»."
+  },
+  "body24": {
+    "text": "## Resultado esperado",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "La ventana indica **You're protected** y **Connected** con un cronómetro. En el menú de red de tu escritorio aparece activa una conexión llamada **dosya VPN**.",
+    "changed": true,
+    "why": "«Hay activa una conexión» suena forzado; «aparece activa» es lo natural."
+  },
+  "body28": {
+    "text": "## Ten en cuenta",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "- El túnel solo existe mientras estás conectado. Tu clave se guarda en tu propia carpeta de configuración (`~/.config/dosya-vpn`), que solo tú puedes leer, y nunca se escribe en los ajustes de red del sistema.\n- Si tu escritorio tiene bandeja del sistema, la VPN sigue activa al cerrar la ventana. El menú de la bandeja ofrece **Open dosya VPN**, **Disconnect** y **Quit dosya VPN**. Sin bandeja, cerrar la ventana cierra la aplicación.\n- La aplicación de Linux no tiene ningún ajuste para bloquear el tráfico si se corta la VPN, y no se conecta sola al iniciar sesión.",
+    "changed": true,
+    "why": "El sujeto quedaba ambiguo (parecía que el túnel está conectado); se refiere al lector."
+  },
+  "body32": {
+    "text": "## Si falla la conexión",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "- **dosya VPN needs NetworkManager with WireGuard support:** falta NetworkManager, está detenido o es anterior a la versión 1.20. Instálalo o inícialo.\n- **Your system didn't let dosya VPN add a network connection:** probablemente estás conectado por SSH u otra sesión remota. Conéctate desde una sesión iniciada directamente en el ordenador.",
+    "changed": true,
+    "why": "«Conéctate con la sesión iniciada» es confuso; uno se conecta desde una sesión."
+  },
+  "body36": {
+    "text": "## Guías relacionadas",
+    "changed": false,
+    "why": ""
+  },
+  "body38": {
+    "text": "- [Conecta y desconecta dosya VPN](/vpn/connect-and-disconnect)\n- [Elige o cambia la ubicación de la VPN](/vpn/choose-location)\n- [Usa dosya VPN con la aplicación WireGuard o un router](/vpn/wireguard-profiles)\n",
+    "changed": false,
+    "why": ""
+  }
+}

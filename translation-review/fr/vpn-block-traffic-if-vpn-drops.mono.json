@@ -1,0 +1,126 @@
+{
+  "title": {
+    "text": "Bloquer le trafic en cas de coupure du VPN",
+    "changed": false
+  },
+  "summary": {
+    "text": "Empêchez vos applications d’utiliser Internet hors VPN pendant que dosya VPN se reconnecte, avec l’arrêt d’urgence sur iPhone, Mac et Windows ou le VPN permanent (Always-on VPN) sur Android.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Vérification locale dans le code source le 2026-11-27, d’après apps/vpn-apple/App/Shared/SettingsView.swift, apps/vpn-apple/App/Shared/TunnelController.swift, apps/vpn-apple/App/Shared/AppModel.swift, apps/vpn-android/app/src/main/kotlin/dev/dosya/vpn/Panels.kt, apps/vpn-android/app/src/main/res/values/strings.xml, apps/vpn-windows/src/DosyaVpn.App/Strings/en-US/Resources.resw, apps/vpn-windows/src/DosyaVpn.Service/DpapiVault.cs et apps/vpn-linux/ui/pages.slint. Le paramètre n’a pas été essayé sur un appareil pour ce guide.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "arrêt d’urgence (kill switch)",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "VPN permanent (Always-on VPN)",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "bloquer les connexions sans VPN",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "coupure du VPN",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "protection contre les fuites",
+    "changed": false
+  },
+  "body0": {
+    "text": "Si la connexion VPN s’interrompt un instant, par exemple pendant le redémarrage d’un serveur, vos applications repassent en temps normal par votre connexion habituelle. Le paramètre **Block traffic if the VPN drops** l’empêche : rien ne quitte l’appareil tant que le VPN n’est pas rétabli. C’est ce qu’on appelle souvent un arrêt d’urgence (kill switch). Il est désactivé par défaut.",
+    "changed": true,
+    "why": "« repassent normalement par votre connexion habituelle » était ambigu (normalement = correctement) et redondant."
+  },
+  "body2": {
+    "text": "## Étapes : iPhone, iPad et Mac",
+    "changed": false
+  },
+  "body4": {
+    "text": "1. Ouvrez dosya VPN et accédez à **Settings**.\n2. Sous **Connection**, activez **Block traffic if the VPN drops**.\n3. Déconnectez le VPN, puis reconnectez-le. Le paramètre s’applique dès la connexion suivante.",
+    "changed": false
+  },
+  "body6": {
+    "text": "Pendant que le VPN se reconnecte, vos applications n’ont pas accès à Internet. Elles reprennent dès que la connexion revient.",
+    "changed": false
+  },
+  "body8": {
+    "text": "## Étapes : Windows",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Ouvrez dosya VPN et accédez à **Settings**.\n2. Sous **Connection**, activez **Block traffic if the VPN drops**.",
+    "changed": false
+  },
+  "body12": {
+    "text": "Tant que le VPN est activé, rien ne quitte le PC autrement que par dosya VPN, même pendant le redémarrage d’un serveur. Désactiver le VPN lève le blocage : vous ne restez donc jamais coincé hors ligne après une déconnexion.",
+    "changed": false
+  },
+  "body14": {
+    "text": "## Étapes : Android",
+    "changed": false
+  },
+  "body16": {
+    "text": "Android assure lui-même cette protection. La ligne de l’application ouvre donc les paramètres système au lieu de servir d’interrupteur.",
+    "changed": false
+  },
+  "body18": {
+    "text": "1. Dans dosya VPN, ouvrez **Settings** et touchez **Block traffic if the VPN drops**. Les paramètres VPN d’Android s’ouvrent.\n2. Touchez l’icône en forme d’engrenage à côté de **dosya VPN**.\n3. Activez **Always-on VPN** (VPN permanent), puis **Block connections without VPN**.",
+    "changed": true,
+    "why": "« l’icône d’engrenage » est un calque ; on dit « en forme d’engrenage »."
+  },
+  "body20": {
+    "text": "Avec ces deux options, Android démarre le VPN après un redémarrage et bloque tout le trafic tant que le VPN n’est pas connecté. Le nom exact de ces options varie légèrement selon le fabricant du téléphone.",
+    "changed": true,
+    "why": "« dès que le VPN n’est pas connecté » est illogique (dès que + état négatif) ; singulier plus naturel pour le fabricant."
+  },
+  "body22": {
+    "text": "Attention : cela bloque aussi le trafic quand vous vous déconnectez volontairement. Pour utiliser Internet sans le VPN, désactivez de nouveau **Block connections without VPN**.",
+    "changed": false
+  },
+  "body24": {
+    "text": "## Sous Linux",
+    "changed": false
+  },
+  "body26": {
+    "text": "L’application Linux ne propose pas ce paramètre. Si vous en avez besoin sous Linux, la méthode habituelle est une règle de pare-feu qui n’autorise le trafic que par l’interface VPN. L’application ne gère pas cette règle.",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Résultat attendu",
+    "changed": false
+  },
+  "body30": {
+    "text": "Quand le paramètre est activé, une page en cours de chargement au moment où le VPN se coupe se met simplement en pause. Elle reprend quand la ligne d’état revient à **Connected**, et ne se charge jamais par votre connexion habituelle entre-temps.",
+    "changed": false
+  },
+  "body32": {
+    "text": "## Ce que le paramètre ne couvre pas",
+    "changed": false
+  },
+  "body34": {
+    "text": "- **Changement de ville.** L’application se déconnecte de l’ancienne ville avant de se connecter à la nouvelle. Sur iPhone, iPad et Mac, le blocage ne s’applique que lorsqu’une connexion est active ou en cours de reconnexion : une brève interruption est donc possible.\n- **Avant la première connexion.** Sauf avec le VPN permanent d’Android (Always-on VPN), le trafic n’est pas bloqué tant que vous n’avez pas appuyé sur **Connect**.\n- **Appareils locaux.** Avec le blocage activé, certains appareils de votre réseau, comme les imprimantes ou les appareils sur lesquels vous diffusez, peuvent devenir inaccessibles tant que vous êtes connecté.",
+    "changed": true,
+    "why": "« castez » est un anglicisme et « pendant la connexion » pouvait se lire « pendant l’établissement de la connexion »."
+  },
+  "body36": {
+    "text": "## Si Internet ne fonctionne plus",
+    "changed": false
+  },
+  "body38": {
+    "text": "Avec ce paramètre activé, un VPN qui ne parvient pas à se reconnecter vous laisse hors ligne : c’est voulu. Ouvrez l’application et appuyez sur **Disconnect**, ou désactivez le paramètre. [Pas d’accès à Internet une fois connecté à dosya VPN](/vpn/no-internet-while-connected) propose d’autres vérifications.",
+    "changed": false
+  },
+  "body40": {
+    "text": "## Guides associés",
+    "changed": false
+  },
+  "body42": {
+    "text": "- [Connecter et déconnecter dosya VPN](/vpn/connect-and-disconnect)\n- [Pas d’accès à Internet une fois connecté à dosya VPN](/vpn/no-internet-while-connected)\n- [Configurer dosya VPN sur Android](/vpn/install-android)\n",
+    "changed": false
+  }
+}

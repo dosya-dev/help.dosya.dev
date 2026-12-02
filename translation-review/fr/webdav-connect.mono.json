@@ -1,0 +1,341 @@
+{
+  "title": {
+    "text": "Connectez-vous à dosya avec WebDAV",
+    "changed": false
+  },
+  "summary": {
+    "text": "Configurez l’accès WebDAV à dosya dans Cyberduck avec une clé API et le chemin de votre espace de travail. Vérifiez les octets transférés et les limites d’accès, de transfert et de récupération.",
+    "changed": true,
+    "why": "« avec des écrans vérifiés » ne se dit pas ; phrase recentrée sur la tâche."
+  },
+  "verification": {
+    "text": "Vérifié le 2026-10-14 à partir du code et des tests du dépôt local. Interface web actuelle de création de clé et Cyberduck natif 9.5.4 sur macOS vérifiés le 2026-10-11 avec API/D1/R2 isolés sur les sources actuelles via HTTPS local. Une clé Accès total restreinte à un espace de travail et à WebDAV a listé les six collections, créé un dossier d’essai, importé un échantillon de 58 octets dans All et l’a téléchargé via le client natif. Les téléchargements API/cloud et natif ont été identiques aux octets originaux. Contrôles de protocole : refus d’écriture à la racine et dans les vues intelligentes, rejet de clé invalide et exclusion REST. Quatre suites d’intégration existantes ont réussi 37 tests sans reprise pour méthodes, droits de rôles, ancrages et montages nommés. Le certificat connu de l’environnement local a été accepté à chaque connexion sans confiance permanente. Les certificats de production n’ont pas été vérifiés. Finder, Explorateur Windows, montages Linux, autres versions de clients, montages natifs ancrés ou en lecture seule et production restent non vérifiés. Captures de comptes d’essai et contrôles réels. Visuels et textes répétés relus selon les consignes existantes du guide et le sujet de capture. Migration : apps/help/scripts/rewrite-task-copy.mjs. Aucun comportement du produit modifié ni aucune image modifiée. Relecture complémentaire des sources actuelles : src/pages/developer/webdav.astro ; apps/web/src/pages/integrations/webdav.tsx ; apps/web/src/components/api-keys/create-key-dialog.tsx ; apps/api/src/lib/webdav/auth.ts ; apps/api/src/lib/webdav/path-resolver.ts ; apps/api/src/pages/webdav/[...path].ts ; apps/api/src/lib/webdav/methods/put.ts ; apps/api/src/lib/webdav/methods/get.ts ; apps/api/src/lib/webdav/methods/delete.ts ; apps/api/src/lib/usage/plan-limits.ts ; apps/api/src/lib/versioned-write.ts ; apps/api/src/pages/api/internal/files/trim-versions.ts ; apps/api/src/pages/api/internal/files/purge-trash.ts ; apps/api/src/lib/files/purge.ts ; apps/cron/src/index.ts. Référence officielle : https://docs.cyberduck.io/protocols/webdav/. Commandes externes tirées des sources et vérifiées sur des jeux d’essai locaux temporaires lorsque cela est indiqué. Aucun identifiant de production utilisé ni aucune écriture distante effectuée. Les captures existantes conservent leur portée de vérification initiale. Sources de restauration et révocation des partages : apps/api/src/pages/api/files/[id]/index.ts ; apps/api/src/lib/repo/repo-d1/files.ts ; apps/api/src/lib/folder-trash.ts ; apps/api/src/lib/webdav/views.ts.",
+    "changed": true,
+    "why": "« certificats … pas certifiés » est un non-sens."
+  },
+  "keyword0": {
+    "text": "protocole WebDAV",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "client Cyberduck",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "connecter le stockage",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "clé API",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "dossier All",
+    "changed": false
+  },
+  "keyword5": {
+    "text": "lecteur réseau",
+    "changed": false
+  },
+  "keyword6": {
+    "text": "adresse d’espace de travail",
+    "changed": false
+  },
+  "alt10": {
+    "text": "Formulaire de nouvelle clé API : nom de client WebDAV d’essai et choix Read only, Importation uniquement et Accès total.",
+    "changed": false
+  },
+  "alt11": {
+    "text": "Restrictions de clé API : option Uniquement les protocoles choisis sélectionnée, WebDAV coché et espace de travail d’essai choisi.",
+    "changed": false
+  },
+  "alt12": {
+    "text": "Page WebDAV dosya : point d’accès de l’espace de travail d’essai et consignes d’authentification par adresse e-mail du compte et clé API.",
+    "changed": false
+  },
+  "alt13": {
+    "text": "Fenêtre de connexion Cyberduck WebDAV HTTPS avec champs séparés Server, Port, Username, Password masqué et Path.",
+    "changed": false
+  },
+  "alt14": {
+    "text": "Client Cyberduck natif connecté listant All, Deleted, Documents, Images, Shared et Videos à la racine de l’espace de travail d’essai.",
+    "changed": false
+  },
+  "alt15": {
+    "text": "Cyberduck dans All : échantillon webdav-upload-check.txt importé, taille de 58 octets et dossier WebDAV checks distinct.",
+    "changed": false
+  },
+  "alt16": {
+    "text": "Page Fichiers de dosya montrant le même échantillon webdav-upload-check.txt, importé via le client WebDAV natif.",
+    "changed": true,
+    "why": "Nom de page plus clair."
+  },
+  "body0": {
+    "text": "Ouvrez **Intégrations → WebDAV** dans l’espace de travail voulu et copiez son adresse. Connectez-vous avec **WebDAV sur HTTPS**, l’adresse e-mail de votre compte comme nom d’utilisateur et la clé API `dos_…` complète comme mot de passe. Pour une connexion ordinaire, ouvrez **Tous** avant d’importer : les autres collections racines sont en lecture seule.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Avant de commencer",
+    "changed": false
+  },
+  "body4": {
+    "text": "- Connectez-vous à dosya et choisissez l’espace de travail voulu. Votre rôle doit autoriser WebDAV et les opérations sur fichiers prévues.\n- Utilisez un client WebDAV acceptant HTTPS et l’authentification par nom d’utilisateur et mot de passe. Ce guide utilise Cyberduck sur macOS. D’autres clients peuvent nommer leurs champs différemment.\n- Décidez si le client doit seulement lister et télécharger ou aussi importer et gérer les fichiers. Prévoyez une clé distincte pour ce client afin de pouvoir la remplacer ou la révoquer séparément.\n- Préparez un fichier d’essai sans risque au nom unique. Gardez l’original local pendant la vérification de la destination.\n- Cette connexion vise les fichiers ordinaires de l’espace de travail. Vault fonctionne à part et n’est pas accessible via WebDAV.",
+    "changed": true,
+    "why": "Formulation plus naturelle. « processus » et « exposé » sont des calques."
+  },
+  "body6": {
+    "text": "## Étapes : créer la clé du client",
+    "changed": true,
+    "why": "Un intertitre s’écrit à l’infinitif, pas à l’impératif."
+  },
+  "body8": {
+    "text": "1. **Ouvrez Profil → Clés API.** Sélectionnez **Créer une clé API**. Saisissez un nom reconnaissable dans **À quoi sert-elle ?**, par exemple le client et l’ordinateur.\n2. **Choisissez Que peut-elle faire ?** Sélectionnez **Read only** pour lister et télécharger. Le test d’importation exige **Accès total**, qui permet aussi de déplacer et supprimer dans le périmètre autorisé du compte. **Importation uniquement** ne liste pas les dossiers et ne convient donc pas ici, puisqu’il faut les parcourir.",
+    "changed": true,
+    "why": "« processus de navigation » est un calque."
+  },
+  "body10": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-key-permission-2026-10-11.webp\"><img src=\"/screenshots/webdav-key-permission-2026-10-11.webp\" alt=\"Formulaire de nouvelle clé API : nom de client WebDAV d’essai et choix Read only, Importation uniquement et Accès total.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Choisissez les droits adaptés à l’usage prévu. Cet exemple utilise <strong>Accès total</strong> pour tester une importation. <strong>Read only</strong> suffit pour lister et télécharger. <a href=\"/screenshots/webdav-key-permission-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": true,
+    "why": "« pour la tâche » sonne traduit."
+  },
+  "body12": {
+    "text": "3. **Limitez les protocoles et l’espace de travail.** Ouvrez **Restrictions et expiration**. Dans **Quel périmètre d’accès ? → Protocoles**, sélectionnez **Uniquement les protocoles choisis** et cochez **WebDAV**. Choisissez le bon **Espace**. Vérifiez les limites d’expiration, d’adresse, d’horaires et d’usage définies : elles restent applicables dans le client.",
+    "changed": false
+  },
+  "body14": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\"><img src=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\" alt=\"Restrictions de clé API : option Uniquement les protocoles choisis sélectionnée, WebDAV coché et espace de travail d’essai choisi.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Cette clé d’essai autorise <strong>WebDAV</strong> dans un espace de travail. La restriction de protocole et celle d’espace de travail sont deux réglages distincts. <a href=\"/screenshots/webdav-key-restrictions-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": true,
+    "why": "Tournure plus directe."
+  },
+  "body16": {
+    "text": "4. **Générez et gardez la clé en privé.** Vérifiez le résumé du formulaire et sélectionnez **Générer la clé**. Copiez la clé complète avant de choisir **Terminer** : elle ne s’affiche qu’une fois. Le nom et le préfixe enregistrés ne suffisent pas à authentifier un client. Pour la marche à suivre complète, consultez la [gestion des clés API](/developers/api-key).",
+    "changed": true,
+    "why": "« Voir le processus » est un calque de « See the full workflow »."
+  },
+  "body18": {
+    "text": "## Étapes : connecter l’espace de travail",
+    "changed": true,
+    "why": "Un intertitre s’écrit à l’infinitif."
+  },
+  "body20": {
+    "text": "1. **Copiez l’adresse de l’espace de travail.** Revenez à **Intégrations → WebDAV** et copiez l’URL sous **Point d’accès et identifiants**, avec tout son chemin et le / final. L’ID désigne l’espace de travail ; le segment de nom sert de libellé à la connexion. Gardez les espaces encodés, comme `%20`, dans l’URL copiée.",
+    "changed": true,
+    "why": "« L’ID choisit » est un calque."
+  },
+  "body22": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-endpoint-2026-10-11.webp\"><img src=\"/screenshots/webdav-endpoint-2026-10-11.webp\" alt=\"Page WebDAV dosya : point d’accès de l’espace de travail d’essai et consignes d’authentification par adresse e-mail du compte et clé API.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Copiez l’adresse de <strong>l’espace de travail actuellement choisi</strong>. L’adresse e-mail de votre compte est le nom d’utilisateur et la clé API, le mot de passe. <a href=\"/screenshots/webdav-endpoint-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": true,
+    "why": "Ellipse plus lisible."
+  },
+  "body24": {
+    "text": "2. **Ouvrez la fenêtre de connexion du client.** Dans Cyberduck, sélectionnez **Open Connection**, puis **WebDAV (HTTPS)**. Si votre version affiche **WebDAV (HTTP/SSL)**, il s’agit de l’option sécurisée. La [documentation WebDAV de Cyberduck](https://docs.cyberduck.io/protocols/webdav/) décrit l’authentification HTTPS.\n3. **Saisissez l’adresse et les identifiants.** Si le client accepte une URL entière, collez celle que vous avez copiée. S’il sépare les paramètres, utilisez les champs suivants. Dans Cyberduck, saisissez le chemin dans **Path**, distinct de **Server**.",
+    "changed": true,
+    "why": "Formulation plus naturelle. « celle copiée » est incorrect."
+  },
+  "body26": {
+    "text": "| Champ | Valeur à saisir |\n| --- | --- |\n| Protocol | WebDAV sur HTTPS |\n| Server | `api.dosya.dev` |\n| Port | `443` |\n| Path | Tout ce qui suit l’hôte dans l’URL copiée, dont `/webdav/mount/…/` |\n| Username | Adresse e-mail du compte propriétaire de la clé API |\n| Password | Clé API `dos_…` complète |",
+    "changed": false
+  },
+  "body28": {
+    "text": "Laissez **Anonymous Login** désactivé. Saisissez la clé API dans le champ du mot de passe, et non le mot de passe du compte ni celui d’un lien de partage. N’enregistrez l’identifiant dans le client que si cet ordinateur s’y prête.",
+    "changed": true,
+    "why": "Phrase plus idiomatique."
+  },
+  "body30": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\" alt=\"Fenêtre de connexion Cyberduck WebDAV HTTPS avec champs séparés Server, Port, Username, Password masqué et Path.\" width=\"1040\" height=\"750\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>La fenêtre native sépare <strong>Server</strong> et <strong>Path</strong>. Cette capture utilise un serveur local d’essai. Pour dosya, utilisez <strong>api.dosya.dev</strong>, le port <strong>443</strong> et le chemin copié. <a href=\"/screenshots/webdav-cyberduck-connection-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body32": {
+    "text": "4. **Connectez-vous et inspectez le résultat.** Sélectionnez **Connecter**. Si une autre fenêtre de connexion apparaît, saisissez la même adresse e-mail et la même clé API. Une racine d’espace de travail ordinaire liste **Tout**, **Documents**, **Vidéos**, **Images**, **Partagé** et **Supprimé**. Ouvrez **Tous** pour parcourir les dossiers réels et choisir la destination d’importation.",
+    "changed": false
+  },
+  "body34": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\" alt=\"Client Cyberduck natif connecté listant All, Deleted, Documents, Images, Shared et Videos à la racine de l’espace de travail d’essai.\" width=\"2200\" height=\"1600\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>La racine de connexion ordinaire liste six collections. Ouvrez <strong>All</strong> pour accéder à l’arborescence de dossiers modifiable. Les cinq autres collections sont des vues en lecture seule. <a href=\"/screenshots/webdav-cyberduck-collections-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": true,
+    "why": "« inscriptible » est rare dans ce sens ; phrase incomplète."
+  },
+  "body36": {
+    "text": "## Étapes : vérifiez un transfert d’essai",
+    "changed": false
+  },
+  "body38": {
+    "text": "1. **Choisissez la destination dans All.** Utilisez **Tout** pour la racine ordinaire de l’espace de travail, ou ouvrez un sous-dossier. Créez un dossier d’essai si la clé et votre rôle l’autorisent. La racine de connexion et les cinq vues intelligentes ne sont pas des destinations d’importation.\n2. **Importez l’échantillon.** Dans Cyberduck, utilisez **File → Upload…** et choisissez votre fichier au nom unique. Attendez la fin du transfert. Évitez d’écraser un nom existant pour ce premier contrôle.",
+    "changed": true,
+    "why": "Complément nécessaire en français."
+  },
+  "body40": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\"><img src=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\" alt=\"Cyberduck dans All : échantillon webdav-upload-check.txt importé, taille de 58 octets et dossier WebDAV checks distinct.\" width=\"2200\" height=\"1600\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>L’échantillon importé apparaît à la racine de <strong>All</strong>, sous <strong>webdav-upload-check.txt</strong>, avec sa taille de 58 octets à côté du nom. <a href=\"/screenshots/webdav-cyberduck-files-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body42": {
+    "text": "3. **Vérifiez dans dosya.** Ouvrez **Fichiers** dans le même espace de travail et le même dossier, actualisez si nécessaire et confirmez le nom et la taille. La collection WebDAV **Tout** correspond à l’arborescence ordinaire de l’espace de travail. Ce n’est pas un dossier supplémentaire à chercher dans l’application web.",
+    "changed": false
+  },
+  "body44": {
+    "text": "<figure class=\"help-screenshot\">\n  <a href=\"/screenshots/webdav-destination-2026-10-11.webp\"><img src=\"/screenshots/webdav-destination-2026-10-11.webp\" alt=\"Fichiers dosya montrant le même échantillon webdav-upload-check.txt importé via le client WebDAV natif.\" width=\"1160\" height=\"850\" loading=\"lazy\" decoding=\"async\" /></a>\n  <figcaption>Vérifiez <strong>le même espace de travail et la même destination</strong> dans Fichiers de dosya. L’échantillon a été importé à la racine ordinaire via la collection WebDAV All. <a href=\"/screenshots/webdav-destination-2026-10-11.webp\">Ouvrir la capture en taille réelle</a>.</figcaption>\n</figure>",
+    "changed": false
+  },
+  "body46": {
+    "text": "4. **Vérifiez une copie téléchargée.** Téléchargez l’échantillon via le client vers un autre emplacement local, puis ouvrez-le. Confirmez qu’il correspond au fichier attendu avant d’utiliser la connexion pour d’autres tâches.",
+    "changed": false
+  },
+  "body48": {
+    "text": "## Résultat attendu",
+    "changed": false
+  },
+  "body50": {
+    "text": "Le client affiche les dossiers de l’espace de travail voulu. Avec les droits requis, l’échantillon apparaît dans l’arborescence **Tout** du client et dans **Fichiers** de dosya, et sa copie téléchargée correspond à la source.",
+    "changed": false
+  },
+  "body52": {
+    "text": "Déconnecter le client termine cette connexion sans supprimer les fichiers cloud ni révoquer la clé. Reconnectez-vous avec l’adresse et l’identifiant enregistrés. WebDAV ne crée pas à lui seul de synchronisation de dossiers sur ordinateur et ne garantit pas de copie hors ligne. Si c’est ce que vous cherchez, consultez la [synchronisation de dossiers sur ordinateur](/desktop/sync-folder).",
+    "changed": true,
+    "why": "« paire de synchronisation » et « processus voulu » sont des calques."
+  },
+  "body54": {
+    "text": "## Clés limitées à un dossier et autres limites",
+    "changed": false
+  },
+  "body56": {
+    "text": "Si vous sélectionnez **Choisir un dossier…** lors de la création d’une clé restreinte à un espace de travail, ce dossier devient la racine. Ses enfants apparaissent directement, sans **Tout** ni vues intelligentes. Utilisez l’adresse de montage copiée de l’espace de travail. N’ajoutez pas le nom du dossier d’ancrage devant cette racine. Les clés ancrées fonctionnent via WebDAV et la passerelle S3, mais sont refusées via l’API REST et SFTP. Mettre l’ancrage à la corbeille rend la connexion indisponible jusqu’à sa restauration.",
+    "changed": true,
+    "why": "Formulation plus claire."
+  },
+  "body58": {
+    "text": "Les droits de clé n’ajoutent pas de droits au rôle d’espace de travail. Une connexion réussie ne garantit donc pas le droit d’importer, créer des dossiers, déplacer ou supprimer. L’expiration, les protocoles, les adresses, les horaires et les limites d’usage et de stockage s’appliquent aussi.",
+    "changed": false
+  },
+  "body60": {
+    "text": "Ce guide concerne Cyberduck. Un montage dans le Finder ou l’Explorateur se configure et se comporte différemment. Consultez le [tutoriel de montage WebDAV](https://dosya.dev/tutorials/mount-your-storage-with-webdav/) et la [référence du protocole](https://dosya.dev/developer/webdav/) pour ces cas.",
+    "changed": true,
+    "why": "Tournure plus naturelle. « solutions » ne convient pas ici."
+  },
+  "body62": {
+    "text": "## Transferts et limites de récupération",
+    "changed": false
+  },
+  "body64": {
+    "text": "Un nouveau PUT WebDAV réussi renvoie **201**. Un remplacement au même chemin renvoie **204** et crée une version de fichier dosya. Les deux portent un ETag. Un conflit de nom n’est donc pas un simple avertissement de doublon : vérifiez la destination avant d’accepter l’écrasement. L’historique garde 10 versions par défaut, sauf changement du plafond dans les paramètres de l’espace de travail. Si le propriétaire utilise le forfait gratuit, les anciennes versions peuvent être supprimées au bout de sept jours. Une version conservée uniquement dans l’historique ne remplace pas une copie indépendante et permanente.",
+    "changed": true,
+    "why": "Vocabulaire plus juste. Tournures administratives allégées."
+  },
+  "body66": {
+    "text": "Les importations WebDAV exigent **Content-Length**. Sans longueur, la réponse est **411** avec **Content-Length header is required**. Une longueur de corps incohérente renvoie 400. Le dossier parent doit exister, sinon PUT indique **409 Parent folder does not exist**. Les règles d’extensions, la taille maximale par fichier et le quota de stockage de l’espace de travail s’ajoutent aux limites explicites d’octets de la clé ou du rôle. Un refus de taille peut donner 413, un manque de stockage 507. Les valeurs exactes dépendent de vos règles actuelles. Par ailleurs, une importation WebDAV ne peut pas dépasser environ 100 Mo, quel que soit votre forfait : envoyez les fichiers plus gros via l’application web ou le [point de terminaison S3](/integrations/s3-connect).",
+    "changed": true,
+    "why": "Formulation plus naturelle."
+  },
+  "body68": {
+    "text": "GET accepte une plage d’octets avec **206** et **Content-Range**. Une plage invalide donne **416**. Avant d’envoyer les octets, il vérifie l’accès, les droits de téléchargement et les verrous. Chaque flux peut occuper un emplacement de transfert et entamer le quota quotidien de trafic sortant. HEAD ou 304 sans corps n’est pas un téléchargement de fichier. Si le client ouvre plusieurs flux de plages pour un fichier, réduire seulement le nombre de fichiers simultanés peut ne pas réduire les flux simultanés. Réduisez les transferts ou requêtes de plages parallèles quand une limite explicite les refuse.",
+    "changed": true,
+    "why": "« consommer une place » est un calque."
+  },
+  "body70": {
+    "text": "Les forfaits gratuits et payants peuvent utiliser WebDAV. Les plafonds de requêtes et de simultanéité du forfait ne s’y appliquent pas, mais les limites explicites de clé ou de rôle et le trafic sortant quotidien du forfait s’appliquent toujours. Les limites de fréquence indépendantes sont de **600 requêtes/minute par utilisateur** et **1 200 par IP**. Un 429 peut inclure **Retry-After**. Respectez ce délai au lieu de vous reconnecter en boucle. Une authentification réussie ne contourne pas les conditions d’horaires ou d’adresse.",
+    "changed": true,
+    "why": "« pertinents » est un calque de « relevant ». Phrase incorrecte."
+  },
+  "body72": {
+    "text": "Une suppression faite depuis un client à accès total s’applique au cloud : les fichiers admissibles et les sous-arborescences vont à la corbeille, leurs liens de partage sont révoqués. Votre rôle peut limiter la suppression à vos propres fichiers, donc un dossier de propriété mixte peut être refusé. Les octets en corbeille occupent du stockage jusqu’à la purge. La durée de conservation dépend du forfait effectif du propriétaire : sept jours pour le forfait gratuit, 30 pour les autres, la purge planifiée intervenant après l’échéance. La purge est irréversible. Restaurer un fichier ne recrée pas un lien de partage révoqué. La vue WebDAV **Supprimé** est en lecture seule. Utilisez la corbeille dosya pour restaurer ou supprimer définitivement.",
+    "changed": true,
+    "why": "Sujet infinitif peu naturel. « traitement cron » est du jargon ; phrase restructurée."
+  },
+  "body74": {
+    "text": "## Messages de refus de connexion",
+    "changed": true,
+    "why": "« exacts » ne qualifie pas un refus."
+  },
+  "body76": {
+    "text": "| Statut et réponse | Point à vérifier |\n| --- | --- |\n| 401 **Unauthorized**, avec `WWW-Authenticate: Basic realm=\"dosya.dev\"` | Authentification Basic absente ou mal formée, mauvaise adresse e-mail du propriétaire de la clé, clé invalide, expirée ou révoquée, ou clé de site WordPress. La casse de l’adresse e-mail est ignorée. Le mot de passe complet doit commencer par `dos_`. |\n| 500 **Internal Server Error** à l’authentification | Il s’agit d’une panne du stockage des identifiants, pas d’un mauvais mot de passe. Attendez avant de remplacer une clé valide. |\n| 403 **This API key is not permitted to use WebDAV** | Les protocoles choisis excluent cet accès. |\n| 403 **This API key is pinned to a different workspace** | L’espace de travail du montage diffère de celui imposé par la clé. |\n| 403 **Not a member of this workspace** | Posséder la clé ne suffit pas : il faut être membre de l’espace de travail. |\n| 403 **This API key is anchored outside your permitted folder** | La racine de la clé est incompatible avec le périmètre plus restreint du membre. |\n| 403 **This API key’s anchor folder is no longer available** | Le dossier choisi a été supprimé ou mis à la corbeille. Restaurez l’ancrage autorisé ou créez une clé de remplacement au bon périmètre. |\n| 403 **This role is not permitted to use WebDAV** | Demandez l’accès WebDAV au propriétaire ou à l’administrateur de l’espace de travail. |\n| 403 **API key scope 'read' cannot upload files** | Gardez cette clé en lecture seule ou créez un client d’importation distinct au périmètre adapté. |\n| 423 **Verrouillé** | Le fichier, un dossier parent ou la destination est verrouillé. Résolvez le verrou dans dosya au lieu de retenter un écrasement. |",
+    "changed": true,
+    "why": "Formulation plus directe."
+  },
+  "body78": {
+    "text": "Les vérifications portent, dans l’ordre, sur le chemin et la configuration, la limite IP, l’authentification, le protocole de la clé, les conditions et l’usage, la limite par utilisateur, l’espace de travail, l’appartenance, l’ancrage et le rôle, puis sur les droits sur les fichiers propres à la méthode. Une erreur corrigée peut donc révéler une autre restriction valide. Les ressources masquées et leur contenu semblent inexistants pour qui n’y a pas accès. Deviner un chemin n’élargit pas le montage.",
+    "changed": true,
+    "why": "« L’accès contrôle » est un calque. Phrase calquée et peu claire."
+  },
+  "body80": {
+    "text": "## Dépannage",
+    "changed": false
+  },
+  "body82": {
+    "text": "**Le client redemande le mot de passe ou indique Unauthorized.** Utilisez l’adresse e-mail du propriétaire et la clé API complète. Vérifiez l’expiration et la révocation. Un nom ou préfixe copié ne suffit pas. Remplacez une clé perdue via Profil → Clés API, mettez à jour le client et révoquez l’ancien identifiant si nécessaire.",
+    "changed": false
+  },
+  "body84": {
+    "text": "**Le client indique Forbidden.** Vérifiez **Autorisation**, **Protocoles** et **Périmètre d’accès** de la clé, et l’autorisation WebDAV de votre rôle. Une clé restreinte à un espace de travail ne se connecte pas à un autre. Les restrictions d’adresse et d’horaires peuvent refuser un identifiant valide. Pour changer le rôle, contactez le propriétaire ou l’administrateur.",
+    "changed": false
+  },
+  "body86": {
+    "text": "**Le listage fonctionne, mais les importations échouent.** Pour une connexion ordinaire, utilisez **Tout** ou un sous-dossier. **Documents**, **Vidéos**, **Images**, **Partagé** et **Supprimé** sont en lecture seule. Vérifiez si la clé est Read only, si le rôle autorise les importations et si la destination est verrouillée ou limitée. Créez d’abord tout dossier parent manquant.",
+    "changed": false
+  },
+  "body88": {
+    "text": "**Seuls les enfants d’un dossier apparaissent, sans All.** Vérifiez si la clé ou votre accès de membre à l’espace de travail est limité à un dossier. Ce dossier est la racine de connexion : il est normal qu’il n’apparaisse pas dans la liste de son propre contenu.",
+    "changed": false
+  },
+  "body90": {
+    "text": "**Serveur ou espace de travail introuvable.** Copiez l’adresse actuelle depuis la page d’intégration du bon espace de travail. Gardez son ID et le chemin entier, sans utiliser l’hôte seul ni deviner le nom. En cas de maintenance temporaire ou de limite de fréquence des requêtes, attendez le délai indiqué.",
+    "changed": false
+  },
+  "body92": {
+    "text": "**Avertissement de certificat.** Arrêtez et vérifiez l’adresse HTTPS copiée et l’hôte prévu. Ne contournez pas un avertissement inexpliqué pour réussir une connexion de production. Notez le message exact pour le transmettre à l’assistance.",
+    "changed": true,
+    "why": "« assistance privée » sonne traduit."
+  },
+  "body94": {
+    "text": "**Le client semble avoir réussi, mais la destination manque.** Vérifiez l’espace de travail et le dossier actifs dans les deux interfaces, actualisez et inspectez le résultat du transfert. Confirmez la destination réelle et la copie téléchargée sans vous fier au seul message de connexion ou de fin.",
+    "changed": false
+  },
+  "body96": {
+    "text": "Si le problème persiste, contactez [l’assistance en privé](https://app.dosya.dev/support) avec le client et sa version, le protocole, l’opération et le message d’erreur. Masquez la clé API complète, le champ de mot de passe, les en-têtes d’autorisation et les noms de fichiers privés sur les captures que vous partagez.",
+    "changed": true,
+    "why": "« Masquez » convient mieux pour des captures."
+  },
+  "body98": {
+    "text": "## Questions fréquentes",
+    "changed": false
+  },
+  "body100": {
+    "text": "### Dois-je utiliser mon mot de passe dosya ?",
+    "changed": false
+  },
+  "body102": {
+    "text": "Non. Utilisez l’adresse e-mail du compte comme nom d’utilisateur et la clé API complète comme mot de passe. La clé doit autoriser WebDAV.",
+    "changed": false
+  },
+  "body104": {
+    "text": "### Puis-je importer dans Documents ou Images ?",
+    "changed": false
+  },
+  "body106": {
+    "text": "Ces collections racines sont en lecture seule dans une connexion d’espace de travail ordinaire. Importez dans **Tout** ou le sous-dossier voulu.",
+    "changed": false
+  },
+  "body108": {
+    "text": "### Puis-je limiter le client à un dossier ?",
+    "changed": false
+  },
+  "body110": {
+    "text": "Oui. Choisissez l’espace de travail et le dossier en créant la clé. Ce dossier devient la racine de connexion, sans les collections de tout l’espace de travail.",
+    "changed": false
+  },
+  "body112": {
+    "text": "### Mon Vault est-il connecté ?",
+    "changed": false
+  },
+  "body114": {
+    "text": "Non. WebDAV expose les fichiers ordinaires de l’espace de travail. Pour Vault, passez par Vault dans dosya.",
+    "changed": true,
+    "why": "« son processus » est un calque."
+  },
+  "body116": {
+    "text": "## Guides associés",
+    "changed": false
+  },
+  "body118": {
+    "text": "- [Gestion des clés API](/developers/api-key)\n- [Importer des fichiers et des dossiers](/uploading/files-and-folders)\n- [Restaurer une ancienne version d’un fichier](/files/version-history)\n- [Référence du protocole WebDAV](https://dosya.dev/developer/webdav/)\n- [WebDAV : définition et usages](https://dosya.dev/blog/what-is-webdav/)\n",
+    "changed": true,
+    "why": "Titre de lien à l’infinitif. Titre de lien à l’infinitif."
+  }
+}

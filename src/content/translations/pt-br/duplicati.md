@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Fazer backup com Duplicati via S3, WebDAV ou SFTP",
   "summary": "Configure o dosya como destino de backup, mantenha os volumes dentro do limite e teste uma restauração.",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "Rascunho em português do Brasil preparado em 08-11-2026 com base na revisão 1 do guia em inglês. As verificações do comportamento do produto estão registradas no campo de verificação do guia em inglês. Esta tradução não foi testada com uma conta real nem em um dispositivo físico e ainda precisa de revisão humana por falante nativo.",
+  "lastReviewed": "2026-11-29",
+  "verification": "Rascunho em português do Brasil preparado em 08-11-2026 com base na revisão 1 do guia em inglês. As verificações do comportamento do produto estão registradas no campo de verificação do guia em inglês. Esta tradução não foi testada com uma conta real nem em um dispositivo físico e ainda precisa de revisão humana por falante nativo. Revisão 2 atualizada em 29/11/2026 conforme a revisão 2 em inglês.",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -32,7 +32,7 @@ Duplicati funciona no computador ou NAS e controla criptografia, agendamento, re
 
 ## Etapas: prepare as credenciais
 
-1. Escolha o espaço de destino no dosya. Para S3, abra **Integrações → S3** e copie **Bucket**, o ID do espaço de trabalho.
+1. Escolha o espaço de destino no dosya. Para S3, abra **Integrações → S3** e, em **Configurações de conexão**, copie o nome de bucket em minúsculas que começa com `ws-`. Ele dá acesso ao mesmo espaço que o ID mostrado ao lado de **Bucket**.
 2. Abra **Perfil → Chaves de API → Nova chave de API**. Dê nome ao backup e escolha **Acesso total**. Duplicati precisa listar, enviar, baixar e excluir arquivos para verificar e aplicar retenção.
 3. Em **Restrições e validade**, escolha **Somente os que eu escolher** em **Protocolos** e marque **Gateway S3**, **WebDAV** ou **SFTP** conforme o destino. Escolha o **Espaço de trabalho** e confira restrições de tempo.
 4. Selecione **Gerar chave**. Para WebDAV ou SFTP, guarde agora a chave `dos_…` e use-a como senha.
@@ -50,14 +50,14 @@ Na etapa de destino, selecione **S3 Compatible** em **Select storage type**.
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | Ativado |
-| Bucket name | ID do espaço em Integrações → S3 |
+| Bucket name | Nome em minúsculas `ws-…` de Integrações → S3 |
 | Folder path | Pasta exclusiva, como `duplicati/laptop` |
 | Access Key ID | ID gerado `DOSYA…` |
 | Secret Access Key | Segredo S3 correspondente |
 
-Mantenha **AWS Library**, a opção padrão. MinIO Library recusa IDs de espaço com letras maiúsculas. Use o bucket existente; Duplicati não cria outro espaço de trabalho.
+Mantenha **AWS Library**, a opção padrão. Use o bucket existente; o Duplicati não consegue criar outro espaço de trabalho no dosya. Não digite aqui o ID do espaço: ele tem letras maiúsculas, então o Duplicati o marca como nome de bucket inválido e a MinIO Library o recusa.
 
-Selecione **Test now** e confirme a conexão. Um destino novo deve aparecer vazio. Se o programa pedir para criar bucket, confira ID e acesso da chave.
+Selecione **Test now** e confirme que a conexão funciona antes de continuar. Um destino sem uso deve aparecer vazio. Se o Duplicati oferecer criar um bucket, confira primeiro o nome do bucket e as permissões da chave.
 
 ## Use WebDAV
 
@@ -109,7 +109,7 @@ Deixe Duplicati gerenciar os volumes. Renomear ou excluir volumes separadamente 
 
 ## Problemas comuns
 
-- **Bucket name cannot have upper case**: volte a **AWS Library**.
+- **Bucket name is invalid** ou **Bucket name cannot have upper case**: troque o ID do espaço pelo nome `ws-` em minúsculas de Integrações → S3 e mantenha **AWS Library**. Ele dá acesso ao mesmo espaço, então seus backups atuais continuam onde estão.
 - Conexão ou autenticação falhou: confira TLS/SSL, tipo de credencial, restrição de protocolo e permissões. S3 usa o par de chaves; WebDAV e SFTP usam `dos_…`.
 - Volumes grandes falham: volte **Remote volume size** para 50 MB e examine erros de envio.
 - Pasta SFTP ausente: inclua nome do espaço e crie pastas superiores.

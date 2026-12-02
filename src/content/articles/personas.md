@@ -2,13 +2,13 @@
 {
   "articleId": "hc-personas",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "Find and name people with Personas",
   "summary": "Enable Personas on your device, name people in photos, correct or remove groups, and manage encrypted face data and workspace settings.",
   "category": "files",
   "articleSlug": "personas",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-11-27",
   "verification": "Source-reviewed locally on 2026-11-08 against apps/web/src/pages/personas/index.tsx, apps/web/src/pages/personas/first-run.tsx, apps/web/src/pages/personas/persona.tsx, apps/web/src/pages/settings/personas.tsx, apps/web/src/components/personas/name-field.tsx, apps/web/src/components/personas/progress-card.tsx, apps/web/src/components/layout/global-search.tsx, apps/web/src/i18n/messages/en.json, and src/pages/biometric-data-policy.astro. No device face reading, cross-device synchronization, deletion propagation or recognition accuracy was tested. The linked policy is the repository version dated 2026-11-01.",
   "related": [
     "hc-search-files",
@@ -29,14 +29,14 @@ Personas groups photos by the people in them so you can give them names and find
 
 ## Steps: enable Personas
 
-1. Select the workspace and open **Personas** in the Files sidebar.
+1. Select the workspace and open **Personas** in the Files sidebar. In the mobile app, it is in the side menu of the **Files** tab.
 2. Select **Start reading on this device**.
 3. If prompted, set up your Vault passphrase or unlock with your existing passphrase. Keep your recovery code somewhere safe. [Learn about Vault](/files/vault-overview).
-4. Leave dosya open while your device reads the photos. The progress card shows **Read … photos on this device**.
+4. Keep dosya open in a visible browser tab while it reads. The progress card shows **Read … photos on this device**. Phones can also read in the background, see [Personas on your phone](/files/personas-read-on-phone), and the desktop app reads whenever it is open, see [Personas on a computer](/files/personas-read-on-computer).
 
 The result belongs to you. Enabling Personas does not enable it for other workspace members or share your names and groups with them.
 
-Use **Pause** and **Resume** on the progress card to control reading on this device. If the page says **This browser can't read photos. Your other devices can.**, use another supported device to read them. This browser can still display the people supplied by your other devices.
+Use **Pause** and **Resume** on the progress card to control reading on this device. If the page says **This browser can't read photos. Your other devices can.** (or **This device can't read photos** in the apps), use another supported device to read them, or follow [Fix Personas when photos are not being read](/files/personas-not-reading). This browser can still display the people supplied by your other devices.
 
 Personas reads still images you can access. It leaves out videos, Vault files, hidden or password-locked photos, locked folders, the trash and any folders you choose to skip.
 

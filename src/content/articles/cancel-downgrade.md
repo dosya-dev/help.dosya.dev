@@ -2,13 +2,13 @@
 {
   "articleId": "hc-plan-cancel-downgrade",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Cancel or downgrade without losing track of files",
   "summary": "Schedule cancellation or confirm a smaller plan, understand proration and storage effects, and recover safely before uploads become paused again.",
   "category": "account",
   "articleSlug": "cancel-or-downgrade",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-11-27",
   "verification": "Locally verified against apps/web/src/components/billing/cancel-dialog.tsx, apps/web/src/components/billing/plan-chooser.tsx, apps/api/src/pages/api/billing/cancel.ts, apps/api/src/pages/api/billing/subscription.ts, and apps/api/src/pages/api/billing/cron.ts on 2026-10-14. Production billing was not changed.",
   "related": [
     "hc-plan-choose",
@@ -49,6 +49,8 @@ Files are never automatically deleted because of cancellation or over-quota stat
 The subscription either carries a reversible period-end cancellation or reflects the confirmed smaller plan. Existing files remain readable subject to their normal permissions.
 
 Use **Resume subscription** before the end date to undo cancellation. If a lower plan was chosen accidentally, open **Change plan** again and select the intended tier; the correction can create another Stripe proration.
+
+Bought your plan in the App Store or Google Play? Cancel it there instead, as [managing a store plan](/account/store-plan-manage) explains. To see what happens to your files after a plan ends, read [what happens to an inactive account or an ended plan](/account/inactive-account-ended-plan).
 
 ## Related guides
 

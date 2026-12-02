@@ -60,7 +60,7 @@
       },
       {
         "key": "body0",
-        "source": "WebDAV PUT uploads to the real tree under {keep00035} or an anchored root, while GET downloads from real paths and the flat smart views. **Read only** can download but cannot upload; {keep00036} can upload but cannot download; a client that must verify in both directions needs {keep00037} plus the matching workspace permissions.",
+        "source": "WebDAV PUT uploads to the real tree under {keep00037} or an anchored root, while GET downloads from real paths and the flat smart views. **Read only** can download but cannot upload; {keep00038} can upload but cannot download; a client that must verify in both directions needs {keep00039} plus the matching workspace permissions.",
         "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Upload and download files over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
         "max": 435
       },
@@ -72,9 +72,9 @@
       },
       {
         "key": "body4",
-        "source": "Dosya requires {keep00006} on uploads, streams files above 50 MiB as 10 MiB multipart parts, and checks the actual byte count before commit. Workspace extension/size policy, storage quota, key or role file-size limits, and concurrency limits can reject the transfer before or during byte movement.",
+        "source": "Each WebDAV upload sends the whole file in one request, and one request can carry at most about 100 MB. A larger file is refused with 413 before it reaches your workspace. For bigger files, use the web app, the [S3 endpoint]({keep00033}) with multipart uploads, or [rclone over S3]({keep00034}). Dosya requires {keep00006} on uploads and checks the actual byte count before commit. Workspace extension/size policy, storage quota, key or role file-size limits, and concurrency limits can reject the transfer before or during byte movement.",
         "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Upload and download files over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
-        "max": 393
+        "max": 735
       },
       {
         "key": "body6",
@@ -84,7 +84,7 @@
       },
       {
         "key": "body8",
-        "source": "1. Mount the labelled workspace endpoint with the key-owner email and API key, then open {keep00038} or the anchored root. Choose a writable destination and a uniquely named local sample.\n2. Confirm the key and role can upload, and check remaining storage plus any maximum file size. Upload the sample and wait for the client to receive the final PUT response.\n3. Refresh the destination and compare name and size in Dosya Files. If the client sends {keep00007} with SHA-256/MD5 or {keep00008}, Dosya rejects a mismatch with **Checksum mismatch: the bytes received do not match the digest the client declared**.\n4. Choose a known remote file that the role may download, save it under a new local name, and wait for completion. Dosya supports one byte range at a time and returns 206 for a valid ranged download.\n5. Compare the downloaded size and calculate a local checksum against the trusted source or uploaded sample. Do not assume the displayed modification date alone proves identical content.\n6. Reconnect or relist once to verify persistence. Remove disposable files only after the two-way check, because a permitted WebDAV delete moves cloud content to Trash and revokes its share links.",
+        "source": "1. Mount the labelled workspace endpoint with the key-owner email and API key, then open {keep00040} or the anchored root. Choose a writable destination and a uniquely named local sample.\n2. Confirm the key and role can upload, and check remaining storage plus any maximum file size. Upload the sample and wait for the client to receive the final PUT response.\n3. Refresh the destination and compare name and size in Dosya Files. If the client sends {keep00007} with SHA-256/MD5 or {keep00008}, Dosya rejects a mismatch with **Checksum mismatch: the bytes received do not match the digest the client declared**.\n4. Choose a known remote file that the role may download, save it under a new local name, and wait for completion. Dosya supports one byte range at a time and returns 206 for a valid ranged download.\n5. Compare the downloaded size and calculate a local checksum against the trusted source or uploaded sample. Do not assume the displayed modification date alone proves identical content.\n6. Reconnect or relist once to verify persistence. Remove disposable files only after the two-way check, because a permitted WebDAV delete moves cloud content to Trash and revokes its share links.",
         "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Upload and download files over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
         "max": 1554
       },
@@ -126,7 +126,7 @@
       },
       {
         "key": "body22",
-        "source": "- [Connect with WebDAV]({keep00033})\n- [Connect Dosya to Cyberduck]({keep00034})\n",
+        "source": "- [Connect with WebDAV]({keep00035})\n- [Connect Dosya to Cyberduck]({keep00036})\n",
         "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in integrations. Flow: Upload and download files over WebDAV. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use tu. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
         "max": 142
       }
@@ -136,13 +136,13 @@
     "meta": {
       "articleId": "hc-webdav-transfer-files",
       "locale": "en",
-      "revision": 5,
+      "revision": 6,
       "title": "Upload and download files over WebDAV",
       "summary": "Upload and download files through Dosya WebDAV, verify sizes or checksums, and understand scopes, multipart handling, versions, and transfer errors.",
       "category": "integrations",
       "articleSlug": "webdav-transfer-files",
       "status": "published",
-      "lastReviewed": "2026-10-14",
+      "lastReviewed": "2026-11-27",
       "verification": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/get.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/lib/usage/enforce.ts, apps/api/src/lib/versioned-write.ts, and apps/api/src/pages/webdav/[...path].ts. No production file transfer was run.",
       "related": [
         "hc-webdav-connect",
@@ -155,7 +155,7 @@
         "cloud storage integration"
       ]
     },
-    "body": "WebDAV PUT uploads to the real tree under **All** or an anchored root, while GET downloads from real paths and the flat smart views. **Read only** can download but cannot upload; **Upload only** can upload but cannot download; a client that must verify in both directions needs **Full access** plus the matching workspace permissions.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" alt=\"Four-step workflow for choosing a writable real-tree folder, completing one PUT, comparing its name size and checksum, and downloading known bytes to a new local name.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four-step workflow for choosing a writable real-tree folder, completing one PUT, comparing its name size and checksum, and downloading known bytes to a new local name. <a class=\"workflow-map-full\" href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nDosya requires `Content-Length` on uploads, streams files above 50 MiB as 10 MiB multipart parts, and checks the actual byte count before commit. Workspace extension/size policy, storage quota, key or role file-size limits, and concurrency limits can reject the transfer before or during byte movement.\n\n## Steps\n\n1. Mount the labelled workspace endpoint with the key-owner email and API key, then open **All** or the anchored root. Choose a writable destination and a uniquely named local sample.\n2. Confirm the key and role can upload, and check remaining storage plus any maximum file size. Upload the sample and wait for the client to receive the final PUT response.\n3. Refresh the destination and compare name and size in Dosya Files. If the client sends `OC-Checksum` with SHA-256/MD5 or `Content-MD5`, Dosya rejects a mismatch with **Checksum mismatch: the bytes received do not match the digest the client declared**.\n4. Choose a known remote file that the role may download, save it under a new local name, and wait for completion. Dosya supports one byte range at a time and returns 206 for a valid ranged download.\n5. Compare the downloaded size and calculate a local checksum against the trusted source or uploaded sample. Do not assume the displayed modification date alone proves identical content.\n6. Reconnect or relist once to verify persistence. Remove disposable files only after the two-way check, because a permitted WebDAV delete moves cloud content to Trash and revokes its share links.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-webdav-overview-2026-10-13.webp\" alt=\"Dosya WebDAV overview whose Browse card explicitly lists Open, edit, save files for mounted-drive transfers.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Dosya WebDAV overview whose Browse card explicitly lists Open, edit, save files for mounted-drive transfers. <a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nA PUT without length returns 411; invalid length returns 400; policy or scope refusal returns 403; a too-large file returns 413; quota exhaustion returns 507; protected content returns 423; and usage/concurrency refusal returns 429 with `Retry-After`. An upload body shorter or longer than declared is rejected rather than recorded at the wrong size.\n\nUploading to an existing name creates the next version and changes the current bytes after ETag preconditions pass. `If-Match` and `If-None-Match` can return 412 when another client changed or created the target. Verify state before replaying an ambiguous write.\n\n## Expected result\n\nThe uploaded file appears in the intended Dosya folder with the declared size, the downloaded copy contains the expected bytes, and any checksum comparison passes. Scope, policy, lock, quota, precondition, and usage failures remain distinguishable by their exact status and message.\n\n## Related guides\n\n- [Connect with WebDAV](/integrations/webdav)\n- [Connect Dosya to Cyberduck](/integrations/webdav-cyberduck)\n",
+    "body": "WebDAV PUT uploads to the real tree under **All** or an anchored root, while GET downloads from real paths and the flat smart views. **Read only** can download but cannot upload; **Upload only** can upload but cannot download; a client that must verify in both directions needs **Full access** plus the matching workspace permissions.\n\n<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" alt=\"Four-step workflow for choosing a writable real-tree folder, completing one PUT, comparing its name size and checksum, and downloading known bytes to a new local name.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>Four-step workflow for choosing a writable real-tree folder, completing one PUT, comparing its name size and checksum, and downloading known bytes to a new local name. <a class=\"workflow-map-full\" href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nEach WebDAV upload sends the whole file in one request, and one request can carry at most about 100 MB. A larger file is refused with 413 before it reaches your workspace. For bigger files, use the web app, the [S3 endpoint](/integrations/s3-connect) with multipart uploads, or [rclone over S3](/integrations/rclone). Dosya requires `Content-Length` on uploads and checks the actual byte count before commit. Workspace extension/size policy, storage quota, key or role file-size limits, and concurrency limits can reject the transfer before or during byte movement.\n\n## Steps\n\n1. Mount the labelled workspace endpoint with the key-owner email and API key, then open **All** or the anchored root. Choose a writable destination and a uniquely named local sample.\n2. Confirm the key and role can upload, and check remaining storage plus any maximum file size. Upload the sample and wait for the client to receive the final PUT response.\n3. Refresh the destination and compare name and size in Dosya Files. If the client sends `OC-Checksum` with SHA-256/MD5 or `Content-MD5`, Dosya rejects a mismatch with **Checksum mismatch: the bytes received do not match the digest the client declared**.\n4. Choose a known remote file that the role may download, save it under a new local name, and wait for completion. Dosya supports one byte range at a time and returns 206 for a valid ranged download.\n5. Compare the downloaded size and calculate a local checksum against the trusted source or uploaded sample. Do not assume the displayed modification date alone proves identical content.\n6. Reconnect or relist once to verify persistence. Remove disposable files only after the two-way check, because a permitted WebDAV delete moves cloud content to Trash and revokes its share links.\n\n<figure class=\"help-screenshot\"><a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\"><img src=\"/screenshots/developer-webdav-overview-2026-10-13.webp\" alt=\"Dosya WebDAV overview whose Browse card explicitly lists Open, edit, save files for mounted-drive transfers.\" width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>Dosya WebDAV overview whose Browse card explicitly lists Open, edit, save files for mounted-drive transfers. <a href=\"/screenshots/developer-webdav-overview-2026-10-13.webp\">Open full-size screenshot</a>.</figcaption></figure>\n\nA PUT without length returns 411; invalid length returns 400; policy or scope refusal returns 403; a too-large file returns 413; quota exhaustion returns 507; protected content returns 423; and usage/concurrency refusal returns 429 with `Retry-After`. An upload body shorter or longer than declared is rejected rather than recorded at the wrong size.\n\nUploading to an existing name creates the next version and changes the current bytes after ETag preconditions pass. `If-Match` and `If-None-Match` can return 412 when another client changed or created the target. Verify state before replaying an ambiguous write.\n\n## Expected result\n\nThe uploaded file appears in the intended Dosya folder with the declared size, the downloaded copy contains the expected bytes, and any checksum comparison passes. Scope, policy, lock, quota, precondition, and usage failures remain distinguishable by their exact status and message.\n\n## Related guides\n\n- [Connect with WebDAV](/integrations/webdav)\n- [Connect Dosya to Cyberduck](/integrations/webdav-cyberduck)\n",
     "template": "{text_body0}\n\n{text_body2}\n\n{text_body4}\n\n{text_body6}\n\n{text_body8}\n\n{text_body10}\n\n{text_body12}\n\n{text_body14}\n\n{text_body16}\n\n{text_body18}\n\n{text_body20}\n\n{text_body22}",
     "protectedValues": {
       "keep00000": {
@@ -324,39 +324,49 @@
         "kind": "HTML tag"
       },
       "keep00033": {
+        "value": "/integrations/s3-connect",
+        "sourceValue": "/integrations/s3-connect",
+        "kind": "link destination"
+      },
+      "keep00034": {
+        "value": "/integrations/rclone",
+        "sourceValue": "/integrations/rclone",
+        "kind": "link destination"
+      },
+      "keep00035": {
         "value": "/integrations/webdav",
         "sourceValue": "/integrations/webdav",
         "kind": "link destination"
       },
-      "keep00034": {
+      "keep00036": {
         "value": "/integrations/webdav-cyberduck",
         "sourceValue": "/integrations/webdav-cyberduck",
         "kind": "link destination"
       },
-      "keep00035": {
+      "keep00037": {
         "value": "**All**",
         "sourceValue": "**All**",
         "kind": "catalog UI label",
         "catalogValue": "**Tutto**"
       },
-      "keep00036": {
+      "keep00038": {
         "value": "**Solo caricamento**",
         "sourceValue": "**Upload only**",
         "kind": "catalog UI label"
       },
-      "keep00037": {
+      "keep00039": {
         "value": "**Accesso completo**",
         "sourceValue": "**Full access**",
         "kind": "catalog UI label"
       },
-      "keep00038": {
+      "keep00040": {
         "value": "**All**",
         "sourceValue": "**All**",
         "kind": "catalog UI label",
         "catalogValue": "**Tutti**"
       }
     },
-    "sourceHash": "954afe84540094f40c711afd305aad60236c2654cdff7051747750e1fcc8f869",
-    "translationDate": "2026-11-09"
+    "sourceHash": "6171c039e859d361fba4c8e3a7357382847ada99bf9485096bc69758d0f66d41",
+    "translationDate": "2026-11-27"
   }
 }

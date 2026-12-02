@@ -1,0 +1,228 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Utiliser dosya VPN avec l’application WireGuard ou un routeur",
+    "summary": "Créez des profils WireGuard pour dosya VPN dans l’application web, scannez le code QR ou téléchargez les fichiers, démarrez une ville et activez le tunnel.",
+    "verification": "Vérification locale dans le code source le 2026-11-27, d’après apps/web/src/pages/vpn.tsx, apps/web/src/components/vpn/vpn-profiles.tsx, apps/web/src/components/vpn/vpn-dialogs.tsx, apps/web/src/lib/vpn-config.ts, apps/web/src/lib/vpn-guide.ts, apps/web/src/i18n/messages/en.json et apps/api/src/pages/api/vpn/index.ts. Aucun profil n’a été importé dans un client WireGuard ni dans un routeur pour ce guide.",
+    "keyword0": "profil WireGuard",
+    "keyword1": "fichier conf",
+    "keyword2": "code QR",
+    "keyword3": "VPN sur routeur",
+    "keyword4": "application WireGuard",
+    "body0": "Nos applications ne sont pas obligatoires. Tout client WireGuard peut se connecter à dosya VPN avec un profil issu de l’application web. Cela convient aux routeurs, aux appareils sans application dosya VPN et aux personnes qui utilisent déjà WireGuard.",
+    "body2": "La différence avec nos applications : un client WireGuard ne peut pas démarrer un serveur lui-même. Vous démarrez d’abord la ville sur le web, puis vous activez le tunnel.",
+    "body4": "## Étapes : créer un appareil et ses profils",
+    "body6": "1. Connectez-vous sur [app.dosya.dev](https://app.dosya.dev) et ouvrez **VPN** dans la barre latérale.\n2. Sélectionnez **Add a device**.\n3. Saisissez un **Device name** que vous reconnaîtrez, choisissez le type d’appareil et sélectionnez **Create**.\n4. Transférez les profils sur l’appareil :\n   - **Téléphone ou tablette :** ouvrez l’application WireGuard, touchez **+**, choisissez **Scan from QR code** et scannez le code affiché à l’écran. Utilisez **Profile for** pour afficher le code d’une autre ville.\n   - **Ordinateur ou routeur :** sélectionnez **Download all 20 locations**. Vous obtenez `dosya-vpn-profiles.zip`, avec un fichier `.conf` par ville, nommé par exemple `dosya-de.conf`.\n5. Sélectionnez **I've scanned it** quand vous avez terminé.",
+    "body8": "Conservez le fichier zip téléchargé en lieu sûr. La clé de cet appareil est générée dans votre navigateur et ne nous est jamais envoyée : nous ne pouvons donc pas réafficher ces profils.",
+    "body10": "## Étapes : se connecter",
+    "body12": "1. Sur la page **VPN**, repérez la ville dans la liste **Locations** et sélectionnez **Start**. Son état passe à **Starting** avec un chronomètre, puis à **Ready**. Une ville déjà **Ready** affiche **Connect** et ne demande aucune attente.\n2. Quand la page indique **Ready: turn the tunnel on in the WireGuard app**, activez le profil de cette même ville dans votre client WireGuard.\n3. Surveillez la page. Elle passe à **Connected** avec le nom de votre appareil dès que le serveur voit votre appareil.",
+    "body14": "Si la page affiche **Not connecting?**, désactivez le tunnel, attendez quelques secondes, puis réactivez-le.",
+    "body16": "## Résultat attendu",
+    "body18": "La page **VPN** affiche **Connected** avec le nom de votre appareil. Votre client WireGuard indique une poignée de main (handshake) récente et des données circulant dans les deux sens.",
+    "body20": "## Ajouter des villes à un appareil existant",
+    "body22": "1. Sous **Your devices**, sélectionnez **Get profiles** à côté de l’appareil.\n2. Choisissez l’un des fichiers `.conf` existants de cet appareil. Le fichier est lu dans votre navigateur et n’est envoyé nulle part.\n3. Téléchargez ou scannez les profils des autres villes.",
+    "body24": "Un fichier provenant d’un autre appareil est refusé avec le message **This file belongs to a different device.**",
+    "body26": "## Routeurs et connexions permanentes",
+    "body28": "Importez le fichier `.conf` d’une ville dans les paramètres du client WireGuard de votre routeur. Deux points à prévoir :",
+    "body30": "- Un serveur reste allumé tant qu’un appareil y est connecté : un routeur qui maintient le tunnel actif maintient donc sa ville en marche.\n- Si le routeur perd le tunnel assez longtemps pour que la ville s’éteigne, redémarrez la ville sur la page **VPN** avant que le routeur puisse se reconnecter.",
+    "body32": "Tous les appareils derrière le routeur comptent pour un seul de vos 5 appareils et partagent le même quota mensuel de données.",
+    "body34": "## Détails des profils",
+    "body36": "Les profils font passer tout le trafic IPv4 et IPv6 par le tunnel, utilisent le port UDP 51820 et définissent les serveurs DNS 9.9.9.9 et 149.112.112.112. Si vous modifiez **AllowedIPs** pour n’acheminer qu’une partie du trafic, le reste passe par votre connexion normale.",
+    "body38": "## Guides associés",
+    "body40": "- [Ajouter, consulter et retirer des appareils VPN](/vpn/manage-devices)\n- [Pourquoi le serveur d’une ville met une ou deux minutes à démarrer](/vpn/first-connection-wait)\n- [Configurer dosya VPN sur Linux](/vpn/install-linux)\n"
+  },
+  "terms": [
+    {
+      "en": "dosya VPN",
+      "fr": "dosya VPN",
+      "pos": "name",
+      "where": "product name of the VPN; never translated, lowercase d",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard",
+      "fr": "WireGuard",
+      "pos": "name",
+      "where": "VPN protocol and its official app; never translated",
+      "rejected": []
+    },
+    {
+      "en": "kill switch",
+      "fr": "arrêt d’urgence",
+      "pos": "noun m",
+      "where": "dosya VPN: blocking traffic while the VPN is down; first mention in a guide adds « (kill switch) » because French VPN users search for the English word",
+      "rejected": []
+    },
+    {
+      "en": "quiet location",
+      "fr": "ville inactive",
+      "pos": "noun f",
+      "where": "dosya VPN: a city where no server is running, so connecting takes about 1 to 2 minutes",
+      "rejected": []
+    },
+    {
+      "en": "tunnel",
+      "fr": "tunnel",
+      "pos": "noun m",
+      "where": "dosya VPN: the encrypted WireGuard tunnel; « tunnel chiffré » for encrypted tunnel",
+      "rejected": []
+    },
+    {
+      "en": "device key",
+      "fr": "clé d’appareil",
+      "pos": "noun f",
+      "where": "dosya VPN: the WireGuard key a device makes for itself; « partie privée » and « partie publique » for its two halves",
+      "rejected": []
+    },
+    {
+      "en": "public key",
+      "fr": "clé publique",
+      "pos": "noun f",
+      "where": "dosya VPN and WireGuard profiles",
+      "rejected": []
+    },
+    {
+      "en": "private key",
+      "fr": "clé privée",
+      "pos": "noun f",
+      "where": "dosya VPN and WireGuard profiles",
+      "rejected": []
+    },
+    {
+      "en": "VPN device",
+      "fr": "appareil VPN",
+      "pos": "noun m",
+      "where": "dosya VPN: a phone, tablet, computer or router registered on the account, up to 5",
+      "rejected": []
+    },
+    {
+      "en": "remove (a VPN device)",
+      "fr": "retirer",
+      "pos": "verb",
+      "where": "dosya VPN device list; « supprimer » stays for deleting an app, a server or a configuration",
+      "rejected": []
+    },
+    {
+      "en": "VPN subscription",
+      "fr": "abonnement VPN",
+      "pos": "noun m",
+      "where": "dosya VPN bought by itself in the App Store or Google Play, as opposed to a paid dosya plan (forfait)",
+      "rejected": []
+    },
+    {
+      "en": "store subscription",
+      "fr": "abonnement en boutique",
+      "pos": "noun m",
+      "where": "dosya VPN: a subscription billed by Apple or Google",
+      "rejected": []
+    },
+    {
+      "en": "length (of a VPN subscription)",
+      "fr": "durée",
+      "pos": "noun f",
+      "where": "dosya VPN: the 1, 3, 6 or 12 month term of a subscription",
+      "rejected": []
+    },
+    {
+      "en": "data allowance",
+      "fr": "quota de données",
+      "pos": "noun m",
+      "where": "dosya VPN: the monthly 500 Go traffic limit; « quota mensuel de données »",
+      "rejected": []
+    },
+    {
+      "en": "fair-use allowance",
+      "fr": "quota d’utilisation raisonnable",
+      "pos": "noun m",
+      "where": "dosya VPN: the same monthly limit when the English names fair use",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard profile",
+      "fr": "profil WireGuard",
+      "pos": "noun m",
+      "where": "dosya VPN: a .conf file or QR code for one city, used in a WireGuard client or router",
+      "rejected": []
+    },
+    {
+      "en": "status line",
+      "fr": "ligne d’état",
+      "pos": "noun f",
+      "where": "dosya VPN apps: the short state text above the large button",
+      "rejected": []
+    },
+    {
+      "en": "tray icon",
+      "fr": "icône de la zone de notification",
+      "pos": "noun f",
+      "where": "Windows and Linux desktops; follows « zone de notification » for system tray",
+      "rejected": []
+    },
+    {
+      "en": "on demand (servers)",
+      "fr": "à la demande",
+      "pos": "adverb",
+      "where": "dosya VPN: servers that start when someone connects",
+      "rejected": []
+    },
+    {
+      "en": "DNS lookup",
+      "fr": "requête DNS",
+      "pos": "noun f",
+      "where": "dosya VPN privacy guide",
+      "rejected": []
+    },
+    {
+      "en": "resolver (DNS)",
+      "fr": "résolveur",
+      "pos": "noun m",
+      "where": "dosya VPN privacy guide: Quad9",
+      "rejected": []
+    },
+    {
+      "en": "system extension",
+      "fr": "extension système",
+      "pos": "noun f",
+      "where": "macOS: the network extension the direct-download dosya VPN app installs",
+      "rejected": []
+    },
+    {
+      "en": "traffic",
+      "fr": "trafic",
+      "pos": "noun m",
+      "where": "dosya VPN: data going through the tunnel",
+      "rejected": []
+    },
+    {
+      "en": "home screen (of the VPN app)",
+      "fr": "écran d’accueil",
+      "pos": "noun m",
+      "where": "dosya VPN apps: the screen with the large button",
+      "rejected": []
+    },
+    {
+      "en": "handshake (WireGuard)",
+      "fr": "poignée de main",
+      "pos": "noun f",
+      "where": "WireGuard client status; first mention adds « (handshake) » because WireGuard clients show the English word",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body6": {
+      "term": "The English word occurs only inside an English-only UI label or quoted app message, which the guide keeps verbatim because the dosya VPN apps and the VPN web page are not translated; no French prose term applies."
+    },
+    "body12": {
+      "nbsp": "The colon belongs to the English-only page message **Ready: turn the tunnel on in the WireGuard app**, kept verbatim."
+    },
+    "body14": {
+      "nbsp": "The question mark belongs to the English-only label **Not connecting?**, kept verbatim."
+    },
+    "body28": {
+      "term": "'Import' is rendered by the imperative « Importez », the verb of the fixed term « importation »."
+    },
+    "body36": {
+      "decimal": "9.9.9.9 and 149.112.112.112 are IP addresses."
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": {
+    "text": "Configurer dosya VPN sur Linux",
+    "changed": false
+  },
+  "summary": {
+    "text": "Installez dosya VPN sous Linux au format deb, rpm, AppImage ou snap, accordez au snap son autorisation réseau, connectez-vous à votre compte et lancez le VPN via NetworkManager.",
+    "changed": true,
+    "why": "« Installer en deb, rpm… » est du jargon oral ; « au format » se lit mieux dans un résumé."
+  },
+  "verification": {
+    "text": "Vérification locale dans le code source le 2026-11-27, d’après apps/vpn-linux/Cargo.toml, apps/vpn-linux/build/package.sh, apps/vpn-linux/snap/snapcraft.yaml, apps/vpn-linux/src/tunnel/nm.rs, apps/vpn-linux/src/display.rs, apps/vpn-linux/src/tray.rs, apps/vpn-linux/src/store.rs et apps/vpn-linux/ui/auth.slint. Les paquets n’ont pas été installés sur un ordinateur Linux pour ce guide.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "VPN sous Linux",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "NetworkManager et WireGuard",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "commande snap connect",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "paquets deb, rpm et AppImage",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "VPN Ubuntu",
+    "changed": false
+  },
+  "body0": {
+    "text": "L’application Linux est une petite fenêtre native qui demande à NetworkManager de gérer le tunnel WireGuard. Vous n’avez pas besoin du mot de passe root pour vous connecter.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Conditions requises",
+    "changed": false
+  },
+  "body4": {
+    "text": "- Ubuntu 22.04, Debian 12, Fedora 38 ou une version plus récente, ou une distribution équivalente.\n- Un ordinateur x64 ou Arm64.\n- **NetworkManager** avec prise en charge de WireGuard. La plupart des distributions de bureau l’utilisent déjà. Sur un système qui gère le réseau autrement, utilisez plutôt les [profils WireGuard](/vpn/wireguard-profiles).\n- Un forfait dosya payant ou un abonnement VPN sur votre compte. L’application Linux n’a pas d’écran d’achat.",
+    "changed": true,
+    "why": "« Une version ultérieure d’une distribution similaire » était difficile à comprendre, et ce ne sont pas les systèmes qui « utilisent » des profils mais le lecteur."
+  },
+  "body6": {
+    "text": "## Étapes : installer un paquet",
+    "changed": false
+  },
+  "body8": {
+    "text": "Téléchargez le fichier adapté à votre système depuis la [page dosya VPN](https://dosya.dev/vpn/).",
+    "changed": false
+  },
+  "body10": {
+    "text": "- **Debian, Ubuntu, Mint :** installez le fichier `.deb` avec votre gestionnaire de logiciels, ou exécutez `sudo apt install ./` suivi du nom du fichier.\n- **Fedora, openSUSE :** installez le fichier `.rpm` avec votre gestionnaire de logiciels, ou exécutez `sudo dnf install ./` suivi du nom du fichier.\n- **Toute distribution :** téléchargez l’AppImage, rendez-la exécutable avec `chmod +x`, puis lancez-la.",
+    "changed": false
+  },
+  "body12": {
+    "text": "## Étapes : installer le snap",
+    "changed": false
+  },
+  "body14": {
+    "text": "1. Exécutez `sudo snap install dosya-vpn`.\n2. Autorisez le snap à gérer les connexions réseau :",
+    "changed": false
+  },
+  "body18": {
+    "text": "L’étape 2 n’est nécessaire qu’une fois. Sans elle, la connexion échoue avec un message qui rappelle cette commande.",
+    "changed": false
+  },
+  "body20": {
+    "text": "## Étapes : se connecter au compte, puis au VPN",
+    "changed": false
+  },
+  "body22": {
+    "text": "1. Ouvrez **dosya VPN** depuis le menu des applications.\n2. Choisissez **I already have an account**, puis **Continue with Google**, **Continue with GitHub** ou **Sign in with email**.\n3. Cliquez sur **Connect**. Pour choisir d’abord une autre ville, utilisez **Change** sur la carte **Location**.",
+    "changed": false
+  },
+  "body24": {
+    "text": "## Résultat attendu",
+    "changed": false
+  },
+  "body26": {
+    "text": "La fenêtre affiche **You're protected** et **Connected** avec un minuteur. Dans le menu réseau de votre bureau, une connexion nommée **dosya VPN** est active.",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Bon à savoir",
+    "changed": false
+  },
+  "body30": {
+    "text": "- Le tunnel n’existe que pendant la connexion. Votre clé est conservée dans votre propre dossier de configuration (`~/.config/dosya-vpn`), lisible par vous seul, et n’est jamais écrite dans les paramètres réseau du système.\n- Si votre bureau dispose d’une zone de notification, fermer la fenêtre laisse le VPN actif. Le menu de la zone de notification propose **Open dosya VPN**, **Disconnect** et **Quit dosya VPN**. Sans zone de notification, fermer la fenêtre quitte l’application.\n- L’application Linux n’a pas de paramètre pour bloquer le trafic en cas de coupure du VPN, et elle ne se connecte pas d’elle-même à l’ouverture de session.",
+    "changed": false
+  },
+  "body32": {
+    "text": "## Si la connexion échoue",
+    "changed": false
+  },
+  "body34": {
+    "text": "- **dosya VPN needs NetworkManager with WireGuard support** : NetworkManager est absent, arrêté ou antérieur à la version 1.20. Installez-le ou démarrez-le.\n- **Your system didn't let dosya VPN add a network connection** : vous êtes probablement connecté en SSH ou par une autre session à distance. Lancez la connexion depuis une session ouverte sur l’ordinateur lui-même.",
+    "changed": false
+  },
+  "body36": {
+    "text": "## Guides associés",
+    "changed": false
+  },
+  "body38": {
+    "text": "- [Connecter et déconnecter dosya VPN](/vpn/connect-and-disconnect)\n- [Choisir ou changer la ville de votre VPN](/vpn/choose-location)\n- [Utiliser dosya VPN avec l’application WireGuard ou un routeur](/vpn/wireguard-profiles)\n",
+    "changed": false
+  }
+}

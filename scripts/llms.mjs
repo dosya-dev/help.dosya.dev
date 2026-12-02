@@ -23,6 +23,7 @@ const CATEGORY_ORDER=[
   ['developers','API keys and integrations'],
   ['desktop','Desktop app'],
   ['extension','Browser extension'],
+  ['vpn','dosya VPN'],
   ['integrations','Integrations'],
   ['troubleshooting','Troubleshooting'],
 ];

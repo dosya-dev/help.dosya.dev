@@ -1,9 +1,9 @@
 {
   "target": "ja",
   "results": {
-    "title": "空きストレージを使って大きなファイルをアップロードする",
-    "summary": "ストレージとワークスペースの上限を確認し、大きな転送を継続して、完了したファイルを確認してから元のファイルを削除します。",
-    "verification": "2026-10-14に⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧と関連テストに照らしてソースを確認。管理されたスクリーンショットは架空のローカルデータを使用し、本番ファイルは転送していません。2026-10-23の限定的なソース確認: ⟦KEEPTOKENI⟧はMULTIPART_THRESHOLDを50 × 1024 × 1024、PART_SIZEを10 × 1024 × 1024バイトと定義しています。説明の単位を50 MiBと10 MiBに修正しました。ブラウザでファイルごとに同時送信できるパートは引き続き4件です。本番環境での転送は行っていません。",
+    "title": "空き容量の範囲で大きなファイルをアップロードする",
+    "summary": "ストレージとワークスペースの上限を確認し、大きなファイルの転送を最後まで進め、完了したファイルを確かめてから元のファイルを削除します。",
+    "verification": "2026-10-14に⟦KEEPTOKENA⟧、⟦KEEPTOKENB⟧、⟦KEEPTOKENC⟧、⟦KEEPTOKEND⟧、⟦KEEPTOKENE⟧、⟦KEEPTOKENF⟧、⟦KEEPTOKENG⟧、⟦KEEPTOKENH⟧と関連テストに照らしてソースを確認しました。スクリーンショットは管理された環境で架空のローカルデータを使って撮影し、本番ファイルは転送していません。2026-10-23の限定的なソース確認：⟦KEEPTOKENI⟧はMULTIPART_THRESHOLDを50 × 1024 × 1024、PART_SIZEを10 × 1024 × 1024バイトと定義しています。説明の単位を50 MiBと10 MiBに修正しました。ブラウザでファイルごとに同時送信できるパートは引き続き4件です。本番環境での転送は行っていません。2026-11-22のソース確認：⟦KEEPTOKENJ⟧は、パート数が10,000以内に収まる間はパートの大きさを10 MiBとし、収まらない場合は1 MiB単位で最大32 MiBまで大きくします。そのため1つのファイルの上限は10,000 × 32 MiB = 312.5 GiBです。⟦KEEPTOKENK⟧はそれより大きいファイルをHTTP 413で拒否します。10,000パートという上限は、ストレージのバックエンドが公表しているマルチパートアップロードの上限です。",
     "keyword0": "大きなファイルのアップロード",
     "keyword1": "最大ファイルサイズ",
     "keyword2": "ストレージの残り容量",
@@ -14,121 +14,143 @@
     "alt10": "dosyaワークスペースのHard limitsに最大ファイルサイズ、メンバーのストレージ、総ストレージ、同時アップロード数、ファイル形式のルールが表示されています。",
     "alt11": "dosyaのUpload filesページで大きなアーカイブをアップロード中です。他の例にはQueued、Done、Error、Interrupted、Canceledが表示されています。",
     "alt12": "dosyaのUpload queueに完了したサンプルとDone、View file、Go to locationの操作が表示されています。",
-    "body0": "dosyaのプランにはファイルごとの固定上限は設けられていません。実際の上限は、オーナーアカウントのストレージの残り容量、ワークスペースの残り割り当て、⟦KEEPTOKENBC⟧、⟦KEEPTOKENBD⟧、認証情報固有の上限のうち、適用される最も小さい値です。サイズが上限内でも、ファイル形式やロールのルールによって拒否される場合があります。",
-    "body2": "Webアプリでは、**50 MiB**を超えるファイルに再開可能なマルチパートセッションを使用します。ファイルは**10 MiB**のパートに分割され、ブラウザは**そのファイルのパートを最大4件同時に**送信できます。小さいファイルは1回のリクエストで送信され、再読み込み後は最初からやり直します。確認が終わるまで、元のファイルを変更せずに使える状態にしておいてください。",
+    "body0": "dosyaでは、1つのファイルの上限はプランによって変わりません。無料プランでも有料プランでも、同じ大きさのファイルをアップロードできます。Webアプリでは、1つのファイルは最大**312.5 GiB**（約335 GB）までです。ただしWebDAVでは、1回のアップロードは約100 MBまでです。詳しくは[WebDAVでの転送のガイド](⟦KEEPTOKENAX⟧)を参照してください。その範囲内での実際の上限は、オーナーアカウントのストレージの残り容量、ワークスペースの残り割り当て、⟦KEEPTOKENBH⟧、⟦KEEPTOKENBI⟧、認証情報固有の上限のうち、適用される最も小さい値です。サイズが上限内でも、ファイル形式やロールのルールによって拒否される場合があります。",
+    "body2": "Webアプリでは、**50 MiB**を超えるファイルに再開可能なマルチパートセッションを使用します。ファイルは**10 MiB**のパートに分割され、ブラウザは**そのファイルのパートを最大4件同時に**送信できます。小さいファイルは1回のリクエストで送信され、再読み込みすると最初からやり直しになります。確認が終わるまで、元のファイルを変更せずに使える状態にしておいてください。",
     "body4": "## 始める前に",
-    "body6": "- [dosyaアプリ](⟦KEEPTOKENAU⟧)にサインインし、保存先のワークスペースを選んで、ロールにアップロード権限があることを確認します。\n- サイドバーの下部にあるストレージ表示を確認します。これは現在のワークスペースの表示です。ワークスペースを切り替えると表示される容量も変わります。\n- ワークスペースのオーナーまたは管理者に、⟦KEEPTOKENBE⟧で最大ファイルサイズ、メンバーごとのストレージ上限、ワークスペース全体の上限、ファイル形式の制限が適用されているか確認します。\n- 元ファイルの表示サイズより多めに空き容量を残します。アップロード上限の案内は最大**60秒**キャッシュされ、サーバーがこのアップロードを計測する前に別のタブやメンバーが容量を使う場合があります。\n- 結果が⟦KEEPTOKENBF⟧になるまでブラウザのタブを開き、デバイスをスリープさせず、元ファイルをそのまま置いておきます。",
+    "body6": "- [dosyaアプリ](⟦KEEPTOKENAY⟧)にサインインし、保存先のワークスペースを選んで、ロールにアップロード権限があることを確認します。\n- サイドバーの下部にあるストレージ表示を確認します。表示されるのは現在のワークスペースの容量で、ワークスペースを切り替えると変わります。\n- ワークスペースのオーナーまたは管理者に、⟦KEEPTOKENBJ⟧で最大ファイルサイズ、メンバーごとのストレージ上限、ワークスペース全体の上限、ファイル形式の制限が適用されているか確認してもらいます。\n- 空き容量は元ファイルのサイズより余裕を持たせておきます。アップロード上限の情報は最大**60秒**キャッシュされるため、サーバーがこのアップロードを計上する前に、別のタブや他のメンバーが容量を使うことがあります。\n- 結果が⟦KEEPTOKENBK⟧になるまで、ブラウザのタブを開いたままにし、デバイスをスリープさせず、元ファイルもそのままにしておきます。",
     "body8": "## 手順：容量とワークスペースの上限を確認する",
-    "body10": "1. **正しいワークスペースを選択します。** アプリのサイドバー上部でワークスペース名を確認します。\n2. **使用可能なストレージを確認します。** サイドバー下部のストレージ表示を確認します。使用可能な容量と、OSに表示される元ファイルのサイズを比べます。\n3. **ワークスペースのルールを確認します。** ロールに該当する設定の変更が許可されている場合は、⟦KEEPTOKENBG⟧を開きます。⟦KEEPTOKENBH⟧、⟦KEEPTOKENBI⟧、⟦KEEPTOKENBJ⟧、⟦KEEPTOKENBK⟧、⟦KEEPTOKENBL⟧、⟦KEEPTOKENBM⟧を確認します。許可されていない場合は、ワークスペースの管理者に値の確認を依頼します。\n4. **適用される最も厳しい上限を使います。** プランのストレージ残量があっても、それより低いワークスペースのファイルサイズやメンバーの上限は優先されます。プランの容量内でもワークスペースのポリシーで拒否される場合があります。\n5. **テストには安全なサンプルを選びます。** 機密情報を含まず、操作を試すのに十分な大きさで、ストレージに余裕を残せる小ささのファイルを使ってください。",
-    "body12": "⟦KEEPTOKENN⟧\n  ⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧\n  ⟦KEEPTOKENR⟧ワークスペースにはプランの使用可能容量より低い上限を設定できます。ストレージ表示だけで判断する前に、適用されるすべての項目を確認してください。表示値は架空のローカルデータです。⟦KEEPTOKENS⟧スクリーンショットを原寸大で開く⟦KEEPTOKENT⟧。⟦KEEPTOKENU⟧\n⟦KEEPTOKENV⟧",
+    "body10": "1. **正しいワークスペースを選択します。** アプリのサイドバー上部でワークスペース名を確認します。\n2. **使用可能なストレージを確認します。** サイドバー下部のストレージ表示を確認します。使用可能な容量と、OSに表示される元ファイルのサイズを比べます。\n3. **ワークスペースのルールを確認します。** ロールに該当する設定の変更が許可されている場合は、⟦KEEPTOKENBL⟧を開きます。⟦KEEPTOKENBM⟧、⟦KEEPTOKENBN⟧、⟦KEEPTOKENBO⟧、⟦KEEPTOKENBP⟧、⟦KEEPTOKENBQ⟧、⟦KEEPTOKENBR⟧を確認します。許可されていない場合は、ワークスペースの管理者に値の確認を依頼します。\n4. **適用される最も厳しい上限を使います。** プランのストレージに残りがあっても、ワークスペースのファイルサイズ上限やメンバーの上限がそれより低ければ、そちらが優先されます。プランの容量内でもワークスペースのポリシーで拒否される場合があります。\n5. **テストには安全なサンプルを選びます。** 機密情報を含まず、操作を試すのに十分な大きさで、ストレージに余裕を残せる小ささのファイルを使ってください。",
+    "body12": "⟦KEEPTOKENQ⟧\n  ⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧\n  ⟦KEEPTOKENU⟧ワークスペースにはプランの使用可能容量より低い上限を設定できます。ストレージ表示だけで判断せず、適用されるすべての項目を確認してください。表示値は架空のローカルデータです。⟦KEEPTOKENV⟧スクリーンショットを原寸大で開く⟦KEEPTOKENW⟧。⟦KEEPTOKENX⟧\n⟦KEEPTOKENY⟧",
     "body14": "## 手順：大きなファイルをアップロードして状況を確認する",
-    "body16": "1. ⟦KEEPTOKENBN⟧を開き、⟦KEEPTOKENBO⟧を選択します。ファイルを追加する前に保存先を確認します。\n2. ⟦KEEPTOKENBP⟧を選択し、元ファイルを選んで確定します。このページには⟦KEEPTOKENBQ⟧と⟦KEEPTOKENBR⟧の両方のロール権限が必要です。ドロップ領域の代わりに権限の通知が表示される場合は、ロール管理者に不足している権限を付与してもらってください。\n3. ⟦KEEPTOKENBS⟧または右下のアップロード一覧でファイルを探します。転送中は進捗率と転送済みバイト数が表示されます。⟦KEEPTOKENBT⟧の項目は転送枠を待っています。別のファイルが先に実行中というだけで問題が起きたわけではありません。\n4. タブを開いたままにし、デバイスをスリープさせないでください。dosyaのWebアプリ内の別のページに移動しても全体のアップロード一覧は動作し続けますが、タブを閉じるか再読み込みするとブラウザが元ファイルにアクセスできなくなる場合があります。\n5. 接続が不安定な場合は⟦KEEPTOKENBU⟧を下げます。ブラウザでは**1～5**を選択でき、選択値とワークスペースの⟦KEEPTOKENBV⟧設定のうち低い方が使われます。別のタブがサーバーの枠をすべて使っている場合、dosyaは3秒待って該当行を最大5回再試行し、それでも進まなければエラーにします。\n6. ⟦KEEPTOKENBW⟧になるまで待ちます。進捗が100%近くになっても完了ではありません。サービスが処理を終えてファイルを記録する必要があります。",
-    "body18": "⟦KEEPTOKENW⟧\n  ⟦KEEPTOKENX⟧⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧\n  ⟦KEEPTOKENAA⟧転送中のアーカイブには進捗率とバイト数が表示されます。Queuedは転送枠を待っており、Interruptedは元ファイルを使って復旧できます。ファイル名と状態は管理されたローカルの例です。⟦KEEPTOKENAB⟧スクリーンショットを原寸大で開く⟦KEEPTOKENAC⟧。⟦KEEPTOKENAD⟧\n⟦KEEPTOKENAE⟧",
+    "body16": "1. ⟦KEEPTOKENBS⟧を開き、⟦KEEPTOKENBT⟧を選択します。ファイルを追加する前に保存先を確認します。\n2. ⟦KEEPTOKENBU⟧から元ファイルを選んで確定します。このページには⟦KEEPTOKENBV⟧と⟦KEEPTOKENBW⟧の両方のロール権限が必要です。ドロップ領域の代わりに権限の通知が表示される場合は、ロール管理者に不足している権限を付与してもらってください。\n3. ⟦KEEPTOKENBX⟧または右下のアップロード一覧でファイルを探します。転送中は進捗率と転送済みバイト数が表示されます。⟦KEEPTOKENBY⟧の項目は空き枠を待っています。先に別のファイルを転送しているためで、問題が起きたわけではありません。\n4. タブを開いたままにし、デバイスをスリープさせないでください。dosyaのWebアプリ内の別のページに移動してもアプリ全体のアップロード一覧は動作を続けますが、タブを閉じるか再読み込みするとブラウザが元ファイルにアクセスできなくなる場合があります。\n5. 接続が不安定な場合は⟦KEEPTOKENBZ⟧を下げます。ブラウザでは**1～5**を選択でき、選択値とワークスペースの⟦KEEPTOKENCA⟧設定のうち低い方が使われます。別のタブがサーバーの枠をすべて使っている場合、dosyaは3秒待って該当行を最大5回再試行し、それでも進まなければエラーにします。\n6. ⟦KEEPTOKENCB⟧になるまで待ちます。進捗が100%近くになっても、まだ完了ではありません。サーバー側で処理が終わり、ファイルが記録されるまで待つ必要があります。",
+    "body18": "⟦KEEPTOKENZ⟧\n  ⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧\n  ⟦KEEPTOKENAD⟧転送中のアーカイブには進捗率とバイト数が表示されます。Queuedは空き枠を待っている状態で、Interruptedは元ファイルを使えば復旧できます。ファイル名と状態は、ローカル環境で用意した例です。⟦KEEPTOKENAE⟧スクリーンショットを原寸大で開く⟦KEEPTOKENAF⟧。⟦KEEPTOKENAG⟧\n⟦KEEPTOKENAH⟧",
     "body20": "## 手順：完了したファイルを確認する",
-    "body22": "1. 対象の行が⟦KEEPTOKENBX⟧になったことを確認します。\n2. 完了した行から⟦KEEPTOKENBY⟧または⟦KEEPTOKENBZ⟧を選択します。\n3. ⟦KEEPTOKENCA⟧でワークスペース、フォルダー、ファイル名、表示サイズを確認します。重要なデータは完了したファイルをダウンロードまたは開き、可能であれば独自のチェックサムやアプリケーションでの確認を行います。\n4. 確認が成功するまで元ファイルを残します。完了したキューの行を消去しても、転送履歴が表示から消えるだけです。保存されたファイルの検証や削除は行われません。",
-    "body24": "⟦KEEPTOKENAF⟧\n  ⟦KEEPTOKENAG⟧⟦KEEPTOKENAH⟧⟦KEEPTOKENAI⟧\n  ⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧Done⟦KEEPTOKENAL⟧はdosyaが転送を完了したことを示します。元ファイルを削除する前に⟦KEEPTOKENAM⟧View file⟦KEEPTOKENAN⟧または⟦KEEPTOKENAO⟧Go to location⟦KEEPTOKENAP⟧で保存された結果を確認してください。⟦KEEPTOKENAQ⟧スクリーンショットを原寸大で開く⟦KEEPTOKENAR⟧。⟦KEEPTOKENAS⟧\n⟦KEEPTOKENAT⟧",
+    "body22": "1. 対象の行が⟦KEEPTOKENCC⟧になったことを確認します。\n2. 完了した行から⟦KEEPTOKENCD⟧または⟦KEEPTOKENCE⟧を選択します。\n3. ⟦KEEPTOKENCF⟧でワークスペース、フォルダー、ファイル名、表示サイズを確認します。重要なデータの場合は、完了したファイルをダウンロードするか開いて、可能であれば自分でチェックサムを照合したり、アプリで開いたりして確かめます。\n4. 確認が成功するまで元ファイルを残します。完了したキューの行を消去しても、転送履歴が表示から消えるだけです。保存されたファイルの検証や削除は行われません。",
+    "body24": "⟦KEEPTOKENAI⟧\n  ⟦KEEPTOKENAJ⟧⟦KEEPTOKENAK⟧⟦KEEPTOKENAL⟧\n  ⟦KEEPTOKENAM⟧⟦KEEPTOKENAN⟧Done⟦KEEPTOKENAO⟧はdosyaが転送を完了したことを示します。元ファイルを削除する前に⟦KEEPTOKENAP⟧View file⟦KEEPTOKENAQ⟧または⟦KEEPTOKENAR⟧Go to location⟦KEEPTOKENAS⟧で保存された結果を確認してください。⟦KEEPTOKENAT⟧スクリーンショットを原寸大で開く⟦KEEPTOKENAU⟧。⟦KEEPTOKENAV⟧\n⟦KEEPTOKENAW⟧",
     "body26": "## 想定される結果",
-    "body28": "アップロードが⟦KEEPTOKENCB⟧になり、保存先に正しい名前とサイズの目的のファイルが保存されます。ファイルを開くかダウンロードでき、独自に整合性を確認した場合は元ファイルと一致します。",
-    "body30": "ファイルがDoneにならない場合は元ファイルを残し、表示された状態を調べてください。経過時間、いっぱいに見える進捗バー、消えたキューの行から完了したと判断しないでください。",
+    "body28": "アップロードが⟦KEEPTOKENCG⟧になり、保存先に、正しい名前とサイズでファイルが保存されます。ファイルを開いたりダウンロードしたりでき、自分で整合性を確認すると元ファイルと一致します。",
+    "body30": "ファイルがDoneにならない場合は元ファイルを残し、表示された状態を調べてください。経過時間や、いっぱいに見える進捗バー、キューから消えた行を根拠に、完了したと判断しないでください。",
     "body32": "## 上限と復旧に関する注意事項",
-    "body34": "- 実際の上限は、使用可能なストレージ、ワークスペースの最大ファイルサイズ、メンバーごとのストレージ、ワークスペース全体のストレージ、ファイル形式のルール、アップロード権限のうち、関連する最も厳しい制約です。\n- マルチパートセッションではサーバーが確認したパートが保持されます。再開時には到着したパート番号をサーバーに問い合わせ、不足分を送信します。1回のリクエストによるアップロードでは転送済みの一部を再利用できません。\n- 再読み込み後、ブラウザは元ファイルのオブジェクトを保持していません。⟦KEEPTOKENCC⟧の行から元ファイルの再選択を求められる場合があります。dosyaは名前とサイズを確認しますが、内容の整合性を保証するものではありません。\n- このブラウザに保持される転送行は最新の**50**件だけです。完了したアップロードの永続的な記録はキュー履歴ではなく⟦KEEPTOKENCD⟧の保存先で確認してください。\n- ブラウザのストレージが消去されたり、セッションの期限が切れたり、ワークスペースのポリシーが変わったりする場合があります。再開可能な転送でも無期限の復旧は保証されません。\n- 無料プランのストレージ容量と転送容量は別です。[無料プランの利用枠](⟦KEEPTOKENAV⟧)を参照し、継続的な自動化を計画する前に最新の公開ポリシーを確認してください。",
+    "body34": "- どのプランでも、1つのファイルの上限は**312.5 GiB**です。これより大きいファイルは転送が始まる前に拒否され、⟦KEEPTOKENL⟧というメッセージが表示されます。\n- その範囲内での実際の上限は、使用可能なストレージ、ワークスペースの最大ファイルサイズ、メンバーごとのストレージ、ワークスペース全体のストレージ、ファイル形式のルール、アップロード権限のうち、関連する最も厳しい制約です。\n- マルチパートセッションではサーバーが確認したパートが保持されます。再開時は、サーバーに届いているパート番号を問い合わせ、足りない分を送信します。1回のリクエストによるアップロードでは転送済みの一部を再利用できません。\n- 再読み込み後、ブラウザは元ファイルのオブジェクトを保持していません。⟦KEEPTOKENCH⟧の行から元ファイルの再選択を求められる場合があります。dosyaは名前とサイズを確認しますが、内容の整合性を保証するものではありません。\n- このブラウザに保持される転送行は最新の**50**件だけです。完了したアップロードの永続的な記録はキュー履歴ではなく⟦KEEPTOKENCI⟧の保存先で確認してください。\n- ブラウザのストレージが消去されたり、セッションの期限が切れたり、ワークスペースのポリシーが変わったりする場合があります。再開可能な転送でも、いつまでも復旧できるとは限りません。\n- 無料プランのストレージ容量と転送容量は別です。[無料プランの利用枠](⟦KEEPTOKENAZ⟧)を参照し、継続的な自動化を計画する前に最新の公開ポリシーを確認してください。",
     "body36": "## トラブルシューティング",
-    "body38": "**ファイルが使用可能なストレージより小さいのに拒否されます。** 行の内容を正確なポリシーメッセージ⟦KEEPTOKENJ⟧、⟦KEEPTOKENK⟧、⟦KEEPTOKENL⟧と比較してください。サイドバーの容量がこれらの制限より優先されることはありません。",
-    "body40": "**ファイルが長時間Queuedのままです。** 他の転送中の行と⟦KEEPTOKENCE⟧を確認してください。行が⟦KEEPTOKENM⟧で終了した場合は、元ファイルを繰り返し追加せず、別のセッションが完了するまで待ってください。",
-    "body42": "**転送にErrorが表示されます。** 再試行前に正確なメッセージを読んでください。接続を回復するか、示されたストレージ、権限、保存先、ファイル形式の問題を解決してください。Retryを繰り返し押してもワークスペースの制限は解除されません。",
-    "body44": "**再読み込み後にInterruptedが表示されます。** 右下のアップロード一覧を展開し、⟦KEEPTOKENCF⟧を選択して、変更していない元ファイルを選んでください。復旧の全手順は[アップロードの問題を解決する](⟦KEEPTOKENAW⟧)を参照してください。",
-    "body46": "**転送が100%になったのにDoneと表示されません。** dosyaがリクエストを完了するまでタブを開いたままにします。ErrorまたはInterruptedに変わった場合はその状態に応じて対処します。別のコピーを開始する前にFilesを確認してください。",
+    "body38": "**ファイルが使用可能なストレージより小さいのに拒否されます。** 行に表示されたメッセージが、ポリシーメッセージ⟦KEEPTOKENM⟧、⟦KEEPTOKENN⟧、⟦KEEPTOKENO⟧のどれに当たるかを確認してください。サイドバーの容量がこれらの制限より優先されることはありません。",
+    "body40": "**ファイルが長時間Queuedのままです。** ほかに転送中の行がないか、⟦KEEPTOKENCJ⟧の設定とあわせて確認してください。行が⟦KEEPTOKENP⟧というメッセージで止まった場合は、元ファイルを繰り返し追加せず、別のセッションが完了するまで待ってください。",
+    "body42": "**転送にErrorが表示されます。** 再試行する前に正確なメッセージを読んでください。接続を回復するか、示されたストレージ、権限、保存先、ファイル形式の問題を解決してください。Retryを繰り返し押してもワークスペースの制限は解除されません。",
+    "body44": "**再読み込み後にInterruptedが表示されます。** 右下のアップロード一覧を展開し、⟦KEEPTOKENCK⟧を選択して、変更していない元ファイルを選んでください。復旧の全手順は[アップロードの問題を解決する](⟦KEEPTOKENBA⟧)を参照してください。",
+    "body46": "**転送が100%になったのにDoneと表示されません。** dosyaがリクエストを完了するまでタブを開いたままにしてください。ErrorまたはInterruptedに変わった場合は、その状態に応じて対処してください。別のコピーを開始する前にFilesを確認してください。",
     "body48": "**ワークスペースの空き容量がほとんどありません。** バージョン、ゴミ箱、保持要件を確認してから不要なデータを削除するか、容量を追加してください。削除前に現在のワークスペースを確認してください。",
     "body50": "## よくある質問",
     "body52": "### 最大ファイルサイズはいくつですか？",
-    "body54": "dosyaはプラン単位のファイルごとの上限を公表していません。ワークスペースがより低い上限を設定している場合や別のルールが適用される場合を除き、そのファイルに使用可能なストレージが実際の上限です。",
+    "body54": "1つのファイルは最大**312.5 GiB**（約335 GB）までアップロードでき、この上限は無料プランでも有料プランでも同じです。その範囲内では、使えるストレージの残りが実際の上限になります。ただし、ワークスペースでより低い上限が設定されている場合や、別のルールが適用される場合は、そちらが優先されます。",
     "body56": "### ワークスペースのオーナーはより低い上限を設定できますか？",
-    "body58": "はい。オーナーまたは管理者はHard limitsで⟦KEEPTOKENCG⟧を設定できます。メンバー、総ストレージ、同時実行数、ファイル形式のルールも設定できます。",
+    "body58": "はい。オーナーまたは管理者はHard limitsで⟦KEEPTOKENCL⟧を設定できます。メンバーごとの上限、総ストレージ、同時実行数、ファイル形式のルールも設定できます。",
     "body60": "### 大きなファイルのアップロード中にアプリを操作できますか？",
-    "body62": "はい。全体のアップロード一覧の処理中もWebアプリ内を移動できます。タブを開いたままにしてください。タブを閉じるか再読み込みすると、ブラウザが元ファイルにアクセスできなくなる場合があります。",
-    "body64": "## 関連ガイド",
-    "body66": "- [ファイルとフォルダーをアップロードする](⟦KEEPTOKENAX⟧)\n- [アップロードの進捗と転送状態を理解する](⟦KEEPTOKENAY⟧)\n- [アップロードの問題を解決する](⟦KEEPTOKENAZ⟧)\n- [無料プランの利用枠](⟦KEEPTOKENBA⟧)\n- [大きなアップロードができない理由](⟦KEEPTOKENBB⟧)\n"
+    "body62": "はい。アプリ全体のアップロード一覧で処理が続いている間もWebアプリ内を移動できます。タブを開いたままにしてください。タブを閉じるか再読み込みすると、ブラウザが元ファイルにアクセスできなくなる場合があります。",
+    "body64": "アップロードの前後でファイルのチェックサムを比べるには、dosyaの無料のチェックサム計算ツールを使ってください。[dosyaの無料ブラウザツールを使う](⟦KEEPTOKENBB⟧)で紹介しています。",
+    "body66": "## 関連ガイド",
+    "body68": "- [ファイルとフォルダーをアップロードする](⟦KEEPTOKENBC⟧)\n- [アップロードの進捗と転送状態を理解する](⟦KEEPTOKENBD⟧)\n- [アップロードの問題を解決する](⟦KEEPTOKENBE⟧)\n- [無料プランの利用枠](⟦KEEPTOKENBF⟧)\n- [大きなアップロードができない理由](⟦KEEPTOKENBG⟧)"
   },
-  "terms": [],
+  "terms": [
+    {
+      "en": "checksum calculator",
+      "ja": "チェックサム計算ツール",
+      "pos": "noun",
+      "where": "dosya free browser tools: the tool that computes a file checksum in the browser",
+      "rejected": []
+    },
+    {
+      "en": "free browser tools",
+      "ja": "無料ブラウザツール",
+      "pos": "noun",
+      "where": "dosya's free in-browser tools hub (help guide title: dosyaの無料ブラウザツールを使う)",
+      "rejected": []
+    }
+  ],
   "notes": {
     "summary": {
-      "term": "元ファイル refers to the original source file."
+      "term": "「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。"
     },
     "verification": {
-      "punct": "Colon and commas preserve technical provenance and numeric expressions.",
-      "term": "サイズ refers to file or screenshot size, not plan capacity."
+      "decimal": "日本語ボイスガイドは小数点にピリオドを使い、小数のコンマを使わないと定めています（312.5 GiB）。",
+      "term": "「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。 「concurrency」: 同時に実行できる転送やリクエストの数を指すため、「同時実行」「同時送信」と訳しています。"
     },
     "keyword1": {
-      "term": "サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "alt10": {
-      "term": "Hard limits is preserved as an English screen label. サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「hard limits」: スクリーンショット内の英語の見出し（Hard limits）をそのまま示しているため、訳語を当てていません。 「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "alt11": {
-      "term": "Queued is preserved as the English status displayed."
+      "term": "「queued」: 英語のままのスクリーンショット内の状態名、または状態の一般的な説明であり、カタログの待機中ラベルを当てる箇所ではありません。"
     },
     "alt12": {
-      "term": "Location occurs in the preserved English control name. File occurs in the preserved English control name. Upload queue is the English screen name shown."
+      "term": "「location」: 英語のままのスクリーンショット内の操作名（Go to location）を示しているため、訳語を当てていません。 「file」: 英語のままのスクリーンショット内の操作名（View file）の一部です。 「upload queue」: 英語のままのスクリーンショット内の画面名（Upload queue）を示しています。"
+    },
+    "body0": {
+      "nbsp": "日本語ボイスガイドは数値とLatin単位の間に半角スペースを指定しています。",
+      "decimal": "日本語ボイスガイドは小数点にピリオドを使い、小数のコンマを使わないと定めています（312.5 GiB）。"
     },
     "body2": {
-      "term": "Webアプリ is used. 元ファイル refers to the original source file."
+      "term": "「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。"
     },
     "body6": {
-      "term": "Leave means retain headroom, not exit a workspace. Restriction refers to file-type or workspace rules, not restricted processing. Source refers to the original file, not a remote import source. Place means retain the file in its current location, not a family place. 保存先 refers to an upload location, not remote import."
+      "term": "「leave」: 「余裕を残す」「そのままにする」の意味であり、ワークスペースからの退出ではありません。 「restriction」: ワークスペースのファイル形式などの制限を指し、データ主体の処理の制限ではありません。 「source」: ソースコードの確認、またはアップロードする元ファイルを指し、リモートインポートのインポート元ではありません。 「place」: 「そのまま置いておく」の意味であり、枠ではありません。 「destination」: アップロードの保存先・移動先を指し、リモートインポートのインポート先ではありません。"
     },
     "body10": {
-      "term": "Leave means retain headroom, not exit a workspace. 操作 describes the upload workflow naturally. 開く refers to opening a page or file, not opening a message. Source refers to the original file, not a remote import source."
+      "term": "「leave」: 「余裕を残す」「そのままにする」の意味であり、ワークスペースからの退出ではありません。 「workflow」: workflowは画面上の操作の流れを指すため、「手順」「操作」と訳しています。 「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「source」: ソースコードの確認、またはアップロードする元ファイルを指し、リモートインポートのインポート元ではありません。"
     },
     "body12": {
-      "term": "開く refers to opening a page or file, not opening a message."
+      "term": "「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。"
     },
     "body16": {
-      "term": "開く refers to opening a page or file, not opening a message. Webアプリ is used. Source refers to the original file, not a remote import source. 元ファイル refers to the original source file. 探す means locate an item, not a search feature. 保存先 refers to an upload location, not remote import."
+      "term": "「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「source」: ソースコードの確認、またはアップロードする元ファイルを指し、リモートインポートのインポート元ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「find」: 一覧の中でファイルを探す一般動詞であり、検索機能ではありません。 「destination」: アップロードの保存先・移動先を指し、リモートインポートのインポート先ではありません。"
     },
     "body18": {
-      "term": "開く refers to opening a page or file, not opening a message. Source refers to the original file, not a remote import source. 元ファイル refers to the original source file. Queued is preserved as the English status displayed. サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「source」: ソースコードの確認、またはアップロードする元ファイルを指し、リモートインポートのインポート元ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「queued」: 英語のままのスクリーンショット内の状態名、または状態の一般的な説明であり、カタログの待機中ラベルを当てる箇所ではありません。 「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "body22": {
-      "term": "開く refers to opening a page or file, not opening a message. 元ファイル refers to the original source file. キュー refers to an upload queue, not a playback queue. サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「queue」: アップロードの転送キューを指し、再生キューではありません。 「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "body24": {
-      "term": "Location occurs in the preserved English control name. view is expressed in context rather than the unrelated glossary sense. 開く refers to opening a page or file, not opening a message. 元ファイル refers to the original source file. サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「location」: 英語のままのスクリーンショット内の操作名（Go to location）を示しているため、訳語を当てていません。 「view」: 英語のままのスクリーンショット内の操作名（View file）の一部です。 「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "body28": {
-      "term": "開く refers to opening a page or file, not opening a message. 元ファイル refers to the original source file. 保存先 refers to an upload location, not remote import. サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「destination」: アップロードの保存先・移動先を指し、リモートインポートのインポート先ではありません。 「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "body30": {
-      "term": "Reach describes a status transition, not access range. 元ファイル refers to the original source file. キュー refers to an upload queue, not a playback queue."
+      "term": "「reach」: 状態に達するという一般的な意味であり、APIキーのアクセス範囲ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「queue」: アップロードの転送キューを指し、再生キューではありません。"
     },
     "body34": {
-      "term": "Support describes capability, not the support service. 無料プラン is used as the product term. 元ファイル refers to the original source file. キュー refers to an upload queue, not a playback queue. 保存先 refers to an upload location, not remote import."
+      "decimal": "日本語ボイスガイドは小数点にピリオドを使い、小数のコンマを使わないと定めています（312.5 GiB）。",
+      "term": "「support」: 機能として対応しているという意味であり、サポート窓口ではありません。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。 「queue」: アップロードの転送キューを指し、再生キューではありません。 「destination」: アップロードの保存先・移動先を指し、リモートインポートのインポート先ではありません。"
     },
     "body40": {
-      "term": "Source refers to the original file, not a remote import source. Queued is preserved as the English status displayed."
+      "term": "「source」: ソースコードの確認、またはアップロードする元ファイルを指し、リモートインポートのインポート元ではありません。 「queued」: 英語のままのスクリーンショット内の状態名、または状態の一般的な説明であり、カタログの待機中ラベルを当てる箇所ではありません。"
     },
     "body42": {
-      "term": "Remove means delete data or eliminate a restriction, not detach. Restriction refers to file-type or workspace rules, not restricted processing. Restore refers to restoring network connectivity, not restoring files. 保存先 refers to an upload location, not remote import."
+      "term": "「remove」: 制限を解除するという意味であり、外す・削除の操作ではありません。 「restriction」: ワークスペースのファイル形式などの制限を指し、データ主体の処理の制限ではありません。 「restore」: 接続を回復するという意味であり、ファイルの復元ではありません。 「destination」: アップロードの保存先・移動先を指し、リモートインポートのインポート先ではありません。"
     },
     "body44": {
-      "term": "The linked title uses a natural description of resolving the upload issue. Interrupted describes the transfer implicitly in context. 元ファイル refers to the original source file."
-    },
-    "body48": {
-      "term": "Remove means delete data or eliminate a restriction, not detach."
+      "term": "「troubleshooting」: 関連ガイドの日本語タイトル「アップロードの問題を解決する」に合わせています。 「transfer」: 「復旧の全手順」と訳しており、転送の語は文脈上不要です。 「original」: アップロード元の元ファイルを指すため「元ファイル」「元のファイル」と訳しています。"
     },
     "body52": {
-      "term": "サイズ refers to file or screenshot size, not plan capacity."
+      "term": "「size」: ファイルの大きさを指し、プランの容量ではありません。用語集の注記どおり「サイズ」、従来訳のある箇所では「容量」としています。"
     },
     "body54": {
-      "term": "公表 means publish a limit, not publish a shared item."
+      "nbsp": "日本語ボイスガイドは数値とLatin単位の間に半角スペースを指定しています。",
+      "decimal": "日本語ボイスガイドは小数点にピリオドを使い、小数のコンマを使わないと定めています（312.5 GiB）。"
     },
     "body58": {
-      "term": "Hard limits is preserved as an English screen label."
+      "term": "「hard limits」: スクリーンショット内の英語の見出し（Hard limits）をそのまま示しているため、訳語を当てていません。 「concurrency」: 同時に実行できる転送やリクエストの数を指すため、「同時実行」「同時送信」と訳しています。"
     },
     "body62": {
-      "term": "開く refers to opening a page or file, not opening a message. Webアプリ is used. Source refers to the original file, not a remote import source."
+      "term": "「open」: 一般動詞「開く」であり、共有分析の「開封」ではありません。 「source」: ソースコードの確認、またはアップロードする元ファイルを指し、リモートインポートのインポート元ではありません。"
     },
-    "body66": {
-      "term": "The linked title uses a natural description of resolving the upload issue. 無料プラン is used as the product term."
+    "body68": {
+      "term": "「troubleshooting」: 関連ガイドの日本語タイトル「アップロードの問題を解決する」に合わせています。"
+    },
+    "title": {
+      "term": "\"Available storage\" is the remaining space, which Japanese says as 空き容量; ストレージ as a standalone word reads as the storage product, not free space."
     }
   }
 }

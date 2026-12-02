@@ -17,9 +17,9 @@
     },
     {
       "key": "verification",
-      "source": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed.",
+      "source": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed. Source check on 2026-11-22: apps/api/src/lib/upload/part-size.ts sizes parts at 10 MiB up to 10,000 parts, then grows them in whole MiB to at most 32 MiB, so one file can be at most 10,000 × 32 MiB = 312.5 GiB; apps/api/src/pages/api/upload/init.ts refuses a larger file with HTTP 413. The 10,000-part ceiling is the storage backend's documented multipart limit.",
       "context": "HELP MODE: Plain-text verification metadata of the uploading guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
-      "max": 927
+      "max": 1362
     },
     {
       "key": "keyword0",
@@ -83,9 +83,9 @@
     },
     {
       "key": "body0",
-      "source": "Dosya does not add a fixed per-file maximum to a plan. The effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.",
+      "source": "Dosya does not add a per-file maximum to a plan: Free and paid accounts can upload the same size of file. A single file can be up to **312.5 GiB** (about 335 GB) in the web app. WebDAV is different: one WebDAV upload stops at about 100 MB, as the [WebDAV transfer guide](/integrations/webdav-transfer-files) explains. Below that, the effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.",
       "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
-      "max": 414
+      "max": 744
     },
     {
       "key": "body2",
@@ -185,9 +185,9 @@
     },
     {
       "key": "body34",
-      "source": "- The effective maximum is the smallest relevant constraint: available storage, workspace maximum file size, per-member storage, total workspace storage, file-type rules and your upload permission.\n- A multipart session preserves server-confirmed parts. Resume asks the server which part numbers arrived and sends the missing ones; a single-request upload cannot reuse partial bytes.\n- After a reload, the browser no longer holds the original file object. An **Interrupted** row can ask you to select the original again. Dosya checks its name and size, which is not a content-integrity guarantee.\n- Only the newest **50** transfer rows are retained in this browser. Treat the destination in **Files**, rather than queue history, as the lasting record of a completed upload.\n- Browser storage can be cleared, sessions can expire and workspace policy can change. Resumable transfer support does not guarantee indefinite recovery.\n- The Free plan's storage and transfer allowances are separate. See [Free plan allowances](/account/free-plan-allowances) and check the current public policy before planning sustained automation.",
+      "source": "- A single file can be at most **312.5 GiB** on every plan. A larger file is refused before the transfer starts with `File is too large. The maximum size for a single file is 312.5 GiB.`\n- Below that, the effective maximum is the smallest relevant constraint: available storage, workspace maximum file size, per-member storage, total workspace storage, file-type rules and your upload permission.\n- A multipart session preserves server-confirmed parts. Resume asks the server which part numbers arrived and sends the missing ones; a single-request upload cannot reuse partial bytes.\n- After a reload, the browser no longer holds the original file object. An **Interrupted** row can ask you to select the original again. Dosya checks its name and size, which is not a content-integrity guarantee.\n- Only the newest **50** transfer rows are retained in this browser. Treat the destination in **Files**, rather than queue history, as the lasting record of a completed upload.\n- Browser storage can be cleared, sessions can expire and workspace policy can change. Resumable transfer support does not guarantee indefinite recovery.\n- The Free plan's storage and transfer allowances are separate. See [Free plan allowances](/account/free-plan-allowances) and check the current public policy before planning sustained automation.",
       "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
-      "max": 1348
+      "max": 1587
     },
     {
       "key": "body36",
@@ -245,9 +245,9 @@
     },
     {
       "key": "body54",
-      "source": "Dosya does not publish a plan-level per-file cap. The practical maximum is the storage available to that file unless the workspace sets a lower maximum or another workspace rule applies.",
+      "source": "A single file can be up to **312.5 GiB** (about 335 GB), and the limit is the same on Free and paid plans. Within that, the practical maximum is the storage available to that file unless the workspace sets a lower maximum or another workspace rule applies.",
       "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
-      "max": 224
+      "max": 308
     },
     {
       "key": "body56",
@@ -275,12 +275,18 @@
     },
     {
       "key": "body64",
+      "source": "To compare a file's checksum before and after an upload, use dosya's free checksum calculator, listed in [Use dosya's free browser tools](/files/free-browser-tools).",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 198
+    },
+    {
+      "key": "body66",
       "source": "## Related guides",
       "context": "HELP MODE: Section heading in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 80
     },
     {
-      "key": "body66",
+      "key": "body68",
       "source": "- [Uploading files and folders](/uploading/files-and-folders)\n- [Understanding upload progress and transfer states](/uploading/progress-and-states)\n- [Troubleshooting a failed upload](/troubleshooting/failed-upload)\n- [Free plan allowances](/account/free-plan-allowances)\n- [Why large uploads fail](https://dosya.dev/blog/why-large-uploads-fail)\n",
       "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use siz. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 416

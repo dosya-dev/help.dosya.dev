@@ -2,13 +2,13 @@
 {
   "articleId": "hc-share-recipient-open-link",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Open a Dosya sharing link for the first time",
   "summary": "Open the complete dosya.dev share URL, distinguish recipient and password gates from terminal link errors, and confirm the revealed item before acting.",
   "category": "sharing",
   "articleSlug": "share-recipient-open-link",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-11-27",
   "verification": "Locally reviewed against current source behavior on 2026-10-14; production deployment was not verified. Sources: src/pages/s/[token].astro, src/components/share/ShareShell.astro, apps/api/src/pages/api/share/[token].ts, apps/api/src/pages/api/share/[token]/meta.ts.",
   "related": [
     "hc-unavailable-link",
@@ -43,6 +43,8 @@ The browser either reveals the intended share with its current controls or gives
 
 **A generic **Something went wrong** with **Could not load the shared file.** Try refreshing the page.** indicates a network or service failure.
 **Public bearer links can be opened by anyone holding the URL.**
+
+If you have a dosya account, you can keep your own copy of the shared file. See [Save a shared file into your own dosya](/sharing/share-recipient-save-to-dosya).
 
 ## Related guides
 

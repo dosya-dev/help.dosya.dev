@@ -5,6 +5,7 @@ export const helpProducts = [
   {id:'desktop',title:'Desktop app',summary:'Install and set up folder sync',href:'/desktop',icon:'monitor'},
   {id:'extension',title:'Browser extension',summary:'Connect and save from your browser',href:'/extension',icon:'puzzle'},
   {id:'mobile',title:'Mobile app',summary:'Apps and photo backup',href:'/mobile',icon:'phone'},
+  {id:'vpn',title:'dosya VPN',summary:'Install, connect and fix problems',href:'/vpn',icon:'shield'},
   {id:'google',title:'Google Drive',summary:'Import files and folders',href:'https://dosya.dev/integration/google-drive/',image:'/integrations/google-color.svg'},
   {id:'google-takeout',title:'Google Takeout',summary:'Import ZIP exports and photo albums',href:'/integrations/google-takeout-import',image:'/integrations/google-color.svg'},
   {id:'onedrive',title:'OneDrive',summary:'Setup in Dosya',href:'https://app.dosya.dev/integrations/onedrive',image:'/integrations/onedrive-color.svg',requiresSignIn:true},

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "Back up with Duplicati over S3, WebDAV, or SFTP",
   "summary": "Set up dosya as a Duplicati backup destination over S3, WebDAV, or SFTP, keep upload volumes within limits, and restore files to a new folder.",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "Source-reviewed locally on 2026-11-08 against src/pages/integration/duplicati.astro, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/pages/integrations/s3.tsx, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/s3/host-style.ts, apps/api/src/lib/s3/router.ts, apps/api/src/lib/s3/operations/subresources.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/pages/api/internal/files/purge-trash.ts, and apps/ftp-server/src/vfs.ts. Duplicati labels and volume-size guidance follow the repository guide for Duplicati 2.4.1. No Duplicati installation, connection, backup, restore, or end-to-end test was performed for this article.",
+  "lastReviewed": "2026-11-29",
+  "verification": "Source-reviewed locally on 2026-11-08 against src/pages/integration/duplicati.astro, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/pages/integrations/s3.tsx, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/s3/host-style.ts, apps/api/src/lib/s3/router.ts, apps/api/src/lib/s3/operations/subresources.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/pages/api/internal/files/purge-trash.ts, and apps/ftp-server/src/vfs.ts. Duplicati labels and volume-size guidance follow the repository guide for Duplicati 2.4.1. No Duplicati installation, connection, backup, restore, or end-to-end test was performed for this article. Revision 2 (2026-11-29) switches the S3 bucket to the lowercase ws- name, source-reviewed against apps/api/src/lib/s3/bucket-alias.ts, apps/web/src/pages/integrations/s3.tsx and src/pages/integration/duplicati.astro; the ws- name was checked against production S3 with rclone, not with Duplicati.",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -30,7 +30,7 @@ Duplicati runs on your computer or NAS and controls backup encryption, schedulin
 
 ## Steps: prepare backup credentials
 
-1. Choose the destination workspace in dosya. For S3, open **Integrations → S3** and copy **Bucket**, which is your workspace ID.
+1. Choose the destination workspace in dosya. For S3, open **Integrations → S3** and, under **Connection settings**, copy the lowercase bucket name that starts with `ws-`. It opens the same workspace as the workspace ID shown beside **Bucket**.
 2. Open **Profile → API keys → New API key**. Name the key for this backup and choose **Full access**. Duplicati needs to list, upload, download, and delete backup files when verifying or applying retention.
 3. Under **Restrictions and expiry**, choose **Only the ones I pick** for **Protocols** and select **S3 gateway**, **WebDAV**, or **SFTP** to match your destination. Select the destination **Workspace** and review any expiry or time restrictions.
 4. Select **Generate key**. For WebDAV or SFTP, save the `dos_…` API key now and use it as the connection password.
@@ -48,14 +48,14 @@ On the destination step, choose **S3 Compatible** under **Select storage type**.
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | On |
-| Bucket name | Your workspace ID from Integrations → S3 |
+| Bucket name | The lowercase `ws-…` name from Integrations → S3 |
 | Folder path | A dedicated path such as `duplicati/laptop` |
 | Access Key ID | Your generated `DOSYA…` access key ID |
 | Secret Access Key | The accompanying S3 secret |
 
-Keep the default **AWS Library**. The MinIO Library rejects workspace IDs containing uppercase letters. Use the existing workspace bucket; Duplicati cannot create a new dosya workspace.
+Keep the default **AWS Library**. Use the existing workspace bucket; Duplicati cannot create a new dosya workspace. Do not enter the workspace ID here: it contains uppercase letters, so Duplicati marks it as an invalid bucket name and the MinIO Library rejects it.
 
-Select **Test now** and confirm that the connection succeeds before continuing. An unused destination should be reported as empty. If Duplicati asks to create a bucket, first recheck the workspace ID and key access.
+Select **Test now** and confirm that the connection succeeds before continuing. An unused destination should be reported as empty. If Duplicati asks to create a bucket, first recheck the bucket name and the key's permissions.
 
 ## Use WebDAV instead
 
@@ -109,7 +109,7 @@ Let Duplicati manage its backup files. Renaming or deleting individual volumes i
 
 ## Resolve common problems
 
-- **Bucket name cannot have upper case**: switch the S3 client back to **AWS Library**.
+- **Bucket name is invalid** or **Bucket name cannot have upper case**: replace the workspace ID with the lowercase `ws-` name from Integrations → S3 and keep the **AWS Library**. It opens the same workspace, so existing backups stay where they are.
 - Connection refused or authentication failure: check TLS or SSL, the credential type, the protocol restriction, and workspace permissions. S3 needs its generated access-key pair; WebDAV and SFTP need the `dos_…` key.
 - Uploads fail on large volumes: restore **Remote volume size** to 50 MB and check the job's upload errors.
 - SFTP folder not found: include the workspace name and create missing parent folders.

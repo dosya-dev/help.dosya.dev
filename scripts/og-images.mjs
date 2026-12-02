@@ -21,6 +21,7 @@ import {ogEntries} from './og-data.mjs';
 const BUCKET='dosya-help-og';
 const app=resolve(import.meta.dirname,'..'),repo=resolve(app,'../..');
 const outDir=join(app,'.og-cache'),manifestPath=join(app,'src/data/og-images.json');
+const pageBase=process.env.OG_PAGE_BASE??'https://help.dosya.dev';
 const force=process.argv.includes('--force'),upload=!process.argv.includes('--no-upload');
 const {chromium}=createRequire(join(app,'package.json'))('playwright');
 const wrangler=(...args)=>execFileSync(join(repo,'node_modules/.bin/wrangler'),['r2',...args],{cwd:app,stdio:'inherit'});
@@ -77,11 +78,27 @@ if(todo.length){
   const page=await browser.newPage({viewport:{width:1200,height:630}});
   await page.setContent(template,{waitUntil:'load'});
   await page.evaluate(()=>document.fonts.ready);
+  // Screenshot pages (SHOT_PAGE in og-data.mjs) are shot from the live site in dark mode,
+  // laid out at 1440x756 and scaled to 1200x630, so deploy page changes before re-running.
+  let shooter;
+  const shot=async(e,file)=>{
+    if(!shooter){
+      const context=await browser.newContext({viewport:{width:1440,height:756},deviceScaleFactor:1200/1440,colorScheme:'dark'});
+      await context.addInitScript(()=>{try{localStorage.setItem('dosya_theme','dark');}catch{}document.documentElement.classList.add('dark');});
+      shooter=await context.newPage();
+    }
+    const response=await shooter.goto(`${pageBase}${e.path}`,{waitUntil:'load',timeout:45_000});
+    if(!response?.ok())throw Error(`og: ${pageBase}${e.path} answered ${response?.status()}`);
+    await shooter.addStyleTag({content:'#cookie-consent,[data-og-hide]{display:none!important}'});
+    await shooter.evaluate(()=>document.fonts.ready);
+    await shooter.waitForTimeout(600);
+    await shooter.screenshot({path:file,type:'jpeg',quality:84,clip:{x:0,y:0,width:1440,height:756},animations:'disabled'});
+  };
   for(const [i,e] of todo.entries()){
-    await page.evaluate(fill,e);
     const file=join(e.locale?join(app,'public/og'):outDir,e.file);
     mkdirSync(dirname(file),{recursive:true});
-    await page.screenshot({path:file,type:'jpeg',quality:84});
+    if(e.shot)await shot(e,file);
+    else{await page.evaluate(fill,e);await page.screenshot({path:file,type:'jpeg',quality:84});}
     // WhatsApp drops link previews whose image is over 300 KB.
     if(statSync(file).size>=300*1024)throw Error(`og: ${e.file} is over 300 KB`);
     if((i+1)%100===0)console.log(`og: rendered ${i+1}/${todo.length}`);

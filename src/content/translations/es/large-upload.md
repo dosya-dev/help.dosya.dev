@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "es",
-  "revision": 2,
-  "title": "Sube archivos grandes con el almacenamiento disponible",
+  "revision": 3,
+  "title": "Sube archivos grandes dentro del espacio disponible",
   "summary": "Comprueba el almacenamiento y los límites del espacio de trabajo, mantén activa la transferencia y verifica el archivo completado antes de borrar el original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-11-22",
-  "verification": "Código revisado el 2026-10-14 con apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts y sus pruebas específicas. Las capturas controladas usan datos locales ficticios; no se transfirió ningún archivo en producción. Comprobación puntual del código el 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 y PART_SIZE como 10 × 1024 × 1024 bytes. Se corrigieron las unidades a 50 MiB y 10 MiB; el navegador mantiene cuatro partes simultáneas por archivo. No se hizo ninguna transferencia en producción. Revisión del código el 2026-11-22: apps/api/src/lib/upload/part-size.ts usa partes de 10 MiB hasta 10.000 partes y, a partir de ahí, las amplía en MiB enteros hasta un máximo de 32 MiB, así que un archivo puede ocupar como máximo 10.000 × 32 MiB = 312,5 GiB; apps/api/src/pages/api/upload/init.ts rechaza un archivo mayor con HTTP 413. El tope de 10.000 partes es el límite multiparte documentado del backend de almacenamiento.",
+  "lastReviewed": "2026-11-27",
+  "verification": "Código revisado el 2026-10-14 con apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts y sus pruebas específicas. Las capturas controladas usan datos locales ficticios; no se transfirió ningún archivo en producción. Comprobación puntual del código el 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 y PART_SIZE como 10 × 1024 × 1024 bytes. Se corrigieron las unidades a 50 MiB y 10 MiB; el navegador mantiene cuatro partes simultáneas por archivo. No se hizo ninguna transferencia en producción. Comprobación del código el 2026-11-22: apps/api/src/lib/upload/part-size.ts usa partes de 10 MiB hasta 10.000 partes y después las amplía en MiB enteros hasta un máximo de 32 MiB, así que un archivo puede ocupar como máximo 10.000 × 32 MiB = 312,5 GiB; apps/api/src/pages/api/upload/init.ts rechaza un archivo mayor con HTTP 413. El máximo de 10.000 partes es el límite multiparte documentado del sistema de almacenamiento.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,13 +25,13 @@
     "subida reanudable",
     "cuota de almacenamiento"
   ],
-  "sourceRevision": 4,
-  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
+  "sourceRevision": 5,
+  "sourceHash": "06716753243d837e30f5982f697f95ee087eb34ffdfa873a9dedbe54800d34d9"
 }
 ---
-El tamaño máximo por archivo no depende del plan: con una cuenta gratuita puedes subir archivos tan grandes como con una de pago. Un solo archivo puede ocupar hasta **312,5 GiB** (unos 335 GB). Por debajo de esa cifra, el límite real es el más bajo de estos: almacenamiento restante de la cuenta del propietario, asignación restante del espacio de trabajo, **Tamaño máximo de archivo al subir**, **Almacenamiento por miembro** o un límite de la credencial. Las reglas del tipo de archivo o del rol pueden rechazarlo aunque su tamaño encaje.
+Ningún plan de dosya tiene un máximo propio por archivo: las cuentas Free y las de pago pueden subir archivos del mismo tamaño. En la aplicación web, un solo archivo puede ocupar hasta **312,5 GiB** (unos 335 GB). WebDAV es distinto: una subida por WebDAV se detiene en unos 100 MB, como explica la [guía de transferencias WebDAV](/integrations/webdav-transfer-files). Por debajo de eso, el límite efectivo es la menor de las reglas aplicables: el almacenamiento restante de la cuenta del propietario, la asignación restante del espacio de trabajo, **Tamaño máximo de archivo al subir**, **Almacenamiento por miembro** o un límite de la credencial. Las reglas del tipo de archivo o del rol pueden rechazar un archivo aunque su tamaño encaje.
 
-En la aplicación web, un archivo de más de **50 MiB** usa una sesión multiparte reanudable. Se divide en partes de **10 MiB** y el navegador puede enviar hasta **cuatro partes de ese archivo a la vez**. Los archivos menores usan una solicitud y empiezan desde cero tras recargar. Conserva el original disponible y sin cambios hasta completar la verificación.
+En la aplicación web, un archivo de más de **50 MiB** usa una sesión multiparte reanudable. Se divide en partes de **10 MiB** y el navegador puede enviar hasta **cuatro partes de ese archivo a la vez**. Los archivos menores usan una sola solicitud y, si recargas, vuelven a empezar desde cero. Conserva el original disponible y sin cambios hasta completar la verificación.
 
 ## Antes de empezar
 
@@ -51,21 +51,21 @@ En la aplicación web, un archivo de más de **50 MiB** usa una sesión multipa
 
 <figure class="help-screenshot">
   <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp"><img src="/screenshots/large-upload-hard-limits-2026-10-12.webp" alt="Límites del espacio de trabajo de dosya: tamaño máximo de archivo, almacenamiento por miembro y total, subidas simultáneas y reglas de tipos." width="704" height="529" loading="lazy" decoding="async" /></a>
-  <figcaption>Un espacio de trabajo puede imponer límites menores que la capacidad disponible del plan. Revisa todos los campos aplicables antes de considerar el indicador de almacenamiento como única restricción. Los valores son datos locales ficticios. <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption>
+  <figcaption>Un espacio de trabajo puede imponer límites menores que la capacidad disponible del plan. Revisa todos los campos aplicables antes de dar por hecho que el indicador de almacenamiento es la única restricción. Los valores son datos locales ficticios. <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption>
 </figure>
 
 ## Pasos: subir y seguir el archivo grande
 
 1. Abre **Subidas** y elige **Opciones de subida → Carpeta**. Confirma el destino antes de añadir el archivo.
-2. Selecciona **Elegir archivos**, elige el original y confirma. La página exige los permisos **Acceder a Subidas** y **Subir archivos**. Si un aviso de permisos sustituye la zona de subida, quien gestione los roles debe conceder el permiso que falta.
-3. Busca el archivo en **Cola de subida** o en la lista de subidas de la esquina inferior derecha. Una transferencia activa muestra el porcentaje y los bytes transferidos. Un elemento **En cola** espera un turno; no ha fallado porque otro archivo se transfiera primero.
-4. Mantén la pestaña abierta y el dispositivo despierto. Puedes navegar por dosya mientras continúan las subidas de la lista global, pero cerrar o recargar la pestaña puede interrumpir el acceso del navegador al archivo de origen.
-5. Si la conexión es inestable, reduce **Opciones de subida → Subidas simultáneas**. El navegador ofrece **1–5** y usa el menor valor entre tu elección y **Máximo de subidas simultáneas** del espacio de trabajo. Si otra pestaña ocupa todos los turnos del servidor, dosya espera tres segundos y reintenta la fila hasta cinco veces antes de mostrar un error.
-6. Espera a **Hecho**. Un progreso cercano al 100 % no significa que haya acabado: el servicio debe completar y registrar el archivo.
+2. Selecciona **Elegir archivos**, elige el original y confirma la selección. La página exige los permisos **Acceder a Subidas** y **Subir archivos** del rol. Si un aviso de permisos sustituye la zona de subida, quien gestione los roles debe conceder el permiso que falta.
+3. Busca el archivo en **Cola de subidas** o en la lista de subidas de la esquina inferior derecha. Una transferencia activa muestra el porcentaje y los bytes transferidos. Un elemento **En cola** espera un turno; no ha fallado solo porque otro archivo se transfiera primero.
+4. Mantén la pestaña abierta y el dispositivo despierto. Puedes ir a otra página de la aplicación web de dosya mientras continúa la lista global de subidas, pero cerrar o recargar la pestaña puede interrumpir el acceso del navegador al archivo de origen.
+5. Si la conexión es inestable, reduce **Opciones de subida → Subidas simultáneas**. El navegador ofrece **1–5** y usa el menor valor entre tu elección y **Máximo de subidas simultáneas** del espacio de trabajo. Si otra pestaña ocupa todos los turnos del servidor, dosya espera tres segundos y reintenta la fila afectada hasta cinco veces antes de mostrar un error.
+6. Espera a **Hecho**. Un progreso cercano al 100 % no significa que haya terminado: el servicio todavía debe completar y registrar el archivo.
 
 <figure class="help-screenshot">
   <a href="/screenshots/upload-transfer-states-2026-10-12.webp"><img src="/screenshots/upload-transfer-states-2026-10-12.webp" alt="Página de subida de dosya con un archivo comprimido grande en curso y otros ejemplos en cola, completados, fallidos, interrumpidos y cancelados." width="1160" height="900" loading="lazy" decoding="async" /></a>
-  <figcaption>El archivo comprimido activo muestra el progreso en porcentaje y bytes. En cola espera un turno; Interrumpido permite recuperar con el original. Los nombres y estados son ejemplos locales controlados. <a href="/screenshots/upload-transfer-states-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption>
+  <figcaption>El archivo comprimido activo muestra el progreso en porcentaje y bytes. Una fila En cola espera su turno; una Interrumpido se recupera volviendo a elegir el original. Los nombres y estados son ejemplos locales controlados. <a href="/screenshots/upload-transfer-states-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption>
 </figure>
 
 ## Pasos: verificar el archivo completado
@@ -88,13 +88,13 @@ Si el archivo no llega a Hecho, conserva el original y analiza el estado mostrad
 
 ## Límites y expectativas de recuperación
 
-- Un solo archivo puede ocupar como máximo **312,5 GiB** en cualquier plan. Si lo supera, se rechaza antes de empezar la subida con el mensaje `File is too large. The maximum size for a single file is 312.5 GiB.`
-- Por debajo de esa cifra, el máximo real es el límite más bajo de los que se apliquen: almacenamiento disponible, tamaño máximo de archivo del espacio de trabajo, almacenamiento por miembro y total del espacio de trabajo, reglas de tipos de archivo y tu permiso de subida.
-- Una sesión multiparte conserva las partes confirmadas por el servidor. Reanudar consulta qué números de parte han llegado y envía los que faltan. Una subida de una solicitud no puede reutilizar bytes parciales.
-- Tras recargar, el navegador pierde el objeto de archivo original. Una fila **Interrumpido** puede pedir que lo elijas de nuevo. dosya comprueba el nombre y el tamaño, lo que no garantiza la integridad del contenido.
+- Un solo archivo puede ocupar como máximo **312,5 GiB** en todos los planes. Un archivo mayor se rechaza antes de empezar la transferencia con `File is too large. The maximum size for a single file is 312.5 GiB.`
+- Por debajo de eso, el máximo efectivo es la restricción más baja aplicable: almacenamiento disponible, tamaño máximo de archivo del espacio de trabajo, almacenamiento por miembro y total del espacio de trabajo, reglas de tipos de archivo y tu permiso de subida.
+- Una sesión multiparte conserva las partes confirmadas por el servidor. Al reanudar, se consulta al servidor qué partes han llegado y se envían las que faltan; una subida de una sola solicitud no puede reutilizar bytes parciales.
+- Tras recargar, el navegador pierde el objeto de archivo original. Una fila **Interrumpido** puede pedirte que vuelvas a elegir el original. dosya comprueba el nombre y el tamaño, lo que no garantiza la integridad del contenido.
 - Este navegador conserva solo las **50** filas de transferencia más recientes. El registro duradero de una subida completada es el destino en **Archivos**, no el historial de la cola.
-- Se puede borrar el almacenamiento del navegador, las sesiones pueden caducar y las políticas del espacio de trabajo pueden cambiar. Poder reanudar no garantiza una recuperación indefinida.
-- El almacenamiento y las transferencias incluidos en el plan gratuito son independientes. Consulta [Qué incluye el plan gratuito](/account/free-plan-allowances) y la política pública vigente antes de planificar una automatización sostenida.
+- Se puede borrar el almacenamiento del navegador, las sesiones pueden caducar y las políticas del espacio de trabajo pueden cambiar. Poder reanudar una transferencia no garantiza una recuperación indefinida.
+- El almacenamiento y las transferencias incluidos en el plan Free son independientes. Consulta [Qué incluye el plan gratuito](/account/free-plan-allowances) y la política pública vigente antes de planificar una automatización sostenida.
 
 ## Solución de problemas
 
@@ -114,14 +114,17 @@ Si el archivo no llega a Hecho, conserva el original y analiza el estado mostrad
 
 ### ¿Cuál es el tamaño máximo de archivo?
 
-Un solo archivo puede ocupar hasta **312,5 GiB** (unos 335 GB), tanto en los planes gratuitos como en los de pago. Dentro de ese margen, el máximo real es el almacenamiento que tengas disponible para ese archivo, salvo que el espacio de trabajo fije un máximo menor o se aplique otra regla.
+Un solo archivo puede ocupar hasta **312,5 GiB** (unos 335 GB), y el límite es el mismo en el plan Free y en los de pago. Dentro de eso, el máximo práctico es el almacenamiento disponible para ese archivo, salvo que el espacio de trabajo fije un máximo menor o se aplique otra regla.
+
 ### ¿Puede un propietario fijar un máximo menor en el espacio de trabajo?
 
 Sí. Un propietario o administrador puede configurar **Tamaño máximo de archivo al subir** en Límites máximos, junto con las reglas por miembro, almacenamiento, simultaneidad y tipos.
 
-### ¿Puedes navegar por la aplicación durante una subida grande?
+### ¿Puedo navegar por la aplicación durante una subida grande?
 
 Sí. Puedes seguir navegando por la aplicación web mientras funciona la lista global de subidas. Mantén la pestaña abierta: cerrarla o recargarla puede interrumpir el acceso del navegador al archivo de origen.
+
+Para comparar la suma de comprobación de un archivo antes y después de subirlo, usa la calculadora gratuita de dosya, incluida en [Usa las herramientas gratuitas de dosya en el navegador](/files/free-browser-tools).
 
 ## Guías relacionadas
 

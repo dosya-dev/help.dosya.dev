@@ -72,6 +72,12 @@ it('sends HSTS and refuses to be framed on every page',async()=>{
   const env={ASSETS:{fetch:async()=>new Response('page')}};
   const response=await worker.fetch(new Request('https://help.dosya.dev/files'),env);
   expect(response.headers.get('Strict-Transport-Security')).toBe('max-age=31536000; includeSubDomains');
-  expect(response.headers.get('Content-Security-Policy')).toBe("frame-ancestors 'none'");
+  const csp=response.headers.get('Content-Security-Policy')!;
+  expect(csp).toContain("frame-ancestors 'none'");
+  // No 'unsafe-inline' for scripts: inline scripts are allowed only by build-time hash.
+  const scriptSrc=csp.split(';').map(d=>d.trim()).find(d=>d.startsWith('script-src '))!;
+  expect(scriptSrc).not.toContain("'unsafe-inline'");
+  expect(scriptSrc).toMatch(/^script-src 'self'( 'sha256-[A-Za-z0-9+\/=]+')* https:\/\/static\.cloudflareinsights\.com$/);
+  expect(csp).toContain("default-src 'self'");expect(csp).toContain("object-src 'none'");
   expect(response.headers.get('X-Frame-Options')).toBe('DENY');
 });

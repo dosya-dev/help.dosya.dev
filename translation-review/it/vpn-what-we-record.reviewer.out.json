@@ -1,0 +1,123 @@
+{
+  "target": "it",
+  "results": {
+    "title": "Cosa registra dosya VPN su di te",
+    "summary": "Scopri esattamente cosa conserva dosya VPN quando ti connetti, cosa non vede o non conserva mai, dove si trova la tua chiave e quale resolver DNS usa la VPN.",
+    "verification": "Verificato localmente sul codice sorgente il 2026-11-27 rispetto a apps/api/migrations/0518_vpn.sql, apps/api/src/lib/vpn/usage.ts, apps/api/src/lib/vpn/lifecycle.ts, apps/api/src/pages/api/internal/vpn/node/sync.ts, apps/api/src/lib/audit/non-audited.ts, apps/api/src/pages/api/vpn/index.ts, apps/vpn-node/image/setup.sh e apps/vpn-node/README.md. Questa guida descrive il servizio così come era realizzato in quella data; non costituisce consulenza legale e non sostituisce l’informativa sulla privacy.",
+    "keyword0": "log VPN",
+    "keyword1": "nessun log",
+    "keyword2": "privacy VPN",
+    "keyword3": "quali dati conserva la VPN",
+    "keyword4": "DNS",
+    "body0": "Abbiamo progettato dosya VPN per conservare il meno possibile, pur continuando a far funzionare il servizio e a farne rispettare i limiti. Questa guida spiega cosa significa in pratica.",
+    "body2": "## Cosa non registriamo mai",
+    "body4": "- **I siti web e i servizi che usi.** I server non registrano le destinazioni e nessuna informazione al riguardo viene inviata ai nostri sistemi.\n- **Il contenuto del tuo traffico.**\n- **L’indirizzo da cui ti connetti.** I server VPN ci comunicano l’utilizzo solo in base alla chiave del dispositivo. I nostri sistemi rifiutano qualsiasi rapporto che includa l’indirizzo di un client.\n- **La tua chiave privata.** Viene creata sul tuo dispositivo, o nel tuo browser per i profili WireGuard, e non lo lascia mai.",
+    "body6": "## Cosa conserviamo",
+    "body8": "| Cosa | Perché | Dettaglio |\n| --- | --- | --- |\n| Dati usati al mese | Per applicare la quota di uso corretto | Un totale per account per ogni mese, caricamento più download. Nessuna suddivisione per sito, app o città. |\n| I tuoi dispositivi VPN | Perché i server possano riconoscerli | Il nome e il tipo che hai indicato, la chiave pubblica, quando è stato aggiunto e quando è stato rimosso. |\n| Quando ogni dispositivo si è connesso l’ultima volta | Per mostrarlo nel tuo elenco dei dispositivi | Una data e ora per dispositivo, aggiornata mentre è connesso. |\n| Chi ha avviato un server | Per limitare quanti server avvia un account | Quando il tuo **Connect** avvia una città inattiva, registriamo che il tuo account ha avviato quella città e quando. Connettersi a una città già attiva non lascia alcuna registrazione di questo tipo. |",
+    "body10": "Non conserviamo una cronologia delle tue connessioni. Oltre ai due dati indicati sopra, cioè l’orario dell’ultima connessione di ciascun dispositivo e gli avvii dei server, non esiste alcun elenco di sessioni, orari o durate.",
+    "body12": "## Passaggi: controlla cosa conserviamo per il tuo account",
+    "body14": "1. Accedi all’app web e apri **VPN** nella barra laterale.\n2. Guarda **Your devices**. Ogni riga è un dispositivo memorizzato con l’orario dell’ultima connessione.\n3. Guarda **This month**. Quel dato è il totale memorizzato per il mese in corso.",
+    "body16": "## Risultato previsto",
+    "body18": "Un elenco di dispositivi e un totale mensile sono i dati VPN legati al tuo account che puoi controllare da solo. Se rimuovi un dispositivo da lì, smette di connettersi entro 2 minuti.",
+    "body20": "## Cosa sa un server VPN mentre sei connesso",
+    "body22": "Per instradare il traffico, un server in funzione tiene necessariamente in memoria l’indirizzo attuale e la chiave pubblica del tuo dispositivo. I nostri server sono configurati per tenere i log di sistema solo in memoria, non su disco. Quando un server viene eliminato dopo che la sua città è diventata inattiva, quella memoria scompare.",
+    "body24": "## Ricerche DNS",
+    "body26": "Mentre sei connesso, il tuo dispositivo invia le ricerche DNS attraverso il tunnel a Quad9 (9.9.9.9 e 149.112.112.112), un resolver pubblico indipendente. Quad9 vede le ricerche arrivare dal server dosya, non dal tuo indirizzo. Noi non gestiamo né registriamo queste ricerche.",
+    "body28": "## Il tuo account dosya è separato",
+    "body30": "L’accesso a un’app VPN è un normale accesso a dosya. Come ogni altra sessione, compare nell’elenco delle sessioni del tuo account con il dispositivo e la posizione approssimativa. Quella registrazione riguarda l’accesso, non ciò che fai attraverso la VPN. Consulta la [guida alle sessioni](/account/sessions).",
+    "body32": "I pagamenti per un piano o per un abbonamento VPN sono gestiti dal nostro fornitore dei pagamenti, da Apple o da Google e vengono registrati come acquisti.",
+    "body34": "## Cosa possono ancora vedere gli altri",
+    "body36": "- **Il tuo fornitore di accesso a internet** vede che invii traffico cifrato a un server dosya VPN, e quanto.\n- **I siti web** vedono l’indirizzo del server dosya e possono comunque identificarti tramite account, cookie o impronta digitale del browser.\n- **L’azienda che ospita i nostri server** può vedere il traffico che esce dal server verso i siti web, come con qualsiasi VPN.",
+    "body38": "Una VPN migliora la privacy sulle reti non affidabili e nasconde il tuo indirizzo ai siti. Non ti rende anonimo.",
+    "body40": "## Guide correlate",
+    "body42": "- [Come funziona dosya VPN](/vpn/how-it-works)\n- [La tua quota dati mensile della VPN](/vpn/monthly-data-allowance)\n- [Controlla le sessioni attive](/account/sessions)\n"
+  },
+  "terms": [
+    {
+      "en": "tunnel",
+      "it": "tunnel",
+      "pos": "noun m",
+      "where": "dosya VPN: the encrypted WireGuard tunnel",
+      "rejected": []
+    },
+    {
+      "en": "device key",
+      "it": "chiave del dispositivo",
+      "pos": "noun f",
+      "where": "dosya VPN: the WireGuard key a device makes; halves are “chiave privata” and “chiave pubblica”",
+      "rejected": []
+    },
+    {
+      "en": "VPN device",
+      "it": "dispositivo VPN",
+      "pos": "noun m",
+      "where": "dosya VPN: a phone, tablet or computer registered on the account, up to 5",
+      "rejected": []
+    },
+    {
+      "en": "data allowance",
+      "it": "quota dati",
+      "pos": "noun f",
+      "where": "dosya VPN: the monthly traffic allowance, “quota dati mensile della VPN”; follows “quota di importazione”",
+      "rejected": []
+    },
+    {
+      "en": "fair-use allowance",
+      "it": "quota di uso corretto",
+      "pos": "noun f",
+      "where": "dosya VPN: the 500 GB monthly allowance described as fair use",
+      "rejected": []
+    },
+    {
+      "en": "quiet location",
+      "it": "città inattiva",
+      "pos": "noun f",
+      "where": "dosya VPN: a location with no server running, which takes about 1–2 minutes to start",
+      "rejected": [
+        "città silenziosa"
+      ]
+    },
+    {
+      "en": "VPN subscription",
+      "it": "abbonamento VPN",
+      "pos": "noun m",
+      "where": "dosya VPN: the VPN-only subscription bought inside the app",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard profile",
+      "it": "profilo WireGuard",
+      "pos": "noun m",
+      "where": "dosya VPN: a .conf file or QR code for a WireGuard client",
+      "rejected": []
+    },
+    {
+      "en": "DNS resolver",
+      "it": "resolver DNS",
+      "pos": "noun m",
+      "where": "dosya VPN privacy guide: the resolver that answers DNS lookups",
+      "rejected": []
+    },
+    {
+      "en": "internet provider",
+      "it": "fornitore di accesso a internet",
+      "pos": "noun m",
+      "where": "the reader's ISP; follows “provider” = fornitore",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "“Source-reviewed” means reviewed against the source code (codice sorgente); the glossary entry is the import source."
+    },
+    "body8": {
+      "term": "Noun use: Italian keeps “download” as the noun (as in the glossary’s “download remoto”); “scarica” is the verb."
+    },
+    "body22": {
+      "term": "A VPN location is “città”, the fixed glossary term for dosya VPN; “posizione” stays the storage location."
+    },
+    "body26": {
+      "decimal": "Version number, IP address or a figure inside an English-only label; not a decimal to localise."
+    }
+  }
+}

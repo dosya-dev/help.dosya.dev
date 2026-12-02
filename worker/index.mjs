@@ -1,3 +1,8 @@
+import {cspHeader} from './csp.mjs';
+// Inline-script hashes from the build; scripts/check-csp-hashes.mjs keeps this list current.
+import SCRIPT_HASHES from '../src/lib/csp-script-hashes.json';
+const CSP=cspHeader(SCRIPT_HASHES);
+
 // Share images live in R2 (uploaded by scripts/og-images.mjs), not in the static assets.
 // A missing guide image falls back to the home image so a shared link never shows a broken preview.
 const OG_KEY=/^og\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\.jpg$/;
@@ -20,9 +25,10 @@ export default {async fetch(request,env){
   const response=await env.ASSETS.fetch(request);
   const out=new Response(response.body,response);out.headers.set('X-Content-Type-Options','nosniff');
   out.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
-  // Same HSTS as dosya.dev and app; frame-ancestors only, so no page can be framed for clickjacking.
+  // Same HSTS as dosya.dev and app. The CSP (worker/csp.mjs) allows only our own files and
+  // hashed inline scripts, and frame-ancestors 'none' stops clickjacking.
   out.headers.set('Strict-Transport-Security','max-age=31536000; includeSubDomains');
-  out.headers.set('Content-Security-Policy',"frame-ancestors 'none'");
+  out.headers.set('Content-Security-Policy',CSP);
   out.headers.set('X-Frame-Options','DENY');
   if(/^\/(?:(?:tr|de|fr|es|pt-br|ja|it)\/)?search$/.test(url.pathname)||response.status===404)out.headers.set('X-Robots-Tag','noindex, follow');
   return out;

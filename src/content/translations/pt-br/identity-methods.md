@@ -2,14 +2,14 @@
 {
   "articleId": "hc-identity-methods",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Revisar a identidade da conta e as formas de login",
   "summary": "Confirme o e-mail da conta, veja se há uma senha e adicione login por e-mail e senha a uma conta criada por OAuth com segurança, sem perder o acesso.",
   "category": "account",
   "articleSlug": "identity-and-sign-in",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisado localmente em apps/web/src/pages/profile/identity.tsx, apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me.ts, apps/api/src/pages/api/me/password.ts e apps/web/src/pages/login.tsx. Esta conferência apenas do código não fez login real nem requisição a provedores.",
+  "lastReviewed": "2026-11-27",
+  "verification": "Revisado localmente em apps/web/src/pages/profile/identity.tsx, apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me.ts, apps/api/src/pages/api/me/password.ts e apps/web/src/pages/login.tsx. Esta conferência foi feita só no código, sem login real nem requisições a provedores.",
   "related": [
     "hc-profile-settings",
     "hc-password-reset",
@@ -21,8 +21,8 @@
     "login com Google GitHub e Apple",
     "identidade da conta"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "66735c4313bad699f6e05a4832995311f683919741e479d488dd760f46bf0c5f"
+  "sourceRevision": 7,
+  "sourceHash": "ba74d1fc537808c74ef5dc1d32ed0b80732c28862248c42d0b6959bc96a07f4a"
 }
 ---
 O dosya oferece e-mail e senha, além de **Continuar com Google**, **Continuar com GitHub** e **Continuar com Apple** na página de login. O perfil não lista provedores conectados nem oferece botão para desconectá-los. Ele mostra o e-mail verificado da conta e se ela tem uma senha utilizável.
@@ -44,7 +44,7 @@ Uma conta criada pelo Google, GitHub ou Apple pode mostrar **Senha — Vazio**. 
 
 ## Regras e efeitos
 
-Contas criadas por OAuth não precisam de senha atual para definir a primeira. Contas que já têm senha devem usar **Alterar senha** e informar **Senha atual**. Uma atualização bem-sucedida mantém a credencial que fez a requisição e revoga as outras sessões de navegador e celular. Prepare-se para entrar de novo nesses dispositivos.
+Contas criadas por OAuth não precisam de senha atual para definir a primeira. Contas que já têm senha devem usar **Alterar senha** e informar **Senha atual**. Depois da alteração, a sessão usada para fazê-la continua ativa, e as outras sessões de navegador e celular são encerradas. Prepare-se para entrar de novo nesses dispositivos.
 
 O perfil web não permite ativar a verificação em duas etapas sem senha, pois, para desativar essa verificação depois, é preciso confirmar a senha. Defina a senha primeiro. Depois, configure a verificação em duas etapas por e-mail ou app de autenticação.
 
@@ -52,11 +52,13 @@ O selo de último uso na página de login fica salvo naquele navegador e serve a
 
 ## Solução de problemas
 
-**As senhas não coincidem** indica que os dois novos valores diferem. **Senha muito curta** aparece abaixo de 8 caracteres. Se o teste na janela privada falhar, mantenha a sessão original aberta, confira o e-mail de novo e use [Redefinir uma senha](/account/reset-password) em vez de insistir em tentativas.
+**As senhas não coincidem** indica que os dois novos valores diferem. **Senha muito curta** aparece quando a senha tem menos de 8 caracteres. Se o teste na janela privada falhar, mantenha a sessão original aberta, confira o e-mail de novo e use [Redefinir uma senha](/account/reset-password) em vez de continuar tentando.
 
 ## Resultado esperado
 
-Você sabe o e-mail verificado e o status da senha. A nova senha definida permite entrar na mesma conta, sem remover o acesso por Google, GitHub ou Apple.
+Você sabe qual é o e-mail verificado e qual é o status da senha. A senha nova permite entrar na mesma conta, sem remover o acesso por Google, GitHub ou Apple.
+
+Você também pode entrar com uma chave de acesso em vez de uma senha. Veja [Adicionar uma chave de acesso e entrar com ela](/account/passkeys).
 
 ## Guias relacionados
 

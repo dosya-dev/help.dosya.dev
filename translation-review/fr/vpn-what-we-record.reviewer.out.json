@@ -1,0 +1,220 @@
+{
+  "target": "fr",
+  "results": {
+    "title": "Ce que dosya VPN enregistre à votre sujet",
+    "summary": "Découvrez précisément ce que dosya VPN conserve quand vous vous connectez, ce qu’il ne voit ni ne garde jamais, où se trouve votre clé et quel résolveur DNS le VPN utilise.",
+    "verification": "Vérification locale dans le code source le 2026-11-27, d’après apps/api/migrations/0518_vpn.sql, apps/api/src/lib/vpn/usage.ts, apps/api/src/lib/vpn/lifecycle.ts, apps/api/src/pages/api/internal/vpn/node/sync.ts, apps/api/src/lib/audit/non-audited.ts, apps/api/src/pages/api/vpn/index.ts, apps/vpn-node/image/setup.sh et apps/vpn-node/README.md. Ce guide décrit le service tel qu’il était conçu à cette date ; il ne constitue pas un avis juridique et ne remplace pas la politique de confidentialité.",
+    "keyword0": "journaux VPN",
+    "keyword1": "VPN sans journaux (no logs)",
+    "keyword2": "confidentialité VPN",
+    "keyword3": "données conservées par le VPN",
+    "keyword4": "DNS",
+    "body0": "Nous avons conçu dosya VPN pour conserver le moins de données possible, tout en assurant le service et en appliquant ses limites. Ce guide détaille ce que cela signifie en pratique.",
+    "body2": "## Ce que nous n’enregistrons jamais",
+    "body4": "- **Les sites web et services que vous utilisez.** Les serveurs ne journalisent pas les destinations, et aucune information à leur sujet n’est envoyée à nos systèmes.\n- **Le contenu de votre trafic.**\n- **L’adresse depuis laquelle vous vous connectez.** Les serveurs VPN ne nous transmettent la consommation que par clé d’appareil. Nos systèmes refusent tout rapport contenant une adresse de client.\n- **Votre clé privée.** Elle est générée sur votre appareil, ou dans votre navigateur pour les profils WireGuard, et ne le quitte jamais.",
+    "body6": "## Ce que nous conservons",
+    "body8": "| Quoi | Pourquoi | Détail |\n| --- | --- | --- |\n| Données utilisées par mois | Pour appliquer le quota d’utilisation raisonnable | Un total par compte pour chaque mois, envoi et téléchargement confondus. Aucune ventilation par site, application ou ville. |\n| Vos appareils VPN | Pour que les serveurs les reconnaissent | Le nom et le type que vous avez indiqués, la clé publique, la date d’ajout et la date de retrait. |\n| Dernière connexion de chaque appareil | Pour l’afficher dans votre liste d’appareils | Un horodatage par appareil, mis à jour pendant qu’il est connecté. |\n| Qui a démarré un serveur | Pour limiter le nombre de serveurs démarrés par un même compte | Quand vous démarrez une ville inactive en appuyant sur **Connect**, nous enregistrons que votre compte a démarré cette ville, et à quel moment. Rejoindre une ville déjà active ne laisse aucune trace de ce type. |",
+    "body10": "Nous ne conservons pas d’historique de vos connexions. Hormis les deux enregistrements ci-dessus, l’heure de la dernière connexion de chaque appareil et les démarrages de serveur, il n’existe aucune liste de sessions, d’horaires ou de durées.",
+    "body12": "## Étapes : voir ce que nous conservons sur votre compte",
+    "body14": "1. Connectez-vous à l’application web et ouvrez **VPN** dans la barre latérale.\n2. Regardez **Your devices**. Chaque ligne correspond à un appareil enregistré, avec l’heure de sa dernière connexion.\n3. Regardez **This month**. Ce chiffre est le total enregistré pour le mois en cours.",
+    "body16": "## Résultat attendu",
+    "body18": "Une liste d’appareils et un total mensuel : voilà les données VPN liées à votre compte que vous pouvez consulter vous-même. Si vous retirez un appareil de cette liste, il perd l’accès au VPN dans les 2 minutes.",
+    "body20": "## Ce que sait un serveur VPN pendant votre connexion",
+    "body22": "Pour acheminer le trafic, un serveur en marche garde forcément en mémoire l’adresse actuelle et la clé publique de votre appareil. Nos serveurs sont configurés pour que les journaux système restent uniquement en mémoire, et non sur disque. Quand un serveur est supprimé, une fois sa ville devenue inactive, cette mémoire disparaît.",
+    "body24": "## Requêtes DNS",
+    "body26": "Pendant la connexion, votre appareil envoie ses requêtes DNS par le tunnel à Quad9 (9.9.9.9 et 149.112.112.112), un résolveur public indépendant. Quad9 voit les requêtes arriver du serveur dosya, et non de votre adresse. Nous ne traitons ni ne journalisons ces requêtes nous-mêmes.",
+    "body28": "## Votre compte dosya est distinct",
+    "body30": "Se connecter à une application VPN est une connexion dosya normale. Comme toute autre session, elle apparaît dans la liste des sessions de votre compte, avec son appareil et sa localisation approximative. Cet enregistrement concerne la connexion au compte, pas ce que vous faites par le VPN. Consultez le [guide des sessions](/account/sessions).",
+    "body32": "Les paiements d’un forfait ou d’un abonnement VPN sont traités par notre prestataire de paiement, par Apple ou par Google, et sont enregistrés comme des achats.",
+    "body34": "## Ce que des tiers peuvent encore voir",
+    "body36": "- **Votre fournisseur d’accès à Internet** voit que vous envoyez du trafic chiffré vers un serveur dosya VPN, et en quelle quantité.\n- **Les sites web** voient l’adresse du serveur dosya, et peuvent toujours vous identifier grâce à vos comptes, aux cookies ou à l’empreinte du navigateur.\n- **L’entreprise qui héberge nos serveurs** peut voir le trafic qui quitte le serveur vers les sites web, comme avec n’importe quel VPN.",
+    "body38": "Un VPN améliore la confidentialité sur les réseaux non fiables et masque votre adresse aux sites. Il ne vous rend pas anonyme.",
+    "body40": "## Guides associés",
+    "body42": "- [Comment fonctionne dosya VPN](/vpn/how-it-works)\n- [Votre quota mensuel de données VPN](/vpn/monthly-data-allowance)\n- [Examiner les sessions actives](/account/sessions)\n"
+  },
+  "terms": [
+    {
+      "en": "dosya VPN",
+      "fr": "dosya VPN",
+      "pos": "name",
+      "where": "product name of the VPN; never translated, lowercase d",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard",
+      "fr": "WireGuard",
+      "pos": "name",
+      "where": "VPN protocol and its official app; never translated",
+      "rejected": []
+    },
+    {
+      "en": "kill switch",
+      "fr": "arrêt d’urgence",
+      "pos": "noun m",
+      "where": "dosya VPN: blocking traffic while the VPN is down; first mention in a guide adds « (kill switch) » because French VPN users search for the English word",
+      "rejected": []
+    },
+    {
+      "en": "quiet location",
+      "fr": "ville inactive",
+      "pos": "noun f",
+      "where": "dosya VPN: a city where no server is running, so connecting takes about 1 to 2 minutes",
+      "rejected": []
+    },
+    {
+      "en": "tunnel",
+      "fr": "tunnel",
+      "pos": "noun m",
+      "where": "dosya VPN: the encrypted WireGuard tunnel; « tunnel chiffré » for encrypted tunnel",
+      "rejected": []
+    },
+    {
+      "en": "device key",
+      "fr": "clé d’appareil",
+      "pos": "noun f",
+      "where": "dosya VPN: the WireGuard key a device makes for itself; « partie privée » and « partie publique » for its two halves",
+      "rejected": []
+    },
+    {
+      "en": "public key",
+      "fr": "clé publique",
+      "pos": "noun f",
+      "where": "dosya VPN and WireGuard profiles",
+      "rejected": []
+    },
+    {
+      "en": "private key",
+      "fr": "clé privée",
+      "pos": "noun f",
+      "where": "dosya VPN and WireGuard profiles",
+      "rejected": []
+    },
+    {
+      "en": "VPN device",
+      "fr": "appareil VPN",
+      "pos": "noun m",
+      "where": "dosya VPN: a phone, tablet, computer or router registered on the account, up to 5",
+      "rejected": []
+    },
+    {
+      "en": "remove (a VPN device)",
+      "fr": "retirer",
+      "pos": "verb",
+      "where": "dosya VPN device list; « supprimer » stays for deleting an app, a server or a configuration",
+      "rejected": []
+    },
+    {
+      "en": "VPN subscription",
+      "fr": "abonnement VPN",
+      "pos": "noun m",
+      "where": "dosya VPN bought by itself in the App Store or Google Play, as opposed to a paid dosya plan (forfait)",
+      "rejected": []
+    },
+    {
+      "en": "store subscription",
+      "fr": "abonnement en boutique",
+      "pos": "noun m",
+      "where": "dosya VPN: a subscription billed by Apple or Google",
+      "rejected": []
+    },
+    {
+      "en": "length (of a VPN subscription)",
+      "fr": "durée",
+      "pos": "noun f",
+      "where": "dosya VPN: the 1, 3, 6 or 12 month term of a subscription",
+      "rejected": []
+    },
+    {
+      "en": "data allowance",
+      "fr": "quota de données",
+      "pos": "noun m",
+      "where": "dosya VPN: the monthly 500 Go traffic limit; « quota mensuel de données »",
+      "rejected": []
+    },
+    {
+      "en": "fair-use allowance",
+      "fr": "quota d’utilisation raisonnable",
+      "pos": "noun m",
+      "where": "dosya VPN: the same monthly limit when the English names fair use",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard profile",
+      "fr": "profil WireGuard",
+      "pos": "noun m",
+      "where": "dosya VPN: a .conf file or QR code for one city, used in a WireGuard client or router",
+      "rejected": []
+    },
+    {
+      "en": "status line",
+      "fr": "ligne d’état",
+      "pos": "noun f",
+      "where": "dosya VPN apps: the short state text above the large button",
+      "rejected": []
+    },
+    {
+      "en": "tray icon",
+      "fr": "icône de la zone de notification",
+      "pos": "noun f",
+      "where": "Windows and Linux desktops; follows « zone de notification » for system tray",
+      "rejected": []
+    },
+    {
+      "en": "on demand (servers)",
+      "fr": "à la demande",
+      "pos": "adverb",
+      "where": "dosya VPN: servers that start when someone connects",
+      "rejected": []
+    },
+    {
+      "en": "DNS lookup",
+      "fr": "requête DNS",
+      "pos": "noun f",
+      "where": "dosya VPN privacy guide",
+      "rejected": []
+    },
+    {
+      "en": "resolver (DNS)",
+      "fr": "résolveur",
+      "pos": "noun m",
+      "where": "dosya VPN privacy guide: Quad9",
+      "rejected": []
+    },
+    {
+      "en": "system extension",
+      "fr": "extension système",
+      "pos": "noun f",
+      "where": "macOS: the network extension the direct-download dosya VPN app installs",
+      "rejected": []
+    },
+    {
+      "en": "traffic",
+      "fr": "trafic",
+      "pos": "noun m",
+      "where": "dosya VPN: data going through the tunnel",
+      "rejected": []
+    },
+    {
+      "en": "home screen (of the VPN app)",
+      "fr": "écran d’accueil",
+      "pos": "noun m",
+      "where": "dosya VPN apps: the screen with the large button",
+      "rejected": []
+    },
+    {
+      "en": "handshake (WireGuard)",
+      "fr": "poignée de main",
+      "pos": "noun f",
+      "where": "WireGuard client status; first mention adds « (handshake) » because WireGuard clients show the English word",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body8": {
+      "term": "'upload plus download' are the two traffic directions, rendered « envoi et téléchargement confondus »; « importation » is reserved for importing files into dosya."
+    },
+    "body26": {
+      "decimal": "9.9.9.9 and 149.112.112.112 are IP addresses."
+    }
+  }
+}

@@ -1,81 +1,102 @@
 {
-  "title": {
-    "text": "Verificar el correo antes de iniciar sesión",
-    "changed": false
-  },
-  "summary": {
-    "text": "Verifica el correo de dosya con el último código de seis dígitos, consulta su caducidad y límite de intentos y recupera el acceso de forma segura si falla la entrega.",
-    "changed": false
-  },
-  "verification": {
-    "text": "Verificado localmente en el código de apps/web/src/pages/verify.tsx, apps/api/src/pages/api/auth/verify.ts, apps/api/src/pages/api/auth/resend-verification.ts y apps/api/src/lib/verification-lockout.ts. No se intentó iniciar sesión en producción.",
-    "changed": true,
-    "why": "Evita el uso transitivo incompleto de «autenticar»."
-  },
-  "keyword0": {
-    "text": "completar verificación de correo al iniciar sesión",
-    "changed": false
-  },
-  "keyword1": {
-    "text": "detalles de recuperación del acceso a la cuenta",
-    "changed": false
-  },
-  "keyword2": {
-    "text": "ayuda de dosya",
-    "changed": false
-  },
-  "keyword3": {
-    "text": "almacenamiento seguro en la nube",
-    "changed": false
-  },
-  "alt7": {
-    "text": "Mapa de verificación en cuatro pasos: verificar el correo, código de seis dígitos, reenvío tras 30 segundos y destino tras iniciar sesión.",
-    "changed": false
-  },
-  "alt8": {
-    "text": "Verificación del correo con campo de seis dígitos, botón de verificación y enlaces para reenviar, contactar con soporte o cambiar el correo.",
-    "changed": false
-  },
-  "body0": {
-    "text": "Si la cuenta no está verificada, el inicio de sesión con contraseña devuelve **Please verify your email before signing in.** La página de verificación acepta el código de seis dígitos enviado a la dirección pendiente. Cada código caduca a los 10 minutos.",
-    "changed": false
-  },
-  "body2": {
-    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" alt=\"Mapa de verificación en cuatro pasos: verificar el correo, código de seis dígitos, reenvío tras 30 segundos y destino tras iniciar sesión.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>La imagen muestra la comprobación de la dirección, el último código de seis dígitos, el tiempo de espera entre reenvíos y el destino: la bienvenida o el canje pendiente. <a class=\"workflow-map-full\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
-    "changed": false
-  },
-  "body4": {
-    "text": "## Pasos",
-    "changed": false
-  },
-  "body6": {
-    "text": "1. Abre **Verificar el correo** desde el registro o el enlace de verificación y confirma la dirección mostrada.\n2. Introduce exactamente seis dígitos y selecciona **Verificar correo**. Cualquier otra entrada se bloquea localmente con **Introduce el código de 6 dígitos de tu correo.**\n3. Usa solo el mensaje más reciente. **Reenviar código** invalida todos los códigos anteriores sin usar, crea otro que dura 10 minutos y muestra **Se ha enviado un código nuevo a tu correo.**\n4. Espera al menos 30 segundos entre reenvíos. Una solicitud anticipada devuelve **Please wait Ns before requesting another code.** Se permiten 5 reenvíos por dirección IP y hora.\n5. Cada código admite 5 intentos de verificación. Si ha caducado o no hay verificación pendiente, se muestra **This code has expired. Request a new one.** o **No active verification code. Request a new one.**\n6. Los intentos fallidos se acumulan entre códigos y bloquean toda la cuenta: 10 fallos, 15 minutos; 20, 1 hora; 30 o más, 24 horas.\n7. Si no llega el correo, revisa el correo no deseado y la cuarentena. Después, usa **Contactar con soporte** o **Usar otro correo**.",
-    "changed": true,
-    "why": "Elimina la combinación poco natural «intentos enviados»."
-  },
-  "body8": {
-    "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-email-verification-2026-10-12.webp\"><img src=\"/screenshots/account-email-verification-2026-10-12.webp\" alt=\"Verificación del correo con campo de seis dígitos, botón de verificación y enlaces para reenviar, contactar con soporte o cambiar el correo.\" width=\"448\" height=\"468\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>El formulario muestra la dirección de destino y sitúa los enlaces de recuperación debajo de los controles del código, la verificación y el reenvío. <a href=\"/screenshots/account-email-verification-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
-    "changed": false
-  },
-  "body10": {
-    "text": "El límite de solicitudes de verificación es de 20 por IP cada 15 minutos. El código correcto se consume y no puede reutilizarse.",
-    "changed": true,
-    "why": "Elimina una repetición sin cambiar el término fijado."
-  },
-  "body12": {
-    "text": "## Resultado esperado",
-    "changed": false
-  },
-  "body14": {
-    "text": "dosya marca el correo como verificado, borra el bloqueo por fallos de verificación, crea una sesión de navegador de 30 días y elimina la cookie del correo pendiente. La API de verificación devuelve `/welcome`, pero la web comprueba primero la ruta guardada para después de la autenticación: si hay un canje pendiente, continúa en `/redeem`; si no, abre **Bienvenido**. El inicio de sesión posterior con contraseña ya no devuelve el error de correo sin verificar.",
-    "changed": false
-  },
-  "body16": {
-    "text": "## Guías relacionadas",
-    "changed": false
-  },
-  "body18": {
-    "text": "- [Restablecer la contraseña](/account/reset-password)\n- [Entender los métodos de inicio de sesión](/account/identity-and-sign-in)",
-    "changed": false
-  }
+ "title": {
+  "text": "Verificar el correo antes de iniciar sesión",
+  "changed": false,
+  "why": ""
+ },
+ "summary": {
+  "text": "Verifica el correo de dosya con el último código de seis dígitos, consulta su caducidad y límite de intentos y recupera el acceso de forma segura si falla la entrega.",
+  "changed": false,
+  "why": ""
+ },
+ "verification": {
+  "text": "Verificado localmente en el código de apps/web/src/pages/verify.tsx, apps/api/src/pages/api/auth/verify.ts, apps/api/src/pages/api/auth/resend-verification.ts y apps/api/src/lib/verification-lockout.ts. No se intentó iniciar sesión en producción.",
+  "changed": false,
+  "why": ""
+ },
+ "keyword0": {
+  "text": "completar verificación de correo al iniciar sesión",
+  "changed": false,
+  "why": ""
+ },
+ "keyword1": {
+  "text": "recuperar el acceso a la cuenta",
+  "changed": true,
+  "why": "Una búsqueda real no incluiría «detalles de»."
+ },
+ "keyword2": {
+  "text": "ayuda de dosya",
+  "changed": false,
+  "why": ""
+ },
+ "keyword3": {
+  "text": "almacenamiento seguro en la nube",
+  "changed": false,
+  "why": ""
+ },
+ "alt7": {
+  "text": "Mapa de verificación en cuatro pasos: verificar el correo, código de seis dígitos, reenvío tras 30 segundos y destino tras iniciar sesión.",
+  "changed": false,
+  "why": ""
+ },
+ "alt8": {
+  "text": "Verificación del correo con campo de seis dígitos, botón de verificación y enlaces para reenviar, contactar con soporte o cambiar el correo.",
+  "changed": false,
+  "why": ""
+ },
+ "body0": {
+  "text": "Si la cuenta no está verificada, el inicio de sesión con contraseña devuelve **Please verify your email before signing in.** La página de verificación acepta el código de seis dígitos enviado a la dirección pendiente de verificar. Cada código caduca a los 10 minutos.",
+  "changed": true,
+  "why": "«la dirección pendiente» queda incompleto."
+ },
+ "body2": {
+  "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" alt=\"Mapa de verificación en cuatro pasos: verificar el correo, código de seis dígitos, reenvío tras 30 segundos y destino tras iniciar sesión.\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>La imagen muestra la comprobación de la dirección, el último código de seis dígitos, el tiempo de espera entre reenvíos y el destino: la bienvenida o el canje pendiente. <a class=\"workflow-map-full\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+  "changed": false,
+  "why": ""
+ },
+ "body4": {
+  "text": "## Pasos",
+  "changed": false,
+  "why": ""
+ },
+ "body6": {
+  "text": "1. Abre **Verificar el correo** desde el registro o el enlace de verificación y confirma la dirección mostrada.\n2. Introduce exactamente seis dígitos y selecciona **Verificar correo**. Si escribes otra cosa, la página no lo envía y muestra **Introduce el código de 6 dígitos de tu correo.**\n3. Usa solo el mensaje más reciente. **Reenviar código** invalida todos los códigos anteriores sin usar, crea otro que dura 10 minutos y muestra **Se ha enviado un código nuevo a tu correo.**\n4. Espera al menos 30 segundos entre reenvíos. Si lo pides antes, aparece **Please wait Ns before requesting another code.** Se permiten 5 reenvíos por dirección IP y hora.\n5. Cada código admite 5 intentos de verificación. Si ha caducado o no hay verificación pendiente, se muestra **This code has expired. Request a new one.** o **No active verification code. Request a new one.**\n6. Los intentos fallidos se acumulan entre códigos y bloquean toda la cuenta: 10 fallos, 15 minutos; 20, 1 hora; 30 o más, 24 horas.\n7. Si no llega el correo, revisa el correo no deseado y la cuarentena. Después, usa **Contactar con soporte** o **Usar otro correo**.",
+  "changed": true,
+  "why": "Sustituye jerga técnica calcada por instrucciones naturales."
+ },
+ "body8": {
+  "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-email-verification-2026-10-12.webp\"><img src=\"/screenshots/account-email-verification-2026-10-12.webp\" alt=\"Verificación del correo con campo de seis dígitos, botón de verificación y enlaces para reenviar, contactar con soporte o cambiar el correo.\" width=\"448\" height=\"468\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>El formulario muestra la dirección de destino y sitúa los enlaces de recuperación debajo de los controles del código, la verificación y el reenvío. <a href=\"/screenshots/account-email-verification-2026-10-12.webp\">Abrir captura a tamaño completo</a>.</figcaption></figure>",
+  "changed": false,
+  "why": ""
+ },
+ "body10": {
+  "text": "El límite de solicitudes de verificación es de 20 por IP cada 15 minutos. El código correcto se consume y no puede reutilizarse.",
+  "changed": false,
+  "why": ""
+ },
+ "body12": {
+  "text": "## Resultado esperado",
+  "changed": false,
+  "why": ""
+ },
+ "body14": {
+  "text": "dosya marca el correo como verificado, levanta el bloqueo por fallos de verificación, crea una sesión de navegador de 30 días y elimina la cookie del correo pendiente. La API de verificación devuelve `/welcome`, pero la web comprueba primero la ruta guardada para después de la autenticación: si hay un canje pendiente, continúa en `/redeem`; si no, abre **Bienvenido**. El inicio de sesión posterior con contraseña ya no devuelve el error de correo sin verificar.",
+  "changed": true,
+  "why": "Colocación natural: «levantar un bloqueo»."
+ },
+ "body16": {
+  "text": "Completa la verificación en las 24 horas siguientes al registro. Los registros con correo que siguen sin verificar más tiempo se borran, como explica [la regla de verificación de 24 horas](/account/unverified-signup-removal).",
+  "changed": false,
+  "why": ""
+ },
+ "body18": {
+  "text": "## Guías relacionadas",
+  "changed": false,
+  "why": ""
+ },
+ "body20": {
+  "text": "- [Restablecer la contraseña](/account/reset-password)\n- [Entender los métodos de inicio de sesión](/account/identity-and-sign-in)",
+  "changed": false,
+  "why": ""
+ }
 }

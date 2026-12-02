@@ -2,13 +2,13 @@
 {
   "articleId": "hc-large-upload",
   "locale": "en",
-  "revision": 4,
+  "revision": 5,
   "title": "Uploading large files with available storage",
   "summary": "Check storage and workspace limits, keep a large transfer running, and verify the completed file before removing the original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-11-22",
+  "lastReviewed": "2026-11-27",
   "verification": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed. Source check on 2026-11-22: apps/api/src/lib/upload/part-size.ts sizes parts at 10 MiB up to 10,000 parts, then grows them in whole MiB to at most 32 MiB, so one file can be at most 10,000 × 32 MiB = 312.5 GiB; apps/api/src/pages/api/upload/init.ts refuses a larger file with HTTP 413. The 10,000-part ceiling is the storage backend's documented multipart limit.",
   "related": [
     "hc-upload-files",
@@ -27,7 +27,7 @@
   ]
 }
 ---
-Dosya does not add a per-file maximum to a plan: Free and paid accounts can upload the same size of file. A single file can be up to **312.5 GiB** (about 335 GB). Below that, the effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.
+Dosya does not add a per-file maximum to a plan: Free and paid accounts can upload the same size of file. A single file can be up to **312.5 GiB** (about 335 GB) in the web app. WebDAV is different: one WebDAV upload stops at about 100 MB, as the [WebDAV transfer guide](/integrations/webdav-transfer-files) explains. Below that, the effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.
 
 In the web app, a file larger than **50 MiB** uses a resumable multipart session. It is divided into **10 MiB** parts and the browser can send up to **four parts of that file concurrently**. Smaller files use one request and restart from zero after a reload. Keep the original file unchanged and available until verification finishes.
 
@@ -121,6 +121,8 @@ Yes. An owner or admin can configure **Max upload file size** under Hard limits,
 ### Can I browse the app during a large upload?
 
 Yes. Navigation inside the web app can continue while the global upload list runs. Keep the tab open; closing or reloading it can interrupt the browser's access to the source file.
+
+To compare a file's checksum before and after an upload, use dosya's free checksum calculator, listed in [Use dosya's free browser tools](/files/free-browser-tools).
 
 ## Related guides
 

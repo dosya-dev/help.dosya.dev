@@ -1,0 +1,127 @@
+{
+  "title": {
+    "text": "dosya VPNの仕組み",
+    "changed": false,
+    "why": ""
+  },
+  "summary": {
+    "text": "dosya VPNの役割、対応デバイス、ロケーションが必要に応じて起動する仕組み、VPNで保護できることとできないことを説明します。",
+    "changed": false,
+    "why": ""
+  },
+  "verification": {
+    "text": "2026-11-27にapps/api/src/lib/vpn/entitlement.ts、apps/api/src/lib/vpn/lifecycle.ts、apps/api/src/lib/vpn/locations.ts、apps/api/migrations/0518_vpn.sql、apps/api/src/pages/api/vpn/index.ts、apps/vpn-android/app/src/main/res/values/strings.xml、apps/vpn-apple/App/Shared/OnboardingView.swiftと照合してローカルで確認しました。このガイドのためのデバイステストは行っていません。",
+    "changed": false,
+    "why": ""
+  },
+  "keyword0": {
+    "text": "dosya VPN",
+    "changed": false,
+    "why": ""
+  },
+  "keyword1": {
+    "text": "WireGuard",
+    "changed": false,
+    "why": ""
+  },
+  "keyword2": {
+    "text": "VPNのロケーション",
+    "changed": false,
+    "why": ""
+  },
+  "keyword3": {
+    "text": "VPNでできること",
+    "changed": false,
+    "why": ""
+  },
+  "body0": {
+    "text": "dosya VPNは、デバイスのオンライン通信をすべて、暗号化されたトンネルに通し、選択した都市にあるdosyaのサーバーへ送ります。Webサイトには自宅やモバイル回線のアドレスではなくそのサーバーのアドレスが見え、インターネットプロバイダーにはdosyaへ向かう暗号化された通信だけが見えます。",
+    "changed": true,
+    "why": "「すべて」が「暗号化された」に係るように読めるため、読点で切りました。"
+  },
+  "body2": {
+    "text": "## 利用できる内容",
+    "changed": false,
+    "why": ""
+  },
+  "body4": {
+    "text": "- **6つのプラットフォーム向けアプリ。** iPhone、iPad、Mac、Android、Windows、Linuxに対応しています。Webアプリで作成したプロファイルを使えば、公式のWireGuardアプリやルーターでも利用できます。\n- **19か国に20のロケーション。** ヨーロッパ、南北アメリカ、アジア太平洋、中東、アフリカにあります。米国にはニュージャージーとロサンゼルスの2か所があります。\n- 1つのアカウントで**最大5台のデバイス**。\n- 公正な利用の範囲で**月500 GBの通信量**。\n- 最新のオープンなVPNプロトコル**WireGuard**。IPv4とIPv6の両方で、デバイス全体の通信がトンネルを通ります。",
+    "changed": false,
+    "why": ""
+  },
+  "body6": {
+    "text": "VPNはdosyaのすべての有料プランに含まれており、スマートフォンアプリとMacアプリの中でVPNだけを購入することもできます。[dosya VPNを利用できる人と入手方法](/vpn/plans-and-subscriptions)を参照してください。",
+    "changed": false,
+    "why": ""
+  },
+  "body8": {
+    "text": "## 必要なときに起動するサーバー",
+    "changed": false,
+    "why": ""
+  },
+  "body10": {
+    "text": "多くのVPNサービスは、すべてのサーバーを一日中稼働させています。dosyaでは、最初の利用者が接続しようとしたときにそのロケーションのサーバーを起動し、しばらく使われない状態が続くと再び停止します。そのため、アプリの各ロケーションには次の2つのラベルのいずれかが表示されます。",
+    "changed": true,
+    "why": "「接続を求めた」は直訳調のため、自然な言い方にしました。"
+  },
+  "body12": {
+    "text": "- **Ready**は、そのロケーションでサーバーがすでに稼働していることを示します。数秒で接続できます。\n- **about 1–2 min**は、そのロケーションが停止中であることを示します。アプリがサーバーを起動し、準備ができしだい接続します。",
+    "changed": false,
+    "why": ""
+  },
+  "body14": {
+    "text": "同じロケーションに接続している全員が、そのサーバーを共有します。待ち時間について詳しくは、[ロケーションの起動に1、2分かかる理由](/vpn/first-connection-wait)を参照してください。",
+    "changed": false,
+    "why": ""
+  },
+  "body16": {
+    "text": "## 鍵の役割と保管場所",
+    "changed": false,
+    "why": ""
+  },
+  "body18": {
+    "text": "各デバイスは、初めて接続するときに独自のWireGuard鍵を作成します。そのうち秘密鍵はデバイスに残ります。dosyaが受け取るのは公開鍵だけで、サーバーはこれを使ってデバイスを識別します。dosyaの誰も、鍵を復元したり、本人になりすまして接続したりすることはできません。",
+    "changed": false,
+    "why": ""
+  },
+  "body20": {
+    "text": "## VPNではできないこと",
+    "changed": false,
+    "why": ""
+  },
+  "body22": {
+    "text": "- 匿名にはなりません。サインインしているアカウント、Cookie、ブラウザのフィンガープリントによって、Webサイトは引き続き利用者を識別できます。\n- dosyaのファイルの暗号化方法は変わりません。ファイルは、VPNの有無にかかわらず、転送時にすでに暗号化されています。\n- 広告、トラッカー、マルウェアはブロックしません。\n- メールの大量送信には使えません。dosyaのサーバーでは、ポート25での送信メールをブロックしています。",
+    "changed": true,
+    "why": "「ファイル転送は…転送時に」の重複を解消しました。"
+  },
+  "body24": {
+    "text": "## 手順：利用を始める",
+    "changed": false,
+    "why": ""
+  },
+  "body26": {
+    "text": "1. アカウントでVPNを利用できることを確認します。選択肢は[dosya VPNを利用できる人と入手方法](/vpn/plans-and-subscriptions)にまとめています。\n2. お使いのデバイスのインストールガイドを開きます：[iPhoneとiPad](/vpn/install-iphone-ipad)、[Mac](/vpn/install-mac)、[Android](/vpn/install-android)、[Windows](/vpn/install-windows)、[Linux](/vpn/install-linux)。\n3. サインインしてロケーションを選び、**Connect**を押します。",
+    "changed": false,
+    "why": ""
+  },
+  "body28": {
+    "text": "## 期待される結果",
+    "changed": false,
+    "why": ""
+  },
+  "body30": {
+    "text": "アプリに**You're protected**（保護されています）と表示されていれば、デバイス上のすべてのアプリが、選択したロケーションを経由してインターネットに接続しています。接続中にdosyaが記録する内容については、[dosya VPNが記録する情報](/vpn/what-we-record)を参照してください。",
+    "changed": true,
+    "why": "結果の状態を述べる文として「表示されると…接続します」は不自然なため、状態の表現に直しました。"
+  },
+  "body32": {
+    "text": "## 関連ガイド",
+    "changed": false,
+    "why": ""
+  },
+  "body34": {
+    "text": "- [dosya VPNを利用できる人と入手方法](/vpn/plans-and-subscriptions)\n- [ロケーションの起動に1、2分かかる理由](/vpn/first-connection-wait)\n- [dosya VPNが記録する情報](/vpn/what-we-record)\n",
+    "changed": false,
+    "why": ""
+  }
+}

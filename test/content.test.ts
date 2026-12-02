@@ -29,6 +29,13 @@ describe('English help content',()=>{
     ['sharing link not working','hc-unavailable-link'],
     ['pasword reset','hc-password-reset'],
     ['This folder is locked. Enter its password to open it.','hc-lock-folder'],
+    ['vpn not connecting','hc-vpn-cannot-connect'],
+    ["VPN won't connect",'hc-vpn-cannot-connect'],
+    ['vpn no internet','hc-vpn-no-internet'],
+    ['vpn kill switch','hc-vpn-kill-switch'],
+    ['cancel vpn','hc-vpn-manage-subscription'],
+    ['vpn logs','hc-vpn-privacy'],
+    ['vpn data limit','hc-vpn-fair-use'],
   ])('ranks the recovery guide first for “%s”', (query,articleId)=>{
     const articles=files().map(x=>({...x.data,body:x.body}));
     expect(searchArticles(articles,query)[0]?.articleId).toBe(articleId);

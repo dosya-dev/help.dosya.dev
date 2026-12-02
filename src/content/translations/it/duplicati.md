@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Copia di sicurezza con Duplicati tramite S3, WebDAV o SFTP",
   "summary": "Configura dosya come destinazione Duplicati tramite S3, WebDAV o SFTP, mantieni i volumi di caricamento entro i limiti e ripristina i file in una nuova cartella.",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Verifica locale del codice il 2026-11-08 rispetto a src/pages/integration/duplicati.astro, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/pages/integrations/s3.tsx, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/s3/host-style.ts, apps/api/src/lib/s3/router.ts, apps/api/src/lib/s3/operations/subresources.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/pages/api/internal/files/purge-trash.ts e apps/ftp-server/src/vfs.ts. Le etichette Duplicati e le indicazioni sulla dimensione dei volumi seguono la guida del repository per Duplicati 2.4.1. Per questo articolo non sono stati eseguiti installazione, connessione, copia di sicurezza, ripristino o test dall’inizio alla fine con Duplicati.",
+  "lastReviewed": "2026-11-29",
+  "verification": "Verifica locale del codice il 2026-11-08 rispetto a src/pages/integration/duplicati.astro, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/pages/integrations/s3.tsx, apps/web/src/pages/integrations/webdav.tsx, apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/lib/s3/host-style.ts, apps/api/src/lib/s3/router.ts, apps/api/src/lib/s3/operations/subresources.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/pages/api/internal/files/purge-trash.ts e apps/ftp-server/src/vfs.ts. Le etichette Duplicati e le indicazioni sulla dimensione dei volumi seguono la guida del repository per Duplicati 2.4.1. Per questo articolo non sono stati eseguiti installazione, connessione, copia di sicurezza, ripristino o test dall’inizio alla fine con Duplicati. Revisione 2 allineata alla revisione inglese 2 il 29/11/2026.",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -32,7 +32,7 @@ Duplicati viene eseguito sul computer o NAS e gestisce cifratura, pianificazione
 
 ## Passaggi: prepara le credenziali
 
-1. Scegli lo spazio di lavoro di destinazione in dosya. Per S3 apri **Integrazioni → S3** e copia **Bucket**, che corrisponde all’ID dello spazio di lavoro.
+1. Scegli lo spazio di lavoro di destinazione in dosya. Per S3 apri **Integrazioni → S3** e, in **Impostazioni di connessione**, copia il nome del bucket in minuscolo che inizia con `ws-`. Porta allo stesso spazio di lavoro dell’ID mostrato accanto a **Bucket**.
 2. Apri **Profilo → Chiavi API → Crea una chiave API**. Assegna un nome alla chiave per questa copia e scegli **Accesso completo**. Duplicati deve poter elencare, caricare, scaricare ed eliminare i file della copia durante la verifica o l’applicazione delle regole di conservazione.
 3. In **Restrizioni e scadenza**, scegli **Solo quelli che scelgo** per **Protocolli** e seleziona **Gateway S3**, **WebDAV** o **SFTP** in base alla destinazione. Scegli lo **Spazio di lavoro** di destinazione e controlla eventuali scadenze o limiti di orario.
 4. Scegli **Genera la chiave**. Per WebDAV o SFTP salva subito la chiave API `dos_…` e usala come password di connessione.
@@ -50,14 +50,14 @@ Nel passaggio di destinazione scegli **S3 Compatible** in **Select storage type*
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | Attivo |
-| Bucket name | ID dello spazio di lavoro da Integrazioni → S3 |
+| Bucket name | Nome in minuscolo `ws-…` da Integrazioni → S3 |
 | Folder path | Un percorso dedicato, per esempio `duplicati/laptop` |
 | Access Key ID | ID della chiave di accesso `DOSYA…` generata |
 | Secret Access Key | Il relativo segreto S3 |
 
-Mantieni **AWS Library** predefinita. MinIO Library rifiuta gli ID degli spazi di lavoro con lettere maiuscole. Usa il bucket esistente dello spazio di lavoro; Duplicati non può creare un nuovo spazio di lavoro dosya.
+Lascia selezionata l’opzione predefinita **AWS Library**. Usa il bucket esistente dello spazio di lavoro; Duplicati non può creare un nuovo spazio di lavoro dosya. Non inserire qui l’ID dello spazio di lavoro: contiene lettere maiuscole, quindi Duplicati lo segnala come nome di bucket non valido e MinIO Library lo rifiuta.
 
-Scegli **Test now** e verifica che la connessione riesca prima di continuare. Una destinazione non usata dovrebbe risultare vuota. Se Duplicati chiede di creare un bucket, ricontrolla prima l’ID dello spazio di lavoro e l’accesso della chiave.
+Scegli **Test now** e verifica che la connessione riesca prima di continuare. Una destinazione non usata dovrebbe risultare vuota. Se Duplicati chiede di creare un bucket, ricontrolla prima il nome del bucket e i permessi della chiave.
 
 ## Usa invece WebDAV
 
@@ -111,7 +111,7 @@ Lascia che Duplicati gestisca i file della copia. Rinominare o eliminare singoli
 
 ## Risolvi i problemi comuni
 
-- **Bucket name cannot have upper case**: riporta il client S3 a **AWS Library**.
+- **Bucket name is invalid** o **Bucket name cannot have upper case**: sostituisci l’ID dello spazio di lavoro con il nome `ws-` in minuscolo da Integrazioni → S3 e mantieni **AWS Library**. Porta allo stesso spazio di lavoro, quindi i backup esistenti restano dove sono.
 - Connessione rifiutata o autenticazione non riuscita: controlla TLS o SSL, tipo di credenziale, restrizione del protocollo e permessi dello spazio di lavoro. S3 richiede la coppia di chiavi di accesso generata; WebDAV e SFTP richiedono la chiave `dos_…`.
 - Caricamenti non riusciti con volumi grandi: riporta **Remote volume size** a 50 MB e controlla gli errori di caricamento dell’attività.
 - Cartella SFTP non trovata: includi il nome dello spazio di lavoro e crea le cartelle superiori mancanti.

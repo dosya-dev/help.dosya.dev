@@ -2,14 +2,14 @@
 {
   "articleId": "hc-personas",
   "locale": "fr",
-  "revision": 3,
+  "revision": 4,
   "title": "Trouver et nommer des personnes avec Personas",
-  "summary": "Activez le regroupement des visages sur votre appareil, nommez les personnes et gérez ou supprimez vos données.",
+  "summary": "Activez Personas, nommez les personnes sur vos photos, corrigez ou supprimez des groupes, et gérez les données faciales chiffrées et les réglages de l’espace de travail.",
   "category": "files",
   "articleSlug": "personas",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 1 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
+  "lastReviewed": "2026-11-27",
+  "verification": "Vérification locale dans le code source le 2026-11-08, d’après apps/web/src/pages/personas/index.tsx, apps/web/src/pages/personas/first-run.tsx, apps/web/src/pages/personas/persona.tsx, apps/web/src/pages/settings/personas.tsx, apps/web/src/components/personas/name-field.tsx, apps/web/src/components/personas/progress-card.tsx, apps/web/src/components/layout/global-search.tsx, apps/web/src/i18n/messages/en.json et src/pages/biometric-data-policy.astro. Ni la lecture des visages sur un appareil, ni la synchronisation entre appareils, ni la propagation des suppressions, ni la précision de la reconnaissance n’ont été testées. La politique liée est la version du dépôt datée du 2026-11-01.",
   "related": [
     "hc-search-files",
     "hc-vault-overview",
@@ -17,71 +17,74 @@
   ],
   "keywords": [
     "Personas",
+    "personnes sur les photos",
     "reconnaissance des visages",
-    "nommer une personne"
+    "nommer des personnes",
+    "données biométriques",
+    "sur l’appareil"
   ],
-  "sourceRevision": 1,
-  "sourceHash": "cee6866a6b055f430809dbf05e07ae0b2d01f110777d55a2190c7b39bcc49dac"
+  "sourceRevision": 2,
+  "sourceHash": "92f6dcc09e7d2fc39a5bff146320bd92eac1bf2e9d81f4bf12f2fd1df408a8c5"
 }
 ---
-Personas regroupe les photos selon les personnes qu’elles montrent. Vous pouvez ensuite nommer ces personnes et retrouver leurs photos. La fonction est disponible avec tous les forfaits, y compris Gratuit. Elle reste désactivée tant que vous ne l’activez pas pour vous-même dans un espace de travail.
+Personas regroupe les photos selon les personnes qui y figurent : vous pouvez les nommer et retrouver leurs photos plus tard. Incluse dans tous les forfaits, même gratuit, la fonction reste désactivée tant que vous ne l’activez pas pour vous dans un espace de travail.
 
 ## Étapes : activer Personas
 
-1. Sélectionnez l’espace de travail et ouvrez **Personas** dans la barre latérale de **Fichiers**.
+1. Sélectionnez l’espace de travail et ouvrez **Personas** dans la barre latérale Fichiers. Dans l’application mobile, la fonction se trouve dans le menu latéral de l’onglet **Fichiers**.
 2. Sélectionnez **Lancer la lecture sur cet appareil**.
-3. Si l’application le demande, configurez votre mot de passe du Vault ou déverrouillez Vault avec celui que vous utilisez déjà. Conservez votre clé de récupération en lieu sûr. [En savoir plus sur Vault](/files/vault-overview).
-4. Laissez dosya ouvert pendant que votre appareil lit les photos. La carte de progression indique le nombre de photos lues sur cet appareil.
+3. Si l’application le demande, configurez votre mot de passe du Vault ou déverrouillez Vault avec celui que vous avez déjà. Conservez votre code de récupération en lieu sûr. [En savoir plus sur Vault](/files/vault-overview).
+4. Gardez dosya ouvert dans un onglet visible pendant la lecture. La carte de progression affiche **Read … photos on this device**. Les téléphones peuvent aussi lire en arrière-plan (voir [Personas sur votre téléphone](/files/personas-read-on-phone)) et l’application de bureau lit tant qu’elle est ouverte (voir [Personas sur un ordinateur](/files/personas-read-on-computer)).
 
-Le résultat vous appartient. L’activation de Personas ne l’active pas pour les autres membres et ne partage pas vos noms ou groupes avec eux.
+Personas ne concerne que vous. L’activer ne l’active pas pour les autres membres de l’espace de travail et ne partage pas vos noms et groupes avec eux.
 
-Utilisez **Suspendre** et **Reprendre** sur la carte de progression pour contrôler la lecture sur cet appareil. Si la page indique **Ce navigateur ne peut pas lire les photos. Vos autres appareils, si.**, utilisez un autre appareil compatible. Ce navigateur peut toujours afficher les personnes fournies par vos autres appareils.
+Utilisez **Suspendre** et **Reprendre** sur la carte de progression pour contrôler la lecture sur cet appareil. Si la page indique **Ce navigateur ne peut pas lire les photos. Vos autres appareils, si.** (ou **This device can't read photos** dans les applications), lisez les photos sur un autre appareil compatible ou suivez [Corriger Personas quand les photos ne sont pas lues](/files/personas-not-reading). Ce navigateur peut toujours afficher les personnes trouvées par vos autres appareils.
 
-Personas lit les images fixes auxquelles vous avez accès. Il exclut les vidéos, les fichiers Vault, les photos masquées ou verrouillées par mot de passe, les dossiers verrouillés, la corbeille et les dossiers que vous choisissez d’ignorer.
+Personas lit les images fixes auxquelles vous avez accès. Il exclut les vidéos, les fichiers Vault, les photos masquées ou verrouillées par mot de passe, les dossiers verrouillés, la corbeille et les dossiers que vous excluez.
 
 ## Nommer et retrouver une personne
 
 1. Ouvrez une personne dans **Personas**.
 2. Sélectionnez **Ajouter un nom** à côté de la personne sans nom.
-3. Saisissez un nom de 1 à 60 caractères, puis sélectionnez **Enregistrer** ou appuyez sur Entrée. Choisissez un nom qui n’est pas déjà attribué à une autre personne.
-4. Utilisez la recherche en haut de l’application, ou Commande+K sur Mac et Ctrl+K sur Windows. Saisissez le début du nom, puis choisissez la personne sous **Personnes**. [En savoir plus sur la recherche](/files/search-files).
+3. Saisissez un nom de 1 à 60 caractères, puis sélectionnez **Enregistrer** ou appuyez sur Entrée. Choisissez un nom qui n’est pas déjà attribué à une autre personne.
+4. Utilisez le champ de recherche en haut de l’application, ou appuyez sur Commande+K sur Mac et Ctrl+K sur Windows. Saisissez le début du nom, puis choisissez la personne sous **Personnes**. [En savoir plus sur la recherche](/files/search-files).
 
-Pour renommer une personne, utilisez le crayon à côté de son nom. Vos noms et corrections sont synchronisés entre vos appareils connectés grâce à un index chiffré.
+Pour renommer une personne, utilisez le crayon à côté de son nom. Vos noms et corrections sont synchronisés sur vos propres appareils connectés grâce à l’index de personnes chiffré.
 
 ## Corriger un groupe
 
-Si une photo montre une autre personne, ouvrez **Options de la photo** et choisissez **Pas cette personne** ou **Pas {name}**. Cela corrige le groupe sans supprimer la photo.
+Si une photo montre une autre personne, ouvrez son menu **Options de la photo** et choisissez **Pas cette personne** ou **Pas {name}**. Cela corrige le regroupement sans supprimer la photo.
 
-Si deux groupes correspondent à la même personne, ouvrez-en un et sélectionnez **Fusionner avec…**. Choisissez l’autre personne et vérifiez le nom et l’image de couverture indiqués dans la boîte de dialogue.
+Si deux groupes représentent la même personne, ouvrez-en un et sélectionnez **Fusionner avec…**. Choisissez la personne correspondante et vérifiez le nom et l’image indiqués dans la boîte de dialogue de fusion.
 
-Sélectionnez **Changer l’image** pour choisir la photo représentative. Vous pouvez aussi utiliser **En faire l’image** dans le menu d’une photo.
+Sélectionnez **Changer l’image** pour choisir la photo qui illustre la personne, ou utilisez **En faire l’image** dans le menu d’une photo.
 
 ## Supprimer une personne ou votre index
 
-Pour retirer une seule personne, ouvrez sa page, sélectionnez **Supprimer la personne**, puis confirmez. Les données de son visage et son nom sont retirés de votre index. Ses photos restent présentes. L’index garde une trace des visages retirés pour éviter qu’une nouvelle lecture des mêmes photos ne recrée immédiatement cette personne.
+Pour supprimer une personne, ouvrez sa page, sélectionnez **Supprimer la personne**, puis confirmez avec **Supprimer la personne**. Les données de son visage et son nom sont supprimés de votre index. Ses photos restent. L’index garde la trace des visages supprimés pour qu’une nouvelle lecture des mêmes photos ne fasse pas revenir aussitôt la personne.
 
-Pour gérer Personas dans l’espace de travail, ouvrez **Paramètres Personas** :
+Pour les réglages de l’espace de travail, sélectionnez **Paramètres Personas** :
 
-- **Lire sur cet appareil** suspend ou reprend la lecture ici.
-- Sous les dossiers ignorés, utilisez **Ajouter un dossier** pour exclure les photos d’un dossier.
-- Désactiver **Personas dans cet espace de travail** ou sélectionner **Supprimer mes personnes de cet espace de travail** ouvre une confirmation. **Désactiver et supprimer** retire vos personnes, noms et corrections pour cet espace.
+- **Lire sur cet appareil** suspend ou reprend la lecture sur cet appareil.
+- **Dossiers exclus → Ajouter un dossier** exclut de Personas les photos de ce dossier.
+- Désactiver **Personas dans cet espace de travail**, ou sélectionner **Supprimer mes personnes de cet espace de travail**, ouvre une confirmation. **Désactiver et supprimer** supprime vos personnes, noms et corrections pour cet espace de travail.
 
-La suppression est répercutée sur vos autres appareils lors de leur prochaine synchronisation. Désactiver Personas ne supprime pas les photos.
+La suppression atteint vos autres appareils lors de leur prochaine synchronisation. Désactiver Personas ne supprime pas les photos.
 
 ## Données des visages et confidentialité
 
-La lecture des visages se fait sur votre appareil. La reconnaissance des visages ne s’exécute pas sur les serveurs de dosya. Votre index de personnes est chiffré avant de quitter l’appareil. dosya ne peut pas lire les visages, groupes et noms conservés pour la synchronisation.
+Les visages sont lus sur votre appareil. La reconnaissance des visages ne s’exécute pas sur les serveurs de dosya. Votre index de personnes est chiffré avant de quitter l’appareil, et dosya ne peut pas lire les visages, groupes ou noms qu’il conserve pour la synchronisation.
 
-Votre mot de passe du Vault ou votre clé de récupération déverrouille la clé de cet index. Si vous perdez les deux, dosya ne peut pas restaurer vos noms et groupes. Vos appareils peuvent relire les photos pour créer un nouvel index.
+Votre mot de passe du Vault ou votre code de récupération déverrouille la clé de cet index. Si vous perdez les deux, dosya ne peut pas récupérer les noms et groupes. Vos appareils peuvent relire les photos pour créer un nouvel index.
 
-Lisez la [Politique biométrique](https://dosya.dev/biometric-data-policy/) pour en savoir plus sur le traitement des données faciales, l’accès, la suppression et vos responsabilités si les photos montrent d’autres personnes. Selon cette politique, les données chiffrées supprimées peuvent rester dans les sauvegardes de récupération jusqu’à 30 jours.
+Lisez la [Politique biométrique](https://dosya.dev/biometric-data-policy/) pour l’explication complète sur les données faciales, l’accès, la suppression et vos responsabilités quand les photos montrent d’autres personnes. Selon cette politique, les données chiffrées supprimées peuvent rester jusqu’à 30 jours dans les sauvegardes de récupération.
 
 ## Résultat attendu
 
-Après la lecture des photos admissibles par votre appareil, Personas affiche des groupes à nommer et à corriger. Vos appareils synchronisent l’index chiffré sans communiquer ces noms aux autres membres.
+Une fois les photos admissibles lues par votre appareil, Personas affiche des groupes à nommer et à corriger. Vos propres appareils peuvent synchroniser l’index chiffré sans partager ces noms avec les autres membres de l’espace de travail.
 
 ## Guides associés
 
 - [Rechercher des fichiers dans le bon espace de travail](/files/search-files)
 - [Comprendre dosya Vault](/files/vault-overview)
-- [Rechercher avec Smart Search](/files/smart-search)
+- [Trouver des fichiers avec Smart Search](/files/smart-search)

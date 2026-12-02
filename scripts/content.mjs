@@ -7,7 +7,7 @@ import {renderLlmsIndex,renderLlmsFull} from './llms.mjs';
 import {locales,articlePath,contentHash,sourceHash,translationCoverage} from './localization.mjs';
 
 const defaultApp=fileURLToPath(new URL('..',import.meta.url));
-const categories=new Set(['uploading','sharing','files','account','workspaces','developers','troubleshooting','desktop','extension','integrations']);
+const categories=new Set(['uploading','sharing','files','account','workspaces','developers','troubleshooting','desktop','extension','vpn','integrations']);
 function parse(raw,file){
   const match=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
   if(!match)throw Error(`Missing JSON frontmatter: ${file}`);

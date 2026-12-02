@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "S3、WebDAV、SFTPを使ってDuplicatiでバックアップする",
   "summary": "S3、WebDAV、SFTP経由でdosyaをDuplicatiのバックアップ先に設定し、アップロードボリュームを上限内に保ち、ファイルを新しいフォルダーに復元します。",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-09",
-  "verification": "2026-11-08にsrc/pages/integration/duplicati.astro、apps/web/src/components/api-keys/create-key-dialog.tsx、apps/web/src/components/api-keys/api-keys-section.tsx、apps/web/src/lib/api-keys.ts、apps/web/src/pages/integrations/s3.tsx、apps/web/src/pages/integrations/webdav.tsx、apps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/api/src/pages/api/me/api-keys/s3-credentials.ts、apps/api/src/lib/s3/host-style.ts、apps/api/src/lib/s3/router.ts、apps/api/src/lib/s3/operations/subresources.ts、apps/api/src/lib/webdav/utils.ts、apps/api/src/pages/api/internal/files/purge-trash.ts、apps/ftp-server/src/vfs.tsをローカルで確認しました。Duplicatiの項目名とボリューム容量の案内はリポジトリ内のDuplicati 2.4.1向けガイドに従っています。Duplicatiのインストール、接続、バックアップ、復元、エンドツーエンドのテストは行っていません。",
+  "lastReviewed": "2026-11-29",
+  "verification": "2026-11-08にsrc/pages/integration/duplicati.astro、apps/web/src/components/api-keys/create-key-dialog.tsx、apps/web/src/components/api-keys/api-keys-section.tsx、apps/web/src/lib/api-keys.ts、apps/web/src/pages/integrations/s3.tsx、apps/web/src/pages/integrations/webdav.tsx、apps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/api/src/pages/api/me/api-keys/s3-credentials.ts、apps/api/src/lib/s3/host-style.ts、apps/api/src/lib/s3/router.ts、apps/api/src/lib/s3/operations/subresources.ts、apps/api/src/lib/webdav/utils.ts、apps/api/src/pages/api/internal/files/purge-trash.ts、apps/ftp-server/src/vfs.tsをローカルで確認しました。Duplicatiの項目名とボリューム容量の案内はリポジトリ内のDuplicati 2.4.1向けガイドに従っています。Duplicatiのインストール、接続、バックアップ、復元、エンドツーエンドのテストは行っていません。 2026年11月29日、英語版リビジョン2に合わせてリビジョン2に更新しました。",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -32,7 +32,7 @@ DuplicatiはコンピューターまたはNAS上で動作し、バックアッ�
 
 ## 手順：バックアップ用の認証情報を準備する
 
-1. dosyaでバックアップ先のワークスペースを選びます。S3の場合は**連携 → S3**を開き、ワークスペースIDである**Bucket**をコピーします。
+1. dosyaでバックアップ先のワークスペースを選びます。S3の場合は**連携 → S3**を開き、**接続設定**にある`ws-`で始まる小文字のバケット名をコピーします。この名前でも、**Bucket**の横に表示されるワークスペースIDと同じワークスペースにアクセスできます。
 2. **プロフィール → API（APIキー） → API：APIキーを作成**を開き、このバックアップ用のキー名を付けて**フルアクセス**を選びます。Duplicatiは検証や保持の処理においてバックアップファイルの一覧表示、アップロード、ダウンロード、削除を行う必要があります。
 3. **制限と有効期限**の**プロトコル**で**選択したもののみ**を選び、バックアップ先に合わせて**「S3」ゲートウェイ**、**WebDAV**、**SFTP**のいずれかを選択します。バックアップ先の**ワークスペース**を選び、有効期限や時間の制限を確認します。
 4. **キーを生成**を選択します。WebDAVまたはSFTPでは、`dos_…` APIキーをこの時点で保存し、接続パスワードとして使用します。
@@ -50,14 +50,14 @@ Duplicatiで**Add backup → New backup**を選択します。バックアップ
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | オン |
-| Bucket name | 連携 → S3のワークスペースID |
+| Bucket name | 連携 → S3にある小文字の`ws-…`名 |
 | Folder path | `duplicati/laptop`などの専用パス |
 | Access Key ID | 生成した`DOSYA…`アクセスキーID |
 | Secret Access Key | 対応するS3シークレット |
 
-既定の**AWS Library**を使用してください。MinIO Libraryは大文字を含むワークスペースIDを拒否します。既存のワークスペースバケットを使用してください。Duplicatiでは新しいdosyaワークスペースは作成できません。
+**AWS Library**は既定のままにしてください。既存のワークスペースバケットを使います。Duplicatiでは新しいdosyaワークスペースは作成できません。ここにワークスペースIDを入力しないでください。IDには大文字が含まれるため、Duplicatiは無効なバケット名として扱い、MinIO Libraryは拒否します。
 
-**Test now**を選択し、続行前に接続の成功を確認します。未使用のバックアップ先は空と報告されるはずです。Duplicatiがバケットの作成を求める場合は、先にワークスペースIDとキーのアクセスを再確認してください。
+**Test now**を選択し、続行前に接続の成功を確認します。未使用のバックアップ先であれば、空と表示されます。Duplicatiがバケットの作成を求める場合は、先にバケット名とキーのアクセス権限を再確認してください。
 
 ## 代わりにWebDAVを使用する
 
@@ -111,7 +111,7 @@ Duplicatiで**Restore**を開いてバックアップを選び、バージョン
 
 ## よくある問題への対処
 
-- **Bucket name cannot have upper case**：S3クライアントを**AWS Library**に戻してください。
+- **Bucket name is invalid**または**Bucket name cannot have upper case**：ワークスペースIDを、連携 → S3にある小文字の`ws-`名に置き換え、**AWS Library**のままにしてください。同じワークスペースにつながるため、既存のバックアップはそのまま残ります。
 - 接続拒否または認証失敗：TLSまたはSSL、認証情報の種類、プロトコルの制限、ワークスペースの権限を確認します。S3には生成されたアクセスキーの組が必要で、WebDAVとSFTPには`dos_…`キーが必要です。
 - 大きなボリュームのアップロードが失敗する：**Remote volume size**を50 MBに戻し、ジョブのアップロードエラーを確認します。
 - SFTPフォルダーが見つからない：ワークスペース名を含め、存在しない親フォルダーを作成します。

@@ -1,0 +1,128 @@
+{
+  "title": {
+    "text": "Datenverkehr blockieren, wenn die VPN-Verbindung abbricht",
+    "changed": false
+  },
+  "summary": {
+    "text": "Verhindern Sie, dass Ihre Apps das offene Internet nutzen, während dosya VPN sich neu verbindet: mit dem Kill-Switch auf iPhone, Mac und Windows oder mit Always-on VPN unter Android.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Am 2026-11-27 lokal anhand des Quellcodes geprüft: apps/vpn-apple/App/Shared/SettingsView.swift, apps/vpn-apple/App/Shared/TunnelController.swift, apps/vpn-apple/App/Shared/AppModel.swift, apps/vpn-android/app/src/main/kotlin/dev/dosya/vpn/Panels.kt, apps/vpn-android/app/src/main/res/values/strings.xml, apps/vpn-windows/src/DosyaVpn.App/Strings/en-US/Resources.resw, apps/vpn-windows/src/DosyaVpn.Service/DpapiVault.cs und apps/vpn-linux/ui/pages.slint. Die Einstellung wurde für diese Anleitung nicht auf einem Gerät erprobt.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "Kill-Switch",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "Durchgehend aktives VPN",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "Verbindungen ohne VPN blockieren",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "VPN bricht ab",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "Leak-Schutz",
+    "changed": false
+  },
+  "body0": {
+    "text": "Bricht die VPN-Verbindung kurz ab, etwa während ein Server neu startet, weichen Ihre Apps normalerweise auf Ihre gewöhnliche Internetverbindung aus. Die Einstellung **Block traffic if the VPN drops** verhindert das: Nichts verlässt das Gerät, bis das VPN wieder steht. Das wird oft Kill-Switch genannt. Standardmäßig ist die Einstellung aus.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Schritte: iPhone, iPad und Mac",
+    "changed": false
+  },
+  "body4": {
+    "text": "1. Öffnen Sie dosya VPN und dort **Settings**.\n2. Schalten Sie unter **Connection** die Einstellung **Block traffic if the VPN drops** ein.\n3. Trennen Sie das VPN und verbinden Sie sich erneut. Die Einstellung gilt ab dem nächsten Verbinden.",
+    "changed": true,
+    "why": "„Trennen Sie“ braucht ein Objekt."
+  },
+  "body6": {
+    "text": "Während sich das VPN neu verbindet, erreichen Ihre Apps das Internet nicht. Sie machen weiter, sobald das VPN wieder steht.",
+    "changed": false
+  },
+  "body8": {
+    "text": "## Schritte: Windows",
+    "changed": false
+  },
+  "body10": {
+    "text": "1. Öffnen Sie dosya VPN und dort **Settings**.\n2. Schalten Sie unter **Connection** die Einstellung **Block traffic if the VPN drops** ein.",
+    "changed": true,
+    "why": "Wie im Abschnitt davor formuliert, zwei Fettungen stoßen nicht aneinander."
+  },
+  "body12": {
+    "text": "Solange das VPN eingeschaltet ist, verlässt nichts den PC außer über dosya VPN, auch nicht, während ein Server neu startet. Das Ausschalten des VPN hebt die Blockierung auf. So hängen Sie nach dem Trennen nie offline fest.",
+    "changed": true,
+    "why": "Komma vor dem Nebensatz fehlte."
+  },
+  "body14": {
+    "text": "## Schritte: Android",
+    "changed": false
+  },
+  "body16": {
+    "text": "Android bietet diesen Schutz selbst. Die Zeile in der App öffnet daher die Systemeinstellungen, statt als Schalter zu dienen.",
+    "changed": false
+  },
+  "body18": {
+    "text": "1. Öffnen Sie in dosya VPN **Settings** und tippen Sie auf **Block traffic if the VPN drops**. Die VPN-Einstellungen von Android öffnen sich.\n2. Tippen Sie auf das Zahnradsymbol neben **dosya VPN**.\n3. Schalten Sie **Always-on VPN** ein und dann **Block connections without VPN**.",
+    "changed": false
+  },
+  "body20": {
+    "text": "Sind beide eingeschaltet, startet Android das VPN nach einem Neustart und blockiert jeglichen Datenverkehr, wenn das VPN nicht verbunden ist. Die genauen Namen dieser Schalter weichen je nach Hersteller leicht ab.",
+    "changed": false
+  },
+  "body22": {
+    "text": "Beachten Sie: Das blockiert den Datenverkehr auch, wenn Sie absichtlich trennen. Um das Internet ohne VPN zu nutzen, schalten Sie **Block connections without VPN** wieder aus.",
+    "changed": false
+  },
+  "body24": {
+    "text": "## Unter Linux",
+    "changed": false
+  },
+  "body26": {
+    "text": "Die Linux-App hat diese Einstellung nicht. Wenn Sie sie unter Linux brauchen, ist eine Firewall-Regel üblich, die nur Datenverkehr über die VPN-Schnittstelle zulässt. Das liegt außerhalb dessen, was die App verwaltet.",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Erwartetes Ergebnis",
+    "changed": false
+  },
+  "body30": {
+    "text": "Ist die Einstellung eingeschaltet und bricht das VPN ab, hält eine Seite, die gerade lädt, einfach an. Sie lädt weiter, sobald die Statuszeile wieder **Connected** zeigt, und wird dazwischen nie über Ihre gewöhnliche Internetverbindung geladen.",
+    "changed": true,
+    "why": "Verschachtelter Satz mit „pausiert“ geglättet."
+  },
+  "body32": {
+    "text": "## Was die Einstellung nicht abdeckt",
+    "changed": false
+  },
+  "body34": {
+    "text": "- **Wechsel des VPN-Standorts.** Die App trennt die VPN-Verbindung zur alten Stadt, bevor sie sich mit der neuen verbindet. Auf iPhone, iPad und Mac gilt die Blockierung nur, solange eine VPN-Verbindung aktiv ist oder neu aufgebaut wird. Es kann also eine kurze Lücke geben.\n- **Vor dem ersten Verbinden.** Außer bei Always-on VPN von Android ist der Datenverkehr offen, bis Sie **Connect** drücken.\n- **Lokale Geräte.** Bei eingeschalteter Blockierung sind manche Geräte in Ihrem eigenen Netzwerk, etwa Drucker oder Geräte, an die Sie Medien senden, eventuell nicht erreichbar, während Sie verbunden sind.",
+    "changed": true,
+    "why": "Eine Stadt lässt sich nicht trennen. Präposition."
+  },
+  "body36": {
+    "text": "## Wenn das Internet nicht mehr funktioniert",
+    "changed": false
+  },
+  "body38": {
+    "text": "Ist diese Einstellung eingeschaltet und kann sich das VPN nicht neu verbinden, bleiben Sie absichtlich offline. Öffnen Sie die App und drücken Sie **Disconnect** oder schalten Sie die Einstellung aus. [Kein Internet bei verbundenem dosya VPN](/vpn/no-internet-while-connected) nennt weitere Prüfschritte.",
+    "changed": true,
+    "why": "Wortstellung im uneingeleiteten Bedingungssatz."
+  },
+  "body40": {
+    "text": "## Weitere Anleitungen",
+    "changed": false
+  },
+  "body42": {
+    "text": "- [dosya VPN verbinden und trennen](/vpn/connect-and-disconnect)\n- [Kein Internet bei verbundenem dosya VPN](/vpn/no-internet-while-connected)\n- [dosya VPN auf Android einrichten](/vpn/install-android)\n",
+    "changed": false
+  }
+}

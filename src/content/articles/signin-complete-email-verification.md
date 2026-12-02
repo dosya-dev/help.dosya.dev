@@ -2,13 +2,13 @@
 {
   "articleId": "hc-signin-complete-email-verification",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Verify an email before signing in",
   "summary": "Complete Dosya email verification with the newest six-digit code, understand expiry and attempt limits, and recover when delivery fails safely.",
   "category": "account",
   "articleSlug": "signin-complete-email-verification",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-11-27",
   "verification": "Source-verified locally against apps/web/src/pages/verify.tsx, apps/api/src/pages/api/auth/verify.ts, apps/api/src/pages/api/auth/resend-verification.ts, and apps/api/src/lib/verification-lockout.ts. Production authentication was not attempted.",
   "related": [
     "hc-password-reset",
@@ -43,6 +43,8 @@ Verification requests also have a 20-per-IP, 15-minute rate limit. A successful 
 ## Expected result
 
 Dosya marks the email verified, clears failed-verification lock state, creates a 30-day browser session, and clears the pending-email cookie. The verification API returns `/welcome`, but the web page first checks its stored post-auth path: a pending redemption continues to `/redeem`; without one, the browser opens **Welcome**. Later password sign-in no longer returns the unverified-email error.
+
+Finish verification within 24 hours of signing up. Email sign-ups that stay unverified longer are erased, as [the 24-hour verification rule](/account/unverified-signup-removal) explains.
 
 ## Related guides
 

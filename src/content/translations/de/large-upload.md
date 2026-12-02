@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "de",
-  "revision": 2,
-  "title": "Große Dateien bei verfügbarem Speicher hochladen",
+  "revision": 3,
+  "title": "Große Dateien hochladen, wenn genug Speicher frei ist",
   "summary": "Prüfen Sie Speicher und Workspace-Grenzen, halten Sie die große Übertragung aktiv und prüfen Sie die fertige Datei, bevor Sie das Original entfernen.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-11-22",
-  "verification": "Quelltext am 2026-10-14 anhand von apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts und gezielten Tests geprüft. Kontrollierte Screenshots nutzen fiktive lokale Daten; keine produktive Datei übertragen. Gezielte Quellprüfung am 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts definiert MULTIPART_THRESHOLD als 50 × 1024 × 1024 und PART_SIZE als 10 × 1024 × 1024 Bytes. Erklärende Einheiten auf 50 MiB und 10 MiB korrigiert; der Browser überträgt weiterhin höchstens vier Teile einer Datei parallel. Keine produktive Übertragung ausgeführt. Quellprüfung am 2026-11-22: apps/api/src/lib/upload/part-size.ts verwendet 10-MiB-Teile, solange 10.000 Teile ausreichen, und vergrößert die Teile danach in ganzen MiB auf höchstens 32 MiB. Eine Datei kann daher höchstens 10.000 × 32 MiB = 312,5 GiB groß sein; apps/api/src/pages/api/upload/init.ts lehnt größere Dateien mit HTTP 413 ab. Die Grenze von 10.000 Teilen ist die dokumentierte Multipart-Grenze des Speicher-Backends.",
+  "lastReviewed": "2026-11-27",
+  "verification": "Am 2026-10-14 anhand des Quellcodes geprüft: apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts und die zugehörigen Tests. Die kontrollierten Screenshots verwenden fiktive lokale Daten; es wurde keine Datei in der Produktivumgebung übertragen. Gezielte Quellprüfung am 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts definiert MULTIPART_THRESHOLD als 50 × 1024 × 1024 und PART_SIZE als 10 × 1024 × 1024 Byte. Die erklärenden Einheiten wurden auf 50 MiB und 10 MiB korrigiert; der Browser sendet weiterhin vier Teile pro Datei parallel. Es wurde keine Übertragung in der Produktivumgebung durchgeführt. Quellprüfung am 2026-11-22: apps/api/src/lib/upload/part-size.ts bemisst Teile mit 10 MiB bis zu 10.000 Teilen und vergrößert sie danach in ganzen MiB auf höchstens 32 MiB, sodass eine Datei höchstens 10.000 × 32 MiB = 312,5 GiB groß sein kann; apps/api/src/pages/api/upload/init.ts lehnt eine größere Datei mit HTTP 413 ab. Die Obergrenze von 10.000 Teilen ist das dokumentierte Multipart-Limit des Speicher-Backends.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -20,93 +20,93 @@
     "große Datei hochladen",
     "maximale Dateigröße",
     "verbleibender Speicher",
-    "Workspace-Upload-Grenze",
+    "Workspace-Upload-Limit",
     "Multipart-Upload",
     "fortsetzbarer Upload",
-    "Speicherquote"
+    "Speicherkontingent"
   ],
-  "sourceRevision": 4,
-  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
+  "sourceRevision": 5,
+  "sourceHash": "06716753243d837e30f5982f697f95ee087eb34ffdfa873a9dedbe54800d34d9"
 }
 ---
-Die maximale Dateigröße hängt bei dosya nicht vom Tarif ab: Mit kostenlosen und bezahlten Konten lassen sich gleich große Dateien hochladen. Eine einzelne Datei darf bis zu **312,5 GiB** (etwa 335 GB) groß sein. Innerhalb dieser Obergrenze gilt die niedrigste der folgenden Grenzen: verbleibender Speicher des Inhaberkontos, restliche Workspace-Zuteilung, **Maximale Upload-Dateigröße**, **Speicher pro Mitglied** oder zugangsspezifische Grenze. Dateityp- und Rollenregeln können Dateien auch bei passender Größe ablehnen.
+Die maximale Dateigröße hängt bei dosya nicht vom Tarif ab: Mit kostenlosen und bezahlten Konten lassen sich gleich große Dateien hochladen. Eine einzelne Datei darf bis zu **312,5 GiB** (etwa 335 GB) groß sein, wenn Sie die Web-App nutzen. Bei WebDAV ist das anders: Ein einzelner WebDAV-Upload ist auf etwa 100 MB begrenzt, wie die [Anleitung zu WebDAV-Übertragungen](/integrations/webdav-transfer-files) erklärt. Innerhalb dieser Obergrenze gilt die niedrigste der folgenden Grenzen: verbleibender Speicher des Inhaberkontos, restliche Workspace-Zuteilung, **Maximale Upload-Dateigröße**, **Speicher pro Mitglied** oder eine Grenze für bestimmte Zugangsdaten. Dateityp- und Rollenregeln können Dateien auch bei passender Größe ablehnen.
 
-Dateien über **50 MiB** nutzen in der Web-App eine fortsetzbare Multipart-Sitzung mit **10 MiB**-Teilen. Der Browser kann **bis zu vier Teile dieser Datei parallel** senden. Kleinere Dateien nutzen eine Anfrage und beginnen nach dem Neuladen bei null. Halten Sie das Original bis zur abgeschlossenen Prüfung unverändert bereit.
+Dateien über **50 MiB** lädt die Web-App in einer fortsetzbaren Multipart-Sitzung mit Teilen zu je **10 MiB** hoch. Der Browser kann **bis zu vier Teile dieser Datei parallel** senden. Kleinere Dateien werden in einer einzigen Anfrage gesendet und beginnen nach einem Neuladen wieder bei null. Halten Sie das Original unverändert bereit, bis die Prüfung abgeschlossen ist.
 
 ## Bevor Sie beginnen
 
-- Melden Sie sich in [der Dosya-App](https://app.dosya.dev) an, wählen Sie den Ziel-Workspace und prüfen Sie die Upload-Berechtigung Ihrer Rolle.
-- Prüfen Sie die Speicheranzeige unten in der Seitenleiste. Sie gilt für den aktiven Workspace. Ein Wechsel ändert die angezeigte Kapazität.
+- Melden Sie sich in [der dosya-App](https://app.dosya.dev) an, wählen Sie den Ziel-Workspace und prüfen Sie die Upload-Berechtigung Ihrer Rolle.
+- Prüfen Sie die Speicheranzeige unten in der Seitenleiste. Sie bezieht sich auf den aktiven Workspace; wechseln Sie ihn, ändert sich die angezeigte Kapazität.
 - Fragen Sie den Inhaber oder einen Admin nach maximaler Dateigröße, Speicher pro Mitglied, Gesamtspeicher oder Dateitypbeschränkungen unter **Einstellungen → Obergrenzen**.
-- Planen Sie mehr freien Speicher ein, als die angezeigte Quelldateigröße erfordert. Der Upload-Grenzhinweis ist bis zu **60 Sekunden** gecacht. Andere Tabs oder Mitglieder können vor der Servermessung Speicher verbrauchen.
-- Lassen Sie Tab und Gerät aktiv und die Quelle an ihrem Speicherort, bis **Erledigt** erscheint.
+- Planen Sie mehr freien Speicher ein, als die angezeigte Quelldateigröße erfordert. Der Hinweis auf Upload-Grenzen wird bis zu **60 Sekunden** zwischengespeichert, und andere Tabs oder Mitglieder können Speicher verbrauchen, bevor der Server misst.
+- Lassen Sie Tab und Gerät aktiv und verschieben Sie die Quelldatei nicht, bis **Erledigt** erscheint.
 
 ## Schritte: Kapazität und Workspace-Grenzen prüfen
 
-1. **Richtigen Workspace wählen.** Lesen Sie dessen Namen oben in der Seitenleiste.
+1. **Richtigen Workspace wählen.** Sein Name steht oben in der Seitenleiste.
 2. **Verfügbaren Speicher prüfen.** Vergleichen Sie die Anzeige unten in der Seitenleiste mit der vom Betriebssystem angezeigten Quelldateigröße.
-3. **Workspace-Regeln prüfen.** Darf Ihre Rolle die relevante Einstellung ändern, öffnen Sie **Einstellungen → Obergrenzen**. Prüfen Sie **Maximale Upload-Dateigröße**, **Speicher pro Mitglied**, **Gesamte Workspace-Speicherobergrenze**, **Max. Anzahl gleichzeitiger Uploads**, **Erlaubte Dateitypen** und **Gesperrte Dateitypen**. Sonst bitten Sie einen Workspace-Admin, Ihnen die Werte zu nennen.
-4. **Engste zutreffende Grenze nutzen.** Verbleibender Tarifspeicher hebt niedrigere Workspace-Datei- oder Mitgliedergrenzen nicht auf. Eine Datei kann in den Tarif passen und trotzdem an Workspace-Regeln scheitern.
+3. **Workspace-Regeln prüfen.** Darf Ihre Rolle diese Einstellungen ändern, öffnen Sie **Einstellungen → Obergrenzen**. Prüfen Sie **Maximale Upload-Dateigröße**, **Speicher pro Mitglied**, **Gesamte Workspace-Speicherobergrenze**, **Max. Anzahl gleichzeitiger Uploads**, **Erlaubte Dateitypen** und **Gesperrte Dateitypen**. Andernfalls bitten Sie einen Workspace-Admin, Ihnen die Werte zu nennen.
+4. **Engste zutreffende Grenze nutzen.** Freier Speicher im Tarif hebt niedrigere Grenzen des Workspaces für Dateigröße oder Mitgliederspeicher nicht auf. Eine Datei kann in den Tarif passen und trotzdem an der Workspace-Richtlinie scheitern.
 5. **Unbedenkliches Beispiel wählen.** Nutzen Sie eine nicht vertrauliche Datei, die groß genug für den Test ist, aber ausreichend Speicherreserve lässt.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp"><img src="/screenshots/large-upload-hard-limits-2026-10-12.webp" alt="Dosya-Workspace Hard limits mit maximaler Dateigröße, Mitgliederspeicher, Gesamtspeicher, parallelen Uploads und Dateitypregeln." width="704" height="529" loading="lazy" decoding="async" /></a>
-  <figcaption>Ein Workspace kann Grenzen unterhalb der verfügbaren Tarifkapazität setzen. Prüfen Sie jedes zutreffende Feld, bevor Sie nur die Speicheranzeige zugrunde legen. Gezeigt sind fiktive lokale Testwerte. <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
+  <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp"><img src="/screenshots/large-upload-hard-limits-2026-10-12.webp" alt="dosya-Workspace Hard limits mit maximaler Dateigröße, Mitgliederspeicher, Gesamtspeicher, parallelen Uploads und Dateitypregeln." width="704" height="529" loading="lazy" decoding="async" /></a>
+  <figcaption>Ein Workspace kann Grenzen unterhalb der verfügbaren Tarifkapazität setzen. Prüfen Sie alle zutreffenden Felder, statt sich nur auf die Speicheranzeige zu verlassen. Gezeigt sind fiktive lokale Testwerte. <a href="/screenshots/large-upload-hard-limits-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
 ## Schritte: Große Datei hochladen und überwachen
 
-1. Öffnen Sie **Uploads** und wählen Sie **Upload-Einstellungen → Ordner**. Prüfen Sie vor der Dateiauswahl das Ziel.
-2. Wählen Sie über **Dateien auswählen** das Original und bestätigen Sie. Die Seite benötigt die Rollenberechtigungen **Upload aufrufen** und **Dateien hochladen**. Ersetzt ein Berechtigungshinweis den Ablagebereich, muss die Rollenverwaltung die fehlende Fähigkeit freigeben.
-3. Suchen Sie die Datei unter **Upload-Warteschlange** oder unten rechts in der Upload-Liste. Aktive Übertragungen zeigen Prozent und übertragene Bytes. **Eingereiht** wartet auf einen freien Platz und ist nicht gescheitert, nur weil eine andere Datei zuerst läuft.
-4. Lassen Sie Tab und Gerät aktiv. Sie können innerhalb der Dosya-Web-App navigieren, während die globale Upload-Liste weiterläuft. Schließen oder Neuladen kann den Browserzugriff auf die Quelldatei unterbrechen.
-5. Senken Sie bei instabiler Verbindung **Upload-Einstellungen → Gleichzeitige Uploads**. Der Browser bietet **1–5** und nutzt den kleineren Wert aus Ihrer Wahl und **Max. Anzahl gleichzeitiger Uploads** des Workspaces. Belegt ein zweiter Tab alle Serverplätze, wartet Dosya drei Sekunden und wiederholt die betroffene Zeile bis zu fünfmal, bevor die Zeile mit einem Fehler endet.
-6. Warten Sie auf **Erledigt**. Fast 100 % sind kein Abschluss. Der Dienst muss die Datei noch fertigstellen und erfassen.
+1. Öffnen Sie **Uploads** und wählen Sie **Upload-Einstellungen → Ordner**. Prüfen Sie das Ziel, bevor Sie Dateien auswählen.
+2. Wählen Sie über **Dateien auswählen** das Original und bestätigen Sie. Die Seite benötigt die Rollenberechtigungen **Upload aufrufen** und **Dateien hochladen**. Erscheint statt des Ablagebereichs ein Hinweis zu Berechtigungen, muss die fehlende Berechtigung in der Rollenverwaltung freigegeben werden.
+3. Suchen Sie die Datei unter **Upload-Warteschlange** oder unten rechts in der Upload-Liste. Aktive Übertragungen zeigen Prozent und übertragene Bytes. **Eingereiht** heißt: Die Datei wartet auf einen freien Platz, weil eine andere zuerst läuft. Gescheitert ist sie damit nicht.
+4. Lassen Sie Tab und Gerät aktiv. Sie können innerhalb der dosya-Web-App navigieren, während die globale Upload-Liste weiterläuft. Wenn Sie den Tab schließen oder neu laden, kann der Browser den Zugriff auf die Quelldatei verlieren.
+5. Senken Sie bei instabiler Internetverbindung **Upload-Einstellungen → Gleichzeitige Uploads**. Der Browser bietet **1–5** und nutzt den kleineren Wert aus Ihrer Wahl und **Max. Anzahl gleichzeitiger Uploads** des Workspaces. Belegt ein zweiter Tab alle Serverplätze, wartet dosya drei Sekunden und wiederholt die betroffene Zeile bis zu fünfmal, bevor die Zeile mit einem Fehler endet.
+6. Warten Sie auf **Erledigt**. Knapp 100 % bedeuten noch keinen Abschluss: Der Dienst muss die Datei noch fertigstellen und erfassen.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/upload-transfer-states-2026-10-12.webp"><img src="/screenshots/upload-transfer-states-2026-10-12.webp" alt="Dosya-Seite Upload files mit aktivem großem Archiv und Beispielen mit Queued, Done, Error, Interrupted und Canceled." width="1160" height="900" loading="lazy" decoding="async" /></a>
-  <figcaption>Das aktive Archiv zeigt Prozent- und Datenfortschritt. Queued wartet auf einen Platz. Interrupted bietet Wiederherstellung mit dem Original. Dateinamen und Status sind kontrollierte lokale Beispiele. <a href="/screenshots/upload-transfer-states-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
+  <a href="/screenshots/upload-transfer-states-2026-10-12.webp"><img src="/screenshots/upload-transfer-states-2026-10-12.webp" alt="dosya-Seite Upload files mit aktivem großem Archiv und Beispielen mit Queued, Done, Error, Interrupted und Canceled." width="1160" height="900" loading="lazy" decoding="async" /></a>
+  <figcaption>Das aktive Archiv zeigt den Fortschritt in Prozent und übertragenen Daten. Queued wartet auf einen Platz. Bei Interrupted lässt sich die Übertragung mit dem Original wiederherstellen. Dateinamen und Status sind kontrollierte lokale Beispiele. <a href="/screenshots/upload-transfer-states-2026-10-12.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
 ## Schritte: Fertige Datei prüfen
 
-1. Prüfen Sie **Erledigt** in der betreffenden Zeile.
+1. Prüfen Sie, ob die betreffende Zeile **Erledigt** zeigt.
 2. Wählen Sie dort **Datei ansehen** oder **Speicherort öffnen**.
-3. Prüfen Sie unter **Dateien** Workspace, Ordner, Namen und angezeigte Größe. Laden Sie wichtige Dateien herunter oder öffnen Sie sie und nutzen Sie, falls verfügbar, eine eigene Prüfsumme oder Anwendungsprüfung.
-4. Behalten Sie das Original bis zur erfolgreichen Prüfung. Das Leeren einer fertigen Zeile entfernt nur den angezeigten Verlauf. Es prüft oder löscht die gespeicherte Datei nicht.
+3. Prüfen Sie unter **Dateien** Workspace, Ordner, Namen und angezeigte Größe. Laden Sie wichtige Dateien herunter oder öffnen Sie sie, und prüfen Sie sie, falls möglich, mit einer eigenen Prüfsumme oder in der zugehörigen Anwendung.
+4. Behalten Sie das Original, bis die Prüfung erfolgreich war. Wenn Sie eine fertige Zeile leeren, verschwindet nur der angezeigte Verlauf; die gespeicherte Datei wird dabei weder geprüft noch gelöscht.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/upload-completed-2026-10-10.webp"><img src="/screenshots/upload-completed-2026-10-10.webp" alt="Dosya-Upload-Warteschlange mit fertigem Beispiel sowie Done, View file und Go to location." width="1160" height="460" loading="lazy" decoding="async" /></a>
+  <a href="/screenshots/upload-completed-2026-10-10.webp"><img src="/screenshots/upload-completed-2026-10-10.webp" alt="dosya-Upload-Warteschlange mit fertigem Beispiel sowie Done, View file und Go to location." width="1160" height="460" loading="lazy" decoding="async" /></a>
   <figcaption><strong>Done</strong> bestätigt den Abschluss dieser Übertragung. Prüfen Sie mit <strong>View file</strong> oder <strong>Go to location</strong> das gespeicherte Ergebnis, bevor Sie das Original entfernen. <a href="/screenshots/upload-completed-2026-10-10.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
 ## Erwartetes Ergebnis
 
-Der Upload erreicht **Erledigt**. Am Ziel liegt die erwartete Datei mit richtigem Namen und richtiger Größe. Sie lässt sich öffnen oder herunterladen. Ihre unabhängige Integritätsprüfung bestätigt die Übereinstimmung mit dem Original.
+Der Upload zeigt **Erledigt**. Am Ziel liegt die erwartete Datei mit richtigem Namen und richtiger Größe, und sie lässt sich öffnen oder herunterladen. Ihre unabhängige Integritätsprüfung bestätigt, dass sie mit dem Original übereinstimmt.
 
-Erreicht die Datei Erledigt nicht, behalten Sie das Original und prüfen Sie den Status. Vergangene Zeit, eine scheinbar volle Fortschrittsleiste oder eine verschwundene Zeile belegen keinen Abschluss.
+Zeigt die Zeile nicht Erledigt an, behalten Sie das Original und prüfen Sie den Status. Verstrichene Zeit, eine scheinbar volle Fortschrittsleiste oder eine verschwundene Zeile belegen keinen Abschluss.
 
 ## Einschränkungen und Wiederherstellung
 
 - Eine einzelne Datei darf in jedem Tarif höchstens **312,5 GiB** groß sein. Größere Dateien werden vor Beginn der Übertragung mit `File is too large. The maximum size for a single file is 312.5 GiB.` abgelehnt.
 - Innerhalb dieser Obergrenze gilt die niedrigste der folgenden Grenzen: verfügbarer Speicher, Workspace-Dateigröße, Mitgliederspeicher, Workspace-Gesamtspeicher, Dateitypregeln und Upload-Berechtigung.
-- Eine Multipart-Sitzung behält serverbestätigte Teile. Fortsetzen fragt den Server nach angekommenen Teilenummern und sendet die fehlenden Teile. Einzelanfragen verwenden keine Teildaten wieder.
-- Nach dem Neuladen verfügt der Browser nicht mehr über das Original-Dateiobjekt. **Unterbrochen** kann eine erneute Auswahl verlangen. Dosya prüft Namen und Größe, garantiert damit aber keine Inhaltsintegrität.
-- Nur die letzten **50** Übertragungszeilen bleiben in diesem Browser erhalten. Das Ziel unter **Dateien** ist der dauerhafte Abschlussnachweis, nicht der Verlauf.
-- Browserspeicher kann gelöscht werden, Sitzungen können ablaufen und Workspace-Richtlinien sich ändern. Fortsetzbarkeit garantiert keine unbegrenzte Wiederherstellung.
-- Speicher- und Übertragungskontingente des Free-Tarifs sind getrennt. Prüfen Sie [Free-Tarifkontingente](/account/free-plan-allowances) und die aktuelle öffentliche Richtlinie vor dauerhafter Automatisierung.
+- Eine Multipart-Sitzung behält die Teile, die der Server bestätigt hat. Beim Fortsetzen wird der Server nach den angekommenen Teilenummern gefragt, danach werden die fehlenden Teile gesendet. Uploads in einer einzigen Anfrage verwenden keine Teildaten wieder.
+- Nach einem Neuladen hat der Browser keinen Zugriff mehr auf das ursprüngliche Dateiobjekt. Steht ein Upload auf **Unterbrochen**, müssen Sie die Datei unter Umständen erneut auswählen. dosya prüft Namen und Größe, garantiert damit aber nicht, dass der Inhalt unverändert ist.
+- Nur die letzten **50** Übertragungszeilen bleiben in diesem Browser erhalten. Verlässlicher Nachweis für einen abgeschlossenen Upload ist die Datei am Zielort unter **Dateien**, nicht der Verlauf.
+- Browserspeicher kann gelöscht werden, Sitzungen können enden und Workspace-Richtlinien sich ändern. Dass ein Upload fortsetzbar ist, garantiert keine unbegrenzte Wiederherstellung.
+- Speicher- und Übertragungskontingente im Tarif Kostenlos sind getrennt. Prüfen Sie [Leistungen und Grenzen des kostenlosen Tarifs](/account/free-plan-allowances) und die aktuelle öffentliche Richtlinie, bevor Sie Uploads auf Dauer automatisieren.
 
 ## Fehlerbehebung
 
-**Die Datei ist kleiner als der freie Speicher, wird aber abgelehnt.** Vergleichen Sie die Zeile mit `File exceeds the N GB size limit for this workspace`, `You've reached your N GB per-member storage limit` oder `File type .ext is not allowed in this workspace`. Die Seitenleistenanzeige hebt diese Regeln nicht auf.
+**Die Datei ist kleiner als der freie Speicher, wird aber abgelehnt.** Prüfen Sie, ob die Zeile `File exceeds the N GB size limit for this workspace`, `You've reached your N GB per-member storage limit` oder `File type .ext is not allowed in this workspace` meldet. Die Seitenleistenanzeige hebt diese Regeln nicht auf.
 
 **Die Datei bleibt lange Eingereiht.** Prüfen Sie andere aktive Zeilen und **Gleichzeitige Uploads**. Endet die Zeile mit `You have N uploads in progress. Wait for them to finish before starting more.`, warten Sie auf den Abschluss einer anderen Sitzung, statt die Quelle ständig neu hinzuzufügen.
 
 **Die Übertragung zeigt Fehler.** Lesen Sie vor einer Wiederholung die genaue Meldung. Beheben Sie das Verbindungsproblem oder den genannten Speicher-, Berechtigungs-, Ziel- oder Dateitypfehler. Ständiges Wiederholen umgeht keine Workspace-Beschränkung.
 
-**Nach Neuladen zeigt die Übertragung Unterbrochen.** Öffnen Sie die Upload-Liste unten rechts. Wählen Sie **Fortsetzen** und die unveränderte Originaldatei. Den vollständigen Weg beschreibt [Fehlerbehebung bei gescheiterten Uploads](/troubleshooting/failed-upload).
+**Nach Neuladen zeigt die Übertragung Unterbrochen.** Öffnen Sie die Upload-Liste unten rechts. Wählen Sie **Fortsetzen** und die unveränderte Originaldatei. Die vollständige Anleitung finden Sie unter [Fehlerbehebung bei gescheiterten Uploads](/troubleshooting/failed-upload).
 
-**100 % wurden erreicht, aber Erledigt fehlt.** Lassen Sie den Tab laufen, während Dosya abschließt. Folgen Sie bei Fehler oder Unterbrochen den Hinweisen für diesen Status. Prüfen Sie Dateien vor einer weiteren Kopie.
+**100 % wurden erreicht, aber Erledigt fehlt.** Lassen Sie den Tab geöffnet, während dosya den Upload abschließt. Zeigt die Zeile Fehler oder Unterbrochen, folgen Sie den Hinweisen zu diesem Status. Prüfen Sie Dateien, bevor Sie eine weitere Kopie hochladen.
 
 **Der Workspace ist fast voll.** Prüfen Sie vor dem Entfernen unnötiger Daten Versionen, Papierkorb und Aufbewahrungspflichten oder erweitern Sie die Kapazität. Prüfen Sie den aktiven Workspace vor jeder Löschung.
 
@@ -115,18 +115,21 @@ Erreicht die Datei Erledigt nicht, behalten Sie das Original und prüfen Sie den
 ### Wie groß darf eine Datei maximal sein?
 
 Eine einzelne Datei darf bis zu **312,5 GiB** (etwa 335 GB) groß sein. Diese Grenze gilt für kostenlose und bezahlte Tarife gleichermaßen. Innerhalb dieser Grenze entscheidet in der Praxis der verfügbare Speicher, sofern der Workspace keine niedrigere Grenze oder andere Regel festlegt.
+
 ### Kann ein Workspace-Inhaber eine niedrigere Grenze setzen?
 
-Ja. Inhaber oder Admin können **Maximale Upload-Dateigröße** unter **Obergrenzen** neben Mitglieder-, Gesamtspeicher-, Parallelitäts- und Dateitypregeln einstellen.
+Ja. Inhaber oder Admins können unter Obergrenzen die **Maximale Upload-Dateigröße** festlegen, außerdem Regeln für Mitgliederspeicher, Gesamtspeicher, Parallelität und Dateitypen.
 
 ### Kann ich die App während eines großen Uploads nutzen?
 
-Ja. Sie können in der Web-App navigieren, während die globale Upload-Liste läuft. Halten Sie den Tab offen. Schließen oder Neuladen kann den Browserzugriff auf die Quelldatei unterbrechen.
+Ja. Sie können in der Web-App navigieren, während die globale Upload-Liste läuft. Halten Sie den Tab offen. Wenn Sie ihn schließen oder neu laden, kann der Browser den Zugriff auf die Quelldatei verlieren.
 
-## Verwandte Anleitungen
+Um die Prüfsumme einer Datei vor und nach dem Upload zu vergleichen, nutzen Sie den kostenlosen Prüfsummenrechner von dosya, aufgeführt in [Kostenlose Browser-Tools von dosya nutzen](/files/free-browser-tools).
+
+## Weitere Anleitungen
 
 - [Dateien und Ordner hochladen](/uploading/files-and-folders)
 - [Upload-Fortschritt und Übertragungsstatus verstehen](/uploading/progress-and-states)
 - [Fehlerbehebung bei gescheiterten Uploads](/troubleshooting/failed-upload)
-- [Free-Tarifkontingente](/account/free-plan-allowances)
+- [Leistungen und Grenzen des kostenlosen Tarifs verstehen](/account/free-plan-allowances)
 - [Warum große Uploads scheitern](https://dosya.dev/blog/why-large-uploads-fail)

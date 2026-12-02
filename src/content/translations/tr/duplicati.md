@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Duplicati ile S3, WebDAV veya SFTP üzerinden yedekleyin",
   "summary": "dosya.dev'i Duplicati yedekleme hedefi yapın, birim boyutunu sınırlar içinde tutun ve yeni klasöre geri yüklemeyi sınayın.",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 1. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı.",
+  "lastReviewed": "2026-11-29",
+  "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 1. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı. Revizyon 2, 29.11.2026 tarihinde İngilizce revizyon 2 ile güncellendi.",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -32,7 +32,7 @@ Duplicati bilgisayarınızda veya NAS cihazınızda çalışır. Şifrelemeyi, z
 
 ## Adımlar: yedekleme bilgilerini hazırlayın
 
-1. dosya.dev içinde hedef çalışma alanını seçin. S3 için **Entegrasyonlar → S3** açıp çalışma alanı kimliği olan **Bucket** değerini kopyalayın.
+1. dosya.dev içinde hedef çalışma alanını seçin. S3 için **Entegrasyonlar → S3** bölümünü açın ve **Bağlantı ayarları** altında `ws-` ile başlayan küçük harfli kova adını kopyalayın. Bu ad, **Bucket** yanında görünen çalışma alanı kimliğiyle aynı çalışma alanını açar.
 2. **Profil → API anahtarları → Yeni API anahtarı** açın. Anahtarı bu yedeğe göre adlandırıp **Tam erişim** seçin. Duplicati doğrulama ve saklama işlemleri için dosyaları listelemeli, yüklemeli, indirmeli ve silebilmelidir.
 3. **Kısıtlamalar ve geçerlilik süresi** altında **Protokoller** için **Yalnızca seçtiklerim** seçin. Hedefe göre **S3 ağ geçidi**, **WebDAV** veya **SFTP** işaretleyin. Hedef **Çalışma alanı** ve süre sınırlarını kontrol edin.
 4. **Anahtar oluştur** seçin. WebDAV veya SFTP için `dos_…` API anahtarını şimdi saklayın. Bağlantı parolası bu anahtardır.
@@ -50,14 +50,14 @@ Hedef adımında **Select storage type** altında **S3 Compatible** seçin.
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | Açık |
-| Bucket name | Entegrasyonlar → S3 içindeki çalışma alanı kimliği |
+| Bucket name | Entegrasyonlar → S3 içindeki küçük harfli `ws-…` adı |
 | Folder path | `duplicati/laptop` gibi ayrılmış yol |
 | Access Key ID | Oluşturulan `DOSYA…` erişim anahtarı kimliği |
 | Secret Access Key | Eşleşen S3 gizli anahtarı |
 
-Varsayılan **AWS Library** seçili kalsın. MinIO Library büyük harf içeren çalışma alanı kimliklerini reddeder. Var olan çalışma alanı kovasını kullanın; Duplicati yeni çalışma alanı oluşturamaz.
+Varsayılan **AWS Library** seçili kalsın. Var olan çalışma alanı kovasını kullanın; Duplicati yeni çalışma alanı oluşturamaz. Buraya çalışma alanı kimliğini girmeyin: kimlik büyük harf içerdiği için Duplicati onu geçersiz kova adı olarak işaretler, MinIO Library ise reddeder.
 
-Devam etmeden önce **Test now** seçip bağlantıyı doğrulayın. Kullanılmamış hedef boş görünmelidir. Duplicati kova oluşturmayı önerirse çalışma alanı kimliğini ve anahtar erişimini yeniden kontrol edin.
+Devam etmeden önce **Test now** düğmesine basıp bağlantıyı doğrulayın. Kullanılmamış hedef boş görünmelidir. Duplicati kova oluşturmayı önerirse önce kova adını ve anahtarın erişim izinlerini yeniden kontrol edin.
 
 ## WebDAV kullanın
 
@@ -111,7 +111,7 @@ Yedek dosyalarını Duplicati yönetsin. dosya.dev içinde tek tek birimleri yen
 
 ## Yaygın sorunlar
 
-- **Bucket name cannot have upper case**: S3 istemcisinde **AWS Library** seçin.
+- **Bucket name is invalid** veya **Bucket name cannot have upper case**: Çalışma alanı kimliği yerine Entegrasyonlar → S3 içindeki küçük harfli `ws-` adını girin ve **AWS Library** seçimini koruyun. Bu ad aynı çalışma alanını açar, yani mevcut yedekleriniz yerinde kalır.
 - Bağlantı veya kimlik doğrulama hatası: TLS/SSL, bilgi türü, protokol sınırı ve çalışma alanı izinlerini kontrol edin. S3 için oluşturulan çift, WebDAV ve SFTP için `dos_…` anahtarı gerekir.
 - Büyük birim yüklemesi başarısız: **Remote volume size** değerini 50 MB yapın ve yükleme hatalarını inceleyin.
 - SFTP klasörü bulunamadı: çalışma alanı adını ekleyip eksik üst klasörleri oluşturun.

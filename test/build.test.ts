@@ -2948,3 +2948,38 @@ it('publishes the reviewed MCP client operation details batch as public, indexed
     expect(search.some((article:any)=>article.articleId===id),id).toBe(true);
   }
 });
+
+it('publishes the dosya VPN category and its guides as public, indexed pages',()=>{
+  const sitemap=readFileSync('dist/sitemap.xml','utf8');
+  const search=JSON.parse(readFileSync('public/search-index.json','utf8'));
+  const category=readFileSync('dist/vpn/index.html','utf8');
+  expect(category).toContain('href="https://help.dosya.dev/vpn"');
+  expect(sitemap).toContain('<loc>https://help.dosya.dev/vpn</loc>');
+  expect(readFileSync('public/llms.txt','utf8')).toContain('## dosya VPN');
+  for(const [id,route] of [
+    ['hc-vpn-kill-switch','/vpn/block-traffic-if-vpn-drops'],
+    ['hc-vpn-cannot-connect','/vpn/cannot-connect'],
+    ['hc-vpn-locations','/vpn/choose-location'],
+    ['hc-vpn-connect','/vpn/connect-and-disconnect'],
+    ['hc-vpn-server-start','/vpn/first-connection-wait'],
+    ['hc-vpn-overview','/vpn/how-it-works'],
+    ['hc-vpn-install-android','/vpn/install-android'],
+    ['hc-vpn-install-iphone','/vpn/install-iphone-ipad'],
+    ['hc-vpn-install-linux','/vpn/install-linux'],
+    ['hc-vpn-install-mac','/vpn/install-mac'],
+    ['hc-vpn-install-windows','/vpn/install-windows'],
+    ['hc-vpn-devices','/vpn/manage-devices'],
+    ['hc-vpn-manage-subscription','/vpn/manage-subscription'],
+    ['hc-vpn-fair-use','/vpn/monthly-data-allowance'],
+    ['hc-vpn-no-internet','/vpn/no-internet-while-connected'],
+    ['hc-vpn-plans','/vpn/plans-and-subscriptions'],
+    ['hc-vpn-privacy','/vpn/what-we-record'],
+    ['hc-vpn-wireguard-profiles','/vpn/wireguard-profiles'],
+  ]){
+    const htmlPath=`dist${route}/index.html`;
+    expect(existsSync(htmlPath),route).toBe(true);
+    expect(readFileSync(htmlPath,'utf8')).toContain(`href="https://help.dosya.dev${route}"`);
+    expect(sitemap).toContain(`<loc>https://help.dosya.dev${route}</loc>`);
+    expect(search.some((article:any)=>article.articleId===id),id).toBe(true);
+  }
+});

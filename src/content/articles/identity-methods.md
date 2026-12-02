@@ -2,13 +2,13 @@
 {
   "articleId": "hc-identity-methods",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Review account identity and sign-in methods",
   "summary": "Confirm the account email, determine whether a password exists, and add email-and-password sign-in safely to an OAuth-created account without lockout.",
   "category": "account",
   "articleSlug": "identity-and-sign-in",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-11-27",
   "verification": "Reviewed locally from apps/web/src/pages/profile/identity.tsx, apps/web/src/pages/profile/password.tsx, apps/api/src/pages/api/me.ts, apps/api/src/pages/api/me/password.ts, and apps/web/src/pages/login.tsx. This source-only check made no live sign-in or provider request.",
   "related": [
     "hc-profile-settings",
@@ -55,6 +55,8 @@ The last-used badge on the sign-in page is stored in that browser and is only a 
 ## Expected result
 
 You know the account's verified email and password status, and any new password signs into that same account without removing Google, GitHub, or Apple access.
+
+You can also sign in with a passkey instead of a password. See [Add a passkey and sign in with it](/account/passkeys).
 
 ## Related guides
 

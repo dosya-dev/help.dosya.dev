@@ -57,6 +57,12 @@ export const categories:Record<string,CategoryMeta>= {
     intro:'Use the Dosya browser extension to save useful content directly to cloud storage while you browse. These guides cover installation, account connection, save folders, images, selected text, screenshots, page files, permissions, status messages, and common browser issues. Start by installing and connecting the extension, then choose a default save folder. If a save action is unavailable, check the permissions guide for the affected site and browser.',
     featuredLinks:categoryFeaturedLinks.extension,
   },
+  vpn:{
+    title:'dosya VPN',
+    summary:'Install dosya VPN, connect to a location, manage your subscription and devices, and fix connection problems.',
+    intro:'Set up dosya VPN on iPhone, iPad, Mac, Android, Windows, and Linux, then connect through the location you choose. These guides explain who can use the VPN, how subscriptions work, why a location can take a minute to start, what each setting does, and what we record about your connection. Start with the install guide for your device. If a connection does not start or the internet stops working while connected, open the troubleshooting guides in this section.',
+    featuredLinks:categoryFeaturedLinks.vpn,
+  },
   integrations:{
     title:'Integrations',
     summary:'Connect other tools and automate file workflows.',
@@ -102,6 +108,12 @@ const SEARCH_INTENTS:Array<{phrases:string[];articleId:string}>=[
   {phrases:['sharing link not working','share link not working','sharing link broken'],articleId:'hc-unavailable-link'},
   {phrases:['password reset','forgot password'],articleId:'hc-password-reset'},
   {phrases:['folder locked','folder is locked'],articleId:'hc-lock-folder'},
+  {phrases:['vpn not connecting','vpn not working','vpn wont connect','vpn cannot connect','vpn stuck on starting'],articleId:'hc-vpn-cannot-connect'},
+  {phrases:['vpn no internet','no internet with vpn','vpn slow','vpn keeps reconnecting'],articleId:'hc-vpn-no-internet'},
+  {phrases:['vpn kill switch','always on vpn'],articleId:'hc-vpn-kill-switch'},
+  {phrases:['cancel vpn','vpn refund','restore vpn purchase'],articleId:'hc-vpn-manage-subscription'},
+  {phrases:['vpn logs','vpn privacy','vpn no logs'],articleId:'hc-vpn-privacy'},
+  {phrases:['vpn data limit','vpn fair use'],articleId:'hc-vpn-fair-use'},
 ];
 
 function normalizeSearchText(value:string):string {

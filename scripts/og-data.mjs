@@ -24,7 +24,10 @@ export function readCategories(root='.'){
 
 const reviewed=date=>`Reviewed ${new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}`;
 const hashOf=fields=>createHash('sha256').update(JSON.stringify([TEMPLATE_VERSION,fields])).digest('hex').slice(0,10);
-const entry=(path,file,fields)=>({path,file,...fields,hash:hashOf(fields)});
+// VPN pages share a screenshot of the page itself instead of the text card (Firat, 11-27).
+// `shot` is part of the hashed fields, so flipping a page in or out re-renders its image.
+export const SHOT_PAGE=/^(\/[a-z]{2}(-[a-z]{2})?)?\/vpn(\/|$)/;
+const entry=(path,file,fields)=>{const f=SHOT_PAGE.test(path)?{...fields,shot:'page-v1'}:fields;return {path,file,...f,hash:hashOf(f)};};
 
 /** Every page that gets its own image, keyed by canonical path. Paginated, search and 404 pages fall back. */
 export function ogEntries(root='.'){

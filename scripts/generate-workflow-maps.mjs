@@ -7,7 +7,7 @@ const root=resolve(import.meta.dirname,'..');
 const articleDir=resolve(root,'src/content/articles');
 const screenshotDir=resolve(root,'public/screenshots');
 const only=process.argv.find(arg=>arg.startsWith('--only='))?.slice(7);
-const categoryTitles={uploading:'File uploads and downloads',sharing:'File sharing',files:'Files and folders',account:'Account and security',workspaces:'Workspaces',developers:'Developers',desktop:'Desktop app',extension:'Browser extension',integrations:'Integrations',troubleshooting:'Troubleshooting'};
+const categoryTitles={uploading:'File uploads and downloads',sharing:'File sharing',files:'Files and folders',account:'Account and security',workspaces:'Workspaces',developers:'Developers',desktop:'Desktop app',extension:'Browser extension',vpn:'dosya VPN',integrations:'Integrations',troubleshooting:'Troubleshooting'};
 const stepOverrides={
   'text-editor-open-file':[
     {index:0,text:'Open the intended text file from Files, confirm its full filename in the preview.'},
@@ -1563,6 +1563,72 @@ const stepOverrides={
     {index:3,text:'Confirm permanent deletion of reviewed Trash rows, this purge cannot be undone.'},
     {index:5,text:'Reconcile refreshed storage against baseline, include purged bytes and concurrent changes.'},
   ],
+  'passkeys':[
+    {index:0,text:'Open Password & 2FA in your profile, scroll to the Passkeys section.'},
+    {index:1,text:'Select New passkey to begin, confirm with your password or an emailed code.'},
+    {index:2,text:'Name it after this device, then select Create passkey and approve.'},
+    {index:3,text:'Wait for the Passkey added notice, next time choose Sign in with a passkey.'},
+  ],
+  'passkeys-remove-or-recover':[
+    {index:0,text:'Find the passkey in Password & 2FA, every device has its own row.'},
+    {index:1,text:'Rename it to recognise it later, save and look for Passkey renamed.'},
+    {index:2,text:'Remove the passkey of a lost device, confirm in the Are you sure? dialog.'},
+    {index:3,text:'Sign out sessions you do not know, then add a passkey on the new device.'},
+  ],
+  'store-plan-buy-restore':[
+    {index:0,text:'Open Get more space in Settings, the row shows your current plan.'},
+    {index:1,text:'Choose a size with the arrows, then pick Monthly or Yearly.'},
+    {index:2,text:'Approve the payment in the store, Apple or Google bills the plan.'},
+    {index:3,text:'Restore the plan on a new phone, tap Restore purchases with the same store account.'},
+  ],
+  'store-plan-manage':[
+    {index:0,text:'Find the plan in Settings or Billing, the web card names the store.'},
+    {index:1,text:"Tap Manage subscription in the app, the store's subscription page opens."},
+    {index:2,text:'Cancel the plan in the store, your space stays until the paid date.'},
+    {index:3,text:'Ask the store about any refund, card problems are fixed there too.'},
+  ],
+  'share-recipient-save-to-dosya':[
+    {index:0,text:'Select Save to dosya on the share, sign in or create an account.'},
+    {index:1,text:'Check the shared item on the card, its name, size and sender.'},
+    {index:2,text:'Choose the workspace and the folder, use Change to pick another folder.'},
+    {index:3,text:'Select Save to followed by the workspace, the copy counts against your storage.'},
+  ],
+  'free-browser-tools':[
+    {index:0,text:'Open dosya.dev/tools in a browser, no account is needed.'},
+    {index:1,text:'Pick the tool card that you need, then select Open tool.'},
+    {index:2,text:'Drop a file or fill in the fields, files never leave your browser.'},
+    {index:3,text:'Download the result before closing, nothing is kept afterwards.'},
+  ],
+  'inactive-account-ended-plan':[
+    {index:0,text:'Inactivity does not delete accounts, any change gets 30 days of notice.'},
+    {index:1,text:'An ended plan returns to the Free plan, nothing is deleted.'},
+    {index:2,text:'Over the Free limit uploads pause, files stay readable and downloadable.'},
+    {index:3,text:'Export a copy of your data anytime, from Profile under Privacy.'},
+  ],
+  'personas-read-on-phone':[
+    {index:0,text:'Open Personas from the Files menu, select Start reading on this device.'},
+    {index:1,text:'Open Personas settings on the phone, use the gear in the top corner.'},
+    {index:2,text:'Pick when the phone may read photos, while charging is the default.'},
+    {index:3,text:'Decide whether to use mobile data, off means reading only on Wi-Fi.'},
+  ],
+  'personas-read-on-computer':[
+    {index:0,text:'Open Personas on your computer, in the desktop app or app.dosya.dev.'},
+    {index:1,text:'Start reading on this device, unlock Vault if dosya asks.'},
+    {index:2,text:'Keep the app or the tab open, a browser reads only while visible.'},
+    {index:3,text:'Watch the progress card count up, your devices share the work.'},
+  ],
+  'personas-not-reading':[
+    {index:0,text:'Resume a paused progress card, check Read on this device in settings.'},
+    {index:1,text:'Bring the dosya tab to the front, or read in the desktop app instead.'},
+    {index:2,text:"Read the phone's waiting reason, it sits under the progress bar."},
+    {index:3,text:'Unlock Vault when people are missing, then check Skipped folders.'},
+  ],
+  'unverified-signup-removal':[
+    {index:0,text:'Sign up with email and a password, a six-digit code is emailed.'},
+    {index:1,text:'Enter the code on the verify screen, each code works for 10 minutes.'},
+    {index:2,text:'Resend the code if it never arrives, or use a different email.'},
+    {index:3,text:'Verify within 24 hours of sign-up, unverified sign-ups are erased.'},
+  ],
 };
 const phaseDescriptions=['Start in the intended account or workspace.','Use the exact control or value shown in the guide.','Keep the first change limited and reversible.','Confirm the result before relying on it.'];
 const iconPaths={
@@ -1621,12 +1687,14 @@ function parseArticle(raw,file){
   const lightPath=raw.match(/<img src="\/screenshots\/([^"]*(?:workflow-map|help-workflow)-[^"]*\.webp)"/)?.[1];if(!lightPath)return null;
   const section=raw.match(/^## Steps[^\n]*\n([\s\S]*?)(?=^## )/m)?.[1]??'';
   const allSteps=[...section.matchAll(/^\d+\.\s+(.+)$/gm)].map(match=>match[1]);
-  if(allSteps.length!==6)throw Error(`${file}: expected 6 workflow steps, found ${allSteps.length}`);
   const overrides=stepOverrides[meta.articleSlug];
+  // Hand-written overrides carry their own panel text, so only the default
+  // 0/2/4/5 pick needs exactly six steps.
+  if(!overrides&&allSteps.length!==6)throw Error(`${file}: expected 6 workflow steps, found ${allSteps.length}`);
   let steps;
   if(overrides){
     const indexes=overrides.map(entry=>entry.index);
-    if(overrides.length!==4||new Set(indexes).size!==4||indexes.some(index=>index<0||index>=allSteps.length))throw Error(`${file}: invalid workflow-map step overrides`);
+    if(overrides.length!==4||new Set(indexes).size!==4||indexes.some(index=>index<0||index>=Math.max(6,allSteps.length)))throw Error(`${file}: invalid workflow-map step overrides`);
     steps=overrides.map(entry=>entry.text);
   }else{
     steps=[allSteps[0],allSteps[2],allSteps[4],allSteps[5]];

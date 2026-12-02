@@ -4,8 +4,9 @@
     "changed": false
   },
   "summary": {
-    "text": "最新の6桁のコードでdosyaのメール確認を完了し、有効期限と試行回数の制限を理解して、メールが届かない場合に安全に対応します。",
-    "changed": false
+    "text": "最新の6桁のコードでdosyaのメール確認を完了する方法、コードの有効期限と試行回数の制限、メールが届かない場合の安全な対処法を説明します。",
+    "changed": true,
+    "why": "直訳調の動詞の連続を、ヘルプ記事の要約らしい「〜を説明します」に整えました。"
   },
   "verification": {
     "text": "apps/web/src/pages/verify.tsx、apps/api/src/pages/api/auth/verify.ts、apps/api/src/pages/api/auth/resend-verification.ts、apps/api/src/lib/verification-lockout.tsでローカルの実装を確認しました。本番環境で認証は試していません。",
@@ -36,42 +37,51 @@
     "changed": false
   },
   "body0": {
-    "text": "パスワードによるサインインでは、未確認のアカウントに**Please verify your email before signing in.**が返されます。確認ページでは保留中のアドレスに送信された6桁のコードを受け付けます。各コードの有効期間は10分です。",
-    "changed": false
+    "text": "未確認のアカウントでパスワードを使ってサインインすると、**Please verify your email before signing in.**というエラーが返されます。確認ページでは、確認待ちのアドレスに送信された6桁のコードを受け付けます。各コードの有効期間は10分です。",
+    "changed": true,
+    "why": "主語のねじれと「保留中のアドレス」という直訳を直しました。"
   },
   "body2": {
-    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" alt=\"Verify your email、6桁のコード、30秒後のResend code、サインイン後の移動先を示す4段階のメール確認手順。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>手順図にはアドレスの確認、最新の6桁コード、再送までの待機、Welcomeまたは保留中の引き換えへの移動が表示されます。<a class=\"workflow-map-full\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
-    "changed": false
+    "text": "<figure class=\"help-screenshot\"><a class=\"workflow-map-link\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\"><picture class=\"workflow-map\"><source data-theme-source=\"dark\" media=\"not all\" srcset=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\" type=\"image/webp\" /><img src=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" alt=\"Verify your email、6桁のコード、30秒後のResend code、サインイン後の移動先を示す4段階のメール確認手順。\" width=\"1200\" height=\"675\" loading=\"lazy\" decoding=\"async\" /></picture></a><figcaption>手順図では、アドレスの確認、最新の6桁のコード、再送までの待ち時間、Welcomeまたは保留中の引き換えへの移動を示しています。<a class=\"workflow-map-full\" href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-light-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14.webp\" data-dark-href=\"/screenshots/signin-complete-email-verification-help-workflow-2026-10-14-dark.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
+    "changed": true,
+    "why": "キャプションの言い回しを自然にしました。"
   },
   "body4": {
     "text": "## 手順",
     "changed": false
   },
   "body6": {
-    "text": "1. 登録画面または確認リンクから**メールアドレスを確認**を開き、表示されたアドレスを確認してください。\n2. 6桁ちょうどを入力して**メールアドレスを確認**を選択してください。それ以外の入力はローカルで**メールで受け取った6桁のコードを入力してください。**と表示され、ブロックされます。\n3. 最新のメールだけを使用してください。**コードを再送信**は以前の未使用コードをすべて無効にし、新しい10分間有効なコードを作成して**新しいコードをメールに送信しました。**と表示します。\n4. 再送の間は30秒以上待ってください。早すぎるリクエストには**Please wait Ns before requesting another code.**が返されます。再送はIPアドレスごとに1時間あたり最大5回です。\n5. 1つのコードで送信できる試行は5回です。確認情報が期限切れまたは存在しない場合、**This code has expired. Request a new one.**または**No active verification code. Request a new one.**と表示されます。\n6. 新しいコードを含む失敗の累積によってアカウント全体がロックされます。10回の失敗で15分、20回で1時間、30回以上で24時間です。\n7. メールが届かない場合は迷惑メールや隔離を確認し、**サポートに連絡**または**別のメールを使用**を使用してください。",
-    "changed": false
+    "text": "1. 登録画面または確認リンクから**メールアドレスを確認**を開き、表示されたアドレスを確認してください。\n2. 6桁のコードを入力して**メールアドレスを確認**を選択してください。6桁以外を入力すると、送信前に**メールで受け取った6桁のコードを入力してください。**と表示され、先に進めません。\n3. 最新のメールだけを使用してください。**コードを再送信**を選択すると、それまでの未使用のコードはすべて無効になり、10分間有効な新しいコードが作成されて**新しいコードをメールに送信しました。**と表示されます。\n4. 再送信するときは、前回から30秒以上空けてください。早すぎるリクエストには**Please wait Ns before requesting another code.**が返されます。再送はIPアドレスごとに1時間あたり最大5回です。\n5. 1つのコードにつき入力できるのは5回までです。コードの期限が切れている場合や有効なコードがない場合は、**This code has expired. Request a new one.**または**No active verification code. Request a new one.**と表示されます。\n6. 失敗の回数は新しいコードに切り替えても累積され、アカウント全体がロックされます。10回の失敗で15分、20回で1時間、30回以上で24時間です。\n7. メールが届かない場合は迷惑メールや隔離を確認し、**サポートに連絡**または**別のメールアドレスを使用**を選択してください。",
+    "changed": true,
+    "why": "直訳調の手順文（「6桁ちょうど」「ローカルで」「試行」「使用を使用」など）を自然な指示文にしました。"
   },
   "body8": {
     "text": "<figure class=\"help-screenshot\"><a href=\"/screenshots/account-email-verification-2026-10-12.webp\"><img src=\"/screenshots/account-email-verification-2026-10-12.webp\" alt=\"6桁のコード欄、Verify email、Resend code、Contact support、Use a different emailがあるVerify your email画面。\" width=\"448\" height=\"468\" loading=\"lazy\" decoding=\"async\" /></a><figcaption>フォームには送信先アドレスが表示され、コード、確認、再送の操作の下に復旧用リンクがあります。<a href=\"/screenshots/account-email-verification-2026-10-12.webp\">スクリーンショットを原寸で開く</a>。</figcaption></figure>",
     "changed": false
   },
   "body10": {
-    "text": "確認リクエストにはIPごとに15分間で20回の制限もあります。成功したコードは消費され、再利用できません。",
-    "changed": false
+    "text": "確認リクエストには、IPアドレスごとに15分間で20回までという制限もあります。確認に成功したコードは使用済みになり、再利用できません。",
+    "changed": true,
+    "why": "「消費され」などの直訳を自然な表現にしました。"
   },
   "body12": {
     "text": "## 期待される結果",
     "changed": false
   },
   "body14": {
-    "text": "dosyaはメールを確認済みにし、確認失敗によるロック状態を解除し、30日間のブラウザセッションを作成して、保留中メールのCookieを消去します。確認APIは`/welcome`を返しますが、Webページはまず保存済みの認証後パスを確認します。保留中の引き換えがある場合は`/redeem`に進み、ない場合はブラウザで**ようこそ**を開きます。以後のパスワードサインインでは未確認メールのエラーは返されません。",
-    "changed": false
+    "text": "dosyaはメールアドレスを確認済みにし、確認の失敗によるロックを解除し、30日間有効なブラウザセッションを作成して、確認待ちのメールアドレスを保持するCookieを消去します。確認APIは`/welcome`を返しますが、Webページはまず保存済みの認証後パスを確認します。保留中の引き換えがある場合は`/redeem`に進み、ない場合はブラウザで**ようこそ**を開きます。以後、パスワードでサインインしても未確認のエラーは返されません。",
+    "changed": true,
+    "why": "「保留中メールのCookie」などの直訳を分かりやすくしました。"
   },
   "body16": {
-    "text": "## 関連ガイド",
+    "text": "新規登録から24時間以内に確認を完了してください。メールアドレスで新規登録し、それより長く未確認のままのアカウントは削除されます。詳しくは[24時間以内の確認ルール](/account/unverified-signup-removal)で説明しています。",
     "changed": false
   },
   "body18": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body20": {
     "text": "- [パスワードをリセットする](/account/reset-password)\n- [サインイン方法を理解する](/account/identity-and-sign-in)\n",
     "changed": false
   }

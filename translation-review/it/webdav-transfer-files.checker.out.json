@@ -3,30 +3,33 @@
   "results": {
     "title": "Carica e scarica file tramite WebDAV",
     "summary": "Carica e scarica file con WebDAV di dosya, verifica dimensioni e checksum e scopri come funzionano ambiti, caricamenti multipart, versioni ed errori di trasferimento.",
-    "verification": "Codice sorgente verificato localmente il 2026-10-14 rispetto a ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. Nessun trasferimento di file eseguito in produzione.",
+    "verification": "Codice sorgente verificato in locale il 2026-10-14: ⟦KEEPTOKENA⟧, ⟦KEEPTOKENB⟧, ⟦KEEPTOKENC⟧, ⟦KEEPTOKEND⟧, ⟦KEEPTOKENE⟧ e ⟦KEEPTOKENF⟧. Non è stato eseguito alcun trasferimento di file in produzione.",
     "keyword0": "trasferire file WebDAV",
     "keyword1": "operazioni su unità montata WebDAV",
     "keyword2": "assistenza dosya",
     "keyword3": "integrazione archiviazione cloud",
-    "alt7": "Flusso in quattro passaggi: scegli una cartella in cui puoi scrivere nell’albero reale, completa una PUT, confronta nome, dimensione e checksum, poi scarica byte noti con un nuovo nome locale.",
+    "alt7": "Flusso in quattro passaggi: scegli nell’albero reale una cartella in cui puoi scrivere, completa una PUT, confronta nome, dimensione e checksum, poi scarica un file noto con un nuovo nome locale.",
     "alt8": "Panoramica WebDAV di dosya: la scheda Browse riporta “Open, edit, save files” per i trasferimenti sull’unità montata.",
-    "body0": "WebDAV carica i file con PUT nell’albero reale sotto ⟦KEEPTOKENAJ⟧ o una radice vincolata, mentre GET scarica dai percorsi reali e dalle viste intelligenti piatte. Con **Read only** puoi scaricare ma non caricare; con ⟦KEEPTOKENAK⟧ puoi caricare ma non scaricare. Un client che deve verificare i trasferimenti in entrambe le direzioni richiede ⟦KEEPTOKENAL⟧ e i permessi corrispondenti dello spazio di lavoro.",
+    "body0": "WebDAV carica i file con PUT nell’albero reale sotto ⟦KEEPTOKENAL⟧ o una radice vincolata, mentre GET scarica dai percorsi reali e dalle viste intelligenti piatte. Con **Read only** puoi scaricare ma non caricare; con ⟦KEEPTOKENAM⟧ puoi caricare ma non scaricare. Per verificare i trasferimenti nei due sensi il client ha bisogno di ⟦KEEPTOKENAN⟧ e dei permessi corrispondenti nello spazio di lavoro.",
     "body2": "⟦KEEPTOKENM⟧⟦KEEPTOKENN⟧⟦KEEPTOKENO⟧⟦KEEPTOKENP⟧⟦KEEPTOKENQ⟧⟦KEEPTOKENR⟧⟦KEEPTOKENS⟧⟦KEEPTOKENT⟧Flusso in quattro passaggi: scegli una cartella in cui puoi scrivere nell’albero reale, completa una PUT, confronta nome, dimensione e checksum, poi scarica byte noti con un nuovo nome locale. ⟦KEEPTOKENU⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENV⟧.⟦KEEPTOKENW⟧⟦KEEPTOKENX⟧",
-    "body4": "dosya richiede ⟦KEEPTOKENG⟧ nei caricamenti, trasmette i file oltre 50 MiB in parti multipart da 10 MiB e verifica i byte ricevuti prima della registrazione. Le regole dello spazio di lavoro su estensione e dimensione, la quota, i limiti di dimensione della chiave o del ruolo e quelli di concorrenza possono impedire il trasferimento prima o durante l’invio dei byte.",
+    "body4": "Ogni caricamento WebDAV invia l’intero file in un’unica richiesta, che può contenere al massimo circa 100 MB. Un file più grande viene rifiutato con 413 prima di raggiungere lo spazio di lavoro. Per file più grandi, usa l’app web, l’[indirizzo del servizio S3](⟦KEEPTOKENAH⟧) con caricamenti multipart oppure [rclone tramite S3](⟦KEEPTOKENAI⟧). dosya richiede ⟦KEEPTOKENG⟧ nei caricamenti e controlla il numero effettivo di byte prima di salvarlo. Le regole dello spazio di lavoro su estensioni e dimensioni, la quota di spazio, i limiti di dimensione dei file della chiave o del ruolo e i limiti di concorrenza possono rifiutare il trasferimento prima che inizi o mentre è in corso.",
     "body6": "## Passaggi",
-    "body8": "1. Monta l’indirizzo dello spazio di lavoro con etichetta usando l’email del proprietario della chiave e la chiave API, poi apri ⟦KEEPTOKENAM⟧ o la radice vincolata. Scegli una destinazione in cui puoi scrivere e un file locale di prova con un nome univoco.\n2. Verifica che la chiave e il ruolo consentano il caricamento e controlla lo spazio restante e l’eventuale dimensione massima dei file. Carica il file di prova e attendi che il client riceva la risposta finale alla PUT.\n3. Aggiorna la destinazione e confronta nome e dimensione in Files di dosya. Se il client invia ⟦KEEPTOKENH⟧ con SHA-256/MD5 o ⟦KEEPTOKENI⟧, dosya rifiuta una discrepanza con **Checksum mismatch: the bytes received do not match the digest the client declared**.\n4. Scegli un file remoto noto che il ruolo può scaricare, salvalo con un nuovo nome locale e attendi il completamento. dosya supporta un intervallo di byte alla volta e restituisce 206 per un download parziale valido.\n5. Confronta la dimensione del file scaricato e calcola un checksum locale da confrontare con la sorgente attendibile o il file di prova caricato. Non presumere che la sola data di modifica mostrata provi che il contenuto sia identico.\n6. Riconnettiti o aggiorna l’elenco una volta per verificare che il file sia ancora presente. Rimuovi i file temporanei solo dopo la verifica in entrambe le direzioni: un’eliminazione WebDAV consentita sposta il contenuto cloud nel cestino e ne revoca i link di condivisione.",
+    "body8": "1. Monta l’indirizzo dello spazio di lavoro con etichetta usando l’email del proprietario della chiave e la chiave API, poi apri ⟦KEEPTOKENAO⟧ o la radice vincolata. Scegli una destinazione in cui puoi scrivere e un file locale di prova con un nome univoco.\n2. Verifica che la chiave e il ruolo consentano il caricamento e controlla lo spazio restante e l’eventuale dimensione massima dei file. Carica il file di prova e attendi che il client riceva la risposta finale alla PUT.\n3. Aggiorna la destinazione e confronta nome e dimensione in Files di dosya. Se il client invia ⟦KEEPTOKENH⟧ con SHA-256/MD5 o ⟦KEEPTOKENI⟧, in caso di discrepanza dosya rifiuta il file con **Checksum mismatch: the bytes received do not match the digest the client declared**.\n4. Scegli un file remoto noto che il ruolo può scaricare, salvalo con un nuovo nome locale e attendi il completamento. dosya supporta un intervallo di byte alla volta e restituisce 206 per un download parziale valido.\n5. Confronta la dimensione del file scaricato e calcola un checksum locale da confrontare con la sorgente attendibile o il file di prova caricato. La data di modifica mostrata, da sola, non prova che il contenuto sia identico.\n6. Riconnettiti o aggiorna l’elenco una volta per verificare che il file sia ancora presente. Rimuovi i file temporanei solo dopo la verifica in entrambe le direzioni: un’eliminazione WebDAV consentita sposta il contenuto cloud nel cestino e ne revoca i link di condivisione.",
     "body10": "⟦KEEPTOKENY⟧⟦KEEPTOKENZ⟧⟦KEEPTOKENAA⟧⟦KEEPTOKENAB⟧⟦KEEPTOKENAC⟧Panoramica WebDAV di dosya: la scheda Browse riporta “Open, edit, save files” per i trasferimenti sull’unità montata. ⟦KEEPTOKENAD⟧Apri lo screenshot a dimensione intera⟦KEEPTOKENAE⟧.⟦KEEPTOKENAF⟧⟦KEEPTOKENAG⟧",
     "body12": "Una PUT senza lunghezza restituisce 411; una lunghezza non valida 400; il rifiuto per regole o ambito 403; un file troppo grande 413; la quota esaurita 507; contenuti protetti 423; il rifiuto per utilizzo o concorrenza 429 con ⟦KEEPTOKENJ⟧. Se il corpo del caricamento è più corto o più lungo di quanto dichiarato, viene rifiutato invece di essere registrato con una dimensione errata.",
     "body14": "Caricare un file con un nome già esistente crea la versione successiva e sostituisce i byte correnti dopo la verifica delle precondizioni ETag. ⟦KEEPTOKENK⟧ e ⟦KEEPTOKENL⟧ possono restituire 412 se un altro client ha modificato o creato la destinazione. Verifica lo stato prima di ripetere una scrittura dall’esito incerto.",
     "body16": "## Risultato previsto",
     "body18": "Il file caricato compare nella cartella dosya prevista con la dimensione dichiarata, la copia scaricata contiene i byte attesi e ogni confronto dei checksum ha esito positivo. Gli errori di ambito, regole, blocco, quota, precondizione e utilizzo sono distinguibili dal codice di stato e dal messaggio esatti.",
     "body20": "## Guide correlate",
-    "body22": "- [Connettiti con WebDAV](⟦KEEPTOKENAH⟧)\n- [Connetti dosya a Cyberduck](⟦KEEPTOKENAI⟧)\n"
+    "body22": "- [Connettiti con WebDAV](⟦KEEPTOKENAJ⟧)\n- [Connetti dosya a Cyberduck](⟦KEEPTOKENAK⟧)\n"
   },
   "terms": [],
   "notes": {
     "verification": {
-      "term": "Sorgente is appropriate for source verification."
+      "term": "“Source-reviewed” means reviewed against the source code (codice sorgente); the glossary entry is the import source."
+    },
+    "body8": {
+      "term": "“match” is the verb here (corrispondere, coincidere, essere uguale); the glossary entry is a search hit. “Source-reviewed” means reviewed against the source code (codice sorgente); the glossary entry is the import source."
     },
     "keyword0": {
       "term": "Trasferire is the natural verb for this search phrase."
@@ -34,8 +37,8 @@
     "keyword3": {
       "term": "Archiviazione cloud is the natural phrase."
     },
-    "body8": {
-      "term": "Indirizzo is the endpoint; remoto describes a file, match occurs in a literal error, and sorgente is the trusted source."
+    "body12": {
+      "term": "“length” here is the Content-Length of an HTTP request (lunghezza); the glossary entry is the VPN subscription length."
     }
   }
 }

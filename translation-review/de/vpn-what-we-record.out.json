@@ -1,0 +1,128 @@
+{
+  "target": "de",
+  "results": {
+    "title": "Was dosya VPN über Sie erfasst",
+    "summary": "Erfahren Sie genau, was dosya VPN beim Verbinden speichert, was es nie sieht oder aufbewahrt, wo Ihr Geräteschlüssel liegt und welchen DNS-Resolver das VPN nutzt.",
+    "verification": "Am 2026-11-27 lokal anhand des Quellcodes geprüft: {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004}, {keep00005}, {keep00006} und {keep00007}. Diese Anleitung beschreibt den Dienst, wie er an diesem Datum gebaut war. Sie ist keine Rechtsberatung und ersetzt nicht die Datenschutzerklärung.",
+    "keyword0": "VPN-Protokolle",
+    "keyword1": "keine Logs",
+    "keyword2": "VPN-Datenschutz",
+    "keyword3": "welche Daten speichert ein VPN",
+    "keyword4": "DNS",
+    "body0": "Wir haben dosya VPN so gebaut, dass es so wenig wie möglich speichert und wir den Dienst trotzdem betreiben und seine Limits durchsetzen können. Diese Anleitung zeigt, was das praktisch heißt.",
+    "body2": "## Was wir nie aufzeichnen",
+    "body4": "- **Die Websites und Dienste, die Sie nutzen.** Die Server protokollieren keine Ziele, und nichts darüber wird an unsere Systeme gesendet.\n- **Den Inhalt Ihres Datenverkehrs.**\n- **Die Adresse, von der aus Sie sich verbinden.** VPN-Server melden uns den Verbrauch nur anhand des Geräteschlüssels. Unsere Systeme weisen eine Meldung zurück, die eine Client-Adresse enthält.\n- **Ihren privaten Geräteschlüssel.** Er wird auf Ihrem Gerät erzeugt, bei WireGuard-Profilen in Ihrem Browser, und verlässt es nie.",
+    "body6": "## Was wir speichern",
+    "body8": "| Was | Warum | Details |\n| --- | --- | --- |\n| Datenverbrauch pro Monat | Um das Fair-Use-Kontingent anzuwenden | Eine Summe pro Konto für jeden Monat, Upload plus Download. Keine Aufschlüsselung nach Website, App oder VPN-Standort. |\n| Ihre VPN-Geräte | Damit Server sie erkennen | Name und Typ, die Sie angegeben haben, der öffentliche Geräteschlüssel sowie wann das Gerät hinzugefügt und wann es entfernt wurde. |\n| Wann jedes Gerät zuletzt verbunden war | Um es in Ihrer Geräteliste zu zeigen | Ein Zeitstempel pro Gerät, der aktualisiert wird, solange es verbunden ist. |\n| Wer einen Server gestartet hat | Um zu begrenzen, wie viele Server ein Konto startet | Startet Ihr **Connect** einen inaktiven VPN-Standort, zeichnen wir auf, dass Ihr Konto diesen VPN-Standort gestartet hat und wann. Verbinden Sie sich mit einem bereits laufenden VPN-Standort, entsteht kein solcher Eintrag. |",
+    "body10": "Wir führen keinen Verlauf Ihrer Verbindungen. Abgesehen von den beiden Einträgen oben, dem letzten Verbindungszeitpunkt pro Gerät und den Serverstarts, gibt es keine Liste von Sitzungen, Zeiten oder Dauern.",
+    "body12": "## Schritte: ansehen, was wir zu Ihrem Konto speichern",
+    "body14": "1. Melden Sie sich in der Web-App an und öffnen Sie **VPN** in der Seitenleiste.\n2. Sehen Sie sich **Your devices** an. Jede Zeile ist ein gespeichertes Gerät mit seinem letzten Verbindungszeitpunkt.\n3. Sehen Sie sich **This month** an. Dieser Wert ist die gespeicherte Summe für diesen Monat.",
+    "body16": "## Erwartetes Ergebnis",
+    "body18": "Eine Geräteliste und eine Monatssumme sind die an Ihr Konto gebundenen VPN-Daten, die Sie selbst prüfen können. Entfernen Sie dort ein Gerät, kann es sich innerhalb von 2 Minuten nicht mehr verbinden.",
+    "body20": "## Was ein VPN-Server weiß, während Sie verbunden sind",
+    "body22": "Für das Routing hält ein laufender Server zwangsläufig aktuelle Adresse und öffentlichen Geräteschlüssel Ihres Geräts im Arbeitsspeicher. Unsere Server sind so eingerichtet, dass Systemprotokolle nur im Arbeitsspeicher liegen, nicht auf der Festplatte. Wird ein Server gelöscht, nachdem sein VPN-Standort inaktiv wurde, ist dieser Speicher weg.",
+    "body24": "## DNS-Abfragen",
+    "body26": "Während Sie verbunden sind, sendet Ihr Gerät DNS-Abfragen durch den Tunnel an Quad9 (9.9.9.9 und 149.112.112.112), einen unabhängigen öffentlichen DNS-Resolver. Quad9 sieht die Abfragen vom dosya-Server kommen, nicht von Ihrer Adresse. Wir beantworten und protokollieren diese Abfragen nicht selbst.",
+    "body28": "## Ihr dosya-Konto ist davon getrennt",
+    "body30": "Die Anmeldung in einer VPN-App ist eine normale dosya-Anmeldung. Wie jede andere Sitzung erscheint sie in der Sitzungsliste Ihres Kontos mit Gerät und ungefährer geografischer Angabe. Dieser Eintrag betrifft die Anmeldung, nicht das, was Sie über das VPN tun. Siehe die Anleitung [Aktive Sitzungen prüfen]({keep00008}).",
+    "body32": "Zahlungen für einen Tarif oder ein VPN-Abonnement wickelt unser Zahlungsdienstleister, Apple oder Google ab. Sie werden als Käufe erfasst.",
+    "body34": "## Was andere weiterhin sehen können",
+    "body36": "- **Ihr Internetanbieter** sieht, dass Sie verschlüsselten Datenverkehr an einen Server von dosya VPN senden, und wie viel.\n- **Websites** sehen die Adresse des dosya-Servers und können Sie weiterhin über Konten, Cookies oder Browser-Fingerprinting identifizieren.\n- **Das Unternehmen, das unsere Server hostet,** kann wie bei jedem VPN den Datenverkehr sehen, der den Server in Richtung Websites verlässt.",
+    "body38": "Ein VPN verbessert die Privatsphäre in nicht vertrauenswürdigen Netzwerken und verbirgt Ihre Adresse vor Websites. Es macht Sie nicht anonym.",
+    "body40": "## Weitere Anleitungen",
+    "body42": "- [So funktioniert dosya VPN]({keep00009})\n- [Ihr monatliches VPN-Datenkontingent]({keep00010})\n- [Aktive Sitzungen prüfen]({keep00011})\n"
+  },
+  "terms": [
+    {
+      "en": "dosya VPN",
+      "de": "dosya VPN",
+      "pos": "name",
+      "where": "product name of the VPN; never translated, lowercase d",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard",
+      "de": "WireGuard",
+      "pos": "name",
+      "where": "the VPN protocol and the official WireGuard app; never translated",
+      "rejected": []
+    },
+    {
+      "en": "tunnel (VPN)",
+      "de": "Tunnel",
+      "pos": "noun m",
+      "where": "dosya VPN: the encrypted WireGuard tunnel",
+      "rejected": []
+    },
+    {
+      "en": "device key (VPN)",
+      "de": "Geräteschlüssel",
+      "pos": "noun m",
+      "where": "dosya VPN: the WireGuard key pair a device makes; compound avoids the bare word rejected for rclone tokens",
+      "rejected": []
+    },
+    {
+      "en": "VPN device",
+      "de": "VPN-Gerät",
+      "pos": "noun n",
+      "where": "dosya VPN: a phone, tablet, computer or router registered on the account",
+      "rejected": []
+    },
+    {
+      "en": "VPN subscription",
+      "de": "VPN-Abonnement",
+      "pos": "noun n",
+      "where": "dosya VPN: the in-app subscription bought through the App Store or Google Play",
+      "rejected": []
+    },
+    {
+      "en": "data allowance (VPN)",
+      "de": "Datenkontingent",
+      "pos": "noun n",
+      "where": "dosya VPN: the monthly 500 GB of traffic",
+      "rejected": []
+    },
+    {
+      "en": "fair-use allowance (VPN)",
+      "de": "Fair-Use-Kontingent",
+      "pos": "noun n",
+      "where": "dosya VPN: the monthly allowance under the Fair-Use-Regelung",
+      "rejected": []
+    },
+    {
+      "en": "quiet location (VPN)",
+      "de": "inaktiver VPN-Standort",
+      "pos": "noun m",
+      "where": "dosya VPN: a location with no server running at the moment",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard profile",
+      "de": "WireGuard-Profil",
+      "pos": "noun n",
+      "where": "dosya VPN: a .conf file or QR code for a WireGuard client",
+      "rejected": []
+    },
+    {
+      "en": "DNS resolver",
+      "de": "DNS-Resolver",
+      "pos": "noun m",
+      "where": "dosya VPN: the public resolver DNS lookups go to",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "body14": {
+      "term": "German separable verb: 'anmelden' appears inflected ('Melden Sie sich ... an'), which the stem matcher does not see."
+    },
+    "body26": {
+      "decimal": "IP addresses, not decimal numbers."
+    },
+    "body32": {
+      "term": "Internet, email or payment provider ('Internetanbieter', 'Zahlungsdienstleister'), not the license-source sense 'Bezugsquelle'."
+    },
+    "body36": {
+      "term": "Internet, email or payment provider ('Internetanbieter', 'Zahlungsdienstleister'), not the license-source sense 'Bezugsquelle'."
+    }
+  }
+}

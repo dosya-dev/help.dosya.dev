@@ -1,0 +1,303 @@
+{
+  "target": "ja",
+  "results": {
+    "title": "dosya VPNが記録する情報",
+    "summary": "接続時にdosya VPNが保存する情報、見ることも保持することもない情報、鍵の保管場所、VPNが使うDNSリゾルバーを正確に説明します。",
+    "verification": "2026-11-27に{keep00000}、{keep00001}、{keep00002}、{keep00003}、{keep00004}、{keep00005}、{keep00006}、{keep00007}と照合してローカルで確認しました。このガイドは、その日付の時点で構築されているサービスの内容を説明するものです。法的な助言ではなく、プライバシーポリシーに代わるものでもありません。",
+    "keyword0": "VPNのログ",
+    "keyword1": "ノーログ",
+    "keyword2": "VPNのプライバシー",
+    "keyword3": "VPNが保持するデータ",
+    "keyword4": "DNS",
+    "body0": "dosya VPNは、サービスの運営と制限の適用を続けながら、保持する情報をできるかぎり少なくするように作られています。このガイドでは、その具体的な内容を示します。",
+    "body2": "## 一切記録しない情報",
+    "body4": "- **利用したWebサイトやサービス。** サーバーは接続先をログに記録せず、接続先に関する情報がdosyaのシステムに送られることもありません。\n- **通信の内容。**\n- **接続元のアドレス。** VPNサーバーは、デバイスの鍵だけを識別子として使用量をdosyaに報告します。dosyaのシステムは、クライアントのアドレスを含む報告を拒否します。\n- **秘密鍵。** 秘密鍵はデバイス上で作成され（WireGuardプロファイルの場合はブラウザ内）、そこから外に出ることはありません。",
+    "body6": "## 保持する情報",
+    "body8": "| 項目 | 理由 | 詳細 |\n| --- | --- | --- |\n| 月ごとのデータ使用量 | 公正な利用に基づく容量を適用するため | アカウントごとに月単位の合計を1つ、アップロードとダウンロードを合わせて保持します。サイト別、アプリ別、ロケーション別の内訳はありません。 |\n| VPNデバイス | サーバーがデバイスを識別できるようにするため | 設定した名前と種類、公開鍵、追加された日時、削除された日時。 |\n| 各デバイスが最後に接続した日時 | デバイスのリストに表示するため | デバイスごとにタイムスタンプを1つ保持し、接続中に更新します。 |\n| サーバーを起動したアカウント | 1つのアカウントが起動できるサーバーの数を制限するため | **Connect**を押して停止中のロケーションが起動した場合、そのアカウントがそのロケーションを起動したことと日時を記録します。すでに稼働しているロケーションに接続した場合は、この記録は残りません。 |",
+    "body10": "接続の履歴は保持しません。上記の2つの記録（デバイスごとの最終接続日時とサーバーの起動記録）以外に、セッション、時刻、接続時間の一覧は作成していません。",
+    "body12": "## 手順：アカウントについて保持されている情報を確認する",
+    "body14": "1. Webアプリにサインインし、サイドバーの**VPN**を開きます。\n2. **Your devices**を確認します。各行が保存されているデバイス1台を表し、最終接続日時が表示されます。\n3. **This month**を確認します。この数値が、今月分として保存されている合計です。",
+    "body16": "## 期待される結果",
+    "body18": "アカウントに紐づいていて自分で確認できるVPNデータは、デバイスのリストと、月間の合計1つです。そこでデバイスを削除すると、そのデバイスは2分以内に接続できなくなります。",
+    "body20": "## 接続中にVPNサーバーが把握している情報",
+    "body22": "通信を転送するために、稼働中のサーバーは、デバイスの現在のアドレスと公開鍵を必然的にメモリ上に保持します。dosyaのサーバーは、システムログをディスクではなくメモリ上にのみ保持するよう設定されています。ロケーションが使われなくなってサーバーが削除されると、そのメモリの内容は失われます。",
+    "body24": "## DNSの問い合わせ",
+    "body26": "接続中、デバイスはDNSの問い合わせを、トンネルを通して独立系のパブリックリゾルバーであるQuad9（9.9.9.9と149.112.112.112）に送ります。Quad9からは、問い合わせが利用者のアドレスではなくdosyaサーバーから届いているように見えます。dosyaがこれらの問い合わせを処理したり、ログに記録したりすることはありません。",
+    "body28": "## dosyaアカウントは別扱い",
+    "body30": "VPNアプリへのサインインは、通常のdosyaのサインインです。ほかのセッションと同じように、デバイスとおおよその位置とともにアカウントのセッション一覧に表示されます。この記録はサインインに関するもので、VPNを通じて行った操作に関するものではありません。[セッションのガイド]({keep00008})を参照してください。",
+    "body32": "プランまたはVPNサブスクリプションの支払いは、dosyaの決済代行会社、Apple、またはGoogleが処理し、購入として記録されます。",
+    "body34": "## 第三者に引き続き見える情報",
+    "body36": "- **インターネットプロバイダー**には、dosya VPNサーバーへ暗号化された通信を送っていることと、その通信量が見えます。\n- **Webサイト**にはdosyaサーバーのアドレスが見えます。また、アカウント、Cookie、ブラウザのフィンガープリントによって、引き続き利用者を識別できます。\n- **dosyaのサーバーをホストしている会社**には、ほかのVPNと同様に、サーバーからWebサイトへ出ていく通信が見えます。",
+    "body38": "VPNは、信頼できないネットワークでのプライバシーを高め、サイトからアドレスを隠します。匿名にするものではありません。",
+    "body40": "## 関連ガイド",
+    "body42": "- [dosya VPNの仕組み]({keep00009})\n- [月間のVPNデータ容量]({keep00010})\n- [アクティブなセッションを確認する]({keep00011})\n"
+  },
+  "terms": [
+    {
+      "en": "kill switch",
+      "ja": "キルスイッチ",
+      "pos": "noun",
+      "where": "dosya VPN help: the common name for the Block traffic if the VPN drops setting",
+      "rejected": []
+    },
+    {
+      "en": "tunnel (VPN)",
+      "ja": "トンネル",
+      "pos": "noun",
+      "where": "dosya VPN: the encrypted WireGuard tunnel",
+      "rejected": []
+    },
+    {
+      "en": "VPN device",
+      "ja": "VPNデバイス",
+      "pos": "noun",
+      "where": "dosya VPN: a phone, tablet or computer registered on the account; counter 台",
+      "rejected": []
+    },
+    {
+      "en": "remove (VPN device)",
+      "ja": "削除",
+      "pos": "verb",
+      "where": "dosya VPN device list; the device registration and its key are deleted from the account, so 削除 rather than 外す",
+      "rejected": []
+    },
+    {
+      "en": "VPN subscription",
+      "ja": "VPNサブスクリプション",
+      "pos": "noun",
+      "where": "dosya VPN: the store subscription bought inside the app",
+      "rejected": []
+    },
+    {
+      "en": "store subscription",
+      "ja": "ストアのサブスクリプション",
+      "pos": "noun",
+      "where": "dosya VPN: subscription billed by the App Store or Google Play",
+      "rejected": []
+    },
+    {
+      "en": "monthly data allowance",
+      "ja": "月間データ容量",
+      "pos": "noun",
+      "where": "dosya VPN: the 500 GB a month of traffic; short form 容量",
+      "rejected": []
+    },
+    {
+      "en": "fair-use allowance",
+      "ja": "公正な利用に基づく容量",
+      "pos": "noun",
+      "where": "dosya VPN: the monthly 500 GB allowance under fair use",
+      "rejected": []
+    },
+    {
+      "en": "quiet location (VPN)",
+      "ja": "停止中のロケーション",
+      "pos": "noun",
+      "where": "dosya VPN: a location with no server running, which takes about 1-2 minutes to start",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard profile",
+      "ja": "WireGuardプロファイル",
+      "pos": "noun",
+      "where": "dosya VPN: the .conf profile created in the web app; short form プロファイル",
+      "rejected": []
+    },
+    {
+      "en": "private key",
+      "ja": "秘密鍵",
+      "pos": "noun",
+      "where": "cryptographic key pair, VPN and E2EE",
+      "rejected": []
+    },
+    {
+      "en": "device key (VPN)",
+      "ja": "デバイスの鍵",
+      "pos": "noun",
+      "where": "dosya VPN: the WireGuard key each device creates",
+      "rejected": []
+    },
+    {
+      "en": "disconnect (VPN)",
+      "ja": "切断",
+      "pos": "verb",
+      "where": "dosya VPN: turning the VPN connection off",
+      "rejected": []
+    },
+    {
+      "en": "reconnect (VPN)",
+      "ja": "再接続",
+      "pos": "verb",
+      "where": "dosya VPN: the connection returning after a drop or a server replacement",
+      "rejected": []
+    },
+    {
+      "en": "status line",
+      "ja": "ステータス行",
+      "pos": "noun",
+      "where": "dosya VPN home screen: the line above the large button",
+      "rejected": []
+    },
+    {
+      "en": "headline (VPN home screen)",
+      "ja": "見出し",
+      "pos": "noun",
+      "where": "dosya VPN home screen: the large text such as You're protected",
+      "rejected": []
+    },
+    {
+      "en": "home screen (VPN app)",
+      "ja": "ホーム画面",
+      "pos": "noun",
+      "where": "dosya VPN app main screen",
+      "rejected": []
+    },
+    {
+      "en": "tray icon",
+      "ja": "トレイアイコン",
+      "pos": "noun",
+      "where": "Windows and Linux system tray icon",
+      "rejected": []
+    },
+    {
+      "en": "system extension (macOS)",
+      "ja": "システム機能拡張",
+      "pos": "noun",
+      "where": "macOS system extension approval, as Apple writes it; short form 機能拡張",
+      "rejected": []
+    },
+    {
+      "en": "VPN configuration",
+      "ja": "VPN構成",
+      "pos": "noun",
+      "where": "iOS and macOS prompt to add VPN configurations, as Apple writes it",
+      "rejected": []
+    },
+    {
+      "en": "connection request (Android)",
+      "ja": "接続リクエスト",
+      "pos": "noun",
+      "where": "Android system prompt shown before a VPN app may connect",
+      "rejected": []
+    },
+    {
+      "en": "restore purchases",
+      "ja": "購入を復元",
+      "pos": "verb",
+      "where": "dosya VPN paywall: restoring a store purchase",
+      "rejected": []
+    },
+    {
+      "en": "length (subscription)",
+      "ja": "期間",
+      "pos": "noun",
+      "where": "dosya VPN subscription lengths of 1, 3, 6 and 12 months",
+      "rejected": []
+    },
+    {
+      "en": "device slot",
+      "ja": "デバイス枠",
+      "pos": "noun",
+      "where": "dosya VPN: one of the 5 device places on an account",
+      "rejected": []
+    },
+    {
+      "en": "internet provider",
+      "ja": "インターネットプロバイダー",
+      "pos": "noun",
+      "where": "the user's ISP",
+      "rejected": []
+    },
+    {
+      "en": "DNS resolver",
+      "ja": "DNSリゾルバー",
+      "pos": "noun",
+      "where": "dosya VPN privacy guide",
+      "rejected": []
+    },
+    {
+      "en": "DNS lookup",
+      "ja": "DNSの問い合わせ",
+      "pos": "noun",
+      "where": "dosya VPN privacy guide",
+      "rejected": []
+    },
+    {
+      "en": "handshake (WireGuard)",
+      "ja": "ハンドシェイク",
+      "pos": "noun",
+      "where": "WireGuard client status",
+      "rejected": []
+    },
+    {
+      "en": "mobile data",
+      "ja": "モバイルデータ通信",
+      "pos": "noun",
+      "where": "cellular connection as opposed to Wi-Fi",
+      "rejected": []
+    },
+    {
+      "en": "usage (VPN data)",
+      "ja": "使用量",
+      "pos": "noun",
+      "where": "dosya VPN: data used this month",
+      "rejected": []
+    },
+    {
+      "en": "dosya VPN",
+      "ja": "dosya VPN",
+      "pos": "name",
+      "where": "product name; byte-identical everywhere",
+      "rejected": []
+    },
+    {
+      "en": "WireGuard",
+      "ja": "WireGuard",
+      "pos": "name",
+      "where": "VPN protocol and client app name",
+      "rejected": []
+    },
+    {
+      "en": "a minute or two",
+      "ja": "1、2分",
+      "pos": "phrase",
+      "where": "dosya VPN: spelled-out wait for a quiet location; digits per Japanese style. Where English writes 1–2 minutes, write 1〜2分",
+      "rejected": []
+    },
+    {
+      "en": "a second or two",
+      "ja": "1、2秒",
+      "pos": "phrase",
+      "where": "dosya VPN: spelled-out short wait; digits per Japanese style",
+      "rejected": []
+    },
+    {
+      "en": "a minute",
+      "ja": "1分",
+      "pos": "phrase",
+      "where": "spelled-out duration; Japanese style uses the digit",
+      "rejected": []
+    },
+    {
+      "en": "per hour",
+      "ja": "1時間あたり",
+      "pos": "phrase",
+      "where": "rate limits such as servers started per hour",
+      "rejected": []
+    }
+  ],
+  "notes": {
+    "verification": {
+      "term": "Verification provenance: \"source-reviewed\" is rendered as checked against the listed files; ソース is a rejected word in this glossary. \"Does not replace the privacy policy\" (代わる), not find-and-replace."
+    },
+    "body14": {
+      "term": "Plain verb \"open\" (or \"open protocol/connection\"), not the share-analytics event 開封."
+    },
+    "body26": {
+      "decimal": "Japanese writes decimals, version numbers and IP addresses with a point (voice guide: 1,024.5 MB); nothing here is a decimal comma case."
+    },
+    "body30": {
+      "term": "Approximate geographic position of a session (おおよその位置), not a VPN or storage location."
+    }
+  }
+}

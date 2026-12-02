@@ -17,9 +17,9 @@
     },
     {
       "key": "verification",
-      "source": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed.",
+      "source": "Source-reviewed on 2026-10-14 against apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts, and their focused tests. The controlled screenshots use fictional local data; no production file was transferred. Narrow source check on 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts defines MULTIPART_THRESHOLD as 50 × 1024 × 1024 and PART_SIZE as 10 × 1024 × 1024 bytes. Corrected the explanatory units to 50 MiB and 10 MiB; browser per-file part concurrency remains four. No production transfer was performed. Source check on 2026-11-22: apps/api/src/lib/upload/part-size.ts sizes parts at 10 MiB up to 10,000 parts, then grows them in whole MiB to at most 32 MiB, so one file can be at most 10,000 × 32 MiB = 312.5 GiB; apps/api/src/pages/api/upload/init.ts refuses a larger file with HTTP 413. The 10,000-part ceiling is the storage backend's documented multipart limit.",
       "context": "HELP MODE: Plain-text verification metadata of the uploading guide; no Markdown formatting. Internal factual verification provenance; paths, test names and dates must stay exact.",
-      "max": 1004
+      "max": 1476
     },
     {
       "key": "keyword0",
@@ -83,9 +83,9 @@
     },
     {
       "key": "body0",
-      "source": "Dosya does not add a fixed per-file maximum to a plan. The effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Max upload file size**\",\"target\":\"**Taille maximale d’un fichier à importer**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Storage per member**\",\"target\":\"**Stockage par membre**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
-      "max": 449
+      "source": "Dosya does not add a per-file maximum to a plan: Free and paid accounts can upload the same size of file. A single file can be up to **312.5 GiB** (about 335 GB) in the web app. WebDAV is different: one WebDAV upload stops at about 100 MB, as the [WebDAV transfer guide](/integrations/webdav-transfer-files) explains. Below that, the effective ceiling is whichever applicable rule is smallest: the owner account's remaining storage, the workspace's remaining allocation, **Max upload file size**, **Storage per member**, or a credential-specific limit. File-type and role rules can reject a file even when its size fits.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 806
     },
     {
       "key": "body2",
@@ -102,7 +102,7 @@
     {
       "key": "body6",
       "source": "- Sign in to [the Dosya app](https://app.dosya.dev), select the destination workspace and confirm that your role can upload there.\n- Check the storage indicator at the bottom of the sidebar. It belongs to the active workspace; switching workspaces changes the capacity you are viewing.\n- Ask a workspace owner or admin whether **Settings → Hard limits** applies a maximum file size, per-member storage cap, total workspace cap or file-type restriction.\n- Leave headroom beyond the source file's displayed size. The upload-limit hint is cached for up to **60 seconds**, and another tab or member can consume space before the server measures this upload.\n- Keep the browser tab running, the device awake and the source file in place until the result shows **Done**.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Settings → Hard limits**\",\"target\":\"**Paramètres → Plafonds**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Done**\",\"target\":\"**Terminé**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 992
     },
     {
@@ -114,7 +114,7 @@
     {
       "key": "body10",
       "source": "1. **Select the correct workspace.** Read the workspace name at the top of the app sidebar.\n2. **Check available storage.** Read the storage indicator near the bottom of the sidebar. Compare the available amount with the size shown by your operating system for the source file.\n3. **Check workspace rules.** If your role permits the relevant change, open **Settings → Hard limits**. Review **Max upload file size**, **Storage per member**, **Total workspace storage cap**, **Max simultaneous uploads**, **Allowed file types** and **Blocked file types**. Otherwise, ask a workspace administrator to read the values for you.\n4. **Use the tightest applicable limit.** Remaining plan storage does not override a lower workspace file-size or member limit. A file can fit the plan and still be refused by workspace policy.\n5. **Choose a safe sample when testing.** Use a non-confidential file that is large enough to exercise the workflow but small enough to leave comfortable storage headroom.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Settings → Hard limits**\",\"target\":\"**Paramètres → Plafonds**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Max upload file size**\",\"target\":\"**Taille maximale d’un fichier à importer**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Storage per member**\",\"target\":\"**Stockage par membre**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Total workspace storage cap**\",\"target\":\"**Plafond total de stockage de l’espace de travail**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Max simultaneous uploads**\",\"target\":\"**Nombre maximal d’importations simultanées**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Allowed file types**\",\"target\":\"**Types de fichiers autorisés**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Blocked file types**\",\"target\":\"**Types de fichiers bloqués**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 1285
     },
     {
@@ -132,7 +132,7 @@
     {
       "key": "body16",
       "source": "1. Open **Uploads** and choose **Upload options → Folder**. Confirm the destination before adding the file.\n2. Select **Select files**, choose the original file and confirm the selection. The page requires both **Access Upload** and **Upload files** role permissions; if the drop area is replaced by a permission notice, a role manager must grant the missing capability.\n3. Find the file in **Upload queue** or the upload list at the bottom right. An active transfer shows its percentage and transferred bytes. A **Queued** item is waiting for a transfer slot; it has not failed merely because another file is running first.\n4. Keep the tab open and the device awake. You can navigate to another page inside the Dosya web app while the global upload list continues, but closing or reloading the tab can interrupt access to the browser's source file.\n5. If the connection is unstable, lower **Upload options → Simultaneous uploads**. The browser offers **1–5** and uses the lower of your choice and the workspace's **Max simultaneous uploads** setting. When a second tab fills every server slot, Dosya waits three seconds and retries the affected row, up to five times, before leaving an error.\n6. Wait for **Done**. A progress value close to 100% is not completion; the service still needs to finish and record the file.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Uploads**\",\"target\":\"**Importations**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Upload options → Folder**\",\"target\":\"**Options d’importation → Dossier**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Select files**\",\"target\":\"**Choisir des fichiers**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Access Upload**\",\"target\":\"**Accéder aux importations**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Upload files**\",\"target\":\"**Importer des fichiers**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Upload queue**\",\"target\":\"**File d’importation**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Queued**\",\"target\":\"**Dans la file d’attente**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Upload options → Simultaneous uploads**\",\"target\":\"**Options d’importation → Importations simultanées**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Max simultaneous uploads**\",\"target\":\"**Nombre maximal d’importations simultanées**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Done**\",\"target\":\"**Terminé**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 1716
     },
     {
@@ -150,7 +150,7 @@
     {
       "key": "body22",
       "source": "1. Confirm that the exact row shows **Done**.\n2. Select **View file** or **Go to location** from the completed row.\n3. In **Files**, check the workspace, folder, filename and displayed size. For important data, download or open the completed file and use your own checksum or application-level check when available.\n4. Keep the original until that verification succeeds. Clearing a finished queue row only removes its transfer history from the display; it does not validate or delete the stored file.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Done**\",\"target\":\"**Terminé**\",\"kind\":\"catalog UI label\"},{\"source\":\"**View file**\",\"target\":\"**Voir le fichier**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Go to location**\",\"target\":\"**Aller à l’emplacement**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Files**\",\"target\":\"**Fichiers**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 650
     },
     {
@@ -168,7 +168,7 @@
     {
       "key": "body28",
       "source": "The upload reaches **Done**, and the destination contains the expected file with the correct name and size. You can open or download it, and any independent integrity check you use matches the original.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Done**\",\"target\":\"**Terminé**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 263
     },
     {
@@ -185,9 +185,9 @@
     },
     {
       "key": "body34",
-      "source": "- The effective maximum is the smallest relevant constraint: available storage, workspace maximum file size, per-member storage, total workspace storage, file-type rules and your upload permission.\n- A multipart session preserves server-confirmed parts. Resume asks the server which part numbers arrived and sends the missing ones; a single-request upload cannot reuse partial bytes.\n- After a reload, the browser no longer holds the original file object. An **Interrupted** row can ask you to select the original again. Dosya checks its name and size, which is not a content-integrity guarantee.\n- Only the newest **50** transfer rows are retained in this browser. Treat the destination in **Files**, rather than queue history, as the lasting record of a completed upload.\n- Browser storage can be cleared, sessions can expire and workspace policy can change. Resumable transfer support does not guarantee indefinite recovery.\n- The Free plan's storage and transfer allowances are separate. See [Free plan allowances](/account/free-plan-allowances) and check the current public policy before planning sustained automation.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Interrupted**\",\"target\":\"**Interrompu**\",\"kind\":\"catalog UI label\"},{\"source\":\"**Files**\",\"target\":\"**Fichiers**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
-      "max": 1460
+      "source": "- A single file can be at most **312.5 GiB** on every plan. A larger file is refused before the transfer starts with `File is too large. The maximum size for a single file is 312.5 GiB.`\n- Below that, the effective maximum is the smallest relevant constraint: available storage, workspace maximum file size, per-member storage, total workspace storage, file-type rules and your upload permission.\n- A multipart session preserves server-confirmed parts. Resume asks the server which part numbers arrived and sends the missing ones; a single-request upload cannot reuse partial bytes.\n- After a reload, the browser no longer holds the original file object. An **Interrupted** row can ask you to select the original again. Dosya checks its name and size, which is not a content-integrity guarantee.\n- Only the newest **50** transfer rows are retained in this browser. Treat the destination in **Files**, rather than queue history, as the lasting record of a completed upload.\n- Browser storage can be cleared, sessions can expire and workspace policy can change. Resumable transfer support does not guarantee indefinite recovery.\n- The Free plan's storage and transfer allowances are separate. See [Free plan allowances](/account/free-plan-allowances) and check the current public policy before planning sustained automation.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 1719
     },
     {
       "key": "body36",
@@ -204,7 +204,7 @@
     {
       "key": "body40",
       "source": "**The file is Queued for a long time.** Check the other active rows and **Simultaneous uploads**. If the row ends with `You have N uploads in progress. Wait for them to finish before starting more.`, let another session finish instead of repeatedly adding the source.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Simultaneous uploads**\",\"target\":\"**Importations simultanées**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 348
     },
     {
@@ -216,7 +216,7 @@
     {
       "key": "body44",
       "source": "**The transfer shows Interrupted after a reload.** Expand the upload list at the bottom right, select **Resume** and choose the unchanged original file. See [Troubleshooting a failed upload](/troubleshooting/failed-upload) for the complete recovery flow.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Resume**\",\"target\":\"**Reprendre**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 331
     },
     {
@@ -245,9 +245,9 @@
     },
     {
       "key": "body54",
-      "source": "Dosya does not publish a plan-level per-file cap. The practical maximum is the storage available to that file unless the workspace sets a lower maximum or another workspace rule applies.",
+      "source": "A single file can be up to **312.5 GiB** (about 335 GB), and the limit is the same on Free and paid plans. Within that, the practical maximum is the storage available to that file unless the workspace sets a lower maximum or another workspace rule applies.",
       "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
-      "max": 242
+      "max": 333
     },
     {
       "key": "body56",
@@ -258,7 +258,7 @@
     {
       "key": "body58",
       "source": "Yes. An owner or admin can configure **Max upload file size** under Hard limits, alongside member, total-storage, concurrency and file-type rules.",
-      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English. Approved immutable interface-label mappings for this row (English source to exact catalog value; controls absent from the catalog remain English): [{\"source\":\"**Max upload file size**\",\"target\":\"**Taille maximale d’un fichier à importer**\",\"kind\":\"catalog UI label\"}]. These identify the same interface controls; assess the surrounding prose for semantic drift.",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 190
     },
     {
@@ -275,12 +275,18 @@
     },
     {
       "key": "body64",
+      "source": "To compare a file's checksum before and after an upload, use dosya's free checksum calculator, listed in [Use dosya's free browser tools](/files/free-browser-tools).",
+      "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
+      "max": 215
+    },
+    {
+      "key": "body66",
       "source": "## Related guides",
       "context": "HELP MODE: Section heading in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 80
     },
     {
-      "key": "body66",
+      "key": "body68",
       "source": "- [Uploading files and folders](/uploading/files-and-folders)\n- [Understanding upload progress and transfer states](/uploading/progress-and-states)\n- [Troubleshooting a failed upload](/troubleshooting/failed-upload)\n- [Free plan allowances](/account/free-plan-allowances)\n- [Why large uploads fail](https://dosya.dev/blog/why-large-uploads-fail)\n",
       "context": "HELP MODE: Complete Markdown paragraph or numbered instruction block in uploading. Flow: Uploading large files with available storage. Keep Markdown structure and every {keepNNNNN} token exact. Imperative instructions use vous. Bold application labels must match supplied catalog labels; labels missing from catalogs stay English.",
       "max": 450

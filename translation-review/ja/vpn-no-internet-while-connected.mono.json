@@ -1,0 +1,142 @@
+{
+  "title": {
+    "text": "dosya VPNの接続中にインターネットを使えない場合",
+    "changed": false,
+    "why": "提案：「インターネットを使えない場合」は「インターネットが使えない場合」のほうが可能表現として自然です。"
+  },
+  "summary": {
+    "text": "dosya VPNの接続中にWebサイトが読み込まれなくなったり遅く感じたりする原因を調べ、ロケーション、ネットワーク、ブロック設定を変更して解決します。",
+    "changed": false
+  },
+  "verification": {
+    "text": "2026-11-27にapps/vpn-apple/Tunnel/PacketTunnelProvider.swift、apps/vpn-apple/Packages/VPNCore/Sources/VPNCore/TunnelSpec.swift、apps/vpn-android/app/src/main/kotlin/dev/dosya/vpn/MonitorService.kt、apps/vpn-android/core/src/main/kotlin/dev/dosya/vpn/core/Tunnel.kt、apps/vpn-apple/App/Shared/SettingsView.swift、apps/vpn-windows/src/DosyaVpn.App/Strings/en-US/Resources.resw、apps/api/src/pages/api/vpn/index.ts、apps/vpn-node/README.mdと照合してローカルで確認しました。このガイドのために、デバイスでの症状の再現は行っていません。",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "VPN インターネットにつながらない",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "VPNが遅い",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "VPN Webサイトが読み込まれない",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "Reconnectingの表示",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "VPN メールを送信できない",
+    "changed": false
+  },
+  "body0": {
+    "text": "アプリには**Connected**と表示されているのに、ページが読み込まれない、または全体的に遅い場合は、次の点を順番に確認してください。",
+    "changed": true,
+    "why": "「確認を行う」という名詞化した硬い言い回しを動詞に直しました。"
+  },
+  "body2": {
+    "text": "## 手順：原因を調べる",
+    "changed": false
+  },
+  "body4": {
+    "text": "### 1. 切断して、VPNなしで試す",
+    "changed": false
+  },
+  "body6": {
+    "text": "**Disconnect**を押して、Webサイトを開いてみます。それでも読み込めない場合、原因はVPNではなく、Wi-Fiまたはモバイル回線にあります。",
+    "changed": true,
+    "why": "利用者の操作として「Webサイトを読み込みます」は不自然で、「問題は…にあります」も直訳調でした。"
+  },
+  "body8": {
+    "text": "切断してもインターネットに接続できない場合は、ブロック設定が通信を止めている可能性があります。Androidでは、システムのVPN設定で**Block connections without VPN**（VPN 以外の接続のブロック）をオフにします。iPhone、iPad、Macでは、アプリの**Settings**（設定）で**Block traffic if the VPN drops**をオフにします。",
+    "changed": false
+  },
+  "body10": {
+    "text": "### 2. 再接続が終わるまで待つ",
+    "changed": false
+  },
+  "body12": {
+    "text": "ステータス行に**Reconnecting**と表示されている場合は、ロケーションのサーバーが入れ替えられ、アプリが接続を移しているところです。通常は1分以内に完了します。ブロック設定がオンの場合、その間は仕様上アプリがオフラインになります。",
+    "changed": false
+  },
+  "body14": {
+    "text": "アプリは約20秒ごとに接続を確認します。サーバーからの応答が数分間ない場合は、自動で復旧を開始し、数分間再試行します。それでも復旧しない場合は、再試行を打ち切ってVPNをオフにします。",
+    "changed": false
+  },
+  "body16": {
+    "text": "### 3. 再接続する、またはロケーションを変更する",
+    "changed": false
+  },
+  "body18": {
+    "text": "1. 切断して5秒待ち、もう一度接続します。\n2. それでも改善しない場合は、別のロケーションを選びます。**Ready**と表示されているロケーションをおすすめします。",
+    "changed": false
+  },
+  "body20": {
+    "text": "ほかのロケーションは使えるのに特定のロケーションだけ繰り返し失敗する場合は、そのロケーションをサポートにお知らせください。",
+    "changed": false
+  },
+  "body22": {
+    "text": "### 4. ネットワークを切り替えたあと",
+    "changed": false
+  },
+  "body24": {
+    "text": "Wi-Fiとモバイルデータ通信を切り替えたときや、ノートパソコンをスリープから復帰させたときは、トンネルが短時間止まることがあります。通常は1分以内に自動で回復します。切断してもう一度接続するほうが早く回復します。",
+    "changed": false
+  },
+  "body26": {
+    "text": "### 5. 特定のサイトやアプリだけ使えない場合",
+    "changed": false
+  },
+  "body28": {
+    "text": "- **ストリーミング、銀行、ショッピングのサイト**は、VPNサーバーからの接続を拒否することがあります。別のロケーションを試すか、そのサイトを使う間は切断してください。\n- **メールアプリからメールを送信できない。** dosyaのサーバーは、スパム防止のためにポート25での送信メールをブロックしています。メールアプリでポート587または465を使うよう設定するか（ほとんどのプロバイダーが対応しています）、Webメールを使ってください。\n- **プリンター、キャスト先、その他のローカルデバイス**には、すべての接続がトンネルを通っている間はアクセスできないことがあります。使うときは切断してください。\n- **職場や学校のシステム**は、既知のアドレスからの接続だけを受け付ける場合があります。",
+    "changed": true,
+    "why": "デバイスの並びに合わせて「キャスト先」とし、「アクセスできない」に対応する助詞「には」に直しました。"
+  },
+  "body30": {
+    "text": "### 6. すべて動作するが遅い場合",
+    "changed": false
+  },
+  "body32": {
+    "text": "VPNを使うと通信が遠回りになるため、ある程度遅くなるのは正常です。影響を抑えるには、次の方法を試してください。",
+    "changed": false
+  },
+  "body34": {
+    "text": "- 最も近いロケーションを選びます。距離が最も大きく影響します。\n- 先にVPNなしで速度を測ります。VPNが元の回線より速くなることはありません。\n- 時間を変えてもう一度試します。各ロケーションは1台の共有サーバーで、混雑することがあります。\n- Wi-Fiの場合は、ルーターに近づくか、有線接続を試します。",
+    "changed": false
+  },
+  "body36": {
+    "text": "### 7. ほかのVPNやフィルターがないか確認する",
+    "changed": false
+  },
+  "body38": {
+    "text": "別のVPN、企業のセキュリティエージェント、DNSフィルタリングアプリは、トンネルと競合することがあります。これらをオフにして、もう一度接続してください。",
+    "changed": false
+  },
+  "body40": {
+    "text": "## 期待される結果",
+    "changed": false
+  },
+  "body42": {
+    "text": "アプリに**Connected**と表示された状態でWebサイトが再び読み込まれ、IPアドレス確認サイトには引き続きdosyaサーバーのアドレスが表示されます。",
+    "changed": false
+  },
+  "body44": {
+    "text": "## それでも解決しない場合",
+    "changed": false
+  },
+  "body46": {
+    "text": "[サポートに連絡](/troubleshooting/contact-support)し、プラットフォーム、アプリのバージョン、ロケーション、利用中のネットワークの種類、切断したときの動作を伝えてください。この情報があれば、該当するサーバーを調査できます。",
+    "changed": false
+  },
+  "body48": {
+    "text": "## 関連ガイド",
+    "changed": false
+  },
+  "body50": {
+    "text": "- [dosya VPNの接続が始まらないときの対処方法](/vpn/cannot-connect)\n- [VPNが切れたときに通信をブロックする](/vpn/block-traffic-if-vpn-drops)\n- [遅いアップロードやダウンロードを改善する](/troubleshooting/slow-transfer)\n",
+    "changed": false
+  }
+}

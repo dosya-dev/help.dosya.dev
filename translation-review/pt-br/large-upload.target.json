@@ -14,8 +14,8 @@
   {
     "key": "verification",
     "context": "HELP MODE: verification metadata. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
-    "max": 1004,
-    "text": "Revisão do código em 2026-10-14 com base em apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts e seus testes específicos. As capturas de tela controladas usam dados locais fictícios. Nenhum arquivo de produção foi transferido. Verificação pontual do código em 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 e PART_SIZE como 10 × 1024 × 1024 bytes. As unidades explicativas foram corrigidas para 50 MiB e 10 MiB. O navegador continua enviando até quatro partes de cada arquivo ao mesmo tempo. Não houve transferência em produção."
+    "max": 1476,
+    "text": "Revisão do código em 2026-10-14 com base em apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts e seus testes específicos. As capturas de tela controladas usam dados locais fictícios. Nenhum arquivo de produção foi transferido. Verificação pontual do código em 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 e PART_SIZE como 10 × 1024 × 1024 bytes. As unidades explicativas foram corrigidas para 50 MiB e 10 MiB. O navegador continua enviando até quatro partes de cada arquivo ao mesmo tempo. Não houve transferência em produção. Verificação do código em 2026-11-22: apps/api/src/lib/upload/part-size.ts dimensiona as partes em 10 MiB até 10.000 partes e depois as aumenta em MiB inteiros até no máximo 32 MiB, então um arquivo pode ter no máximo 10.000 × 32 MiB = 312,5 GiB. apps/api/src/pages/api/upload/init.ts recusa um arquivo maior com HTTP 413. O teto de 10.000 partes é o limite de envio em várias partes documentado pelo backend de armazenamento."
   },
   {
     "key": "keyword0",
@@ -80,8 +80,8 @@
   {
     "key": "body0",
     "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
-    "max": 449,
-    "text": "O dosya não impõe ao plano um tamanho máximo fixo por arquivo. Vale o menor limite aplicável: armazenamento restante da conta do proprietário, cota restante do espaço de trabalho, **Tamanho máximo de arquivo enviado**, **Armazenamento por membro** ou limite da credencial. Regras de tipo de arquivo e função podem recusar um arquivo mesmo que haja espaço suficiente."
+    "max": 806,
+    "text": "O dosya não limita o tamanho por arquivo conforme o plano: contas Free e pagas podem enviar arquivos do mesmo tamanho. Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB) no app web. No WebDAV é diferente: um envio WebDAV fica limitado a cerca de 100 MB, como explica o [guia de transferência por WebDAV](/integrations/webdav-transfer-files). Abaixo disso, vale o menor limite aplicável: armazenamento restante da conta do proprietário, cota restante do espaço de trabalho, **Tamanho máximo de arquivo enviado**, **Armazenamento por membro** ou limite da credencial. Regras de tipo de arquivo e função podem recusar um arquivo mesmo que o tamanho caiba."
   },
   {
     "key": "body2",
@@ -129,7 +129,7 @@
     "key": "body16",
     "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
     "max": 1716,
-    "text": "1. Abra **Envios** e escolha **Opções de envio → Pasta**. Confirme o destino antes de adicionar o arquivo.\n2. Selecione **Escolher arquivos**, escolha o original e confirme a seleção. A página exige as permissões de função **Acessar envios** e **Enviar arquivos**. Se um aviso de permissão substituir a área de envio, quem gerencia as funções precisa conceder a permissão que falta.\n3. Encontre o arquivo na **Fila de envios** ou na lista de envios no canto inferior direito. Uma transferência ativa mostra a porcentagem e os bytes transferidos. Um item **Na fila** espera uma vaga de transferência. Não houve falha só porque outro arquivo está sendo enviado primeiro.\n4. Mantenha a aba aberta e o dispositivo fora do modo de suspensão. Você pode navegar por outras páginas do app web do dosya enquanto a lista global de envios continua ativa. Fechar ou recarregar a aba pode interromper o acesso do navegador ao original.\n5. Se a conexão estiver instável, reduza **Opções de envio → Envios simultâneos**. O navegador oferece **1–5** e usa o menor valor entre sua escolha e **Máximo de envios simultâneos** do espaço de trabalho. Se outra aba ocupar todas as vagas do servidor, o dosya espera três segundos e tenta novamente a linha afetada, até cinco vezes, antes de deixá-la com erro.\n6. Aguarde **Concluído**. Uma porcentagem próxima de 100% não indica conclusão. O serviço ainda precisa finalizar e registrar o arquivo."
+    "text": "1. Abra **Envios** e escolha **Opções de envio → Pasta**. Confirme o destino antes de adicionar o arquivo.\n2. Selecione **Escolher arquivos**, escolha o original e confirme a seleção. A página exige as permissões de função **Acessar envios** e **Enviar arquivos**. Se um aviso de permissão substituir a área de envio, quem gerencia as funções precisa conceder a permissão que falta.\n3. Encontre o arquivo na **Fila de envios** ou na lista de envios no canto inferior direito. Uma transferência ativa mostra a porcentagem e os bytes transferidos. Um item **Na fila** espera uma vaga de transferência. Isso não indica falha; outro arquivo apenas está sendo enviado primeiro.\n4. Mantenha a aba aberta e o dispositivo fora do modo de suspensão. Você pode navegar por outras páginas do app web do dosya enquanto a lista global de envios continua ativa. Fechar ou recarregar a aba pode interromper o acesso do navegador ao original.\n5. Se a conexão estiver instável, reduza **Opções de envio → Envios simultâneos**. O navegador oferece **1–5** e usa o menor valor entre sua escolha e **Máximo de envios simultâneos** do espaço de trabalho. Se outra aba ocupar todas as vagas do servidor, o dosya espera três segundos e tenta novamente a linha afetada, até cinco vezes, antes de deixá-la com erro.\n6. Aguarde **Concluído**. Uma porcentagem próxima de 100% não indica conclusão. O serviço ainda precisa finalizar e registrar o arquivo."
   },
   {
     "key": "body18",
@@ -182,8 +182,8 @@
   {
     "key": "body34",
     "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
-    "max": 1460,
-    "text": "- Vale o menor limite aplicável: armazenamento disponível, tamanho máximo de arquivo do espaço de trabalho, armazenamento por membro e total, regras de tipo de arquivo e sua permissão de envio.\n- Uma sessão de envio em várias partes preserva as partes confirmadas pelo servidor. Ao retomar, o app consulta quais partes chegaram e envia as que faltam. Um envio em uma só requisição não reaproveita bytes parciais.\n- Após recarregar, o navegador não tem mais o objeto do arquivo original. Uma linha **Interrompido** pode pedir que você selecione o original novamente. O dosya confere nome e tamanho, o que não garante a integridade do conteúdo.\n- Só as **50** transferências mais recentes ficam neste navegador. Considere o destino em **Arquivos**, e não o histórico da fila, como o registro duradouro do envio concluído.\n- O armazenamento do navegador pode ser limpo, sessões podem expirar e regras do espaço de trabalho podem mudar. O suporte à retomada não garante recuperação por tempo indeterminado.\n- As cotas de armazenamento e transferência do plano Free são separadas. Veja [Cotas do plano Free](/account/free-plan-allowances) e consulte a política pública atual antes de planejar automação contínua."
+    "max": 1719,
+    "text": "- Um único arquivo pode ter no máximo **312,5 GiB** em qualquer plano. Um arquivo maior é recusado antes de a transferência começar, com `File is too large. The maximum size for a single file is 312.5 GiB.`\n- Abaixo disso, vale o menor limite aplicável: armazenamento disponível, tamanho máximo de arquivo do espaço de trabalho, armazenamento por membro e total, regras de tipo de arquivo e sua permissão de envio.\n- Uma sessão de envio em várias partes preserva as partes confirmadas pelo servidor. Ao retomar, o app consulta quais partes chegaram e envia as que faltam. Um envio em uma só requisição não reaproveita bytes parciais.\n- Após recarregar, o navegador não tem mais o objeto do arquivo original. Uma linha **Interrompido** pode pedir que você selecione o original novamente. O dosya confere nome e tamanho, o que não garante a integridade do conteúdo.\n- Só as **50** transferências mais recentes ficam neste navegador. Considere o destino em **Arquivos**, e não o histórico da fila, como o registro duradouro do envio concluído.\n- O armazenamento do navegador pode ser limpo, sessões podem expirar e regras do espaço de trabalho podem mudar. O suporte à retomada não garante recuperação por tempo indeterminado.\n- As cotas de armazenamento e transferência do plano Free são separadas. Veja [Cotas do plano Free](/account/free-plan-allowances) e consulte a política pública atual antes de planejar automação contínua."
   },
   {
     "key": "body36",
@@ -242,8 +242,8 @@
   {
     "key": "body54",
     "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
-    "max": 242,
-    "text": "O dosya não publica um limite por arquivo para cada plano. Na prática, vale o armazenamento disponível para o arquivo, salvo se o espaço de trabalho definir um limite menor ou aplicar outra regra."
+    "max": 333,
+    "text": "Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB), e o limite é o mesmo nos planos Free e pagos. Dentro disso, na prática vale o armazenamento disponível para o arquivo, salvo se o espaço de trabalho definir um limite menor ou aplicar outra regra."
   },
   {
     "key": "body56",
@@ -272,11 +272,17 @@
   {
     "key": "body64",
     "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
+    "max": 215,
+    "text": "Para comparar a soma de verificação de um arquivo antes e depois do envio, use a calculadora gratuita do dosya listada em [Usar as ferramentas gratuitas do dosya no navegador](/files/free-browser-tools)."
+  },
+  {
+    "key": "body66",
+    "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
     "max": 80,
     "text": "## Guias relacionados"
   },
   {
-    "key": "body66",
+    "key": "body68",
     "context": "HELP MODE: Article paragraph, section heading or complete instruction block. Use você with third-person verb forms for instructions. Keep catalog labels and immutable code/markup exact.",
     "max": 450,
     "text": "- [Enviar arquivos e pastas](/uploading/files-and-folders)\n- [Entender o progresso e os estados das transferências](/uploading/progress-and-states)\n- [Solução de problemas de envio](/troubleshooting/failed-upload)\n- [Cotas do plano Free](/account/free-plan-allowances)\n- [Por que envios grandes falham](https://dosya.dev/blog/why-large-uploads-fail)\n"

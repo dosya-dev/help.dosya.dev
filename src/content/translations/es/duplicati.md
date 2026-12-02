@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Hacer copias de seguridad con Duplicati por S3, WebDAV o SFTP",
   "summary": "Configura dosya como destino de Duplicati, respeta los límites de subida y restaura archivos en una carpeta nueva.",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "Traducción española cotejada el 08/11/2026 con la revisión 1 en inglés, el glosario es-ES y las etiquetas traducidas del producto. La versión inglesa detalla las fuentes y los límites de la comprobación. No se probó este procedimiento en un dispositivo físico ni en una cuenta real.",
+  "lastReviewed": "2026-11-29",
+  "verification": "Traducción española cotejada el 08/11/2026 con la revisión 1 en inglés, el glosario es-ES y las etiquetas traducidas del producto. La versión inglesa detalla las fuentes y los límites de la comprobación. No se probó este procedimiento en un dispositivo físico ni en una cuenta real. Revisión 2 actualizada el 29/11/2026 según la revisión inglesa 2.",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -27,7 +27,7 @@ Duplicati se ejecuta en tu ordenador o NAS y controla el cifrado, la programaci�
 
 ## Pasos: prepara las credenciales
 
-1. Elige el espacio de trabajo de destino en dosya. Para S3, abre **Integraciones → S3** y copia **Bucket**, que es el ID del espacio de trabajo.
+1. Elige el espacio de trabajo de destino en dosya. Para S3, abre **Integraciones → S3** y, en **Ajustes de conexión**, copia el nombre de bucket en minúsculas que empieza por `ws-`. Da acceso al mismo espacio de trabajo que el ID que aparece junto a **Bucket**.
 2. Abre **Perfil → Claves API → Crear clave API**. Ponle un nombre para esta copia y elige **Acceso completo**. Duplicati necesita listar, subir, descargar y eliminar archivos al verificarlos o aplicar la conservación.
 3. En **Restricciones y caducidad**, elige **Solo los que elija** en **Protocolos** y marca **Pasarela S3**, **WebDAV** o **SFTP** según el destino. Elige el **Espacio de trabajo** y revisa cualquier caducidad o restricción horaria.
 4. Elige **Generar clave**. Para WebDAV o SFTP, guarda ahora la clave API `dos_…` y úsala como contraseña de conexión.
@@ -45,14 +45,14 @@ En el paso de destino, elige **S3 Compatible** en **Select storage type**.
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | Activado |
-| Bucket name | ID del espacio de trabajo de Integraciones → S3 |
+| Bucket name | Nombre en minúsculas `ws-…` de Integraciones → S3 |
 | Folder path | Ruta propia, como `duplicati/laptop` |
 | Access Key ID | ID de acceso `DOSYA…` generado |
 | Secret Access Key | Secreto S3 correspondiente |
 
-Conserva la opción predeterminada **AWS Library**. MinIO Library rechaza los ID de espacios de trabajo que contienen mayúsculas. Usa el bucket del espacio existente. Duplicati no puede crear un espacio de trabajo de dosya.
+Conserva la opción predeterminada **AWS Library**. Usa el bucket del espacio de trabajo existente. Duplicati no puede crear un espacio de trabajo de dosya. No escribas aquí el ID del espacio de trabajo: contiene mayúsculas, así que Duplicati lo marca como nombre de bucket no válido y MinIO Library lo rechaza.
 
-Elige **Test now** y comprueba que la conexión funciona. Un destino nuevo debe aparecer vacío. Si Duplicati propone crear un bucket, vuelve a comprobar el ID del espacio y el acceso de la clave.
+Elige **Test now** y comprueba que la conexión funciona antes de continuar. Un destino sin usar debe aparecer vacío. Si Duplicati propone crear un bucket, vuelve a comprobar primero el nombre del bucket y los permisos de la clave.
 
 ## Usa WebDAV en su lugar
 
@@ -106,7 +106,7 @@ Deja que Duplicati gestione los archivos de copia. Renombrar o borrar volúmenes
 
 ## Soluciona problemas habituales
 
-- **Bucket name cannot have upper case**: vuelve a **AWS Library** para S3.
+- **Bucket name is invalid** o **Bucket name cannot have upper case**: sustituye el ID del espacio de trabajo por el nombre `ws-` en minúsculas de Integraciones → S3 y conserva **AWS Library**. Da acceso al mismo espacio de trabajo, así que tus copias existentes siguen donde están.
 - Conexión rechazada o autenticación incorrecta: revisa TLS o SSL, el tipo de credencial, la restricción de protocolo y los permisos del espacio. S3 necesita el par de claves generado; WebDAV y SFTP necesitan la clave `dos_…`.
 - Subidas de volúmenes grandes fallidas: devuelve **Remote volume size** a 50 MB y revisa los errores de la tarea.
 - Carpeta SFTP no encontrada: incluye el nombre del espacio de trabajo y crea las carpetas superiores que falten.

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-webdav-transfer-files",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Upload and download files over WebDAV",
   "summary": "Upload and download files through Dosya WebDAV, verify sizes or checksums, and understand scopes, multipart handling, versions, and transfer errors.",
   "category": "integrations",
   "articleSlug": "webdav-transfer-files",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-11-27",
   "verification": "Source-reviewed locally on 2026-10-14 against apps/api/src/lib/webdav/methods/put.ts, apps/api/src/lib/webdav/methods/get.ts, apps/api/src/lib/webdav/utils.ts, apps/api/src/lib/usage/enforce.ts, apps/api/src/lib/versioned-write.ts, and apps/api/src/pages/webdav/[...path].ts. No production file transfer was run.",
   "related": [
     "hc-webdav-connect",
@@ -26,7 +26,7 @@ WebDAV PUT uploads to the real tree under **All** or an anchored root, while GET
 
 <figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp" data-light-href="/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp" alt="Four-step workflow for choosing a writable real-tree folder, completing one PUT, comparing its name size and checksum, and downloading known bytes to a new local name." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Four-step workflow for choosing a writable real-tree folder, completing one PUT, comparing its name size and checksum, and downloading known bytes to a new local name. <a class="workflow-map-full" href="/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp" data-light-href="/screenshots/webdav-transfer-files-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/webdav-transfer-files-help-workflow-2026-10-14-dark.webp">Open full-size screenshot</a>.</figcaption></figure>
 
-Dosya requires `Content-Length` on uploads, streams files above 50 MiB as 10 MiB multipart parts, and checks the actual byte count before commit. Workspace extension/size policy, storage quota, key or role file-size limits, and concurrency limits can reject the transfer before or during byte movement.
+Each WebDAV upload sends the whole file in one request, and one request can carry at most about 100 MB. A larger file is refused with 413 before it reaches your workspace. For bigger files, use the web app, the [S3 endpoint](/integrations/s3-connect) with multipart uploads, or [rclone over S3](/integrations/rclone). Dosya requires `Content-Length` on uploads and checks the actual byte count before commit. Workspace extension/size policy, storage quota, key or role file-size limits, and concurrency limits can reject the transfer before or during byte movement.
 
 ## Steps
 

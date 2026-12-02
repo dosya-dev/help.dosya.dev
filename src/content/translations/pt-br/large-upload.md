@@ -2,14 +2,14 @@
 {
   "articleId": "hc-large-upload",
   "locale": "pt-br",
-  "revision": 2,
+  "revision": 3,
   "title": "Enviar arquivos grandes com o armazenamento disponível",
   "summary": "Confira o armazenamento e os limites do espaço de trabalho, mantenha a transferência ativa e verifique o arquivo concluído antes de remover o original.",
   "category": "uploading",
   "articleSlug": "large-files",
   "status": "published",
-  "lastReviewed": "2026-11-22",
-  "verification": "Revisão do código em 2026-10-14 com base em apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts e seus testes específicos. As capturas de tela controladas usam dados locais fictícios. Nenhum arquivo de produção foi transferido. Verificação pontual do código em 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 e PART_SIZE como 10 × 1024 × 1024 bytes. As unidades explicativas foram corrigidas para 50 MiB e 10 MiB. O navegador continua enviando até quatro partes de cada arquivo ao mesmo tempo. Não houve transferência em produção. Verificação do código em 2026-11-22: apps/api/src/lib/upload/part-size.ts usa partes de 10 MiB até chegar a 10.000 partes; acima disso, aumenta o tamanho das partes em MiB inteiros, até no máximo 32 MiB. Assim, um arquivo pode ter no máximo 10.000 × 32 MiB = 312,5 GiB; apps/api/src/pages/api/upload/init.ts recusa arquivos maiores com HTTP 413. O teto de 10.000 partes é o limite multipart documentado do armazenamento subjacente.",
+  "lastReviewed": "2026-11-27",
+  "verification": "Revisão do código em 2026-10-14 com base em apps/web/src/pages/uploads.tsx, apps/web/src/components/uploads/upload-dock.tsx, apps/web/src/lib/upload-runner.ts, apps/web/src/lib/upload-limits.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/extension-policy.ts e seus testes específicos. As capturas de tela controladas usam dados locais fictícios. Nenhum arquivo de produção foi transferido. Verificação pontual do código em 2026-10-23: apps/api/src/lib/upload/body-pipeline.ts define MULTIPART_THRESHOLD como 50 × 1024 × 1024 e PART_SIZE como 10 × 1024 × 1024 bytes. As unidades explicativas foram corrigidas para 50 MiB e 10 MiB. O navegador continua enviando até quatro partes de cada arquivo ao mesmo tempo. Não houve transferência em produção. Verificação do código em 2026-11-22: apps/api/src/lib/upload/part-size.ts dimensiona as partes em 10 MiB até 10.000 partes e depois as aumenta em MiB inteiros até no máximo 32 MiB, então um arquivo pode ter no máximo 10.000 × 32 MiB = 312,5 GiB. apps/api/src/pages/api/upload/init.ts recusa um arquivo maior com HTTP 413. O teto de 10.000 partes é o limite de envio em várias partes documentado pelo backend de armazenamento.",
   "related": [
     "hc-upload-files",
     "hc-upload-states",
@@ -25,11 +25,11 @@
     "envio retomável",
     "cota de armazenamento"
   ],
-  "sourceRevision": 4,
-  "sourceHash": "61cbb72813d71747bd7da2bf7aaa260df5bab58f47d6415d83d16d8087fb2129"
+  "sourceRevision": 5,
+  "sourceHash": "06716753243d837e30f5982f697f95ee087eb34ffdfa873a9dedbe54800d34d9"
 }
 ---
-O dosya não limita o tamanho dos arquivos por plano: contas gratuitas e pagas podem enviar arquivos do mesmo tamanho. Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB). Abaixo desse teto, vale o menor dos seguintes limites: armazenamento restante da conta do proprietário, cota restante do espaço de trabalho, **Tamanho máximo de arquivo enviado**, **Armazenamento por membro** ou limite da credencial. Regras de tipo de arquivo e função podem recusar um arquivo mesmo que haja espaço suficiente.
+O dosya não limita o tamanho por arquivo conforme o plano: contas Free e pagas podem enviar arquivos do mesmo tamanho. Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB) no app web. No WebDAV é diferente: um envio WebDAV fica limitado a cerca de 100 MB, como explica o [guia de transferência por WebDAV](/integrations/webdav-transfer-files). Abaixo disso, vale o menor limite aplicável: armazenamento restante da conta do proprietário, cota restante do espaço de trabalho, **Tamanho máximo de arquivo enviado**, **Armazenamento por membro** ou limite da credencial. Regras de tipo de arquivo e função podem recusar um arquivo mesmo que o tamanho caiba.
 
 No app web, arquivos maiores que **50 MiB** usam uma sessão retomável de envio em várias partes. São partes de **10 MiB**, e o navegador envia até **quatro partes desse arquivo ao mesmo tempo**. Arquivos menores usam uma requisição e recomeçam do zero após recarregar a página. Mantenha o original disponível e sem alterações até terminar a verificação.
 
@@ -58,7 +58,7 @@ No app web, arquivos maiores que **50 MiB** usam uma sessão retomável de envi
 
 1. Abra **Envios** e escolha **Opções de envio → Pasta**. Confirme o destino antes de adicionar o arquivo.
 2. Selecione **Escolher arquivos**, escolha o original e confirme a seleção. A página exige as permissões de função **Acessar envios** e **Enviar arquivos**. Se um aviso de permissão substituir a área de envio, quem gerencia as funções precisa conceder a permissão que falta.
-3. Encontre o arquivo na **Fila de envios** ou na lista de envios no canto inferior direito. Uma transferência ativa mostra a porcentagem e os bytes transferidos. Um item **Na fila** espera uma vaga de transferência. Não houve falha só porque outro arquivo está sendo enviado primeiro.
+3. Encontre o arquivo na **Fila de envios** ou na lista de envios no canto inferior direito. Uma transferência ativa mostra a porcentagem e os bytes transferidos. Um item **Na fila** espera uma vaga de transferência. Isso não indica falha; outro arquivo apenas está sendo enviado primeiro.
 4. Mantenha a aba aberta e o dispositivo fora do modo de suspensão. Você pode navegar por outras páginas do app web do dosya enquanto a lista global de envios continua ativa. Fechar ou recarregar a aba pode interromper o acesso do navegador ao original.
 5. Se a conexão estiver instável, reduza **Opções de envio → Envios simultâneos**. O navegador oferece **1–5** e usa o menor valor entre sua escolha e **Máximo de envios simultâneos** do espaço de trabalho. Se outra aba ocupar todas as vagas do servidor, o dosya espera três segundos e tenta novamente a linha afetada, até cinco vezes, antes de deixá-la com erro.
 6. Aguarde **Concluído**. Uma porcentagem próxima de 100% não indica conclusão. O serviço ainda precisa finalizar e registrar o arquivo.
@@ -88,8 +88,8 @@ Se o arquivo não chegar a Concluído, mantenha o original e investigue o estado
 
 ## Limites e expectativas de recuperação
 
-- Um único arquivo pode ter no máximo **312,5 GiB** em qualquer plano. Arquivos maiores são recusados antes do início da transferência, com a mensagem `File is too large. The maximum size for a single file is 312.5 GiB.`
-- Abaixo desse teto, vale o menor dos seguintes limites: armazenamento disponível, tamanho máximo de arquivo do espaço de trabalho, armazenamento por membro e total, regras de tipo de arquivo e sua permissão de envio.
+- Um único arquivo pode ter no máximo **312,5 GiB** em qualquer plano. Um arquivo maior é recusado antes de a transferência começar, com `File is too large. The maximum size for a single file is 312.5 GiB.`
+- Abaixo disso, vale o menor limite aplicável: armazenamento disponível, tamanho máximo de arquivo do espaço de trabalho, armazenamento por membro e total, regras de tipo de arquivo e sua permissão de envio.
 - Uma sessão de envio em várias partes preserva as partes confirmadas pelo servidor. Ao retomar, o app consulta quais partes chegaram e envia as que faltam. Um envio em uma só requisição não reaproveita bytes parciais.
 - Após recarregar, o navegador não tem mais o objeto do arquivo original. Uma linha **Interrompido** pode pedir que você selecione o original novamente. O dosya confere nome e tamanho, o que não garante a integridade do conteúdo.
 - Só as **50** transferências mais recentes ficam neste navegador. Considere o destino em **Arquivos**, e não o histórico da fila, como o registro duradouro do envio concluído.
@@ -114,7 +114,8 @@ Se o arquivo não chegar a Concluído, mantenha o original e investigue o estado
 
 ### Qual é o tamanho máximo de arquivo?
 
-Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB), e o limite é o mesmo nos planos gratuitos e pagos. Abaixo disso, o que vale na prática é o armazenamento disponível, a menos que o espaço de trabalho defina um limite menor ou outra regra.
+Um único arquivo pode ter até **312,5 GiB** (cerca de 335 GB), e o limite é o mesmo nos planos Free e pagos. Dentro disso, na prática vale o armazenamento disponível para o arquivo, salvo se o espaço de trabalho definir um limite menor ou aplicar outra regra.
+
 ### O proprietário do espaço de trabalho pode definir um limite menor?
 
 Sim. O proprietário ou administrador configura **Tamanho máximo de arquivo enviado** em Limites rigorosos, com as regras por membro, armazenamento total, simultaneidade e tipos de arquivo.
@@ -122,6 +123,8 @@ Sim. O proprietário ou administrador configura **Tamanho máximo de arquivo env
 ### Posso navegar pelo app durante um envio grande?
 
 Sim. Você pode navegar pelo app web enquanto a lista global de envios continua ativa. Mantenha a aba aberta. Fechá-la ou recarregá-la pode interromper o acesso do navegador ao arquivo original.
+
+Para comparar a soma de verificação de um arquivo antes e depois do envio, use a calculadora gratuita do dosya listada em [Usar as ferramentas gratuitas do dosya no navegador](/files/free-browser-tools).
 
 ## Guias relacionados
 

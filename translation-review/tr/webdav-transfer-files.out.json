@@ -2,41 +2,34 @@
   "target": "tr",
   "results": {
     "title": "WebDAV ile dosya yükleyin ve indirin",
-    "summary": "WebDAV ile yükleyip indirin; boyut veya sağlama toplamını doğrulayın. İzin kapsamı, çok parçalı işleme, sürüm ve hataları öğrenin.",
-    "verification": "2026-10-14 tarihinde {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} ve {keep00005} yerel kaynakları incelendi. Üretimde dosya aktarılmadı.",
-    "keyword0": "WebDAV dosya aktarımı",
+    "summary": "dosya.dev’ye WebDAV ile dosya yükleyip indirin, boyutu veya sağlama toplamını doğrulayın. İzin kapsamları, çok parçalı yükleme, sürümler ve aktarım hataları hakkında bilgi alın.",
+    "verification": "2026-10-14 tarihinde {keep00000}, {keep00001}, {keep00002}, {keep00003}, {keep00004} ve {keep00005} yerel kaynakları incelendi. Üretimde dosya aktarımı yapılmadı.",
+    "keyword0": "WebDAV ile dosya aktarma",
     "keyword1": "WebDAV bağlı sürücü işlemleri",
     "keyword2": "dosya.dev yardım",
     "keyword3": "bulut depolama entegrasyonu",
-    "alt7": "Yazılabilir gerçek klasör seçme, tek PUT, ad/boyut/sağlama toplamı karşılaştırma ve bilinen baytları yeni yerel ada indirme haritası.",
-    "alt8": "Bağlı sürücü aktarımı için açma, düzenleme ve kaydetmeyi anlatan göz atma kartıyla WebDAV özeti.",
-    "body0": "WebDAV PUT, {keep00035} veya sınırlı kökte gerçek ağaca yükler. GET gerçek yol ve düz akıllı görünümden indirir. **Salt okunur** indirebilir, yükleyemez; {keep00036} yükler, indiremez. İki yönlü test için {keep00037} ve eşleşen çalışma alanı rol izinleri gerekir.",
-    "body4": "Yüklemede {keep00006} gerekir. 50 MiB üstü dosyalar 10 MiB boyutlu parçalarla çok parçalı yükleme olarak aktarılır. Kaydetmeden gerçek bayt sayısı kontrol edilir. Çalışma alanı uzantı/boyut ilkesi, kota, anahtar/rol dosya boyutu ve eşzamanlılık sınırı önce veya aktarım sırasında reddedebilir.",
+    "alt7": "Yazılabilir gerçek klasör seçme, tek PUT tamamlama, adı, boyutu ve sağlama toplamını karşılaştırma ve bilinen baytları yeni yerel ada indirme için dört adımlı akış.",
+    "alt8": "Göz atma kartında bağlı sürücü aktarımları için açma, düzenleme ve kaydetmeyi açıkça listeleyen dosya.dev WebDAV özeti.",
+    "body0": "WebDAV’da PUT isteği dosyayı {keep00037} altındaki gerçek klasör ağacına ya da sınırlı köke yükler; GET ise gerçek yollardan ve akıllı görünümlerin düz listelerinden indirir. **Salt okunur** anahtar indirebilir ama yükleyemez; {keep00038} anahtarı yükleyebilir ama indiremez. İki yönü de test edecek bir istemci için {keep00039} anahtarı ve uygun çalışma alanı izinleri gerekir.",
+    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Yazılabilir gerçek klasör seçme, tek PUT tamamlama, adı, boyutu ve sağlama toplamını karşılaştırma ve bilinen baytları yeni yerel ada indirme için dört adımlı akış. {keep00020}Tam boy ekran görüntüsünü aç{keep00021}.{keep00022}{keep00023}",
+    "body4": "Her WebDAV yüklemesi dosyanın tamamını tek istekte gönderir ve bir istek en çok yaklaşık 100 MB taşıyabilir. Bundan büyük bir dosya, çalışma alanınıza ulaşmadan 413 koduyla reddedilir. Daha büyük dosyalar için web uygulamasını, çok parçalı yüklemeyle [S3 uç noktasını]({keep00033}) veya [S3 üzerinden rclone]({keep00034}) kullanın. dosya.dev yüklemelerde {keep00006} ister ve kaydetmeden önce gerçek bayt sayısını kontrol eder. Çalışma alanı uzantı/boyut ilkesi, depolama kotası, anahtar veya rol dosya boyutu sınırları ve eşzamanlılık sınırları isteği baytlar gönderilmeden önce veya aktarım sırasında reddedebilir.",
     "body6": "## Adımlar",
-    "body8": "1. Etiketli çalışma alanına anahtar sahibinin e-postası/API anahtarıyla bağlanıp {keep00038} veya sınırlı kökü açın. Yazılabilir hedef ve benzersiz yerel örnek seçin.\n2. Anahtar/rol yükleme iznini, kalan depolama alanını ve boyut sınırını kontrol edin. Yükleyip son PUT yanıtını bekleyin.\n3. Yenileyip Dosyalar’da ad/boyutu karşılaştırın. SHA-256/MD5 ile {keep00007} veya {keep00008} gönderilirse uyumsuzluk **Checksum mismatch: the bytes received do not match the digest the client declared** ile reddedilir.\n4. Rolün indirebildiği bilinen bulut dosyasını yeni yerel adla kaydedip bitmesini bekleyin. Tek bayt aralığı desteklenir; geçerli aralık 206 verir.\n5. İndirilen boyutu karşılaştırın; yerel sağlama toplamını güvenilir kaynak veya örnekle eşleyin. Yalnız değişiklik tarihi aynı içeriği kanıtlamaz.\n6. Bir kez yeniden bağlanın veya listeyi yeniden getirin. Dosyanın kaydedildiğini doğrulayın. Yalnız iki yönlü testten sonra kaldırın; izinli WebDAV silmesi bulut içeriğini çöp kutusuna taşır, paylaşımları geçersiz kılar.",
-    "body12": "Yüklemede uzunluk yoksa 411, geçersizse 400; ilke/izin kapsamı 403, büyük dosya 413, dolu kota 507, kilitli içerik 423, kullanım/eşzamanlılık reddi {keep00009} ile 429 verir. Bildirilenden kısa/uzun gövde yanlış boyutla kaydedilmez; reddedilir.",
-    "body14": "Mevcut ada yükleme, ETag ön koşulları geçince sonraki sürümü oluşturup güncel baytları değiştirir. Başka istemci değiştirdi/oluşturduysa {keep00010} ve {keep00011} 412 döndürebilir. Belirsiz yazmayı tekrarlamadan durumu doğrulayın.",
+    "body8": "1. Etiketli çalışma alanı uç noktasına anahtar sahibinin e-postası ve API anahtarıyla bağlanıp {keep00040} klasörünü veya sınırlı kökü açın. Yazılabilir bir hedef ve benzersiz adlı bir yerel örnek dosya seçin.\n2. Anahtarın ve rolün yükleme yapabildiğini doğrulayın, kalan depolama alanını ve varsa en büyük dosya boyutunu kontrol edin. Örneği yükleyip istemcinin son PUT yanıtını almasını bekleyin.\n3. Hedefi yenileyip dosya.dev’deki Dosyalar sayfasında adı ve boyutu karşılaştırın. İstemci SHA-256/MD5 özetiyle {keep00007} veya {keep00008} gönderirse dosya.dev uyuşmazlığı **Checksum mismatch: the bytes received do not match the digest the client declared** iletisiyle reddeder.\n4. Rolün indirebileceği bilinen bir bulut dosyası seçin, yeni bir yerel adla kaydedin ve tamamlanmasını bekleyin. dosya.dev aynı anda tek bayt aralığını destekler ve geçerli aralıklı indirmede 206 döndürür.\n5. İndirilen dosyanın boyutunu kontrol edin ve yerel sağlama toplamını güvenilir kaynakla veya yüklenen örnekle karşılaştırın. Görünen değişiklik tarihi tek başına içeriğin aynı olduğunu kanıtlamaz.\n6. Kalıcılığı doğrulamak için bir kez yeniden bağlanın veya listeyi yenileyin. Geçici dosyaları yalnızca iki yönlü kontrolden sonra kaldırın, çünkü izin verilen bir WebDAV silme işlemi bulut içeriğini çöp kutusuna taşır ve paylaşım bağlantılarını geçersiz kılar.",
+    "body10": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Göz atma kartında bağlı sürücü aktarımları için açma, düzenleme ve kaydetmeyi açıkça listeleyen dosya.dev WebDAV özeti. {keep00029}Tam boy ekran görüntüsünü aç{keep00030}.{keep00031}{keep00032}",
+    "body12": "Uzunluğu olmayan PUT 411, geçersiz uzunluk 400, ilke veya izin kapsamı reddi 403, çok büyük dosya 413, dolan kota 507, kilitli içerik 423, kullanım/eşzamanlılık reddi ise {keep00009} ile 429 döndürür. Bildirilenden kısa veya uzun yükleme gövdesi yanlış boyutla kaydedilmez, reddedilir.",
+    "body14": "Var olan bir ada yükleme yapmak, ETag ön koşulları sağlanırsa yeni bir sürüm oluşturur ve güncel baytların yerini alır. Hedefi başka bir istemci değiştirdiyse veya oluşturduysa {keep00010} ve {keep00011} 412 döndürebilir. Sonucu belirsiz bir yazma işlemini yinelemeden önce durumu kontrol edin.",
     "body16": "## Beklenen sonuç",
-    "body18": "Dosya doğru klasörde bildirilen boyutla görünür; indirilen kopya beklenen baytları içerir, sağlama toplamı eşleşir. İzin kapsamı, ilke, kilit, kota, ön koşul ve kullanım hataları tam durum/iletiyle ayrılır.",
-    "body20": "## İlgili kılavuzlar",
-    "body22": "- [WebDAV ile bağlanın]({keep00033})\n- [dosya.dev’yi Cyberduck’a bağlayın]({keep00034})\n",
-    "body2": "{keep00012}{keep00013}{keep00014}{keep00015}{keep00016}{keep00017}{keep00018}{keep00019}Gerçek yazılabilir klasör seçin, tek PUT tamamlayın, ad/boyut/sağlama toplamını karşılaştırın. Bilinen baytları yeni yerel ada indirin. {keep00020}Tam boy ekran görüntüsünü aç{keep00021}.{keep00022}{keep00023}",
-    "body10": "{keep00024}{keep00025}{keep00026}{keep00027}{keep00028}Bağlı sürücü aktarımında açma, düzenleme ve kaydetmeyi anlatan göz atma kartıyla WebDAV özeti. {keep00029}Tam boy ekran görüntüsünü aç{keep00030}.{keep00031}{keep00032}"
+    "body18": "Yüklenen dosya amaçlanan dosya.dev klasöründe bildirilen boyutla görünür, indirilen kopya beklenen baytları içerir ve sağlama toplamları eşleşir. İzin kapsamı, ilke, kilit, kota, ön koşul ve kullanım hataları tam durum kodu ve iletileriyle birbirinden ayrılır.",
+    "body20": "## İlgili rehberler",
+    "body22": "- [WebDAV ile bağlanın]({keep00035})\n- [dosya.dev’yi Cyberduck’a bağlayın]({keep00036})"
   },
   "terms": [],
   "notes": {
-    "body4": {
-      "term": "Storage quota is kota, not standalone capacity field."
-    },
     "body8": {
-      "term": "Mount is connecting labeled endpoint, not a button label."
-    },
-    "body12": {
-      "term": "Permission scope and status failures all retained."
+      "term": "Mount the endpoint is uç noktasını bağlayın, the short form of sürücü olarak bağla in a numbered step. Mismatch is uyuşmazlık, not a search hit."
     },
     "body18": {
-      "term": "Exact message is ileti, not comment mesaj; scope is permission set."
+      "term": "Message is ileti, a standard synonym for error messages next to durum kodu; mesaj is used elsewhere for app notices."
     }
-  },
-  "generator": "native-agent"
+  }
 }

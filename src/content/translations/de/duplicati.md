@@ -2,14 +2,14 @@
 {
   "articleId": "hc-duplicati",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Mit Duplicati über S3, WebDAV oder SFTP sichern",
   "summary": "Richten Sie dosya als Duplicati-Ziel ein, beachten Sie Upload-Grenzen und stellen Sie Testdateien in einen neuen Ordner wieder her.",
   "category": "integrations",
   "articleSlug": "duplicati",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 1, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein zusätzlicher Test mit einem echten Konto oder Dienst.",
+  "lastReviewed": "2026-11-29",
+  "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 1, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein zusätzlicher Test mit einem echten Konto oder Dienst. Revision 2 am 29.11.2026 an die englische Revision 2 angepasst.",
   "related": [
     "hc-s3-connect",
     "hc-webdav-connect",
@@ -27,7 +27,7 @@ Duplicati läuft auf Ihrem Computer oder NAS und steuert Verschlüsselung, Zeitp
 
 ## Schritte: Zugangsdaten vorbereiten
 
-1. Wählen Sie den Ziel-Workspace in dosya. Öffnen Sie für S3 **Integrationen → S3** und kopieren Sie **Bucket**. Dieser Wert ist Ihre Workspace-ID.
+1. Wählen Sie den Ziel-Workspace in dosya. Öffnen Sie für S3 **Integrationen → S3** und kopieren Sie unter **Verbindungseinstellungen** den Bucket-Namen in Kleinbuchstaben, der mit `ws-` beginnt. Er führt zum selben Workspace wie die Workspace-ID neben **Bucket**.
 2. Öffnen Sie **Profil → API-Schlüssel → Neuer API-Schlüssel**. Benennen Sie den Schlüssel für diese Sicherung und wählen Sie **Vollzugriff**. Duplicati muss Dateien für Prüfung und Aufbewahrung auflisten, hochladen, herunterladen und löschen können.
 3. Wählen Sie unter **Einschränkungen und Gültigkeit** für **Protokolle** die Option **Nur ausgewählte**. Aktivieren Sie passend zum Ziel **S3-Gateway**, **WebDAV** oder **SFTP**. Wählen Sie den Ziel-**Workspace** und prüfen Sie Ablauf- oder Zeitbeschränkungen.
 4. Wählen Sie **Schlüssel erstellen**. Für WebDAV oder SFTP speichern Sie den `dos_…`-API-Schlüssel jetzt und verwenden ihn als Verbindungspasswort.
@@ -45,14 +45,14 @@ Wählen Sie im Zielschritt **S3 Compatible** unter **Select storage type**.
 | --- | --- |
 | Server | `s3.dosya.dev` |
 | Use TLS (https) | Ein |
-| Bucket name | Workspace-ID aus Integrationen → S3 |
+| Bucket name | Name in Kleinbuchstaben (`ws-…`) aus Integrationen → S3 |
 | Folder path | Eigener Pfad, etwa `duplicati/laptop` |
 | Access Key ID | Ihre erzeugte `DOSYA…`-Zugriffsschlüssel-ID |
 | Secret Access Key | Zugehöriges S3-Geheimnis |
 
-Belassen Sie die voreingestellte **AWS Library**. Die MinIO Library lehnt Workspace-IDs mit Großbuchstaben ab. Nutzen Sie den vorhandenen Workspace-Bucket. Duplicati kann keinen neuen dosya-Workspace erstellen.
+Belassen Sie die voreingestellte **AWS Library**. Nutzen Sie den vorhandenen Workspace-Bucket. Duplicati kann keinen neuen dosya-Workspace erstellen. Tragen Sie hier nicht die Workspace-ID ein: Sie enthält Großbuchstaben, daher markiert Duplicati sie als ungültigen Bucket-Namen, und die MinIO Library lehnt sie ab.
 
-Wählen Sie **Test now** und bestätigen Sie die erfolgreiche Verbindung. Ein unbenutztes Ziel sollte als leer gemeldet werden. Wenn Duplicati einen neuen Bucket anlegen möchte, prüfen Sie zuerst Workspace-ID und Schlüsselzugriff.
+Wählen Sie **Test now** und prüfen Sie vor dem Fortfahren, ob die Verbindung zustande kommt. Ein unbenutztes Ziel sollte als leer gemeldet werden. Wenn Duplicati einen neuen Bucket anlegen möchte, prüfen Sie zuerst den Bucket-Namen und die Berechtigungen des Schlüssels.
 
 ## Stattdessen WebDAV nutzen
 
@@ -106,7 +106,7 @@ Lassen Sie Duplicati seine Sicherungsdateien verwalten. Das Umbenennen oder Lös
 
 ## Häufige Probleme beheben
 
-- **Bucket name cannot have upper case**: Wechseln Sie für S3 zurück zur **AWS Library**.
+- **Bucket name is invalid** oder **Bucket name cannot have upper case**: Ersetzen Sie die Workspace-ID durch den `ws-`-Namen in Kleinbuchstaben aus Integrationen → S3 und behalten Sie die **AWS Library**. Er führt zum selben Workspace, Ihre vorhandenen Backups bleiben also, wo sie sind.
 - Verbindung abgelehnt oder Anmeldung gescheitert: Prüfen Sie TLS oder SSL, Zugangsdaten, Protokolleinschränkung und Workspace-Berechtigungen. S3 braucht das erzeugte Schlüsselpaar; WebDAV und SFTP brauchen den `dos_…`-Schlüssel.
 - Uploads großer Volumes scheitern: Setzen Sie **Remote volume size** auf 50 MB zurück und prüfen Sie die Upload-Fehler des Auftrags.
 - SFTP-Ordner fehlt: Fügen Sie den Workspace-Namen ein und erstellen Sie fehlende übergeordnete Ordner.

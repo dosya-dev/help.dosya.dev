@@ -1,0 +1,130 @@
+{
+  "title": {
+    "text": "Ce que dosya VPN enregistre à votre sujet",
+    "changed": false
+  },
+  "summary": {
+    "text": "Découvrez précisément ce que dosya VPN conserve quand vous vous connectez, ce qu’il ne voit ni ne garde jamais, où se trouve votre clé et quel résolveur DNS le VPN utilise.",
+    "changed": false
+  },
+  "verification": {
+    "text": "Vérification locale dans le code source le 2026-11-27, d’après apps/api/migrations/0518_vpn.sql, apps/api/src/lib/vpn/usage.ts, apps/api/src/lib/vpn/lifecycle.ts, apps/api/src/pages/api/internal/vpn/node/sync.ts, apps/api/src/lib/audit/non-audited.ts, apps/api/src/pages/api/vpn/index.ts, apps/vpn-node/image/setup.sh et apps/vpn-node/README.md. Ce guide décrit le service tel qu’il était conçu à cette date ; il ne constitue pas un avis juridique et ne remplace pas la politique de confidentialité.",
+    "changed": false
+  },
+  "keyword0": {
+    "text": "journaux VPN",
+    "changed": false
+  },
+  "keyword1": {
+    "text": "VPN sans journaux (no logs)",
+    "changed": false
+  },
+  "keyword2": {
+    "text": "confidentialité VPN",
+    "changed": false
+  },
+  "keyword3": {
+    "text": "données conservées par le VPN",
+    "changed": false
+  },
+  "keyword4": {
+    "text": "DNS",
+    "changed": false
+  },
+  "body0": {
+    "text": "Nous avons conçu dosya VPN pour conserver le moins de données possible, tout en assurant le service et en appliquant ses limites. Ce guide détaille ce que cela signifie en pratique.",
+    "changed": false
+  },
+  "body2": {
+    "text": "## Ce que nous n’enregistrons jamais",
+    "changed": false
+  },
+  "body4": {
+    "text": "- **Les sites web et services que vous utilisez.** Les serveurs ne journalisent pas les destinations, et aucune information à leur sujet n’est envoyée à nos systèmes.\n- **Le contenu de votre trafic.**\n- **L’adresse depuis laquelle vous vous connectez.** Les serveurs VPN ne nous transmettent la consommation que par clé d’appareil. Nos systèmes refusent tout rapport contenant une adresse de client.\n- **Votre clé privée.** Elle est générée sur votre appareil, ou dans votre navigateur pour les profils WireGuard, et ne le quitte jamais.",
+    "changed": true,
+    "why": "« Rapporter la consommation » est un calque ; on la transmet."
+  },
+  "body6": {
+    "text": "## Ce que nous conservons",
+    "changed": false
+  },
+  "body8": {
+    "text": "| Quoi | Pourquoi | Détail |\n| --- | --- | --- |\n| Données utilisées par mois | Pour appliquer le quota d’utilisation raisonnable | Un total par compte pour chaque mois, envoi et téléchargement confondus. Aucune ventilation par site, application ou ville. |\n| Vos appareils VPN | Pour que les serveurs les reconnaissent | Le nom et le type que vous avez indiqués, la clé publique, la date d’ajout et la date de retrait. |\n| Dernière connexion de chaque appareil | Pour l’afficher dans votre liste d’appareils | Un horodatage par appareil, mis à jour pendant qu’il est connecté. |\n| Qui a démarré un serveur | Pour limiter le nombre de serveurs démarrés par un même compte | Quand vous démarrez une ville inactive en appuyant sur **Connect**, nous enregistrons que votre compte a démarré cette ville, et à quel moment. Rejoindre une ville déjà active ne laisse aucune trace de ce type. |",
+    "changed": true,
+    "why": "« Votre appui sur Connect démarre » et « une ville en marche » étaient des tournures traduites."
+  },
+  "body10": {
+    "text": "Nous ne conservons pas d’historique de vos connexions. Il n’existe aucune liste de sessions, d’heures ou de durées, hormis l’heure de la dernière connexion de chaque appareil.",
+    "changed": true,
+    "why": "« L’unique heure de dernière connexion » était raide."
+  },
+  "body12": {
+    "text": "## Étapes : voir ce que nous conservons sur votre compte",
+    "changed": true,
+    "why": "« Détenons pour votre compte » est un calque ; le guide dit partout « conserver »."
+  },
+  "body14": {
+    "text": "1. Connectez-vous à l’application web et ouvrez **VPN** dans la barre latérale.\n2. Regardez **Your devices**. Chaque ligne correspond à un appareil enregistré, avec l’heure de sa dernière connexion.\n3. Regardez **This month**. Ce chiffre est le total enregistré pour le mois en cours.",
+    "changed": false
+  },
+  "body16": {
+    "text": "## Résultat attendu",
+    "changed": false
+  },
+  "body18": {
+    "text": "Une liste d’appareils et un total mensuel : voilà les données VPN liées à votre compte que vous pouvez consulter vous-même. Si vous retirez un appareil de cette liste, il perd l’accès au VPN dans les 2 minutes.",
+    "changed": true,
+    "why": "« Y retirer un appareil l’empêche de… » était peu naturel."
+  },
+  "body20": {
+    "text": "## Ce que sait un serveur VPN pendant votre connexion",
+    "changed": false
+  },
+  "body22": {
+    "text": "Pour acheminer le trafic, un serveur en marche garde forcément en mémoire l’adresse actuelle et la clé publique de votre appareil. Nos serveurs sont configurés pour que les journaux système restent uniquement en mémoire, et non sur disque. Quand un serveur est supprimé, une fois sa ville devenue inactive, cette mémoire disparaît.",
+    "changed": true,
+    "why": "« Après que sa ville est devenue inactive » alourdissait la phrase."
+  },
+  "body24": {
+    "text": "## Requêtes DNS",
+    "changed": false
+  },
+  "body26": {
+    "text": "Pendant la connexion, votre appareil envoie ses requêtes DNS par le tunnel à Quad9 (9.9.9.9 et 149.112.112.112), un résolveur public indépendant. Quad9 voit les requêtes arriver du serveur dosya, et non de votre adresse. Nous ne traitons ni ne journalisons ces requêtes nous-mêmes.",
+    "changed": false
+  },
+  "body28": {
+    "text": "## Votre compte dosya est distinct",
+    "changed": false
+  },
+  "body30": {
+    "text": "Se connecter à une application VPN est une connexion dosya normale. Comme toute autre session, elle apparaît dans la liste des sessions de votre compte, avec son appareil et sa localisation approximative. Cet enregistrement concerne la connexion au compte, pas ce que vous faites par le VPN. Consultez le [guide des sessions](/account/sessions).",
+    "changed": false
+  },
+  "body32": {
+    "text": "Les paiements d’un forfait ou d’un abonnement VPN sont traités par notre prestataire de paiement, par Apple ou par Google, et sont enregistrés comme des achats.",
+    "changed": true,
+    "why": "Sans répéter « par », Apple et Google semblaient être le prestataire de paiement."
+  },
+  "body34": {
+    "text": "## Ce que des tiers peuvent encore voir",
+    "changed": true,
+    "why": "« D’autres acteurs » est du jargon ; « des tiers » est le mot attendu."
+  },
+  "body36": {
+    "text": "- **Votre fournisseur d’accès à Internet** voit que vous envoyez du trafic chiffré vers un serveur dosya VPN, et en quelle quantité.\n- **Les sites web** voient l’adresse du serveur dosya, et peuvent toujours vous identifier grâce à vos comptes, aux cookies ou à l’empreinte du navigateur.\n- **L’entreprise qui héberge nos serveurs** peut voir le trafic qui quitte le serveur vers les sites web, comme avec n’importe quel VPN.",
+    "changed": false
+  },
+  "body38": {
+    "text": "Un VPN améliore la confidentialité sur les réseaux non fiables et masque votre adresse aux sites. Il ne vous rend pas anonyme.",
+    "changed": false
+  },
+  "body40": {
+    "text": "## Guides associés",
+    "changed": false
+  },
+  "body42": {
+    "text": "- [Comment fonctionne dosya VPN](/vpn/how-it-works)\n- [Votre quota mensuel de données VPN](/vpn/monthly-data-allowance)\n- [Examiner les sessions actives](/account/sessions)\n",
+    "changed": false
+  }
+}
