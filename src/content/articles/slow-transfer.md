@@ -2,13 +2,13 @@
 {
   "articleId": "hc-slow-transfer",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "Fixing a slow upload or download",
   "summary": "Compare a small transfer, check status and queue state, reduce competing work, and separate network delay from policy or storage failures.",
   "category": "troubleshooting",
   "articleSlug": "slow-transfer",
   "status": "published",
-  "lastReviewed": "2026-10-12",
+  "lastReviewed": "2026-12-03",
   "verification": "Reviewed the current English web transfer states, upload controls, public status path, region documentation and current web/API source on 2026-10-12. Existing isolated screenshots show the real queue labels and progress fields. Source and public documentation confirmed fixed workspace storage location, nearest-edge routing, multipart uploads, concurrency controls and server-side remote downloads. No production bandwidth benchmark or guaranteed speed was used; network throttling, VPN paths and service incidents vary by user and time.",
   "related": ["hc-upload-states", "hc-large-upload", "hc-download-files", "hc-failed-upload", "hc-storage-usage"],
   "keywords": ["slow upload", "slow download", "transfer speed", "network issue", "service incident", "workspace region", "queued upload", "bandwidth"]
@@ -64,7 +64,7 @@ No single test establishes a guaranteed speed. Throughput changes with the sourc
 ## Limits and region behavior
 
 - A workspace's storage location is chosen at creation and fixed. Existing files are not moved by selecting or creating another workspace.
-- Uploads and downloads travel through the nearest Cloudflare edge before reaching the workspace's storage location. Storage residency and the network route are separate.
+- Uploads and downloads pass through the nearest of dosya's servers before reaching the workspace's storage area. Where files are stored and the route they take are separate.
 - Creating a workspace in another region does not make an existing transfer move or become faster. It creates a separate storage destination for new files.
 - Multipart upload makes a dropped connection cheaper to recover; it cannot make a slow upstream connection exceed its available bandwidth.
 - Free API, WebDAV and S3 credentials and public share links have documented fair-use allowances. A rate-limit or allowance response needs its reset or policy action, not a speed tweak. Ordinary signed-in web behavior should be diagnosed from its own message.
@@ -88,7 +88,7 @@ No single test establishes a guaranteed speed. Throughput changes with the sourc
 
 ### Does changing my workspace region make an existing upload faster?
 
-No. A workspace's location is fixed, so an existing transfer does not move. A new workspace is a different destination. Dosya already routes transfers through the nearest edge independently of storage residency.
+No. A workspace's location is fixed, so an existing transfer does not move. A new workspace is a different destination. Dosya already routes transfers through the nearest server, independently of where the files are stored.
 
 ### How do I tell a network issue from a service incident?
 

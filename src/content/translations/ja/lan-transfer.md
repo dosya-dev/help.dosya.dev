@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lan-transfer",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "同じネットワークのデバイス間でファイルを送る",
   "summary": "ルームコードで2つのブラウザを接続し、同じネットワークでファイルを送信して受信側に保存し、ルームや接続の問題に対処します。",
   "category": "sharing",
   "articleSlug": "lan-transfer",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-04",
   "verification": "2026-11-08にsrc/pages/lan-transfer.astro、apps/api/src/lib/lan-transfer.ts、apps/api/src/pages/api/lan-transfer/create.ts、apps/api/src/pages/api/lan-transfer/join.tsをローカルで確認しました。実機や2台のブラウザ間での転送テストは行っていません。ルームの接続、ローカルネットワーク転送、受信側のダウンロードのテストは未実施です。",
   "related": [
     "hc-share-file-bundle",
@@ -24,13 +24,13 @@
   "sourceHash": "135237ed447f822ce30a56de261df3bab64a9d7d0bdf1567eaf42e0ab004ba03"
 }
 ---
-両方のデバイスのブラウザで[LAN File Transfer](https://dosya.dev/lan-transfer)を使い、同じネットワーク上でローカルファイルを送信します。dosyaアカウントは不要です。ブラウザはルームコードで接続し、近くのデバイスを一覧から選択する方式ではありません。
+両方のデバイスのブラウザで[LAN File Transfer](https://dosya.dev/lan-transfer/)を使い、同じネットワーク上でローカルファイルを送信します。dosyaアカウントは不要です。ブラウザはルームコードで接続し、近くのデバイスを一覧から選択する方式ではありません。
 
 ファイルの内容はデバイス間で直接転送されます。dosyaのサーバーはルームと接続の設定を処理するため、接続中はインターネットを利用できるようにしてください。受信したファイルはブラウザを通じて保存され、dosyaのワークスペースには追加されません。
 
 ## 手順：ファイルを送受信する
 
-1. 両方のデバイスを同じネットワークに接続し、両方のブラウザで[LAN File Transfer](https://dosya.dev/lan-transfer)を開きます。
+1. 両方のデバイスを同じネットワークに接続し、両方のブラウザで[LAN File Transfer](https://dosya.dev/lan-transfer/)を開きます。
 2. 送信するデバイスで**Send Files**を選択します。
 3. 表示されたルームコードを受信する人に共有します。必要に応じて**Copy code**を使用します。
 4. 受信するデバイスで**Receive Files**を選択し、**Enter Room Code**にコードを入力して**Connect**を選択します。

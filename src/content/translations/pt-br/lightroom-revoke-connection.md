@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Revogue uma conexão de catálogo do Lightroom",
   "summary": "Revogue uma chave de catálogo do Lightroom, confirme que a sessão do computador foi encerrada imediatamente e entenda por que suas galerias já publicadas continuam online.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-12-03",
   "verification": "Revisado localmente no código-fonte em 2026-10-14 em apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts e apps/api/src/lib/lightroom/connect.ts. O comportamento em produção de “Revogue uma conexão de catálogo do Lightroom” não foi testado. Esta revisão aguarda publicação.",
   "related": [
     "hc-api-key",
@@ -34,7 +34,7 @@ Revogar uma conexão do Lightroom exclui a chave de API criada para esse computa
 1. Abra **Integrações → Lightroom Classic** na conta do dosya que aprovou o catálogo.
 2. Em **Suas conexões do Lightroom**, associe os valores de **Computador**, **Conectado em** e **Último uso** à instalação que deve parar de publicar.
 3. Abra o menu de ações dessa linha e escolha **Revogar**.
-4. Leia **Revogar _computer_?** e o aviso: **A sessão do Lightroom Classic nesse computador foi encerrada e ele não pode mais publicar. As galerias já publicadas continuam on-line.**
+4. Leia **Revogar _computer_?** e o aviso: **A sessão do Lightroom Classic nesse computador será encerrada e não será mais possível publicar por ele. As galerias já publicadas continuam on-line.**
 5. Clique uma vez no botão destrutivo **Revogar** e aguarde **Conexão revogada — A sessão desse catálogo no dosya foi encerrada.** A linha deve desaparecer sem recarregar a página.
 6. No computador afetado, faça uma atualização de status que não altere dados. Se o catálogo precisar publicar de novo, reconecte pela aprovação no navegador. A chave revogada não pode ser restaurada.
 

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-cli-install",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Instale a CLI do dosya",
   "summary": "Instale a CLI do dosya no macOS, Linux ou Windows, verifique o executável, autentique com segurança e entenda como atualizar e remover.",
   "category": "developers",
   "articleSlug": "cli-install",
   "status": "published",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-12-04",
   "verification": "Fontes revisadas em 2026-10-14: src/pages/developer/cli.astro, apps/cli/package.json, .github/workflows/cli-release.yml, apps/api/src/pages/api/cli/install.ts, apps/api/src/pages/api/cli/latest.ts, apps/api/src/pages/api/cli/latest.unit.test.ts, apps/api/src/middleware.ts, apps/cli/src/index.ts, apps/cli/src/config.ts, apps/cli/src/commands/auth.ts, apps/cli/src/commands/workspace.ts, apps/cli/src/commands/upgrade.ts, apps/cli/src/commands/upgrade-policy.ts, apps/cli/src/commands/uninstall.ts, apps/cli/tests/unit/upgrade-host-guard.test.ts, apps/cli/tests/unit/upgrade-manifest-guard.test.ts e apps/web/src/components/api-keys/create-key-dialog.tsx. Imagem não relacionada do Zapier removida. Ilustração existente de instalação da CLI, clara e escura, refeita porque a primeira etapa citava um controle CLI inexistente em Integrações. Nenhuma instalação ou autenticação em produção foi feita. Revisão local do repositório. Comandos conferidos sem credenciais de produção.",
   "related": [
     "hc-rest-api-connect",
@@ -61,7 +61,7 @@ sh dosya-install.sh
 
 Revise o script antes do último comando. A instalação substitui qualquer executável em `/usr/local/bin/dosya`. Guarde um binário antigo confiável à parte se precisar voltar à versão anterior localmente. O instalador não guarda backup nem oferece opção para escolher versão.
 
-Para baixar manualmente, use `https://api.dosya.dev/api/cli/latest?platform=linux` e troque `linux` pelo seletor da tabela. Renomeie o arquivo para `dosya`, torne-o executável no Unix e coloque-o num diretório já no PATH. A [página pública da CLI](https://dosya.dev/developer/cli) é a referência de instalação, em vez de um controle **Integrações → CLI** no app.
+Para baixar manualmente, use `https://api.dosya.dev/api/cli/latest?platform=linux` e troque `linux` pelo seletor da tabela. Renomeie o arquivo para `dosya`, torne-o executável no Unix e coloque-o num diretório já no PATH. A [página pública da CLI](https://dosya.dev/developer/cli/) é a referência de instalação, em vez de um controle **Integrações → CLI** no app.
 
 ## Instale no Windows
 

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-mobile-open-same-name-result",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Open a same-named mobile search result safely",
   "summary": "Distinguish same-named mobile search results using workspace, size, date, preview, and details while accounting for the missing folder-path field.",
   "category": "files",
   "articleSlug": "mobile-open-same-name-result",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-03",
   "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/app/search.tsx, apps/mobile/src/files/search-view.ts, apps/mobile/src/files/FileRow.tsx, apps/mobile/app/(tabs)/(files)/file/[id].tsx, apps/mobile/src/viewer/viewerModel.ts. Production behavior was not exercised; this revision is awaiting publication.",
   "related": [
     "hc-mobile-browse",
@@ -39,7 +39,7 @@ The sort is applied on the returned search page inside the app. Available choice
 
 ### Information the mobile result does not provide
 
-Search rows and expanded file details do not expose the parent folder path. **Stored in** is the storage-region city, not a directory. If folder placement is the decisive fact, browse from the known folder hierarchy or use another Dosya client that surfaces that context.
+Search rows and expanded file details do not expose the parent folder path. **Location** is the workspace's location label, not a directory. If folder placement is the decisive fact, browse from the known folder hierarchy or use another Dosya client that surfaces that context.
 
 Opening a search result directly also lacks the folder viewer’s neighbor list, so swiping through nearby folder files is not a reliable comparison method here.
 

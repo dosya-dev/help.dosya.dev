@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lan-transfer",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Aynı ağdaki cihazlar arasında dosya gönderin",
   "summary": "İki tarayıcıyı oda koduyla eşleştirip aynı ağda dosya gönderin. Alınan dosyaları kaydedin ve bağlantı sorunlarını çözün.",
   "category": "sharing",
   "articleSlug": "lan-transfer",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 1. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı.",
   "related": [
     "hc-share-file-bundle",
@@ -24,13 +24,13 @@
   "sourceHash": "135237ed447f822ce30a56de261df3bab64a9d7d0bdf1567eaf42e0ab004ba03"
 }
 ---
-Aynı ağdaki cihazlar arasında yerel dosya göndermek için her cihazın tarayıcısında [LAN File Transfer](https://dosya.dev/lan-transfer) açın. dosya.dev hesabı gerekmez. Tarayıcıları oda koduyla eşleştirirsiniz; yakındaki cihazların seçileceği bir liste yoktur.
+Aynı ağdaki cihazlar arasında yerel dosya göndermek için her cihazın tarayıcısında [LAN File Transfer](https://dosya.dev/lan-transfer/) açın. dosya.dev hesabı gerekmez. Tarayıcıları oda koduyla eşleştirirsiniz; yakındaki cihazların seçileceği bir liste yoktur.
 
 Dosya içerikleri cihazlar arasında doğrudan gider. Oda ve bağlantı kurulumu dosya.dev sunucularından geçer; bağlanırken internet erişimini açık tutun. Alınan dosya çalışma alanına eklenmez, tarayıcı üzerinden kaydedilir.
 
 ## Adımlar: dosya gönderin ve alın
 
-1. İki cihazı aynı ağa bağlayın ve tarayıcılarında [LAN File Transfer](https://dosya.dev/lan-transfer) açın.
+1. İki cihazı aynı ağa bağlayın ve tarayıcılarında [LAN File Transfer](https://dosya.dev/lan-transfer/) açın.
 2. Gönderen cihazda **Send Files** seçin.
 3. Gösterilen oda kodunu alıcıyla paylaşın. Gerekirse **Copy code** kullanın.
 4. Alıcı cihazda **Receive Files** seçin, kodu **Enter Room Code** alanına girin ve **Connect** seçin.

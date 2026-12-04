@@ -2,13 +2,13 @@
 {
   "articleId": "hc-cli-install",
   "locale": "en",
-  "revision": 7,
+  "revision": 8,
   "title": "Install the Dosya CLI",
   "summary": "Install Dosya CLI on macOS, Linux or Windows, verify the executable, authenticate securely, and understand upgrades and removal.",
   "category": "developers",
   "articleSlug": "cli-install",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-04",
   "verification": "Source-reviewed 2026-10-14: src/pages/developer/cli.astro; apps/cli/package.json; .github/workflows/cli-release.yml; apps/api/src/pages/api/cli/install.ts; apps/api/src/pages/api/cli/latest.ts; apps/api/src/pages/api/cli/latest.unit.test.ts; apps/api/src/middleware.ts; apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/upgrade.ts; apps/cli/src/commands/upgrade-policy.ts; apps/cli/src/commands/uninstall.ts; apps/cli/tests/unit/upgrade-host-guard.test.ts; apps/cli/tests/unit/upgrade-manifest-guard.test.ts; apps/web/src/components/api-keys/create-key-dialog.tsx. Removed unrelated Zapier image. Regenerated existing CLI-install light/dark illustration because its former first step named a nonexistent Integrations CLI control; no production installation or authentication performed. Local repository review; commands checked without production credentials.",
   "related": [
     "hc-rest-api-connect",
@@ -59,7 +59,7 @@ sh dosya-install.sh
 
 Review it before the last command. Installation replaces any executable already stored at `/usr/local/bin/dosya`; retain a trusted older binary separately if you need a local rollback. The installer does not keep a backup or provide a version-selection flag.
 
-For a manual download, use `https://api.dosya.dev/api/cli/latest?platform=linux`, replacing `linux` with the selector in the table. Rename the downloaded file to `dosya`, make it executable on Unix, and place it in a directory already on your PATH. The public [CLI page](https://dosya.dev/developer/cli) is the installation reference, rather than an in-app **Integrations → CLI** control.
+For a manual download, use `https://api.dosya.dev/api/cli/latest?platform=linux`, replacing `linux` with the selector in the table. Rename the downloaded file to `dosya`, make it executable on Unix, and place it in a directory already on your PATH. The public [CLI page](https://dosya.dev/developer/cli/) is the installation reference, rather than an in-app **Integrations → CLI** control.
 
 ## Install on Windows
 

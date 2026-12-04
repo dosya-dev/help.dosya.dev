@@ -46,6 +46,9 @@ it.skipIf(!inMonorepo)('builds crawlable category pages without repeats, self-ca
     const last=readFileSync(join(output,'sharing/page/3/index.html'),'utf8');
     expect(first).toContain('href="/sharing/page/2"');
     expect(second).toContain('href="https://help.dosya.dev/sharing/page/2"');
+    expect(first).toContain('<meta name="robots" content="index, follow"');
+    expect(second).toContain('<meta name="robots" content="noindex, follow"');
+    expect(last).toContain('<meta name="robots" content="noindex, follow"');
     expect(second).toContain('href="/sharing"');
     expect(second).toContain('href="/sharing/fixture-11"');
     expect(second).not.toContain('href="/sharing/fixture-01"');

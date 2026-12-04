@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Revocare il collegamento a un catalogo Lightroom",
   "summary": "Revoca la chiave di un catalogo Lightroom, verifica che il computer venga subito disconnesso e scopri perché le gallerie già pubblicate restano online.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-11-10",
+  "lastReviewed": "2026-12-03",
   "verification": "Codice verificato localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts e apps/api/src/lib/lightroom/connect.ts. Il comportamento in produzione per “Revoke a Lightroom catalog connection” non è stato provato; questa revisione è in attesa di pubblicazione.",
   "related": [
     "hc-api-key",
@@ -34,7 +34,7 @@ Revocare un collegamento Lightroom elimina la chiave API creata per quel compute
 1. Apri **Integrazioni → Lightroom Classic** nell’account dosya che ha approvato il catalogo.
 2. In **I tuoi collegamenti Lightroom**, confronta i valori **Computer**, **Collegato** e **Ultimo utilizzo** con l’installazione che deve smettere di pubblicare.
 3. Apri il menu delle azioni di quella riga e scegli **Revoca**.
-4. Leggi **Vuoi revocare il collegamento con _computer_?** e il relativo avviso: **Lightroom Classic su quel computer è disconnesso e non può più pubblicare. Le gallerie già pubblicate restano online.**
+4. Leggi **Vuoi revocare il collegamento con _computer_?** e il relativo avviso: **Lightroom Classic su quel computer verrà disconnesso e non potrà più pubblicare. Le gallerie già pubblicate restano online.**
 5. Scegli una sola volta il pulsante di revoca **Revoca** e attendi **Collegamento revocato — Quel catalogo è disconnesso da dosya.** La riga dovrebbe sparire senza ricaricare la pagina.
 6. Sul computer interessato, aggiorna lo stato senza effettuare operazioni rischiose. Se il catalogo deve tornare a pubblicare, collegalo di nuovo con l’approvazione nel browser. La chiave revocata non può essere ripristinata.
 

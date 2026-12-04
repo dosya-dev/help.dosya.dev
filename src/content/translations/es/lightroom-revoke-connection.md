@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Revoca la conexión de un catálogo de Lightroom",
   "summary": "Revoca la clave de un catálogo de Lightroom, confirma que la sesión de ese ordenador se cierra de inmediato y entiende por qué sus galerías publicadas siguen en línea.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-03",
   "verification": "Fuente revisada localmente el 14/10/2026 frente a apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts y apps/api/src/lib/lightroom/connect.ts. No se probó en producción el comportamiento de «Revoca la conexión de un catálogo de Lightroom». Esta revisión está pendiente de publicación.",
   "related": [
     "hc-api-key",
@@ -34,7 +34,7 @@ Revocar una conexión de Lightroom elimina la clave de API creada para ese orden
 1. Abre **Integraciones → Lightroom Classic** en la cuenta de dosya que autorizó el catálogo.
 2. En **Tus conexiones de Lightroom**, identifica la instalación que debe dejar de publicar por sus valores **Ordenador**, **Conectado** y **Último uso**.
 3. Abre el menú de acciones de esa fila y pulsa **Revocar**.
-4. Lee **¿Revocar _ordenador_?** y la advertencia: **La sesión de Lightroom Classic en ese ordenador se cierra y ya no puede publicar. Las galerías ya publicadas siguen disponibles en línea.**
+4. Lee **¿Revocar _ordenador_?** y la advertencia: **Se cerrará la sesión de Lightroom Classic en ese ordenador y ya no podrás publicar desde él. Las galerías publicadas seguirán en línea.**
 5. Pulsa el botón destructivo **Revocar** una vez y espera **Conexión revocada — Se ha cerrado la sesión de dosya de ese catálogo.** La fila debe desaparecer sin recargar la página.
 6. En el ordenador afectado, actualiza el estado sin modificar nada. Para volver a publicar desde ese catálogo, reconecta mediante autorización en el navegador. La clave revocada no se puede restaurar.
 

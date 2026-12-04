@@ -2,13 +2,13 @@
 {
   "articleId": "hc-billing-intervals",
   "locale": "tr",
-  "revision": 3,
+  "revision": 4,
   "title": "Aylık ve yıllık faturalandırmayı karşılaştırın",
   "summary": "Aylık ve Yıllık sepetleri kesin toplam, plan erişimi, ek alan, promosyon kuralları ve mevcut aboneliğin orantılı ücretlendirme önizlemesiyle karşılaştırın.",
   "category": "account",
   "articleSlug": "billing-intervals",
   "status": "published",
-  "lastReviewed": "2026-11-02",
+  "lastReviewed": "2026-12-02",
   "verification": "apps/web/src/components/billing/plan-chooser.tsx, apps/web/src/components/billing/plan-selector.tsx, apps/web/src/lib/billing/cart-math.ts ve apps/api/src/lib/billing/cart.ts incelendi. Karşılaştırma yalnız kaynak kod deposundaki verileri kullandı. Üretim veya Stripe sistemine veri gönderilmedi. Yıllık ipucu 2026-11-02 tarihinde apps/web/src/components/billing/plan-chooser.tsx ve apps/api/migrations/0495_pricing_2026_11.sql kaynaklarından doğrulandı.",
   "related": [
     "hc-billing-invoices",
@@ -20,8 +20,8 @@
     "bulut depolama plan fiyatı",
     "faturalandırma dönemi"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "d2649761c39a2371b5420c835bd80030cb903cee4727637b9366847b2150054c"
+  "sourceRevision": 8,
+  "sourceHash": "9f93dfed1bfc5be5d71ff17494f923d84666c923252439d79c66845cf014a6dc"
 }
 ---
 **Aylık** ve **Yıllık** seçenekleri arasındaki seçim, plan değişikliği sepetinin tamamı için geçerlidir: temel planı, ekleri, promosyon uygunluğunu ve toplam tutarı etkiler. Yıllık fiyatlar varsa **Yıllık** seçeneği, seçilen kapasite için yıllık ödemenin sağladığı tasarrufu yüzde olarak gösterir: çoğu kapasitede %16, Business'ta %22. Yine de karşılaştırırken sepetin kesin toplam tutarını esas alın.
@@ -34,11 +34,11 @@ Bir plan veya ek alan yalnızca aylık ya da yalnızca yıllık ödemeyle sunula
 
 1. **Faturalandırma** açıp **Plan seç** veya **Planı değiştir** seçin.
 2. **Aylık** seçip düşündüğünüz planı seçin.
-3. Kalem fiyatlarını, varsa **İndirim**, **Toplam …/mo**, **Yeni depolama alanı** ve mevcut abonelikte **Tahmini sonraki fatura (orantılı fark dahil)** bilgilerini kaydedin.
+3. Kalem fiyatlarını, varsa **İndirim** satırını, **Toplam …/mo** ve **Yeni depolama alanı** değerlerini not edin. Mevcut bir aboneliğiniz varsa orantılı ücretlendirme satırını da not edin: değişiklik daha pahalıysa veya Aylık ile Yıllık arasında geçiş yapıyorsanız **Bugün alınacak (orantılı)**, daha ucuzsa **Tahmini sonraki fatura (orantılı fark dahil)** görünür.
 4. Planı değiştirmeden **Yıllık** seçin. **Toplam …/yr** ve aynı yardımcı satırları kaydedin.
 5. Her ek alan satırını denetleyin. Ek alan kullanılamıyorsa seçici **yıllık faturalandırmada sunulmaz** veya **aylık faturalandırmada sunulmaz** der ve onu dışarıda bırakır.
 6. Dönem değişince seçici kodu kaldırırsa promosyon kodunu yeniden uygulayın veya değerlendirin.
-7. Mevcut abonelikte orantılı ücretlendirme tahminini yinelenen dönem toplamıyla karşılaştırın. Tahmin sonraki fatura düzeltmesini açıklar. Yinelenen yıllık veya aylık fiyat değildir.
+7. Mevcut bir aboneliğiniz varsa orantılı tutarı her dönem ödediğiniz tutarla karşılaştırın. Aylık ile Yıllık arasında geçiş yaptığınızda ücret bugün alınır: yeni dönemin fiyatından, mevcut dönemin kullanmadığınız kısmının bedeli düşülür. Bu nedenle bu tutar olağan yıllık veya aylık fiyatla aynı değildir.
 8. Yalnız seçilen dönem, toplam depolama ve son sepet kararınızla eşleşiyorsa gönderin.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Aylık ve yıllık abonelik fiyatlarını karşılaştırmak üzere sepeti açmadan önce kullanılan plan genel görünümü örneği." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Faturalandırma bölümündeki mevcut plandan başlayın. Ardından güncel seçicide sunulan dönem fiyatlarını karşılaştırın. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>

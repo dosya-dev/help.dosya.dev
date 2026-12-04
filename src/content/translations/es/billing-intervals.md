@@ -2,13 +2,13 @@
 {
   "articleId": "hc-billing-intervals",
   "locale": "es",
-  "revision": 3,
+  "revision": 4,
   "title": "Compara la facturación mensual y anual",
   "summary": "Compara los carritos Mensual y Anual: total exacto, planes, extras, reglas promocionales y ajuste proporcional estimado de una suscripción existente.",
   "category": "account",
   "articleSlug": "billing-intervals",
   "status": "published",
-  "lastReviewed": "2026-11-02",
+  "lastReviewed": "2026-12-02",
   "verification": "Revisados apps/web/src/components/billing/plan-chooser.tsx, apps/web/src/components/billing/plan-selector.tsx, apps/web/src/lib/billing/cart-math.ts y apps/api/src/lib/billing/cart.ts. La comparación usó solo datos del repositorio. No se envió nada a producción ni a Stripe. La indicación anual se revisó en el código el 2026-11-02 con apps/web/src/components/billing/plan-chooser.tsx y apps/api/migrations/0495_pricing_2026_11.sql.",
   "related": [
     "hc-billing-invoices",
@@ -20,8 +20,8 @@
     "precio de plan de almacenamiento en la nube",
     "intervalo de facturación"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "d2649761c39a2371b5420c835bd80030cb903cee4727637b9366847b2150054c"
+  "sourceRevision": 8,
+  "sourceHash": "9f93dfed1bfc5be5d71ff17494f923d84666c923252439d79c66845cf014a6dc"
 }
 ---
 **Mensual** y **Anual** controlan todo el carrito: plan base, extras, promociones y total. Si hay precios anuales, **Anual** muestra en porcentaje cuánto menos cuesta un año para el tamaño elegido: un 16 % en la mayoría de los tamaños y un 22 % en Business. Aun así, compara el total exacto del carrito.
@@ -34,11 +34,11 @@ Un plan o extra puede estar disponible solo para un intervalo de facturación. C
 
 1. Abre **Facturación** y pulsa **Elegir un plan** o **Cambiar plan**.
 2. Elige **Mensual** y el plan que te interesa.
-3. Anota los precios por elemento, **Descuento** si aparece, **Total …/mes**, el almacenamiento total que tendrás y, si ya tienes una suscripción, **Próxima factura estimada (con ajuste proporcional)**.
+3. Anota el precio de cada elemento, el **Descuento** si aparece, el **Total …/mes**, el almacenamiento total que tendrás y, si ya tienes una suscripción, la línea del ajuste proporcional: **Cargo de hoy (ajuste proporcional)** si el cambio sale más caro o si pasas de Mensual a Anual o al revés, o **Próxima factura estimada (con ajuste proporcional)** si sale más barato.
 4. Pulsa **Anual** sin cambiar de plan. Anota **Total …/año** y los datos de las mismas filas.
 5. Revisa cada extra. Si no se vende en ese periodo, el selector indica **no está disponible con facturación anual** o **no está disponible con facturación mensual** y excluye el extra.
 6. Si el cambio retira un código promocional, vuelve a aplicarlo o revisa sus requisitos.
-7. Si ya estás suscrito, compara el ajuste proporcional con el total recurrente. La estimación describe el ajuste de la próxima factura, no el precio anual o mensual recurrente.
+7. Si ya tienes una suscripción, compara el importe del ajuste proporcional con lo que pagas en cada periodo. Si cambias entre Mensual y Anual, hoy se te cobra el precio del nuevo periodo menos un saldo a favor por la parte no usada del actual, así que ese importe no coincide con el precio anual o mensual habitual.
 8. Confirma el cambio solo cuando el intervalo, el almacenamiento y el carrito final correspondan a tu elección.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Resumen del plan antes de abrir el carrito y comparar los precios mensuales y anuales de la suscripción." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Parte del plan actual de Facturación y compara los precios de los intervalos disponibles en el selector. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Eine Lightroom-Katalogverbindung widerrufen",
   "summary": "Widerrufen Sie den API-Schlüssel eines Lightroom-Katalogs. Prüfen Sie die sofortige Abmeldung des Computers und warum zuvor veröffentlichte Galerien online bleiben.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-10-26",
+  "lastReviewed": "2026-12-03",
   "verification": "Diese Lightroom-Anleitung wurde am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts, apps/api/src/lib/lightroom/connect.ts quellengeprüft. Das Verhalten in Produktion wurde nicht erprobt. Diese Fassung wartet auf Veröffentlichung.",
   "related": [
     "hc-api-key",
@@ -34,7 +34,7 @@ Der Widerruf einer Lightroom-Verbindung löscht den für diesen Computer erstell
 1. Öffnen Sie **Integrationen → Lightroom Classic** im dosya-Konto, das den Katalog freigegeben hat.
 2. Ordnen Sie unter **Ihre Lightroom-Verbindungen** die Werte **Computer**, **Verbunden** und **Zuletzt verwendet** der Installation zu, die nicht mehr veröffentlichen soll.
 3. Öffnen Sie deren Aktionsmenü und wählen Sie **Widerrufen**.
-4. Lesen Sie **Verbindung zu _Computer_ widerrufen?** und die Warnung: **Lightroom Classic ist auf diesem Computer abgemeldet und kann nicht mehr veröffentlichen. Bereits veröffentlichte Galerien bleiben online.**
+4. Lesen Sie **Verbindung zu _Computer_ widerrufen?** und die Warnung: **Nach der Bestätigung wird Lightroom Classic auf diesem Computer abgemeldet und kann nicht mehr veröffentlichen. Bereits veröffentlichte Galerien bleiben online.**
 5. Wählen Sie einmal die löschende Schaltfläche **Widerrufen**. Warten Sie auf **Verbindung widerrufen — Dieser Katalog ist nicht mehr mit dosya verbunden.**. Die Zeile sollte ohne Neuladen verschwinden.
 6. Aktualisieren Sie auf dem betroffenen Computer den Status mit einer harmlosen Abfrage. Soll der Katalog wieder veröffentlichen, verbinden Sie ihn erneut über die Browser-Zustimmung. Der widerrufene API-Schlüssel lässt sich nicht wiederherstellen.
 

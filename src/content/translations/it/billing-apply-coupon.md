@@ -2,13 +2,13 @@
 {
   "articleId": "hc-billing-apply-coupon",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Applicare una promozione o un coupon",
   "summary": "Verifica se un codice promozionale è valido per l’intervallo di fatturazione scelto e se ci sono riscatti disponibili, poi controlla durata, sconto e totale prima dell’acquisto.",
   "category": "account",
   "articleSlug": "billing-apply-coupon",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-02",
   "verification": "Esaminato da apps/web/src/components/billing/plan-chooser.tsx, apps/api/src/pages/api/billing/coupon/validate.ts, apps/api/src/lib/billing/promo-interval.ts e apps/api/src/lib/billing/promo-seats.ts. Nessun codice reale riscattato e nessuna ricerca effettuata in produzione o su Stripe.",
   "related": [
     "hc-billing-invoices",
@@ -20,8 +20,8 @@
     "sconto fatturazione",
     "codice promozione annuale"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "d62cf33a55a19f5c8e455c275f9cb9f7a52cc60a138f47d70fa1719c2fef2a8d"
+  "sourceRevision": 7,
+  "sourceHash": "a92a1437342e368bce0badbac3e060a8976732c66c8616d7093bae4b113dcf5d"
 }
 ---
 Un codice promozionale viene verificato rispetto al carrello **Mensile** o **Annuale** attivo prima del pagamento o dell’aggiornamento dell’abbonamento. Se valido, compare **Codice [CODICE] applicato**, viene aggiunta una riga **Sconto** e **Totale** viene ricalcolato. La sola verifica non addebita l’account né consuma il codice.
@@ -38,7 +38,7 @@ I codici possono essere limitati per intervallo di fatturazione, scadenza, stato
 4. Inserisci il codice in **Codice promozionale** e scegli **Applica**.
 5. Leggi la conferma. Uno sconto monouso indica **sconto solo sul primo pagamento**; una promozione ripetuta indica per quanti mesi si applica.
 6. Verifica che compaia una riga verde **Sconto** e che **Totale** mostri il periodo previsto `/mese` o `/anno`.
-7. Per un abbonamento esistente, controlla anche **Prossima fattura stimata, incluso il conguaglio**. Risparmio promozionale e conguaglio sono parti separate del calcolo.
+7. Se hai già un abbonamento, controlla anche la riga del conguaglio: **Addebito di oggi (conguaglio)** se la modifica costa di più, oppure **Prossima fattura stimata, incluso il conguaglio** se costa di meno. Lo sconto della promozione e il conguaglio vengono calcolati separatamente.
 8. Continua solo dopo aver verificato che il riepilogo del checkout o dell’aggiornamento mostri ancora piano, intervallo, spazio di archiviazione e importo scontato desiderati.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Panoramica dei piani per scegliere l’abbonamento di archiviazione desiderato prima di applicare una promozione." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Individua prima il piano di destinazione; un coupon cambia le condizioni di prezzo senza cambiare implicitamente il piano di archiviazione scelto. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>

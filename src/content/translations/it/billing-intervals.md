@@ -2,13 +2,13 @@
 {
   "articleId": "hc-billing-intervals",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Confrontare fatturazione mensile e annuale",
   "summary": "Confronta i carrelli mensile e annuale per verificare il totale esatto, la disponibilità dei piani, opzioni aggiuntive, promozioni e anteprima del conguaglio dell’abbonamento esistente.",
   "category": "account",
   "articleSlug": "billing-intervals",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-02",
   "verification": "Esaminati apps/web/src/components/billing/plan-chooser.tsx, apps/web/src/components/billing/plan-selector.tsx, apps/web/src/lib/billing/cart-math.ts e apps/api/src/lib/billing/cart.ts. Il confronto ha usato solo dati del repository senza inviare nulla in produzione o a Stripe. L’indicazione annuale è stata verificata sul codice il 2026-11-02 rispetto a apps/web/src/components/billing/plan-chooser.tsx e apps/api/migrations/0495_pricing_2026_11.sql.",
   "related": [
     "hc-billing-invoices",
@@ -20,8 +20,8 @@
     "prezzo piano di archiviazione cloud",
     "intervallo di fatturazione"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "d2649761c39a2371b5420c835bd80030cb903cee4727637b9366847b2150054c"
+  "sourceRevision": 8,
+  "sourceHash": "9f93dfed1bfc5be5d71ff17494f923d84666c923252439d79c66845cf014a6dc"
 }
 ---
 I pulsanti **Mensile** e **Annuale** regolano il carrello per il cambio di piano: piano base, opzioni aggiuntive, idoneità alle promozioni e totale. Quando sono disponibili prezzi annuali, **Annuale** mostra la percentuale di risparmio per un anno per la dimensione scelta: 16% per la maggior parte, 22% per Business. Il totale esatto del carrello resta il valore da confrontare.
@@ -34,11 +34,11 @@ Un piano o un’opzione aggiuntiva può essere disponibile solo con un intervall
 
 1. Apri **Fatturazione** e scegli **Scegli un piano** o **Cambia piano**.
 2. Scegli **Mensile** e il piano che stai valutando.
-3. Annota i prezzi delle voci, **Sconto** se presente, **Totale …/mese**, **Nuovo spazio** e, per un abbonamento esistente, **Prossima fattura stimata, incluso il conguaglio**.
+3. Annota il prezzo di ogni voce, lo **Sconto** se presente, il **Totale …/mese**, il **Nuovo spazio** e, se hai già un abbonamento, la riga del conguaglio: **Addebito di oggi (conguaglio)** se la modifica costa di più o se passi da Mensile ad Annuale o viceversa, oppure **Prossima fattura stimata, incluso il conguaglio** se costa di meno.
 4. Scegli **Annuale** senza cambiare piano. Annota **Totale …/anno** e le altre voci già considerate.
 5. Controlla ogni opzione aggiuntiva. Se non è disponibile, il selettore indica che l’opzione non è venduta con fatturazione annuale o mensile e la esclude dall’acquisto.
 6. Riapplica o rivaluta il codice promozionale se il selettore lo rimuove al cambio di intervallo.
-7. Per un abbonamento esistente, confronta la stima del conguaglio con il totale ricorrente dell’intervallo. La stima descrive l’adeguamento della prossima fattura; non è il prezzo ricorrente annuale o mensile.
+7. Se hai già un abbonamento, confronta l’importo del conguaglio con quello che paghi a ogni rinnovo. Se passi da Mensile ad Annuale o viceversa, oggi ti viene addebitato il prezzo del nuovo periodo meno un credito per la parte non usata di quello in corso: non è quindi il normale prezzo annuale o mensile.
 8. Invia solo dopo aver verificato che intervallo, spazio totale e carrello finale corrispondano alla tua scelta.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Panoramica dei piani prima di aprire il carrello e confrontare i prezzi degli abbonamenti mensili e annuali." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Parti dal piano attuale mostrato in Fatturazione, poi confronta i prezzi disponibili per intervallo nel selettore attivo. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>

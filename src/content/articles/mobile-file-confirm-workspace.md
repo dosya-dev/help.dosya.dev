@@ -2,13 +2,13 @@
 {
   "articleId": "hc-mobile-file-confirm-workspace",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Confirm the active workspace on mobile",
   "summary": "Confirm the active mobile workspace, role, folder scope, storage, and backup destination before opening, sharing, moving, or uploading files.",
   "category": "files",
   "articleSlug": "mobile-file-confirm-workspace",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-03",
   "verification": "Source-reviewed locally on 2026-10-14 against apps/mobile/src/files/WorkspaceHeader.tsx, apps/mobile/src/files/WorkspaceSwitcher.tsx, apps/mobile/src/files/WorkspaceGate.tsx, apps/mobile/src/files/workspaceStore.ts. Production behavior was not exercised; this revision is awaiting publication.",
   "related": [
     "hc-mobile-browse",
@@ -47,7 +47,7 @@ The role line can say Owner, Admin, or another configured role. When access is c
 
 A file opened from search or a deep link can belong to a different workspace than the one currently visible. The download manager records the file’s own workspace ID when available so an in-progress transfer keeps the correct label after a switch. For new browsing, search, uploads, Contacts backup, map pins, and duplicate review, treat the header workspace as authoritative.
 
-Creating a workspace from this picker switches to it immediately. The quick-create path does not offer a storage-region picker; the server chooses the nearest region.
+Creating a workspace from this picker switches to it immediately. The quick-create path does not offer a storage-region picker; the server picks a location near you, or Sydney if it can't tell where you are.
 
 ## Expected result
 

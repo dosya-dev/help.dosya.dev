@@ -2,13 +2,13 @@
 {
   "articleId": "hc-cli-install",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "dosya CLIをインストールする",
   "summary": "macOS、Linux、Windowsにdosya CLIをインストールし、実行ファイルを確認して安全に認証し、更新と削除の方法を確認します。",
   "category": "developers",
   "articleSlug": "cli-install",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "2026-10-14にソースを確認：src/pages/developer/cli.astro、apps/cli/package.json、.github/workflows/cli-release.yml、apps/api/src/pages/api/cli/install.ts、apps/api/src/pages/api/cli/latest.ts、apps/api/src/pages/api/cli/latest.unit.test.ts、apps/api/src/middleware.ts、apps/cli/src/index.ts、apps/cli/src/config.ts、apps/cli/src/commands/auth.ts、apps/cli/src/commands/workspace.ts、apps/cli/src/commands/upgrade.ts、apps/cli/src/commands/upgrade-policy.ts、apps/cli/src/commands/uninstall.ts、apps/cli/tests/unit/upgrade-host-guard.test.ts、apps/cli/tests/unit/upgrade-manifest-guard.test.ts、apps/web/src/components/api-keys/create-key-dialog.tsx。無関係なZapier画像を削除しました。既存のCLIインストール手順のライト／ダークの図には存在しないIntegrations CLIのコントロールが最初の手順に記載されていたため、再生成しました。本番環境でのインストールや認証は行っていません。ローカルリポジトリを確認し、本番環境の認証情報を使わずにコマンドを確認しました。",
   "related": [
     "hc-rest-api-connect",
@@ -61,7 +61,7 @@ sh dosya-install.sh
 
 最後のコマンドの前に内容を確認してください。インストールすると、`/usr/local/bin/dosya`に保存された既存の実行ファイルは置き換えられます。ローカルで元に戻す必要がある場合は、信頼できる古いバイナリを別に保存してください。インストーラーはバックアップを保持せず、バージョン選択フラグも提供しません。
 
-手動でダウンロードするには`https://api.dosya.dev/api/cli/latest?platform=linux`を使い、`linux`を表のセレクターに置き換えてください。ダウンロードしたファイルの名前を`dosya`に変更し、Unixでは実行可能にして、PATHに含まれるフォルダーに配置してください。インストールの参照先は公開されている[CLIページ](https://dosya.dev/developer/cli)であり、アプリ内の**連携 → CLI**コントロールではありません。
+手動でダウンロードするには`https://api.dosya.dev/api/cli/latest?platform=linux`を使い、`linux`を表のセレクターに置き換えてください。ダウンロードしたファイルの名前を`dosya`に変更し、Unixでは実行可能にして、PATHに含まれるフォルダーに配置してください。インストールの参照先は公開されている[CLIページ](https://dosya.dev/developer/cli/)であり、アプリ内の**連携 → CLI**コントロールではありません。
 
 ## Windowsにインストールする
 

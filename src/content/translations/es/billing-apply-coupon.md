@@ -2,13 +2,13 @@
 {
   "articleId": "hc-billing-apply-coupon",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Aplica una promoción o un cupón",
   "summary": "Valida el código promocional según el periodo elegido y los canjes disponibles. Comprueba la duración, la fila Descuento y el total final antes de comprar.",
   "category": "account",
   "articleSlug": "billing-apply-coupon",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-02",
   "verification": "Revisión de apps/web/src/components/billing/plan-chooser.tsx, apps/api/src/pages/api/billing/coupon/validate.ts, apps/api/src/lib/billing/promo-interval.ts y apps/api/src/lib/billing/promo-seats.ts. No se canjeó un código real ni se hicieron consultas de producción o Stripe.",
   "related": [
     "hc-billing-invoices",
@@ -20,8 +20,8 @@
     "descuento de facturación",
     "código promocional anual"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "d62cf33a55a19f5c8e455c275f9cb9f7a52cc60a138f47d70fa1719c2fef2a8d"
+  "sourceRevision": 7,
+  "sourceHash": "a92a1437342e368bce0badbac3e060a8976732c66c8616d7093bae4b113dcf5d"
 }
 ---
 Se valida el código para el carrito **Mensual** o **Anual** activo antes del pago o cambio de suscripción. Si es válido, aparece **Código [CODE] aplicado**, se añade **Descuento** y se recalcula **Total**. Validarlo no cobra a la cuenta ni consume el código.
@@ -38,7 +38,7 @@ Puede haber límites por periodo, caducidad, activación, canjes totales, duraci
 4. Introduce el código en **Código promocional** y elige **Aplicar**.
 5. Lee el aviso. El descuento de un uso dice **solo se aplica al primer pago**. Una promoción recurrente indica durante cuántos meses se aplica.
 6. Confirma que aparece **Descuento** en verde y que **Total** muestra el periodo `/mo` o `/yr` previsto.
-7. Si ya tienes suscripción, revisa también **Próxima factura estimada (con ajuste proporcional):**. El ahorro de la promoción y el ajuste proporcional son partes distintas del cálculo.
+7. Si ya tienes una suscripción, revisa también la línea del ajuste proporcional: **Cargo de hoy (ajuste proporcional)** si el cambio sale más caro, o **Próxima factura estimada (con ajuste proporcional)** si sale más barato. El descuento de la promoción y el ajuste proporcional se calculan por separado.
 8. Continúa solo si el resumen del proceso de pago o cambio sigue mostrando el plan, el periodo, el almacenamiento y el importe descontado previstos.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Vista de planes para elegir la suscripción de almacenamiento prevista antes de aplicar una promoción." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Identifica primero el plan de destino. El cupón cambia las condiciones de precio, sin cambiar por su cuenta el plan de almacenamiento elegido. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>

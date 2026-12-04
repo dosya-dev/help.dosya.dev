@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lan-transfer",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Enviar archivos entre dispositivos por la red local",
   "summary": "Empareja dos navegadores con un código de sala, transfiere archivos y resuelve problemas de conexión.",
   "category": "sharing",
   "articleSlug": "lan-transfer",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Traducción cotejada el 08/11/2026 con la guía inglesa de revisión 1, el catálogo español de la aplicación y las rutas de código citadas en la verificación inglesa. No se probó la función en una cuenta real ni en un dispositivo físico. Pendiente de revisión por una persona nativa.",
   "related": [
     "hc-share-file-bundle",
@@ -23,13 +23,13 @@
   "sourceHash": "135237ed447f822ce30a56de261df3bab64a9d7d0bdf1567eaf42e0ab004ba03"
 }
 ---
-Abre [Transferencia de archivos por LAN](https://dosya.dev/lan-transfer) en el navegador de cada dispositivo para enviar archivos locales por la misma red. No hace falta una cuenta de dosya. Empareja los navegadores con un código de sala. No hay una lista de dispositivos cercanos.
+Abre [Transferencia de archivos por LAN](https://dosya.dev/lan-transfer/) en el navegador de cada dispositivo para enviar archivos locales por la misma red. No hace falta una cuenta de dosya. Empareja los navegadores con un código de sala. No hay una lista de dispositivos cercanos.
 
 El contenido viaja directamente entre los dispositivos. Los servidores de dosya gestionan la sala y la conexión, así que ambos necesitan internet para conectarse. El archivo recibido se guarda mediante el navegador, no en tu espacio de trabajo de dosya.
 
 ## Envía y recibe un archivo
 
-1. Conecta ambos dispositivos a la misma red y abre [Transferencia de archivos por LAN](https://dosya.dev/lan-transfer) en ambos navegadores.
+1. Conecta ambos dispositivos a la misma red y abre [Transferencia de archivos por LAN](https://dosya.dev/lan-transfer/) en ambos navegadores.
 2. En el dispositivo emisor, selecciona **Send Files**.
 3. Comparte el código de sala. Usa **Copy code** si te resulta útil.
 4. En el receptor, selecciona **Receive Files**, introduce el código en **Enter Room Code** y selecciona **Connect**.

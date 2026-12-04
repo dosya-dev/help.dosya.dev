@@ -2,13 +2,13 @@
 {
   "articleId": "hc-cli-install",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "dosya.dev CLI kurun",
   "summary": "macOS, Linux veya Windows üzerinde dosya.dev CLI kurun. Yürütülebilir dosyayı doğrulayın. Güvenle kimlik doğrulayın. Güncelleme ve kaldırmayı öğrenin.",
   "category": "developers",
   "articleSlug": "cli-install",
   "status": "published",
-  "lastReviewed": "2026-10-22",
+  "lastReviewed": "2026-12-04",
   "verification": "Kaynak incelemesi 2026-10-14: src/pages/developer/cli.astro; apps/cli/package.json; .github/workflows/cli-release.yml; apps/api/src/pages/api/cli/install.ts; apps/api/src/pages/api/cli/latest.ts; apps/api/src/pages/api/cli/latest.unit.test.ts; apps/api/src/middleware.ts; apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/upgrade.ts; apps/cli/src/commands/upgrade-policy.ts; apps/cli/src/commands/uninstall.ts; apps/cli/tests/unit/upgrade-host-guard.test.ts; apps/cli/tests/unit/upgrade-manifest-guard.test.ts; apps/web/src/components/api-keys/create-key-dialog.tsx. İlgisiz Zapier görseli kaldırıldı. Önceki ilk adımda var olmayan Entegrasyonlar CLI denetimi belirtildiğinden mevcut açık/koyu CLI kurulum çizimi yeniden üretildi. Üretim kurulumu veya kimlik doğrulaması yapılmadı. Yerel kaynak incelemesi. Komutlar üretim erişim bilgileri olmadan kontrol edildi.",
   "related": [
     "hc-rest-api-connect",
@@ -61,7 +61,7 @@ sh dosya-install.sh
 
 Son komuttan önce inceleyin. Kurulum `/usr/local/bin/dosya` içindeki mevcut yürütülebilir dosyanın yerine geçer. Yerel geri dönüş gerekiyorsa güvenilir eski dosyayı ayrı saklayın. Yükleyici yedek tutmaz, sürüm seçme bayrağı sunmaz.
 
-Elle indirmede `https://api.dosya.dev/api/cli/latest?platform=linux` kullanın. `linux` yerine tablodaki seçiciyi koyun. İndirilen dosyaya `dosya` adını verin. Unix üzerinde yürütülebilir yapıp PATH üzerindeki klasöre koyun. Kurulum başvurusu herkese açık [CLI sayfasıdır](https://dosya.dev/developer/cli). Uygulamada **Integrations → CLI** denetimi değildir.
+Elle indirmede `https://api.dosya.dev/api/cli/latest?platform=linux` kullanın. `linux` yerine tablodaki seçiciyi koyun. İndirilen dosyaya `dosya` adını verin. Unix üzerinde yürütülebilir yapıp PATH üzerindeki klasöre koyun. Kurulum başvurusu herkese açık [CLI sayfasıdır](https://dosya.dev/developer/cli/). Uygulamada **Integrations → CLI** denetimi değildir.
 
 ## Windows üzerinde kurma
 

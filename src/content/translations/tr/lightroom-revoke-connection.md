@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Lightroom katalog bağlantısını geçersiz kılın",
   "summary": "Bir Lightroom katalog anahtarını geçersiz kılıp o bilgisayarın hemen oturumdan çıktığını doğrulayın. Önceden yayımlanan galerilerin neden çevrimiçi kaldığını öğrenin.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-10-22",
+  "lastReviewed": "2026-12-03",
   "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts ve apps/api/src/lib/lightroom/connect.ts üzerinden yerel kaynak incelemesi yapıldı. Lightroom katalog bağlantısını geçersiz kılma üretimde denenmedi. Bu revizyon yayımlanmayı bekliyor.",
   "related": [
     "hc-api-key",
@@ -34,7 +34,7 @@ Lightroom bağlantısını geçersiz kılmak, o bilgisayar için oluşturulan AP
 1. Kataloğu onaylayan dosya.dev hesabında **Entegrasyonlar → Lightroom Classic** sayfasını açın.
 2. **Lightroom bağlantılarınız** altında **Bilgisayar**, **Bağlanma tarihi**, **Son kullanım** değerlerini yayımlaması durdurulacak kurulumla eşleştirin.
 3. O satırın işlem menüsünde **Geçersiz kıl** seçeneğini seçin.
-4. **_computer_ bağlantısı geçersiz kılınsın mı?** sorusunu ve **O bilgisayardaki Lightroom Classic oturumu kapatıldı. Artık galeri yayımlayamaz. Önceden yayımlanan galeriler çevrimiçi kalır.** uyarısını okuyun.
+4. **_computer_ bağlantısı geçersiz kılınsın mı?** sorusunu ve **Onayladığınızda o bilgisayardaki Lightroom Classic oturumundan çıkış yapılır ve bu bilgisayardan artık galeri yayımlanamaz. Önceden yayımlanan galeriler çevrimiçi kalır.** uyarısını okuyun.
 5. Yıkıcı **Geçersiz kıl** düğmesini bir kez seçip **Bağlantı geçersiz kılındı — Bu kataloğun dosya.dev oturumu kapatıldı.** mesajını bekleyin. Satır, sayfayı yenilemeden kaybolmalıdır.
 6. İlgili bilgisayarda zararsız durum yenilemesi yapın. Katalog yeniden yayımlayacaksa tarayıcı onayıyla bağlayın. Geçersiz kılınan anahtar geri yüklenemez.
 

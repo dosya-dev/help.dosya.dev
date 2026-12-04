@@ -2,13 +2,13 @@
 {
   "articleId": "hc-billing-apply-coupon",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "プロモーションやクーポンを適用する",
   "summary": "選択した請求間隔と残りの利用枠に対してプロモーションコードを検証し、購入前に適用期間、割引行、最終合計を確認します。",
   "category": "account",
   "articleSlug": "billing-apply-coupon",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-02",
   "verification": "apps/web/src/components/billing/plan-chooser.tsx、apps/api/src/pages/api/billing/coupon/validate.ts、apps/api/src/lib/billing/promo-interval.ts、apps/api/src/lib/billing/promo-seats.tsを使って確認しました。実際のコードの引き換えや本番環境またはStripeへの照会は行っていません。",
   "related": [
     "hc-billing-invoices",
@@ -20,8 +20,8 @@
     "請求 割引",
     "年払い プロモーションコード"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "d62cf33a55a19f5c8e455c275f9cb9f7a52cc60a138f47d70fa1719c2fef2a8d"
+  "sourceRevision": 7,
+  "sourceHash": "a92a1437342e368bce0badbac3e060a8976732c66c8616d7093bae4b113dcf5d"
 }
 ---
 プロモーションコードは支払いまたはサブスクリプションの更新前に、現在の**月払い**または**年払い**のカートに対して検証されます。有効な場合は**コード[CODE]を適用しました。**と表示され、**割引**の行が追加され、**合計**が再計算されます。検証だけではアカウントへの請求やコードの消費は行われません。
@@ -38,7 +38,7 @@
 4. **プロモーションコード**にコードを入力し、**適用**を選択します。
 5. 適用されたことを示すメッセージを確認します。1回限りの割引では**割引は初回のお支払いにのみ適用されます。**と表示され、繰り返しのプロモーションでは適用月数が表示されます。
 6. 緑色の**割引**の行が表示され、**合計**に希望する`/月`または`/年`の期間が表示されていることを確認します。
-7. 既存のサブスクリプションでは、**次回の請求書の見積もり（日割り計算込み）**も確認します。プロモーションによる割引と日割り計算は別々に計算されます。
+7. サブスクリプションを利用中の場合は、日割り計算の行も確認します。料金が上がる変更では**本日の請求額（日割り計算）**、料金が下がる変更では**次回の請求書の見積もり（日割り計算込み）**と表示されます。プロモーションの割引と日割り計算の金額は別々に算出されます。
 8. チェックアウトまたは更新の概要に希望するプラン、請求間隔、ストレージ、割引後の金額が表示されていることを確認してから進みます。
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="請求プロモーションを適用する前に対象のストレージサブスクリプションを選択するためのプラン概要。" width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>まず変更先のプランを確認してください。クーポンは価格条件を変更しますが、選択したストレージプランを自動的に変更することはありません。<a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">スクリーンショットを原寸大で開く</a>。</figcaption></figure>

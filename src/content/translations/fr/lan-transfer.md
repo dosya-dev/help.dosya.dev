@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lan-transfer",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Transférer des fichiers sur un réseau local",
   "summary": "Associez deux navigateurs avec un code de salon et envoyez un fichier entre appareils sur le même réseau.",
   "category": "sharing",
   "articleSlug": "lan-transfer",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 1 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
   "related": [
     "hc-share-file-bundle",
@@ -23,13 +23,13 @@
   "sourceHash": "135237ed447f822ce30a56de261df3bab64a9d7d0bdf1567eaf42e0ab004ba03"
 }
 ---
-Utilisez [LAN File Transfer](https://dosya.dev/lan-transfer) dans un navigateur sur chaque appareil pour envoyer des fichiers locaux sur le même réseau. Aucun compte dosya n’est nécessaire. Associez les navigateurs avec un code de salon : il n’existe pas de liste d’appareils à proximité.
+Utilisez [LAN File Transfer](https://dosya.dev/lan-transfer/) dans un navigateur sur chaque appareil pour envoyer des fichiers locaux sur le même réseau. Aucun compte dosya n’est nécessaire. Associez les navigateurs avec un code de salon : il n’existe pas de liste d’appareils à proximité.
 
 Le contenu des fichiers passe directement entre les appareils. Les serveurs de dosya gèrent le salon et l’établissement de la connexion. Gardez donc un accès Internet pendant cette étape. Le navigateur enregistre le fichier reçu ; il ne l’ajoute pas à votre espace de travail dosya.
 
 ## Étapes : envoyer et recevoir un fichier
 
-1. Connectez les deux appareils au même réseau et ouvrez [LAN File Transfer](https://dosya.dev/lan-transfer) dans leurs navigateurs.
+1. Connectez les deux appareils au même réseau et ouvrez [LAN File Transfer](https://dosya.dev/lan-transfer/) dans leurs navigateurs.
 2. Sur l’appareil émetteur, sélectionnez **Send Files**.
 3. Communiquez le code de salon affiché au destinataire. Utilisez **Copier le code** si nécessaire.
 4. Sur l’appareil récepteur, sélectionnez **Receive Files**, saisissez le code sous **Enter Room Code** et sélectionnez **Connecter**.

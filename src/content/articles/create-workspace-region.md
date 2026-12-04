@@ -2,13 +2,13 @@
 {
   "articleId": "hc-create-workspace-region",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Creating a workspace and choosing its storage location",
   "summary": "Understand the automatically created personal workspace, create another workspace and choose the permanent storage location before adding files.",
   "category": "workspaces",
   "articleSlug": "create-and-choose-region",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-03",
   "verification": "Verified the current English workspace creation flow on 2026-10-12 with an isolated owner account. The live capture searched the location catalog, selected Sydney Australia, submitted the form, confirmed the new workspace through the API with default_region ap-southeast-2 and reopened it from the two-workspace switcher. Current-source API tests cover suggested locations, valid and unknown region codes, fallback selection, owner membership, storage allocation checks, workspace caps and refusal of post-creation location edits. Cross-region file migration and production object placement were not exercised for this article. Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed.",
   "related": [
     "hc-navigate-web-app",
@@ -29,13 +29,13 @@
 ---
 Every new account receives a personal workspace automatically. Dosya chooses that first workspace's location from the signup request's geographic suggestion, with a platform fallback when no location signal is available.
 
-When you create an additional workspace, you choose its storage location in the creation form. The choice is fixed for that workspace, and new files in it use the workspace location. Check the location before creating the workspace and before uploading data that has geographic or contractual requirements.
+When you create an additional workspace, you choose its storage location in the creation form. The choice is fixed for that workspace, and new files go to the storage area that location belongs to. Check the location before creating the workspace and before uploading data that has geographic or contractual requirements.
 
 ## Before you start
 
 - Sign in to the web app and decide whether you need a separate workspace. A folder in an existing workspace may be enough when the files, team and policies can remain together.
 - Estimate the storage you intend to allocate. The optional workspace storage limit cannot exceed the unallocated amount shown by the form.
-- Choose a location based on your own operational, contractual and legal requirements. A city label by itself does not certify compliance with a particular law or standard.
+- Choose a location based on your own operational, contractual and legal requirements. A city label is not a promise that files stay in that city or country, and it does not certify compliance with a particular law or standard. Only the nine EU member-state locations guarantee that files stay in EU data centres; London and Istanbul do not.
 - Do not upload files until you have confirmed the new workspace name and location. The location field cannot be edited after creation.
 
 ## Understand your first personal workspace
@@ -80,9 +80,9 @@ The new workspace appears in the switcher, becomes active and displays the locat
 
 ## Choosing a location
 
-The location is a workspace-level choice. Every ordinary file uploaded to that workspace is labelled with the workspace's location. The picker groups entries by continent and lets you search a city, country or region code.
+The location is a workspace-level choice. Every ordinary file uploaded to that workspace carries the workspace's location label. The 46 locations share seven storage areas, so several labels store files in the same place. The picker groups entries by continent and lets you search a city, country or region code.
 
-Use a nearby location when latency is your main concern, but consider where collaborators work and what your organization requires. The transfer route a request takes and the location chosen for durable workspace storage are different concepts; a nearby network edge does not change the workspace's selected location.
+Use a nearby location when latency is your main concern, but consider where collaborators work and what your organization requires. The transfer route a request takes and the storage area your chosen location belongs to are different things; a nearby network edge does not change the workspace's selected location.
 
 The web form prevents an unknown region code from being selected, and the API rejects unknown codes. If the location list cannot load, the form can let the server choose its current suggestion rather than permanently blocking workspace creation. Wait for the catalog and make an explicit choice when location matters to you.
 

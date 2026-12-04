@@ -2,14 +2,14 @@
 {
   "articleId": "hc-billing-apply-coupon",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Apply a promotion or coupon",
   "summary": "Validate a Promo code against the selected billing interval and available seats, then verify its duration, Discount row and final total before purchase.",
   "category": "account",
   "articleSlug": "billing-apply-coupon",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Reviewed from apps/web/src/components/billing/plan-chooser.tsx, apps/api/src/pages/api/billing/coupon/validate.ts, apps/api/src/lib/billing/promo-interval.ts, and apps/api/src/lib/billing/promo-seats.ts. No real code was redeemed and no production or Stripe lookup occurred.",
+  "lastReviewed": "2026-12-02",
+  "verification": "Reviewed from apps/web/src/components/billing/plan-chooser.tsx, apps/api/src/pages/api/billing/coupon/validate.ts, apps/api/src/lib/billing/promo-interval.ts, and apps/api/src/lib/billing/promo-seats.ts. No real code was redeemed and no production or Stripe lookup occurred. The proration line was source-checked on 2026-12-02 against apps/web/src/components/billing/cart-receipt.tsx and apps/api/src/lib/billing/charge-timing.ts: a change that costs more, or switches between Monthly and Annual, is charged at once and shows Charged today (prorated); one that costs less shows Estimated next invoice (incl. proration).",
   "related": [
     "hc-billing-invoices",
     "hc-plan-choose"
@@ -36,7 +36,7 @@ Codes can be limited by billing interval, expiration, activation status, total r
 4. Enter the code in **Promo code** and select **Apply**.
 5. Read the success copy. A one-use discount says **discounts your first payment only**; a repeating promotion states how many months it applies.
 6. Confirm a green **Discount** line appears and that **Total** shows the expected `/mo` or `/yr` period.
-7. For an existing subscription, also review **Estimated next invoice (incl. proration)**. Promotion savings and proration are separate parts of the calculation.
+7. For an existing subscription, also review the proration line: **Charged today (prorated)** for a change that costs more, or **Estimated next invoice (incl. proration)** for one that costs less. Promotion savings and proration are separate parts of the calculation.
 8. Continue only after the checkout or update summary still displays the intended plan, interval, storage, and discounted amount.
 
 <figure class="help-screenshot"><a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp"><img src="/screenshots/free-plan-at-a-glance-2026-10-12.webp" alt="Plan overview reference for choosing the intended storage subscription before applying a billing promotion." width="704" height="657" loading="lazy" decoding="async" /></a><figcaption>Identify the destination plan first; a coupon changes price terms and does not silently change the selected storage plan. <a href="/screenshots/free-plan-at-a-glance-2026-10-12.webp">Open full-size screenshot</a>.</figcaption></figure>

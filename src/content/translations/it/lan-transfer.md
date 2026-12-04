@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lan-transfer",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Inviare file tra dispositivi sulla stessa rete",
   "summary": "Associa due browser con un codice della stanza per inviare file sulla stessa rete, salvare quelli ricevuti e risolvere problemi di connessione o stanze non trovate.",
   "category": "sharing",
   "articleSlug": "lan-transfer",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-04",
   "verification": "Codice esaminato localmente il 2026-11-08 rispetto a src/pages/lan-transfer.astro, apps/api/src/lib/lan-transfer.ts, apps/api/src/pages/api/lan-transfer/create.ts, apps/api/src/pages/api/lan-transfer/join.ts. Non è stato eseguito alcun test di trasferimento su dispositivi fisici o tra browser su due dispositivi. Restano da verificare l’associazione alla stanza, il trasferimento sulla rete locale e il download da parte del destinatario.",
   "related": [
     "hc-share-file-bundle",
@@ -24,13 +24,13 @@
   "sourceHash": "135237ed447f822ce30a56de261df3bab64a9d7d0bdf1567eaf42e0ab004ba03"
 }
 ---
-Usa [LAN File Transfer](https://dosya.dev/lan-transfer) in un browser su ciascun dispositivo per inviare file locali sulla stessa rete. Non serve un account dosya. Associa i browser con un codice della stanza; non c’è un elenco di dispositivi vicini da cui scegliere.
+Usa [LAN File Transfer](https://dosya.dev/lan-transfer/) in un browser su ciascun dispositivo per inviare file locali sulla stessa rete. Non serve un account dosya. Associa i browser con un codice della stanza; non c’è un elenco di dispositivi vicini da cui scegliere.
 
 Il contenuto dei file viaggia direttamente tra i dispositivi. I server di dosya gestiscono la stanza e la configurazione della connessione: mantieni quindi attivo l’accesso a Internet durante la connessione. Il browser salva il file ricevuto senza aggiungerlo allo spazio di lavoro dosya.
 
 ## Passaggi: inviare e ricevere un file
 
-1. Collega entrambi i dispositivi alla stessa rete e apri [LAN File Transfer](https://dosya.dev/lan-transfer) in entrambi i browser.
+1. Collega entrambi i dispositivi alla stessa rete e apri [LAN File Transfer](https://dosya.dev/lan-transfer/) in entrambi i browser.
 2. Sul dispositivo che invia, seleziona **Send Files**.
 3. Condividi il codice della stanza visualizzato con la persona che riceve i file. Se utile, usa **Copia codice**.
 4. Sul dispositivo che riceve, seleziona **Receive Files**, inserisci il codice sotto **Enter Room Code** e seleziona **Collega**.

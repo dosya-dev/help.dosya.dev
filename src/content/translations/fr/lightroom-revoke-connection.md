@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Révoquer une connexion de catalogue Lightroom",
   "summary": "Révoquez la clé d’un catalogue Lightroom, vérifiez la déconnexion immédiate de cet ordinateur et comprenez pourquoi les galeries déjà publiées restent en ligne.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-10-30",
+  "lastReviewed": "2026-12-03",
   "verification": "Sources vérifiées localement le 14/10/2026 dans apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts et apps/api/src/lib/lightroom/connect.ts. Le parcours « Révoquer une connexion de catalogue Lightroom » n’a pas été testé en production ; cette révision attend sa publication.",
   "related": [
     "hc-api-key",
@@ -34,7 +34,7 @@ Révoquer une connexion Lightroom supprime la clé API créée pour cet ordinate
 1. Ouvrez **Intégrations → Lightroom Classic** dans le compte dosya qui a autorisé le catalogue.
 2. Dans **Vos connexions Lightroom**, faites correspondre **Ordinateur**, **Connexion** et **Dernière utilisation** à l’installation qui doit cesser de publier.
 3. Ouvrez le menu d’actions de cette ligne et choisissez **Révoquer**.
-4. Lisez **Révoquer _ordinateur_ ?** et son avertissement : **Lightroom Classic sur cet ordinateur est déconnecté et ne peut plus publier. Les galeries déjà publiées restent en ligne.**
+4. Lisez **Révoquer _ordinateur_ ?** et son avertissement : **Lightroom Classic sera déconnecté sur cet ordinateur et ne pourra plus publier. Les galeries déjà publiées restent en ligne.**
 5. Confirmez la suppression une seule fois avec le bouton **Révoquer**, puis attendez **Connexion révoquée — Ce catalogue est déconnecté de dosya.** La ligne doit disparaître sans rechargement de page.
 6. Sur l’ordinateur concerné, actualisez l’état sans rien modifier. Si ce catalogue doit republier, reconnectez-le via l’autorisation du navigateur. La clé révoquée ne peut pas être restaurée.
 

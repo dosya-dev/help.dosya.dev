@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lan-transfer",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "Send files between devices on the same network",
   "summary": "Pair two browsers with a room code to send files on the same network, save received files, and resolve missing rooms or connection failures.",
   "category": "sharing",
   "articleSlug": "lan-transfer",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Source-reviewed locally on 2026-11-08 against src/pages/lan-transfer.astro, apps/api/src/lib/lan-transfer.ts, apps/api/src/pages/api/lan-transfer/create.ts, apps/api/src/pages/api/lan-transfer/join.ts. No physical-device or two-device browser transfer test was performed. Room pairing, local-network transfer, and receiver download testing remain pending.",
   "related": [
     "hc-share-file-bundle",
@@ -22,13 +22,13 @@
   ]
 }
 ---
-Use [LAN File Transfer](https://dosya.dev/lan-transfer) in a browser on each device to send local files across the same network. No dosya account is required. Pair the browsers with a room code; there is no list of nearby devices to select.
+Use [LAN File Transfer](https://dosya.dev/lan-transfer/) in a browser on each device to send local files across the same network. No dosya account is required. Pair the browsers with a room code; there is no list of nearby devices to select.
 
 File contents travel directly between the devices. dosya's servers handle the room and connection setup, so keep internet access available while connecting. A received file is saved through the browser rather than added to your dosya workspace.
 
 ## Steps: send and receive a file
 
-1. Connect both devices to the same network and open [LAN File Transfer](https://dosya.dev/lan-transfer) in both browsers.
+1. Connect both devices to the same network and open [LAN File Transfer](https://dosya.dev/lan-transfer/) in both browsers.
 2. On the sending device, select **Send Files**.
 3. Share the displayed room code with the person receiving the files. Use **Copy code** if helpful.
 4. On the receiving device, select **Receive Files**, enter the code under **Enter Room Code**, and select **Connect**.

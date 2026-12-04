@@ -2,13 +2,13 @@
 {
   "articleId": "hc-s3-correct-endpoint-region",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Correct an S3 endpoint or region mismatch",
   "summary": "Correct the Dosya S3 base path, path-style mode, workspace bucket, and signing inputs; use us-east-1 as the published, tested client default.",
   "category": "integrations",
   "articleSlug": "s3-correct-endpoint-region",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-03",
   "verification": "Locally reviewed for “Correct an S3 endpoint or region mismatch” against the released implementation on 2026-10-14: `apps/web/src/lib/integrations.ts`, `apps/api/src/pages/s3/[...path].ts`, `apps/api/src/lib/s3/auth.ts`, `packages/prod-smoke/src/lanes/s3.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described.",
   "related": [
     "hc-s3-connect",
@@ -30,7 +30,7 @@ Dosya’s S3 gateway lives below the API host. The released client setup uses en
 
 Use an S3 credential whose parent API key allows the **S3 gateway**. The user must still belong to the bucket workspace, and their role needs S3 access; listing objects additionally needs file access.
 
-The signer region is protocol configuration, not the physical storage location of uploaded bytes. Dosya stores new objects in the workspace’s configured region. Its client instructions and compatibility response publish `us-east-1`, while signature verification derives the signing key from the region and service written in each request’s credential scope.
+The signer region is protocol configuration, not the physical storage location of uploaded bytes. Dosya stores new objects in the storage area of the workspace’s location. Its client instructions and compatibility response publish `us-east-1`, while signature verification derives the signing key from the region and service written in each request’s credential scope.
 
 ## Steps
 

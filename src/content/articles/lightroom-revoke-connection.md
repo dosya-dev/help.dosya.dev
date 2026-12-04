@@ -2,13 +2,13 @@
 {
   "articleId": "hc-lightroom-revoke-connection",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Revoke a Lightroom catalog connection",
   "summary": "Revoke one Lightroom catalog key, confirm that computer is signed out immediately, and understand why its previously published galleries stay online.",
   "category": "integrations",
   "articleSlug": "lightroom-revoke-connection",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-03",
   "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/lightroom.tsx, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/lightroom/connection.ts, and apps/api/src/lib/lightroom/connect.ts. Production behavior for “Revoke a Lightroom catalog connection” was not exercised; this revision is awaiting publication.",
   "related": [
     "hc-api-key",
@@ -32,7 +32,7 @@ Revoking a Lightroom connection deletes the API key created for that computer. I
 1. Open **Integrations → Lightroom Classic** in the Dosya account that approved the catalog.
 2. Under **Your Lightroom connections**, match the **Computer**, **Connected** and **Last used** values to the installation that must stop publishing.
 3. Open that row’s actions menu and choose **Revoke**.
-4. Read **Revoke _computer_?** and its warning: **Lightroom Classic on that computer is signed out and can no longer publish. Galleries already published stay online.**
+4. Read **Revoke _computer_?** and its warning: **Lightroom Classic on that computer will be signed out and can't publish anymore. Galleries already published stay online.**
 5. Choose the destructive **Revoke** button once and wait for **Connection revoked — That catalog is signed out of dosya.** The row should disappear without a page reload.
 6. On the affected computer, run a harmless status refresh. If that catalog should publish again, reconnect through browser approval. The revoked key cannot be restored.
 
