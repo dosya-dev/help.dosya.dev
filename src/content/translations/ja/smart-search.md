@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "スマート検索でファイルを探す",
   "summary": "スマート検索を有効にして文書内のテキストや写真の内容を探し、インデックス作成とフォルダーの除外を管理し、プライバシーとプランの利用枠を理解します。",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-04",
   "verification": "2026-11-08にapps/web/src/pages/settings/ai-search.tsx、apps/web/src/pages/search.tsx、apps/web/src/components/dashboard/ai-search-card.tsx、apps/web/src/components/billing/ai-processing-card.tsx、apps/web/src/lib/ai-search.ts、apps/web/src/i18n/messages/en.json、apps/api/src/pages/api/workspaces/[id]/ai-search.ts、apps/api/src/lib/ai-search/settings.ts、apps/api/src/lib/ai-search/entitlement.ts、apps/api/src/lib/ai-search/extract.ts、apps/api/src/lib/ai-search/providers.ts、apps/api/src/lib/ai-search/content-search-core.ts、apps/api/src/lib/workspace-do/repo/ai.ts、apps/api/migrations/0466_ai_search.sql、apps/api/migrations/0492_ai_search_addons.sql、apps/api/migrations/0495_pricing_2026_11.sql、apps/api/src/lib/plans.ts、apps/api/src/pages/api/billing/catalog.ts、src/lib/smart-search.ts、src/lib/pricing-page.ts、src/pages/smart-search.astroの実装をローカルで確認しました。実際のインデックス作成、検索品質、本番環境の利用権やリージョンの動作はテストしていません。プラン表はmigration 0466の出荷時の既定値を使用し、src/lib/smart-search.tsで照合しました。migration 0495ではより大きな容量にBusinessの制限が適用されます。本番環境のカタログ上書きと購入済みアドオンは確認していません。ダッシュボードと請求画面にアカウントの実効上限が表示されます。",
   "related": [
     "hc-search-files",
@@ -45,7 +45,7 @@
 
 インデックスの作成により、対象ファイルの内容を検索できるようになります。ダッシュボードの**AI検索**カードには**インデックス済み**、**待機中**と、ワークスペースの**画像**と**ドキュメント**の使用量と上限が表示されます。
 
-対応ファイルにはPDFとDOCXの文書、JPEG、PNG、WebP、HEIC、HEIFの画像があります。対応拡張子でもすべてのファイルを読み取れるとは限りません。25 MiBを超える文書はインデックス化されず、長い文書は一部だけが対象になる場合があります。この機能は動画や音声の内容を検索しません。
+対応ファイルは、PDFとDOCXの文書、テキストファイル（TXT、Markdown、CSV、TSV、JSON、LOG、YAML、XML）、およびJPEG、PNG、WebP、HEIC、HEIFの画像です。対応拡張子でもすべてのファイルを読み取れるとは限りません。25 MiBを超える文書はインデックス化されず、長い文書は一部だけが対象になる場合があります。この機能は動画や音声の内容を検索しません。
 
 インデックスの作成中も検索できます。待機中のファイルは内容の検索結果に表示される前に、ファイル名の結果に表示される場合があります。
 

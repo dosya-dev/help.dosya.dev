@@ -45,7 +45,8 @@ function htmlFiles(dir, out = []) {
 
 // Executable inline scripts only: no src, and a JavaScript type or none.
 // JSON-LD and other data blocks are never executed, so the CSP ignores them.
-const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+// The end tag may carry whitespace or junk before '>' (`</script >`); HTML still closes there.
+const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi;
 const found = new Map();
 const handlers = [];
 for (const file of htmlFiles(DIST)) {

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "de",
-  "revision": 3,
+  "revision": 4,
   "title": "Dateien mit Smart Search finden",
   "summary": "Aktivieren Sie die Inhaltssuche für Dokumente und Fotos, verwalten Sie Indexierung und Ausschlüsse und prüfen Sie Datenschutz und Tarifgrenzen.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Deutsche Übersetzung am 08.11.2026 mit englischer Revision 1, deutscher Terminologieliste und deutschem UI-Katalog abgeglichen. Die Produktquellen und Grenzen der Quellprüfung stehen in der englischen Fassung. Kein zusätzlicher Test mit einem echten Konto oder Dienst.",
   "related": [
     "hc-search-files",
@@ -40,7 +40,7 @@ Wenn **Die KI-Suche ist für diesen Workspace nicht verfügbar** erscheint, kann
 
 Durch die Indexierung werden Inhalte geeigneter Dateien durchsuchbar. Die Karte **KI-Suche** in der Übersicht zeigt **Indexiert**, **Wartet** sowie die Nutzung von **Bilder** und **Dokumente** gegenüber den Workspace-Grenzen.
 
-Unterstützt werden PDF- und DOCX-Dokumente sowie Bilder in JPEG, PNG, WebP, HEIC und HEIF. Eine passende Dateiendung garantiert nicht, dass jede Datei gelesen werden kann. Dokumente über 25 MiB werden nicht indexiert; lange Dokumente können nur teilweise erfasst werden. Video- und Audioinhalte werden mit dieser Funktion nicht durchsucht.
+Unterstützt werden PDF- und DOCX-Dokumente, Textdateien (TXT, Markdown, CSV, TSV, JSON, LOG, YAML und XML) sowie Bilder in JPEG, PNG, WebP, HEIC und HEIF. Eine passende Dateiendung garantiert nicht, dass jede Datei gelesen werden kann. Dokumente über 25 MiB werden nicht indexiert; lange Dokumente können nur teilweise erfasst werden. Video- und Audioinhalte werden mit dieser Funktion nicht durchsucht.
 
 Sie können bereits während der Indexierung suchen. Eine wartende Datei kann in Ergebnissen nach Dateinamen erscheinen, bevor sie in Inhaltsergebnissen auftaucht.
 

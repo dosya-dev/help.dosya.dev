@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "es",
-  "revision": 3,
+  "revision": 4,
   "title": "Buscar contenido con Smart Search",
   "summary": "Activa la búsqueda con IA, consulta qué archivos se indexan, busca por contenido y comprueba la privacidad y los límites del plan.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Traducción cotejada el 08/11/2026 con la guía inglesa de revisión 1, los catálogos españoles de la aplicación y las rutas de código citadas en la verificación inglesa. No se probó la función en una cuenta real ni en un dispositivo físico. Pendiente de revisión por una persona nativa.",
   "related": [
     "hc-search-files",
@@ -43,7 +43,7 @@ Si aparece **La búsqueda con IA no está disponible en este espacio de trabajo*
 
 La tarjeta **Búsqueda con IA** del panel muestra **Indexados**, **En espera** y el uso de **Imágenes** y **Documentos** frente a los límites del espacio.
 
-Se admiten documentos PDF y DOCX e imágenes JPEG, PNG, WebP, HEIC y HEIF. Una extensión admitida no garantiza que se pueda leer el archivo. No se indexan documentos de más de 25 MiB y los muy largos pueden indexarse solo en parte. Esta función no busca dentro de vídeos ni de audio.
+Se admiten documentos PDF y DOCX, archivos de texto (TXT, Markdown, CSV, TSV, JSON, LOG, YAML y XML) e imágenes JPEG, PNG, WebP, HEIC y HEIF. Una extensión admitida no garantiza que se pueda leer el archivo. No se indexan documentos de más de 25 MiB y los muy largos pueden indexarse solo en parte. Esta función no busca dentro de vídeos ni de audio.
 
 Puedes buscar mientras continúa la indexación. Un archivo pendiente quizá aparezca por nombre antes de aparecer en los resultados por contenido.
 

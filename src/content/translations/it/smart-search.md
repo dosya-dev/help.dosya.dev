@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Trovare file con Smart Search",
   "summary": "Attiva Smart Search per trovare testo nei documenti e contenuti delle foto, gestisci indicizzazione ed esclusioni e scopri privacy e quote del piano.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-10",
+  "lastReviewed": "2026-12-04",
   "verification": "Sorgenti esaminati localmente il 2026-11-08 rispetto a apps/web/src/pages/settings/ai-search.tsx, apps/web/src/pages/search.tsx, apps/web/src/components/dashboard/ai-search-card.tsx, apps/web/src/components/billing/ai-processing-card.tsx, apps/web/src/lib/ai-search.ts, apps/web/src/i18n/messages/en.json, apps/api/src/pages/api/workspaces/[id]/ai-search.ts, apps/api/src/lib/ai-search/settings.ts, apps/api/src/lib/ai-search/entitlement.ts, apps/api/src/lib/ai-search/extract.ts, apps/api/src/lib/ai-search/providers.ts, apps/api/src/lib/ai-search/content-search-core.ts, apps/api/src/lib/workspace-do/repo/ai.ts, apps/api/migrations/0466_ai_search.sql, apps/api/migrations/0492_ai_search_addons.sql, apps/api/migrations/0495_pricing_2026_11.sql, apps/api/src/lib/plans.ts, apps/api/src/pages/api/billing/catalog.ts, src/lib/smart-search.ts, src/lib/pricing-page.ts e src/pages/smart-search.astro. Non sono stati testati indicizzazione reale, qualità della ricerca, capacità di produzione o comportamento regionale. La tabella usa i valori predefiniti della migrazione 0466, confrontati con src/lib/smart-search.ts; la migrazione 0495 assegna alle dimensioni maggiori i limiti Business. Non verificati eventuali valori di catalogo di produzione o opzioni acquistate. Panoramica e Fatturazione mostrano i limiti effettivi dell’account.",
   "related": [
     "hc-search-files",
@@ -45,7 +45,7 @@ Se la pagina mostra **La ricerca con IA non è disponibile per questo spazio di 
 
 L’indicizzazione rende ricercabili i contenuti idonei. La scheda **Ricerca con IA** della panoramica mostra **Indicizzati**, **In attesa** e l’uso di **Immagini** e **Documenti** rispetto ai limiti dello spazio di lavoro.
 
-Sono supportati documenti PDF e DOCX e immagini JPEG, PNG, WebP, HEIC e HEIF. Un’estensione supportata non garantisce la lettura di ogni file. I documenti oltre 25 MiB non vengono indicizzati e quelli lunghi possono esserlo solo in parte. La funzione non cerca nei contenuti di video e audio.
+Sono supportati documenti PDF e DOCX, file di testo (TXT, Markdown, CSV, TSV, JSON, LOG, YAML e XML) e immagini JPEG, PNG, WebP, HEIC e HEIF. Un’estensione supportata non garantisce la lettura di ogni file. I documenti oltre 25 MiB non vengono indicizzati e quelli lunghi possono esserlo solo in parte. La funzione non cerca nei contenuti di video e audio.
 
 Puoi cercare durante l’indicizzazione. Un file ancora in attesa può comparire nei risultati per nome prima che in quelli per contenuto.
 

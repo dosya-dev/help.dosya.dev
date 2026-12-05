@@ -1643,7 +1643,9 @@ const iconPaths={
 };
 const icon=kind=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[kind]??iconPaths.document}</svg>`;
 const esc=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const clean=value=>value.replace(/<[^>]+>/g,'').replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*_`#]/g,'').replace(/\s+/g,' ').trim();
+// Repeat until stable so a nested fragment like `<sc<x>ript>` can't leave a tag behind.
+const stripTags=value=>{let prev;do{prev=value;value=value.replace(/<[^>]+>/g,'');}while(value!==prev);return value;};
+const clean=value=>stripTags(value).replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*_`#]/g,'').replace(/\s+/g,' ').trim();
 function splitStep(value){
   const text=clean(value).replace(/[.;:]$/,'');
   const candidates=[...text.matchAll(/[,;:]\s+|\s+(?:and then|then|and)\s+/gi)].map(match=>match.index).filter(index=>index>=24&&index<=64);

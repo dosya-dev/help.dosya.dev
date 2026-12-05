@@ -30,11 +30,12 @@ export function translationRouteMap(root,locale='tr',{includeDrafts=false}={}){
 }
 export function localizeHelpUrl(value,locale,routes){
   if((locale==='en'||!locales.includes(locale))||typeof value!=='string')return value;
-  if(!value.startsWith('/')&&!value.startsWith(origin+'/'))return value;
+  const absolute=value.startsWith(origin+'/');
+  if(!absolute&&!value.startsWith('/'))return value;
   const url=new URL(value,origin);if(url.origin!==origin)return value;
   const route=routes.get(url.pathname);if(!route)return value;
   const fragment=url.hash.slice(1);const hash=fragment?`#${route.fragments[decodeURIComponent(fragment)]??fragment}`:'';
-  return `${value.startsWith(origin)?origin:''}${route.path}${url.search}${hash}`;
+  return `${absolute?origin:''}${route.path}${url.search}${hash}`;
 }
 export function localizeMarkdownLinks(body,locale,routes){
   const code=[];

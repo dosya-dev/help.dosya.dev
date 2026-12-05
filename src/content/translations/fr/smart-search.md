@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Rechercher dans les fichiers et les photos avec Smart Search",
   "summary": "Activez la Recherche IA, vérifiez l’indexation, recherchez le contenu et consultez les limites de votre forfait.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Traduction comparée le 08/11/2026 au guide anglais de révision 1 et à ses étapes. Les contrôles de la source sont décrits dans la vérification du guide anglais. Aucun essai avec un compte réel ni sur un appareil physique n’a été effectué pour cette traduction.",
   "related": [
     "hc-search-files",
@@ -42,7 +42,7 @@ Si la page indique **La recherche IA n’est pas disponible pour cet espace de t
 
 L’indexation permet de retrouver le contenu des fichiers admissibles. La carte **Recherche IA** du tableau de bord affiche **Indexés**, **En attente** et l’utilisation des quotas **Images** et **Documents** de l’espace de travail.
 
-Les types compatibles comprennent les documents PDF et DOCX, ainsi que les images JPEG, PNG, WebP, HEIC et HEIF. Une extension compatible ne garantit pas que chaque fichier pourra être lu. Les documents de plus de 25 Mio ne sont pas indexés et les documents longs peuvent n’être indexés qu’en partie. Les contenus vidéo et audio ne sont pas recherchés par cette fonction.
+Les types compatibles comprennent les documents PDF et DOCX, les fichiers texte (TXT, Markdown, CSV, TSV, JSON, LOG, YAML et XML), ainsi que les images JPEG, PNG, WebP, HEIC et HEIF. Une extension compatible ne garantit pas que chaque fichier pourra être lu. Les documents de plus de 25 Mio ne sont pas indexés et les documents longs peuvent n’être indexés qu’en partie. Les contenus vidéo et audio ne sont pas recherchés par cette fonction.
 
 Vous pouvez chercher pendant l’indexation. Un fichier en attente peut apparaître dans les résultats par nom avant d’apparaître dans les résultats par contenu.
 

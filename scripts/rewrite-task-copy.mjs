@@ -7,7 +7,9 @@ import {auditArticles,normalizeSentence,parseRawArticle} from './audit-content.m
 const app=fileURLToPath(new URL('..',import.meta.url));
 const reviewDate='2026-10-14';
 const evidence='Visual and repeated copy reviewed against this guide’s existing task instructions and screenshot subject; migration: apps/help/scripts/rewrite-task-copy.mjs. No product behavior or image assets changed.';
-const plain=value=>String(value).replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,'').replace(/[*_`]/g,'').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+// Repeat until stable so a nested fragment like `<sc<x>ript>` can't leave a tag behind.
+const stripTags=value=>{let prev;do{prev=value;value=value.replace(/<[^>]*>/g,'');}while(value!==prev);return value;};
+const plain=value=>stripTags(String(value).replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')).replace(/[*_`]/g,'').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const unpunctuate=value=>plain(value).replace(/[.!?]+$/,'');
 const lower=value=>value.charAt(0).toLowerCase()+value.slice(1);
 const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');

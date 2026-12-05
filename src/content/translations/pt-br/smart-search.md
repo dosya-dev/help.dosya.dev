@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "pt-br",
-  "revision": 3,
+  "revision": 4,
   "title": "Encontrar arquivos com Smart Search",
   "summary": "Ative a pesquisa de texto e conteúdo de fotos, gerencie a indexação, escolha quais pastas ficam fora dela e consulte as informações de privacidade e os limites por plano.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Rascunho em português do Brasil preparado em 08-11-2026 com base na revisão 1 do guia em inglês. As verificações do comportamento do produto estão registradas no campo de verificação do guia em inglês. Esta tradução não foi testada com uma conta real nem em um dispositivo físico e ainda precisa de revisão humana por falante nativo.",
   "related": [
     "hc-search-files",
@@ -45,7 +45,7 @@ Se a página disser que a pesquisa com IA está indisponível neste espaço, nã
 
 A indexação torna o conteúdo elegível pesquisável. O cartão **Pesquisa com IA** do painel mostra **Indexados**, **Aguardando** e o uso de **Imagens** e **Documentos** frente aos limites.
 
-São aceitos PDF e DOCX, além de JPEG, PNG, WebP, HEIC e HEIF. Uma extensão aceita não garante que todo arquivo desse tipo possa ser lido. Documentos acima de 25 MiB não são indexados, e documentos longos podem ser indexados só em parte. Vídeo e áudio não têm o conteúdo pesquisado por esse recurso.
+São aceitos documentos PDF e DOCX, arquivos de texto (TXT, Markdown, CSV, TSV, JSON, LOG, YAML e XML) e imagens JPEG, PNG, WebP, HEIC e HEIF. Uma extensão aceita não garante que todo arquivo desse tipo possa ser lido. Documentos acima de 25 MiB não são indexados, e documentos longos podem ser indexados só em parte. Vídeo e áudio não têm o conteúdo pesquisado por esse recurso.
 
 Você pode pesquisar durante a indexação. Um arquivo em espera pode aparecer pelo nome antes de aparecer pelo conteúdo.
 

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "en",
-  "revision": 1,
+  "revision": 2,
   "title": "Find files with Smart Search",
   "summary": "Enable Smart Search to find document text and photo contents, manage indexing and folder exclusions, and understand privacy and plan allowances.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Source-reviewed locally on 2026-11-08 against apps/web/src/pages/settings/ai-search.tsx, apps/web/src/pages/search.tsx, apps/web/src/components/dashboard/ai-search-card.tsx, apps/web/src/components/billing/ai-processing-card.tsx, apps/web/src/lib/ai-search.ts, apps/web/src/i18n/messages/en.json, apps/api/src/pages/api/workspaces/[id]/ai-search.ts, apps/api/src/lib/ai-search/settings.ts, apps/api/src/lib/ai-search/entitlement.ts, apps/api/src/lib/ai-search/extract.ts, apps/api/src/lib/ai-search/providers.ts, apps/api/src/lib/ai-search/content-search-core.ts, apps/api/src/lib/workspace-do/repo/ai.ts, apps/api/migrations/0466_ai_search.sql, apps/api/migrations/0492_ai_search_addons.sql, apps/api/migrations/0495_pricing_2026_11.sql, apps/api/src/lib/plans.ts, apps/api/src/pages/api/billing/catalog.ts, src/lib/smart-search.ts, src/lib/pricing-page.ts, and src/pages/smart-search.astro. No live indexing, search quality, production entitlement or region behavior was tested. The plan table uses the shipped defaults in migration 0466, cross-checked with src/lib/smart-search.ts; migration 0495 gives larger sizes the Business limits. Production catalog overrides and purchased add-ons were not verified. Dashboard and Billing show the effective account limits.",
   "related": [
     "hc-search-files",
@@ -43,7 +43,7 @@ If the page says **AI search is not available for this workspace**, the workspac
 
 Indexing makes eligible file contents searchable. The dashboard's **AI search** card shows **Indexed**, **Waiting**, and the workspace's **Images** and **Documents** usage against its limits.
 
-Supported files include PDF and DOCX documents, plus JPEG, PNG, WebP, HEIC and HEIF images. A supported extension does not guarantee that every file can be read. Documents larger than 25 MiB are not indexed, and long documents can be only partly indexed. Videos and audio are not searched by their contents through this feature.
+Supported files include PDF and DOCX documents, plain text files (TXT, Markdown, CSV, TSV, JSON, LOG, YAML and XML), plus JPEG, PNG, WebP, HEIC and HEIF images. A supported extension does not guarantee that every file can be read. Documents larger than 25 MiB are not indexed, and long documents can be only partly indexed. Videos and audio are not searched by their contents through this feature.
 
 You can search while indexing continues. A file that is still waiting may appear in file-name results before it appears in content results.
 

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-smart-search",
   "locale": "tr",
-  "revision": 3,
+  "revision": 4,
   "title": "Smart Search ile dosya bulun",
   "summary": "Belge metni ve fotoğraf içeriğinde arama için Smart Search özelliğini açın. Dizine alma, gizlilik ve plan sınırlarını öğrenin.",
   "category": "files",
   "articleSlug": "smart-search",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-04",
   "verification": "Türkçe taslak 08.11.2026 tarihinde İngilizce rehberin 1. sürümüyle karşılaştırılarak hazırlandı. Ürün davranışına ilişkin kaynak incelemesi İngilizce rehberin doğrulama alanında belirtilmiştir. Bu çeviri gerçek hesapta veya fiziksel cihazda sınanmadı; ana dilde insan incelemesi henüz yapılmadı.",
   "related": [
     "hc-search-files",
@@ -45,7 +45,7 @@ Sayfa **Yapay zekâ araması bu çalışma alanında kullanılamıyor** diyorsa 
 
 Dizine alma, uygun dosyaların içeriğini aranabilir hale getirir. Genel bakış ekranındaki **Yapay zekâ araması** kartında **Dizine eklenen** ve **Bekliyor** sayıları yer alır. Kart ayrıca çalışma alanının **Görseller** ve **Belgeler** kullanımını ilgili sınırlarla birlikte gösterir.
 
-PDF ve DOCX belgeleri; JPEG, PNG, WebP, HEIC ve HEIF görüntüleri desteklenir. Uzantı desteği her dosyanın okunacağını garanti etmez. 25 MiB üzerindeki belgeler dizine alınmaz, uzun belgelerin yalnızca bir bölümü alınabilir. Video ve ses içerikleri bu özellikte aranmaz.
+PDF ve DOCX belgeleri; metin dosyaları (TXT, Markdown, CSV, TSV, JSON, LOG, YAML ve XML); JPEG, PNG, WebP, HEIC ve HEIF görüntüleri desteklenir. Uzantı desteği her dosyanın okunacağını garanti etmez. 25 MiB üzerindeki belgeler dizine alınmaz, uzun belgelerin yalnızca bir bölümü alınabilir. Video ve ses içerikleri bu özellikte aranmaz.
 
 Dizine alma sürerken arayabilirsiniz. Bekleyen dosya içerik sonuçlarından önce dosya adı sonuçlarında görünebilir.
 
