@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "en",
-  "revision": 5,
+  "revision": 7,
   "title": "Connect FileZilla to Dosya with SFTP",
   "summary": "Configure FileZilla for Dosya SFTP on port 2222, use an API key as the password, verify the SSH host key, and safely open the allowed workspace.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts, and apps/ftp-server/src/access.ts. FileZilla and the production host fingerprint were not exercised.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts, and apps/ftp-server/src/access.ts. FileZilla was not exercised. The production host-key fingerprint (sftp.dosya.dev port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) was checked 2026-12-11 against ssh-keyscan of the production gateway and matches the key file on the gateway.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -32,8 +32,8 @@ Create a dedicated credential in **Profile → API keys → New API key**. Pick 
 
 1. In FileZilla, open **File → Site Manager**, choose **New site**, and set **Protocol** to **SFTP - SSH File Transfer Protocol**.
 2. Enter **Host** `sftp.dosya.dev` and **Port** `2222`. Use a password-based logon, put the exact key-owner email in **User**, and keep the API key out of the site name and comments.
-3. Connect and inspect the SSH host-key prompt before sending the password. Compare hostname, port, key type, and fingerprint with a value obtained through a trusted Dosya support or administrator channel.
-4. Accept and save the host key only after that independent comparison succeeds, then enter the full API key as the password. This repository does not publish a certified production fingerprint.
+3. Connect and inspect the SSH host-key prompt before sending the password. It should name `sftp.dosya.dev` on port `2222`, key type ED25519, and the SHA256 fingerprint `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. We publish this value in the help centre over HTTPS, separate from the SSH connection itself.
+4. Compare the fingerprint character for character. Only when it matches, accept and save the host key, then enter the full API key as the password. If it differs, cancel, do not send the API key, and email security@dosya.dev with the fingerprint you saw, the time and the network you were on.
 5. In the remote pane, open one workspace shown at `/` and list a known folder. A role without `access_sftp` will hide or refuse that workspace even when authentication itself succeeded.
 6. Download a harmless known file, or upload a uniquely named non-empty sample when the key and role permit it. Verify the resulting name and byte size in Dosya **Files** before saving the site for regular use.
 

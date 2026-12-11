@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Handle REST API errors and pagination",
   "summary": "Process page-number results without skipping files, classify Dosya API failures by status and body, and retry only operations that are safe to repeat.",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-10-15",
+  "lastReviewed": "2026-12-11",
   "verification": "Reviewed locally on 2026-10-15 against apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/paging.ts, and src/pages/developer/api.astro. Production status: the rewritten error and paging flow has not yet been compared with live responses.",
   "related": [
     "hc-rest-api-connect",
@@ -53,7 +53,7 @@ Because file paging is offset-based, inserts and deletes during traversal can sh
 
 Every numeric page is handled at most once for the run, every file id is reconciled, and retryable responses wait for the server's stated delay while permanent refusals remain actionable.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Reference for “Handle REST API errors and pagination”: Dosya API-key permission selector showing the access granted to an integration." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Reference for “Handle REST API errors and pagination”: Dosya API-key permission selector showing the access granted to an integration. <a href="/screenshots/api-key-permission-2026-10-10.webp">Open full-size screenshot</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Reference for “Handle REST API errors and pagination”: Dosya API-key permission selector showing the access granted to an integration." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Reference for “Handle REST API errors and pagination”: Dosya API-key permission selector showing the access granted to an integration. <a href="/screenshots/api-key-permission-2026-12-11.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## Related guides
 

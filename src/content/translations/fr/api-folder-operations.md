@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Créer et déplacer des dossiers avec l’API REST",
   "summary": "Créez, renommez et déplacez les dossiers via leurs routes REST exactes, puis vérifiez le parent final en conservant les noms et en évitant les conflits d’arborescence.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Vérification locale le 15/10/2026 à partir de apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/[id]/rename.ts, apps/api/src/pages/api/folders/[id]/move.ts, apps/api/src/lib/entity-name.ts et apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts. En production : la séquence révisée de création, renommage et déplacement attend une vérification réelle.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "aide dosya",
     "stockage cloud"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 dosya propose des routes distinctes pour créer, renommer et déplacer les dossiers. Un déplacement peut aussi appliquer le nom final de façon atomique, évitant un conflit intermédiaire à destination.
@@ -55,7 +55,7 @@ La validation du déplacement et du renommage modifie l’arborescence partagée
 
 L’ID du dossier reste le même. La réponse de déplacement indique son nom final et la liste de destination confirme le nouveau parent, sans doublon dans la source.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Référence « Créer et déplacer des dossiers avec l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Référence « Créer et déplacer des dossiers avec l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Référence « Créer et déplacer des dossiers avec l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Référence « Créer et déplacer des dossiers avec l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Guides associés
 

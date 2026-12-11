@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "en",
-  "revision": 7,
+  "revision": 8,
   "title": "List folders and files with the REST API",
   "summary": "Call GET /api/files with a read-capable key, page through one workspace or folder, and interpret access, lock, hidden-content and scope failures.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-11",
   "verification": "Source-reviewed on 2026-10-14. Verified query parameters, paging bounds, response fields, sorting, workspace and folder gates, hidden and locked-folder behavior, role permission and REST scope enforcement in apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; and apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Local repository evidence only; no production request was made. Example correction on 2026-10-22: exported DOSYA_WORKSPACE_ID for the Python pagination example; verified propagation in an isolated local shell without API requests.",
   "related": [
     "hc-rest-api-connect",
@@ -28,7 +28,7 @@ Use `GET https://api.dosya.dev/api/files` to list the folders and files visible 
 
 ## Credential and access requirements
 
-Create a **Read only** or **Full access** API key with **REST API** allowed under **Protocols**. Pin it to the intended workspace when the integration should not enumerate other workspaces. Ordinary folder-anchored API keys are refused over REST, so use a workspace pin without a folder anchor for this endpoint.
+Create a **Read-only**, **Backup** or **Full access** API key with **REST API** allowed under **Protocols**. Pin it to the intended workspace when the integration should not enumerate other workspaces. Ordinary folder-anchored API keys are refused over REST, so use a workspace pin without a folder anchor for this endpoint.
 
 The key narrows the account that created it. The account must still be a workspace member, and its role needs `access_files`. Folder confinement, hidden-folder rules, full locks, and workspace membership are enforced before the listing is returned.
 
@@ -72,7 +72,7 @@ The successful JSON contains:
 
 Folders and files are separate arrays. `total_files` and `total_pages` describe the file page, not the number of child folders.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Dosya API-key permission selector with Read only suitable for listing folder and file metadata through REST." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>A **Read only** key is sufficient for listing and prevents the same credential from uploading, moving, sharing, or deleting content. <a href="/screenshots/api-key-permission-2026-10-10.webp">Open full-size screenshot</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Dosya API-key permission selector with Read-only suitable for listing folder and file metadata through REST." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>A **Read-only** key is sufficient for listing and prevents the same credential from uploading, moving, sharing, or deleting content. <a href="/screenshots/api-key-permission-2026-12-11.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## List a subfolder or filter by name
 

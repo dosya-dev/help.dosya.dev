@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "es",
-  "revision": 1,
+  "revision": 3,
   "title": "Resuelve problemas de conexión o transferencia SFTP con dosya",
   "summary": "Resuelve fallos SFTP: clave del servidor SSH, contraseña, restricciones, rol, ruta, cierre de subida, tamaño, cuota, límite de solicitudes y transferencias cortadas.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Código revisado el 2026-10-14: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. No se verificaron la huella SSH de producción ni una sesión SFTP real. Corrección puntual contrastada el 2026-10-23 con apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts y apps/api/src/lib/kv-cache.ts. Se distinguieron los TTL de caché SFTP de la propagación de cachés de autorización API. Se matizaron el retraso configurable de listados y la sustitución de versiones donde correspondía. La fecha de revisión completa y las capturas conservan su alcance original. No se actuó en producción.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Código revisado el 2026-10-14: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. No se verificó una sesión SFTP real. La huella de la clave del servidor de producción (sftp.dosya.dev puerto 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) se comprobó el 2026-12-11 con ssh-keyscan contra la pasarela de producción y coincide con el archivo de clave de la pasarela. Corrección puntual contrastada el 2026-10-23 con apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts y apps/api/src/lib/kv-cache.ts. Se distinguieron los TTL de caché SFTP de la propagación de cachés de autorización API. Se matizaron el retraso configurable de listados y la sustitución de versiones donde correspondía. La fecha de revisión completa y las capturas conservan su alcance original. No se actuó en producción.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "fallo de cierre SFTP",
     "cambio de clave del servidor SFTP"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 Identifica si falla antes de autenticar, al listar un espacio de trabajo, durante la transferencia de bytes o al cerrar el archivo en el servidor. dosya confirma la subida SFTP en **CLOSE**. Que la barra del cliente llegue al 100 % no prueba que se haya aceptado el archivo en la nube.
@@ -46,9 +46,9 @@ Crea una clave exclusiva en **Perfil → Claves API**. Debe permitir **SFTP**, f
 
 ## Comprueba la identidad del servidor aparte de la contraseña
 
-En la primera conexión, compara el nombre del servidor, el puerto, el tipo de clave y la huella con un valor fiable obtenido de soporte de dosya o tu administrador por otro canal. Esta guía no publica una huella de producción certificada.
+En la primera conexión, compara el nombre del servidor, el puerto, el tipo de clave y la huella con el valor que publicamos: `sftp.dosya.dev` en el puerto `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Comprueba que coincide carácter por carácter antes de aceptar. Si no coincide, no te conectes ni envíes la clave de API; escribe a security@dosya.dev con la huella que viste, la hora y la red que usabas.
 
-Si el cliente muestra **REMOTE HOST IDENTIFICATION HAS CHANGED!**, detente. Confirma un cambio legítimo de clave antes de modificar `known_hosts`. Sustituir la clave de API no corrige una clave del servidor distinta. Desactivar su comprobación elimina la protección del aviso.
+Si el cliente muestra **REMOTE HOST IDENTIFICATION HAS CHANGED!**, detente. Compara la huella nueva con el valor publicado antes de modificar `known_hosts`. Anunciamos con antelación cualquier cambio de clave en el centro de ayuda. Sustituir la clave de API no corrige una clave del servidor distinta. Desactivar su comprobación elimina la protección del aviso.
 
 ## Corrige fallos de autenticación
 

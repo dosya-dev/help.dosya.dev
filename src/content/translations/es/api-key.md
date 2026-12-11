@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Crea y gestiona una clave de API",
   "summary": "Genera una clave de API en Perfil, elige permisos y restricciones, guárdala mientras se muestra y sustitúyela o revócala más adelante.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Código revisado el 2026-10-14. Evidencias: apps/web/src/pages/profile/api.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/lib/api-keys.test.ts; apps/web/src/lib/usage-units.ts; apps/api/src/pages/api/me/api-keys/index.ts; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts; apps/api/src/pages/api/me/api-keys/[id].ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts; apps/api/src/lib/api-key-limits.ts; apps/api/src/lib/api-key-limits.unit.test.ts; apps/api/src/lib/access/write-validation.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/conditions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/middleware.ts; apps/api/src/lib/auth-guards.ts; apps/api/src/pages/api/workspaces/index.ts; apps/api/src/lib/files/download-grant-core.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/usage/durable-object.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/lib/access/write-validation.unit.test.ts; apps/api/src/lib/usage/plan-limits.unit.test.ts; apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Contratos y pruebas del repositorio verificados en local. No se usaron solicitudes ni credenciales de producción.",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "revocar",
     "integración"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 Abre **Perfil → Claves API**, elige **Crear clave API**, ponle nombre y decide qué puede hacer. Revisa **Restricciones y caducidad** antes de pulsar **Generar clave**. Copia la clave mientras esté abierto el diálogo del resultado. Solo se muestra completa una vez.
@@ -41,17 +41,17 @@ Abre **Perfil → Claves API**, elige **Crear clave API**, ponle nombre y decide
 1. **Busca las claves de API.** Abre **Menú de la cuenta** desde el avatar, elige **Perfil** y después **Claves API** en la navegación del perfil. También puedes abrir [Claves API](https://app.dosya.dev/profile/api) directamente.
 2. **Abre el formulario.** Elige **Crear clave API** en la franja sobre la lista.
 3. **Nombra su finalidad.** En **¿Para qué sirve?**, escribe una etiqueta reconocible, como la herramienta y su finalidad. La etiqueta identifica la clave, pero no es la credencial. Admite hasta **64 caracteres**.
-4. **Elige el permiso.** En **¿Qué puede hacer?**, elige **Solo lectura**, **Solo subidas** o **Acceso completo**. **Solo lectura** permite listar y descargar. **Solo subidas** permite transacciones de subida y crear carpetas, pero no listar, descargar ni eliminar archivos existentes. No garantiza crear solo archivos nuevos: una subida REST del mismo nombre puede añadir una versión a un archivo existente si tu acceso lo permite. **Acceso completo** es la opción más amplia. El formulario parte de **Acceso completo**: elige expresamente.
+4. **Elige el permiso.** En **¿Qué puede hacer?**, elige **Solo lectura**, **Solo subidas**, **Copia de seguridad** o **Acceso completo**. **Solo lectura** permite listar y descargar. **Solo subidas** permite transacciones de subida y crear carpetas. No puede listar, descargar ni eliminar archivos existentes, y rechaza cualquier subida que sustituiría un archivo activo. **Copia de seguridad** lee, sube y añade versiones nuevas de archivos existentes, pero no puede eliminar, cambiar el nombre, mover ni compartir. **Acceso completo** es la opción más amplia. El formulario parte de **Acceso completo**: elige expresamente.
 5. **Revisa restricciones.** Abre **Restricciones y caducidad**. Usa las opciones siguientes para limitar protocolos, espacio de trabajo, direcciones, horario y uso. Un formulario nuevo sin restricciones también parte de **Toda la cuenta**, **Todos los protocolos** y **No caduca nunca**.
 6. **Lee el resumen.** Contrasta la descripción al pie del formulario con la finalidad de la herramienta. Confirma que el alcance, el permiso y la caducidad sean los previstos.
 7. **Genera la credencial.** Pulsa **Generar clave**. Si funciona, un diálogo con el nombre de la clave y **está lista** muestra la clave completa.
 8. **Guárdala antes de cerrar.** Usa **Copiar** junto a la clave, guárdala en privado e introdúcela en los ajustes de credenciales de la herramienta. Pulsa **Listo** después de guardarla. Al cerrar, pierdes la oportunidad de ver la clave completa.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Formulario de nueva clave de API con nombre de ejemplo. El indicador 1 señala el permiso Solo lectura elegido." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Formulario de nueva clave de API con nombre de ejemplo. El indicador 1 señala el permiso Solo lectura elegido." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Elige Solo lectura si la herramienta solo debe listar y descargar archivos. Revisa el resumen antes de añadir restricciones. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura a tamaño completo</a>.</figcaption>
+  <figcaption><strong>1.</strong> Elige Solo lectura si la herramienta solo debe listar y descargar archivos. Revisa el resumen antes de añadir restricciones. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura a tamaño completo</a>.</figcaption>
 </figure>
 
 ## Elige restricciones adecuadas para la herramienta

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "ja",
-  "revision": 1,
+  "revision": 3,
   "title": "FileZillaをSFTPでdosyaに接続",
   "summary": "FileZillaにdosyaのSFTP用ポート2222を設定し、APIキーをパスワードとして使用してSSHホスト鍵を確認し、許可されたワークスペースを安全に開きます。",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "2026-10-14にapps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/web/src/components/api-keys/create-key-dialog.tsx、apps/ftp-server/src/sftp.ts、apps/ftp-server/src/access.tsとローカルでソースを照合しました。FileZillaと本番環境のホストフィンガープリントは実際に検証していません。",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-10-14にapps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/web/src/components/api-keys/create-key-dialog.tsx、apps/ftp-server/src/sftp.ts、apps/ftp-server/src/access.tsとローカルでソースを照合しました。FileZillaでの実機検証は行っていません。本番環境のホスト鍵のフィンガープリント（sftp.dosya.dev、ポート2222、ED25519、SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw）は、2026-12-11に本番ゲートウェイへのssh-keyscanの結果と照合し、ゲートウェイ上の鍵ファイルと一致することを確認しました。",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "dosyaヘルプ",
     "クラウドストレージ連携"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 FileZillaではFTPやFTPSではなく、**SFTP - SSH File Transfer Protocol**を使用してください。dosyaは`sftp.dosya.dev:2222`で接続を受け付けます。ユーザー名はAPIキーオーナーのアカウントのメールアドレスと完全に一致させ、パスワード欄には`dos_…` APIキー全体を入力します。SSH公開鍵によるサインインと対話型シェルは利用できません。
@@ -34,8 +34,8 @@ FileZillaではFTPやFTPSではなく、**SFTP - SSH File Transfer Protocol**を
 
 1. FileZillaで**File → Site Manager**を開き、**New site**を選んで、**Protocol**を**SFTP - SSH File Transfer Protocol**に設定してください。
 2. **Host**に`sftp.dosya.dev`、**Port**に`2222`を入力してください。パスワードによるサインインを使用し、**User**にはキーオーナーの正確なメールアドレスを入力します。サイト名やコメントにAPIキーを入れないでください。
-3. 接続し、パスワードを送信する前にSSHホスト鍵の確認画面を確認してください。ホスト名、ポート、鍵の種類、フィンガープリントを、信頼できるdosyaサポートまたは管理者の経路から取得した値と比較します。
-4. 別の経路で取得した値と一致してからホスト鍵を受け入れて保存し、APIキー全体をパスワードとして入力してください。このリポジトリでは認証済みの本番環境のフィンガープリントを公開していません。
+3. 接続し、パスワードを送信する前にSSHホスト鍵の確認画面を確認してください。`sftp.dosya.dev`、ポート`2222`、鍵の種類ED25519、SHA256フィンガープリント`SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`が表示されるはずです。この値は、SSH接続そのものとは別の経路として、HTTPSで配信しているヘルプセンターで公開しています。
+4. フィンガープリントが最後の文字まで完全に一致するか確認してください。一致した場合にのみホスト鍵を受け入れて保存し、APIキー全体をパスワードとして入力します。異なる場合はキャンセルし、APIキーは送信しないでください。表示されたフィンガープリント、時刻、使用していたネットワークを記載して、security@dosya.devにメールでご連絡ください。
 5. リモートペインで`/`に表示されたワークスペースを1つ開き、既知のフォルダーを一覧表示してください。`access_sftp`のないロールでは、認証自体が成功してもそのワークスペースは非表示になるかアクセスを拒否されます。
 6. 影響のない既知のファイルをダウンロードするか、キーとロールで許可されていれば一意の名前を付けた空でないサンプルをアップロードしてください。通常使用のためにサイトを保存する前に、dosyaの**ファイル**で結果の名前とバイトサイズを確認します。
 

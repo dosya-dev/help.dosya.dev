@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "ja",
-  "revision": 3,
+  "revision": 4,
   "title": "APIキーの作成と管理",
   "summary": "プロフィールでキーを生成し、権限と制限を選んで、表示されている間に保存します。後でキーを交換または無効化できます。",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-14に実装コードを確認しました。根拠： apps/web/src/pages/profile/api.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/lib/api-keys.test.ts; apps/web/src/lib/usage-units.ts; apps/api/src/pages/api/me/api-keys/index.ts; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts; apps/api/src/pages/api/me/api-keys/[id].ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts; apps/api/src/lib/api-key-limits.ts; apps/api/src/lib/api-key-limits.unit.test.ts; apps/api/src/lib/access/write-validation.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/conditions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/middleware.ts; apps/api/src/lib/auth-guards.ts; apps/api/src/pages/api/workspaces/index.ts; apps/api/src/lib/files/download-grant-core.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/usage/durable-object.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/lib/access/write-validation.unit.test.ts; apps/api/src/lib/usage/plan-limits.unit.test.ts; apps/api/src/lib/usage/durable-object.daily.unit.test.ts. リポジトリの契約とテストをローカルで確認しました。本番環境へのリクエストや認証情報は使用していません。",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "失効",
     "連携"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 **プロフィール → API（APIキー）**を開き、**API：APIキーを作成**を選択して、名前と権限を指定してください。**キーを生成**を選択する前に**制限と有効期限**を確認し、結果のダイアログが開いている間にキーをコピーしてください。キー全体が表示されるのは一度だけです。
@@ -41,17 +41,17 @@
 1. **APIキーを探す。** アバターの**アカウントメニュー**を開き、**プロフィール**を選択して、プロフィールのナビゲーションで**API（APIキー）**を選択してください。[APIキー](https://app.dosya.dev/profile/api)を直接開くこともできます。
 2. **フォームを開く。** キー一覧の上にある**API：APIキーを作成**を選択してください。
 3. **用途を名前にする。** **用途**に、ツール名と用途など、後で見分けられるラベルを入力してください。ラベルはキーを識別するもので、認証情報ではありません。名前は**64文字**以内です。
-4. **権限を選ぶ。** **何ができますか？**で**読み取り専用**、**アップロードのみ**、**フルアクセス**のいずれかを選択してください。**読み取り専用**では一覧表示とダウンロードができます。**アップロードのみ**ではアップロード処理とフォルダーの作成ができますが、既存ファイルの一覧表示、ダウンロード、削除はできません。新規作成だけに限定される保証はありません。アクセス権がある場合、同名のRESTアップロードによって既存ファイルにバージョンが追加されることがあります。**フルアクセス**は最も広い権限です。フォームでは最初に**フルアクセス**が選択されるため、必要な権限を明示的に選んでください。
+4. **権限を選ぶ。** **何ができますか？**で**読み取り専用**、**アップロードのみ**、**バックアップ**、**フルアクセス**のいずれかを選択してください。**読み取り専用**では一覧表示とダウンロードができます。**アップロードのみ**ではアップロード処理とフォルダーの作成ができますが、既存ファイルの一覧表示、ダウンロード、削除はできず、有効なファイルを置き換えることになるアップロードは拒否されます。**バックアップ**では既存ファイルの読み取り、アップロード、新しいバージョンの追加ができますが、削除、名前の変更、移動、共有はできません。**フルアクセス**は最も広い権限です。フォームでは最初に**フルアクセス**が選択されるため、必要な権限を明示的に選んでください。
 5. **制限を確認する。** **制限と有効期限**を開き、以下のオプションで意図したプロトコル、ワークスペース、アドレス、スケジュール、使用量に制限してください。新しい制限なしのフォームでは**アカウント全体**、**すべてのプロトコル**、**有効期限なし**も初期設定されています。
 6. **概要を確認する。** フォーム下部の説明をツールの用途と照らし、アクセス範囲、権限、有効期限が意図どおりか確認してください。
 7. **認証情報を生成する。** **キーを生成**を選択してください。作成に成功すると、**「キー名」の準備ができました。**という見出しのダイアログにキー全体が表示されます。
 8. **閉じる前に保存する。** 表示されたキーの横の**コピー**を使って非公開で保管し、ツールの認証情報の設定に入力してください。保存後にのみ**完了**を選択してください。ダイアログを閉じると、キー全体を再表示できません。
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="ラベルの入力例がある新規APIキーのフォーム。吹き出し1は選択されたRead only権限を示しています。" width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="ラベルの入力例がある新規APIキーのフォーム。吹き出し1は選択された読み取り専用の権限を示しています。" width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> ツールがファイルの一覧表示とダウンロードだけを必要とする場合はRead onlyを選択してください。制限を追加する前に概要を確認してください。<a href="/screenshots/api-key-permission-2026-10-10.webp">スクリーンショットを原寸大で開く</a>。</figcaption>
+  <figcaption><strong>1.</strong> ツールがファイルの一覧表示とダウンロードだけを必要とする場合は読み取り専用を選択してください。制限を追加する前に概要を確認してください。<a href="/screenshots/api-key-permission-2026-12-11.webp">スクリーンショットを原寸大で開く</a>。</figcaption>
 </figure>
 
 ## ツールに合った制限を選ぶ

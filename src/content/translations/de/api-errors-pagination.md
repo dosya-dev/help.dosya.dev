@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "REST-API-Fehler und Seiten behandeln",
   "summary": "Verarbeiten Sie Dateiseiten ohne Auslassungen. Ordnen Sie dosya-API-Fehler nach Status und Antwortinhalt ein und wiederholen Sie nur sicher wiederholbare Aktionen.",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Am 2026-10-15 lokal anhand von apps/api/src/middleware.ts; apps/api/src/lib/rate-limit.ts; apps/api/src/lib/paging.ts; src/pages/developer/api.astro geprüft. Die überarbeiteten Fehler- und Seitenschritte wurden noch nicht mit Produktionsantworten verglichen.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1fb18880cb47b46482b7657bc5d8b4260b6a916e90af7443f899ea4d2edab84b"
+  "sourceRevision": 7,
+  "sourceHash": "17914cbad2953efc6388d2563892efc27ab6ef2a5d6b181b5e3c39bcb1b5cfe9"
 }
 ---
 Ein verlässlicher Client unterscheidet Seitenzustand, Anmeldefehler, Zugriffsablehnung, Konflikte und vorübergehende Limits. dosya nutzt für Dateilisten kein Fortsetzungstoken.
@@ -55,7 +55,7 @@ Dateilisten basieren auf Seitennummern und Versatz. Einfügen und Löschen währ
 
 Verarbeiten Sie jede numerische Seite im Durchlauf höchstens einmal und gleichen Sie alle Datei-IDs ab. Warten Sie bei wiederholbaren Antworten die angegebene Serverfrist ab. Endgültige Ablehnungen bleiben gezielt bearbeitbar.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Referenz zu API-Fehlern und Seiten: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Referenz zu API-Fehlern und Seiten: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration. <a href="/screenshots/api-key-permission-2026-10-10.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Referenz zu API-Fehlern und Seiten: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Referenz zu API-Fehlern und Seiten: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration. <a href="/screenshots/api-key-permission-2026-12-11.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
 ## Weitere Anleitungen
 

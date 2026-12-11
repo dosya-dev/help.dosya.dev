@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Crea y mueve carpetas con la API REST",
   "summary": "Crea, renombra y mueve carpetas con sus puntos de conexión REST exactos. Verifica después la carpeta superior de destino, conserva los nombres y evita conflictos en el árbol.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Revisado localmente el 15/10/2026 con apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/[id]/rename.ts, apps/api/src/pages/api/folders/[id]/move.ts, apps/api/src/lib/entity-name.ts y apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts. Estado en producción: la secuencia revisada para crear, renombrar y mover está pendiente de verificación en vivo.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "ayuda de dosya",
     "almacenamiento en la nube"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 dosya tiene rutas distintas para crear, renombrar y mover carpetas. Al mover, también puedes aplicar el nombre final en una sola operación para evitar colisiones intermedias en el destino.
@@ -55,7 +55,7 @@ Al confirmarse, los movimientos y cambios de nombre modifican el árbol comparti
 
 La carpeta conserva su ID. La respuesta del movimiento indica el nombre final y el listado confirma que está en el destino, sin duplicarla en el origen.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Referencia de «Crea y mueve carpetas con la API REST»: selector de permisos de clave de API de dosya con el acceso concedido a una integración." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Referencia de «Crea y mueve carpetas con la API REST»: selector de permisos de clave de API de dosya con el acceso concedido a una integración. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Referencia de «Crea y mueve carpetas con la API REST»: selector de permisos de clave de API de dosya con el acceso concedido a una integración." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Referencia de «Crea y mueve carpetas con la API REST»: selector de permisos de clave de API de dosya con el acceso concedido a una integración. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
 
 ## Guías relacionadas
 

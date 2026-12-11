@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "dosya.dev SFTP bağlantı veya aktarım sorununu giderin",
   "summary": "SFTP sunucu anahtarı, parola, anahtar kısıtı, rol, yol, yükleme kapatma, boyut, kota, sıklık ve kesilen aktarım hatalarını çözün.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 tarihinde şu kaynaklarla inceleme yapıldı: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. Üretim SSH parmak izi veya canlı SFTP oturumu doğrulanmadı. Dar kapsamlı kaynak düzeltmesi, 2026-10-23 tarihinde apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts ve apps/api/src/lib/kv-cache.ts üzerinden kontrol edildi. SFTP önbellek süreleri ayrı API yetkilendirme önbelleğinin yayılmasından ayrıldı; uygulanabildiği yerde ayarlanabilir liste gecikmesi ve sürüm değiştirme açıklandı. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Canlı işlem yapılmadı.",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-10-14 tarihinde şu kaynaklarla inceleme yapıldı: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. Canlı SFTP oturumu doğrulanmadı. Üretim sunucu anahtarı parmak izi (sftp.dosya.dev bağlantı noktası 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) 2026-12-11 tarihinde üretim ağ geçidine yapılan ssh-keyscan ile kontrol edildi ve ağ geçidindeki anahtar dosyasıyla eşleşiyor. Dar kapsamlı kaynak düzeltmesi, 2026-10-23 tarihinde apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts ve apps/api/src/lib/kv-cache.ts üzerinden kontrol edildi. SFTP önbellek süreleri ayrı API yetkilendirme önbelleğinin yayılmasından ayrıldı; uygulanabildiği yerde ayarlanabilir liste gecikmesi ve sürüm değiştirme açıklandı. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Canlı işlem yapılmadı.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "SFTP kapatma hatası",
     "SFTP sunucu anahtarı değişti"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 Hatanın kimlik doğrulamadan önce mi, çalışma alanı listelenirken mi, bayt aktarımında mı, sunucu dosyayı kapatırken mi oluştuğunu belirleyin. dosya.dev SFTP yüklemesini **CLOSE** aşamasında kaydeder. İstemci çubuğunun %100 olması dosyanın buluta kabul edildiğini kanıtlamaz.
@@ -46,9 +46,9 @@ Ağ geçidi hesap parolasını, OAuth/MCP belirteçlerini, SSH açık anahtarın
 
 ## Sunucu kimliğini paroladan ayrı ele alın
 
-İlk bağlantıda sunucu adı, bağlantı noktası, anahtar türü ve parmak izini ayrı kanaldan dosya.dev desteği veya sistem yöneticinizden alınan güvenilir değerle karşılaştırın. Bu kılavuz onaylı üretim parmak izi yayımlamaz.
+İlk bağlantıda sunucu adını, bağlantı noktasını, anahtar türünü ve parmak izini yayımladığımız değerlerle karşılaştırın: `sftp.dosya.dev`, bağlantı noktası `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Kabul etmeden önce karakter karakter eşleştiğini doğrulayın. Farklıysa bağlanmayın, API anahtarını göndermeyin; gördüğünüz parmak izini, zamanı ve bağlı olduğunuz ağı security@dosya.dev adresine e-postayla bildirin.
 
-İstemci **REMOTE HOST IDENTIFICATION HAS CHANGED!** bildirirse durun. `known_hosts` değiştirmeden meşru yenilemeyi doğrulayın. API anahtarı değiştirmek sunucu anahtarı uyuşmazlığını çözmez. Sunucu anahtarı kontrolünü kapatmak uyarının sağladığı korumayı kaldırır.
+İstemci **REMOTE HOST IDENTIFICATION HAS CHANGED!** bildirirse durun. `known_hosts` dosyasını değiştirmeden önce yeni parmak izini yayımlanan değerle karşılaştırın. Anahtar değişikliklerini Yardım Merkezi’nde önceden duyururuz. API anahtarı değiştirmek sunucu anahtarı uyuşmazlığını çözmez. Sunucu anahtarı kontrolünü kapatmak uyarının sağladığı korumayı kaldırır.
 
 ## Kimlik doğrulama hatalarını düzeltin
 

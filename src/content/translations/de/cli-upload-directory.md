@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Einen Ordner mit der dosya-CLI hochladen",
-  "summary": "Laden Sie einen Ordner per Befehlszeile hoch. Nutzen Sie Workspace- und Ordnerflags, rekursive Pfade, Fortschrittsausgabe, Teilfehlerberichte und fortsetzbare Übertragungen.",
+  "summary": "Laden Sie einen Ordner per Befehlszeile hoch. Nutzen Sie Workspace- und Ordnerflags, rekursive Pfade, Fortschrittsausgabe, Teilfehlerberichte, fortsetzbare Übertragungen und erneute Läufe, die bereits hochgeladene Dateien überspringen.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 quellengeprüft: apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/ls.ts; apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/output.ts; apps/cli/tests/unit/upload-folder-paths.test.ts; apps/cli/tests/unit/upload-parallel.test.ts; apps/cli/tests/unit/batch-upload.test.ts; apps/cli/tests/unit/multipart.test.ts; apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/pages/api/upload/batch.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/versioned-write.ts. Beispiele mit Parser und Hilfe lokal ohne Netzwerk geprüft. Illustration beibehalten, Marketingübersicht entfernt, da sie die Übertragung nicht zeigt. Lokale Repository-Prüfung. Befehle ohne Produktionszugangsdaten geprüft.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Am 2026-12-11 lokal anhand von apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts und apps/cli/tests/unit/backup-ready-2026-12-11.test.ts für CLI 1.2.0 geprüft. Keine Produktionsbefehle ausgeführt.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "CLI-Ordner hochladen",
@@ -23,8 +24,8 @@
     "Workspace-ID",
     "Cloud-Speicher"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 Laden Sie einen Ordner per Befehlszeile mit `dosya upload ./sample-source --recursive --workspace ws_example` hoch. Ersetzen Sie die Workspace-Platzhalter-ID durch Ihre tatsächliche ID. Standardmäßig erstellt oder nutzt dosya den Zielordner `sample-source` und erhält darin die Dateipfade. Mit `--contents` landet dessen Inhalt direkt im gewählten Ziel.
@@ -52,7 +53,7 @@ Ihre Mitgliedschaft muss Hochladen und nötige Ordnererstellung erlauben. Reine 
 - Unterordner werden rekursiv durchsucht. Verborgene reguläre Dateien, auch `.env` und Punktdateien, werden mitgenommen. Dieser Befehl hat weder Ignorierdatei noch Ausschlussflag. Stellen Sie einen eigenen Quellordner zusammen, wenn Geheimnisse oder ungewollte Dateien enthalten sind.
 - Symlinks, Sockets und Gerätedateien im Baum werden übersprungen. Normale Ausgabe meldet **Skipping … non-regular file(s)**. Der oberste Quellpfad wird per normalem Dateisystem-stat aufgelöst. Nutzen Sie dort keinen Symlink, wenn Sie dessen Ziel vermeiden wollen.
 - Nur von angenommenen Dateien benötigte Ordner entstehen. Leere Unterordner werden nicht kopiert. Ohne reguläre Dateien kommt **Directory is empty.**
-- Aktive gleichnamige Dateien im Zielordner erhalten neue Versionen statt separater Dateien. Das ist ein Upload, kein inkrementeller Synchronisierungsvergleich. Erneute Ausführung kann auch für unveränderte Dateien Versionen erstellen. Nur entfernt vorhandene Dateien werden nicht gelöscht.
+- Aktive gleichnamige Dateien im Zielordner erhalten neue Versionen statt separater Dateien. Ein API-Schlüssel mit **Nur Upload** lehnt solche Dateien stattdessen ab. Ohne `--skip-existing` erzeugt ein erneuter Lauf auch für unveränderte Dateien Versionen. Dateien, die nur in dosya liegen, werden nie gelöscht.
 
 Ändern Sie Quelldateien bis zum Ende von Übertragung und Prüfung nicht. Enthält das Ziel Arbeitskopien, wählen Sie zuerst einen neuen Testordner.
 
@@ -98,7 +99,15 @@ Ctrl+C meldet **Interrupted.** und Exit **130**. Fertige Dateien und erstellte O
 
 Bei Multipart-Dateien schreibt der Client vor den Bytes `<local-file>.dosya-upload` und entfernt sie nach Abschluss. Derselbe Dateiupload kann gespeicherte Teile nutzen, wenn Bytegröße und Änderungszeit gleich sind und Fortsetzungs-URLs zum eingestellten API-Host gehören. Behalten Sie die Fortsetzungsdatei unverändert für einen neuen Versuch. Einzelstream-Uploads wiederholen vorübergehende Fehler bis zu **3** Mal nach **1, 3 und 8 Sekunden**. 4xx-Ablehnungen werden nicht als vorübergehend wiederholt.
 
-Bestimmen Sie nach unterbrochenem Ordnerupload unfertige Dateien anhand der Übersicht und Zielliste. Wiederholen Sie sie einzeln mit ihren bestehenden Ordner-IDs. Ein blinder neuer Gesamtlauf lädt auch fertige Dateien erneut hoch und kann Zusatzversionen erstellen. Der Scanner erfasst reguläre `.dosya-upload`-Fortsetzungsdateien mit. Ein rekursiver Neulauf ist daher kein gefiltertes Fortsetzen. Ist eine alte Sitzung unbrauchbar, entfernen Sie nur deren Fortsetzungsdatei beim bewussten Neustart. Gespeicherte Cloud-Dateien bleiben davon unberührt.
+Nach einem unterbrochenen Ordnerupload oder für einen Ordner, den Sie jede Nacht erneut hochladen, wiederholen Sie denselben Befehl mit `--skip-existing`:
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+Bevor etwas gesendet wird, liest die CLI den Inhalt des Ziels und vergleicht jede lokale Datei mit der Datei am selben Pfad nach Größe und SHA-256. Übereinstimmende Dateien werden übersprungen, geänderte als neue Version hochgeladen und neue Dateien wie gewohnt übertragen. Die normale Ausgabe meldet vor der Übertragung **N file(s) already on dosya, skipped**. Mit `--json` kommen `skipped` und `skipped_files` hinzu. Eine Datei, für die dosya noch keinen Hash berechnet hat, wird nur nach Größe verglichen. Die Ausgabe nennt, wie viele das waren. Die Option braucht einen API-Schlüssel, der Dateien auflisten kann. Nur lesbar kann nicht hochladen und Nur Upload kann nicht auflisten, nutzen Sie also Sicherung oder Vollzugriff. Lässt sich die Liste nicht lesen, wird nichts hochgeladen. Ohne die Option sendet ein erneuter Lauf jede Datei noch einmal, und jede wird zu einer neuen Version ihrer selbst.
+
+Der rekursive Scan lädt `.dosya-upload`-Fortsetzungsdateien nie hoch. Ist eine alte Sitzung unbrauchbar, entfernen Sie nur deren Fortsetzungsdatei beim bewussten Neustart. Gespeicherte Cloud-Dateien bleiben davon unberührt.
 
 ## Genaue Ablehnung beheben
 
@@ -120,3 +129,4 @@ Die angenommenen Dateien liegen mit den erwarteten relativen Pfaden unter dem Zi
 
 - [Die dosya-CLI installieren](/developers/cli-install)
 - [Dateiversionshistorie](/files/version-history)
+- [Einen Ordner mit der dosya-CLI sichern](/developers/cli-backup-folder)

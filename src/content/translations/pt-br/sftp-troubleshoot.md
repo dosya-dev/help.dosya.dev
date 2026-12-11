@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Resolva problemas de conexão ou transferência SFTP no dosya",
   "summary": "Resolva erros de chave do host SFTP, senha, restrições de chave, função, caminho, fechamento de envio, tamanho, cota, limitação de uso e transferência interrompida.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Código-fonte revisado em 2026-10-14 com base em apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. Nenhuma impressão digital do host SSH em produção ou sessão SFTP ao vivo foi verificada. Correção pontual conferida em 2026-10-23 com base em apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Diferenciados tempos de validade dos caches SFTP e propagação separada do cache de autorização da API. Qualificadas latência configurável de listagem e substituição de versão quando cabível. Data da revisão integral e capturas mantêm o escopo original. Nenhuma ação foi feita em produção.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Código-fonte revisado em 2026-10-14 com base em apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. Nenhuma sessão SFTP ao vivo foi verificada. A impressão digital da chave do host de produção (sftp.dosya.dev porta 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) foi conferida em 2026-12-11 com o ssh-keyscan do gateway de produção e corresponde ao arquivo de chave no gateway. Correção pontual conferida em 2026-10-23 com base em apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Diferenciados tempos de validade dos caches SFTP e propagação separada do cache de autorização da API. Qualificadas latência configurável de listagem e substituição de versão quando cabível. Data da revisão integral e capturas mantêm o escopo original. Nenhuma ação foi feita em produção.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "erro de fechamento SFTP",
     "chave do host SFTP mudou"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 Identifique se o erro ocorre antes da autenticação, ao listar um espaço de trabalho, na transferência de bytes ou ao fechar o arquivo no servidor. O dosya confirma o envio SFTP em **CLOSE**. O fato de a barra do cliente chegar a 100% não comprova que o arquivo foi aceito na nuvem.
@@ -46,9 +46,9 @@ Crie uma chave dedicada em **Perfil → Chaves de API**. Ela deve permitir **SFT
 
 ## Diferencie a identidade do host da senha
 
-Na primeira conexão, compare host, porta, tipo da chave e impressão digital com um valor confiável do suporte do dosya ou administrador, recebido por outro canal. Este guia não publica uma impressão digital certificada de produção.
+Na primeira conexão, compare host, porta, tipo da chave e impressão digital com o valor que publicamos: `sftp.dosya.dev` na porta `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Confira caractere por caractere antes de aceitar. Se for diferente, não se conecte nem envie a chave de API. Escreva para security@dosya.dev com a impressão digital que você viu, o horário e a rede que estava usando.
 
-Se o cliente informar **REMOTE HOST IDENTIFICATION HAS CHANGED!**, pare. Confirme uma troca legítima antes de alterar `known_hosts`. Substituir a chave de API não corrige divergência da chave do host. Desativar essa verificação remove a proteção do aviso.
+Se o cliente informar **REMOTE HOST IDENTIFICATION HAS CHANGED!**, pare. Compare a nova impressão digital com o valor publicado antes de alterar `known_hosts`. Avisamos com antecedência qualquer mudança de chave na central de ajuda. Substituir a chave de API não corrige divergência da chave do host. Desativar essa verificação remove a proteção do aviso.
 
 ## Corrija erros de autenticação
 

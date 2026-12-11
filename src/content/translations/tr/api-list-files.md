@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "REST API ile klasör ve dosyaları listeleyin",
   "summary": "Okuma izinli anahtarla GET /api/files çağırın. Tek çalışma alanı veya klasörde sayfaları izleyin. Erişim, kilit, gizli içerik ve izin kapsamı retlerini yorumlayın.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-10-22",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-14 tarihinde kaynak incelemesi yapıldı. apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; ve apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts üzerinden sorgu parametreleri, sayfalama sınırları, yanıt alanları, sıralama, çalışma alanı ve klasör denetimleri, gizli/kilitli klasör davranışı, rol izni ve REST kapsamı doğrulandı. Yalnız yerel kaynak kanıtları kullanıldı. Üretim ortamına istek gönderilmedi. 2026-10-22 tarihinde örnek düzeltildi: Python sayfalama örneği için DOSYA_WORKSPACE_ID dışa aktarıldı. API isteği göndermeden yalıtılmış yerel kabukta ortam değişkeninin aktarımı doğrulandı.",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "dosya sayfalama API",
     "folder_id parametresi"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 Tek çalışma alanı konumunda görünen klasör ve dosyaları listelemek için `GET https://api.dosya.dev/api/files` kullanın. İstek üstveri, gezinti yolu, izinler ve dosya sayfalaması döndürür. Dosya baytlarını döndürmez, paylaşım bağlantısı oluşturmaz.
 
 ## Erişim bilgisi ve izin gereksinimleri
 
-**Protokoller** altında **REST API** izni olan **Salt okunur** veya **Tam erişim** API anahtarı oluşturun. Entegrasyon başka çalışma alanlarını listelememeliyse hedef çalışma alanıyla sınırlayın. Normal klasöre bağlı API anahtarları REST üzerinde reddedilir. Bu uç noktada kök klasör seçmeden çalışma alanıyla sınırlayın.
+**Protokoller** altında **REST API** izni olan **Salt okunur**, **Yedekleme** veya **Tam erişim** API anahtarı oluşturun. Entegrasyon başka çalışma alanlarını listelememeliyse hedef çalışma alanıyla sınırlayın. Normal klasöre bağlı API anahtarları REST üzerinde reddedilir. Bu uç noktada kök klasör seçmeden çalışma alanıyla sınırlayın.
 
 Anahtar kendisini oluşturan hesabın erişimini daraltır. Hesap yine çalışma alanına üye olmalı, rolünde `access_files` bulunmalıdır. Liste dönmeden önce klasör sınırı, gizli klasör kuralları, tam kilitler ve çalışma alanı üyeliği denetlenir.
 
@@ -74,7 +74,7 @@ Başarılı JSON şunları içerir:
 
 Klasörler ve dosyalar ayrı dizilerdir. `total_files` ve `total_pages` alt klasör sayısını değil dosya sayfasını tanımlar.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="REST ile klasör ve dosya üstverisi listelemeye uygun Salt okunur seçeneği bulunan dosya.dev API anahtarı izin seçicisi." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>**Salt okunur** anahtar listeleme için yeterlidir. Aynı erişim bilgisiyle yükleme, taşıma, paylaşma ve silmeyi engeller. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="REST ile klasör ve dosya üstverisi listelemeye uygun Salt okunur seçeneği bulunan dosya.dev API anahtarı izin seçicisi." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>**Salt okunur** anahtar listeleme için yeterlidir. Aynı erişim bilgisiyle yükleme, taşıma, paylaşma ve silmeyi engeller. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## Alt klasörü listeleme veya ada göre süzme
 

@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Einen dosya-API-Schlüssel nur für Uploads erstellen",
   "summary": "Erstellen Sie REST-Zugangsdaten mit der Berechtigung Nur Upload. Übertragen Sie eine Datei ohne Listenzugriff und prüfen Sie das Ergebnis über die Antwort oder eine andere vertrauenswürdige Ansicht.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-15 lokal anhand von apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts, apps/web/src/lib/api-keys.ts quellengeprüft. Der beschriebene Vorgang wurde für diese Fassung noch nicht in Produktion geprüft.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Am 2026-12-11 lokal anhand von apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts und apps/api/src/pages/api/upload/init.create-only.unit.test.ts quellengeprüft. Produktionsstatus: Die Ablehnung gleichnamiger Uploads ist live. Die Beispiele wurden für diese Fassung nicht gegen den Live-Dienst ausgeführt.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "API-Schlüssel nur Upload",
@@ -20,8 +21,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher-API"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 REST-Zugangsdaten mit **Nur Upload** können Ordner erstellen und einen Upload samt Statusabfrage ausführen. Dieselben Zugangsdaten können die Datei danach nicht auflisten.
@@ -49,7 +50,7 @@ Das ganze Präfix `/api/upload` gilt als Schreiben, auch seine GET-Statusroute. 
 
 Die verweigerte Liste meldet `This credential's scope is 'upload' and cannot perform GET /api/files`. Protokoll, Bindung, Rolle, Größe, Kontingent, Endung, Sperre und Parallelität können vorher mit eigenen Meldungen ablehnen.
 
-Eine gleichnamige aktive Datei kann beim Abschluss eine neue Version erhalten. Nutzen Sie für reine Neuanlage einen eindeutigen Zielnamen. Der Abschluss schreibt Speicherbelegung und Metadaten fest. Späteres Entfernen folgt dem normalen Papierkorbvorgang.
+Ein API-Schlüssel mit Nur Upload ändert nie eine bereits vorhandene Datei. Enthält der Zielordner schon eine aktive Datei mit demselben Namen oder nennt die Anfrage eine bestehende Datei-ID, wird der Upload abgelehnt, bevor Bytes gespeichert werden: `This API key can only upload new files; it cannot replace an existing file.` Eine gleichnamige Datei im Papierkorb blockiert den Upload nicht. Die neue Datei entsteht dann daneben. Muss der Job geänderte Dateien als neue Versionen erneut senden, nutzen Sie stattdessen einen [API-Schlüssel mit Sicherung](/developers/api-key-backup). Eine hochgeladene Datei später zu entfernen, folgt dem normalen Papierkorbvorgang.
 
 ## Erwartetes Ergebnis
 
@@ -61,3 +62,4 @@ Die Abschlussantwort benennt die gespeicherte Datei. Eine unabhängige Ansicht b
 
 - [Einen API-Schlüssel erstellen](/developers/api-key)
 - [Berechtigung wählen](/developers/api-key-scopes)
+- [Einen API-Schlüssel für Sicherungen erstellen](/developers/api-key-backup)

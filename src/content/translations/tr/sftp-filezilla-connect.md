@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "FileZilla’yı SFTP ile dosya.dev’e bağlayın",
   "summary": "FileZilla’yı dosya.dev SFTP için 2222 bağlantı noktasına ayarlayın. API anahtarını parola olarak kullanın; SSH sunucu anahtarını doğrulayıp izinli çalışma alanını açın.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts ve apps/ftp-server/src/access.ts kaynakları yerelde incelendi. FileZilla veya üretim sunucusunun parmak izi sınanmadı.",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts ve apps/ftp-server/src/access.ts kaynakları yerelde incelendi. FileZilla sınanmadı. Üretim sunucu anahtarı parmak izi (sftp.dosya.dev bağlantı noktası 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) 2026-12-11 tarihinde üretim ağ geçidine yapılan ssh-keyscan ile kontrol edildi ve ağ geçidindeki anahtar dosyasıyla eşleşiyor.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "dosya.dev yardımı",
     "bulut depolama entegrasyonu"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 FileZilla’da FTP veya FTPS değil, **SFTP - SSH File Transfer Protocol** kullanılmalıdır. dosya.dev `sftp.dosya.dev:2222` adresinde dinler. Kullanıcı adı API anahtarı sahibinin tam hesap e-postasıdır; parola alanına tam `dos_…` API anahtarı girilir. SSH açık anahtarıyla giriş veya etkileşimli kabuk yoktur.
@@ -34,8 +34,8 @@ FileZilla’da FTP veya FTPS değil, **SFTP - SSH File Transfer Protocol** kulla
 
 1. FileZilla’da **File → Site Manager** bölümünü açın. **New site** seçeneğini belirleyip **Protocol** değerini **SFTP - SSH File Transfer Protocol** yapın.
 2. **Host** için `sftp.dosya.dev`, **Port** için `2222` girin. Parola tabanlı giriş kullanın; **User** alanına anahtar sahibinin tam e-postasını yazın. API anahtarını site adına veya yorumlara koymayın.
-3. Bağlanıp parolayı göndermeden SSH sunucu anahtarı istemini inceleyin. Sunucu adını, bağlantı noktasını, anahtar türünü ve parmak izini güvenilir dosya.dev desteği veya yönetici kanalından alınan değerle karşılaştırın.
-4. Sunucu anahtarını yalnızca bu bağımsız karşılaştırma başarılıysa kabul edip saklayın. Ardından parola olarak tam API anahtarını girin. Bu kaynak kodu deposu onaylı üretim parmak izi yayımlamaz.
+3. Bağlanıp parolayı göndermeden SSH sunucu anahtarı istemini inceleyin. İstemde sunucu olarak `2222` bağlantı noktasındaki `sftp.dosya.dev`, anahtar türü olarak ED25519 ve SHA256 parmak izi olarak `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` görünmelidir. Bu değeri SSH bağlantısından ayrı olarak, HTTPS üzerinden sunulan Yardım Merkezi’nde yayımlıyoruz.
+4. Parmak izini karakter karakter karşılaştırın. Sunucu anahtarını yalnızca eşleşiyorsa kabul edip saklayın. Ardından parola olarak tam API anahtarını girin. Farklıysa iptal edin, API anahtarını göndermeyin ve gördüğünüz parmak izini, zamanı ve bağlı olduğunuz ağı security@dosya.dev adresine e-postayla bildirin.
 5. Uzak panelde `/` altında gösterilen çalışma alanlarından birini açıp bilinen klasörü listeleyin. Rolde `access_sftp` yoksa kimlik doğrulama başarılı olsa da çalışma alanı gizlenir veya reddedilir.
 6. Bilinen zararsız dosyayı indirin veya anahtar ve rol izin veriyorsa benzersiz adlı, boş olmayan örnek yükleyin. Siteyi olağan kullanıma kaydetmeden dosya.dev **Dosyalar** içinde sonuç adını ve bayt boyutunu doğrulayın.
 

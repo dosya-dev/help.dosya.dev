@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "es",
-  "revision": 1,
+  "revision": 3,
   "title": "Conecta un cliente SFTP",
   "summary": "Configura el servidor, el puerto y la contraseña SFTP. Verifica la clave del servidor SSH y prueba transferencias del espacio de trabajo dentro del límite de la pasarela.",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revisión del 14/10/2026: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Conexión y esquema basados en código; sin huella de producción ni certificación de cliente real. OPEN/CLOSE revisados: los manejadores de escritura empiezan vacíos, CLOSE con cero bytes omite la subida y la pasarela actual no permite reanudación duradera de subidas. Referencias oficiales: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Corrección puntual comprobada el 23/10/2026 en apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts y apps/api/src/lib/kv-cache.ts. Se distinguieron los TTL de caché SFTP de la propagación de la caché de autorización API. Se precisaron la latencia configurable de listados y la sustitución de versiones cuando corresponde. La fecha de revisión integral y capturas conservan su alcance original. Sin acciones en producción.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revisión del 14/10/2026: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Conexión y esquema basados en código; sin certificación de cliente real. La huella de la clave del servidor de producción (sftp.dosya.dev puerto 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) se comprobó el 11/12/2026 con ssh-keyscan contra la pasarela de producción y coincide con el archivo de clave de la pasarela. OPEN/CLOSE revisados: los manejadores de escritura empiezan vacíos, CLOSE con cero bytes omite la subida y la pasarela actual no permite reanudación duradera de subidas. Referencias oficiales: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Corrección puntual comprobada el 23/10/2026 en apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts y apps/api/src/lib/kv-cache.ts. Se distinguieron los TTL de caché SFTP de la propagación de la caché de autorización API. Se precisaron la latencia configurable de listados y la sustitución de versiones cuando corresponde. La fecha de revisión integral y capturas conservan su alcance original. Sin acciones en producción.",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -20,8 +20,8 @@
     "credencial SFTP",
     "almacenamiento en la nube"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882"
+  "sourceRevision": 9,
+  "sourceHash": "7447c65fe7858d4251492e4272fe217203e03e8dfb6ee885cb42543c0bf62d47"
 }
 ---
 Conecta a **sftp.dosya.dev**, puerto **2222**, con **SFTP sobre SSH**. El usuario es el correo de tu cuenta de dosya; la contraseña, una clave de API completa. El servicio solo ofrece operaciones con archivos: no es FTP, FTPS ni una consola SSH interactiva.
@@ -60,9 +60,17 @@ Sustituye el correo de ejemplo por el tuyo. Introduce la clave de API solo cuand
 
 ## Comprueba el servidor antes de autenticar
 
-La primera conexión puede mostrar una huella de la clave del servidor SSH y pedir confianza. Esa clave identifica al servidor; la clave de API, a tu cuenta. Antes de aceptar, compara el servidor, el puerto, el tipo de clave y la huella con un valor fiable de soporte de dosya o tu administrador, recibido por otro canal. Esta guía no certifica una huella de producción. Obtener una clave solo con `ssh-keyscan` no prueba su identidad.
+Al conectarte por primera vez, el cliente muestra la huella de la clave del servidor SSH y te pregunta si confías en ella. Esa clave identifica al servidor; la clave de API, a tu cuenta. Publicamos la clave de producción aquí, en el centro de ayuda por HTTPS, un canal que no depende de la propia conexión SSH.
 
-Si aparece **REMOTE HOST IDENTIFICATION HAS CHANGED!**, detente y confirma un cambio legítimo antes de editar los servidores conocidos. No uses `StrictHostKeyChecking=no` como arreglo habitual. La confianza guardada es independiente de la contraseña; renovar la clave de API no resuelve una discrepancia de clave de servidor.
+| Servidor y puerto | Tipo de clave | Huella |
+| --- | --- | --- |
+| `sftp.dosya.dev`, puerto `2222` | ED25519 | `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` |
+
+Antes de aceptar, compara carácter por carácter la huella que muestra tu cliente con este valor. OpenSSH la muestra en este mismo formato `SHA256:`. Para verla antes de conectarte, ejecuta `ssh-keyscan -p 2222 -t ed25519 sftp.dosya.dev | ssh-keygen -lf -`. El escaneo solo te dice qué clave te llega por tu red; lo que demuestra la identidad es compararla con el valor publicado.
+
+Si la huella no coincide, no te conectes ni envíes tu clave de API. Escribe a security@dosya.dev con la huella que viste, la hora y la red que usabas. Si algún día cambiamos esta clave, el centro de ayuda lo anunciará con antelación.
+
+Si aparece **REMOTE HOST IDENTIFICATION HAS CHANGED!**, detente y compara la huella nueva con el valor publicado antes de modificar tu lista de servidores conocidos. No uses `StrictHostKeyChecking=no` como arreglo habitual. La confianza guardada es independiente de la contraseña; renovar la clave de API no resuelve una discrepancia de clave de servidor.
 
 ## Pasos: navega y verifica una transferencia
 

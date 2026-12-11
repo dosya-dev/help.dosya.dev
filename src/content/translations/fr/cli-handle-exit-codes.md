@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-handle-exit-codes",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Gérer les codes de sortie du CLI dosya",
-  "summary": "Adaptez vos scripts aux codes de sortie du CLI dosya, gardez stderr et distinguez les échecs de syntaxe, d’authentification, de réseau, de droits et de maintenance.",
+  "summary": "Adaptez vos scripts aux codes de sortie du CLI dosya, gardez stderr et distinguez les échecs de syntaxe, d’authentification, de réseau, de droits, d’exécution partielle et de maintenance.",
   "category": "developers",
   "articleSlug": "cli-handle-exit-codes",
   "status": "published",
-  "lastReviewed": "2026-10-29",
-  "verification": "Vérifié localement le 15/10/2026 dans apps/cli/src/index.ts, apps/cli/src/output.ts, apps/cli/src/errors.ts, apps/cli/src/client.ts, apps/cli/src/commands/rm.ts, apps/cli/src/commands/mv.ts, apps/cli/src/commands/download.ts et apps/cli/src/commands/sync.ts. Aucune commande exécutée en production.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Vérifié localement le 11/12/2026 dans apps/cli/src/index.ts, apps/cli/src/output.ts, apps/cli/src/errors.ts, apps/cli/src/sync/outcome.ts, apps/cli/src/commands/sync.ts, apps/cli/src/commands/verify.ts et apps/cli/src/commands/upload.ts pour le CLI 1.2.0. Aucune commande exécutée en production.",
   "related": [
     "hc-cli-auth",
-    "hc-cli-json-output"
+    "hc-cli-json-output",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "gestion des codes de sortie du CLI",
@@ -20,13 +21,13 @@
     "aide dosya",
     "API de stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "6b7330c2bfd19550370d46d3a48f6924867223838f6b151ec34d2cf6544cde19"
+  "sourceRevision": 6,
+  "sourceHash": "633692c4c2bc62297d578cb2148c84cd60fc997730da23a9f4d96ea8cd700e1f"
 }
 ---
-Le CLI dosya utilise des codes stables pour l’automatisation : 0 réussite, 1 échec générique, 2 syntaxe, 3 authentification, 4 réseau, 5 accès interdit et 75 maintenance. Les arrêts par signal restent 130 pour SIGINT et 143 pour SIGTERM.
+Le CLI dosya utilise des codes stables pour l’automatisation : 0 réussite, 1 échec générique, 2 syntaxe, 3 authentification, 4 réseau, 5 accès interdit, 6 résultat partiel et 75 maintenance. Les arrêts par signal restent 130 pour SIGINT et 143 pour SIGTERM. Le code 6 existe depuis le CLI 1.2.0 : lancez `dosya --version` pour connaître votre version.
 
-<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp" type="image/webp" /><img src="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" alt="Quatre volets du processus capturent les flux et le code, analysent le bilan d’un lot lancé avec --json et terminé par le code 1, classent les erreurs de syntaxe ou d’authentification et replanifient en cas de maintenance." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Le schéma montre la capture des flux et du code, l’analyse du JSON propre à un lot lancé avec `--json` et terminé par le code 1 en cas d’échec partiel, le classement des erreurs de syntaxe ou d’authentification et la replanification en cas de maintenance. <a class="workflow-map-full" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-10-14-dark.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a class="workflow-map-link" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11-dark.webp"><picture class="workflow-map"><source data-theme-source="dark" media="not all" srcset="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11-dark.webp" type="image/webp" /><img src="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11.webp" alt="Quatre volets du processus capturent les flux et le code, distinguent un résultat partiel (code 6) d’un échec (code 1), classent les erreurs de syntaxe ou d’authentification et replanifient en cas de maintenance." width="1200" height="675" loading="lazy" decoding="async" /></picture></a><figcaption>Le schéma montre la capture des flux et du code, la distinction entre une exécution partielle (code 6) et une exécution en échec (code 1), le classement des erreurs de syntaxe ou d’authentification et la replanification en cas de maintenance. <a class="workflow-map-full" href="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11.webp" data-light-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11.webp" data-dark-href="/screenshots/cli-handle-exit-codes-help-workflow-2026-12-11-dark.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Avant de commencer
 
@@ -37,7 +38,7 @@ Le CLI dosya utilise des codes stables pour l’automatisation : 0 réussite, 
 ## Étapes
 
 1. Lancez la commande sans envoyer directement stdout à un autre processus par un pipeline. Conservez d’abord les deux flux et le code de sortie d’origine.
-2. Le code 0 signifie que la commande a réussi. Pour un lot lancé avec `--json`, l’échec d’un ou plusieurs éléments produit normalement du JSON propre à la commande et le code 1. Analysez ce bilan pour garder le nombre de réussites et les détails des échecs.
+2. Le code 0 signifie que la commande a réussi. Le code 6 signale un résultat partiel : `dosya sync run` a fait une partie du travail mais certains fichiers ont échoué ou des suppressions sont retenues, ou bien `dosya verify` a trouvé des fichiers absents ou différents. Relancez la même commande, ou lisez sa sortie `--json` pour savoir quels fichiers sont concernés. Un `dosya upload` récursif renvoie toujours le code 1 dès qu’un fichier échoue ; avec `--json`, son bilan liste les fichiers importés et ceux en échec.
 3. Le code 2 indique une syntaxe ou des arguments invalides, 3 un identifiant manquant ou rejeté, et 5 un appelant authentifié sans les droits requis.
 4. Le code 4 indique un échec du transport ou de la connexion. Limitez les tentatives et ne réessayez que si répéter la commande ne présente pas de risque.
 5. Le code 75 indique une maintenance temporaire, dont `surface_disabled`. Replanifiez après un délai approuvé par l’opérateur, sans traiter ce code comme une erreur de configuration permanente.
@@ -53,7 +54,9 @@ L’automatisation suit le code numérique d’origine, garde les diagnostics li
 
 **Un pipeline signale le code de l’analyseur.** Sauvegardez le code du processus dosya avant d’appeler `jq`, ou activez délibérément la gestion des codes du pipeline par le shell.
 
-**Le code 1 fournit peu de détails.** Examinez stderr. C’est la classe générique des échecs sans code plus précis.
+**Le code 1 fournit peu de détails.** Examinez stderr. C’est la classe générique des échecs sans code plus précis. Pour `dosya sync run`, le code 1 signifie que rien de ce qui était prévu n’a pu être fait, tandis que le code 6 signifie qu’une partie l’a été.
+
+**Une tâche a traité le code 6 comme une réussite.** Le code 6 n’est jamais une réussite. Un ordonnanceur qui vérifie seulement un code non nul le détecte déjà ; celui qui ne teste que le code 1 le manque.
 
 **Réessayer pourrait modifier deux fois les données.** Vérifiez d’abord l’état distant. Le code de sortie classe l’échec, sans dire si le serveur a validé l’opération avant la fin de la connexion.
 
@@ -61,3 +64,4 @@ L’automatisation suit le code numérique d’origine, garde les diagnostics li
 
 - [Authentifier le CLI dosya](/developers/cli-authenticate)
 - [Utiliser la sortie JSON du CLI](/developers/cli-json-output)
+- [Sauvegarder un dossier avec le CLI dosya](/developers/cli-backup-folder)

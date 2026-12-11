@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Crea e gestisci una chiave API",
   "summary": "Genera una chiave nel profilo, scegli permessi e restrizioni, salvala mentre è visibile e in seguito sostituiscila o revocala.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-11",
   "verification": "Sorgente verificata il 2026-10-14. Evidenze: apps/web/src/pages/profile/api.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/lib/api-keys.test.ts; apps/web/src/lib/usage-units.ts; apps/api/src/pages/api/me/api-keys/index.ts; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts; apps/api/src/pages/api/me/api-keys/[id].ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts; apps/api/src/lib/api-key-limits.ts; apps/api/src/lib/api-key-limits.unit.test.ts; apps/api/src/lib/access/write-validation.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/conditions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/middleware.ts; apps/api/src/lib/auth-guards.ts; apps/api/src/pages/api/workspaces/index.ts; apps/api/src/lib/files/download-grant-core.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/usage/durable-object.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/lib/access/write-validation.unit.test.ts; apps/api/src/lib/usage/plan-limits.unit.test.ts; apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Contratti e test del repository verificati localmente; nessuna richiesta o credenziale di produzione utilizzata.",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "revoca",
     "integrazione dosya"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 Apri **Profilo → Chiavi API**, seleziona **Crea una chiave API**, assegna un nome e scegli cosa può fare. Controlla **Restrizioni e scadenza** prima di selezionare **Genera la chiave**, poi copia la chiave mentre la finestra del risultato è aperta. La chiave completa viene mostrata una sola volta.
@@ -41,17 +41,17 @@ Apri **Profilo → Chiavi API**, seleziona **Crea una chiave API**, assegna un n
 1. **Trova le chiavi API.** Apri **Menu dell’account** dall'avatar, seleziona **Profilo**, poi **Chiavi API** nella navigazione del profilo. Puoi anche aprire direttamente [Chiavi API](https://app.dosya.dev/profile/api).
 2. **Apri il modulo.** Scegli **Crea una chiave API** nella barra sopra l'elenco delle chiavi.
 3. **Indica lo scopo.** In **A cosa serve?**, inserisci un nome riconoscibile, per esempio strumento e scopo. Il nome identifica la chiave, non è la credenziale. Può contenere al massimo **64 caratteri**.
-4. **Scegli il permesso.** In **Cosa può fare?**, seleziona **Sola lettura**, **Solo caricamento** o **Accesso completo**. **Sola lettura** consente di elencare e scaricare. **Solo caricamento** consente caricamenti e creazione di cartelle, ma non l'elenco, il download o l'eliminazione di file esistenti. Non garantisce la sola creazione: un caricamento REST con lo stesso nome può aggiungere una versione a un file esistente se il tuo accesso lo consente. **Accesso completo** è l'opzione più permissiva. Il modulo seleziona inizialmente **Accesso completo**, quindi fai una scelta esplicita.
+4. **Scegli il permesso.** In **Cosa può fare?**, seleziona **Solo lettura**, **Solo caricamento**, **Copia di sicurezza** o **Accesso completo**. **Solo lettura** consente di elencare e scaricare. **Solo caricamento** consente caricamenti e creazione di cartelle; non può elencare, scaricare o eliminare file esistenti e rifiuta un caricamento che sostituirebbe un file attivo. **Copia di sicurezza** legge, carica e aggiunge nuove versioni dei file esistenti, ma non può eliminare, rinominare, spostare o condividere. **Accesso completo** è l'opzione più permissiva. Il modulo seleziona inizialmente **Accesso completo**, quindi fai una scelta esplicita.
 5. **Controlla le restrizioni.** Apri **Restrizioni e scadenza**. Segui le opzioni sotto per limitare la chiave a protocolli, spazio di lavoro, indirizzi, orari e utilizzo previsti. Un nuovo modulo senza restrizioni presenta anche **Intero account**, **Tutti i protocolli** e **Non scade mai**.
 6. **Leggi il riepilogo.** Confronta la descrizione in fondo al modulo con lo scopo dello strumento. Verifica che ambito di accesso, permesso e scadenza siano quelli voluti.
 7. **Genera la credenziale.** Scegli **Genera la chiave**. Se la creazione riesce, una finestra con il nome della chiave e **is ready** nel titolo mostra la chiave completa.
 8. **Salvala prima di uscire.** Usa **Copia** accanto alla chiave e conservala privatamente, poi inseriscila nelle impostazioni delle credenziali dello strumento. Scegli **Fatto** solo dopo averla salvata. Uscendo dalla finestra non potrai più vedere la chiave completa.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Modulo per una nuova chiave API con nome di esempio; il richiamo 1 indica il permesso Read only selezionato." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Modulo per una nuova chiave API con nome di esempio; il richiamo 1 indica il permesso Solo lettura selezionato." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Scegli Read only se lo strumento deve solo elencare e scaricare file. Controlla il riepilogo prima di aggiungere restrizioni. <a href="/screenshots/api-key-permission-2026-10-10.webp">Apri lo screenshot a dimensione intera</a>.</figcaption>
+  <figcaption><strong>1.</strong> Scegli Solo lettura se lo strumento deve solo elencare e scaricare file. Controlla il riepilogo prima di aggiungere restrizioni. <a href="/screenshots/api-key-permission-2026-12-11.webp">Apri lo screenshot a dimensione intera</a>.</figcaption>
 </figure>
 
 ## Scegli restrizioni adatte allo strumento
@@ -126,7 +126,7 @@ Per REST prevale il più restrittivo tra limiti espliciti della chiave e limiti 
 
 ## Usa e verifica il token
 
-Per un client REST, invia `Authorization: Bearer` seguito dal token `dos_` completo. Una credenziale **Sola lettura** può eseguire questa richiesta innocua; una credenziale **Solo caricamento** non può elencare gli spazi di lavoro:
+Per un client REST, invia `Authorization: Bearer` seguito dal token `dos_` completo. Una credenziale **Solo lettura** può eseguire questa richiesta innocua; una credenziale **Solo caricamento** non può elencare gli spazi di lavoro:
 
 ```bash
 # DOSYA_API_KEY must already be supplied privately by your secret store.

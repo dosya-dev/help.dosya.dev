@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "tr",
-  "revision": 3,
+  "revision": 4,
   "title": "dosya.dev CLI ile klasör yükleyin",
-  "summary": "Çalışma alanı ve klasör bayraklarıyla komut satırından klasör yükleyin. Alt yolları, ilerlemeyi, kısmi hataları ve kaldığı yerden devam edilebilen aktarımları izleyin.",
+  "summary": "Çalışma alanı ve klasör bayraklarıyla komut satırından klasör yükleyin. Alt yolları, ilerlemeyi, kısmi hataları ve kaldığı yerden devam edilebilen aktarımları izleyin. Tekrar çalıştırmada zaten yüklenmiş dosyaları atlayın.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "Kaynak incelemesi 2026-10-14: apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/ls.ts; apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/output.ts; apps/cli/tests/unit/upload-folder-paths.test.ts; apps/cli/tests/unit/upload-parallel.test.ts; apps/cli/tests/unit/batch-upload.test.ts; apps/cli/tests/unit/multipart.test.ts; apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/pages/api/upload/batch.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/versioned-write.ts. Örnekler ayrıştırıcı/yardım üzerinden yerelde ağsız kontrol edildi. Akış çizimi korundu. Aktarımı göstermeyen pazarlama genel bakış görseli kaldırıldı. Yerel kaynak incelemesi. Komutlar üretim erişim bilgileri olmadan kontrol edildi.",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-12-11 tarihinde CLI 1.2.0 için apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts ve apps/cli/tests/unit/backup-ready-2026-12-11.test.ts üzerinden yerel inceleme yapıldı. Üretim komutları çalıştırılmadı.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "CLI klasör yükleme",
@@ -23,8 +24,8 @@
     "çalışma alanı kimliği",
     "bulut depolama"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 Komut satırından klasör yüklemek için `dosya upload ./sample-source --recursive --workspace ws_example` kullanın. Çalışma alanı yer tutucusunu gerçek kimlikle değiştirin. dosya.dev varsayılan olarak `sample-source` adlı hedef klasör oluşturur veya mevcut olanı kullanır. Alt dosya yollarını korur. `--contents` ise içeriği doğrudan hedefe koyar.
@@ -52,7 +53,7 @@ Gizli **Enter API key:** istemine erişim bilgisini girin. `ws_example` yerine l
 - İç içe klasörler özyinelemeli taranır. `.env` ve noktayla başlayanlar dahil gizli normal dosyalar yüklenir. Komutta yok sayma dosyası veya dışlama bayrağı yoktur. Gizli bilgi veya istenmeyen dosya varsa seçerek ayrı kaynak klasör hazırlayın.
 - İç içe sembolik bağlantı, soket ve aygıt girdileri atlanır. Normal çıktıda **Skipping … non-regular file(s)** görünür. Verilen üst yol normal dosya sistemi bilgisiyle çözümlenir. Hedefini izlemek istemiyorsanız kaynak olarak sembolik bağlantı kullanmayın.
 - Yalnız kabul edilen dosyaların gerektirdiği klasörler oluşturulur. Boş alt klasör kopyalanmaz. Normal dosyasız ağaç **Directory is empty.** hatası verir.
-- Aynı hedef klasördeki eşleşen mevcut adlar ikinci ayrı dosya değil yeni sürüm olur. Bu artımlı senkronizasyon karşılaştırması değil yüklemedir. Tekrar, değişmemiş dosyada bile sürüm oluşturabilir. Yalnız uzakta olan dosyalar silinmez.
+- Aynı hedef klasördeki eşleşen canlı adlar ikinci ayrı dosya değil yeni sürüm olur. Yalnızca yükleme anahtarı ise bu dosyaları reddeder. `--skip-existing` olmadan yapılan tekrar, değişmemiş dosyalarda bile sürüm oluşturur. Yalnız uzakta olan dosyalar hiçbir zaman silinmez.
 
 Aktarım ve doğrulama bitene kadar kaynak dosyaları değiştirmeyin. Hedefte çalışma kopyaları varsa önce yeni deneme klasörü seçin.
 
@@ -98,7 +99,15 @@ Ctrl+C **Interrupted.** yazdırıp **130** ile çıkar. Tamamlanan dosya ve klas
 
 Çok parçalı dosyada bayt göndermeden `<local-file>.dosya-upload` yazılır. Tamamlanınca kaldırılır. Aynı dosyanın sonraki yüklemesi boyut ve değiştirme zamanı eşleşiyorsa ve sürdürme adresleri ayarlı API sunucusuna aitse parçaları kullanabilir. Sürdürme kayıt dosyasını koruyun, düzenlemeyin. Tek akışlı yükleme geçici hatayı **1, 3 ve 8 saniye** bekleyerek en fazla **3** kez dener. 4xx reddi geçici hata gibi tekrarlanmaz.
 
-Kesilen klasörde eksik dosyaları özet ve hedef listesiyle bulun. Tek tek mevcut klasör kimliklerine yeniden yükleyin. Tüm ağacı körlemesine tekrarlamak başarılıları da yükler, ek sürüm oluşturabilir. Dosya taraması normal `.dosya-upload` sürdürme kayıt dosyalarını da içerir. Özyinelemeli tekrarı, yalnızca tamamlanmamış dosyaları sürdüren bir işlem olarak görmeyin. Eski oturum kullanılamıyorsa bilerek baştan başlatırken yalnız o dosyanın kaydını kaldırın. Yerel kayıt silinince buluttakiler etkilenmez.
+Kesilen bir klasör için ya da her gece yeniden yüklediğiniz bir klasör için aynı komutu `--skip-existing` ile tekrar çalıştırın:
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+CLI hiçbir şey göndermeden önce hedefte zaten bulunanları okur. Her yerel dosyayı aynı yoldaki dosyayla boyut ve SHA-256 üzerinden karşılaştırır. Eşleşen dosyalar atlanır, değişen dosyalar yeni sürüm olarak yüklenir, yeni dosyalar her zamanki gibi yüklenir. Normal çıktı aktarımdan önce **N file(s) already on dosya, skipped** bildirir. `--json` ise `skipped` ve `skipped_files` alanlarını ekler. dosya.dev tarafından henüz özeti hesaplanmamış dosya yalnız boyutuyla eşleştirilir. Çıktı bunun kaç dosyada olduğunu belirtir. Bu seçenek dosyaları listeleyebilen bir anahtar ister. Salt okunur anahtar yükleyemez, Yalnızca yükleme anahtarı listeleyemez. Bu yüzden Yedekleme veya Tam erişim kullanın. Liste okunamazsa hiçbir şey yüklenmez. Seçenek olmadan yapılan tekrar her dosyayı yeniden gönderir ve her biri kendisinin yeni sürümü olur.
+
+Özyinelemeli tarama `.dosya-upload` sürdürme kayıt dosyalarını hiçbir zaman yüklemez. Eski oturum kullanılamıyorsa bilerek baştan başlatırken yalnız o dosyanın kaydını kaldırın. Yerel kayıt silinince buluttakiler etkilenmez.
 
 ## Tam ret mesajını çözün
 
@@ -120,3 +129,4 @@ Kabul edilen dosyalar hedefin altında beklenen göreli yollarda görünür. --c
 
 - [dosya.dev CLI kurma](/developers/cli-install)
 - [Dosya sürüm geçmişi](/files/version-history)
+- [dosya.dev CLI ile klasör yedekleyin](/developers/cli-backup-folder)

@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Creare una chiave API dosya per il solo caricamento",
   "summary": "Crea una chiave REST Upload only, avvia e completa un trasferimento di file senza accesso agli elenchi e verifica il risultato dalla risposta o da un'altra vista fidata.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-11-09",
-  "verification": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts e apps/web/src/lib/api-keys.ts. Stato produzione: i controlli della transazione e del rifiuto Upload only non sono ancora stati ripetuti sul servizio attivo.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Verificato localmente il 2026-12-11 rispetto a apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts e apps/api/src/pages/api/upload/init.create-only.unit.test.ts. Stato produzione: il rifiuto dei caricamenti con lo stesso nome è attivo; per questa revisione gli esempi non sono stati eseguiti sul servizio attivo.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "chiave API solo caricamento",
@@ -20,8 +21,8 @@
     "assistenza dosya",
     "API archiviazione cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 Una credenziale REST **Solo caricamento** può creare cartelle e caricare file, anche verificando lo stato del caricamento. Non può invece elencare i file.
@@ -49,7 +50,7 @@ L’intero prefisso `/api/upload` è considerato un’operazione di scrittura, i
 
 La richiesta di elenco rifiutata restituisce `This credential's scope is 'upload' and cannot perform GET /api/files`. Le regole su superficie, vincolo, ruolo, dimensione, quota, estensione, blocco e operazioni simultanee possono rifiutare prima un caricamento, con messaggi specifici.
 
-Se esiste un file attivo omonimo, il caricamento può diventarne una nuova versione al completamento. Usa un nome di destinazione univoco se vuoi solo creare nuovi file. Il completamento conferma l’archiviazione e i metadati del file; per rimuoverlo segui la normale procedura del cestino.
+Una chiave Solo caricamento non modifica mai un file già presente. Se la cartella di destinazione contiene già un file attivo con lo stesso nome, o se la richiesta indica l’ID di un file esistente, il caricamento viene rifiutato prima di archiviare qualsiasi byte: `This API key can only upload new files; it cannot replace an existing file.` Un file omonimo nel cestino non blocca il caricamento: il nuovo file viene creato accanto a esso. Se il processo deve rinviare i file modificati come nuove versioni, usa invece una [chiave Copia di sicurezza](/developers/api-key-backup). Per rimuovere in seguito un file caricato segui la normale procedura del cestino.
 
 ## Risultato previsto
 
@@ -61,3 +62,4 @@ La ricevuta del caricamento identifica il file archiviato, la destinazione viene
 
 - [Creare una chiave API](/developers/api-key)
 - [Scegliere gli ambiti della chiave](/developers/api-key-scopes)
+- [Creare una chiave API per le copie di sicurezza](/developers/api-key-backup)

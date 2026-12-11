@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Trate erros e paginação da API REST",
   "summary": "Processe páginas numéricas sem pular arquivos, classifique falhas da API do dosya pelo status e corpo e repita apenas operações que possam ser repetidas com segurança.",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-12-11",
   "verification": "Revisado localmente em 2026-10-15 com base em apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/paging.ts e src/pages/developer/api.astro. Status em produção: o fluxo reescrito de erros e paginação ainda não foi comparado com respostas ao vivo.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "ajuda do dosya",
     "armazenamento na nuvem"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1fb18880cb47b46482b7657bc5d8b4260b6a916e90af7443f899ea4d2edab84b"
+  "sourceRevision": 7,
+  "sourceHash": "17914cbad2953efc6388d2563892efc27ab6ef2a5d6b181b5e3c39bcb1b5cfe9"
 }
 ---
 Um cliente confiável diferencia o estado da paginação, as falhas de autenticação, as recusas de autorização, os conflitos e os limites temporários. O dosya não usa token de continuação para listas de arquivos.
@@ -55,7 +55,7 @@ Como a paginação usa deslocamento, inserções e exclusões durante o percurso
 
 Cada página numérica é tratada no máximo uma vez na execução, e cada ID de arquivo é conferido. Nas respostas que aceitam nova tentativa, o cliente aguarda o prazo do servidor. Recusas permanentes ficam visíveis para resolução.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Referência para tratar erros e paginação da API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Referência para tratar erros e paginação da API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Referência para tratar erros e paginação da API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Referência para tratar erros e paginação da API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
 
 ## Guias relacionados
 

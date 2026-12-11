@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "tr",
-  "revision": 1,
+  "revision": 3,
   "title": "SFTP istemcisi bağlayın",
   "summary": "SFTP sunucusunu, bağlantı noktasını ve parola doğrulamasını ayarlayın. SSH sunucu anahtarını doğrulayıp ağ geçidi sınırları içinde aktarımı deneyin.",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 tarihinde şu kaynaklarla incelendi: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Bağlantı ve süreç haritası kaynak koduna dayanır; üretim parmak izi veya canlı istemci onayı yoktur. OPEN/CLOSE incelendi: yazma tanıtıcıları boş başlar, sıfır baytlı CLOSE yüklemeyi atlar; mevcut ağ geçidi kalıcı yükleme sürdürmesini desteklemez. Resmî başvuru: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Dar kapsamlı kaynak düzeltmesi, 2026-10-23 tarihinde apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts ve apps/api/src/lib/kv-cache.ts üzerinden kontrol edildi. SFTP önbellek süreleri ayrı API yetkilendirme önbelleğinin yayılmasından ayrıldı; uygulanabildiği yerde ayarlanabilir liste gecikmesi ve sürüm değiştirme açıklandı. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Canlı işlem yapılmadı.",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-10-14 tarihinde şu kaynaklarla incelendi: apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Bağlantı ve süreç haritası kaynak koduna dayanır; canlı istemci onayı yoktur. Üretim sunucu anahtarı parmak izi (sftp.dosya.dev bağlantı noktası 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) 2026-12-11 tarihinde üretim ağ geçidine yapılan ssh-keyscan ile kontrol edildi ve ağ geçidindeki anahtar dosyasıyla eşleşiyor. OPEN/CLOSE incelendi: yazma tanıtıcıları boş başlar, sıfır baytlı CLOSE yüklemeyi atlar; mevcut ağ geçidi kalıcı yükleme sürdürmesini desteklemez. Resmî başvuru: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Dar kapsamlı kaynak düzeltmesi, 2026-10-23 tarihinde apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts ve apps/api/src/lib/kv-cache.ts üzerinden kontrol edildi. SFTP önbellek süreleri ayrı API yetkilendirme önbelleğinin yayılmasından ayrıldı; uygulanabildiği yerde ayarlanabilir liste gecikmesi ve sürüm değiştirme açıklandı. Mevcut tam makale inceleme tarihi ve görüntüler özgün kapsamını korur. Canlı işlem yapılmadı.",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -20,8 +20,8 @@
     "SFTP erişim bilgileri",
     "bulut depolama"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882"
+  "sourceRevision": 9,
+  "sourceHash": "7447c65fe7858d4251492e4272fe217203e03e8dfb6ee885cb42543c0bf62d47"
 }
 ---
 **SFTP over SSH** ile **sftp.dosya.dev** sunucusuna **2222** bağlantı noktasından bağlanın. Kullanıcı adı dosya.dev hesap e-postanız, parola tam API anahtarıdır. Hizmet yalnızca dosya işlemleri sunar; FTP, FTPS veya etkileşimli SSH kabuğu değildir.
@@ -60,9 +60,17 @@ sftp -P 2222 -o User=you@example.com -o PreferredAuthentications=password -o Pub
 
 ## Kimlik doğrulamadan önce sunucuyu kontrol edin
 
-İlk bağlantı, SSH sunucu anahtarı parmak izini gösterip güvenip güvenmediğinizi sorabilir. Sunucu anahtarı sunucuyu, API anahtarı hesabınızı tanımlar. Kabul etmeden önce görünen sunucu adını, bağlantı noktasını, anahtar türünü ve parmak izini ayrı kanaldan dosya.dev desteği veya yöneticinizden alınmış güvenilir değerle karşılaştırın. Kılavuzda onaylı üretim parmak izi yoktur. Yalnızca `ssh-keyscan` ile anahtar almak kimliği kanıtlamaz.
+İlk bağlantıda istemci, SSH sunucu anahtarı parmak izini gösterip güvenip güvenmediğinizi sorar. Sunucu anahtarı sunucuyu, API anahtarı hesabınızı tanımlar. Üretim anahtarını burada, HTTPS üzerinden sunulan Yardım Merkezi’nde yayımlıyoruz. Bu kaynak SSH bağlantısından bağımsızdır.
 
-**REMOTE HOST IDENTIFICATION HAS CHANGED!** görünürse durun. Bilinen sunucu kayıtlarını değiştirmeden meşru değişikliği doğrulayın. Olağan çözüm olarak `StrictHostKeyChecking=no` ayarlamayın. Kayıtlı güven kaydı istemci parolasından bağımsızdır; API anahtarı yenilemek sunucu anahtarı uyuşmazlığını çözmez.
+| Sunucu ve bağlantı noktası | Anahtar türü | Parmak izi |
+| --- | --- | --- |
+| `sftp.dosya.dev`, bağlantı noktası `2222` | ED25519 | `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` |
+
+Kabul etmeden önce istemcinizin gösterdiği parmak izini bu değerle karakter karakter karşılaştırın. OpenSSH parmak izini tam olarak bu `SHA256:` biçiminde gösterir. Bağlanmadan önce görmek için `ssh-keyscan -p 2222 -t ed25519 sftp.dosya.dev | ssh-keygen -lf -` komutunu çalıştırın. Tarama yalnızca ağınız üzerinden size ulaşan anahtarı alır; kimliği kanıtlayan, bu anahtarın yayımlanan değerle karşılaştırılmasıdır.
+
+Parmak izi farklıysa bağlanmayın ve API anahtarınızı göndermeyin. Gördüğünüz parmak izini, zamanı ve bağlı olduğunuz ağı security@dosya.dev adresine e-postayla bildirin. Bu anahtarı değiştirirsek bunu Yardım Merkezi’nde önceden duyururuz.
+
+**REMOTE HOST IDENTIFICATION HAS CHANGED!** görünürse durun. Bilinen sunucu kayıtlarını değiştirmeden önce yeni parmak izini yayımlanan değerle karşılaştırın. Olağan çözüm olarak `StrictHostKeyChecking=no` ayarlamayın. Kayıtlı güven kaydı istemci parolasından bağımsızdır; API anahtarı yenilemek sunucu anahtarı uyuşmazlığını çözmez.
 
 ## Adımlar: gezinip aktarımı doğrulayın
 

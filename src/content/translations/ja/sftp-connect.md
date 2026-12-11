@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "ja",
-  "revision": 1,
+  "revision": 3,
   "title": "SFTPクライアントを接続",
   "summary": "SFTPのホスト、ポート、パスワード認証を設定し、SSHホスト鍵を確認して、ゲートウェイの制限内でワークスペースへの転送を試します。",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "2026-10-14にapps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/web/src/components/api-keys/create-key-dialog.tsx、src/pages/developer/sftp.astro、apps/ftp-server/src/sftp.ts、apps/ftp-server/src/api.ts、apps/ftp-server/src/vfs.ts、apps/ftp-server/src/config.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/memory-limit.ts、apps/ftp-server/src/streaming-writer.ts、apps/ftp-server/dosya-sftp.service、apps/api/src/middleware.ts、apps/api/src/middleware.sftp-metering.unit.test.ts、apps/api/src/lib/usage/plan-limits.ts、apps/api/src/lib/upload/open.ts、apps/api/src/lib/upload/finalize-session.ts、apps/api/src/lib/versioned-write.ts、apps/api/src/pages/api/files/[id]/index.ts、apps/api/src/lib/folder-trash.ts、apps/api/src/pages/api/internal/files/purge-trash.ts、apps/api/src/pages/api/internal/files/trim-versions.tsと照合しました。接続図と処理図はソースに基づいており、本番環境のフィンガープリントや実クライアントの認証は含みません。OPEN/CLOSEを確認しました。書き込みハンドルは空で始まり、0バイトのCLOSEではアップロードを行わず、現在のゲートウェイは永続的なアップロード再開に対応していません。公式資料：https://man.openbsd.org/sftp.1、https://man.openbsd.org/ssh_config.5。2026-10-23にapps/ftp-server/src/api.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/config.ts、apps/api/src/lib/api-key-auth.ts、apps/api/src/lib/kv-cache.tsと照合し、限定的なソース修正を確認しました。SFTPキャッシュのTTLと別のAPI認可キャッシュの伝播を区別し、設定可能な一覧反映遅延とバージョン置換について該当箇所に条件を明記しました。既存の全記事レビュー日とキャプチャーの対象範囲は変わりません。本番環境での操作は行っていません。",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-10-14にapps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/web/src/components/api-keys/create-key-dialog.tsx、src/pages/developer/sftp.astro、apps/ftp-server/src/sftp.ts、apps/ftp-server/src/api.ts、apps/ftp-server/src/vfs.ts、apps/ftp-server/src/config.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/memory-limit.ts、apps/ftp-server/src/streaming-writer.ts、apps/ftp-server/dosya-sftp.service、apps/api/src/middleware.ts、apps/api/src/middleware.sftp-metering.unit.test.ts、apps/api/src/lib/usage/plan-limits.ts、apps/api/src/lib/upload/open.ts、apps/api/src/lib/upload/finalize-session.ts、apps/api/src/lib/versioned-write.ts、apps/api/src/pages/api/files/[id]/index.ts、apps/api/src/lib/folder-trash.ts、apps/api/src/pages/api/internal/files/purge-trash.ts、apps/api/src/pages/api/internal/files/trim-versions.tsと照合しました。接続図と処理図はコードをもとに作成したもので、実際のクライアントでの動作確認は行っていません。本番環境のホスト鍵のフィンガープリント（sftp.dosya.dev、ポート2222、ED25519、SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw）は、2026-12-11に本番ゲートウェイへのssh-keyscanの結果と照合し、ゲートウェイ上の鍵ファイルと一致することを確認しました。OPEN/CLOSEを確認しました。書き込みハンドルは空で始まり、0バイトのCLOSEではアップロードを行わず、現在のゲートウェイは永続的なアップロード再開に対応していません。公式資料：https://man.openbsd.org/sftp.1、https://man.openbsd.org/ssh_config.5。2026-10-23にapps/ftp-server/src/api.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/config.ts、apps/api/src/lib/api-key-auth.ts、apps/api/src/lib/kv-cache.tsと照合し、限定的なソース修正を確認しました。SFTPキャッシュのTTLと別のAPI認可キャッシュの伝播を区別し、設定可能な一覧反映遅延とバージョン置換について該当箇所に条件を明記しました。既存の全記事レビュー日とキャプチャーの対象範囲は変わりません。本番環境での操作は行っていません。",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -20,8 +20,8 @@
     "SFTP認証情報",
     "クラウドストレージ"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882"
+  "sourceRevision": 9,
+  "sourceHash": "7447c65fe7858d4251492e4272fe217203e03e8dfb6ee885cb42543c0bf62d47"
 }
 ---
 **SFTP over SSH**で**sftp.dosya.dev**のポート**2222**に接続してください。ユーザー名はdosyaアカウントのメールアドレス、パスワードはAPIキー全体です。このサービスはファイル操作のみを提供します。FTP、FTPS、対話型SSHシェルではありません。
@@ -60,9 +60,17 @@ sftp -P 2222 -o User=you@example.com -o PreferredAuthentications=password -o Pub
 
 ## 認証前にホストを確認
 
-初回接続時にSSHホスト鍵のフィンガープリントが表示され、信頼するか確認されることがあります。ホスト鍵はサーバーを、APIキーはアカウントを識別します。受け入れる前に、表示されたホスト名、ポート、鍵の種類、フィンガープリントを、dosyaサポートまたは管理者から別の経路で取得した信頼できる値と比較してください。このガイドには認証済みの本番環境のフィンガープリントはありません。`ssh-keyscan`だけで鍵を取得しても、相手の身元は証明できません。
+初回接続時には、サーバーのSSHホスト鍵のフィンガープリントが表示され、信頼するかどうかの確認を求められます。ホスト鍵はサーバーを、APIキーはアカウントを識別します。本番環境の鍵は、HTTPSで配信しているこのヘルプセンターで公開しています。これはSSH接続そのものとは別の経路です。
 
-**REMOTE HOST IDENTIFICATION HAS CHANGED!**が表示されたら操作を止め、既知のホストのエントリを変更する前に正当な変更か確認してください。通常の対処として`StrictHostKeyChecking=no`を設定しないでください。保存された信頼の記録はクライアントのパスワードとは別です。APIキーをローテーションしてもホスト鍵の不一致は解消しません。
+| ホストとポート | 鍵の種類 | フィンガープリント |
+| --- | --- | --- |
+| `sftp.dosya.dev`、ポート`2222` | ED25519 | `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` |
+
+受け入れる前に、クライアントに表示されたフィンガープリントがこの値と完全に一致するか、最後の文字まで確認してください。OpenSSHではこれとまったく同じ`SHA256:`形式で表示されます。接続前に値を表示するには、`ssh-keyscan -p 2222 -t ed25519 sftp.dosya.dev | ssh-keygen -lf -`を実行してください。このスキャンでわかるのは、使用中のネットワーク経路で提示された鍵だけです。公開されている値と照合して初めて、接続先が本物であることを確認できます。
+
+フィンガープリントが異なる場合は接続せず、APIキーも送信しないでください。表示されたフィンガープリント、時刻、使用していたネットワークを記載して、security@dosya.devにメールでご連絡ください。万一この鍵を変更する場合は、ヘルプセンターで事前にお知らせします。
+
+**REMOTE HOST IDENTIFICATION HAS CHANGED!**が表示されたら操作を止め、既知のホストのエントリを変更する前に、新しいフィンガープリントを公開されている値と比較してください。通常の対処として`StrictHostKeyChecking=no`を設定しないでください。保存された信頼の記録はクライアントのパスワードとは別です。APIキーをローテーションしてもホスト鍵の不一致は解消しません。
 
 ## 手順：移動して転送を確認
 

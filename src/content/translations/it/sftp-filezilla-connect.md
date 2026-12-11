@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "it",
-  "revision": 1,
+  "revision": 3,
   "title": "Connettere FileZilla a dosya con SFTP",
   "summary": "Configura FileZilla per SFTP di dosya sulla porta 2222, usa una chiave API come password, verifica la chiave host SSH e apri in sicurezza lo spazio di lavoro consentito.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Codice verificato localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts e apps/ftp-server/src/access.ts. FileZilla e l’impronta dell’host di produzione non sono stati provati.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Codice verificato localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts e apps/ftp-server/src/access.ts. FileZilla non è stato provato. L’impronta della chiave host di produzione (sftp.dosya.dev porta 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) è stata verificata il 2026-12-11 con ssh-keyscan sul gateway di produzione e corrisponde al file della chiave sul gateway.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "guida dosya",
     "integrazione archiviazione cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 FileZilla deve usare **SFTP - SSH File Transfer Protocol**, non FTP o FTPS. dosya è in ascolto su `sftp.dosya.dev:2222`; il nome utente è l’email esatta dell’account proprietario della chiave API e nel campo password va inserita la chiave API `dos_…` completa. L’accesso con chiave pubblica SSH e la shell interattiva non sono disponibili.
@@ -34,8 +34,8 @@ Crea una credenziale dedicata in **Profilo → Chiavi API → Crea una chiave AP
 
 1. In FileZilla apri **File → Site Manager**, scegli **New site** e imposta **Protocol** su **SFTP - SSH File Transfer Protocol**.
 2. Inserisci **Host** `sftp.dosya.dev` e **Port** `2222`. Usa un accesso con password, inserisci l’email esatta del proprietario della chiave in **User** e non mettere la chiave API nel nome del sito o nei commenti.
-3. Connettiti e controlla la richiesta relativa alla chiave host SSH prima di inviare la password. Confronta nome host, porta, tipo di chiave e impronta con un valore ottenuto tramite un canale attendibile dell’assistenza dosya o dell’amministratore.
-4. Accetta e salva la chiave host solo dopo che il confronto indipendente è riuscito, poi inserisci la chiave API completa come password. Questo repository non pubblica un’impronta di produzione certificata.
+3. Avvia la connessione e, prima di inviare la password, controlla la finestra della chiave host SSH. Deve indicare `sftp.dosya.dev` sulla porta `2222`, il tipo di chiave ED25519 e l’impronta SHA256 `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Pubblichiamo questo valore nel centro assistenza, tramite HTTPS, un canale indipendente dalla connessione SSH.
+4. Confronta l’impronta carattere per carattere. Solo se corrisponde, accetta e salva la chiave host, poi inserisci la chiave API completa come password. Se è diversa, annulla, non inviare la chiave API e scrivi a security@dosya.dev indicando l’impronta che hai visto, l’ora e la rete che stavi usando.
 5. Nel pannello remoto apri uno spazio di lavoro mostrato in `/` ed elenca una cartella nota. Un ruolo senza `access_sftp` nasconde o rifiuta quello spazio di lavoro anche se l’autenticazione è riuscita.
 6. Scarica un file noto e innocuo oppure carica un file di prova non vuoto dal nome univoco se chiave e ruolo lo consentono. Verifica nome e dimensione in byte in **File** di dosya prima di salvare il sito per l’uso regolare.
 

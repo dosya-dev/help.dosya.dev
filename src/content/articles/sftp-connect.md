@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "en",
-  "revision": 7,
+  "revision": 9,
   "title": "Connect an SFTP client",
   "summary": "Configure SFTP host, port and password authentication, verify the SSH host key, and test workspace transfers within the gateway’s limits.",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Source-derived connection and process map, no production fingerprint or live-client certification. OPEN/CLOSE inspected: write handles start empty, zero-byte CLOSE skips upload, and the current gateway does not support durable upload resume. Official reference: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/web/src/components/api-keys/create-key-dialog.tsx; src/pages/developer/sftp.astro; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/streaming-writer.ts; apps/ftp-server/dosya-sftp.service; apps/api/src/middleware.ts; apps/api/src/middleware.sftp-metering.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/open.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/versioned-write.ts; apps/api/src/pages/api/files/[id]/index.ts; apps/api/src/lib/folder-trash.ts; apps/api/src/pages/api/internal/files/purge-trash.ts; apps/api/src/pages/api/internal/files/trim-versions.ts. Source-derived connection and process map, no live-client certification. The production host-key fingerprint (sftp.dosya.dev port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) was checked 2026-12-11 against ssh-keyscan of the production gateway and matches the key file on the gateway. OPEN/CLOSE inspected: write handles start empty, zero-byte CLOSE skips upload, and the current gateway does not support durable upload resume. Official reference: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -58,9 +58,17 @@ Replace the sample email with yours. Enter the API key only at the password prom
 
 ## Check the host before authenticating
 
-A first connection can show an SSH host-key fingerprint and ask whether to trust it. The host key identifies the server, while the API key identifies your account. Compare the displayed hostname, port, key type and fingerprint against a trusted value obtained from Dosya support or your administrator through a separate channel before accepting. This guide has no certified production fingerprint, and fetching a key with `ssh-keyscan` alone does not prove identity.
+A first connection shows the server's SSH host-key fingerprint and asks whether to trust it. The host key identifies the server, while the API key identifies your account. We publish the production key here, in the help centre over HTTPS, which is separate from the SSH connection itself.
 
-If **REMOTE HOST IDENTIFICATION HAS CHANGED!** appears, stop and confirm a legitimate change before altering known-host entries. Do not set `StrictHostKeyChecking=no` as a routine fix. A saved trust record is independent of the client password; rotating your API key will not resolve a host-key mismatch.
+| Host and port | Key type | Fingerprint |
+| --- | --- | --- |
+| `sftp.dosya.dev`, port `2222` | ED25519 | `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` |
+
+Before accepting, compare the fingerprint your client shows with this value, character for character. OpenSSH shows it in exactly this `SHA256:` form. To print it before you connect, run `ssh-keyscan -p 2222 -t ed25519 sftp.dosya.dev | ssh-keygen -lf -`. The scan only collects the key your network path presents; comparing it with the published value is what proves identity.
+
+If the fingerprint differs, do not connect and do not send your API key. Email security@dosya.dev with the fingerprint you saw, the time and the network you were on. If we ever change this key, the help centre will say so in advance.
+
+If **REMOTE HOST IDENTIFICATION HAS CHANGED!** appears, stop and compare the new fingerprint with the published value before altering known-host entries. Do not set `StrictHostKeyChecking=no` as a routine fix. A saved trust record is independent of the client password; rotating your API key will not resolve a host-key mismatch.
 
 ## Steps: navigate and verify a transfer
 

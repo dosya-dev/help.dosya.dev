@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Conectar o FileZilla ao dosya por SFTP",
   "summary": "Configure o FileZilla para SFTP do dosya na porta 2222, use uma chave de API como senha, verifique a chave do host SSH e abra com segurança o espaço de trabalho permitido.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Código revisado localmente em 2026-10-14 contra apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts e apps/ftp-server/src/access.ts. O FileZilla e a impressão digital do host de produção não foram testados.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Código revisado localmente em 2026-10-14 contra apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts e apps/ftp-server/src/access.ts. O FileZilla não foi testado. A impressão digital da chave do host de produção (sftp.dosya.dev porta 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) foi conferida em 2026-12-11 com o ssh-keyscan do gateway de produção e corresponde ao arquivo de chave no gateway.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "ajuda dosya",
     "integração com armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 O FileZilla deve usar **SFTP - SSH File Transfer Protocol**, não FTP nem FTPS. O dosya atende em `sftp.dosya.dev:2222`. O usuário é o email exato da conta do proprietário da chave de API. O campo de senha recebe a chave de API `dos_…` completa. Não há login com chave pública SSH nem shell interativo.
@@ -34,8 +34,8 @@ Crie uma credencial dedicada em **Perfil → Chaves de API → Criar chave de AP
 
 1. No FileZilla, abra **File → Site Manager**, escolha **New site** e defina **Protocol** como **SFTP - SSH File Transfer Protocol**.
 2. Preencha **Host** com `sftp.dosya.dev` e **Port** com `2222`. Use login por senha, informe o email exato do proprietário da chave em **User** e não ponha a chave de API no nome do site nem nos comentários.
-3. Conecte-se e inspecione o pedido de confirmação da chave do host SSH antes de enviar a senha. Compare hostname, porta, tipo de chave e impressão digital com um valor obtido por um canal confiável do suporte do dosya ou do administrador.
-4. Aceite e salve a chave do host só após essa comparação independente ter sucesso. Digite então a chave de API completa como senha. Este repositório não publica uma impressão digital de produção certificada.
+3. Conecte-se e inspecione o pedido de confirmação da chave do host SSH antes de enviar a senha. Ele deve mostrar `sftp.dosya.dev` na porta `2222`, o tipo de chave ED25519 e a impressão digital SHA256 `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Publicamos esse valor na central de ajuda via HTTPS, um canal independente da conexão SSH.
+4. Compare a impressão digital caractere por caractere. Aceite e salve a chave do host somente se ela for idêntica. Depois, digite a chave de API completa como senha. Se for diferente, cancele, não envie a chave de API e escreva para security@dosya.dev com a impressão digital que você viu, o horário e a rede que estava usando.
 5. No painel remoto, abra um espaço de trabalho exibido em `/` e liste uma pasta conhecida. Uma função sem `access_sftp` oculta ou recusa esse espaço mesmo após autenticação bem-sucedida.
 6. Baixe um arquivo conhecido inofensivo ou envie uma amostra não vazia com nome único, se a chave e a função permitirem. Confira o nome e o tamanho em bytes resultantes em **Arquivos** do dosya antes de salvar o site para uso regular.
 

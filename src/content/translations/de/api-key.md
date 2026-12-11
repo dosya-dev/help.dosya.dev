@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Einen API-Schlüssel erstellen und verwalten",
   "summary": "Erstellen Sie im Profil einen API-Schlüssel mit passenden Berechtigungen und Grenzen. Sichern Sie den einmalig gezeigten Wert. Ersetzen oder widerrufen Sie ihn später.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-10-26",
+  "lastReviewed": "2026-12-11",
   "verification": "Am 2026-10-14 quellengeprüft. Nachweise: apps/web/src/pages/profile/api.tsx, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/lib/api-keys.test.ts, apps/web/src/lib/usage-units.ts, apps/api/src/pages/api/me/api-keys/index.ts, apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts, apps/api/src/lib/api-key-limits.ts, apps/api/src/lib/api-key-limits.unit.test.ts, apps/api/src/lib/access/write-validation.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/conditions.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/middleware.ts, apps/api/src/lib/auth-guards.ts, apps/api/src/pages/api/workspaces/index.ts, apps/api/src/lib/files/download-grant-core.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/usage/durable-object.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/lib/access/write-validation.unit.test.ts, apps/api/src/lib/usage/plan-limits.unit.test.ts, apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Repository-Verträge und Tests lokal geprüft. Keine Produktionsanfragen oder Zugangsdaten verwendet.",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "widerrufen",
     "Integration"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 Öffnen Sie **Profil → API-Schlüssel** und **API-Schlüssel erstellen**. Benennen Sie die Zugangsdaten und wählen Sie ihre Befugnisse. Prüfen Sie **Einschränkungen und Gültigkeit** vor **Schlüssel erstellen**. Kopieren Sie den Wert im Ergebnisdialog. Er wird nur einmal vollständig gezeigt.
@@ -41,17 +41,17 @@
 1. **API-Schlüssel finden.** Öffnen Sie am Avatar **Kontomenü**, **Profil** und in der Profilnavigation **API-Schlüssel**. Sie können auch [API-Schlüssel](https://app.dosya.dev/profile/api) direkt öffnen.
 2. **Formular öffnen.** Wählen Sie über der Liste **API-Schlüssel erstellen**.
 3. **Zweck benennen.** Tragen Sie unter **Verwendungszweck** einen später erkennbaren Namen ein, etwa Werkzeug und Zweck. Der Name benennt den API-Schlüssel und ist nicht das Geheimnis. Er darf höchstens **64 Zeichen** enthalten.
-4. **Berechtigung wählen.** Wählen Sie unter **Mögliche Aktionen** den Wert **Nur lesbar**, **Nur Upload** oder **Vollzugriff**. **Nur lesbar** erlaubt Listen und Downloads. **Nur Upload** erlaubt Uploadvorgänge und Ordnererstellung, aber weder Auflisten, Herunterladen noch Löschen vorhandener Dateien. Es garantiert keine reine Neuanlage: Ein gleichnamiger REST-Upload kann bei erlaubtem Zugriff eine neue Version ergänzen. **Vollzugriff** ist die weiteste Wahl. Anfangs ist **Vollzugriff** vorausgewählt. Entscheiden Sie bewusst.
+4. **Berechtigung wählen.** Wählen Sie unter **Mögliche Aktionen** den Wert **Nur lesbar**, **Nur Upload**, **Sicherung** oder **Vollzugriff**. **Nur lesbar** erlaubt Listen und Downloads. **Nur Upload** erlaubt Uploadvorgänge und Ordnererstellung. Vorhandene Dateien kann es weder auflisten, herunterladen noch löschen, und einen Upload, der eine aktive Datei ersetzen würde, lehnt es ab. **Sicherung** liest, lädt hoch und fügt bestehenden Dateien neue Versionen hinzu, kann aber nicht löschen, umbenennen, verschieben oder freigeben. **Vollzugriff** ist die weiteste Wahl. Anfangs ist **Vollzugriff** vorausgewählt. Entscheiden Sie bewusst.
 5. **Einschränkungen prüfen.** Öffnen Sie **Einschränkungen und Gültigkeit**. Begrenzen Sie Protokolle, Workspace, Adressen, Zeiten und Nutzung wie unten beschrieben. Ein neuer unbeschränkter Entwurf startet auch mit **Gesamtes Konto**, **Alle Protokolle** und **Läuft nie ab**.
 6. **Zusammenfassung lesen.** Gleichen Sie den Text unten mit dem Werkzeugzweck ab. Bereich, Berechtigungen und Gültigkeit müssen bewusst gewählt sein.
 7. **Zugangsdaten erstellen.** Wählen Sie **Schlüssel erstellen**. Bei Erfolg zeigt ein Dialog mit **Neuer Schlüssel:** und dem Namen den ganzen Wert.
 8. **Vor dem Schließen speichern.** Nutzen Sie **Kopieren**, sichern Sie das Geheimnis privat und tragen Sie es in den Werkzeugzugangsdaten ein. Wählen Sie **Fertig** erst nach dem Sichern. Schließen beendet die Möglichkeit, den ganzen Wert zu sehen.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Formular für neue API-Schlüssel mit Beispielnamen. Markierung 1 zeigt die gewählte Berechtigung Nur lesbar." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Formular für neue API-Schlüssel mit Beispielnamen. Markierung 1 zeigt die gewählte Berechtigung Nur lesbar." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Wählen Sie Nur lesbar für reine Listen und Downloads. Prüfen Sie die Zusammenfassung, bevor Sie Einschränkungen setzen. <a href="/screenshots/api-key-permission-2026-10-10.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
+  <figcaption><strong>1.</strong> Wählen Sie Nur lesbar für reine Listen und Downloads. Prüfen Sie die Zusammenfassung, bevor Sie Einschränkungen setzen. <a href="/screenshots/api-key-permission-2026-12-11.webp">Screenshot in voller Größe öffnen</a>.</figcaption>
 </figure>
 
 ## Passende Einschränkungen wählen

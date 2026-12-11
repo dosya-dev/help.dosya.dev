@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Elenca cartelle e file con l'API REST",
   "summary": "Chiama GET /api/files con una chiave di lettura, scorri le pagine di uno spazio di lavoro o di una cartella e interpreta gli errori di accesso, blocco, contenuti nascosti e ambito.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-11",
   "verification": "Sorgente verificata il 2026-10-14. Verificati parametri della query, limiti di paginazione, campi della risposta, ordinamento, controlli di spazio di lavoro e cartella, comportamento di cartelle nascoste e bloccate, permesso del ruolo e applicazione dell'ambito REST in apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; e apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Solo evidenze locali del repository; nessuna richiesta di produzione. Correzione dell'esempio il 2026-10-22: esportato DOSYA_WORKSPACE_ID per l'esempio Python di paginazione; propagazione verificata in una shell locale isolata senza richieste API.",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "API paginazione file",
     "parametro folder_id"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 Usa `GET https://api.dosya.dev/api/files` per elencare cartelle e file visibili in una posizione dello spazio di lavoro. La richiesta restituisce metadati, percorso di navigazione, permessi e paginazione dei file; non restituisce byte né crea un link di condivisione.
 
 ## Credenziali e accesso richiesti
 
-Crea una chiave API **Sola lettura** o **Accesso completo** con **API REST** consentito in **Protocolli**. Vincolala allo spazio di lavoro previsto se l'integrazione non deve elencarne altri. Le normali chiavi API vincolate a cartelle sono rifiutate su REST: per questo endpoint usa un vincolo allo spazio di lavoro senza vincoli alle cartelle.
+Crea una chiave API **Solo lettura**, **Copia di sicurezza** o **Accesso completo** con **API REST** consentito in **Protocolli**. Vincolala allo spazio di lavoro previsto se l'integrazione non deve elencarne altri. Le normali chiavi API vincolate a cartelle sono rifiutate su REST: per questo endpoint usa un vincolo allo spazio di lavoro senza vincoli alle cartelle.
 
 La chiave limita l'account che l'ha creata. L'account deve comunque essere membro dello spazio di lavoro e il suo ruolo deve avere il permesso `access_files`. Limiti sulle cartelle, regole per cartelle nascoste, blocchi completi e appartenenza allo spazio di lavoro sono verificati prima di restituire l'elenco.
 
@@ -74,7 +74,7 @@ La risposta JSON contiene:
 
 Cartelle e file sono array separati. `total_files` e `total_pages` descrivono la pagina dei file, non il numero di sottocartelle.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Selettore dei permessi della chiave API dosya con Read only adatto a elencare metadati di cartelle e file tramite REST." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Una chiave **Sola lettura** basta per elencare e impedisce alla stessa credenziale di caricare, spostare, condividere o eliminare contenuti. <a href="/screenshots/api-key-permission-2026-10-10.webp">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Selettore dei permessi della chiave API dosya con Solo lettura adatto a elencare metadati di cartelle e file tramite REST." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Una chiave **Solo lettura** basta per elencare e impedisce alla stessa credenziale di caricare, spostare, condividere o eliminare contenuti. <a href="/screenshots/api-key-permission-2026-12-11.webp">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>
 
 ## Elenca una sottocartella o filtra per nome
 

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Ordner über die REST-API erstellen und verschieben",
   "summary": "Erstellen, benennen und verschieben Sie Ordner über die jeweiligen REST-Endpunkte. Prüfen Sie den endgültigen Elternordner, behalten Sie die Namen bei und vermeiden Sie Konflikte im Ordnerbaum.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-10-26",
+  "lastReviewed": "2026-12-11",
   "verification": "Am 2026-10-15 lokal anhand von apps/api/src/pages/api/folders/index.ts; apps/api/src/pages/api/folders/[id]/rename.ts; apps/api/src/pages/api/folders/[id]/move.ts; apps/api/src/lib/entity-name.ts; apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts geprüft. Die überarbeiteten Erstellungs-, Umbenennungs- und Verschiebeschritte warten auf Live-Prüfung.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 Für Erstellung, Umbenennung und Verschiebung stellt dosya getrennte Ordnerrouten bereit. Beim Verschieben lässt sich der endgültige Name atomar setzen, um zwischenzeitliche Namenskonflikte im Ziel zu vermeiden.
@@ -55,7 +55,7 @@ Die gemeinsame Verschiebe- und Umbenennungsänderung ändert den geteilten Baum 
 
 Die Ordner-ID bleibt gleich. Die Verschiebeantwort nennt den endgültigen Namen. Die Zielliste weist den neuen Elternordner aus; in der Quellliste erscheint der Ordner nicht mehr.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration. <a href="/screenshots/api-key-permission-2026-10-10.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Referenz zu REST-API-Ordneraktionen: dosya-API-Schlüsselberechtigung für den Zugriff einer Integration. <a href="/screenshots/api-key-permission-2026-12-11.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
 ## Weitere Anleitungen
 

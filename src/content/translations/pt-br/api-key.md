@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Crie e gerencie uma chave de API",
   "summary": "Gere uma chave no Perfil, escolha permissões e restrições, guarde-a enquanto estiver visível e depois substitua ou revogue.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-12-11",
   "verification": "Código-fonte revisado em 2026-10-14. Evidências: apps/web/src/pages/profile/api.tsx, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/web/src/components/api-keys/api-keys-section.tsx, apps/web/src/lib/api-keys.ts, apps/web/src/lib/api-keys.test.ts, apps/web/src/lib/usage-units.ts, apps/api/src/pages/api/me/api-keys/index.ts, apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts, apps/api/src/pages/api/me/api-keys/[id].ts, apps/api/src/pages/api/me/api-keys/s3-credentials.ts, apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts, apps/api/src/lib/api-key-limits.ts, apps/api/src/lib/api-key-limits.unit.test.ts, apps/api/src/lib/access/write-validation.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/conditions.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/middleware.ts, apps/api/src/lib/auth-guards.ts, apps/api/src/pages/api/workspaces/index.ts, apps/api/src/lib/files/download-grant-core.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/usage/durable-object.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/lib/access/write-validation.unit.test.ts, apps/api/src/lib/usage/plan-limits.unit.test.ts, apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Contratos e testes do repositório verificados localmente. Nenhuma requisição ou credencial de produção foi usada.",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "revogar",
     "integração"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 Abra **Perfil → Chaves de API**, selecione **Criar chave de API**, dê um nome e escolha o que ela pode fazer. Confira **Restrições e validade** antes de selecionar **Gerar chave** e copie a chave com o diálogo de resultado aberto. A chave completa só aparece uma vez.
@@ -41,17 +41,17 @@ Abra **Perfil → Chaves de API**, selecione **Criar chave de API**, dê um nome
 1. **Encontre as chaves de API.** Abra **Menu da conta** na foto de perfil, selecione **Perfil** e depois **Chaves API** na navegação do perfil. Também pode abrir [Chaves de API](https://app.dosya.dev/profile/api) diretamente.
 2. **Abra o formulário.** Selecione **Criar chave de API** acima da lista de chaves.
 3. **Nomeie a finalidade.** Em **Para que serve?**, informe um nome reconhecível, como ferramenta e finalidade. O nome identifica a chave, mas não é a credencial. O limite é **64 caracteres**.
-4. **Escolha a permissão.** Em **O que ela pode fazer?**, selecione **Somente leitura**, **Somente envio** ou **Acesso total**. **Somente leitura** permite listar e baixar. **Somente envio** permite transações de envio e criação de pastas, mas não listar, baixar nem excluir arquivos existentes. Não garante apenas criação: um envio REST com o mesmo nome pode adicionar uma versão a um arquivo existente se seu acesso permitir. **Acesso total** é a opção mais permissiva. O formulário começa com **Acesso total**, então escolha explicitamente.
+4. **Escolha a permissão.** Em **O que ela pode fazer?**, selecione **Somente leitura**, **Somente envio**, **Backup** ou **Acesso total**. **Somente leitura** permite listar e baixar. **Somente envio** permite transações de envio e criação de pastas. Não lista, baixa nem exclui arquivos existentes e recusa um envio que substituiria um arquivo ativo. **Backup** lê, envia e adiciona novas versões de arquivos existentes, mas não exclui, renomeia, move nem compartilha. **Acesso total** é a opção mais permissiva. O formulário começa com **Acesso total**, então escolha explicitamente.
 5. **Confira as restrições.** Abra **Restrições e validade**. Use as opções abaixo para limitar protocolos, espaço de trabalho, endereços, horários e uso. Um formulário novo sem restrições também começa com **Conta inteira**, **Todos os protocolos** e **Nunca expira**.
 6. **Leia o resumo.** Compare a descrição ao fim do formulário com a finalidade da ferramenta. Confirme o alcance, a permissão e a validade.
 7. **Gere a credencial.** Selecione **Gerar chave**. Se funcionar, um diálogo com o nome da chave e **is ready** mostra a chave completa.
 8. **Salve antes de fechar.** Use **Copiar** ao lado da chave, guarde a chave de forma privada e informe-a nas configurações de credenciais da ferramenta. Só selecione **Fechar** após salvar. Fechar o diálogo encerra a oportunidade de ver a chave completa.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Formulário Criar chave de API com nome de exemplo. O destaque 1 identifica a permissão Somente leitura selecionada." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Formulário Criar chave de API com nome de exemplo. O destaque 1 identifica a permissão Somente leitura selecionada." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Escolha Somente leitura se a ferramenta só precisar listar e baixar arquivos. Confira o resumo antes de adicionar restrições. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura de tela em tamanho original</a>.</figcaption>
+  <figcaption><strong>1.</strong> Escolha Somente leitura se a ferramenta só precisar listar e baixar arquivos. Confira o resumo antes de adicionar restrições. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura de tela em tamanho original</a>.</figcaption>
 </figure>
 
 ## Escolha restrições adequadas à ferramenta

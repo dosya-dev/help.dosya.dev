@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Crie uma chave de API do dosya só para envio",
   "summary": "Crie uma chave REST Somente envio, conclua a transferência de arquivos sem acesso à listagem e confira o resultado pela resposta ou por outra visualização confiável.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisado localmente em 2026-10-15 com base em apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts e apps/web/src/lib/api-keys.ts. Status em produção: os testes de transação e recusa de Somente envio ainda não foram repetidos ao vivo.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revisado localmente em 2026-12-11 com base em apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts e apps/api/src/pages/api/upload/init.create-only.unit.test.ts. Status em produção: a recusa de envios com o mesmo nome está ativa. Os exemplos não foram executados no serviço ao vivo nesta revisão.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "chave de API só para envio",
@@ -20,8 +21,8 @@
     "ajuda do dosya",
     "API de armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 Uma credencial REST **Somente envio** permite criar pastas e executar uma transação de envio, incluindo a requisição de status. A mesma chave não permite listar o arquivo depois.
@@ -49,7 +50,7 @@ Todas as rotas sob o prefixo `/api/upload` exigem capacidade de gravação, incl
 
 A listagem recusada informa `This credential's scope is 'upload' and cannot perform GET /api/files`. Regras de interface, espaço de trabalho fixado, função, tamanho, cota, extensão, bloqueio e simultaneidade podem recusar o envio antes, com mensagens próprias.
 
-Um arquivo ativo com o mesmo nome pode receber uma nova versão na conclusão. Use um nome de destino único para criar apenas arquivos novos. A conclusão efetiva o armazenamento e os metadados do arquivo. Para remover o resultado depois, use o fluxo de trabalho normal da lixeira.
+Uma chave Somente envio nunca altera um arquivo que já existe. Se a pasta de destino já tiver um arquivo ativo com o mesmo nome, ou se a requisição indicar o ID de um arquivo existente, o envio é recusado antes de qualquer byte ser armazenado: `This API key can only upload new files; it cannot replace an existing file.` Um arquivo com o mesmo nome na lixeira não impede o envio, e o novo arquivo é criado ao lado dele. Se a tarefa precisar reenviar arquivos alterados como novas versões, use uma [chave Backup](/developers/api-key-backup). Para remover depois um arquivo enviado, use o fluxo de trabalho normal da lixeira.
 
 ## Resultado esperado
 
@@ -61,3 +62,4 @@ O comprovante do envio identifica o arquivo armazenado, o destino é conferido p
 
 - [Crie uma chave de API](/developers/api-key)
 - [Escolha escopos da chave](/developers/api-key-scopes)
+- [Crie uma chave de API de backup](/developers/api-key-backup)

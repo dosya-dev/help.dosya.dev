@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Crea una clave de API de dosya solo para subidas",
   "summary": "Crea una clave REST de solo subidas, inicia y completa la transferencia de un archivo sin acceso al listado y comprueba el resultado en la respuesta o desde otra vista fiable.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revisión local del 2026-10-15 frente a apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts y apps/web/src/lib/api-keys.ts. Estado en producción: aún no se han repetido en una sesión real la transacción de solo subidas ni las comprobaciones de rechazo.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revisión local del 2026-12-11 frente a apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts y apps/api/src/pages/api/upload/init.create-only.unit.test.ts. Estado en producción: el rechazo por nombre repetido ya está activo; los ejemplos de esta revisión no se ejecutaron en el servicio real.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "clave de API solo para subidas",
@@ -20,8 +21,8 @@
     "ayuda de dosya",
     "API de almacenamiento en la nube"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 Una credencial REST **Solo subidas** permite crear carpetas y ejecutar una transacción de subida, incluida su consulta de estado. Después no puedes listar el archivo con la misma clave.
@@ -49,7 +50,7 @@ Todo el prefijo `/api/upload` se considera escritura, incluida su ruta GET de es
 
 El listado rechazado devuelve `This credential's scope is 'upload' and cannot perform GET /api/files`. Antes de ese punto, las reglas de protocolo, espacio fijado, rol, tamaño, cuota, extensión, bloqueo o simultaneidad pueden rechazar la subida con sus propios mensajes.
 
-Un archivo activo con el mismo nombre puede recibir una versión nueva al completar la subida. Usa un nombre de destino único si la tarea solo debe crear archivos. Completar la subida guarda el archivo y sus metadatos. Para eliminarlo después, usa el flujo normal de la papelera.
+Una clave Solo subidas nunca modifica un archivo que ya existe. Si la carpeta de destino ya tiene un archivo activo con el mismo nombre, o la solicitud indica el ID de un archivo existente, la subida se rechaza antes de guardar ningún byte: `This API key can only upload new files; it cannot replace an existing file.` Un archivo con el mismo nombre que está en la papelera no bloquea la subida, y el archivo nuevo se crea a su lado. Si la tarea debe reenviar archivos modificados como versiones nuevas, usa una [clave Copia de seguridad](/developers/api-key-backup). Para eliminar después un archivo subido, sigue el flujo normal de la papelera.
 
 ## Resultado esperado
 
@@ -61,3 +62,4 @@ El registro de subida identifica el archivo guardado, se verifica el destino des
 
 - [Crea una clave de API](/developers/api-key)
 - [Elige ámbitos de la clave](/developers/api-key-scopes)
+- [Crea una clave de API para copias de seguridad](/developers/api-key-backup)

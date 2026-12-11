@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "de",
-  "revision": 3,
+  "revision": 5,
   "title": "Einen SFTP-Client verbinden",
   "summary": "Richten Sie SFTP-Host, Port und Passwortauthentifizierung ein. Prüfen Sie den SSH-Hostschlüssel und testen Sie Workspace-Übertragungen innerhalb der Gateway-Grenzen.",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 anhand von apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, src/pages/developer/sftp.astro, apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/vfs.ts, apps/ftp-server/src/config.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/memory-limit.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/dosya-sftp.service, apps/api/src/middleware.ts, apps/api/src/middleware.sftp-metering.unit.test.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/lib/upload/open.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/versioned-write.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts, apps/api/src/pages/api/internal/files/trim-versions.ts geprüft. Verbindung und Ablaufdiagramm aus Quellen abgeleitet, keine Produktions-Fingerabdrücke oder Live-Client-Zertifizierung. OPEN/CLOSE geprüft: Schreibzugriffe beginnen leer, CLOSE mit null Bytes überspringt Upload, und das Gateway unterstützt kein sitzungsübergreifend gespeichertes Upload-Fortsetzen. Offizielle Referenzen: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Die begrenzte Quellkorrektur wurde am 2026-10-23 anhand von apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/kv-cache.ts geprüft. SFTP-Cache-TTLs von separater API-Autorisierungsausbreitung getrennt, einstellbare Listenverzögerung und Versionsersatz gegebenenfalls präzisiert. Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Prüfumfang. Keine Produktionsaktion ausgeführt.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Am 2026-10-14 anhand von apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, src/pages/developer/sftp.astro, apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/vfs.ts, apps/ftp-server/src/config.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/memory-limit.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/dosya-sftp.service, apps/api/src/middleware.ts, apps/api/src/middleware.sftp-metering.unit.test.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/lib/upload/open.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/versioned-write.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts, apps/api/src/pages/api/internal/files/trim-versions.ts geprüft. Verbindung und Ablaufdiagramm aus Quellen abgeleitet, keine Live-Client-Zertifizierung. Der Produktions-Hostschlüssel-Fingerabdruck (sftp.dosya.dev Port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) wurde am 2026-12-11 per ssh-keyscan am Produktions-Gateway geprüft und stimmt mit der Schlüsseldatei auf dem Gateway überein. OPEN/CLOSE geprüft: Schreibzugriffe beginnen leer, CLOSE mit null Bytes überspringt Upload, und das Gateway unterstützt kein sitzungsübergreifend gespeichertes Upload-Fortsetzen. Offizielle Referenzen: https://man.openbsd.org/sftp.1; https://man.openbsd.org/ssh_config.5. Die begrenzte Quellkorrektur wurde am 2026-10-23 anhand von apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts, apps/api/src/lib/kv-cache.ts geprüft. SFTP-Cache-TTLs von separater API-Autorisierungsausbreitung getrennt, einstellbare Listenverzögerung und Versionsersatz gegebenenfalls präzisiert. Prüfdatum des Gesamtartikels und Aufnahmen behalten ihren ursprünglichen Prüfumfang. Keine Produktionsaktion ausgeführt.",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -20,8 +20,8 @@
     "SFTP-Zugangsdaten",
     "Cloud-Speicher"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882"
+  "sourceRevision": 9,
+  "sourceHash": "7447c65fe7858d4251492e4272fe217203e03e8dfb6ee885cb42543c0bf62d47"
 }
 ---
 Verbinden Sie sich mit **sftp.dosya.dev** über **SFTP über SSH** auf Port **2222**. Als Benutzernamen verwenden Sie die E-Mail-Adresse Ihres dosya-Kontos und als Passwort einen vollständigen API-Schlüssel. Der Dienst bietet nur Dateiaktionen. FTP, FTPS und eine interaktive SSH-Shell werden nicht unterstützt.
@@ -60,9 +60,17 @@ Ersetzen Sie die Beispiel-E-Mail. Geben Sie den API-Schlüssel nur am Passwortpr
 
 ## Den Host vor der Authentifizierung prüfen
 
-Bei der ersten Verbindung kann eine Vertrauensabfrage mit dem SSH-Hostschlüssel-Fingerabdruck erscheinen. Der Hostschlüssel identifiziert den Server, der API-Schlüssel Ihr Konto. Vergleichen Sie vor der Annahme Hostname, Port, Typ und Fingerabdruck mit einem Wert, den Sie unabhängig über den dosya-Support oder einen Admin erhalten haben. Ein zertifizierter Produktions-Fingerabdruck liegt hier nicht vor. `ssh-keyscan` allein bestätigt keine Identität.
+Beim ersten Verbinden zeigt der Client den SSH-Hostschlüssel-Fingerabdruck des Servers und fragt, ob Sie ihm vertrauen. Der Hostschlüssel identifiziert den Server, der API-Schlüssel Ihr Konto. Wir veröffentlichen den Produktions-Hostschlüssel hier im Hilfecenter über HTTPS, unabhängig von der SSH-Verbindung selbst.
 
-Stoppen Sie bei **REMOTE HOST IDENTIFICATION HAS CHANGED!**. Bestätigen Sie einen legitimen Wechsel vor Änderung gespeicherter Hosteinträge. Nutzen Sie `StrictHostKeyChecking=no` nicht als Standardlösung. Der Vertrauenseintrag ist unabhängig vom Clientpasswort. API-Schlüsseltausch behebt keine Hostschlüssel-Abweichung.
+| Host und Port | Schlüsseltyp | Fingerabdruck |
+| --- | --- | --- |
+| `sftp.dosya.dev`, Port `2222` | ED25519 | `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` |
+
+Vergleichen Sie den vom Client angezeigten Fingerabdruck Zeichen für Zeichen mit diesem Wert, bevor Sie ihn akzeptieren. OpenSSH zeigt ihn genau in dieser Form mit `SHA256:` am Anfang. Um ihn vor dem Verbinden auszugeben, führen Sie `ssh-keyscan -p 2222 -t ed25519 sftp.dosya.dev | ssh-keygen -lf -` aus. Der Scan erfasst nur den Hostschlüssel, der über Ihren Netzwerkweg ankommt. Erst der Vergleich mit dem veröffentlichten Wert bestätigt die Identität.
+
+Weicht der Fingerabdruck ab, verbinden Sie sich nicht und senden Sie Ihren API-Schlüssel nicht. Schreiben Sie eine E-Mail an security@dosya.dev mit dem angezeigten Fingerabdruck, der Uhrzeit und dem verwendeten Netzwerk. Falls wir diesen Hostschlüssel einmal ändern, kündigen wir das vorab im Hilfecenter an.
+
+Stoppen Sie bei **REMOTE HOST IDENTIFICATION HAS CHANGED!**. Vergleichen Sie den neuen Fingerabdruck mit dem veröffentlichten Wert, bevor Sie gespeicherte Hosteinträge ändern. Nutzen Sie `StrictHostKeyChecking=no` nicht als Standardlösung. Der Vertrauenseintrag ist unabhängig vom Clientpasswort. API-Schlüsseltausch behebt keine Hostschlüssel-Abweichung.
 
 ## Schritte: navigieren und Übertragung prüfen
 

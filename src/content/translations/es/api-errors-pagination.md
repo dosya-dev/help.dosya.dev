@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Gestiona errores y paginación de la API REST",
   "summary": "Procesa páginas numéricas sin omitir archivos, clasifica fallos de la API de dosya por estado y cuerpo y reintenta solo operaciones que se puedan repetir con seguridad.",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Revisión local del 15/10/2026 frente a apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/paging.ts y src/pages/developer/api.astro. Estado en producción: aún no se ha comparado el flujo reescrito de errores y paginación con respuestas reales.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "ayuda de dosya",
     "almacenamiento en la nube"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1fb18880cb47b46482b7657bc5d8b4260b6a916e90af7443f899ea4d2edab84b"
+  "sourceRevision": 7,
+  "sourceHash": "17914cbad2953efc6388d2563892efc27ab6ef2a5d6b181b5e3c39bcb1b5cfe9"
 }
 ---
 Un cliente fiable distingue el estado de paginación, fallos de autenticación, rechazos de autorización, conflictos y límites temporales. dosya no usa un token de continuación para listar archivos.
@@ -55,7 +55,7 @@ La paginación de archivos usa desplazamientos. Insertar o eliminar durante el r
 
 Cada página numérica se procesa como máximo una vez por ejecución y se coteja cada ID de archivo. Los reintentos esperan el plazo indicado por el servidor y los rechazos permanentes conservan datos para resolverlos.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Referencia sobre errores y paginación de API REST: selector de permisos de claves de API de dosya con el acceso concedido a una integración." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Referencia sobre errores y paginación de API REST: selector de permisos de claves de API de dosya con el acceso concedido a una integración. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Referencia sobre errores y paginación de API REST: selector de permisos de claves de API de dosya con el acceso concedido a una integración." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Referencia sobre errores y paginación de API REST: selector de permisos de claves de API de dosya con el acceso concedido a una integración. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
 
 ## Guías relacionadas
 

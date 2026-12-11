@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "es",
-  "revision": 1,
+  "revision": 3,
   "title": "Conecta FileZilla a dosya por SFTP",
   "summary": "Conecta FileZilla por SFTP a dosya en el puerto 2222, usa una clave de API como contraseña, verifica la clave del servidor SSH y abre el espacio de trabajo permitido con seguridad.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts y apps/ftp-server/src/access.ts. No se probaron FileZilla ni la huella del servidor de producción.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts y apps/ftp-server/src/access.ts. No se ha probado con FileZilla. La huella de la clave del servidor de producción (sftp.dosya.dev puerto 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) se comprobó el 11/12/2026 con ssh-keyscan contra la pasarela de producción y coincide con el archivo de clave de la pasarela.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "ayuda de dosya",
     "integración de almacenamiento en la nube"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 FileZilla debe usar **SFTP - SSH File Transfer Protocol**, no FTP ni FTPS. dosya escucha en `sftp.dosya.dev:2222`. Usa el correo exacto del propietario de la clave de API y pon la clave `dos_…` completa en el campo de contraseña. No se admiten el inicio de sesión con clave pública SSH ni una consola interactiva.
@@ -34,8 +34,8 @@ Crea una credencial dedicada en **Perfil → Claves API → Crear clave API**. E
 
 1. En FileZilla, abre **File → Site Manager**, elige **New site** y fija **Protocol** en **SFTP - SSH File Transfer Protocol**.
 2. Introduce **Host** `sftp.dosya.dev` y **Port** `2222`. Usa inicio de sesión por contraseña, pon el correo exacto del propietario de la clave en **User** y no incluyas la clave en nombre ni comentarios del sitio.
-3. Conecta y examina el aviso de clave del servidor SSH antes de enviar la contraseña. Compara servidor, puerto, tipo de clave y huella con un valor obtenido de soporte de dosya o un administrador por un canal de confianza.
-4. Acepta y guarda la clave del servidor solo si esa comparación independiente es correcta. Después introduce la clave de API completa como contraseña. El repositorio no publica una huella de producción certificada.
+3. Conecta y examina el aviso de clave del servidor SSH antes de enviar la contraseña. Debe indicar `sftp.dosya.dev` en el puerto `2222`, tipo de clave ED25519 y la huella SHA256 `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Publicamos este valor en el centro de ayuda por HTTPS, un canal independiente de la propia conexión SSH.
+4. Compara la huella carácter por carácter. Solo si coincide, acepta y guarda la clave del servidor. Después introduce la clave de API completa como contraseña. Si no coincide, cancela, no envíes la clave de API y escribe a security@dosya.dev con la huella que viste, la hora y la red que usabas.
 5. En el panel remoto, abre un espacio de trabajo mostrado en `/` y lista una carpeta conocida. Si el rol no tiene `access_sftp`, se oculta o rechaza el espacio aunque se autentique correctamente.
 6. Descarga un archivo inocuo conocido o sube una muestra no vacía con nombre único si clave y rol lo permiten. Verifica nombre y tamaño en bytes en **Archivos** de dosya antes de guardar el sitio para uso habitual.
 

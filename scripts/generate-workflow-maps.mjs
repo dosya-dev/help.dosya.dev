@@ -881,7 +881,7 @@ const stepOverrides={
   ],
   'cli-handle-exit-codes':[
     {index:0,text:'Capture stdout stderr and process status separately, preserve the original CLI result.'},
-    {index:1,text:'Treat zero as success, when --json batch exits one parse its partial receipt.'},
+    {index:1,text:'Treat exit zero as full success, exit six as partial and exit one as failed.'},
     {index:2,text:'Classify usage auth and forbidden exits, correct configuration instead of retrying.'},
     {index:4,text:'Reschedule maintenance exit 75, preserve signal exits 130 and 143 as cancellation.'},
   ],
@@ -918,8 +918,8 @@ const stepOverrides={
   'cli-verify-scheduled-job':[
     {index:0,text:'Record the scheduler runtime context, use absolute binary and input paths.'},
     {index:1,text:'Verify whoami and target workspace, stop when the scheduled identity differs.'},
-    {index:3,text:'Save the original process status, classify auth network permission maintenance and cancellation.'},
-    {index:5,text:'Perform a read-only remote check, require the expected resource postcondition before success.'},
+    {index:3,text:'Save the original process status, classify auth network permission partial maintenance and cancellation.'},
+    {index:5,text:'Run dosya verify or a read-only remote check, require exit zero before success.'},
   ],
   'mcp-choose-client-config':[
     {index:0,text:'Choose a remote HTTP OAuth client, reject local-command and static-token-only formats.'},
@@ -1012,10 +1012,22 @@ const stepOverrides={
     {index:5,text:'POST one disposable folder request, require scope 403 and no created folder.'},
   ],
   'api-key-scopes':[
-    {index:1,text:'Compare Read only and Upload only, match the client methods to one class.'},
+    {index:1,text:'Compare the four permission cards, match the client methods to one class.'},
     {index:2,text:'Reserve Full access for management work, include rename move share or delete.'},
     {index:4,text:'Run one intended request with the new key, prove the chosen capability.'},
     {index:5,text:'Run one harmless out-of-scope request, require the exact scope refusal.'},
+  ],
+  'api-key-backup':[
+    {index:1,text:'Choose Backup under What can it do, the form starts on Full access.'},
+    {index:2,text:'Pin the backup workspace and protocols, add an IP allowlist when possible.'},
+    {index:4,text:'Upload one file and list its folder, confirm the same key can do both.'},
+    {index:5,text:'Try one harmless delete with the key, require the backup scope refusal.'},
+  ],
+  'cli-backup-folder':[
+    {index:0,text:'Add a push-safe sync pair, uploads only and never deletes on dosya.'},
+    {index:2,text:'Schedule the nightly sync run, call dosya by its absolute path.'},
+    {index:3,text:'Act on the nightly exit code, 0 done, 6 partial, 1 failed.'},
+    {index:4,text:'Run dosya verify for the pair, compare every file by SHA-256.'},
   ],
   'api-key-upload-only':[
     {index:0,text:'Create an Upload only key for the ingest job, use a distinct credential name.'},

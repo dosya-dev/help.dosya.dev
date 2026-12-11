@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "fr",
-  "revision": 1,
+  "revision": 3,
   "title": "Connectez FileZilla à dosya avec SFTP",
   "summary": "Configurez FileZilla pour SFTP dosya sur le port 2222, utilisez une clé API comme mot de passe, vérifiez la clé d’hôte SSH et ouvrez l’espace de travail autorisé.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-10-29",
-  "verification": "Revue locale des sources le 14/10/2026 : apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts et apps/ftp-server/src/access.ts. FileZilla et l’empreinte de clé d’hôte en production n’ont pas été testés.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revue locale des sources le 14/10/2026 : apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts et apps/ftp-server/src/access.ts. FileZilla n’a pas été testé. L’empreinte de clé d’hôte de production (sftp.dosya.dev port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) a été vérifiée le 11/12/2026 avec ssh-keyscan sur la passerelle de production et correspond au fichier de clé présent sur la passerelle.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "aide dosya",
     "intégration au stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 FileZilla doit utiliser **SFTP - SSH File Transfer Protocol**, pas FTP ni FTPS. dosya écoute sur `sftp.dosya.dev:2222`. Le nom d’utilisateur est l’adresse e-mail exacte du propriétaire de la clé API. Le mot de passe est la clé API `dos_…` complète. Ni connexion par clé publique SSH ni interpréteur interactif ne sont disponibles.
@@ -34,8 +34,8 @@ Créez un identifiant dédié dans **Profil → Clés API → Créer une clé AP
 
 1. Dans FileZilla, ouvrez **File → Site Manager**, choisissez **New site** et réglez **Protocol** sur **SFTP - SSH File Transfer Protocol**.
 2. Saisissez `sftp.dosya.dev` dans **Host** et `2222` dans **Port**. Utilisez une connexion par mot de passe et l’adresse e-mail exacte du propriétaire de la clé dans **User**. Ne mettez pas la clé dans le nom du site ni les commentaires.
-3. Connectez-vous et examinez l’invite de clé d’hôte SSH avant d’envoyer le mot de passe. Comparez l’hôte, le port, le type de clé et l’empreinte à une valeur obtenue par un canal de confiance auprès de l’assistance dosya ou d’un administrateur.
-4. Acceptez et enregistrez la clé d’hôte seulement si cette comparaison indépendante réussit, puis saisissez la clé API complète comme mot de passe. Le dépôt ne publie aucune empreinte de production certifiée.
+3. Connectez-vous et lisez la demande de confirmation de la clé d’hôte SSH avant d’envoyer le mot de passe. Elle doit indiquer `sftp.dosya.dev` sur le port `2222`, le type de clé ED25519 et l’empreinte `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Nous publions cette valeur dans le centre d’aide accessible en HTTPS, un canal indépendant de la connexion SSH.
+4. Comparez l’empreinte caractère par caractère. Acceptez et enregistrez la clé d’hôte uniquement si elle correspond, puis saisissez la clé API complète comme mot de passe. Si elle diffère, annulez, n’envoyez pas la clé API et écrivez à security@dosya.dev en indiquant l’empreinte observée, l’heure et le réseau utilisé.
 5. Dans le volet distant, ouvrez un espace de travail affiché sous `/` et listez un dossier connu. Un rôle sans `access_sftp` masque ou refuse cet espace, même après authentification réussie.
 6. Téléchargez un fichier connu sans risque, ou importez un échantillon non vide au nom unique si la clé et le rôle le permettent. Vérifiez le nom et la taille en octets dans **Fichiers** de dosya avant d’enregistrer le site pour l’usage courant.
 

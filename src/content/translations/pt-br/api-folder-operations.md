@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Crie e mova pastas com a API REST",
   "summary": "Crie, renomeie e mova pastas pelos endpoints REST exatos e confira a pasta pai final, preservando nomes e evitando conflitos na árvore.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-12-11",
   "verification": "Revisado localmente em 2026-10-15 com base em apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/[id]/rename.ts, apps/api/src/pages/api/folders/[id]/move.ts, apps/api/src/lib/entity-name.ts e apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts. Status em produção: a sequência revisada de criar, renomear e mover aguarda verificação ao vivo.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "ajuda do dosya",
     "armazenamento na nuvem"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 O dosya tem rotas separadas para criar, renomear e mover pastas. Mover também pode aplicar o nome final de forma atômica, evitando colisão intermediária no destino.
@@ -55,7 +55,7 @@ Efetivar a movimentação e renomeação muda a árvore compartilhada e invalida
 
 O mesmo ID mantém a identidade da pasta, a resposta informa o nome final e a listagem do destino mostra a nova relação com a pasta pai, sem duplicata na origem.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Referência para criar e mover pastas com a API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Referência para criar e mover pastas com a API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Referência para criar e mover pastas com a API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Referência para criar e mover pastas com a API REST: seletor de permissões de chave de API do dosya com o acesso concedido a uma integração. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
 
 ## Guias relacionados
 

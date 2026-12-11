@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "REST APIでフォルダーとファイルを一覧表示",
   "summary": "読み取り可能なキーでGET /api/filesを呼び出し、ワークスペースまたはフォルダー内のページを順に取得します。アクセス、ロック、非表示コンテンツ、スコープに関する拒否への対処も説明します。",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-14にコードを確認しました。apps/api/src/pages/api/files/index.ts、apps/api/src/lib/listing/folder-listing-core.ts、apps/api/src/lib/paging.ts、apps/api/src/lib/list-sort.ts、apps/api/src/lib/access/rest-scope.ts、apps/api/src/lib/access/rest-scope.unit.test.ts、apps/api/src/pages/api/files/index.homes.unit.test.ts、apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts、apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.tsで、クエリパラメーター、ページの範囲、応答フィールド、並べ替え、ワークスペースとフォルダーの制限、非表示およびロックされたフォルダーの動作、ロール権限、RESTスコープの強制を検証しました。ローカルリポジトリの証拠のみで、本番環境へのリクエストは行っていません。2026-10-22の例の修正：Pythonのページ分割例でDOSYA_WORKSPACE_IDをエクスポートし、APIリクエストなしで分離されたローカルシェル内での伝播を確認しました。",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "ファイル ページ分割 API",
     "folder_id フォルダーID"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 `GET https://api.dosya.dev/api/files`を使って、ワークスペース内の1か所で表示可能なフォルダーとファイルを一覧表示します。リクエストはメタデータ、パンくずリスト、権限、ファイル一覧のページ情報を返します。ファイルの内容は返さず、共有リンクも作成しません。
 
 ## 認証情報とアクセスの要件
 
-**プロトコル**で**REST API**を許可した**読み取り専用**または**フルアクセス**のAPIキーを作成してください。連携から他のワークスペースを列挙させない場合は、対象のワークスペースに固定してください。フォルダーアンカー付きの通常のAPIキーはRESTで拒否されるため、このエンドポイントではフォルダーアンカーを設定せずワークスペースを固定してください。
+**プロトコル**で**REST API**を許可した**読み取り専用**、**バックアップ**、**フルアクセス**のいずれかのAPIキーを作成してください。連携から他のワークスペースを列挙させない場合は、対象のワークスペースに固定してください。フォルダーアンカー付きの通常のAPIキーはRESTで拒否されるため、このエンドポイントではフォルダーアンカーを設定せずワークスペースを固定してください。
 
 キーは、そのキーを作成したアカウントのアクセス範囲を制限します。アカウントは引き続きワークスペースのメンバーである必要があり、そのロールには`access_files`が必要です。一覧を返す前に、フォルダーのアクセス制限、非表示フォルダーのルール、完全ロック、ワークスペースのメンバーシップが確認されます。
 
@@ -74,7 +74,7 @@ python3 -m json.tool files-page-1.json
 
 フォルダーとファイルは別々の配列です。`total_files`と`total_pages`はファイルのページを表し、子フォルダーの数ではありません。
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="RESTでフォルダーとファイルのメタデータを一覧表示するのに適したRead onlyを選択できるdosyaのAPIキー権限選択画面。" width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>一覧表示には**読み取り専用**キーで十分です。同じ認証情報によるコンテンツのアップロード、移動、共有、削除も防げます。<a href="/screenshots/api-key-permission-2026-10-10.webp">スクリーンショットを原寸で開く</a>。</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="RESTでフォルダーとファイルのメタデータを一覧表示するのに適した読み取り専用を選択できるdosyaのAPIキー権限選択画面。" width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>一覧表示には**読み取り専用**キーで十分です。同じ認証情報によるコンテンツのアップロード、移動、共有、削除も防げます。<a href="/screenshots/api-key-permission-2026-12-11.webp">スクリーンショットを原寸で開く</a>。</figcaption></figure>
 
 ## サブフォルダーの一覧表示と名前による絞り込み
 

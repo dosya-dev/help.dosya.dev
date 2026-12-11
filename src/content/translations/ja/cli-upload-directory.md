@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "dosya CLIでフォルダーをアップロードする",
-  "summary": "コマンドラインからワークスペースとフォルダーのフラグ、再帰的なパス、進捗、部分的な失敗の報告、再開可能な転送を使ってフォルダーをアップロードします。",
+  "summary": "コマンドラインからワークスペースとフォルダーのフラグ、再帰的なパス、進捗、部分的な失敗の報告、再開可能な転送、アップロード済みのファイルをスキップする再実行を使ってフォルダーをアップロードします。",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "2026-10-14にソースを確認：apps/cli/src/index.ts、apps/cli/src/config.ts、apps/cli/src/commands/auth.ts、apps/cli/src/commands/workspace.ts、apps/cli/src/commands/ls.ts、apps/cli/src/commands/upload.ts、apps/cli/src/batch-upload.ts、apps/cli/src/multipart.ts、apps/cli/src/output.ts、apps/cli/tests/unit/upload-folder-paths.test.ts、apps/cli/tests/unit/upload-parallel.test.ts、apps/cli/tests/unit/batch-upload.test.ts、apps/cli/tests/unit/multipart.test.ts、apps/api/src/pages/api/upload/init.ts、apps/api/src/lib/upload/body-pipeline.ts、apps/api/src/lib/upload/finalize-session.ts、apps/api/src/pages/api/upload/batch.ts、apps/api/src/lib/upload/init-gates.ts、apps/api/src/lib/access/rest-scope.ts、apps/api/src/lib/versioned-write.ts。サンプルのパーサーとヘルプをネットワークに接続せずローカルで確認。手順図を残し、転送を示していないマーケティング概要図を削除。ローカルリポジトリを確認し、本番環境の認証情報を使わずにコマンドを確認しました。",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-12-11にCLI 1.2.0のapps/cli/src/commands/upload.ts、apps/cli/src/compare.ts、apps/cli/src/multipart.ts、apps/cli/tests/unit/backup-ready-2026-12-11.test.tsを参照してローカルで確認しました。本番環境でコマンドは実行していません。",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "CLIフォルダーアップロード",
@@ -23,8 +24,8 @@
     "ワークスペースID",
     "クラウドストレージ"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 `dosya upload ./sample-source --recursive --workspace ws_example`を使ってコマンドラインからフォルダーをアップロードします。ワークスペースのプレースホルダーを実際のIDに置き換えてください。既定ではdosyaは`sample-source`という名前の保存先フォルダーを作成または再利用し、その下のファイルパスを維持します。`--contents`を指定すると、内容が選択した保存先に直接配置されます。
@@ -52,7 +53,7 @@ dosya workspace use ws_example
 - ネストされたフォルダーは再帰的に走査されます。`.env`やドットファイルなど、隠しファイルである通常ファイルも含まれます。このコマンドには除外ファイルや除外フラグがありません。秘密情報やアップロードしないファイルが含まれる場合は、内容を選別した元フォルダーを用意してください。
 - ネストされたシンボリックリンク、ソケット、デバイス項目はスキップされ、通常出力に**Skipping … non-regular file(s)**と表示されます。指定した最上位パスは通常のファイルシステムのstatで解決されるため、リンク先を避けたい場合は元のパスにシンボリックリンクを使用しないでください。
 - 受け入れられたファイルに必要なフォルダーのみ作成されます。空のサブフォルダーはコピーされず、通常ファイルがない場合は処理が失敗し、**Directory is empty.**と表示されます。
-- 同じ保存先フォルダーにある一致する有効なファイル名は、別のファイルではなく新しいバージョンとして扱われます。これはアップロードであり、差分同期の比較ではありません。変更のないファイルでも再実行によりバージョンが作成されることがあります。リモートにのみあるファイルは削除されません。
+- 同じ保存先フォルダーにある一致する有効なファイル名は、別のファイルではなく新しいバージョンとして扱われます。アップロードのみのキーでは、こうしたファイルは代わりに拒否されます。`--skip-existing`を付けずに再実行すると、変更のないファイルでもバージョンが作成されます。リモートにのみあるファイルが削除されることはありません。
 
 転送と検証が終わるまで元のファイルを変更しないでください。保存先に作業中のコピーがある場合は、まず新しいテスト用フォルダーを選んでください。
 
@@ -98,7 +99,15 @@ Ctrl+Cを押すと**Interrupted.**と表示され、**130**で終了します。
 
 マルチパートファイルでは、クライアントはデータ送信前に`<local-file>.dosya-upload`を書き込み、完了後に削除します。同じファイルを後でアップロードする場合、バイトサイズと更新日時が一致し、再開用URLが設定済みのAPIホストに属していれば、保存済みパートを再利用できます。再開可能な再試行のためにサイドカーファイルを保持し、編集しないでください。単一ストリームのアップロードは一時的な問題に対して**1秒、3秒、8秒**待機した後、最大**3**回再試行します。4xxによる拒否は一時的なエラーとして再送されません。
 
-フォルダーのアップロードが中断された場合は、概要と保存先の一覧から未完了ファイルを特定し、それぞれ既存のフォルダーIDに向けて再試行してください。構造全体を無条件に再実行すると、成功済みファイルも再びアップロードされ、余分なバージョンが作成される場合があります。スキャナーは通常ファイルの`.dosya-upload`サイドカーファイルも含めるため、再帰的な再実行は対象を絞った再開処理とは異なります。古いセッションが使えなくなった場合は、意図的に最初からやり直す際にそのファイルのサイドカーファイルだけを削除してください。ローカルのサイドカーファイルを削除しても、クラウドに保存済みのファイルには影響しません。
+フォルダーのアップロードが中断された場合や、毎晩同じフォルダーをアップロードし直す場合は、同じコマンドに`--skip-existing`を付けて再実行してください。
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+CLIは送信を始める前に保存先にすでにある内容を読み取り、各ローカルファイルを同じパスのファイルとサイズおよびSHA-256で比較します。一致したファイルはスキップされ、変更されたファイルは新しいバージョンとしてアップロードされ、新しいファイルは通常どおりアップロードされます。通常の出力では転送の前に**N file(s) already on dosya, skipped**と表示され、`--json`では`skipped`と`skipped_files`が追加されます。dosyaがまだハッシュを計算していないファイルはサイズだけで照合され、その件数も出力に表示されます。このオプションにはファイルを一覧表示できるキーが必要です。読み取り専用のキーはアップロードできず、アップロードのみのキーは一覧表示できないため、バックアップまたはフルアクセスを使用してください。一覧を読み取れない場合は何もアップロードされません。このオプションを付けずに再実行すると、すべてのファイルが再送され、それぞれが自身の新しいバージョンになります。
+
+再帰的なスキャンで`.dosya-upload`サイドカーファイルがアップロードされることはありません。古いセッションが使えなくなった場合は、意図的に最初からやり直す際にそのファイルのサイドカーファイルだけを削除してください。ローカルのサイドカーファイルを削除しても、クラウドに保存済みのファイルには影響しません。
 
 ## 拒否の内容に応じて対処する
 
@@ -120,3 +129,4 @@ Ctrl+Cを押すと**Interrupted.**と表示され、**130**で終了します。
 
 - [dosya CLIをインストールする](/developers/cli-install)
 - [ファイルのバージョン履歴](/files/version-history)
+- [dosya CLIでフォルダーをバックアップする](/developers/cli-backup-folder)

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Ordner und Dateien über die REST-API auflisten",
   "summary": "Rufen Sie GET /api/files mit Lesezugriff auf. Blättern Sie durch einen Workspace oder Ordner und unterscheiden Sie Zugriffs-, Sperr-, Sichtbarkeits- und Berechtigungsfehler.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Am 2026-10-14 quellengeprüft. Abfrageparameter, Seitengrenzen, Antwortfelder, Sortierung, Workspace-/Ordnergrenzen, verborgene und gesperrte Ordner, Rollen und REST-Berechtigungen anhand von apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts; apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts geprüft. Nur Repository-Belege, keine Produktionsanfrage. Beispielkorrektur am 2026-10-22: DOSYA_WORKSPACE_ID für das Python-Seitenbeispiel exportiert. Übergabe in isolierter lokaler Shell ohne API-Anfragen geprüft.",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "API-Dateiseiten",
     "folder_id verwenden"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 Listen Sie mit `GET https://api.dosya.dev/api/files` sichtbare Ordner und Dateien an einer Stelle im Workspace auf. Die Antwort enthält Metadaten, Pfadnavigation, Berechtigungen und Dateiseiten. Sie liefert keine Dateibytes und erstellt keinen Freigabelink.
 
 ## Zugangsdaten und Zugriff
 
-Erstellen Sie einen API-Schlüssel mit **Nur lesbar** oder **Vollzugriff** und unter **Protokolle** erlaubter **REST API**. Binden Sie den gewünschten Workspace, wenn andere nicht auflistbar sein sollen. Gewöhnliche API-Schlüssel mit Ordneranker werden über REST abgelehnt. Nutzen Sie hier eine Workspace-Bindung ohne Ordneranker.
+Erstellen Sie einen API-Schlüssel mit **Nur lesbar**, **Sicherung** oder **Vollzugriff** und unter **Protokolle** erlaubter **REST API**. Binden Sie den gewünschten Workspace, wenn andere nicht auflistbar sein sollen. Gewöhnliche API-Schlüssel mit Ordneranker werden über REST abgelehnt. Nutzen Sie hier eine Workspace-Bindung ohne Ordneranker.
 
 Für den API-Schlüssel gelten höchstens die Zugriffsberechtigungen des Kontos, mit dem er erstellt wurde. Das Konto muss weiterhin Mitglied im Workspace sein. Die Rolle muss `access_files` erlauben. Ordnerbeschränkungen, Regeln für verborgene Ordner, vollständige Sperren und die Mitgliedschaft gelten vor der Ausgabe.
 
@@ -74,7 +74,7 @@ Die erfolgreiche JSON-Antwort enthält:
 
 Ordner und Dateien stehen in getrennten Arrays. `total_files` und `total_pages` beschreiben die Dateiseite, nicht die Zahl der Unterordner.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="dosya-API-Schlüsselberechtigung Nur lesbar zum Auflisten von Ordner- und Dateimetadaten über REST." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>**Nur lesbar** reicht zum Auflisten aus. Dieselben Zugangsdaten können keine Inhalte hochladen, verschieben, freigeben oder löschen. <a href="/screenshots/api-key-permission-2026-10-10.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="dosya-API-Schlüsselberechtigung Nur lesbar zum Auflisten von Ordner- und Dateimetadaten über REST." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>**Nur lesbar** reicht zum Auflisten aus. Dieselben Zugangsdaten können keine Inhalte hochladen, verschieben, freigeben oder löschen. <a href="/screenshots/api-key-permission-2026-12-11.webp">Screenshot in voller Größe öffnen</a>.</figcaption></figure>
 
 ## Unterordner auflisten oder nach Namen filtern
 

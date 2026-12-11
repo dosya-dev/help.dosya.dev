@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Caricare una directory con la CLI dosya",
-  "summary": "Carica una cartella da riga di comando scegliendo spazio di lavoro e destinazione, con caricamento ricorsivo, avanzamento, segnalazione degli errori parziali e trasferimenti riprendibili.",
+  "summary": "Carica una cartella da riga di comando scegliendo spazio di lavoro e destinazione, con caricamento ricorsivo, avanzamento, segnalazione degli errori parziali, trasferimenti riprendibili e nuove esecuzioni che saltano i file già caricati.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-11-09",
-  "verification": "Fonti esaminate il 2026-10-14: apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/ls.ts; apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/output.ts; apps/cli/tests/unit/upload-folder-paths.test.ts; apps/cli/tests/unit/upload-parallel.test.ts; apps/cli/tests/unit/batch-upload.test.ts; apps/cli/tests/unit/multipart.test.ts; apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/pages/api/upload/batch.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/versioned-write.ts. Analisi degli argomenti e guida degli esempi verificate localmente senza rete; mantenuta l’illustrazione della procedura e rimossa la figura promozionale che non mostra il trasferimento. Verifica del repository locale; comandi controllati senza credenziali di produzione.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Verificato localmente il 2026-12-11 rispetto a apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts e apps/cli/tests/unit/backup-ready-2026-12-11.test.ts per la CLI 1.2.0. Non sono stati eseguiti comandi in produzione.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "caricamento directory CLI",
@@ -23,8 +24,8 @@
     "ID spazio di lavoro",
     "archiviazione cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 Usa `dosya upload ./sample-source --recursive --workspace ws_example` per caricare una cartella da riga di comando. Sostituisci il segnaposto dello spazio di lavoro con il tuo ID effettivo. Per impostazione predefinita dosya crea o riutilizza una cartella di destinazione chiamata `sample-source` e conserva i percorsi dei file al suo interno; `--contents` inserisce invece il contenuto direttamente nella destinazione scelta.
@@ -52,7 +53,7 @@ I tuoi permessi devono consentire il caricamento e la creazione delle cartelle n
 - Le directory annidate vengono esplorate ricorsivamente. Sono inclusi i file regolari nascosti, compresi `.env` e i file il cui nome inizia con un punto; questo comando non dispone di file o opzioni di esclusione. Se la directory contiene segreti o file che non intendi caricare, prepara una directory di origine con i soli file desiderati.
 - Link simbolici annidati, socket e dispositivi vengono saltati, con il messaggio **Skipping … non-regular file(s)** nell’output normale. Il percorso principale fornito viene risolto con una normale stat del file system: non usare un link simbolico come origine se vuoi evitare la sua destinazione.
 - Vengono create solo le directory necessarie ai file accettati. Le sottodirectory vuote non vengono copiate e un albero senza file regolari termina con **Directory is empty.**
-- I file attivi con lo stesso nome nella stessa cartella di destinazione vengono acquisiti come nuove versioni, non come file distinti. È un caricamento, non un confronto di sincronizzazione incrementale: ripeterlo può creare versioni anche per file invariati. I file presenti solo in remoto non vengono rimossi.
+- I file attivi con lo stesso nome nella stessa cartella di destinazione vengono acquisiti come nuove versioni, non come file distinti; una chiave Solo caricamento invece rifiuta quei file. Senza `--skip-existing`, ripetere il comando crea versioni anche per i file invariati. I file presenti solo in remoto non vengono mai rimossi.
 
 Mantieni invariati i file di origine fino al termine del trasferimento e della verifica. Scegli prima una nuova cartella di prova se la destinazione contiene già copie di lavoro.
 
@@ -98,7 +99,15 @@ Ctrl+C mostra **Interrupted.** e termina con **130**. File completati e cartelle
 
 Per i file multipart il client scrive `<local-file>.dosya-upload` prima di inviare i byte e lo rimuove al completamento. Un caricamento successivo dello stesso file può riutilizzare le parti salvate se dimensione in byte e data di modifica corrispondono ancora e gli URL di ripresa appartengono all’host API configurato. Conserva il file ausiliario per riprovare e non modificarlo. I caricamenti a flusso singolo vengono ritentati fino a **3** volte in caso di errori temporanei, dopo attese di **1, 3 e 8 secondi**; un rifiuto 4xx non viene trattato come errore temporaneo.
 
-Per una directory interrotta, usa il riepilogo e l’elenco di destinazione per identificare i file incompleti, poi riprova a caricarli singolarmente usando gli ID delle cartelle esistenti. Ripetere alla cieca l’intero albero carica di nuovo anche i file riusciti e può creare versioni aggiuntive. La scansione include i file ausiliari regolari `.dosya-upload`, quindi non considerare una ripetizione ricorsiva una ripresa filtrata. Se una vecchia sessione non è più utilizzabile, rimuovi solo il file ausiliario relativo quando la riavvii intenzionalmente; rimuoverlo in locale non modifica i file già salvati nel cloud.
+Per una directory interrotta, o per una cartella che carichi di nuovo ogni notte, ripeti lo stesso comando con `--skip-existing`:
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+Prima di inviare qualsiasi dato, la CLI legge cosa contiene già la destinazione e confronta ogni file locale con quello allo stesso percorso in base a dimensione e SHA-256. I file uguali vengono saltati, quelli modificati vengono caricati come nuova versione e quelli nuovi vengono caricati normalmente. L’output normale riporta **N file(s) already on dosya, skipped** prima del trasferimento, mentre `--json` aggiunge `skipped` e `skipped_files`. Un file di cui dosya non ha ancora calcolato l’hash viene confrontato solo in base alla dimensione, e l’output indica quanti file sono in questa situazione. L’opzione richiede una chiave in grado di elencare i file (le chiavi Solo lettura non possono caricare e quelle Solo caricamento non possono elencare, quindi usa Copia di sicurezza o Accesso completo); se l’elenco non è leggibile, non viene caricato nulla. Senza l’opzione, una nuova esecuzione invia di nuovo ogni file e ciascuno diventa una nuova versione di sé stesso.
+
+La scansione ricorsiva non carica mai i file ausiliari `.dosya-upload`. Se una vecchia sessione non è più utilizzabile, rimuovi solo il file ausiliario relativo quando la riavvii intenzionalmente; rimuoverlo in locale non modifica i file già salvati nel cloud.
 
 ## Risolvi il rifiuto specifico
 
@@ -120,3 +129,4 @@ I file accettati compaiono sotto la destinazione scelta con i percorsi relativi 
 
 - [Installare la CLI dosya](/developers/cli-install)
 - [Cronologia delle versioni dei file](/files/version-history)
+- [Eseguire la copia di sicurezza di una cartella con la CLI dosya](/developers/cli-backup-folder)

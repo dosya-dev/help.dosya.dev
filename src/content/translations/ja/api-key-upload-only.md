@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "アップロードのみ可能なdosya APIキーを作成する",
   "summary": "アップロードのみのRESTキーを作成し、一覧へのアクセスなしでファイル転送を開始・完了して、応答または別の信頼できる画面で結果を確認します。",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "2026-10-15にapps/api/src/lib/access/rest-scope.ts、apps/api/src/lib/upload/init-gates.ts、apps/api/src/lib/upload/upload-page-gate.unit.test.ts、apps/api/src/pages/api/upload/init.ts、apps/api/src/pages/api/upload/[sessionId]/status.ts、apps/api/src/pages/api/upload/[sessionId]/complete.ts、apps/api/src/pages/api/folders/index.ts、apps/web/src/lib/api-keys.tsを照合してローカルで確認しました。アップロードのみの処理と拒否の確認は本番環境では再実施していません。",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-12-11にapps/web/src/lib/api-keys.ts、apps/api/src/lib/access/rest-scope.ts、apps/api/src/lib/access/create-only.ts、apps/api/src/pages/api/upload/init.create-only.unit.test.tsを照合してローカルで確認しました。同名のアップロードを拒否する動作は本番に反映済みです。この改訂の例は実サービスでは実行していません。",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "APIキー アップロードのみ",
@@ -20,8 +21,8 @@
     "dosyaヘルプ",
     "クラウドストレージAPI"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 **アップロードのみ**のREST認証情報では、フォルダーの作成と、状態の問い合わせを含むアップロード処理ができます。同じキーで後からファイルの一覧を表示することはできません。
@@ -30,7 +31,7 @@
 
 ## 対応する設定
 
-権限カードには**新しいファイルを追加してください。既存のファイルは読み取りも削除もできません。**と表示されます。**REST API**を選択し、可能であればワークスペースに固定してください。フォルダーを指定するとRESTは完全に使えなくなるため、代わりに各アップロード開始リクエストの本文で`folder_id`を使って転送先を指定してください。
+権限カードには**新しいファイルの追加のみ可能です。既存のファイルは読み取りも削除もできません。**と表示されます。**REST API**を選択し、可能であればワークスペースに固定してください。フォルダーを指定するとRESTは完全に使えなくなるため、代わりに各アップロード開始リクエストの本文で`folder_id`を使って転送先を指定してください。
 
 通常のRESTアップロードには、ワークスペースのロールに`upload_files`と`access_upload`の両方が必要です。SFTPだけは`access_sftp`がゲートウェイを制御するため、`access_upload`を経由しません。転送先フォルダーの作成にはさらに`create_folders`が必要です。
 
@@ -49,7 +50,7 @@
 
 拒否された一覧リクエストには`This credential's scope is 'upload' and cannot perform GET /api/files`と表示されます。プロトコル、固定先、ロール、ファイル容量、容量、拡張子、ロック、同時実行のルールによって、アップロードがそれ以前に別のメッセージとともに拒否される場合もあります。
 
-同じ名前の既存ファイルがある場合、完了時に新しいバージョンになることがあります。新規作成のみを目的とする取り込みには固有の転送先名を使用してください。完了するとストレージとファイルのメタデータが確定します。後で削除するには通常のゴミ箱への移動が必要です。
+アップロードのみのキーが、すでにあるファイルを変更することはありません。転送先フォルダーに同じ名前の有効なファイルがある場合や、リクエストで既存のファイルIDを指定した場合、アップロードはデータが保存される前に`This API key can only upload new files; it cannot replace an existing file.`で拒否されます。ゴミ箱にある同名のファイルはアップロードを妨げず、新しいファイルがその隣に作成されます。変更されたファイルを新しいバージョンとして送り直す必要があるジョブでは、代わりに[バックアップ用のキー](/developers/api-key-backup)を使用してください。アップロードしたファイルを後で削除するには、通常のゴミ箱への移動が必要です。
 
 ## 期待される結果
 
@@ -61,3 +62,4 @@
 
 - [APIキーを作成する](/developers/api-key)
 - [キーのスコープを選ぶ](/developers/api-key-scopes)
+- [バックアップ用のAPIキーを作成する](/developers/api-key-backup)

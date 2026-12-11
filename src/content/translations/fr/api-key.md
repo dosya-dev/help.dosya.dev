@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Créer et gérer une clé API",
   "summary": "Générez une clé dans le profil, choisissez ses droits et restrictions, enregistrez-la pendant son affichage, puis remplacez-la ou révoquez-la au besoin.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Code source examiné le 14/10/2026. Éléments vérifiés : apps/web/src/pages/profile/api.tsx ; apps/web/src/components/api-keys/create-key-dialog.tsx ; apps/web/src/components/api-keys/api-keys-section.tsx ; apps/web/src/lib/api-keys.ts ; apps/web/src/lib/api-keys.test.ts ; apps/web/src/lib/usage-units.ts ; apps/api/src/pages/api/me/api-keys/index.ts ; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts ; apps/api/src/pages/api/me/api-keys/[id].ts ; apps/api/src/pages/api/me/api-keys/s3-credentials.ts ; apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts ; apps/api/src/lib/api-key-limits.ts ; apps/api/src/lib/api-key-limits.unit.test.ts ; apps/api/src/lib/access/write-validation.ts ; apps/api/src/lib/access/rest-scope.ts ; apps/api/src/lib/access/conditions.ts ; apps/api/src/lib/usage/plan-limits.ts ; apps/api/src/middleware.ts ; apps/api/src/lib/auth-guards.ts ; apps/api/src/pages/api/workspaces/index.ts ; apps/api/src/lib/files/download-grant-core.ts ; apps/api/src/lib/upload/finalize-session.ts ; apps/api/src/lib/usage/durable-object.ts ; apps/api/src/lib/access/rest-scope.unit.test.ts ; apps/api/src/lib/access/write-validation.unit.test.ts ; apps/api/src/lib/usage/plan-limits.unit.test.ts ; apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Contrats du dépôt et tests vérifiés localement, sans requête ni identifiant de production.",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "révoquer",
     "intégration"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 Ouvrez **Profil → Clés API**, sélectionnez **Créer une clé API**, nommez-la et choisissez ses droits. Vérifiez **Restrictions et expiration** avant de sélectionner **Générer la clé**, puis copiez la clé tant que la boîte de dialogue reste ouverte. La clé complète n’est affichée qu’une fois.
@@ -41,17 +41,17 @@ Ouvrez **Profil → Clés API**, sélectionnez **Créer une clé API**, nommez-l
 1. **Trouvez les clés API.** Ouvrez le **Menu du compte** de l’avatar, sélectionnez **Profil**, puis **Clés API** dans la navigation du profil. Vous pouvez aussi ouvrir directement [Clés API](https://app.dosya.dev/profile/api).
 2. **Ouvrez le formulaire.** Sélectionnez **Créer une clé API** dans la barre au-dessus de la liste.
 3. **Nommez son usage.** Dans **À quoi sert-elle ?**, saisissez un nom reconnaissable, par exemple l’outil et son usage. Le nom identifie la clé, mais n’est pas l’identifiant secret. Il est limité à **64 caractères**.
-4. **Choisissez ses droits.** Sous **Que peut-elle faire ?**, choisissez **Read only**, **Importation uniquement** ou **Accès total**. **Read only** permet de lister et télécharger. **Importation uniquement** autorise les transactions d’importation et la création de dossiers, sans permettre de lister, télécharger ou supprimer les fichiers existants. Cela ne garantit pas la création d’un nouveau fichier : une importation REST de même nom peut ajouter une version à un fichier existant si vos droits le permettent. **Accès total** est l’option la plus permissive. Le formulaire présélectionne **Accès total** : faites un choix explicite.
+4. **Choisissez ses droits.** Sous **Que peut-elle faire ?**, choisissez **Lecture seule**, **Importation uniquement**, **Sauvegarde** ou **Accès total**. **Lecture seule** permet de lister et télécharger. **Importation uniquement** autorise les transactions d’importation et la création de dossiers ; elle ne peut pas lister, télécharger ou supprimer les fichiers existants, et refuse toute importation qui remplacerait un fichier actif. **Sauvegarde** lit, importe et ajoute de nouvelles versions des fichiers existants, mais ne peut ni supprimer, ni renommer, ni déplacer, ni partager. **Accès total** est l’option la plus permissive. Le formulaire présélectionne **Accès total** : faites un choix explicite.
 5. **Vérifiez les restrictions.** Ouvrez **Restrictions et expiration**. Les options ci-dessous limitent la clé aux protocoles, espace de travail, adresses, horaires et usages voulus. Un formulaire neuf sans restriction commence aussi par **Tout le compte**, **Tous les protocoles** et **N’expire jamais**.
 6. **Lisez le résumé.** Comparez la description en bas du formulaire à l’usage prévu. Confirmez le périmètre, les droits et l’expiration.
 7. **Générez l’identifiant.** Sélectionnez **Générer la clé**. Si la création réussit, une boîte de dialogue intitulée **La clé … est prête**, avec le nom de la clé, affiche la clé complète.
 8. **Enregistrez-la avant de fermer.** Utilisez **Copier** à côté de la clé affichée, stockez-la en privé et saisissez-la dans les paramètres d’identifiants de l’outil. Ne sélectionnez **Terminer** qu’après l’avoir enregistrée. Fermer la boîte de dialogue met fin à cet affichage de la clé complète.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Formulaire de clé API avec un nom d’exemple. Le repère 1 indique le droit Read only sélectionné." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Formulaire de clé API avec un nom d’exemple. Le repère 1 indique le droit Lecture seule sélectionné." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Choisissez **Read only** si l’outil doit seulement lister et télécharger les fichiers. Vérifiez le résumé avant d’ajouter des restrictions. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
+  <figcaption><strong>1.</strong> Choisissez **Lecture seule** si l’outil doit seulement lister et télécharger les fichiers. Vérifiez le résumé avant d’ajouter des restrictions. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
 </figure>
 
 ## Choisir les restrictions adaptées à l’outil
@@ -80,7 +80,7 @@ Configurez l’outil pour le protocole choisi et essayez l’opération prévue.
 
 <figure class="help-screenshot">
   <a href="/screenshots/api-key-listed-2026-10-10.webp">
-    <img src="/screenshots/api-key-listed-2026-10-10.webp" alt="Liste des clés API après création. Le repère 1 montre la clé d’exemple : identifiant partiel, droit Read only, protocole API REST et date d’expiration." width="1160" height="750" loading="lazy" decoding="async" />
+    <img src="/screenshots/api-key-listed-2026-10-10.webp" alt="Liste des clés API après création. Le repère 1 montre la clé d’exemple : identifiant partiel, droit Lecture seule, protocole API REST et date d’expiration." width="1160" height="750" loading="lazy" decoding="async" />
   </a>
   <figcaption><strong>1.</strong> La clé enregistrée apparaît avec ses droits, son protocole et son expiration. Le secret complet n’est pas affiché ici. <a href="/screenshots/api-key-listed-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption>
 </figure>
@@ -126,7 +126,7 @@ Pour REST, la plus stricte des limites explicites de clé et de forfait contrôl
 
 ## Utiliser et vérifier le jeton
 
-Pour un client REST, envoyez `Authorization: Bearer` suivi du jeton `dos_` complet. Un identifiant **Read only** peut faire cette requête sans effet dommageable. Un identifiant **Importation uniquement** ne peut pas lister les espaces de travail :
+Pour un client REST, envoyez `Authorization: Bearer` suivi du jeton `dos_` complet. Un identifiant **Lecture seule** peut faire cette requête sans effet dommageable. Un identifiant **Importation uniquement** ne peut pas lister les espaces de travail :
 
 ```bash
 # DOSYA_API_KEY must already be supplied privately by your secret store.

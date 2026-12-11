@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Lista carpetas y archivos con la API REST",
   "summary": "Llama a GET /api/files con clave de lectura, recorre por páginas los archivos de un espacio de trabajo o carpeta e interpreta errores de acceso, bloqueo, contenido oculto y ámbito.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Código revisado el 14/10/2026. Se verificaron parámetros, límites de paginación, campos, orden, controles de espacio de trabajo y carpeta, carpetas ocultas/bloqueadas, permisos del rol y ámbito REST en apps/api/src/pages/api/files/index.ts; apps/api/src/lib/listing/folder-listing-core.ts; apps/api/src/lib/paging.ts; apps/api/src/lib/list-sort.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/pages/api/files/index.homes.unit.test.ts; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts y apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Solo evidencia local del repositorio, sin solicitudes de producción. Corrección del ejemplo del 22/10/2026: se exportó DOSYA_WORKSPACE_ID para el ejemplo de paginación Python y se verificó la propagación en un intérprete local aislado, sin solicitudes API.",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "paginación de archivos por API",
     "parámetro de carpeta folder_id"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 Usa `GET https://api.dosya.dev/api/files` para listar carpetas y archivos visibles en una ubicación del espacio de trabajo. Devuelve metadatos, ruta de navegación, permisos y paginación de archivos. No devuelve sus bytes ni crea enlaces para compartir.
 
 ## Requisitos de credencial y acceso
 
-Crea una clave de API **Solo lectura** o **Acceso completo** con **API REST** permitido en **Protocolos**. Fíjala al espacio de trabajo previsto si no debe enumerar otros. REST rechaza claves normales ancladas a carpetas. Para este punto de conexión, fija el espacio de trabajo sin carpeta de referencia.
+Crea una clave de API **Solo lectura**, **Copia de seguridad** o **Acceso completo** con **API REST** permitido en **Protocolos**. Fíjala al espacio de trabajo previsto si no debe enumerar otros. REST rechaza claves normales ancladas a carpetas. Para este punto de conexión, fija el espacio de trabajo sin carpeta de referencia.
 
 La clave limita el acceso de la cuenta que la creó. Debe seguir siendo miembro del espacio de trabajo y su rol necesita `access_files`. Antes de devolver el listado se aplican pertenencia, restricción de carpetas, reglas de carpetas ocultas y bloqueos completos.
 
@@ -74,7 +74,7 @@ El JSON correcto contiene:
 
 Carpetas y archivos son arrays separados. `total_files` y `total_pages` describen la página de archivos, no el número de carpetas hijas.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Selector de permisos de clave de API de dosya con Solo lectura para listar metadatos de carpetas y archivos por REST." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Una clave **Solo lectura** basta para listar e impide usar la misma credencial para subir, mover, compartir o eliminar contenido. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Selector de permisos de clave de API de dosya con Solo lectura para listar metadatos de carpetas y archivos por REST." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Una clave **Solo lectura** basta para listar e impide usar la misma credencial para subir, mover, compartir o eliminar contenido. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura a tamaño completo</a>.</figcaption></figure>
 
 ## Lista una subcarpeta o filtra por nombre
 

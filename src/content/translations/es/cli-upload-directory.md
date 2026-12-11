@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Sube un directorio con la CLI de dosya",
-  "summary": "Sube carpetas desde la línea de comandos con opciones de espacio de trabajo y carpeta, rutas recursivas, progreso, informes de fallos parciales y transferencias reanudables.",
+  "summary": "Sube carpetas desde la línea de comandos con opciones de espacio de trabajo y carpeta, rutas recursivas, progreso, informes de fallos parciales, transferencias reanudables y repeticiones que omiten los archivos ya subidos.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Código revisado el 14/10/2026: apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/ls.ts; apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/output.ts; apps/cli/tests/unit/upload-folder-paths.test.ts; apps/cli/tests/unit/upload-parallel.test.ts; apps/cli/tests/unit/batch-upload.test.ts; apps/cli/tests/unit/multipart.test.ts; apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/pages/api/upload/batch.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/access/rest-scope.ts y apps/api/src/lib/versioned-write.ts. Se comprobaron los ejemplos con el analizador y la ayuda locales sin red. Se conservó la ilustración del flujo y se quitó la imagen general de marketing, que no muestra la transferencia. Revisión del repositorio local. Comandos comprobados sin credenciales de producción.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revisado localmente el 11/12/2026 con apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts y apps/cli/tests/unit/backup-ready-2026-12-11.test.ts para la CLI 1.2.0. No se ejecutaron comandos en producción.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "subir directorio con CLI",
@@ -23,8 +24,8 @@
     "ID de espacio de trabajo",
     "almacenamiento en la nube"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 Usa `dosya upload ./sample-source --recursive --workspace ws_example` para subir una carpeta desde la línea de comandos. Sustituye el marcador del espacio de trabajo por su ID real. Por defecto, dosya crea o reutiliza una carpeta de destino llamada `sample-source` y conserva las rutas de los archivos. `--contents` coloca el contenido directamente en el destino elegido.
@@ -52,7 +53,7 @@ Tu pertenencia debe permitir subir y crear las carpetas necesarias. Una clave so
 - Se recorren los directorios anidados. Se incluyen archivos normales ocultos, como `.env` y archivos con punto inicial. No hay archivo de exclusiones ni opción para excluir en este comando. Prepara un directorio con los archivos elegidos si hay secretos o archivos que no quieras subir.
 - Se omiten enlaces simbólicos anidados, sockets y dispositivos. La salida normal muestra **Skipping … non-regular file(s)**. La ruta inicial se consulta con un stat normal del sistema: no uses un enlace simbólico como origen si quieres evitar su destino.
 - Solo se crean directorios necesarios para los archivos aceptados. No se copian subdirectorios vacíos. Si no hay archivos normales, falla con **Directory is empty.**
-- Los nombres de archivos activos coincidentes en la misma carpeta se incorporan como versiones nuevas, no como otro archivo independiente. Es una subida, no una comparación de sincronización incremental: repetir puede crear versiones aunque el archivo no cambie. No se eliminan archivos que solo están en remoto.
+- Los nombres de archivos activos coincidentes en la misma carpeta se incorporan como versiones nuevas, no como otro archivo independiente; una clave **Solo subidas** rechaza esos archivos. Sin `--skip-existing`, repetir la subida crea versiones aunque el archivo no haya cambiado. Los archivos que solo están en remoto nunca se eliminan.
 
 Mantén los archivos de origen sin cambios hasta completar la transferencia y la verificación. Prueba primero con otra carpeta si el destino ya contiene copias de trabajo.
 
@@ -98,7 +99,15 @@ Ctrl+C muestra **Interrupted.** y sale con **130**. Los archivos completados y l
 
 En archivos multiparte, el cliente escribe `<local-file>.dosya-upload` antes de enviar datos y lo elimina al completar. Una subida posterior del mismo archivo puede reutilizar partes si coinciden tamaño y hora de modificación, y las URL de reanudación pertenecen al servidor de API configurado. Conserva el archivo asociado para reintentar y no lo edites. Las subidas de un solo flujo reintentan fallos transitorios hasta **3** veces, tras **1, 3 y 8 segundos**. Un rechazo 4xx no se repite como fallo transitorio.
 
-Para un directorio interrumpido, usa el resumen y el listado de destino para identificar archivos incompletos y reintenta cada uno en su ID de carpeta existente. Repetir toda la estructura también vuelve a subir los éxitos y puede crear versiones extra. El analizador incluye archivos asociados normales `.dosya-upload`: repetir recursivamente no es una reanudación filtrada. Si la sesión antigua ya no sirve, elimina solo el archivo asociado de ese archivo al reiniciarlo deliberadamente. No afecta a archivos ya guardados en la nube.
+Para un directorio interrumpido, o para una carpeta que vuelves a subir cada noche, repite el mismo comando con `--skip-existing`:
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+Antes de enviar nada, la CLI lee lo que ya hay en el destino y compara cada archivo local con el que ocupa la misma ruta, por tamaño y SHA-256. Los que coinciden se omiten, los modificados se suben como versión nueva y los nuevos se suben como siempre. La salida normal muestra **N file(s) already on dosya, skipped** antes de la transferencia, y `--json` añade `skipped` y `skipped_files`. Si dosya aún no ha calculado el hash de un archivo, la comparación usa solo el tamaño y la salida indica cuántos casos hubo. La opción necesita una clave capaz de listar archivos: las claves Solo lectura no pueden subir y las Solo subidas no pueden listar, así que usa Copia de seguridad o Acceso completo. Si no se puede leer el listado, no se sube nada. Sin la opción, repetir el comando envía otra vez todos los archivos y cada uno pasa a ser una versión nueva de sí mismo.
+
+El análisis recursivo nunca sube los archivos asociados `.dosya-upload`. Si la sesión antigua ya no sirve, elimina solo el archivo asociado de ese archivo al reiniciarlo deliberadamente. No afecta a archivos ya guardados en la nube.
 
 ## Resuelve el rechazo exacto
 
@@ -120,3 +129,4 @@ Los archivos aceptados aparecen bajo el destino con sus rutas relativas prevista
 
 - [Instala la CLI de dosya](/developers/cli-install)
 - [Historial de versiones de archivos](/files/version-history)
+- [Haz una copia de seguridad de una carpeta con la CLI de dosya](/developers/cli-backup-folder)

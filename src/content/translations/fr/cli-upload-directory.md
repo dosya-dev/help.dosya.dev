@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Importer un dossier avec le CLI dosya",
-  "summary": "Importez un dossier en ligne de commande : options d’espace de travail et de dossier, chemins récursifs, progression, échecs partiels et reprise des transferts.",
+  "summary": "Importez un dossier en ligne de commande : options d’espace de travail et de dossier, chemins récursifs, progression, échecs partiels, reprise des transferts et relances qui ignorent les fichiers déjà importés.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Sources examinées le 2026-10-14 : apps/cli/src/index.ts, apps/cli/src/config.ts, apps/cli/src/commands/auth.ts, apps/cli/src/commands/workspace.ts, apps/cli/src/commands/ls.ts, apps/cli/src/commands/upload.ts, apps/cli/src/batch-upload.ts, apps/cli/src/multipart.ts, apps/cli/src/output.ts, apps/cli/tests/unit/upload-folder-paths.test.ts, apps/cli/tests/unit/upload-parallel.test.ts, apps/cli/tests/unit/batch-upload.test.ts, apps/cli/tests/unit/multipart.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/pages/api/upload/batch.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/versioned-write.ts. Exemples vérifiés localement avec le parseur et l’aide, sans réseau. Illustration du processus conservée, vue marketing retirée car elle ne montre pas le transfert. Examen du dépôt local ; commandes vérifiées sans identifiants de production.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Vérifié localement le 11/12/2026 dans apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts et apps/cli/tests/unit/backup-ready-2026-12-11.test.ts pour le CLI 1.2.0. Aucune commande exécutée en production.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "importation de dossier avec le CLI",
@@ -23,8 +24,8 @@
     "ID d’espace de travail",
     "stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 Utilisez `dosya upload ./sample-source --recursive --workspace ws_example` pour importer un dossier en ligne de commande. Remplacez l’ID d’espace de travail fictif par le vôtre. Par défaut, dosya crée ou réutilise un dossier de destination nommé `sample-source` et conserve les chemins des fichiers qu’il contient. Avec `--contents`, ce contenu est placé directement dans la destination choisie.
@@ -52,7 +53,7 @@ Vos droits de membre doivent autoriser l’importation et la création des dossi
 - Les sous-dossiers sont parcourus récursivement. Les fichiers ordinaires cachés, dont `.env` et les fichiers dont le nom commence par un point, sont inclus. Cette commande n’a ni fichier de règles d’exclusion ni option d’exclusion. Préparez un dossier source trié s’il contient des secrets ou des fichiers à ne pas importer.
 - Les liens symboliques imbriqués, sockets et fichiers de périphériques sont ignorés, avec le message **Skipping … non-regular file(s)** dans la sortie normale. Le chemin source initial est résolu par un stat ordinaire du système de fichiers : n’utilisez pas de lien symbolique si vous voulez éviter sa cible.
 - Seuls les dossiers nécessaires aux fichiers acceptés sont créés. Les sous-dossiers vides ne sont pas copiés. Sans fichier ordinaire, l’importation s’arrête avec **Directory is empty.**
-- Un fichier actif de même nom dans le dossier de destination reçoit une nouvelle version, et non un second fichier distinct. L’importation ne fait pas la comparaison d’une synchronisation incrémentale : la relancer peut créer des versions de fichiers inchangés. Les fichiers présents uniquement à distance ne sont pas supprimés.
+- Un fichier actif de même nom dans le dossier de destination reçoit une nouvelle version, et non un second fichier distinct ; une clé **Importation uniquement** refuse au contraire ces fichiers. Sans `--skip-existing`, une relance crée des versions même pour les fichiers inchangés. Les fichiers présents uniquement à distance ne sont jamais supprimés.
 
 Ne modifiez pas les fichiers sources avant la fin du transfert et de la vérification. Si la destination contient des copies de travail, choisissez d’abord un nouveau dossier de test.
 
@@ -98,7 +99,15 @@ Ctrl+C affiche **Interrupted.** et renvoie **130**. Les fichiers terminés et do
 
 Pour les fichiers multipart, le client écrit `<local-file>.dosya-upload` avant d’envoyer les octets et le supprime une fois terminé. Une nouvelle importation du même fichier peut réutiliser les parties stockées si sa taille en octets et sa date de modification concordent encore et si les URL de reprise appartiennent à l’hôte API configuré. Conservez le fichier compagnon pour reprendre le transfert, sans le modifier. Les importations à flux unique sont retentées en cas d’échec temporaire jusqu’à **3** fois après **1, 3 et 8 secondes** d’attente. Un refus 4xx n’entraîne pas de nouvelle tentative pour erreur temporaire.
 
-Après une interruption du dossier, repérez les fichiers incomplets dans le bilan et la liste de destination. Retentez-les individuellement avec les ID de leurs dossiers existants. Relancer aveuglément toute l’arborescence importe aussi les fichiers réussis et peut créer des versions supplémentaires. Le parcours inclut les fichiers compagnons ordinaires `.dosya-upload` : une relance récursive n’est donc pas une reprise filtrée. Si une ancienne session est inutilisable, retirez uniquement le fichier compagnon du fichier à reprendre lors d’un redémarrage volontaire. Cette suppression locale ne touche pas les fichiers cloud déjà stockés.
+Après une interruption du dossier, ou pour un dossier que vous importez à nouveau chaque nuit, relancez la même commande avec `--skip-existing` :
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+Avant tout envoi, le CLI lit le contenu déjà présent dans la destination et compare chaque fichier local au fichier situé au même chemin, par taille et par SHA-256. Les fichiers identiques sont ignorés, les fichiers modifiés sont importés comme nouvelle version et les nouveaux fichiers sont importés normalement. La sortie normale affiche **N file(s) already on dosya, skipped** avant le transfert, et `--json` ajoute `skipped` et `skipped_files`. Un fichier dont dosya n’a pas encore calculé l’empreinte est comparé par sa seule taille, et la sortie indique combien de fichiers sont dans ce cas. L’option exige une clé capable de lister les fichiers : une clé **Lecture seule** ne peut pas importer et une clé **Importation uniquement** ne peut pas lister, utilisez donc **Sauvegarde** ou **Accès total**. Si la liste ne peut pas être lue, rien n’est importé. Sans cette option, une relance renvoie tous les fichiers et chacun devient une nouvelle version de lui-même.
+
+Le parcours récursif n’importe jamais les fichiers compagnons `.dosya-upload`. Si une ancienne session est inutilisable, retirez uniquement le fichier compagnon du fichier à reprendre lors d’un redémarrage volontaire. Cette suppression locale ne touche pas les fichiers cloud déjà stockés.
 
 ## Résolvez le refus indiqué
 
@@ -120,3 +129,4 @@ Les fichiers acceptés apparaissent sous la destination choisie, avec les chemin
 
 - [Installer le CLI dosya](/developers/cli-install)
 - [Historique des versions de fichiers](/files/version-history)
+- [Sauvegarder un dossier avec le CLI dosya](/developers/cli-backup-folder)

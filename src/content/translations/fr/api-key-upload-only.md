@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Créer une clé API dosya réservée aux importations",
   "summary": "Créez une clé REST Importation uniquement, lancez et terminez un transfert de fichier sans accès aux listes, puis vérifiez le résultat dans la réponse ou une autre vue fiable.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Vérification locale le 15/10/2026 à partir de apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts et apps/web/src/lib/api-keys.ts. En production, la transaction Importation uniquement et les contrôles de refus restent à retester.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Vérification locale le 11/12/2026 à partir de apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts et apps/api/src/pages/api/upload/init.create-only.unit.test.ts. En production, le refus des noms déjà présents est actif ; les exemples n’ont pas été exécutés sur le service réel pour cette révision.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "clé API importation uniquement",
@@ -20,8 +21,8 @@
     "aide dosya",
     "API de stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 Un identifiant REST **Importation uniquement** peut créer des dossiers et effectuer une transaction d’importation, y compris sa requête d’état. La même clé ne peut pas ensuite lister le fichier.
@@ -49,7 +50,7 @@ Tout le préfixe `/api/upload` relève de l’écriture, même sa route GET d’
 
 Le refus de lister produit `This credential's scope is 'upload' and cannot perform GET /api/files`. Les règles d’interface, de restriction, de rôle, de taille, de quota, d’extension, de verrouillage et de simultanéité peuvent refuser l’importation plus tôt, avec leurs propres messages.
 
-À la finalisation, un fichier actif de même nom peut recevoir une nouvelle version. Pour créer sans remplacement, utilisez un nom de destination unique. La finalisation valide le stockage et les métadonnées du fichier. Supprimer ensuite le résultat exige le processus normal de mise en corbeille.
+Une clé Importation uniquement ne modifie jamais un fichier déjà présent. Si le dossier de destination contient déjà un fichier actif du même nom, ou si la requête désigne l’ID d’un fichier existant, l’importation est refusée avant tout stockage d’octets : `This API key can only upload new files; it cannot replace an existing file.` Un fichier du même nom placé dans la corbeille ne bloque pas l’importation, et le nouveau fichier est créé à côté de lui. Si la tâche doit renvoyer les fichiers modifiés sous forme de nouvelles versions, utilisez plutôt une [clé Sauvegarde](/developers/api-key-backup). Supprimer ensuite un fichier importé exige le processus normal de mise en corbeille.
 
 ## Résultat attendu
 
@@ -61,3 +62,4 @@ La confirmation d’importation identifie le fichier stocké, une vue indépenda
 
 - [Créer une clé API](/developers/api-key)
 - [Choisir les droits des clés](/developers/api-key-scopes)
+- [Créer une clé API de sauvegarde](/developers/api-key-backup)

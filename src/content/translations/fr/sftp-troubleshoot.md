@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "fr",
-  "revision": 3,
+  "revision": 5,
   "title": "Résoudre un problème de connexion ou de transfert SFTP dosya",
   "summary": "Résolvez les problèmes SFTP liés à la clé d’hôte, au mot de passe, aux restrictions de clé, au rôle, au chemin, à la fermeture de l’importation, à la taille, au quota, à la limite de fréquence des requêtes ou à un transfert interrompu.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Sources examinées le 2026-10-14 dans apps/web/src/pages/integrations/sftp.tsx ; apps/web/src/lib/integrations.ts ; apps/ftp-server/src/config.ts ; apps/ftp-server/src/sftp.ts ; apps/ftp-server/src/api.ts ; apps/ftp-server/src/access.ts ; apps/ftp-server/src/vfs.ts ; apps/ftp-server/src/memory-limit.ts ; apps/ftp-server/src/sftp.ban.unit.test.ts ; apps/api/src/lib/usage/plan-limits.ts ; apps/api/src/lib/upload/finalize-session.ts. Aucune empreinte d’hôte SSH de production ni session SFTP réelle vérifiée. Correction ciblée vérifiée le 2026-10-23 dans apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts et apps/api/src/lib/kv-cache.ts. Distinction des durées de vie des caches SFTP et de la propagation séparée des caches d’autorisation API ; latence de liste configurable et remplacement de version précisés si applicable. La date de revue complète et les captures gardent leur portée initiale. Aucune action en production.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Sources examinées le 2026-10-14 dans apps/web/src/pages/integrations/sftp.tsx ; apps/web/src/lib/integrations.ts ; apps/ftp-server/src/config.ts ; apps/ftp-server/src/sftp.ts ; apps/ftp-server/src/api.ts ; apps/ftp-server/src/access.ts ; apps/ftp-server/src/vfs.ts ; apps/ftp-server/src/memory-limit.ts ; apps/ftp-server/src/sftp.ban.unit.test.ts ; apps/api/src/lib/usage/plan-limits.ts ; apps/api/src/lib/upload/finalize-session.ts. Aucune session SFTP réelle n’a été testée. L’empreinte de clé d’hôte de production (sftp.dosya.dev port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) a été vérifiée le 2026-12-11 avec ssh-keyscan sur la passerelle de production et correspond au fichier de clé présent sur la passerelle. Correction ciblée vérifiée le 2026-10-23 dans apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts et apps/api/src/lib/kv-cache.ts. Distinction des durées de vie des caches SFTP et de la propagation séparée des caches d’autorisation API ; latence de liste configurable et remplacement de version précisés si applicable. La date de revue complète et les captures gardent leur portée initiale. Aucune action en production.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "fermeture SFTP échouée",
     "clé d’hôte SFTP modifiée"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 Repérez si l’échec précède l’authentification, survient lors de la consultation de la liste d’un espace de travail, pendant le transfert des octets ou à la fermeture du fichier. dosya valide une importation SFTP à **CLOSE** : une barre à 100 % ne prouve pas que le fichier cloud a été accepté.
@@ -46,9 +46,9 @@ Créez une clé dédiée dans **Profil → Clés API**. Elle doit autoriser **SF
 
 ## Distinguez l’identité de l’hôte du mot de passe
 
-À la première connexion, comparez le nom d’hôte, le port, le type de clé et l’empreinte aux valeurs fiables obtenues auprès de l’assistance dosya ou de votre administrateur par un canal distinct. Ce guide ne publie aucune empreinte de production certifiée.
+À la première connexion, comparez le nom d’hôte, le port, le type de clé et l’empreinte aux valeurs que nous publions : `sftp.dosya.dev` sur le port `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Vérifiez la correspondance caractère par caractère avant d’accepter. En cas de différence, ne vous connectez pas et n’envoyez pas la clé API. Écrivez à security@dosya.dev en indiquant l’empreinte observée, l’heure et le réseau utilisé.
 
-Si le client affiche **REMOTE HOST IDENTIFICATION HAS CHANGED!**, arrêtez-vous. Confirmez une rotation légitime avant de modifier `known_hosts`. Remplacer la clé API ne corrige pas une clé d’hôte discordante. Désactiver sa vérification supprime la protection de l’avertissement.
+Si le client affiche **REMOTE HOST IDENTIFICATION HAS CHANGED!**, arrêtez-vous. Comparez la nouvelle empreinte à la valeur publiée avant de modifier `known_hosts`. Nous annonçons tout changement de clé à l’avance dans le centre d’aide. Remplacer la clé API ne corrige pas une clé d’hôte discordante. Désactiver sa vérification supprime la protection de l’avertissement.
 
 ## Corrigez les échecs d’authentification
 

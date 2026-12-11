@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "REST API ile klasör oluşturup taşıyın",
   "summary": "Tam REST uç noktalarıyla klasör oluşturun, adlandırın ve taşıyın. Adları koruyup ağaç çakışmasından kaçınarak son üst klasörü doğrulayın.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-10-22",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-15 tarihinde apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/[id]/rename.ts, apps/api/src/pages/api/folders/[id]/move.ts, apps/api/src/lib/entity-name.ts ve apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts üzerinden yerel inceleme yapıldı. Üretim durumu: yenilenen oluşturma, adlandırma ve taşıma sırası canlı ortamda doğrulanmayı bekliyor.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "dosya.dev yardım",
     "bulut depolama"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 dosya.dev klasör oluşturma, yeniden adlandırma ve taşıma için ayrı yollar sunar. Taşıma, son adı da aynı bölünmez işlemde uygulayabilir. Böylece arada hedefte ad çakışması oluşmaz.
@@ -55,7 +55,7 @@ Taşıma ve adlandırmayı kaydetmek paylaşılan ağacı değiştirir. Etkilene
 
 Aynı klasör kimliği korunur. Taşıma yanıtı son adı belirtir. Hedef listesi yeni üst klasör ilişkisini gösterir. Kaynakta yinelenen kayıt kalmaz.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="“REST API ile klasör oluşturup taşıyın” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>“REST API ile klasör oluşturup taşıyın” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="“REST API ile klasör oluşturup taşıyın” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>“REST API ile klasör oluşturup taşıyın” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## İlgili rehberler
 

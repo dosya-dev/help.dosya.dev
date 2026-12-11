@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Crea e sposta cartelle con l'API REST",
   "summary": "Crea, rinomina e sposta cartelle tramite gli endpoint REST, poi verifica la cartella padre finale mantenendo i nomi ed evitando conflitti nell'albero.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-11-09",
+  "lastReviewed": "2026-12-11",
   "verification": "Verificato localmente il 2026-10-15 rispetto a apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/[id]/rename.ts, apps/api/src/pages/api/folders/[id]/move.ts, apps/api/src/lib/entity-name.ts e apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts. Stato produzione: la sequenza rivista di creazione, rinomina e spostamento attende la verifica sul servizio attivo.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "assistenza dosya",
     "archiviazione cloud"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 dosya offre route separate per creare, rinominare e spostare cartelle. Uno spostamento può anche applicare il nome finale in modo atomico, evitando un conflitto intermedio nella destinazione.
@@ -55,7 +55,7 @@ Lo spostamento e la rinomina modificano l'albero condiviso e invalidano gli elen
 
 La cartella mantiene lo stesso ID, la risposta di spostamento ne riporta il nome finale e l'elenco della destinazione mostra la nuova relazione con la cartella padre senza duplicati nella sorgente.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Riferimento per “Crea e sposta cartelle con l'API REST”: selettore dei permessi della chiave API dosya con l'accesso concesso a un'integrazione." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Riferimento per “Crea e sposta cartelle con l'API REST”: selettore dei permessi della chiave API dosya con l'accesso concesso a un'integrazione. <a href="/screenshots/api-key-permission-2026-10-10.webp">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Riferimento per “Crea e sposta cartelle con l'API REST”: selettore dei permessi della chiave API dosya con l'accesso concesso a un'integrazione." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Riferimento per “Crea e sposta cartelle con l'API REST”: selettore dei permessi della chiave API dosya con l'accesso concesso a un'integrazione. <a href="/screenshots/api-key-permission-2026-12-11.webp">Apri lo screenshot a dimensione intera</a>.</figcaption></figure>
 
 ## Guide correlate
 

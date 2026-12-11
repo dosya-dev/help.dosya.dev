@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "tr",
-  "revision": 3,
+  "revision": 4,
   "title": "API anahtarı oluşturun ve yönetin",
   "summary": "Profilde anahtar oluşturun. İzinleri ve kısıtlamaları seçin. Gösterilirken kaydedin. Daha sonra yenisiyle değiştirin veya geçersiz kılın.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-10-22",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-14 tarihinde kaynak incelemesi yapıldı. Kanıtlar: apps/web/src/pages/profile/api.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/lib/api-keys.test.ts; apps/web/src/lib/usage-units.ts; apps/api/src/pages/api/me/api-keys/index.ts; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts; apps/api/src/pages/api/me/api-keys/[id].ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts; apps/api/src/lib/api-key-limits.ts; apps/api/src/lib/api-key-limits.unit.test.ts; apps/api/src/lib/access/write-validation.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/conditions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/middleware.ts; apps/api/src/lib/auth-guards.ts; apps/api/src/pages/api/workspaces/index.ts; apps/api/src/lib/files/download-grant-core.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/usage/durable-object.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/lib/access/write-validation.unit.test.ts; apps/api/src/lib/usage/plan-limits.unit.test.ts; apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Depodaki kurallar ve testler yerel olarak doğrulandı. Üretim ortamına istek gönderilmedi, canlı erişim bilgileri kullanılmadı.",
   "related": [
     "hc-sessions"
@@ -23,8 +23,8 @@
     "geçersiz kılma",
     "entegrasyon"
   ],
-  "sourceRevision": 2,
-  "sourceHash": "5403ea5cfd688e45d198af63db602c2d0ce1ed3dbc85b71346677b6b121fe38f"
+  "sourceRevision": 3,
+  "sourceHash": "c6cc58dd2651c04a13d5e529fa81cfddaec1be507e455e5737e233c1aebf29e0"
 }
 ---
 **Profil → API anahtarları** açın. **Yeni API anahtarı** seçip ad verin ve yapabileceklerini seçin. **Anahtar oluştur** seçmeden önce **Kısıtlamalar ve geçerlilik süresi** bölümünü inceleyin. Sonuç penceresi açıkken anahtarı kopyalayın. Tam anahtar yalnızca bir kez gösterilir.
@@ -41,17 +41,17 @@
 1. **API anahtarlarını bulun.** Profil resmindeki **Hesap menüsü** açın. **Profil**, ardından profil menüsünde **API anahtarları** seçin. [API anahtarları](https://app.dosya.dev/profile/api) sayfasını doğrudan da açabilirsiniz.
 2. **Formu açın.** Anahtar listesinin üstündeki şeritte **Yeni API anahtarı** seçin.
 3. **Amacını adlandırın.** **Ne için kullanılacak?** alanına daha sonra tanıyacağınız bir ad girin. Araç adı ve amacı olabilir. Ad anahtarı tanımlar, erişim bilgisinin kendisi değildir. En fazla **64 karakter** olabilir.
-4. **İznini seçin.** **Hangi işlemleri yapabilir?** altında **Salt okunur**, **Yalnızca yükleme** veya **Tam erişim** seçin. **Salt okunur** listeleme ve indirmeyi destekler. **Yalnızca yükleme** yükleme işlemi ve klasör oluşturma izni verir. Mevcut dosyaları listeleme, indirme veya silme izni vermez. Yalnız yeni dosya oluşturmayı garanti etmez. Erişiminiz uygunsa aynı adlı REST yüklemesi mevcut dosyaya sürüm ekleyebilir. **Tam erişim** en geniş izindir. Form başlangıçta **Tam erişim** seçer. Bu yüzden bilinçli seçim yapın.
+4. **İznini seçin.** **Hangi işlemleri yapabilir?** altında **Salt okunur**, **Yalnızca yükleme**, **Yedekleme** veya **Tam erişim** seçin. **Salt okunur** listeleme ve indirmeyi destekler. **Yalnızca yükleme** yükleme işlemi ve klasör oluşturma izni verir. Mevcut dosyaları listeleyemez, indiremez veya silemez. Canlı bir dosyanın yerine geçecek yüklemeyi de reddeder. **Yedekleme** okur, yükler ve mevcut dosyalara yeni sürüm ekler. Silemez, yeniden adlandıramaz, taşıyamaz veya paylaşamaz. **Tam erişim** en geniş izindir. Form başlangıçta **Tam erişim** seçer. Bu yüzden bilinçli seçim yapın.
 5. **Kısıtlamaları inceleyin.** **Kısıtlamalar ve geçerlilik süresi** açın. Aşağıdaki seçeneklerle protokol, çalışma alanı, adres, zaman ve kullanımı amaçlanan sınırda tutun. Yeni kısıtlamasız form **Hesabın tamamı**, **Tüm protokoller** ve **Süresiz** ile başlar.
 6. **Özeti okuyun.** Formun altındaki açıklamayı aracın amacıyla karşılaştırın. Erişimin, iznin ve geçerlilik süresinin istediğiniz gibi olduğunu doğrulayın.
 7. **Erişim bilgisini oluşturun.** **Anahtar oluştur** seçin. Başarılıysa anahtar adı ve **hazır** başlıklı pencerede tam anahtar gösterilir.
 8. **Kapatmadan kaydedin.** Anahtarın yanındaki **Kopyala** ile kopyalayıp özel olarak saklayın. Ardından aracınızın erişim bilgisi ayarlarına girin. Ancak kaydettikten sonra **Tamam** seçin. Pencereyi kapatınca tam anahtarı görme fırsatı sona erer.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Örnek adlı Yeni API anahtarı formu. 1 numara seçili Salt okunur iznini gösterir." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Örnek adlı Yeni API anahtarı formu. 1 numara seçili Salt okunur iznini gösterir." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Araç yalnız dosya listeleyecek ve indirecekse Salt okunur seçin. Kısıtlama eklemeden önce özeti inceleyin. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption>
+  <figcaption><strong>1.</strong> Araç yalnız dosya listeleyecek ve indirecekse Salt okunur seçin. Kısıtlama eklemeden önce özeti inceleyin. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption>
 </figure>
 
 ## Aracınıza uygun kısıtlamalar seçin

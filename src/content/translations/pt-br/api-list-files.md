@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Liste pastas e arquivos com a API REST",
   "summary": "Use GET /api/files com uma chave de leitura, percorra páginas de um espaço de trabalho ou pasta e interprete falhas de acesso, bloqueio, conteúdo oculto e escopo.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-11-01",
+  "lastReviewed": "2026-12-11",
   "verification": "Código-fonte revisado em 2026-10-14. Parâmetros de consulta, limites de paginação, campos de resposta, ordenação, controles de espaço de trabalho e pasta, conteúdo oculto, pastas bloqueadas, permissão de função e escopo REST verificados em apps/api/src/pages/api/files/index.ts, apps/api/src/lib/listing/folder-listing-core.ts, apps/api/src/lib/paging.ts, apps/api/src/lib/list-sort.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/rest-scope.unit.test.ts, apps/api/src/pages/api/files/index.homes.unit.test.ts, apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts e apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Evidências apenas do repositório local. Nenhuma requisição de produção foi feita. Exemplo corrigido em 2026-10-22: DOSYA_WORKSPACE_ID exportado para o exemplo de paginação em Python. Propagação verificada em shell local isolado, sem requisições à API.",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "paginação de arquivos na API",
     "parâmetro de pasta folder_id"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 Use `GET https://api.dosya.dev/api/files` para listar as pastas e os arquivos visíveis em um local do espaço de trabalho. A requisição retorna metadados, caminhos de navegação, permissões e paginação da página de arquivos. Não retorna bytes dos arquivos nem cria link de compartilhamento.
 
 ## Requisitos de credencial e acesso
 
-Crie uma chave de API **Somente leitura** ou **Acesso total** com o protocolo **API REST** permitido em **Protocolos**. Fixe a chave no espaço de trabalho desejado se a integração não deve listar outros espaços. Chaves comuns restritas a uma pasta são recusadas por REST. Para este endpoint, fixe um espaço de trabalho sem pasta de acesso restrito.
+Crie uma chave de API **Somente leitura**, **Backup** ou **Acesso total** com o protocolo **API REST** permitido em **Protocolos**. Fixe a chave no espaço de trabalho desejado se a integração não deve listar outros espaços. Chaves comuns restritas a uma pasta são recusadas por REST. Para este endpoint, fixe um espaço de trabalho sem pasta de acesso restrito.
 
 A chave restringe o acesso da conta que a criou. A conta ainda precisa ser membro do espaço de trabalho, e sua função precisa de `access_files`. Restrição a uma pasta, regras de pastas ocultas, bloqueios completos e participação no espaço de trabalho são verificados antes de retornar a listagem.
 
@@ -74,7 +74,7 @@ O JSON de sucesso contém:
 
 Pastas e arquivos vêm em arrays separados. `total_files` e `total_pages` descrevem a página de arquivos, não a quantidade de pastas filhas.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Seletor de permissões de chave de API do dosya com Somente leitura, adequado para listar metadados de pastas e arquivos por REST." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Uma chave **Somente leitura** basta para listar e impede que a mesma credencial envie, mova, compartilhe ou exclua conteúdo. <a href="/screenshots/api-key-permission-2026-10-10.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Seletor de permissões de chave de API do dosya com Somente leitura, adequado para listar metadados de pastas e arquivos por REST." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Uma chave **Somente leitura** basta para listar e impede que a mesma credencial envie, mova, compartilhe ou exclua conteúdo. <a href="/screenshots/api-key-permission-2026-12-11.webp">Abrir captura de tela em tamanho original</a>.</figcaption></figure>
 
 ## Liste uma subpasta ou filtre pelo nome
 

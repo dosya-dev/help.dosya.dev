@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "ja",
-  "revision": 1,
+  "revision": 3,
   "title": "dosyaのSFTP接続や転送の問題を解決する",
   "summary": "SFTPのホスト鍵、パスワード、キーの制限、ロール、パス、アップロードのCLOSE、容量、使用枠、回数制限、中断した転送の問題を解決します。",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-11-09",
-  "verification": "2026-10-14にapps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/ftp-server/src/config.ts、apps/ftp-server/src/sftp.ts、apps/ftp-server/src/api.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/vfs.ts、apps/ftp-server/src/memory-limit.ts、apps/ftp-server/src/sftp.ban.unit.test.ts、apps/api/src/lib/usage/plan-limits.ts、apps/api/src/lib/upload/finalize-session.tsを参照して実装を確認しました。本番環境のSSHホスト鍵のフィンガープリントや実際のSFTPセッションは確認していません。2026-10-23にapps/ftp-server/src/api.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/config.ts、apps/api/src/lib/api-key-auth.ts、apps/api/src/lib/kv-cache.tsを参照して限定的な修正を確認しました。SFTPキャッシュのTTLと別のAPI認可キャッシュの反映を区別し、設定可能な一覧表示の遅延と該当する場合のバージョン置換の条件を明確にしました。記事全体の既存のレビュー日とキャプチャの対象範囲は変更していません。本番環境での操作は行っていません。",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-10-14にapps/web/src/pages/integrations/sftp.tsx、apps/web/src/lib/integrations.ts、apps/ftp-server/src/config.ts、apps/ftp-server/src/sftp.ts、apps/ftp-server/src/api.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/vfs.ts、apps/ftp-server/src/memory-limit.ts、apps/ftp-server/src/sftp.ban.unit.test.ts、apps/api/src/lib/usage/plan-limits.ts、apps/api/src/lib/upload/finalize-session.tsを参照して実装を確認しました。実際のSFTPセッションでの確認は行っていません。本番環境のホスト鍵のフィンガープリント（sftp.dosya.dev、ポート2222、ED25519、SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw）は、2026-12-11に本番ゲートウェイへのssh-keyscanの結果と照合し、ゲートウェイ上の鍵ファイルと一致することを確認しました。2026-10-23にapps/ftp-server/src/api.ts、apps/ftp-server/src/access.ts、apps/ftp-server/src/config.ts、apps/api/src/lib/api-key-auth.ts、apps/api/src/lib/kv-cache.tsを参照して限定的な修正を確認しました。SFTPキャッシュのTTLと別のAPI認可キャッシュの反映を区別し、設定可能な一覧表示の遅延と該当する場合のバージョン置換の条件を明確にしました。記事全体の既存のレビュー日とキャプチャの対象範囲は変更していません。本番環境での操作は行っていません。",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "SFTP CLOSE 問題",
     "SFTP ホスト鍵 変更"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 問題が認証前、ワークスペースの一覧表示中、バイト転送中、サーバーによるファイルのクローズ時のどこで発生したかを確認してください。dosyaは**閉じる**でSFTPアップロードを確定するため、クライアントの進行状況が100%になってもクラウドファイルが受け付けられた証拠にはなりません。
@@ -46,9 +46,9 @@
 
 ## ホストの識別情報をパスワードと別に確認する
 
-初回接続時は、ホスト名、ポート、鍵の種類、フィンガープリントを、別の連絡経路でdosyaサポートまたは管理者から入手した信頼できる値と比較してください。このガイドには認証済みの本番環境のフィンガープリントを掲載していません。
+初回接続時は、ホスト名、ポート、鍵の種類、フィンガープリントを、dosyaが公開している値（`sftp.dosya.dev`、ポート`2222`、ED25519、`SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`）と比較してください。受け入れる前に、1文字ずつ一致することを確認します。異なる場合は接続せず、APIキーも送信しないでください。表示されたフィンガープリント、時刻、使用していたネットワークを記載して、security@dosya.devにメールでご連絡ください。
 
-クライアントに**REMOTE HOST IDENTIFICATION HAS CHANGED!**と表示された場合は停止してください。`known_hosts`を変更する前に、正当な鍵のローテーションであることを確認します。APIキーの置換ではホスト鍵の不一致は解決せず、ホスト鍵の確認を無効にすると警告による保護が失われます。
+クライアントに**REMOTE HOST IDENTIFICATION HAS CHANGED!**と表示された場合は停止してください。`known_hosts`を変更する前に、新しいフィンガープリントを公開されている値と比較します。鍵を変更する場合は、ヘルプセンターで事前にお知らせします。APIキーの置換ではホスト鍵の不一致は解決せず、ホスト鍵の確認を無効にすると警告による保護が失われます。
 
 ## 認証の問題を解決する
 

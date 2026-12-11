@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "en",
-  "revision": 7,
+  "revision": 9,
   "title": "Troubleshoot a Dosya SFTP connection or transfer",
   "summary": "Resolve SFTP host-key, password, key restriction, role, path, upload-close, size, quota, throttling, and interrupted-transfer failures.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. No production SSH host fingerprint or live SFTP session was verified. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Source-reviewed 2026-10-14 against apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. No live SFTP session was verified. The production host-key fingerprint (sftp.dosya.dev port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) was checked 2026-12-11 against ssh-keyscan of the production gateway and matches the key file on the gateway. Narrow source correction checked 2026-10-23 against apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts and apps/api/src/lib/kv-cache.ts. Distinguished SFTP cache TTLs from separate API authorization cache propagation; qualified configurable listing latency and version replacement where applicable. Existing full-article review date and captures retain their original scope. No production action was performed.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -44,9 +44,9 @@ Create a dedicated key at **Profile → API keys**. It must permit **SFTP**, be 
 
 ## Treat host identity separately from the password
 
-On a first connection, compare the hostname, port, key type and fingerprint with a trusted value from Dosya support or your administrator over a separate channel. This guide does not publish a certified production fingerprint.
+On a first connection, compare the hostname, port, key type and fingerprint with the value we publish: `sftp.dosya.dev` on port `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Match it character for character before accepting. If it differs, do not connect or send the API key; email security@dosya.dev with the fingerprint you saw, the time and the network you were on.
 
-If the client reports **REMOTE HOST IDENTIFICATION HAS CHANGED!**, stop. Confirm a legitimate rotation before altering `known_hosts`. Replacing the API key cannot repair a host-key mismatch, and disabling host-key checking removes the protection the warning provides.
+If the client reports **REMOTE HOST IDENTIFICATION HAS CHANGED!**, stop. Compare the new fingerprint with the published value before altering `known_hosts`; we announce any key change in the help centre in advance. Replacing the API key cannot repair a host-key mismatch, and disabling host-key checking removes the protection the warning provides.
 
 ## Repair authentication failures
 

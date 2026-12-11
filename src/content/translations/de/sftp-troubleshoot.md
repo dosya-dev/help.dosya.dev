@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "de",
-  "revision": 1,
+  "revision": 3,
   "title": "Fehler bei SFTP-Verbindungen und -Transfers mit dosya beheben",
   "summary": "Beheben Sie SFTP-Fehler bei Hostschlüssel, Passwort, Zugangsbeschränkung, Rolle, Pfad, Upload-Abschluss, Größe, Kontingent, Anfragelimit oder Unterbrechung.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 anhand von apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts quellengeprüft. Keinen Produktions-SSH-Fingerabdruck und keine Live-SFTP-Sitzung verifiziert. Begrenzte Quellkorrektur am 2026-10-23 anhand von apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts und apps/api/src/lib/kv-cache.ts: SFTP-Cache-Laufzeiten von getrennten API-Autorisierungscaches unterschieden. Konfigurierbare Listenverzögerung und Versionsersatz präzisiert. Datum und Screenshots der vollständigen Prüfung behalten ihren ursprünglichen Umfang. Keine Produktionsaktion.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Am 2026-10-14 anhand von apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts quellengeprüft. Keine Live-SFTP-Sitzung verifiziert. Der Produktions-Hostschlüssel-Fingerabdruck (sftp.dosya.dev Port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) wurde am 2026-12-11 per ssh-keyscan am Produktions-Gateway geprüft und stimmt mit der Schlüsseldatei auf dem Gateway überein. Begrenzte Quellkorrektur am 2026-10-23 anhand von apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts und apps/api/src/lib/kv-cache.ts: SFTP-Cache-Laufzeiten von getrennten API-Autorisierungscaches unterschieden. Konfigurierbare Listenverzögerung und Versionsersatz präzisiert. Datum und Screenshots der vollständigen Prüfung behalten ihren ursprünglichen Umfang. Keine Produktionsaktion.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "SFTP-Abschluss gescheitert",
     "SFTP-Hostschlüssel geändert"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 Bestimmen Sie die Fehlerstufe: vor der Anmeldung, beim Auflisten der Inhalte eines Workspaces, während der Datenübertragung oder beim Schließen der Datei. dosya speichert SFTP-Uploads bei **CLOSE**. 100 % im Client beweisen daher nicht, dass die Cloud-Datei angenommen wurde.
@@ -46,9 +46,9 @@ Erstellen Sie eigene Zugangsdaten unter **Profil → API-Schlüssel**. Sie müss
 
 ## Hostidentität getrennt vom Passwort prüfen
 
-Vergleichen Sie beim ersten Verbinden Hostname, Port, Schlüsseltyp und Fingerabdruck über einen getrennten Kanal mit vertrauenswürdigen Angaben von dosya-Support oder Admin. Diese Anleitung nennt keinen zertifizierten Produktionsfingerabdruck.
+Vergleichen Sie beim ersten Verbinden Hostname, Port, Schlüsseltyp und Fingerabdruck mit dem von uns veröffentlichten Wert: `sftp.dosya.dev` auf Port `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Prüfen Sie ihn Zeichen für Zeichen, bevor Sie ihn akzeptieren. Weicht er ab, verbinden Sie sich nicht und senden Sie den API-Schlüssel nicht. Schreiben Sie eine E-Mail an security@dosya.dev mit dem angezeigten Fingerabdruck, der Uhrzeit und dem verwendeten Netzwerk.
 
-Bei **REMOTE HOST IDENTIFICATION HAS CHANGED!** stoppen Sie. Bestätigen Sie eine legitime Rotation vor Änderung von `known_hosts`. Neue API-Schlüssel beheben keine Hostschlüssel-Abweichung. Deaktivierte Prüfung entfernt den Schutz der Warnung.
+Bei **REMOTE HOST IDENTIFICATION HAS CHANGED!** stoppen Sie. Vergleichen Sie den neuen Fingerabdruck mit dem veröffentlichten Wert, bevor Sie `known_hosts` ändern. Jeden Wechsel des Hostschlüssels kündigen wir vorab im Hilfecenter an. Neue API-Schlüssel beheben keine Hostschlüssel-Abweichung. Deaktivierte Prüfung entfernt den Schutz der Warnung.
 
 ## Anmeldefehler beheben
 

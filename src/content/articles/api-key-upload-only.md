@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Create an upload-only Dosya API key",
   "summary": "Create an Upload only REST key, start and finish a file transfer without list access, and verify the result through the response or another trusted view.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-10-15",
-  "verification": "Reviewed locally on 2026-10-15 against apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts, and apps/web/src/lib/api-keys.ts. Production status: the Upload only transaction and denial checks have not yet been rerun live.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Reviewed locally on 2026-12-11 against apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts and apps/api/src/pages/api/upload/init.create-only.unit.test.ts. Production status: the same-name refusal is live; the examples were not run against the live service for this revision.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "api key upload only",
@@ -47,7 +48,7 @@ The complete `/api/upload` prefix is write capability, even its GET status route
 
 The denied listing reads `This credential's scope is 'upload' and cannot perform GET /api/files`. Surface, pin, role, size, quota, extension, lock, and concurrency rules can refuse an upload earlier with their own messages.
 
-A same-name live file can become a new version during completion. Use a unique destination name for create-only ingest. Completion commits storage and file metadata; removing the result later requires the normal trash workflow.
+An Upload only key never changes a file that is already there. When the destination folder already holds a live file with the same name, or the request names an existing file ID, the upload is refused before any bytes are stored: `This API key can only upload new files; it cannot replace an existing file.` A same-name file in the trash does not block the upload; the new file is created beside it. If the job must re-send changed files as new versions, use a [Backup key](/developers/api-key-backup) instead. Removing an uploaded file later requires the normal trash workflow.
 
 ## Expected result
 
@@ -59,3 +60,4 @@ The upload receipt identifies the stored file, the destination is verified throu
 
 - [Create an API key](/developers/api-key)
 - [Choose key scopes](/developers/api-key-scopes)
+- [Create a backup API key](/developers/api-key-backup)

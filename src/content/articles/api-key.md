@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-key",
   "locale": "en",
-  "revision": 2,
+  "revision": 3,
   "title": "Creating and managing an API key",
   "summary": "Generate a key in Profile, choose its permissions and restrictions, save it while it is displayed, and replace or revoke it later.",
   "category": "developers",
   "articleSlug": "api-key",
   "status": "published",
-  "lastReviewed": "2026-10-14",
+  "lastReviewed": "2026-12-11",
   "verification": "Source-reviewed on 2026-10-14. Evidence: apps/web/src/pages/profile/api.tsx; apps/web/src/components/api-keys/create-key-dialog.tsx; apps/web/src/components/api-keys/api-keys-section.tsx; apps/web/src/lib/api-keys.ts; apps/web/src/lib/api-keys.test.ts; apps/web/src/lib/usage-units.ts; apps/api/src/pages/api/me/api-keys/index.ts; apps/api/src/pages/api/me/api-keys/index.refusal.unit.test.ts; apps/api/src/pages/api/me/api-keys/[id].ts; apps/api/src/pages/api/me/api-keys/s3-credentials.ts; apps/api/src/pages/api/me/api-keys/s3-credentials.unit.test.ts; apps/api/src/lib/api-key-limits.ts; apps/api/src/lib/api-key-limits.unit.test.ts; apps/api/src/lib/access/write-validation.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/access/conditions.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/middleware.ts; apps/api/src/lib/auth-guards.ts; apps/api/src/pages/api/workspaces/index.ts; apps/api/src/lib/files/download-grant-core.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/lib/usage/durable-object.ts; apps/api/src/lib/access/rest-scope.unit.test.ts; apps/api/src/lib/access/write-validation.unit.test.ts; apps/api/src/lib/usage/plan-limits.unit.test.ts; apps/api/src/lib/usage/durable-object.daily.unit.test.ts. Repository contracts and tests verified locally; no production requests or credentials used.",
   "related": [
     "hc-sessions"
@@ -39,17 +39,17 @@ Open **Profile → API keys**, select **New API key**, name it, and choose what 
 1. **Find API keys.** Open the avatar's **Account menu**, select **Profile**, then select **API keys** in the profile navigation. You can also open [API keys](https://app.dosya.dev/profile/api) directly.
 2. **Open the form.** Select **New API key** in the strip above the key list.
 3. **Name its purpose.** In **What is it for?**, enter a label you will recognize later, such as a tool name and its purpose. The label identifies the key; it is not the credential. Names may contain at most **64 characters**.
-4. **Choose its permission.** Under **What can it do?**, select **Read only**, **Upload only** or **Full access**. **Read only** supports listing and downloading. **Upload only** permits upload transactions and folder creation, but does not grant access to list, download or delete existing files. It is not a create-only guarantee: a same-name REST upload may add a version to an existing file when your access permits it. **Full access** is the most permissive option. The form initially selects **Full access**, so make an explicit choice.
+4. **Choose its permission.** Under **What can it do?**, select **Read-only**, **Upload only**, **Backup** or **Full access**. **Read-only** supports listing and downloading. **Upload only** permits upload transactions and folder creation; it cannot list, download or delete existing files, and it refuses an upload that would replace a live file. **Backup** reads, uploads and adds new versions of existing files, but cannot delete, rename, move or share. **Full access** is the most permissive option. The form initially selects **Full access**, so make an explicit choice.
 5. **Review restrictions.** Open **Restrictions and expiry**. Follow the options below to limit the key to the intended protocols, workspace, addresses, schedule and usage. A new unrestricted form also starts with **Whole account**, **All protocols** and **Never expires**.
 6. **Read the summary.** Check the description at the bottom of the form against the tool's purpose. Confirm that the reach, permission and expiry are intentional.
 7. **Generate the credential.** Select **Generate key**. If creation succeeds, a dialog headed with the key's name and **is ready** displays the full key.
 8. **Save it before closing.** Use **Copy** beside the displayed key and store it privately, then enter it into your tool's credential settings. Select **Done** only after saving it. Closing the dialog removes this opportunity to see the full key.
 
 <figure class="help-screenshot">
-  <a href="/screenshots/api-key-permission-2026-10-10.webp">
-    <img src="/screenshots/api-key-permission-2026-10-10.webp" alt="New API key form with an example label; callout 1 identifies the selected Read only permission." width="582" height="666" loading="lazy" decoding="async" />
+  <a href="/screenshots/api-key-permission-2026-12-11.webp">
+    <img src="/screenshots/api-key-permission-2026-12-11.webp" alt="New API key form with an example label; callout 1 identifies the selected Read-only permission." width="580" height="737" loading="lazy" decoding="async" />
   </a>
-  <figcaption><strong>1.</strong> Choose Read only when the tool only needs to list and download files. Review the summary before adding restrictions. <a href="/screenshots/api-key-permission-2026-10-10.webp">Open full-size screenshot</a>.</figcaption>
+  <figcaption><strong>1.</strong> Choose Read-only when the tool only needs to list and download files. Review the summary before adding restrictions. <a href="/screenshots/api-key-permission-2026-12-11.webp">Open full-size screenshot</a>.</figcaption>
 </figure>
 
 ## Choose restrictions that fit your tool
@@ -124,7 +124,7 @@ For REST, the stricter of explicit key limits and applicable plan ceilings contr
 
 ## Use and verify the token
 
-For a REST client, send `Authorization: Bearer` followed by the complete `dos_` token. A **Read only** credential can make this harmless request; an **Upload only** credential cannot list workspaces:
+For a REST client, send `Authorization: Bearer` followed by the complete `dos_` token. A **Read-only** credential can make this harmless request; an **Upload only** credential cannot list workspaces:
 
 ```bash
 # DOSYA_API_KEY must already be supplied privately by your secret store.

@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "REST APIのエラーとページ分割に対処する",
   "summary": "ファイルを飛ばさずにページ番号ごとの結果を処理し、dosya APIの失敗をステータスと本文で分類して、安全に繰り返せる操作だけを再試行します。",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-15にapps/api/src/middleware.ts、apps/api/src/lib/rate-limit.ts、apps/api/src/lib/paging.ts、src/pages/developer/api.astroと照らし合わせてローカルで確認しました。本番環境の状態：書き直したエラーとページ分割の手順は、まだ実際の応答と比較していません。",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "dosyaヘルプ",
     "クラウドストレージ"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1fb18880cb47b46482b7657bc5d8b4260b6a916e90af7443f899ea4d2edab84b"
+  "sourceRevision": 7,
+  "sourceHash": "17914cbad2953efc6388d2563892efc27ab6ef2a5d6b181b5e3c39bcb1b5cfe9"
 }
 ---
 信頼できるクライアントは、ページの状態、認証の失敗、権限による拒否、競合、一時的な制限を別々の結果として扱います。dosyaのファイル一覧では継続トークンを使用しません。
@@ -55,7 +55,7 @@
 
 処理中の各ページ番号は最大1回処理され、すべてのファイルIDが照合されます。再試行可能な応答ではサーバーが指定した時間だけ待機し、恒久的な拒否は対処できる状態で残ります。
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="「REST APIのエラーとページ分割に対処する」の参考画面：連携に付与するアクセスを示すdosyaのAPIキー権限選択画面。" width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>「REST APIのエラーとページ分割に対処する」の参考画面：連携に付与するアクセスを示すdosyaのAPIキー権限選択画面。 <a href="/screenshots/api-key-permission-2026-10-10.webp">スクリーンショットを原寸大で開く</a>。</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="「REST APIのエラーとページ分割に対処する」の参考画面：連携に付与するアクセスを示すdosyaのAPIキー権限選択画面。" width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>「REST APIのエラーとページ分割に対処する」の参考画面：連携に付与するアクセスを示すdosyaのAPIキー権限選択画面。 <a href="/screenshots/api-key-permission-2026-12-11.webp">スクリーンショットを原寸大で開く</a>。</figcaption></figure>
 
 ## 関連ガイド
 

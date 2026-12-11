@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-troubleshoot",
   "locale": "it",
-  "revision": 1,
+  "revision": 3,
   "title": "Risolvere problemi di connessione o trasferimento SFTP",
   "summary": "Risolvi problemi SFTP di chiave host, password, restrizioni della chiave, ruolo, percorso, chiusura, dimensione, quota, frequenza e interruzioni.",
   "category": "troubleshooting",
   "articleSlug": "sftp",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Sorgenti esaminate il 2026-10-14 rispetto a apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. Nessuna impronta SSH host di produzione né sessione SFTP reale verificata. Correzione mirata controllata il 2026-10-23 rispetto a apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Distinti i tempi di cache SFTP dalla propagazione della cache di autorizzazione API; precisate la latenza configurabile degli elenchi e la sostituzione delle versioni ove applicabile. Data e acquisizioni della revisione completa mantengono l’ambito originale. Nessuna azione in produzione.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Sorgenti esaminate il 2026-10-14 rispetto a apps/web/src/pages/integrations/sftp.tsx; apps/web/src/lib/integrations.ts; apps/ftp-server/src/config.ts; apps/ftp-server/src/sftp.ts; apps/ftp-server/src/api.ts; apps/ftp-server/src/access.ts; apps/ftp-server/src/vfs.ts; apps/ftp-server/src/memory-limit.ts; apps/ftp-server/src/sftp.ban.unit.test.ts; apps/api/src/lib/usage/plan-limits.ts; apps/api/src/lib/upload/finalize-session.ts. Nessuna sessione SFTP reale verificata. L’impronta della chiave host di produzione (sftp.dosya.dev porta 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) è stata verificata il 2026-12-11 con ssh-keyscan sul gateway di produzione e corrisponde al file della chiave sul gateway. Correzione mirata controllata il 2026-10-23 rispetto a apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Distinti i tempi di cache SFTP dalla propagazione della cache di autorizzazione API; precisate la latenza configurabile degli elenchi e la sostituzione delle versioni ove applicabile. Data e acquisizioni della revisione completa mantengono l’ambito originale. Nessuna azione in produzione.",
   "related": [
     "hc-sftp-connect",
     "hc-api-key-revoke"
@@ -20,8 +20,8 @@
     "chiusura SFTP non riuscita",
     "chiave host SFTP cambiata"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "e1196ce40377c6b26f7468f12c9c84d560e27295fec447bba6591aa178bab9f9"
+  "sourceRevision": 9,
+  "sourceHash": "5de5f9df89e51ad047826b63deb0b93f31b4235dc3a789eb895ce467f5419934"
 }
 ---
 Individua se il problema si verifica prima dell’autenticazione, durante l’elenco dello spazio di lavoro, il trasferimento dei byte o la chiusura del file sul server. dosya conferma un caricamento SFTP a **CLOSE**: una barra al 100% non prova che il file sia stato accettato nel cloud.
@@ -46,9 +46,9 @@ Crea una chiave dedicata in **Profilo → Chiavi API**. Deve consentire **SFTP**
 
 ## Verifica l’identità dell’host separatamente dalla password
 
-Alla prima connessione confronta nome host, porta, tipo di chiave e impronta con un valore attendibile ricevuto dall’assistenza dosya o dall’amministratore tramite un canale separato. Questa guida non pubblica un’impronta di produzione certificata.
+Alla prima connessione confronta nome host, porta, tipo di chiave e impronta con il valore che pubblichiamo: `sftp.dosya.dev` sulla porta `2222`, ED25519, `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw`. Verifica che corrisponda carattere per carattere prima di accettare. Se è diversa, non connetterti e non inviare la chiave API; scrivi a security@dosya.dev indicando l’impronta che hai visto, l’ora e la rete che stavi usando.
 
-Se il client segnala **REMOTE HOST IDENTIFICATION HAS CHANGED!**, fermati. Conferma che la rotazione sia legittima prima di modificare `known_hosts`. Sostituire la chiave API non risolve una chiave host non corrispondente; disattivare la verifica elimina la protezione offerta dall’avviso.
+Se il client segnala **REMOTE HOST IDENTIFICATION HAS CHANGED!**, fermati. Confronta la nuova impronta con il valore pubblicato prima di modificare `known_hosts`; annunciamo in anticipo ogni cambio di chiave nel centro assistenza. Sostituire la chiave API non risolve una chiave host non corrispondente; disattivare la verifica elimina la protezione offerta dall’avviso.
 
 ## Risolvi gli errori di autenticazione
 

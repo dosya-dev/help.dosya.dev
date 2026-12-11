@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "REST APIでフォルダーを作成・移動",
   "summary": "指定のRESTエンドポイントでフォルダーを作成、名前変更、移動します。名前を保持し、ツリーの競合を避けながら、最終的な親フォルダーを確認します。",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-11-08",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-15にapps/api/src/pages/api/folders/index.ts、apps/api/src/pages/api/folders/[id]/rename.ts、apps/api/src/pages/api/folders/[id]/move.ts、apps/api/src/lib/entity-name.ts、apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.tsを照合してローカルで確認しました。本番環境の状態：改訂された作成、名前変更、移動の手順は実環境での検証を待っています。",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "dosyaヘルプ",
     "クラウドストレージ"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "57e7793c2962170f754cfe3e2f1bd12ff301a8f51d988d728a62add1dbbe8b67"
+  "sourceRevision": 7,
+  "sourceHash": "bf7ae8035ea1447c6e5ccafe8deaa6fd3c06933aabf8047aa2c0f95e1b75e5f5"
 }
 ---
 dosyaにはフォルダーの作成、名前変更、移動用に別々のルートがあります。移動時に最終的な名前への変更も同時に行うことで、移動先で一時的に名前が衝突するのを避けられます。
@@ -55,7 +55,7 @@ RESTを有効にした**フルアクセス**の認証情報を使用してくだ
 
 フォルダーは同じIDを保持し、移動の応答には最終的な名前が返されます。移動先の一覧には新しい親子関係が表示され、元の場所に重複は残りません。
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="「REST APIでフォルダーを作成・移動」の参考画面。連携に付与するアクセス権限を選ぶdosyaのAPIキー権限選択画面。" width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>「REST APIでフォルダーを作成・移動」の参考画面。連携に付与するアクセス権限を選ぶdosyaのAPIキー権限選択画面。<a href="/screenshots/api-key-permission-2026-10-10.webp">スクリーンショットを原寸で開く</a>。</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="「REST APIでフォルダーを作成・移動」の参考画面。連携に付与するアクセス権限を選ぶdosyaのAPIキー権限選択画面。" width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>「REST APIでフォルダーを作成・移動」の参考画面。連携に付与するアクセス権限を選ぶdosyaのAPIキー権限選択画面。<a href="/screenshots/api-key-permission-2026-12-11.webp">スクリーンショットを原寸で開く</a>。</figcaption></figure>
 
 ## 関連ガイド
 

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-filezilla-connect",
   "locale": "de",
-  "revision": 1,
+  "revision": 3,
   "title": "FileZilla über SFTP mit dosya verbinden",
   "summary": "Richten Sie FileZilla für dosya SFTP auf Port 2222 ein. Nutzen Sie den API-Schlüssel als Passwort, prüfen Sie den SSH-Hostschlüssel und öffnen Sie den erlaubten Workspace sicher.",
   "category": "integrations",
   "articleSlug": "sftp-filezilla-connect",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts und apps/ftp-server/src/access.ts geprüft. FileZilla und der Produktions-Fingerabdruck wurden nicht getestet.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, apps/ftp-server/src/sftp.ts und apps/ftp-server/src/access.ts geprüft. FileZilla wurde nicht getestet. Der Produktions-Hostschlüssel-Fingerabdruck (sftp.dosya.dev Port 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) wurde am 2026-12-11 per ssh-keyscan am Produktions-Gateway geprüft und stimmt mit der Schlüsseldatei auf dem Gateway überein.",
   "related": [
     "hc-sftp-connect",
     "hc-sftp-restricted-key"
@@ -20,8 +20,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher-Integration"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "ddcf42bcf1892c577369542b0af4f4a87b6189c862df906aad38b2a35182a1ef"
+  "sourceRevision": 7,
+  "sourceHash": "4929aed0fdf1e2ac89d7a495b5186c49cc828ecb847daf79d68a30b36e53d783"
 }
 ---
 FileZilla muss **SFTP - SSH File Transfer Protocol** statt FTP oder FTPS nutzen. dosya lauscht unter `sftp.dosya.dev:2222`. Der Benutzername ist die genaue Konto-E-Mail des API-Schlüsselinhabers. Das Passwortfeld erhält den vollständigen API-Schlüssel `dos_…`. Anmeldung mit einem öffentlichen SSH-Schlüssel und interaktive Shell sind nicht verfügbar.
@@ -34,8 +34,8 @@ Erstellen Sie eigene Zugangsdaten unter **Profil → API-Schlüssel → API-Schl
 
 1. Öffnen Sie in FileZilla **File → Site Manager**, wählen Sie **New site** und setzen Sie **Protocol** auf **SFTP - SSH File Transfer Protocol**.
 2. Setzen Sie **Host** auf `sftp.dosya.dev`, **Port** auf `2222`. Nutzen Sie Passwortanmeldung und die genaue Inhaber-E-Mail unter **User**. Halten Sie den API-Schlüssel aus Verbindungsname und Kommentaren heraus.
-3. Prüfen Sie beim Verbinden die SSH-Hostschlüssel-Abfrage vor dem Passwortversand. Vergleichen Sie Hostname, Port, Schlüsseltyp und Hostschlüssel-Fingerabdruck mit einem Wert aus einem vertrauenswürdigen dosya-Support- oder Admin-Kanal.
-4. Akzeptieren und speichern Sie erst nach erfolgreichem unabhängigen Vergleich. Geben Sie dann den vollständigen API-Schlüssel als Passwort ein. Dieses Repository veröffentlicht keinen zertifizierten Produktions-Fingerabdruck.
+3. Prüfen Sie beim Verbinden die SSH-Hostschlüssel-Abfrage vor dem Passwortversand. Sie sollte `sftp.dosya.dev` auf Port `2222`, den Schlüsseltyp ED25519 und den SHA256-Fingerabdruck `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` anzeigen. Wir veröffentlichen diesen Wert im Hilfecenter über HTTPS, unabhängig von der SSH-Verbindung selbst.
+4. Vergleichen Sie den Fingerabdruck Zeichen für Zeichen. Akzeptieren und speichern Sie den Hostschlüssel nur bei Übereinstimmung. Geben Sie dann den vollständigen API-Schlüssel als Passwort ein. Weicht der Fingerabdruck ab, brechen Sie ab und senden Sie den API-Schlüssel nicht. Schreiben Sie eine E-Mail an security@dosya.dev mit dem angezeigten Fingerabdruck, der Uhrzeit und dem verwendeten Netzwerk.
 5. Öffnen Sie im entfernten Bereich einen unter `/` sichtbaren Workspace. Listen Sie einen bekannten Ordner auf. Ohne `access_sftp` wird der Workspace trotz erfolgreicher Anmeldung ausgeblendet oder verweigert.
 6. Laden Sie eine bekannte harmlose Datei herunter oder bei erlaubtem API-Schlüssel und erlaubter Rolle eine eindeutig benannte nicht leere Testdatei hoch. Prüfen Sie Name und Bytezahl in dosya-**Dateien**, bevor Sie die Verbindung für regelmäßige Nutzung speichern.
 

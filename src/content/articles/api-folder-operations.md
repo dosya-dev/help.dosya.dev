@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-folder-operations",
   "locale": "en",
-  "revision": 6,
+  "revision": 7,
   "title": "Create and move folders with the REST API",
   "summary": "Create, rename, and move folders through their exact REST endpoints, then verify the final parent while preserving names and avoiding tree conflicts.",
   "category": "developers",
   "articleSlug": "api-folder-operations",
   "status": "published",
-  "lastReviewed": "2026-10-15",
+  "lastReviewed": "2026-12-11",
   "verification": "Reviewed locally on 2026-10-15 against apps/api/src/pages/api/folders/index.ts, apps/api/src/pages/api/folders/[id]/rename.ts, apps/api/src/pages/api/folders/[id]/move.ts, apps/api/src/lib/entity-name.ts, and apps/api/src/pages/api/folders/[id]/move.conflict.unit.test.ts. Production status: the revised create, rename, and move sequence awaits live verification.",
   "related": [
     "hc-rest-api-connect",
@@ -53,7 +53,7 @@ The move and rename commit changes the shared tree and invalidates affected list
 
 The same folder id keeps its identity, the move response names its final label, and a destination listing shows the new parent relationship without a duplicate in the source.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Reference for “Create and move folders with the REST API”: Dosya API-key permission selector showing the access granted to an integration." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Reference for “Create and move folders with the REST API”: Dosya API-key permission selector showing the access granted to an integration. <a href="/screenshots/api-key-permission-2026-10-10.webp">Open full-size screenshot</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Reference for “Create and move folders with the REST API”: Dosya API-key permission selector showing the access granted to an integration." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Reference for “Create and move folders with the REST API”: Dosya API-key permission selector showing the access granted to an integration. <a href="/screenshots/api-key-permission-2026-12-11.webp">Open full-size screenshot</a>.</figcaption></figure>
 
 ## Related guides
 

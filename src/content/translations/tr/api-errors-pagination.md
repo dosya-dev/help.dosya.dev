@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "REST API hataları ve sayfalamayı yönetin",
   "summary": "Numaralı sayfaları dosya atlamadan işleyin. dosya.dev API hatalarını durum ve gövdeyle sınıflandırın. Yalnız tekrarı güvenli işlemleri yeniden deneyin.",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-10-22",
+  "lastReviewed": "2026-12-11",
   "verification": "2026-10-15 tarihinde apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/paging.ts ve src/pages/developer/api.astro üzerinden yerel inceleme yapıldı. Üretim durumu: yenilenen hata ve sayfalama akışı canlı yanıtlarla henüz karşılaştırılmadı.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "dosya.dev yardım",
     "bulut depolama"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1fb18880cb47b46482b7657bc5d8b4260b6a916e90af7443f899ea4d2edab84b"
+  "sourceRevision": 7,
+  "sourceHash": "17914cbad2953efc6388d2563892efc27ab6ef2a5d6b181b5e3c39bcb1b5cfe9"
 }
 ---
 Güvenilir istemci sayfalama durumunu, kimlik doğrulama hatasını, izin reddini, çakışmayı ve geçici sınırları ayrı sonuçlar sayar. dosya.dev dosya listesinde devam belirteci kullanmaz.
@@ -55,7 +55,7 @@ Dosya sayfalaması başlangıç konumuna dayalıdır. Tarama sırasındaki eklem
 
 İş boyunca her sayısal sayfa en fazla bir kez ele alınır. Her dosya kimliği karşılaştırılır. Yeniden denenebilir yanıtlarda sunucunun istediği süre beklenir. Kalıcı retlerin nedeni çözüm için korunur.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="“REST API hataları ve sayfalamayı yönetin” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>“REST API hataları ve sayfalamayı yönetin” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="“REST API hataları ve sayfalamayı yönetin” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>“REST API hataları ve sayfalamayı yönetin” için başvuru: entegrasyona verilen erişimi gösteren dosya.dev API anahtarı izin seçicisi. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ekran görüntüsünü tam boyutta açın</a>.</figcaption></figure>
 
 ## İlgili rehberler
 

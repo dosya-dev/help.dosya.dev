@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Envie um diretório com a CLI do dosya",
-  "summary": "Envie uma pasta pela linha de comando com opções de espaço de trabalho e pasta, caminhos recursivos, progresso, relatório de falhas parciais e transferências com retomada.",
+  "summary": "Envie uma pasta pela linha de comando com opções de espaço de trabalho e pasta, caminhos recursivos, progresso, relatório de falhas parciais, transferências com retomada e novas execuções que pulam arquivos já enviados.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Fontes revisadas em 2026-10-14: apps/cli/src/index.ts, apps/cli/src/config.ts, apps/cli/src/commands/auth.ts, apps/cli/src/commands/workspace.ts, apps/cli/src/commands/ls.ts, apps/cli/src/commands/upload.ts, apps/cli/src/batch-upload.ts, apps/cli/src/multipart.ts, apps/cli/src/output.ts, apps/cli/tests/unit/upload-folder-paths.test.ts, apps/cli/tests/unit/upload-parallel.test.ts, apps/cli/tests/unit/batch-upload.test.ts, apps/cli/tests/unit/multipart.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/lib/upload/body-pipeline.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/pages/api/upload/batch.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/access/rest-scope.ts e apps/api/src/lib/versioned-write.ts. Interpretação dos argumentos e ajuda dos exemplos conferidas localmente, sem rede. Ilustração do fluxo mantida. Figura da visão geral de marketing removida por não mostrar a transferência. Revisão local do repositório. Comandos conferidos sem credenciais de produção.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revisado localmente em 2026-12-11 com base em apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts e apps/cli/tests/unit/backup-ready-2026-12-11.test.ts para a CLI 1.2.0. Comandos de produção não foram executados.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "envio de diretório pela CLI",
@@ -23,8 +24,8 @@
     "ID do espaço de trabalho",
     "armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "723db20779dce9ba9e75c87fee766fc9c9f6245aed90564f271397eff50eedf3"
+  "sourceRevision": 6,
+  "sourceHash": "4d4256f88c6d947aae5e9a04fced2d20ea8b35d815332e82a454576c7ce4bbaa"
 }
 ---
 Use `dosya upload ./sample-source --recursive --workspace ws_example` para enviar uma pasta pela linha de comando. Troque o espaço reservado pelo ID real do espaço de trabalho. Por padrão, o dosya cria ou reutiliza uma pasta de destino chamada `sample-source` e preserva os caminhos dos arquivos abaixo dela. `--contents` põe o conteúdo direto no destino escolhido.
@@ -52,7 +53,7 @@ Sua participação no espaço de trabalho deve permitir o envio e a criação da
 - Diretórios internos são percorridos recursivamente. Arquivos comuns ocultos, incluindo `.env` e arquivos com ponto inicial, são incluídos. O comando não tem arquivo de exclusões nem opção de excluir caminhos. Prepare um diretório só com o que deseja enviar se houver segredos ou arquivos indesejados.
 - Links simbólicos internos, sockets e entradas de dispositivo são ignorados. A saída normal mostra **Skipping … non-regular file(s)**. O caminho superior fornecido usa stat normal do sistema de arquivos. Não use um link simbólico como origem se pretende evitar seu destino.
 - Só são criados diretórios necessários para arquivos aceitos. Subpastas vazias não são copiadas. Uma árvore sem arquivos comuns falha com **Directory is empty.**
-- Arquivos enviados com o mesmo nome de arquivos ativos na mesma pasta de destino tornam-se novas versões, sem criar outro arquivo independente. É envio, não comparação de sincronização incremental. Repetir pode criar versões mesmo de arquivos inalterados. Arquivos que existem só no destino remoto não são removidos.
+- Arquivos enviados com o mesmo nome de arquivos ativos na mesma pasta de destino tornam-se novas versões, sem criar outro arquivo independente. Uma chave Somente envio recusa esses arquivos. Sem `--skip-existing`, uma nova execução cria versões até de arquivos inalterados. Arquivos que existem só no destino remoto nunca são removidos.
 
 Mantenha a origem inalterada até terminar a transferência e a verificação. Escolha uma pasta nova de teste se o destino já contiver cópias de trabalho.
 
@@ -98,7 +99,15 @@ Ctrl+C mostra **Interrupted.** e sai com **130**. Arquivos concluídos e pastas 
 
 Para arquivos em várias partes, a CLI grava `<local-file>.dosya-upload` antes de enviar bytes e o remove após concluir. Outro envio desse arquivo exato pode reutilizar partes salvas se o tamanho em bytes e a hora de modificação ainda coincidirem e as URLs de retomada pertencerem ao host de API configurado. Guarde o arquivo auxiliar de retomada e não o edite. Envios em fluxo único repetem falhas temporárias até **3** vezes após **1, 3 e 8 segundos**. Recusas 4xx não são repetidas como erro temporário.
 
-Num diretório interrompido, use o resumo e a lista do destino para identificar arquivos incompletos. Repita o envio desses arquivos individualmente nos IDs de pasta existentes. Repetir a árvore inteira sem conferir também reenvia arquivos concluídos e pode criar versões extras. A varredura inclui arquivos comuns `.dosya-upload`. Não trate a repetição recursiva como retomada filtrada. Se a sessão antiga não servir mais, remova só o arquivo auxiliar de retomada daquele arquivo ao reiniciar de propósito. Remover o auxiliar local não afeta arquivos já na nuvem.
+Num diretório interrompido, ou numa pasta que você envia de novo toda noite, execute o mesmo comando com `--skip-existing`:
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+Antes de enviar qualquer coisa, a CLI lê o que já existe no destino e compara cada arquivo local com o arquivo do mesmo caminho por tamanho e SHA-256. Arquivos iguais são pulados, arquivos alterados são enviados como nova versão e arquivos novos são enviados normalmente. A saída normal informa **N file(s) already on dosya, skipped** antes da transferência, e `--json` acrescenta `skipped` e `skipped_files`. Um arquivo que o dosya ainda não calculou o hash é comparado só pelo tamanho, e a saída diz quantos foram comparados assim. A opção exige uma chave que possa listar arquivos. Chaves Somente leitura não podem enviar e chaves Somente envio não podem listar, então use Backup ou Acesso total. Se não for possível ler a listagem, nada é enviado. Sem a opção, uma nova execução envia todos os arquivos de novo, e cada um vira uma nova versão de si mesmo.
+
+A varredura recursiva nunca envia arquivos auxiliares `.dosya-upload`. Se a sessão antiga não servir mais, remova só o arquivo auxiliar de retomada daquele arquivo ao reiniciar de propósito. Remover o auxiliar local não afeta arquivos já na nuvem.
 
 ## Resolva a recusa exata
 
@@ -120,3 +129,4 @@ Arquivos aceitos aparecem abaixo do destino escolhido com os caminhos relativos 
 
 - [Instale a CLI do dosya](/developers/cli-install)
 - [Histórico de versões de arquivo](/files/version-history)
+- [Faça backup de uma pasta com a CLI do dosya](/developers/cli-backup-folder)

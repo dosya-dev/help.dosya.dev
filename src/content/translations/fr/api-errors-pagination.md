@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-errors-pagination",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Gérer les erreurs et la pagination de l’API REST",
   "summary": "Traitez les résultats paginés sans omettre de fichiers, classez les erreurs de l’API dosya selon l’état et le corps, et ne relancez que les opérations répétables sans risque.",
   "category": "developers",
   "articleSlug": "api-errors-pagination",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Vérification locale le 15/10/2026 à partir de apps/api/src/middleware.ts, apps/api/src/lib/rate-limit.ts, apps/api/src/lib/paging.ts et src/pages/developer/api.astro. En production : le processus réécrit de gestion des erreurs et de pagination n’a pas encore été comparé aux réponses réelles.",
   "related": [
     "hc-rest-api-connect",
@@ -20,8 +20,8 @@
     "aide dosya",
     "stockage cloud"
   ],
-  "sourceRevision": 6,
-  "sourceHash": "1fb18880cb47b46482b7657bc5d8b4260b6a916e90af7443f899ea4d2edab84b"
+  "sourceRevision": 7,
+  "sourceHash": "17914cbad2953efc6388d2563892efc27ab6ef2a5d6b181b5e3c39bcb1b5cfe9"
 }
 ---
 Un client fiable distingue l’état de pagination, les erreurs d’authentification, les refus d’autorisation, les conflits et les limites temporaires. dosya n’utilise pas de jeton de continuation pour les listes de fichiers.
@@ -55,7 +55,7 @@ La pagination par décalage permet aux ajouts et suppressions en cours de parcou
 
 Chaque page numérotée est traitée au plus une fois par parcours, chaque ID de fichier est rapproché. Les requêtes réessayables sont relancées après le délai du serveur, tandis que les refus définitifs restent à traiter.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Référence « Gérer les erreurs et la pagination de l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Référence « Gérer les erreurs et la pagination de l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Référence « Gérer les erreurs et la pagination de l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Référence « Gérer les erreurs et la pagination de l’API REST » : sélecteur de droits de clé API dosya montrant les accès accordés à une intégration. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Guides associés
 

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-sftp-connect",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 3,
   "title": "Conectar um cliente SFTP",
   "summary": "Configure host, porta e autenticação por senha do SFTP, verifique a chave do host SSH e teste transferências no espaço de trabalho dentro dos limites do gateway.",
   "category": "integrations",
   "articleSlug": "sftp-connect",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisado em 2026-10-14 contra apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, src/pages/developer/sftp.astro, apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/vfs.ts, apps/ftp-server/src/config.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/memory-limit.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/dosya-sftp.service, apps/api/src/middleware.ts, apps/api/src/middleware.sftp-metering.unit.test.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/lib/upload/open.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/versioned-write.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts, apps/api/src/pages/api/internal/files/trim-versions.ts. Conexão e mapa de processo derivados do código, sem impressão digital de produção ou certificação de cliente em uso. OPEN/CLOSE inspecionados: identificadores de gravação começam vazios, CLOSE com zero bytes pula o envio e o gateway atual não permite retomada durável de envio. Referência oficial: https://man.openbsd.org/sftp.1 e https://man.openbsd.org/ssh_config.5. Correção específica do código conferida em 2026-10-23 contra apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Distingue TTLs do cache SFTP da propagação separada do cache de autorização da API. Qualifica a latência configurável de listagem e a substituição de versões quando aplicável. A data de revisão do artigo completo e as capturas de tela mantêm seu escopo original. Nenhuma ação de produção foi executada.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Revisado em 2026-10-14 contra apps/web/src/pages/integrations/sftp.tsx, apps/web/src/lib/integrations.ts, apps/web/src/components/api-keys/create-key-dialog.tsx, src/pages/developer/sftp.astro, apps/ftp-server/src/sftp.ts, apps/ftp-server/src/api.ts, apps/ftp-server/src/vfs.ts, apps/ftp-server/src/config.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/memory-limit.ts, apps/ftp-server/src/streaming-writer.ts, apps/ftp-server/dosya-sftp.service, apps/api/src/middleware.ts, apps/api/src/middleware.sftp-metering.unit.test.ts, apps/api/src/lib/usage/plan-limits.ts, apps/api/src/lib/upload/open.ts, apps/api/src/lib/upload/finalize-session.ts, apps/api/src/lib/versioned-write.ts, apps/api/src/pages/api/files/[id]/index.ts, apps/api/src/lib/folder-trash.ts, apps/api/src/pages/api/internal/files/purge-trash.ts, apps/api/src/pages/api/internal/files/trim-versions.ts. Conexão e mapa de processo derivados do código, sem certificação de cliente em uso. A impressão digital da chave do host de produção (sftp.dosya.dev porta 2222, ED25519, SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw) foi conferida em 2026-12-11 com o ssh-keyscan do gateway de produção e corresponde ao arquivo de chave no gateway. OPEN/CLOSE inspecionados: identificadores de gravação começam vazios, CLOSE com zero bytes pula o envio e o gateway atual não permite retomada durável de envio. Referência oficial: https://man.openbsd.org/sftp.1 e https://man.openbsd.org/ssh_config.5. Correção específica do código conferida em 2026-10-23 contra apps/ftp-server/src/api.ts, apps/ftp-server/src/access.ts, apps/ftp-server/src/config.ts, apps/api/src/lib/api-key-auth.ts e apps/api/src/lib/kv-cache.ts. Distingue TTLs do cache SFTP da propagação separada do cache de autorização da API. Qualifica a latência configurável de listagem e a substituição de versões quando aplicável. A data de revisão do artigo completo e as capturas de tela mantêm seu escopo original. Nenhuma ação de produção foi executada.",
   "related": [
     "hc-api-key-protocols",
     "hc-api-key-folder"
@@ -20,8 +20,8 @@
     "credencial SFTP",
     "armazenamento na nuvem"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "c4756a30d7cec8f5607a6491c6933447a513d25fe86e81bfe468030a1afe8882"
+  "sourceRevision": 9,
+  "sourceHash": "7447c65fe7858d4251492e4272fe217203e03e8dfb6ee885cb42543c0bf62d47"
 }
 ---
 Conecte-se a **sftp.dosya.dev**, porta **2222**, com **SFTP over SSH**. O usuário é o email da sua conta no dosya, e a senha é uma chave de API completa. O serviço só oferece operações de arquivo: não é FTP, FTPS nem um shell SSH interativo.
@@ -60,9 +60,17 @@ Troque o email de exemplo pelo seu. Digite a chave de API só no pedido de senha
 
 ## Conferir o host antes de autenticar
 
-A primeira conexão pode mostrar a impressão digital da chave do host SSH e perguntar se você confia nela. A chave do host identifica o servidor. A chave de API identifica sua conta. Antes de aceitar, compare hostname, porta, tipo de chave e impressão digital exibidos com um valor confiável obtido do suporte do dosya ou do administrador por outro canal. Este guia não tem impressão digital de produção certificada. Obter uma chave só com `ssh-keyscan` não comprova a identidade.
+A primeira conexão mostra a impressão digital da chave do host SSH do servidor e pergunta se você confia nela. A chave do host identifica o servidor. A chave de API identifica sua conta. Publicamos a chave de produção aqui na central de ajuda, servida via HTTPS, um canal independente da conexão SSH.
 
-Se aparecer **REMOTE HOST IDENTIFICATION HAS CHANGED!**, pare e confirme uma mudança legítima antes de alterar registros de hosts conhecidos. Não defina `StrictHostKeyChecking=no` como correção de rotina. O registro de confiança salvo independe da senha do cliente. Trocar a chave de API não resolve uma divergência de chave do host.
+| Host e porta | Tipo de chave | Impressão digital |
+| --- | --- | --- |
+| `sftp.dosya.dev`, porta `2222` | ED25519 | `SHA256:on10rX3hp/rGeg5i9oZ6OUb5+mPgMKmvT/oH1U1k5Mw` |
+
+Antes de aceitar, compare a impressão digital mostrada pelo cliente com este valor, caractere por caractere. O OpenSSH a exibe exatamente neste formato, com `SHA256:`. Para vê-la antes de se conectar, execute `ssh-keyscan -p 2222 -t ed25519 sftp.dosya.dev | ssh-keygen -lf -`. A varredura só mostra a chave que chega até você pela sua rede. O que comprova a identidade é a comparação com o valor publicado.
+
+Se a impressão digital for diferente, não se conecte e não envie sua chave de API. Escreva para security@dosya.dev com a impressão digital que você viu, o horário e a rede que estava usando. Se algum dia mudarmos esta chave, avisaremos com antecedência na central de ajuda.
+
+Se aparecer **REMOTE HOST IDENTIFICATION HAS CHANGED!**, pare e compare a nova impressão digital com o valor publicado antes de alterar registros de hosts conhecidos. Não defina `StrictHostKeyChecking=no` como correção de rotina. O registro de confiança salvo independe da senha do cliente. Trocar a chave de API não resolve uma divergência de chave do host.
 
 ## Etapas: navegar e verificar uma transferência
 

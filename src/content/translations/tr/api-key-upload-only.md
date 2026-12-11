@@ -2,17 +2,18 @@
 {
   "articleId": "hc-api-key-upload-only",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Yalnızca yükleme için dosya.dev API anahtarı oluşturun",
   "summary": "Yalnızca yükleme REST anahtarıyla listeleme izni olmadan dosya aktarımını başlatıp tamamlayın. Yanıtla veya ayrı güvenilir görünümle sonucu doğrulayın.",
   "category": "developers",
   "articleSlug": "api-key-upload-only",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-15 tarihinde apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/upload/init-gates.ts, apps/api/src/lib/upload/upload-page-gate.unit.test.ts, apps/api/src/pages/api/upload/init.ts, apps/api/src/pages/api/upload/[sessionId]/status.ts, apps/api/src/pages/api/upload/[sessionId]/complete.ts, apps/api/src/pages/api/folders/index.ts ve apps/web/src/lib/api-keys.ts üzerinden yerel inceleme yapıldı. Üretim durumu: Yalnızca yükleme işlemi ve ret kontrolleri canlı ortamda henüz tekrarlanmadı.",
+  "lastReviewed": "2026-12-11",
+  "verification": "2026-12-11 tarihinde apps/web/src/lib/api-keys.ts, apps/api/src/lib/access/rest-scope.ts, apps/api/src/lib/access/create-only.ts ve apps/api/src/pages/api/upload/init.create-only.unit.test.ts üzerinden yerel inceleme yapıldı. Üretim durumu: aynı adlı yüklemenin reddi canlıdadır. Bu revizyon için örnekler canlı hizmette çalıştırılmadı.",
   "related": [
     "hc-api-key",
-    "hc-api-key-scopes"
+    "hc-api-key-scopes",
+    "hc-api-key-backup"
   ],
   "keywords": [
     "yalnızca yükleme API anahtarı",
@@ -20,8 +21,8 @@
     "dosya.dev yardım",
     "bulut depolama API"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "044a824191533f00ef2040c21cec6d811b506e99344750ca3350f931bcd722be"
+  "sourceRevision": 6,
+  "sourceHash": "7d549988f2ebec5acea0718b4959210b0ef977afc754564b5cd4fa74e6d12508"
 }
 ---
 **Yalnızca yükleme** REST erişim bilgisi klasör oluşturabilir. Durum isteği dahil yükleme işlemini yürütebilir. Sonrasında aynı anahtarla dosyayı listeleyemez.
@@ -49,7 +50,7 @@ Normal REST yüklemesi çalışma alanı rolünde hem `upload_files` hem `access
 
 Reddedilen listeleme `This credential's scope is 'upload' and cannot perform GET /api/files` döndürür. Protokol, çalışma alanı bağı, rol, boyut, kota, uzantı, kilit ve eşzamanlılık kuralları yüklemeyi daha önce kendi mesajlarıyla reddedebilir.
 
-Tamamlama sırasında aynı adlı mevcut dosyaya yeni sürüm eklenebilir. Yalnız yeni dosya oluşturmak için benzersiz hedef adı kullanın. Tamamlama depolamayı ve dosya üstverisini kalıcı olarak kaydeder. Sonucu sonra kaldırmak normal çöp kutusu akışını gerektirir.
+Yalnızca yükleme anahtarı, zaten var olan bir dosyayı hiçbir zaman değiştirmez. Hedef klasörde aynı adlı canlı bir dosya varsa ya da istek mevcut bir dosya kimliğini belirtiyorsa yükleme, hiçbir bayt saklanmadan reddedilir: `This API key can only upload new files; it cannot replace an existing file.` Çöp kutusundaki aynı adlı dosya yüklemeyi engellemez. Yeni dosya onun yanında oluşturulur. İş değişen dosyaları yeni sürüm olarak yeniden göndermeliyse bunun yerine [Yedekleme anahtarı](/developers/api-key-backup) kullanın. Yüklenen bir dosyayı sonra kaldırmak normal çöp kutusu akışını gerektirir.
 
 ## Beklenen sonuç
 
@@ -61,3 +62,4 @@ Yükleme yanıtı saklanan dosyayı tanımlar. Hedef ayrı bir görünümden do�
 
 - [API anahtarı oluşturma](/developers/api-key)
 - [Anahtar izin kapsamı seçme](/developers/api-key-scopes)
+- [Yedekleme API anahtarı oluşturun](/developers/api-key-backup)

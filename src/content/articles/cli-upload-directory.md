@@ -2,17 +2,18 @@
 {
   "articleId": "hc-cli-upload-directory",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Upload a directory with the Dosya CLI",
-  "summary": "Upload a folder from the command line with workspace and folder flags, recursive paths, progress, partial-failure reporting and resumable transfers.",
+  "summary": "Upload a folder from the command line with workspace and folder flags, recursive paths, progress, partial-failure reporting, resumable transfers and reruns that skip files already uploaded.",
   "category": "developers",
   "articleSlug": "cli-upload-directory",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed 2026-10-14: apps/cli/src/index.ts; apps/cli/src/config.ts; apps/cli/src/commands/auth.ts; apps/cli/src/commands/workspace.ts; apps/cli/src/commands/ls.ts; apps/cli/src/commands/upload.ts; apps/cli/src/batch-upload.ts; apps/cli/src/multipart.ts; apps/cli/src/output.ts; apps/cli/tests/unit/upload-folder-paths.test.ts; apps/cli/tests/unit/upload-parallel.test.ts; apps/cli/tests/unit/batch-upload.test.ts; apps/cli/tests/unit/multipart.test.ts; apps/api/src/pages/api/upload/init.ts; apps/api/src/lib/upload/body-pipeline.ts; apps/api/src/lib/upload/finalize-session.ts; apps/api/src/pages/api/upload/batch.ts; apps/api/src/lib/upload/init-gates.ts; apps/api/src/lib/access/rest-scope.ts; apps/api/src/lib/versioned-write.ts. Examples parser/help checked locally without network; retained workflow illustration, removed marketing overview figure as it does not show the transfer. Local repository review; commands checked without production credentials.",
+  "lastReviewed": "2026-12-11",
+  "verification": "Reviewed locally on 2026-12-11 against apps/cli/src/commands/upload.ts, apps/cli/src/compare.ts, apps/cli/src/multipart.ts and apps/cli/tests/unit/backup-ready-2026-12-11.test.ts for CLI 1.2.0. Production commands were not executed.",
   "related": [
     "hc-cli-install",
-    "hc-cli-transfer"
+    "hc-cli-transfer",
+    "hc-cli-backup-folder"
   ],
   "keywords": [
     "CLI directory upload",
@@ -50,7 +51,7 @@ Your membership must permit uploading and creating any required folders. An uplo
 - Nested directories are traversed recursively. Hidden regular files, including `.env` and dotfiles, are included; there is no ignore-file or exclusion flag on this command. Make a curated source directory if it contains secrets or files you do not intend to upload.
 - Nested symlinks, sockets and device entries are skipped, with a **Skipping … non-regular file(s)** message in normal output. The supplied top-level path is resolved with a normal filesystem stat, so do not use a symlink as the source path if you intend to avoid its target.
 - Only directories needed by accepted files are created. Empty subdirectories are not copied, and a tree with no regular files fails with **Directory is empty.**
-- Matching live filenames in the same destination folder are adopted as new versions, rather than a second unrelated file. This is an upload operation, not an incremental synchronization comparison: rerunning can create versions even for unchanged files. Remote-only files are not removed.
+- Matching live filenames in the same destination folder are adopted as new versions, rather than a second unrelated file; an Upload only key refuses those files instead. Without `--skip-existing`, rerunning creates versions even for unchanged files. Remote-only files are never removed.
 
 Keep the source files unchanged until transfer and verification finish. Choose a new test folder first if the destination already contains working copies.
 
@@ -96,7 +97,15 @@ Ctrl+C prints **Interrupted.** and exits **130**. Completed files and created fo
 
 For multipart files the client writes `<local-file>.dosya-upload` before sending bytes and removes it after completion. A later upload of that exact file can reuse stored parts if its byte size and modification time still match and the resume URLs belong to the configured API host. Keep the sidecar for a resumable retry and do not edit it. Single-stream uploads retry transient failures up to **3** times after waits of **1, 3 and 8 seconds**; a 4xx refusal is not replayed as a transient error.
 
-For an interrupted directory, use the summary and destination listing to identify incomplete files, then retry those individually into their existing folder IDs. Blindly rerunning the entire tree also uploads successful files again and can create extra versions. Its scanner includes regular `.dosya-upload` sidecar files, so do not treat a recursive rerun as a filtered resume job. If an old session is no longer usable, remove only that file's sidecar when deliberately restarting it; already stored cloud files are unaffected by local sidecar removal.
+For an interrupted directory, or a folder you upload again every night, rerun the same command with `--skip-existing`:
+
+```sh
+dosya upload ./sample-source --recursive --skip-existing --workspace ws_example
+```
+
+Before sending anything, the CLI reads what is already in the destination and compares each local file with the file at the same path by size and SHA-256. Files that match are skipped, changed files upload as a new version, and new files upload as usual. Normal output reports **N file(s) already on dosya, skipped** before the transfer, and `--json` adds `skipped` and `skipped_files`. A file dosya has not hashed yet is matched by size alone, and the output says how many were. The option needs a key that can list files (Read-only keys cannot upload and Upload only keys cannot list, so use Backup or Full access); if the listing cannot be read, nothing is uploaded. Without the option, a rerun sends every file again and each one becomes a new version of itself.
+
+The recursive scan never uploads `.dosya-upload` sidecar files. If an old session is no longer usable, remove only that file's sidecar when deliberately restarting it; already stored cloud files are unaffected by local sidecar removal.
 
 ## Resolve the exact refusal
 
@@ -118,3 +127,4 @@ Accepted files appear beneath the chosen target with their expected relative pat
 
 - [Install the Dosya CLI](/developers/cli-install)
 - [File version history](/files/version-history)
+- [Back up a folder with the dosya CLI](/developers/cli-backup-folder)

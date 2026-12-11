@@ -2,13 +2,13 @@
 {
   "articleId": "hc-api-list-files",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Lister les dossiers et fichiers avec l’API REST",
   "summary": "Appelez GET /api/files avec une clé de lecture, parcourez un espace de travail ou dossier par pages et interprétez les refus d’accès, verrouillages, masquages et limites de portée.",
   "category": "developers",
   "articleSlug": "api-list-files",
   "status": "published",
-  "lastReviewed": "2026-10-28",
+  "lastReviewed": "2026-12-11",
   "verification": "Code source examiné le 14/10/2026. Paramètres de requête, bornes de pagination, champs de réponse, tri, contrôles d’espace de travail et de dossier, masquage et verrouillage des dossiers, permissions de rôle et restrictions REST vérifiés dans apps/api/src/pages/api/files/index.ts ; apps/api/src/lib/listing/folder-listing-core.ts ; apps/api/src/lib/paging.ts ; apps/api/src/lib/list-sort.ts ; apps/api/src/lib/access/rest-scope.ts ; apps/api/src/lib/access/rest-scope.unit.test.ts ; apps/api/src/pages/api/files/index.homes.unit.test.ts ; apps/api/src/pages/api/files/index.hidden-parent.unit.test.ts ; et apps/api/src/pages/api/files/index.folder-lock-ancestor.unit.test.ts. Preuves issues du dépôt local uniquement, sans requête en production. Exemple corrigé le 22/10/2026 : export de DOSYA_WORKSPACE_ID pour l’exemple Python de pagination. Propagation vérifiée dans un shell local isolé, sans requête API.",
   "related": [
     "hc-rest-api-connect",
@@ -22,15 +22,15 @@
     "API pagination des fichiers",
     "identifiant de dossier folder_id"
   ],
-  "sourceRevision": 7,
-  "sourceHash": "af8ec31e17be485172b54148f5b4ddcf43b8f5f245f951e5f9cb9d736778bdfc"
+  "sourceRevision": 8,
+  "sourceHash": "6c92d9f8cae89f38d41e9acf10ac28d88ef3aebe92379e349fbb7ca389e0f161"
 }
 ---
 Utilisez `GET https://api.dosya.dev/api/files` pour lister les dossiers et fichiers visibles à un emplacement de l’espace de travail. La réponse fournit métadonnées, fil d’Ariane, permissions et pagination des fichiers. Elle ne renvoie aucun octet de fichier et ne crée pas de lien de partage.
 
 ## Identifiants et conditions d’accès
 
-Créez une clé API **Read only** ou **Accès total**, avec **API REST** autorisé sous **Protocoles**. Limitez-la à l’espace de travail voulu si l’intégration ne doit pas en énumérer d’autres. Les clés API ordinaires avec ancrage de dossier sont refusées sur REST. Utilisez ici une restriction à un espace de travail sans ancrage de dossier.
+Créez une clé API **Lecture seule**, **Sauvegarde** ou **Accès total**, avec **API REST** autorisé sous **Protocoles**. Limitez-la à l’espace de travail voulu si l’intégration ne doit pas en énumérer d’autres. Les clés API ordinaires avec ancrage de dossier sont refusées sur REST. Utilisez ici une restriction à un espace de travail sans ancrage de dossier.
 
 La clé restreint les droits du compte qui l’a créée. Ce compte doit rester membre de l’espace de travail et son rôle doit inclure `access_files`. Les restrictions de dossier, les règles de masquage, les verrouillages complets et l’appartenance sont vérifiés avant de renvoyer la liste.
 
@@ -74,7 +74,7 @@ Le JSON d’une réponse réussie contient :
 
 Dossiers et fichiers sont dans des tableaux distincts. `total_files` et `total_pages` décrivent la page de fichiers, pas le nombre de dossiers enfants.
 
-<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-10-10.webp"><img src="/screenshots/api-key-permission-2026-10-10.webp" alt="Sélecteur d’autorisations de clé API dosya : Read only permet de lister les métadonnées des dossiers et fichiers via REST." width="582" height="666" loading="lazy" decoding="async" /></a><figcaption>Une clé **Read only** suffit pour lister et empêche ce même identifiant d’importer, déplacer, partager ou supprimer du contenu. <a href="/screenshots/api-key-permission-2026-10-10.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
+<figure class="help-screenshot"><a href="/screenshots/api-key-permission-2026-12-11.webp"><img src="/screenshots/api-key-permission-2026-12-11.webp" alt="Sélecteur d’autorisations de clé API dosya : Lecture seule permet de lister les métadonnées des dossiers et fichiers via REST." width="580" height="737" loading="lazy" decoding="async" /></a><figcaption>Une clé **Lecture seule** suffit pour lister et empêche ce même identifiant d’importer, déplacer, partager ou supprimer du contenu. <a href="/screenshots/api-key-permission-2026-12-11.webp">Ouvrir la capture en taille réelle</a>.</figcaption></figure>
 
 ## Lister un sous-dossier ou filtrer par nom
 
