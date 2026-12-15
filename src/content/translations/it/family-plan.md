@@ -2,14 +2,14 @@
 {
   "articleId": "hc-family-plan",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Configurare e gestire un piano famiglia",
-  "summary": "Condividi lo spazio di un piano a pagamento con la famiglia, gestisci i cinque posti inclusi e gli inviti, controlla l’utilizzo e scopri cosa succede quando qualcuno esce.",
+  "summary": "Condividi uno spazio di archiviazione a pagamento con la famiglia, gestisci i cinque posti inclusi e gli inviti, riserva spazio a una persona, controlla l’utilizzo e scopri cosa succede quando qualcuno esce.",
   "category": "account",
   "articleSlug": "family-plan",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Verificati nel codice il 2026-10-15 la scheda Piano Famiglia in Fatturazione, le route e i test API della famiglia, la logica dello spazio condiviso, il controllo del checkout e le migrazioni 0401 e 0402. Non sono stati eseguiti inviti, rimozioni, acquisti o modifiche a famiglie in produzione.",
+  "lastReviewed": "2026-12-13",
+  "verification": "Verificati nel codice il 2026-10-15 la scheda Piano Famiglia in Fatturazione, le route e i test API della famiglia, la logica dello spazio condiviso, il controllo del checkout e le migrazioni 0401 e 0402. Non sono stati eseguiti inviti, rimozioni, acquisti o modifiche a famiglie in produzione. Sezione sulle riserve verificata nel codice il 2026-12-13 con family-card.tsx, family-reservation-dialog.tsx, i testi family.*, reservation.ts e setFamilyReservation. Nessuna riserva è stata impostata in produzione.",
   "related": [
     "hc-plan-choose",
     "hc-plan-upgrade-storage",
@@ -22,10 +22,12 @@
     "condividere spazio con la famiglia",
     "piano spazio famiglia",
     "invitare membro famiglia",
-    "spazio cloud condiviso"
+    "spazio cloud condiviso",
+    "riservare spazio famiglia",
+    "limite spazio famiglia"
   ],
-  "sourceRevision": 1,
-  "sourceHash": "87e4bdb765bcd76af044142f763f165aca8ac3b0625a8985c9629a1b05713cdf"
+  "sourceRevision": 2,
+  "sourceHash": "1786ff10de5836db7bfb66ae967342ea4db9d5c84ed983f1e6f5ace36d09d474"
 }
 ---
 Ogni piano dosya a pagamento può condividere con i familiari lo spazio disponibile e la fattura. Il titolare pagante riceve **cinque posti famiglia inclusi** e non ne occupa uno. Se l’abbonamento lo consente, si possono acquistare posti aggiuntivi da Fatturazione fino al limite indicato nella finestra di acquisto.
@@ -51,6 +53,23 @@ Se previsto, **Acquista altri posti nel piano famiglia** apre la finestra dei co
 
 Rimuovere un membro attivo riporta il suo account al piano gratuito. I suoi file non vengono trasferiti al titolare pagante né eliminati durante la rimozione. Controlla **Uso** prima di agire, così la persona sa se il proprio totale archiviato supera la quota gratuita.
 
+## Riserva spazio per una persona
+
+Di norma tutta la famiglia condivide un unico spazio famiglia, quindi una persona può occupare spazio su cui gli altri contavano. Il titolare può **riservare** spazio a un membro attivo. Una riserva fa due cose insieme: tiene lo spazio da parte per quella persona ed è anche il suo limite. La finestra lo dice chiaramente: **“Questo spazio è riservato a [nome] ed è anche il suo limite. Nessun altro in famiglia può usarlo.”**
+
+1. Accedi con l’account pagante, apri **Fatturazione** e trova la scheda **Piano Famiglia**.
+2. Accanto a un membro attivo, scegli **Riserva**. Gli inviti in sospeso non possono avere una riserva finché non vengono accettati.
+3. Imposta la quantità in GB interi con i pulsanti meno e più, oppure digitala. La finestra mostra quanto usa ora la persona e il massimo che puoi riservarle. **Massimo** inserisce quel valore.
+4. Scegli **Riserva [dimensione]**. Da quel momento il pulsante accanto al membro mostra la dimensione riservata al posto di **Riserva**. Sceglilo per cambiare la quantità, poi scegli **Salva [dimensione]**.
+
+Il massimo che puoi riservare a una persona è lo spazio del piano meno quello già riservato agli altri. Se la quantità non ci sta, la finestra mostra **“Per [nome] si possono riservare solo [dimensione]. Riduci la riserva di qualcun altro per liberare spazio.”** Ridurre una riserva funziona sempre, anche quando le riserve superano lo spazio famiglia.
+
+Se riservi meno di quanto la persona ha già archiviato, non viene eliminato nulla. I suoi caricamenti si fermano finché lo spazio che usa non scende sotto la nuova quantità, e la finestra ti avvisa prima del salvataggio.
+
+Il membro vede **Riservato per te da [titolare]** e **“Questo spazio è solo tuo. I caricamenti si fermano a [dimensione].”** Chi non ha una riserva condivide lo spazio rimasto, indicato come **Libero per tutti**. Lo spazio messo da parte ma non ancora usato compare come **Riservato, non usato**.
+
+Per terminare una riserva, scegli **Rimuovi riserva**. I file della persona restano dove sono e lei torna a condividere con gli altri lo spazio libero della famiglia. Le riserve richiedono un piano a pagamento: se il piano del titolare termina, decadono insieme al resto del piano famiglia.
+
 ## Comandi e conseguenze per i membri
 
 Un membro vede l’indicatore **Condiviso con te** e può scegliere **Esci dal piano Famiglia**. La conferma spiega che l’account torna al piano gratuito con **5 GB**. All’uscita non viene eliminato nulla, ma se il membro archivia più di 5 GB i caricamenti si fermano finché non riduce l’utilizzo o sceglie un piano a pagamento.
@@ -72,6 +91,10 @@ Il titolare vede l’account che ha accettato come attivo in Membri, entrambi ve
 **Invita è disattivato.** Controlla se tutti i posti sono occupati, un invito è ancora in sospeso, la famiglia supera la capienza o il piano a pagamento del titolare è terminato.
 
 **L’utilizzo sembra superiore ai file del titolare.** Il numero include i dati archiviati dal titolare e da ogni membro attivo nello spazio famiglia.
+
+**Un membro non riesce a caricare file anche se lo spazio famiglia ha ancora spazio libero.** Potrebbe aver raggiunto la sua riserva. Il titolare può aumentarla o rimuoverla dal pulsante che mostra la dimensione riservata accanto a quel membro.
+
+**La scheda Famiglia dice “Le riserve superano lo spazio del tuo piano.”** Lo spazio del piano è sceso sotto il totale riservato, per esempio dopo un cambio di piano. Riduci le riserve finché non rientrano, così tutti possono caricare file.
 
 ## Guide correlate
 
