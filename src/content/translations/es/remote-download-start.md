@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-start",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Inicia una descarga remota desde una URL directa",
   "summary": "Inicia una descarga remota desde una URL HTTPS directa a un archivo, elige su carpeta de dosya y resuelve rechazos de permisos, tamaño, cuota o URL.",
   "category": "integrations",
   "articleSlug": "remote-download-start",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts y apps/api/src/lib/ingest/register.ts. No se descargó ninguna URL externa ni se accedió a espacios de trabajo de producción.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts y apps/api/src/lib/ingest/register.ts. No se descargó ninguna URL externa ni se accedió a espacios de trabajo de producción. Revisado el 2026-12-18 para los límites de descargas remotas según el plan, en apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "obtener URL en almacenamiento en la nube",
     "límites de descarga remota de dosya"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "bce11860e4f1f91270eb0ad8138e853e1c874c3a86abe57f0aef4ddc7ccff2bc"
+  "sourceRevision": 6,
+  "sourceHash": "3a8b4cd9b1a7cfdf7b289cfddeceed185d7f0f7173e3bcec9849f7ce5deafb5d"
 }
 ---
 La descarga remota obtiene un archivo HTTPS público desde los servidores de dosya y lo registra en la carpeta elegida del espacio de trabajo. No usa la conexión de tu navegador para transferirlo. Puedes cerrar la página tras iniciar la tarea.
@@ -34,7 +34,11 @@ Tu rol necesita permiso para añadir archivos al destino. Si estás limitado a u
 
 El origen debe ser una URL `https` con resolución pública, bytes de archivo y tamaño positivo. Las páginas para compartir de Google Drive o Dropbox son HTML y se rechazan. Obtén una dirección de descarga directa. dosya sigue hasta **5 redirecciones** y comprueba que ningún destino sea una dirección privada.
 
-Un espacio de trabajo admite **3** tareas simultáneas y **20** inicios en las últimas **24 horas**. Quitar una fila no libera su plaza diaria. Un origen con intervalos y ETag fuerte puede llegar a **1 TB**. Sin reanudación, el máximo es **10 GiB**. Una política más restrictiva del espacio de trabajo puede rechazar ambos casos.
+Cuántas tareas puedes ejecutar depende del plan del propietario del espacio de trabajo. Con el plan gratuito, y con un plan de pago cuyo pago ha vencido, un espacio de trabajo admite como máximo **3** tareas remotas simultáneas y **20** inicios en un periodo móvil de **24 horas**. Los planes de pago, incluidas las pruebas, permiten **30** tareas simultáneas por espacio de trabajo y no tienen recuento diario por espacio de trabajo. Todos los planes cuentan además las tareas iniciadas en todos los espacios de trabajo de los que es propietaria una misma cuenta: hasta **1000** en un periodo móvil de 24 horas, salvo que hayamos acordado contigo otro límite. Quitar una fila antigua no libera su plaza en ninguno de los dos recuentos.
+
+La franja de la parte inferior de la tarjeta del enlace muestra el recuento que se te aplica, por ejemplo **4 de 20 en las últimas 24 horas**. Un espacio de trabajo con el plan gratuito también ve ahí un enlace **Mejorar el plan ahora** mientras está por debajo del 80 % de su límite. A partir del 80 % del límite, la franja añade **Estás cerca de tu límite diario.** Cuando se agota el límite, indica **Has alcanzado el límite diario.** con **El siguiente hueco se libera en** y una hora, y **Obtener archivo** sigue desactivado hasta entonces. Mientras hay descargas en curso, la ventana de progreso del elemento **Integraciones** de la barra lateral muestra el mismo recuento.
+
+Un origen con intervalos y ETag fuerte puede llegar a **1 TB**. Sin reanudación, el máximo es **10 GiB**. Una política más restrictiva del espacio de trabajo puede rechazar ambos casos.
 
 ## Pasos
 
@@ -53,7 +57,7 @@ Un espacio de trabajo admite **3** tareas simultáneas y **20** inicios en las �
 - **The server didn't report a file size, so this link can't be fetched** indica que dosya no pudo establecer un tamaño positivo.
 - **This address isn't allowed** protege destinos privados, locales u otras direcciones no permitidas.
 - **This file is too large to fetch** indica que se superó 1 TB con reanudación o 10 GiB en flujo continuo.
-- **Only 3 downloads can run at once - wait for one to finish** es el máximo simultáneo. **Daily limit of 20 remote downloads reached** solo se libera conforme los inicios anteriores quedan fuera del último día.
+- **Only 3 downloads can run at once - wait for one to finish** es el máximo simultáneo del plan gratuito. Con un plan de pago, el mensaje dice 30. **Daily limit of 20 remote downloads reached** es el recuento por espacio de trabajo del plan gratuito y solo se libera conforme los inicios anteriores quedan fuera del último día. **Daily limit of 1,000 remote downloads per account reached** es el recuento de toda la cuenta, que se aplica en todos los planes.
 - **Folder not found in this workspace** indica un destino obsoleto, en la papelera o de otro espacio de trabajo.
 
 El nombre viene de `Content-Disposition`, si existe, o de la URL final. Se normaliza a un segmento de ruta de hasta 200 caracteres. Si el nombre activo ya existe, se añade un sufijo al archivo nuevo, como `report (2).pdf`, sin sobrescribir el existente.

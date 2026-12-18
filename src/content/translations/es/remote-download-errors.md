@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Resuelve un fallo de descarga remota",
   "summary": "Usa el aviso inicial o el motivo exacto de la fila fallida para distinguir fallos de URL, tamaño, cuota, bloqueo, origen, HTTP y red antes de crear otra tarea.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revisión local de «Resuelve un fallo de descarga remota» con la implementación publicada el 14/10/2026: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La pantalla de producción sigue enrutada por `apps/web/src/router.tsx` y los controladores API correspondientes. No se describen funciones sin publicar.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisión local de «Resuelve un fallo de descarga remota» con la implementación publicada el 14/10/2026: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La pantalla de producción sigue enrutada por `apps/web/src/router.tsx` y los controladores API correspondientes. No se describen funciones sin publicar. Revisado el 2026-12-18 para los límites de descargas remotas según el plan, en apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "ayuda de dosya",
     "integración de almacenamiento en la nube"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 Los fallos de descarga remota ocurren antes del envío o después de crear la tarea. Los rechazos iniciales aparecen en el aviso **No se pudo iniciar la descarga.**. Los fallos de transferencia quedan en una fila **Con error** con un motivo concreto.
@@ -59,7 +59,7 @@ Mantén visible la fila fallida y anota nombre, hora de inicio, progreso en byte
 
 La solicitud corregida crea otra tarea en cola o muestra el límite restante con su mensaje exacto. Las filas fallidas no se reanudan. La recuperación consiste en enviar una nueva tarea.
 
-dosya permite tres descargas activas por espacio de trabajo y 20 tareas creadas en un periodo móvil de 24 horas. Ocultar una fila terminada no la resta del cómputo diario.
+Los límites dependen del plan del propietario del espacio de trabajo. Con el plan gratuito, o con un plan de pago cuyo pago ha vencido, un espacio de trabajo puede tener tres descargas a la vez y crear 20 tareas en un periodo móvil de 24 horas. Los planes de pago y las pruebas pueden tener 30 a la vez por espacio de trabajo y no tienen recuento diario por espacio de trabajo. En todos los planes, una cuenta puede crear hasta 1000 tareas en un periodo móvil de 24 horas entre todos los espacios de trabajo de los que es propietaria, y podemos acordar contigo otra cifra si necesitas más. La franja bajo el cuadro del enlace indica qué recuento se aplica y cuánto se ha usado. Ocultar una fila terminada no la resta de estos recuentos.
 
 ## Guías relacionadas
 

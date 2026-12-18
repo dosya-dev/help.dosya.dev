@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Cancel an active remote download",
   "summary": "Cancel a queued or transferring remote download, understand the completion race, and remove its terminal row without deleting a file that already finished.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed for “Cancel an active remote download” against the released implementation on 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Locally reviewed for “Cancel an active remote download” against the released implementation on 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described. Revised on 2026-12-18 for the plan-based remote-download limits in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -45,7 +45,7 @@ Queued, downloading, and finalizing jobs are active. Cancellation is best effort
 
 ## Expected result
 
-A cancellation that wins stops the transfer, removes partial storage, and leaves a **Cancelled** row. A completion that wins stays **Done** with its file intact. Removing either terminal row only dismisses history; it does not delete a finished file and does not restore one of the 20 jobs allowed in the rolling 24-hour count.
+A cancellation that wins stops the transfer, removes partial storage, and leaves a **Cancelled** row. A completion that wins stays **Done** with its file intact. Removing either terminal row only dismisses history; it does not delete a finished file and does not give back the start it used in the rolling 24-hour counts.
 
 If the X reports **Could not remove download**, reload the workspace and check that you are signed in as the starter. Do not repeatedly click while the finalizing race is settling.
 

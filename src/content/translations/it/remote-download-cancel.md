@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Annullare un download remoto attivo",
   "summary": "Annulla un download remoto in coda o in trasferimento, comprendi la possibile conclusione simultanea e rimuovi la riga finale senza eliminare un file già completato.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Revisione locale per “Annullare un download remoto attivo” rispetto all’implementazione rilasciata il 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La superficie di produzione resta gestita da `apps/web/src/router.tsx` e dai relativi handler API; non viene descritto comportamento non rilasciato.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisione locale per “Annullare un download remoto attivo” rispetto all’implementazione rilasciata il 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La superficie di produzione resta gestita da `apps/web/src/router.tsx` e dai relativi handler API; non viene descritto comportamento non rilasciato. Revisione del 2026-12-18 per i limiti del download remoto basati sul piano, in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "guida dosya",
     "integrazione archiviazione cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 La X nella tabella Download remoto rilasciata ha due significati: su una riga attiva usa **Annulla il download**, mentre su una riga completata, non riuscita o annullata usa **Rimuovi dall’elenco**. Non compare una finestra di conferma.
@@ -47,7 +47,7 @@ Le attività in coda, in download e in finalizzazione sono attive. L’annullame
 
 ## Risultato previsto
 
-Se l’annullamento prevale, il trasferimento si ferma, i dati parziali vengono rimossi e rimane una riga **Annullato**. Se prevale il completamento, resta **Completato** con il file intatto. Rimuovere una delle righe finali nasconde solo la cronologia: non elimina un file completato e non restituisce uno dei 20 posti nel conteggio mobile delle 24 ore.
+Se l’annullamento prevale, il trasferimento si ferma, i dati parziali vengono rimossi e rimane una riga **Annullato**. Se prevale il completamento, resta **Completato** con il file intatto. Rimuovere una delle righe finali nasconde solo la cronologia: non elimina un file completato e non restituisce l’avvio che ha occupato nei conteggi mobili delle 24 ore.
 
 Se la X mostra **Impossibile rimuovere il download**, ricarica lo spazio di lavoro e verifica di aver effettuato l’accesso come persona che ha avviato l’attività. Non cliccare ripetutamente mentre la finalizzazione si conclude.
 

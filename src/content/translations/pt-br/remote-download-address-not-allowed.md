@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-address-not-allowed",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Entender o erro Endereço não permitido no download por URL",
   "summary": "Troque um endereço local, privado, sem HTTPS ou com redirecionamento bloqueado por uma URL HTTPS pública de arquivo e confirme que o dosya aceita a nova tarefa de download.",
   "category": "integrations",
   "articleSlug": "remote-download-address-not-allowed",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisão local de “Entender o erro Endereço não permitido no download por URL” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisão local de “Entender o erro Endereço não permitido no download por URL” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito. Revisado em 2026-12-18 para os limites de download por URL baseados no plano, em apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download-errors",
     "hc-remote-download-start"
@@ -20,8 +20,8 @@
     "ajuda dosya",
     "integração com armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3c03a74fd6c5aa31b2dbb58cf8516dd023828a59b48d6c35f48c3e51a106fa44"
+  "sourceRevision": 6,
+  "sourceHash": "6353497320193fd96ba56c6f91a1b8885fc28249782a2796204ab307bf00a845"
 }
 ---
 O dosya só aceita origens HTTPS públicas para downloads no servidor. A proteção de endereços recusa entradas inseguras antes de criar uma tarefa. Assim, a falha aparece no aviso temporário **Não foi possível iniciar o download** como **This address isn’t allowed**, sem criar um item com falha na tabela.
@@ -49,7 +49,7 @@ A proteção recusa esquemas sem HTTPS, portas explícitas diferentes de `443` e
 
 O dosya aceita a origem HTTPS pública e cria uma tarefa na fila. Você pode fechar o navegador após o aviso temporário de sucesso, pois a transferência roda nos servidores do dosya.
 
-Uma falha de consulta DNS aparece como **Couldn’t reach that URL**. Já uma URL pública que redireciona para um destino privado continua sendo recusada como endereço inseguro. Uma tentativa bloqueada não usa nenhuma das três vagas de tarefas ativas nem a cota diária de 20 tarefas, calculada em uma janela móvel, pois nenhuma tarefa foi inserida.
+Uma falha de consulta DNS aparece como **Couldn’t reach that URL**. Já uma URL pública que redireciona para um destino privado continua sendo recusada como endereço inseguro. Uma tentativa bloqueada não ocupa vaga de tarefa ativa nem entra em nenhuma contagem de downloads por URL das últimas 24 horas, pois nenhuma tarefa foi inserida.
 
 ## Guias relacionados
 

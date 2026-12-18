@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-address-not-allowed",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Comprenez l’erreur « Adresse non autorisée » du téléchargement à distance",
   "summary": "Remplacez l’adresse locale, privée, non HTTPS ou redirigée bloquée par une URL HTTPS publique de fichier, puis vérifiez que dosya accepte la nouvelle tâche de téléchargement.",
   "category": "integrations",
   "articleSlug": "remote-download-address-not-allowed",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revue locale le 2026-10-14 du guide « Comprenez l’erreur Adresse non autorisée du téléchargement à distance » face à l’implémentation publiée : `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. L’interface de production reste routée par `apps/web/src/router.tsx` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revue locale le 2026-10-14 du guide « Comprenez l’erreur Adresse non autorisée du téléchargement à distance » face à l’implémentation publiée : `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. L’interface de production reste routée par `apps/web/src/router.tsx` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit. Révision du 18/12/2026 pour les limites de téléchargement à distance selon le forfait, dans apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download-errors",
     "hc-remote-download-start"
@@ -20,8 +20,8 @@
     "aide dosya",
     "intégration stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3c03a74fd6c5aa31b2dbb58cf8516dd023828a59b48d6c35f48c3e51a106fa44"
+  "sourceRevision": 6,
+  "sourceHash": "6353497320193fd96ba56c6f91a1b8885fc28249782a2796204ab307bf00a845"
 }
 ---
 dosya n’accepte que des sources HTTPS publiques pour les téléchargements côté serveur. La protection refuse les adresses à risque avant de créer une tâche. Le refus apparaît donc dans la notification **Impossible de lancer le téléchargement** avec **This address isn’t allowed**, sans tâche en erreur dans le tableau.
@@ -49,7 +49,7 @@ La protection refuse les protocoles autres que HTTPS, les ports explicites autre
 
 dosya accepte la source HTTPS publique et crée une tâche en attente. Vous pouvez fermer le navigateur après la notification de réussite : le transfert s’exécute sur les serveurs dosya.
 
-Un échec de résolution DNS affiche **Couldn’t reach that URL**. Une URL publique redirigée vers une destination privée reste refusée comme adresse à risque. L’essai bloqué ne prend ni une des trois places de tâche active ni une place du quota de 20 tâches par jour glissant : aucune tâche n’a été insérée.
+Un échec de résolution DNS affiche **Couldn’t reach that URL**. Une URL publique redirigée vers une destination privée reste refusée comme adresse à risque. L’essai bloqué ne prend ni une place de tâche active ni une place dans aucun décompte de téléchargements à distance sur 24 heures, car aucune tâche n’a été insérée.
 
 ## Guides associés
 

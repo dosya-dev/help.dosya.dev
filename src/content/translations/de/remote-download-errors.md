@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Fehler bei einem Download per URL beheben",
   "summary": "Nutzen Sie die genaue Startmeldung oder den Fehlergrund der Zeile. Trennen Sie URL-, Größen-, Kontingent-, Sperr-, Quell-, HTTP- und Netzwerkfehler vor einem neuen Download.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/types.ts, apps/api/src/lib/remote-download/durable-object.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Die Anleitung beschreibt keine unveröffentlichten Funktionen.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/types.ts, apps/api/src/lib/remote-download/durable-object.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Die Anleitung beschreibt keine unveröffentlichten Funktionen. Am 2026-12-18 für die tarifabhängigen Grenzen für Downloads per URL in apps/api/src/lib/remote-download/daily-cap.ts überarbeitet.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher-Integration"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 Fehler beim Download per URL treten vor dem Start oder bei einem bereits angelegten Download auf. Die Meldung **Der Download ließ sich nicht starten.** kennzeichnet Startablehnungen. Übertragungsfehler bleiben als Zeile mit **Fehler** und konkretem Grund sichtbar.
@@ -59,7 +59,7 @@ Lassen Sie die gescheiterte Zeile sichtbar. Notieren Sie Dateinamen, Startzeit, 
 
 Die korrigierte Anfrage startet einen neuen Download oder zeigt mit genauer Meldung die verbleibende Grenze. Gescheiterte Downloads lassen sich nicht fortsetzen. Für die Wiederherstellung ist eine neue Anfrage nötig.
 
-dosya erlaubt pro Workspace drei aktive Downloads und 20 angelegte Downloads in rollierenden 24 Stunden. Ausblenden versteckt eine Endzeile, entfernt sie aber nicht aus dem Tageszähler.
+Die Grenzen richten sich nach dem Tarif des Workspace-Inhabers. Im Tarif Kostenlos oder in einem bezahlten Tarif mit ausstehender Zahlung kann ein Workspace drei Downloads gleichzeitig ausführen und 20 Downloads in rollierenden 24 Stunden anlegen. Bezahlte Tarife und Testphasen erlauben 30 gleichzeitige Downloads pro Workspace und haben keinen Tageszähler pro Workspace. In jedem Tarif kann ein Konto in rollierenden 24 Stunden bis zu 1.000 Downloads über alle eigenen Workspaces anlegen. Brauchen Sie mehr, können wir einen anderen Wert mit Ihnen vereinbaren. Die Leiste unter dem Linkfeld zeigt, welcher Zähler gilt und wie viel davon verbraucht ist. Ausblenden versteckt eine Endzeile, entfernt sie aber nicht aus diesen Zählern.
 
 ## Weitere Anleitungen
 

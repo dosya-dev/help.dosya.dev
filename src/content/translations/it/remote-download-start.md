@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-start",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Avviare un download remoto da un URL diretto",
   "summary": "Avvia un download sul server da un URL HTTPS diretto al file, scegli la cartella dosya e risolvi eventuali rifiuti per permessi, dimensioni, quota o URL.",
   "category": "integrations",
   "articleSlug": "remote-download-start",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Fonti verificate localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts e apps/api/src/lib/ingest/register.ts. Nessun URL esterno è stato recuperato e nessuno spazio di lavoro in produzione usato.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Fonti verificate localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts e apps/api/src/lib/ingest/register.ts. Nessun URL esterno è stato recuperato e nessuno spazio di lavoro in produzione usato. Revisione del 2026-12-18 per i limiti del download remoto basati sul piano, in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "recuperare URL nel cloud",
     "limiti download remoto dosya"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "bce11860e4f1f91270eb0ad8138e853e1c874c3a86abe57f0aef4ddc7ccff2bc"
+  "sourceRevision": 6,
+  "sourceHash": "3a8b4cd9b1a7cfdf7b289cfddeceed185d7f0f7173e3bcec9849f7ce5deafb5d"
 }
 ---
 Il download remoto recupera un file HTTPS pubblico sui server dosya e lo registra nella cartella scelta dello spazio di lavoro. La connessione del browser non viene usata per il trasferimento e puoi lasciare la pagina dopo l’avvio.
@@ -34,7 +34,11 @@ Il ruolo deve avere il permesso di aggiungere file alla destinazione. I membri l
 
 L’origine deve essere un URL `https` risolvibile pubblicamente che restituisca byte del file e una dimensione positiva. Le pagine di condivisione Google Drive o Dropbox sono HTML e vengono rifiutate; ottieni un indirizzo di download diretto. dosya segue al massimo **5 reindirizzamenti** e ricontrolla ogni destinazione rispetto al filtro degli indirizzi privati.
 
-In uno spazio di lavoro possono essere attive al massimo **3** attività remote e se ne possono avviare **20** in una finestra mobile di **24 ore**. Nascondere una vecchia riga non libera il posto giornaliero. Le origini che supportano intervalli con ETag forte possono arrivare a **1 TB**; quelle non riprendibili sono limitate a **10 GiB** e una regola più restrittiva dello spazio di lavoro può rifiutare entrambi i casi.
+Il numero di attività che puoi eseguire dipende dal piano del proprietario dello spazio di lavoro. Con il piano gratuito, e con un piano a pagamento il cui pagamento non è andato a buon fine, in uno spazio di lavoro possono essere attive al massimo **3** attività remote e se ne possono avviare **20** in una finestra mobile di **24 ore**. I piani a pagamento, prove comprese, consentono **30** attività simultanee per spazio di lavoro e non hanno un conteggio giornaliero per spazio di lavoro. Ogni piano conta anche le attività avviate in tutti gli spazi di lavoro di cui è proprietario un account: fino a **1.000** in una finestra mobile di 24 ore, salvo un limite diverso concordato con te. Nascondere una vecchia riga non libera il suo posto in nessuno dei due conteggi.
+
+La barra in fondo alla scheda del link mostra il conteggio che ti riguarda, per esempio **4 su 20 nelle ultime 24 ore**. Finché è sotto l’80 percento del limite, uno spazio di lavoro con il piano gratuito vede lì anche il link **Passa ora a un piano superiore**. Dall’80 percento del limite la barra aggiunge **Sei vicino al limite giornaliero.** Quando il limite è esaurito mostra **Limite giornaliero raggiunto.** con **Il prossimo posto si libera tra** e un orario, e fino ad allora **Scarica il file** resta disattivato. Mentre ci sono download in corso, il riquadro di avanzamento sulla voce **Integrazioni** della barra laterale mostra lo stesso conteggio.
+
+Le origini che supportano intervalli con ETag forte possono arrivare a **1 TB**; quelle non riprendibili sono limitate a **10 GiB** e una regola più restrittiva dello spazio di lavoro può rifiutare entrambi i casi.
 
 ## Passaggi
 
@@ -53,7 +57,7 @@ In uno spazio di lavoro possono essere attive al massimo **3** attività remote 
 - **The server didn't report a file size, so this link can't be fetched** indica che dosya non ha potuto stabilire la dimensione positiva richiesta.
 - **This address isn't allowed** protegge da destinazioni di rete private, loopback o altrimenti vietate.
 - **This file is too large to fetch** indica che il trasferimento supera il limite di 1 TB riprendibile o 10 GiB in streaming.
-- **Only 3 downloads can run at once - wait for one to finish** indica il limite di attività simultanee. **Daily limit of 20 remote downloads reached** si libera solo quando gli avvii precedenti escono dalla finestra mobile giornaliera.
+- **Only 3 downloads can run at once - wait for one to finish** indica il limite di attività simultanee del piano gratuito; con un piano a pagamento il messaggio indica 30. **Daily limit of 20 remote downloads reached** è il conteggio per spazio di lavoro del piano gratuito e si libera solo quando gli avvii precedenti escono dalla finestra mobile giornaliera. **Daily limit of 1,000 remote downloads per account reached** è il conteggio per account che vale con ogni piano.
 - **Folder not found in this workspace** indica che la cartella scelta non è aggiornata, è nel cestino o appartiene a un altro spazio di lavoro.
 
 Il nome salvato deriva da `Content-Disposition` se disponibile, altrimenti dall’URL finale, ed è ripulito in un unico segmento di percorso fino a 200 caratteri. In caso di conflitto con un nome attivo viene aggiunto un suffisso al nuovo file, per esempio `report (2).pdf`; quello esistente non viene sovrascritto.

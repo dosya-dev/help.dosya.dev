@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Resolver falhas em um download por URL",
   "summary": "Use o aviso temporário exato ao iniciar ou o motivo da linha com falha para distinguir erros de URL, tamanho, cota, bloqueio, origem, HTTP e rede antes de criar outra tarefa.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisão local de “Resolver falhas em um download por URL” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisão local de “Resolver falhas em um download por URL” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito. Revisado em 2026-12-18 para os limites de download por URL baseados no plano, em apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "ajuda dosya",
     "integração com armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 Falhas de download por URL ocorrem antes do envio ou após a criação de uma tarefa. Recusas ao iniciar ficam no aviso temporário **Não foi possível iniciar o download**. Falhas na transferência ficam registradas numa linha com **Erro** e um motivo específico.
@@ -59,7 +59,7 @@ Mantenha a linha com falha visível e anote o nome do arquivo, horário de iníc
 
 A requisição corrigida cria outra tarefa na fila ou mostra o limite que ainda impede o envio, com a mensagem exata. Linhas com falha não são retomadas. A recuperação exige um novo envio.
 
-O dosya permite três downloads ativos por espaço de trabalho e 20 tarefas criadas em uma janela móvel de 24 horas. Ocultar uma linha encerrada a retira da lista, mas não da contagem diária.
+Os limites dependem do plano do proprietário do espaço de trabalho. No plano Free, ou num plano pago com pagamento em atraso, um espaço de trabalho pode rodar três downloads ao mesmo tempo e criar 20 tarefas numa janela móvel de 24 horas. Planos pagos e testes grátis podem rodar 30 ao mesmo tempo por espaço de trabalho e não têm contagem diária por espaço de trabalho. Em qualquer plano, uma conta pode criar até 1.000 tarefas numa janela móvel de 24 horas, somando todos os espaços de trabalho de que é proprietária, e podemos combinar outro valor com você se precisar de mais. A faixa abaixo do campo do link mostra qual contagem se aplica e quanto dela já foi usado. Ocultar uma linha encerrada a retira da lista, mas não dessas contagens.
 
 ## Guias relacionados
 

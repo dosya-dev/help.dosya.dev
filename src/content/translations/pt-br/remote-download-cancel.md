@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Cancelar um download por URL ativo",
   "summary": "Cancele um download por URL na fila ou em transferência, entenda a disputa com a conclusão e remova a linha encerrada sem excluir um arquivo cujo download já terminou.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Revisão local de “Cancelar um download por URL ativo” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisão local de “Cancelar um download por URL ativo” conforme a implementação lançada em 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. A interface de produção continua nas rotas de `apps/web/src/router.tsx` e nos respectivos controladores da API. Nenhum comportamento ainda não lançado é descrito. Revisado em 2026-12-18 para os limites de download por URL baseados no plano, em apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "ajuda dosya",
     "integração com armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 O controle X tem dois sentidos na tabela atual de **Download remoto**: uma linha ativa usa **Cancelar download**, enquanto uma linha concluída, com falha ou cancelada usa **Remover da lista**. Não há janela de confirmação.
@@ -47,7 +47,7 @@ Tarefas na fila, em transferência ou em finalização estão ativas. O cancelam
 
 ## Resultado esperado
 
-Se ocorrer primeiro, o cancelamento interrompe a transferência, remove o armazenamento parcial e deixa a linha com **Cancelado**. Se a conclusão ocorrer primeiro, a linha exibe **Concluído** com o arquivo intacto. Remover qualquer uma dessas linhas só oculta o histórico. Não exclui um arquivo concluído nem reduz a contagem de tarefas no limite de 20 por janela móvel de 24 horas.
+Se ocorrer primeiro, o cancelamento interrompe a transferência, remove o armazenamento parcial e deixa a linha com **Cancelado**. Se a conclusão ocorrer primeiro, a linha exibe **Concluído** com o arquivo intacto. Remover qualquer uma dessas linhas só oculta o histórico. Não exclui um arquivo concluído nem devolve o início que a tarefa usou nas contagens da janela móvel de 24 horas.
 
 Se o X informar **Não foi possível remover o download**, recarregue o espaço de trabalho e confira se entrou com a conta que iniciou a tarefa. Não clique repetidamente enquanto a disputa com a finalização se resolve.
 

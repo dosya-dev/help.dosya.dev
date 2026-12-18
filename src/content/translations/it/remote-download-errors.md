@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Risolvere un download remoto non riuscito",
   "summary": "Usa la notifica iniziale o il motivo nella riga non riuscita per distinguere errori di URL, dimensione, quota, blocco, origine, HTTP e rete prima di riprovare.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Revisione locale per “Risolvere un download remoto non riuscito” rispetto all’implementazione rilasciata il 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La superficie di produzione resta gestita da `apps/web/src/router.tsx` e dai relativi handler API; non viene descritto comportamento non rilasciato.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisione locale per “Risolvere un download remoto non riuscito” rispetto all’implementazione rilasciata il 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La superficie di produzione resta gestita da `apps/web/src/router.tsx` e dai relativi handler API; non viene descritto comportamento non rilasciato. Revisione del 2026-12-18 per i limiti del download remoto basati sul piano, in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "guida dosya",
     "integrazione archiviazione cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 Gli errori del download remoto avvengono prima dell’invio o dopo la creazione di un’attività. I rifiuti iniziali restano nella notifica **Impossibile avviare il download**; gli errori di trasferimento rimangono in una riga **Operazione non riuscita.** con il motivo.
@@ -59,7 +59,7 @@ Mantieni visibile la riga non riuscita e annota nome del file, ora iniziale, ava
 
 La richiesta corretta crea una nuova attività in coda oppure mostra il limite rimasto con il messaggio esatto. Le righe non riuscite non riprendono; il recupero avviene tramite un nuovo invio.
 
-dosya consente tre download attivi per spazio di lavoro e 20 attività create in una finestra mobile di 24 ore. Nascondere una riga finale non la rimuove dal conteggio giornaliero.
+I limiti dipendono dal piano del proprietario dello spazio di lavoro. Con il piano gratuito, o con un piano a pagamento il cui pagamento non è andato a buon fine, uno spazio di lavoro può eseguire tre download alla volta e creare 20 attività in una finestra mobile di 24 ore. I piani a pagamento e le prove consentono 30 download simultanei per spazio di lavoro e non hanno un conteggio giornaliero per spazio di lavoro. Con qualsiasi piano, un account può creare fino a 1.000 attività in una finestra mobile di 24 ore in tutti gli spazi di lavoro di cui è proprietario. Se ti serve di più, possiamo concordare con te un limite diverso. La barra sotto il campo del link mostra quale conteggio si applica e quanto ne hai già usato. Nascondere una riga finale non la rimuove da questi conteggi.
 
 ## Guide correlate
 

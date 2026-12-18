@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Cancela una descarga remota activa",
   "summary": "Cancela una descarga remota en cola o en curso, comprueba si terminó antes de cancelarse y quita su fila final sin borrar un archivo ya completado.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revisión local de «Cancela una descarga remota activa» frente a la implementación publicada el 14/10/2026: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La interfaz de producción sigue enrutada por `apps/web/src/router.tsx` y los manejadores API correspondientes. No se describe comportamiento sin publicar.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisión local de «Cancela una descarga remota activa» frente a la implementación publicada el 14/10/2026: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. La interfaz de producción sigue enrutada por `apps/web/src/router.tsx` y los manejadores API correspondientes. No se describe comportamiento sin publicar. Revisado el 2026-12-18 para los límites de descargas remotas según el plan, en apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "ayuda de dosya",
     "integración de almacenamiento en la nube"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 La X de la tabla publicada de descargas remotas tiene dos funciones: en una fila activa, **Cancelar descarga**; en una completada, fallida o cancelada, **Quitar de la lista**. No hay diálogo de confirmación.
@@ -47,7 +47,7 @@ Las tareas en cola, descargando y finalizando están activas. Se intenta cancela
 
 ## Resultado esperado
 
-Si la cancelación llega a tiempo, detiene la transferencia, limpia el almacenamiento parcial y deja la fila **Cancelada**. Si termina antes, sigue **Completada** con su archivo intacto. Quitar una fila final solo oculta el historial: no borra un archivo completado ni libera una de las 20 tareas permitidas en las últimas 24 horas.
+Si la cancelación llega a tiempo, detiene la transferencia, limpia el almacenamiento parcial y deja la fila **Cancelada**. Si termina antes, sigue **Completada** con su archivo intacto. Quitar una fila final solo oculta el historial: no borra un archivo completado ni devuelve el inicio que usó en los recuentos de las últimas 24 horas.
 
 Si la X muestra **No se pudo quitar la descarga.**, recarga el espacio de trabajo y comprueba que has iniciado sesión con la cuenta que empezó la tarea. No pulses repetidamente mientras se resuelve la finalización.
 

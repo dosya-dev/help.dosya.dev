@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-address-not-allowed",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Eine unzulässige Adresse beim Download per URL beheben",
   "summary": "Ersetzen Sie lokale, private, umgeleitete oder unverschlüsselte Adressen durch eine öffentliche HTTPS-Datei-URL. Prüfen Sie, ob dosya den neuen Download annimmt.",
   "category": "integrations",
   "articleSlug": "remote-download-address-not-allowed",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/lib/ssrf-guard.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/pages/api/remote-downloads/index.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Beschreibt keine unveröffentlichten Funktionen.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/lib/ssrf-guard.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/pages/api/remote-downloads/index.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Beschreibt keine unveröffentlichten Funktionen. Am 2026-12-18 für die tarifabhängigen Grenzen für Downloads per URL in apps/api/src/lib/remote-download/daily-cap.ts überarbeitet.",
   "related": [
     "hc-remote-download-errors",
     "hc-remote-download-start"
@@ -20,8 +20,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher-Integration"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3c03a74fd6c5aa31b2dbb58cf8516dd023828a59b48d6c35f48c3e51a106fa44"
+  "sourceRevision": 6,
+  "sourceHash": "6353497320193fd96ba56c6f91a1b8885fc28249782a2796204ab307bf00a845"
 }
 ---
 dosya nimmt für serverseitige Downloads nur öffentliche HTTPS-Quellen an. Die Adressprüfung lehnt unsichere Eingaben ab, bevor eine Zeile angelegt wird. Der Hinweis **This address isn’t allowed** erscheint daher unter **Der Download ließ sich nicht starten.**, ohne gescheiterten Tabelleneintrag.
@@ -49,7 +49,7 @@ Die Prüfung lehnt andere Protokolle als HTTPS, ausdrücklich angegebene Ports a
 
 dosya nimmt die öffentliche HTTPS-Quelle an und legt den Download in die Warteschlange. Nach der Erfolgsmeldung können Sie den Browser schließen. Die Übertragung läuft auf den dosya-Servern.
 
-Scheitert die DNS-Auflösung, erscheint **Couldn’t reach that URL**. Eine öffentliche URL mit Weiterleitung zu einem privaten Ziel bleibt dagegen unzulässig. Da kein Datensatz angelegt wurde, belegt ein blockierter Versuch weder einen der drei aktiven Plätze noch einen der 20 Starts im rollierenden Tageskontingent.
+Scheitert die DNS-Auflösung, erscheint **Couldn’t reach that URL**. Eine öffentliche URL mit Weiterleitung zu einem privaten Ziel bleibt dagegen unzulässig. Da kein Datensatz angelegt wurde, belegt ein blockierter Versuch weder einen aktiven Platz noch einen Platz in einem der 24-Stunden-Zähler für Downloads per URL.
 
 ## Weitere Anleitungen
 

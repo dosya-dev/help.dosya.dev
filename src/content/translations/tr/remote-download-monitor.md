@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Uzaktan indirme ilerlemesini izleyin",
   "summary": "Uzaktan indirme durumlarını, bayt ilerlemesini, hataları ve yenilemeleri okuyun. Etkin işi iptal edin veya bitmiş satırı dosyasını silmeden kaldırın.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts ve apps/api/src/lib/remote-download/durable-object.ts kaynakları yerel olarak incelendi. Üretimde iş başlatılmadı veya iptal edilmedi.",
+  "lastReviewed": "2026-12-18",
+  "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts ve apps/api/src/lib/remote-download/durable-object.ts kaynakları yerel olarak incelendi. Üretimde iş başlatılmadı veya iptal edilmedi. 2026-12-18 tarihinde apps/api/src/lib/remote-download/daily-cap.ts içindeki plana bağlı uzaktan indirme sınırları için güncellendi.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "uzaktan dosya aktarımı iptali",
     "bulut depolama aktarım hataları"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 Uzaktan indirme tablosu etkin alanın sunucu tarafı işlerini gösterir. Etkin satırlar `queued`, `downloading` ve `finalizing` aşamalarından geçer. Son satırlar **Tamamlandı**, **Tamamlanamadı** veya **İptal edildi** gösterir. Başarılı dosya ancak sonlandırmadan sonra oluşturulur.
@@ -53,7 +53,7 @@ Uzaktan indirme sayfası açıkken etkin satır varsa **3 saniyede** bir sorgul
 
 Etkin işte X başlığı **İndirmeyi iptal et** olur. Yalnızca işi başlatan kullanabilir. Başka üye **Only the person who started this download can remove it** alır. İptal ve tamamlanma yarışabilir. Son kayıt önce olursa yanıt işi tamamlanmış bırakır, bitmiş dosya kalır.
 
-**Tamamlandı**, **Tamamlanamadı** veya **İptal edildi** için aynı X başlığı **Listeden kaldır** olur. Yalnızca iş satırını gizler. Bitmiş dosyayı veya saklanan iş kaydını silmez. Alanın kayan günlük 20 başlangıcından birini geri vermez. İstenmeyen bitmiş dosyayı Dosyalar içinde normal denetimlerle ayrıca silin.
+**Tamamlandı**, **Tamamlanamadı** veya **İptal edildi** için aynı X başlığı **Listeden kaldır** olur. Yalnızca iş satırını gizler. Bitmiş dosyayı veya saklanan iş kaydını silmez. 24 saatlik uzaktan indirme sayımından aldığı başlatmayı geri vermez. İstenmeyen bitmiş dosyayı Dosyalar içinde normal denetimlerle ayrıca silin.
 
 Liste o alanın kaldırılmamış en yeni **50** işini döndürür. Görünümden satır kaldırma güncel arayüzde geri alınamaz. Gizlenen aktarım satırını geri yükleme denetimi yoktur.
 

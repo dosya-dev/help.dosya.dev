@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Résolvez l’échec d’un téléchargement à distance",
   "summary": "Lisez le message exact au lancement ou sur la ligne en erreur pour distinguer les refus d’URL, taille, quota, verrou, source, HTTP ou réseau avant de créer une tâche.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revue locale le 2026-10-14 du guide « Résolvez l’échec d’un téléchargement à distance » face à l’implémentation publiée : `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. L’interface de production reste routée par `apps/web/src/router.tsx` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revue locale le 2026-10-14 du guide « Résolvez l’échec d’un téléchargement à distance » face à l’implémentation publiée : `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. L’interface de production reste routée par `apps/web/src/router.tsx` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit. Révision du 18/12/2026 pour les limites de téléchargement à distance selon le forfait, dans apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "aide dosya",
     "intégration stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 Le téléchargement à distance peut être refusé avant l’envoi ou échouer après création d’une tâche. Les refus de lancement figurent dans la notification **Impossible de lancer le téléchargement**. Les erreurs de transfert laissent une ligne **Échec** avec un motif précis.
@@ -59,7 +59,7 @@ Gardez la ligne en erreur visible. Notez le nom du fichier, l’heure de début,
 
 La requête corrigée crée une tâche en attente ou affiche le message exact de la limite restante. Une ligne en erreur ne reprend pas : il faut un nouvel envoi pour réessayer.
 
-dosya autorise trois téléchargements actifs par espace de travail et 20 tâches créées sur 24 heures glissantes. Retirer une ligne finale la masque, sans la déduire du compte quotidien.
+Les limites dépendent du forfait du propriétaire de l’espace de travail. Avec le forfait Free, ou avec un forfait payant dont le paiement n’est plus à jour, un espace de travail peut exécuter trois téléchargements à la fois et créer 20 tâches sur 24 heures glissantes. Les forfaits payants et les essais permettent 30 téléchargements simultanés par espace de travail, sans décompte quotidien par espace de travail. Quel que soit le forfait, un compte peut créer jusqu’à 1 000 tâches sur 24 heures glissantes dans l’ensemble des espaces de travail dont il est propriétaire. Si vous avez besoin de plus, nous pouvons convenir d’un autre chiffre avec vous. Le bandeau sous le champ du lien indique le décompte qui s’applique et la part déjà utilisée. Retirer une ligne finale la masque, sans la retirer de ces décomptes.
 
 ## Guides associés
 

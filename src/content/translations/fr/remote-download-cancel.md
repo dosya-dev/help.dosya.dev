@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Annulez un téléchargement à distance actif",
   "summary": "Annulez un téléchargement à distance en attente ou en cours. Comprenez ce qui se passe s’il finit avant l’annulation et retirez sa ligne finale sans supprimer le fichier déjà terminé.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Revue locale le 2026-10-14 du guide « Annulez un téléchargement à distance actif » face à l’implémentation publiée : `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. L’interface de production reste routée par `apps/web/src/router.tsx` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revue locale le 2026-10-14 du guide « Annulez un téléchargement à distance actif » face à l’implémentation publiée : `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. L’interface de production reste routée par `apps/web/src/router.tsx` et les gestionnaires API correspondants. Aucun comportement non publié n’est décrit. Révision du 18/12/2026 pour les limites de téléchargement à distance selon le forfait, dans apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "aide dosya",
     "intégration stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 Dans le tableau publié de téléchargement à distance, le X a deux fonctions : **Annuler le téléchargement** sur une ligne active, **Retirer de la liste** sur une ligne terminée, en erreur ou annulée. Aucune boîte de confirmation n’apparaît.
@@ -47,7 +47,7 @@ Les tâches en attente, en téléchargement ou en finalisation sont actives. L�
 
 ## Résultat attendu
 
-Si l’annulation arrive à temps, elle arrête le transfert, supprime le stockage partiel et laisse la ligne à l’état **Annulé**. Si la fin l’emporte, la ligne reste à l’état **Terminé** et le fichier intact. Retirer une ligne finale ne masque que l’historique : cela ne supprime pas le fichier complet et ne restitue aucune des 20 tâches autorisées sur 24 heures glissantes.
+Si l’annulation arrive à temps, elle arrête le transfert, supprime le stockage partiel et laisse la ligne à l’état **Annulé**. Si la fin l’emporte, la ligne reste à l’état **Terminé** et le fichier intact. Retirer une ligne finale ne masque que l’historique : cela ne supprime pas le fichier complet et ne rend pas le lancement que la tâche a utilisé dans les décomptes sur 24 heures glissantes.
 
 Si le X affiche **Impossible de retirer le téléchargement**, rechargez l’espace de travail et vérifiez que vous utilisez le compte qui a lancé la tâche. Ne multipliez pas les clics avant de connaître l’issue de la finalisation.
 

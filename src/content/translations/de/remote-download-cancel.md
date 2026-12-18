@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Einen aktiven Download per URL abbrechen",
   "summary": "Brechen Sie einen eingereihten oder laufenden Download per URL ab. Beachten Sie gleichzeitigen Abschluss. Blenden Sie die Endzeile aus, ohne eine fertige Datei zu löschen.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/[id].ts, apps/api/src/lib/remote-download/durable-object.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Die Anleitung beschreibt keine unveröffentlichten Funktionen.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Am 2026-10-14 lokal mit der veröffentlichten Implementierung abgeglichen: apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/[id].ts, apps/api/src/lib/remote-download/durable-object.ts. Die Produktionsansicht wird weiterhin über apps/web/src/router.tsx und die zugehörigen API-Handler bereitgestellt. Die Anleitung beschreibt keine unveröffentlichten Funktionen. Am 2026-12-18 für die tarifabhängigen Grenzen für Downloads per URL in apps/api/src/lib/remote-download/daily-cap.ts überarbeitet.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "dosya-Hilfe",
     "Cloud-Speicher-Integration"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 Das X in der Downloadtabelle hat zwei Bedeutungen: Bei einer aktiven Zeile ist es **Download abbrechen**, bei einer fertigen, gescheiterten oder abgebrochenen **Aus Liste entfernen**. Es gibt keinen Bestätigungsdialog.
@@ -47,7 +47,7 @@ Eingereihte, laufende und abschließende Downloads sind aktiv. Der Abbruch wird 
 
 ## Erwartetes Ergebnis
 
-Setzt sich der Abbruch durch, stoppt die Übertragung, Teildaten werden entfernt und der Status lautet **Abgebrochen**. Setzt sich der Abschluss durch, bleibt **Fertig** mit vollständiger Datei. Das Ausblenden einer Endzeile entfernt nur den Verlauf. Dabei wird weder die fertige Datei gelöscht noch einer der 20 Starts im rollierenden 24-Stunden-Zeitraum zurückgegeben.
+Setzt sich der Abbruch durch, stoppt die Übertragung, Teildaten werden entfernt und der Status lautet **Abgebrochen**. Setzt sich der Abschluss durch, bleibt **Fertig** mit vollständiger Datei. Das Ausblenden einer Endzeile entfernt nur den Verlauf. Dabei wird weder die fertige Datei gelöscht noch der verbrauchte Start in den rollierenden 24-Stunden-Zählern zurückgegeben.
 
 Meldet das X **Der Download ließ sich nicht entfernen.**, laden Sie den Workspace neu und prüfen Sie, ob das startende Konto angemeldet ist. Klicken Sie nicht erneut, solange offen ist, ob Abbruch oder Abschluss zuerst greift.
 

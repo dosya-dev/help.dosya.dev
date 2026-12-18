@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-address-not-allowed",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Capire l’errore di indirizzo non consentito nel download remoto",
   "summary": "Sostituisci un indirizzo locale, privato, non HTTPS o reindirizzato e bloccato con un URL pubblico HTTPS al file, poi verifica che dosya accetti il nuovo download.",
   "category": "integrations",
   "articleSlug": "remote-download-address-not-allowed",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Revisione locale per “Capire l’errore di indirizzo non consentito nel download remoto” rispetto all’implementazione rilasciata il 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. La superficie di produzione resta gestita da `apps/web/src/router.tsx` e dai relativi handler API; non viene descritto comportamento non rilasciato.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Revisione locale per “Capire l’errore di indirizzo non consentito nel download remoto” rispetto all’implementazione rilasciata il 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. La superficie di produzione resta gestita da `apps/web/src/router.tsx` e dai relativi handler API; non viene descritto comportamento non rilasciato. Revisione del 2026-12-18 per i limiti del download remoto basati sul piano, in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download-errors",
     "hc-remote-download-start"
@@ -20,8 +20,8 @@
     "guida dosya",
     "integrazione archiviazione cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3c03a74fd6c5aa31b2dbb58cf8516dd023828a59b48d6c35f48c3e51a106fa44"
+  "sourceRevision": 6,
+  "sourceHash": "6353497320193fd96ba56c6f91a1b8885fc28249782a2796204ab307bf00a845"
 }
 ---
 dosya accetta solo origini HTTPS pubbliche per i download sui server. Il controllo degli indirizzi rifiuta input non sicuri prima di creare una riga, quindi l’errore compare nella notifica **Impossibile avviare il download** come **This address isn’t allowed**, non come elemento non riuscito nella tabella.
@@ -49,7 +49,7 @@ Il controllo rifiuta schemi diversi da HTTPS, porte esplicite diverse da `443` e
 
 dosya accetta l’origine HTTPS pubblica e crea un’attività in coda. Puoi uscire dal browser dopo la notifica di conferma perché il trasferimento avviene sui server dosya.
 
-Un errore di ricerca DNS viene segnalato come **Couldn’t reach that URL**, mentre un URL pubblico che reindirizza a una destinazione privata viene comunque rifiutato come non sicuro. Un tentativo bloccato non consuma né i tre posti per attività attive né la quota giornaliera su finestra mobile di 20 attività, perché non ne è stata inserita alcuna.
+Un errore di ricerca DNS viene segnalato come **Couldn’t reach that URL**, mentre un URL pubblico che reindirizza a una destinazione privata viene comunque rifiutato come non sicuro. Un tentativo bloccato non occupa un posto tra le attività attive né entra in alcun conteggio dei download remoti sulle 24 ore, perché non è stata inserita nessuna attività.
 
 ## Guide correlate
 

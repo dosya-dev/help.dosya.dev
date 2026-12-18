@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-address-not-allowed",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Uzaktan indirmede “Bu adrese izin verilmiyor” hatasını anlayın",
   "summary": "Engellenen yerel, özel, HTTPS dışı veya yönlenen adresi genel HTTPS dosya URL adresiyle değiştirin. Yeni işin dosya.dev tarafından kabul edildiğini doğrulayın.",
   "category": "integrations",
   "articleSlug": "remote-download-address-not-allowed",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "“Uzaktan indirmede Bu adrese izin verilmiyor hatasını anlayın” için yayımlanan uygulama 2026-10-14 tarihinde yerel olarak incelendi: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. Üretim yüzeyi hâlâ `apps/web/src/router.tsx` ve ilgili API işleyicileri üzerinden yönlenir. Yayımlanmamış davranış anlatılmaz.",
+  "lastReviewed": "2026-12-18",
+  "verification": "“Uzaktan indirmede Bu adrese izin verilmiyor hatasını anlayın” için yayımlanan uygulama 2026-10-14 tarihinde yerel olarak incelendi: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/lib/ssrf-guard.ts`, `apps/api/src/lib/remote-download/probe.ts`, `apps/api/src/pages/api/remote-downloads/index.ts`. Üretim yüzeyi hâlâ `apps/web/src/router.tsx` ve ilgili API işleyicileri üzerinden yönlenir. Yayımlanmamış davranış anlatılmaz. 2026-12-18 tarihinde apps/api/src/lib/remote-download/daily-cap.ts içindeki plana bağlı uzaktan indirme sınırları için güncellendi.",
   "related": [
     "hc-remote-download-errors",
     "hc-remote-download-start"
@@ -20,8 +20,8 @@
     "dosya.dev yardım",
     "bulut depolama entegrasyonu"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3c03a74fd6c5aa31b2dbb58cf8516dd023828a59b48d6c35f48c3e51a106fa44"
+  "sourceRevision": 6,
+  "sourceHash": "6353497320193fd96ba56c6f91a1b8885fc28249782a2796204ab307bf00a845"
 }
 ---
 dosya.dev sunucu tarafı indirmede yalnızca genel HTTPS kaynaklarını kabul eder. Adres denetimi güvensiz girdiyi iş satırı oluşmadan reddeder. Bu hata tablodaki hatalı öğede değil, **İndirme başlatılamadı** mesajında **This address isn’t allowed** olarak görünür.
@@ -49,7 +49,7 @@ Denetim HTTPS dışı şemaları, `443` dışı açık portları, `localhost`, `
 
 dosya.dev genel HTTPS kaynağını kabul edip kuyrukta iş oluşturur. Aktarım dosya.dev sunucularında çalıştığı için başarı mesajından sonra tarayıcı kapanabilir.
 
-DNS sorgu hatası **Couldn’t reach that URL** olarak bildirilir. Özel hedefe yönlenen genel URL yine güvensiz adres diye reddedilir. İş eklenmediği için engellenen deneme üç etkin iş yuvasını veya kayan günlük 20 iş kotasını kullanmaz.
+DNS sorgu hatası **Couldn’t reach that URL** olarak bildirilir. Özel hedefe yönlenen genel URL yine güvensiz adres diye reddedilir. İş eklenmediği için engellenen deneme ne bir etkin iş yuvası ne de herhangi bir 24 saatlik uzaktan indirme sayımında yer kaplar.
 
 ## İlgili rehberler
 

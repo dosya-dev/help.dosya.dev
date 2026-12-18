@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-start",
   "locale": "tr",
-  "revision": 3,
+  "revision": 4,
   "title": "Doğrudan URL ile uzaktan indirme başlatın",
   "summary": "Doğrudan HTTPS dosya URL adresiyle sunucu tarafı indirme başlatın. dosya.dev klasörünü seçin, izin, boyut, kota veya URL engelini çözün.",
   "category": "integrations",
   "articleSlug": "remote-download-start",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts ve apps/api/src/lib/ingest/register.ts kaynakları yerel olarak incelendi. Dış URL veya üretim alanından indirme yapılmadı.",
+  "lastReviewed": "2026-12-18",
+  "verification": "2026-10-14 tarihinde apps/web/src/pages/integrations/remote-download.tsx, apps/api/src/pages/api/remote-downloads/index.ts, apps/api/src/lib/remote-download/probe.ts, apps/api/src/lib/remote-download/types.ts ve apps/api/src/lib/ingest/register.ts kaynakları yerel olarak incelendi. Dış URL veya üretim alanından indirme yapılmadı. 2026-12-18 tarihinde apps/api/src/lib/remote-download/daily-cap.ts içindeki plana bağlı uzaktan indirme sınırları için güncellendi.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "bulut depolama URL indirme",
     "dosya.dev uzaktan indirme sınırları"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "bce11860e4f1f91270eb0ad8138e853e1c874c3a86abe57f0aef4ddc7ccff2bc"
+  "sourceRevision": 6,
+  "sourceHash": "3a8b4cd9b1a7cfdf7b289cfddeceed185d7f0f7173e3bcec9849f7ce5deafb5d"
 }
 ---
 Uzaktan indirme herkese açık HTTPS adresindeki dosyayı dosya.dev sunucularında indirip seçilen çalışma alanı klasörüne kaydeder. Aktarımda tarayıcı bağlantınız kullanılmaz. İş başladıktan sonra sayfayı kapatabilirsiniz.
@@ -34,7 +34,11 @@ Rolünüz hedefe dosya eklemeye izin vermelidir. Klasörle sınırlı üyeler ya
 
 Kaynak, genel adrese çözülen `https` URL olmalı, dosya baytlarını ve pozitif boyutu döndürmelidir. Google Drive veya Dropbox paylaşım sayfaları HTML olduğu için reddedilir. Doğrudan indirme adresi alın. dosya.dev en fazla **5 yönlendirme** izler, her hedefi özel adres denetiminden geçirir.
 
-Bir alanda en fazla **3** uzak iş aynı anda çalışabilir. Alan kayan **24 saatlik** sürede **20** iş başlatabilir. Eski satırı gizlemek günlük kontenjanı boşaltmaz. Güçlü ETag ve aralık destekli kaynak **1 TB** kadar olabilir. Sürdürülemeyen kaynak **10 GiB** ile sınırlıdır. Daha düşük alan politikası ikisini de reddedebilir.
+Kaç iş çalıştırabileceğiniz, çalışma alanı sahibinin planına bağlıdır. Ücretsiz planda ve ödemesi aksamış ücretli bir planda bir alanda en fazla **3** uzak iş aynı anda çalışabilir ve alan kayan **24 saatlik** sürede **20** iş başlatabilir. Deneme sürümleri dahil ücretli planlar alan başına aynı anda **30** işe izin verir ve alan başına günlük sayım uygulamaz. Her plan ayrıca bir hesabın sahibi olduğu tüm alanlarda başlatılan işleri de sayar: sizinle farklı bir sınır üzerinde anlaşmadıysak kayan 24 saatte en fazla **1.000**. Eski satırı gizlemek iki sayımda da yer boşaltmaz.
+
+Bağlantı kartının altındaki şerit size uygulanan sayımı gösterir, örneğin **Son 24 saatte 4 / 20**. Ücretsiz bir alan, sınırının %80’inin altındayken orada bir **Şimdi yükselt** bağlantısı da görür. Sınırın %80’inden itibaren şerit **Günlük sınırınıza yaklaştınız.** ifadesini ekler. Sınır dolduğunda şeritte **Günlük sınıra ulaşıldı.** ile birlikte **Sıradaki yer … sonra açılır.** ve bir süre yazar. **Dosyayı getir** o zamana kadar devre dışı kalır. İndirmeler sürerken kenar çubuğundaki **Entegrasyonlar** öğesinin ilerleme açılır penceresi aynı sayımı gösterir.
+
+Güçlü ETag ve aralık destekli kaynak **1 TB** kadar olabilir. Sürdürülemeyen kaynak **10 GiB** ile sınırlıdır. Daha düşük alan politikası ikisini de reddedebilir.
 
 ## Adımlar
 
@@ -53,7 +57,7 @@ Bir alanda en fazla **3** uzak iş aynı anda çalışabilir. Alan kayan **24 s
 - **The server didn't report a file size, so this link can't be fetched** mesajı, dosya.dev'in gereken pozitif boyutu belirleyemediği anlamına gelir.
 - **This address isn't allowed** mesajı, özel, geri döngü veya diğer yasak ağ hedeflerinin engellendiğini belirtir.
 - **This file is too large to fetch** mesajı, aktarım stratejisinin devam edilebilir aktarımda 1 TB veya akışta 10 GiB sınırını aştığını gösterir.
-- **Only 3 downloads can run at once - wait for one to finish** mesajı eşzamanlılık sınırını belirtir. **Daily limit of 20 remote downloads reached** uyarısı, ancak önceki başlatmalar son bir günlük zaman aralığının dışında kaldığında kalkar.
+- **Only 3 downloads can run at once - wait for one to finish** mesajı Ücretsiz plandaki eşzamanlılık sınırını belirtir. Ücretli planda mesajda 30 yazar. **Daily limit of 20 remote downloads reached** Ücretsiz plandaki alan başına sayımdır ve ancak önceki başlatmalar kayan günün dışında kaldığında kalkar. **Daily limit of 1,000 remote downloads per account reached** her planda geçerli olan hesap genelindeki sayımdır.
 - **Folder not found in this workspace** mesajı, seçilen hedefin güncelliğini yitirdiğini, çöp kutusuna taşındığını veya başka bir çalışma alanında olduğunu belirtir.
 
 Kayıtlı ad varsa `Content-Disposition`, yoksa son URL üzerinden gelir. En fazla 200 karakterlik tek yol parçasına temizlenir. Ad çakışırsa yeni dosyanın adına `report (2).pdf` gibi ek getirilerek mevcut dosya korunur. Var olan dosyanın üzerine yazılmaz.

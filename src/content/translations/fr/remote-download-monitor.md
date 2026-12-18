@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "fr",
-  "revision": 1,
+  "revision": 2,
   "title": "Suivez la progression d’un téléchargement à distance",
   "summary": "Lisez les états, la progression en octets, les erreurs et le rythme d’actualisation. Annulez un téléchargement à distance actif ou retirez sa ligne finale sans supprimer son fichier.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Sources vérifiées localement le 2026-10-14 : apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts et apps/api/src/lib/remote-download/durable-object.ts. Aucune tâche de production n’a été lancée ni annulée.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Sources vérifiées localement le 2026-10-14 : apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts et apps/api/src/lib/remote-download/durable-object.ts. Aucune tâche de production n’a été lancée ni annulée. Révision du 18/12/2026 pour les limites de téléchargement à distance selon le forfait, dans apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "annuler transfert distant de fichier",
     "erreurs transfert stockage cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 Le tableau de téléchargement à distance montre les tâches côté serveur de l’espace de travail actif. Les lignes actives passent par `queued`, `downloading` et `finalizing`. Les lignes finales affichent **Terminé**, **Échec** ou **Annulé**. Le fichier n’est créé qu’après finalisation réussie.
@@ -53,7 +53,7 @@ La page ouverte de téléchargement à distance s’actualise toutes les **3 se
 
 Pour un téléchargement actif, le X porte le titre **Annuler le téléchargement**. Seule la personne qui l’a lancé peut l’utiliser. Un autre membre reçoit **Only the person who started this download can remove it**. La tâche peut se terminer avant l’annulation. Si l’enregistrement final l’emporte, elle reste terminée et le fichier complet est conservé.
 
-Pour **Terminé**, **Échec** ou **Annulé**, le X indique **Retirer de la liste**. Il masque seulement la ligne. Il ne supprime ni le fichier complet, ni l’enregistrement conservé de la tâche, et ne restitue aucun des 20 lancements par période glissante d’un jour de l’espace de travail. Supprimez séparément un fichier complet indésirable dans Fichiers avec les commandes habituelles.
+Pour **Terminé**, **Échec** ou **Annulé**, le X indique **Retirer de la liste**. Il masque seulement la ligne. Il ne supprime ni le fichier complet, ni l’enregistrement conservé de la tâche, et ne rend pas le lancement que la tâche a pris dans le décompte de téléchargements à distance sur 24 heures. Supprimez séparément un fichier complet indésirable dans Fichiers avec les commandes habituelles.
 
 La liste renvoie les **50** tâches non masquées les plus récentes de cet espace de travail. En retirer une est irréversible dans l’interface actuelle : aucune commande ne restaure les lignes de transfert masquées.
 

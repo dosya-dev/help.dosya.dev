@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "失敗したリモートダウンロードの問題を解決する",
   "summary": "開始時のトーストや失敗した行の理由を正確に確認し、URL、サイズ、容量、ロック、転送元、HTTP、ネットワークの問題を切り分けてから新しいジョブを作成します。",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "「失敗したリモートダウンロードの問題を解決する」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/pages/api/remote-downloads/index.ts`、`apps/api/src/lib/remote-download/types.ts`、`apps/api/src/lib/remote-download/durable-object.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。",
+  "lastReviewed": "2026-12-18",
+  "verification": "「失敗したリモートダウンロードの問題を解決する」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/pages/api/remote-downloads/index.ts`、`apps/api/src/lib/remote-download/types.ts`、`apps/api/src/lib/remote-download/durable-object.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。2026-12-18にapps/api/src/lib/remote-download/daily-cap.tsのプラン別リモートダウンロード上限に合わせて改訂しました。",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "dosyaヘルプ",
     "クラウドストレージ連携"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 リモートダウンロードの問題は送信前かジョブ作成後に発生します。開始時の拒否は**ダウンロードを開始できませんでした。**のトーストに表示され、転送の失敗は具体的な理由とともに**失敗**の行に残ります。
@@ -59,7 +59,7 @@
 
 修正したリクエストによって新しいジョブがキューに追加されるか、残っている制限の正確なメッセージが表示されます。失敗した行は再開されず、再送信によって対応します。
 
-dosyaではワークスペースごとに同時に実行できるダウンロードは3件、直近24時間に作成できるジョブは20件です。終了した行を消しても非表示になるだけで、日次の件数からは除外されません。
+上限はワークスペースのオーナーのプランによって決まります。無料プラン、または支払いが滞っている有料プランでは、ワークスペースごとに同時に3件のダウンロードを実行でき、直近24時間に20件のジョブを作成できます。有料プランとトライアルでは、ワークスペースごとに同時に30件を実行でき、ワークスペース単位の1日の件数はありません。どのプランでも、1つのアカウントが所有するすべてのワークスペースを合わせて、直近24時間に作成できるジョブは最大1,000件です。それ以上必要な場合は、別の上限についてご相談に応じます。リンク入力欄の下の帯に、適用される件数と使用済みの数が表示されます。終了した行を消しても非表示になるだけで、これらの件数からは除外されません。
 
 ## 関連ガイド
 

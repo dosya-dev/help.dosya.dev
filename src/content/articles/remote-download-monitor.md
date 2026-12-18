@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Monitor remote download progress",
   "summary": "Read remote-download states, byte progress, errors, and polling behavior; cancel active work or remove a finished row without deleting its file.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts, and apps/api/src/lib/remote-download/durable-object.ts. No production job was started or cancelled.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Source-reviewed locally on 2026-10-14 against apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts, and apps/api/src/lib/remote-download/durable-object.ts. No production job was started or cancelled. Revised on 2026-12-18 for the plan-based remote-download limits in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -51,7 +51,7 @@ The open Remote Downloads page polls every **3 seconds** while any row is active
 
 For an active job, the X control is titled **Cancel download**. Only the person who started the job can use it; another member receives **Only the person who started this download can remove it**. Cancellation can race with completion. If final registration wins, the response leaves the job done and the completed file remains.
 
-For **Done**, **Failed**, or **Cancelled**, the same X is titled **Remove from list**. It only hides the job row. It does not delete a completed file, does not erase the retained job record, and does not restore one of the workspace's 20 rolling daily starts. Delete an unwanted completed file separately in Files using the normal file controls.
+For **Done**, **Failed**, or **Cancelled**, the same X is titled **Remove from list**. It only hides the job row. It does not delete a completed file, does not erase the retained job record, and does not hand back the start it took from the 24-hour remote-download count. Delete an unwanted completed file separately in Files using the normal file controls.
 
 The list returns the newest **50** non-dismissed jobs for that workspace. Removing a row from this view is irreversible in the current UI because there is no restore control for dismissed transfer rows.
 

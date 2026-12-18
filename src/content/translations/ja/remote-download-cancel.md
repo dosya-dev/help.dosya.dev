@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "実行中のリモートダウンロードをキャンセルする",
   "summary": "キューにある、または転送中のリモートダウンロードをキャンセルし、完了との競合を理解して、完了済みファイルを削除せずに終了したジョブの行を消します。",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "「実行中のリモートダウンロードをキャンセルする」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/pages/api/remote-downloads/[id].ts`、`apps/api/src/lib/remote-download/durable-object.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。",
+  "lastReviewed": "2026-12-18",
+  "verification": "「実行中のリモートダウンロードをキャンセルする」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/pages/api/remote-downloads/[id].ts`、`apps/api/src/lib/remote-download/durable-object.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。2026-12-18にapps/api/src/lib/remote-download/daily-cap.tsのプラン別リモートダウンロード上限に合わせて改訂しました。",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "dosyaヘルプ",
     "クラウドストレージ連携"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 リリース済みのRemote downloadの表では、Xには2つの意味があります。実行中の行では**ダウンロードをキャンセル**、完了、失敗、キャンセル済みの行では**リストから外す**です。確認ダイアログは表示されません。
@@ -47,7 +47,7 @@
 
 ## 期待される結果
 
-キャンセルが間に合うと転送が停止し、部分データが削除され、**キャンセル済み**の行が残ります。完了が先に確定すると**完了**のままとなり、ファイルは保持されます。どちらの終了した行を削除しても履歴が消えるだけです。完了したファイルは削除されず、直近24時間に許可される20件の枠も戻りません。
+キャンセルが間に合うと転送が停止し、部分データが削除され、**キャンセル済み**の行が残ります。完了が先に確定すると**完了**のままとなり、ファイルは保持されます。どちらの終了した行を削除しても履歴が消えるだけです。完了したファイルは削除されず、直近24時間の件数に数えられた開始も戻りません。
 
 **ダウンロードを外せませんでした。**と表示されたら、ワークスペースを再読み込みし、開始者としてサインインしていることを確認します。最終処理とキャンセルの競合が決着するまで繰り返しクリックしないでください。
 

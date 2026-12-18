@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "de",
-  "revision": 1,
+  "revision": 2,
   "title": "Den Fortschritt eines Downloads per URL verfolgen",
   "summary": "Lesen Sie Status, Bytefortschritt, Fehler und Abfrageintervalle beim Download per URL. Brechen Sie aktive Downloads ab oder blenden Sie fertige Zeilen aus, ohne ihre Datei zu löschen.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-10-26",
-  "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts, apps/api/src/lib/remote-download/durable-object.ts im Quellcode geprüft. Keinen Produktionsdownload gestartet oder abgebrochen.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Am 2026-10-14 lokal anhand von apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts, apps/api/src/lib/remote-download/durable-object.ts im Quellcode geprüft. Keinen Produktionsdownload gestartet oder abgebrochen. Am 2026-12-18 für die tarifabhängigen Grenzen für Downloads per URL in apps/api/src/lib/remote-download/daily-cap.ts überarbeitet.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "Dateiübertragung per URL abbrechen",
     "Cloud-Speicher Übertragungsfehler"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 Die Downloadtabelle zeigt Serverabrufe des aktiven Workspaces. Aktive Zeilen durchlaufen `queued`, `downloading` und `finalizing`. Am Ende steht **Fertig**, **Fehler** oder **Abgebrochen**. Erst nach dem Abschluss wird eine erfolgreiche Datei angelegt.
@@ -53,7 +53,7 @@ Solange eine Zeile aktiv ist, fragt die offene Downloadseite alle **3 Sekunden*
 
 Bei aktiven Downloads heißt das X **Download abbrechen**. Nur die startende Person kann es nutzen. Andere Mitglieder erhalten **Only the person who started this download can remove it**. Abbruch und Abschluss können gleichzeitig laufen. Gewinnt die abschließende Registrierung, bleibt der Download fertig und die vollständige Datei erhalten.
 
-Bei **Fertig**, **Fehler** oder **Abgebrochen** heißt dasselbe X **Aus Liste entfernen**. Es blendet nur die Zeile aus. Weder löscht es die fertige Datei noch den gespeicherten Downloaddatensatz. Dadurch erhalten Sie keinen der 20 Starts im rollierenden Tageszeitraum zurück. Löschen Sie eine unerwünschte fertige Datei gesondert über die normalen Dateibedienelemente.
+Bei **Fertig**, **Fehler** oder **Abgebrochen** heißt dasselbe X **Aus Liste entfernen**. Es blendet nur die Zeile aus. Weder löscht es die fertige Datei noch den gespeicherten Downloaddatensatz. Den Start, den der Download im 24-Stunden-Zähler belegt hat, erhalten Sie dadurch nicht zurück. Löschen Sie eine unerwünschte fertige Datei gesondert über die normalen Dateibedienelemente.
 
 Die Liste zeigt die neuesten **50** nicht ausgeblendeten Downloads dieses Workspaces. Ausblenden lässt sich in der aktuellen UI nicht rückgängig machen. Für diese Zeilen gibt es keine Wiederherstellung.
 

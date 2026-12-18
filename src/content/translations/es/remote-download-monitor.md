@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "es",
-  "revision": 1,
+  "revision": 2,
   "title": "Sigue el progreso de una descarga remota",
   "summary": "Lee estados, bytes, errores y frecuencia de actualización de descargas remotas. Cancela tareas activas o quita filas terminadas sin borrar sus archivos.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-10-28",
-  "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts y apps/api/src/lib/remote-download/durable-object.ts. No se inició ni canceló ninguna tarea de producción.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Código revisado en local el 14/10/2026: apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts y apps/api/src/lib/remote-download/durable-object.ts. No se inició ni canceló ninguna tarea de producción. Revisado el 2026-12-18 para los límites de descargas remotas según el plan, en apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "cancelar transferencia de archivo remoto",
     "errores de transferencia del almacenamiento en la nube"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 La tabla Descarga remota muestra las tareas del servidor en el espacio de trabajo activo. Las filas activas pasan por `queued`, `downloading` y `finalizing`. Las finales muestran **Completada**, **Con error** o **Cancelada**. El archivo solo se crea tras finalizar.
@@ -53,7 +53,7 @@ La página Descarga remota consulta cada **3 segundos** mientras haya filas act
 
 En una tarea activa, la X indica **Cancelar descarga**. Solo puede usarla quien la inició. Otro miembro recibe **Only the person who started this download can remove it**. Cancelar puede coincidir con la finalización. Si gana el registro final, la respuesta deja la tarea completada y conserva el archivo.
 
-Para **Completada**, **Con error** o **Cancelada**, la X indica **Quitar de la lista**. Solo oculta la fila: no borra archivos completados ni el registro conservado, ni recupera uno de los 20 inicios diarios en ventana móvil del espacio de trabajo. Borra un archivo no deseado aparte en Archivos con sus controles normales.
+Para **Completada**, **Con error** o **Cancelada**, la X indica **Quitar de la lista**. Solo oculta la fila: no borra archivos completados ni el registro conservado, ni devuelve el inicio que ocupó en el recuento de descargas remotas de 24 horas. Borra un archivo no deseado aparte en Archivos con sus controles normales.
 
 La lista devuelve las **50** tareas más recientes no ocultadas de ese espacio de trabajo. Quitar una fila es irreversible en la interfaz actual: no hay control para recuperar filas de transferencias ocultadas.
 

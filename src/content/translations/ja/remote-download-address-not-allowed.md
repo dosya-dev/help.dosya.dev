@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-address-not-allowed",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "リモートダウンロードの「アドレスは許可されていません」エラーを確認する",
   "summary": "ブロックされたローカル、プライベート、HTTPS以外、またはリダイレクトされるアドレスを公開HTTPSファイルURLに置き換え、新しいダウンロードジョブがdosyaに受け付けられることを確認します。",
   "category": "integrations",
   "articleSlug": "remote-download-address-not-allowed",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "「リモートダウンロードのアドレス拒否エラー」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/lib/ssrf-guard.ts`、`apps/api/src/lib/remote-download/probe.ts`、`apps/api/src/pages/api/remote-downloads/index.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。",
+  "lastReviewed": "2026-12-18",
+  "verification": "「リモートダウンロードのアドレス拒否エラー」について、2026-10-14にリリース済みの実装と照合してローカルで確認しました：`apps/web/src/pages/integrations/remote-download.tsx`、`apps/api/src/lib/ssrf-guard.ts`、`apps/api/src/lib/remote-download/probe.ts`、`apps/api/src/pages/api/remote-downloads/index.ts`。本番画面は引き続き`apps/web/src/router.tsx`と対応するAPIハンドラーでルーティングされています。未リリースの動作は記載していません。2026-12-18にapps/api/src/lib/remote-download/daily-cap.tsのプラン別リモートダウンロード上限に合わせて改訂しました。",
   "related": [
     "hc-remote-download-errors",
     "hc-remote-download-start"
@@ -20,8 +20,8 @@
     "dosyaヘルプ",
     "クラウドストレージ連携"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3c03a74fd6c5aa31b2dbb58cf8516dd023828a59b48d6c35f48c3e51a106fa44"
+  "sourceRevision": 6,
+  "sourceHash": "6353497320193fd96ba56c6f91a1b8885fc28249782a2796204ab307bf00a845"
 }
 ---
 dosyaのサーバー側ダウンロードでは公開HTTPSソースのみを受け付けます。アドレスのチェックはジョブの行が作成される前に安全でない入力を拒否するため、この問題は表の失敗した項目ではなく、**ダウンロードを開始できませんでした。**という通知の**This address isn’t allowed**として表示されます。
@@ -49,7 +49,7 @@ dosyaのサーバー側ダウンロードでは公開HTTPSソースのみを受�
 
 dosyaが公開HTTPSソースを受け付け、キューに入ったジョブを作成します。転送はdosyaのサーバーで実行されるため、成功の通知が表示されたらブラウザを閉じることができます。
 
-DNSの名前解決に失敗すると**Couldn’t reach that URL**と表示されます。一方、プライベートな宛先へリダイレクトする公開URLは、安全でないアドレスとして拒否されます。拒否された試行ではジョブが作成されないため、実行中ジョブの3枠も、随時更新される日次20件の上限も消費しません。
+DNSの名前解決に失敗すると**Couldn’t reach that URL**と表示されます。一方、プライベートな宛先へリダイレクトする公開URLは、安全でないアドレスとして拒否されます。拒否された試行ではジョブが作成されないため、実行中ジョブの枠も、直近24時間のリモートダウンロードの件数も消費しません。
 
 ## 関連ガイド
 

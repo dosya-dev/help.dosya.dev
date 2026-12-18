@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-cancel",
   "locale": "tr",
-  "revision": 1,
+  "revision": 2,
   "title": "Etkin uzaktan indirmeyi iptal edin",
   "summary": "Queued durumundaki veya aktarılan uzaktan indirmeyi iptal edin. Tamamlanma yarışını anlayın, bitmiş dosyayı silmeden son durum satırını kaldırın.",
   "category": "integrations",
   "articleSlug": "remote-download-cancel",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "“Etkin uzaktan indirmeyi iptal edin” için yayımlanan uygulama 2026-10-14 tarihinde yerel olarak incelendi: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. Üretim yüzeyi hâlâ `apps/web/src/router.tsx` ve ilgili API işleyicileri üzerinden yönlenir. Yayımlanmamış davranış anlatılmaz.",
+  "lastReviewed": "2026-12-18",
+  "verification": "“Etkin uzaktan indirmeyi iptal edin” için yayımlanan uygulama 2026-10-14 tarihinde yerel olarak incelendi: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/[id].ts`, `apps/api/src/lib/remote-download/durable-object.ts`. Üretim yüzeyi hâlâ `apps/web/src/router.tsx` ve ilgili API işleyicileri üzerinden yönlenir. Yayımlanmamış davranış anlatılmaz. 2026-12-18 tarihinde apps/api/src/lib/remote-download/daily-cap.ts içindeki plana bağlı uzaktan indirme sınırları için güncellendi.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "dosya.dev yardım",
     "bulut depolama entegrasyonu"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "00c39478b18a22d9c58069f49839a6455753e10f0bb24859f11f9f782b2981e7"
+  "sourceRevision": 6,
+  "sourceHash": "a6f2ad1329ac6b395892df84e79f0103405fc73b8281c1cd244a2abbc643691b"
 }
 ---
 Yayımlanan Uzaktan indirme tablosunda X denetiminin iki anlamı vardır: etkin satır **İndirmeyi iptal et**, tamamlanan, hatalı veya iptal edilen satır **Listeden kaldır** kullanır. Onay penceresi yoktur.
@@ -47,7 +47,7 @@ Queued durumunda bekleyen, indirilen ve sonlandırma aşamasındaki işler etkin
 
 ## Beklenen sonuç
 
-Önce gelen iptal aktarımı durdurur, kısmi depolamayı kaldırır ve **İptal edildi** satırı bırakır. Tamamlanma önce gerçekleşirse dosya korunur, satır **Tamamlandı** olarak kalır. Son satırı kaldırmak yalnızca geçmişi gizler. Bitmiş dosyayı silmez, kayan 24 saatlik sayımda izinli 20 işten birini geri vermez.
+Önce gelen iptal aktarımı durdurur, kısmi depolamayı kaldırır ve **İptal edildi** satırı bırakır. Tamamlanma önce gerçekleşirse dosya korunur, satır **Tamamlandı** olarak kalır. Son satırı kaldırmak yalnızca geçmişi gizler. Bitmiş dosyayı silmez ve kullandığı başlatmayı kayan 24 saatlik sayımlara geri vermez.
 
 X **İndirme kaldırılamadı** bildirirse alanı yeniden yükleyin. İşi başlatan hesapta oturum açtığınızı kontrol edin. Sonlandırma yarışı çözülürken tekrar tıklamayın.
 

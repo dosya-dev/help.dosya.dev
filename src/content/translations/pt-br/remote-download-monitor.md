@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "pt-br",
-  "revision": 1,
+  "revision": 2,
   "title": "Acompanhar o progresso de um download por URL",
   "summary": "Entenda estados, progresso em bytes, erros e consultas periódicas do download por URL. Cancele tarefas ativas ou remova uma linha encerrada sem excluir o arquivo.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-11-01",
-  "verification": "Código revisado localmente em 2026-10-14: apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts e apps/api/src/lib/remote-download/durable-object.ts. Nenhuma tarefa em produção foi iniciada ou cancelada.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Código revisado localmente em 2026-10-14: apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts e apps/api/src/lib/remote-download/durable-object.ts. Nenhuma tarefa em produção foi iniciada ou cancelada. Revisado em 2026-12-18 para os limites de download por URL baseados no plano, em apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "cancelar transferência de arquivo por URL",
     "erros de transferência no armazenamento na nuvem"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 A tabela de downloads por URL mostra tarefas no servidor para o espaço de trabalho ativo. Linhas ativas passam por `queued`, `downloading` e `finalizing`. Linhas encerradas mostram **Concluído**, **Erro** ou **Cancelado**. O arquivo de uma transferência bem-sucedida só é criado após a finalização.
@@ -53,7 +53,7 @@ A página aberta de downloads por URL consulta os dados a cada **3 segundos** e
 
 Numa tarefa ativa, o X tem o título **Cancelar download**. Só quem iniciou a tarefa pode usá-lo. Outro membro recebe **Only the person who started this download can remove it**. O cancelamento pode entrar em disputa com a conclusão. Se o registro final ocorrer primeiro, a resposta mantém a tarefa concluída e o arquivo permanece.
 
-Em **Concluído**, **Erro** ou **Cancelado**, o mesmo X tem o título **Remover da lista**. Ele só oculta a linha. Não exclui um arquivo concluído, não apaga o registro retido da tarefa nem repõe uma das 20 inicializações diárias do espaço de trabalho, contadas em uma janela móvel. Exclua um arquivo concluído indesejado separadamente em **Arquivos**, com os controles comuns.
+Em **Concluído**, **Erro** ou **Cancelado**, o mesmo X tem o título **Remover da lista**. Ele só oculta a linha. Não exclui um arquivo concluído, não apaga o registro retido da tarefa nem devolve o início que a tarefa ocupou na contagem de downloads por URL das últimas 24 horas. Exclua um arquivo concluído indesejado separadamente em **Arquivos**, com os controles comuns.
 
 A lista retorna as **50** tarefas mais recentes ainda não ocultadas desse espaço de trabalho. Remover uma linha dessa visualização é irreversível na interface atual, pois não há controle para restaurar linhas de transferência ocultadas.
 

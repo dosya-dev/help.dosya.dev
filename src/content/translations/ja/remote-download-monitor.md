@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "ja",
-  "revision": 1,
+  "revision": 2,
   "title": "リモートダウンロードの進捗を確認する",
   "summary": "リモートダウンロードの状態、バイト単位の進捗、エラー、更新の仕組みを確認します。実行中の処理をキャンセルしたり、完了した行をファイルを削除せずに消したりできます。",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-11-08",
-  "verification": "2026-10-14にapps/web/src/pages/integrations/remote-download.tsx、apps/web/src/stores/remote-downloads.ts、apps/web/src/components/layout/remote-download-indicator.tsx、apps/api/src/pages/api/remote-downloads/[id].ts、apps/api/src/lib/remote-download/durable-object.tsと照合してローカルでソースを確認しました。本番環境のジョブは開始もキャンセルもしていません。",
+  "lastReviewed": "2026-12-18",
+  "verification": "2026-10-14にapps/web/src/pages/integrations/remote-download.tsx、apps/web/src/stores/remote-downloads.ts、apps/web/src/components/layout/remote-download-indicator.tsx、apps/api/src/pages/api/remote-downloads/[id].ts、apps/api/src/lib/remote-download/durable-object.tsと照合してローカルでソースを確認しました。本番環境のジョブは開始もキャンセルもしていません。2026-12-18にapps/api/src/lib/remote-download/daily-cap.tsのプラン別リモートダウンロード上限に合わせて改訂しました。",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "リモートファイル転送 キャンセル",
     "クラウドストレージ 転送エラー"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 Remote Downloadsの表には現在のワークスペースのサーバー側の処理が表示されます。実行中の行は`queued`、`downloading`、`finalizing`の順に進み、終了した行には**完了**、**失敗**、**キャンセル済み**のいずれかが表示されます。正常なファイルは最終処理後にのみ作成されます。
@@ -53,7 +53,7 @@ Remote Downloadsページを開いている間、実行中の行があれば**3�
 
 実行中のジョブでは、Xのタイトルは**ダウンロードをキャンセル**です。この操作を使えるのはジョブを開始した人だけです。他のメンバーには**Only the person who started this download can remove it**と表示されます。キャンセルと完了が競合することがあります。最終登録が先に確定した場合、レスポンスではジョブは完了したままとなり、完了したファイルは保持されます。
 
-**完了**、**失敗**、**キャンセル済み**では、同じXのタイトルは**リストから外す**です。ジョブの行を非表示にするだけで、完了したファイルの削除、保持されたジョブ記録の消去、ワークスペースの日次の開始枠20件の回復は行いません。不要な完了済みファイルは、ファイル画面で通常の操作を使って別途削除してください。
+**完了**、**失敗**、**キャンセル済み**では、同じXのタイトルは**リストから外す**です。ジョブの行を非表示にするだけで、完了したファイルの削除、保持されたジョブ記録の消去、直近24時間のリモートダウンロードの件数に数えられた開始の回復は行いません。不要な完了済みファイルは、ファイル画面で通常の操作を使って別途削除してください。
 
 一覧にはそのワークスペースの非表示にしていない最新のジョブが**50件**まで表示されます。非表示にした転送行を戻す操作はないため、現在のUIでは一覧から削除した行を復元できません。
 

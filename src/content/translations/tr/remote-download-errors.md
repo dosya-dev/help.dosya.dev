@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "tr",
-  "revision": 3,
+  "revision": 4,
   "title": "Başarısız uzaktan indirme sorununu giderin",
   "summary": "Yeni iş oluşturmadan URL, boyut, kota, kilit, kaynak, HTTP ve ağ hatalarını başlangıç mesajına veya hatalı satırdaki nedene göre ayırt edin.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-10-22",
-  "verification": "“Başarısız uzaktan indirme sorununu giderin” için yayımlanan uygulama 2026-10-14 tarihinde yerel olarak incelendi: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. Üretim yüzeyi hâlâ `apps/web/src/router.tsx` ve ilgili API işleyicileri üzerinden yönlenir. Yayımlanmamış davranış anlatılmaz.",
+  "lastReviewed": "2026-12-18",
+  "verification": "“Başarısız uzaktan indirme sorununu giderin” için yayımlanan uygulama 2026-10-14 tarihinde yerel olarak incelendi: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. Üretim yüzeyi hâlâ `apps/web/src/router.tsx` ve ilgili API işleyicileri üzerinden yönlenir. Yayımlanmamış davranış anlatılmaz. 2026-12-18 tarihinde apps/api/src/lib/remote-download/daily-cap.ts içindeki plana bağlı uzaktan indirme sınırları için güncellendi.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "dosya.dev yardım",
     "bulut depolama entegrasyonu"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "2c07e581916ba384a53930eb6ce3e66640029e6d6fbf6a269ffb205e13143ba7"
+  "sourceRevision": 6,
+  "sourceHash": "ce576076e0adbd17aa26e23f6617e03a7135591906f6053a0521198b56482025"
 }
 ---
 Uzaktan indirme hatası gönderimden önce veya iş oluşturulduktan sonra olur. Başlangıç retleri **İndirme başlatılamadı** mesajında kalır. Aktarım hataları belirli nedenle **Tamamlanamadı** satırında durur.
@@ -59,7 +59,7 @@ Hatalı satırı görünür tutun. Adını, başlangıç zamanını, bayt ilerle
 
 Düzeltilen istek yeni kuyruk işi oluşturur veya kalan sınırı tam mesajıyla gösterir. Hatalı satırlar sürdürülmez. Kurtarma yeni gönderimle yapılır.
 
-dosya.dev alan başına üç etkin indirme ve kayan 24 saatte 20 yeni işe izin verir. Son satırı gizlemek işi günlük sayımdan çıkarmaz.
+Sınırlar çalışma alanı sahibinin planına göre belirlenir. Ücretsiz planda veya ödemesi aksamış ücretli bir planda bir çalışma alanı aynı anda üç indirme çalıştırabilir ve kayan 24 saatte 20 iş oluşturabilir. Ücretli planlar ve deneme sürümleri çalışma alanı başına aynı anda 30 indirme çalıştırabilir ve bunlarda çalışma alanı başına günlük sayım uygulanmaz. Her planda bir hesap, sahibi olduğu tüm çalışma alanlarında kayan 24 saatte en fazla 1.000 iş oluşturabilir. Daha fazlasına ihtiyacınız olursa sizinle farklı bir sayı üzerinde anlaşabiliriz. Bağlantı kutusunun altındaki şerit hangi sayımın geçerli olduğunu ve ne kadarının kullanıldığını gösterir. Son satırı gizlemek onu gizler ama bu sayımlardan çıkarmaz.
 
 ## İlgili rehberler
 

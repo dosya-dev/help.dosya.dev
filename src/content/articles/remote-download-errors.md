@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-errors",
   "locale": "en",
-  "revision": 5,
+  "revision": 6,
   "title": "Troubleshoot a failed remote download",
   "summary": "Use the exact startup toast or failed-row reason to separate URL, size, quota, lock, source, HTTP, and network failures before creating a new job.",
   "category": "integrations",
   "articleSlug": "remote-download-errors",
   "status": "published",
-  "lastReviewed": "2026-10-14",
-  "verification": "Locally reviewed for “Troubleshoot a failed remote download” against the released implementation on 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Locally reviewed for “Troubleshoot a failed remote download” against the released implementation on 2026-10-14: `apps/web/src/pages/integrations/remote-download.tsx`, `apps/api/src/pages/api/remote-downloads/index.ts`, `apps/api/src/lib/remote-download/types.ts`, `apps/api/src/lib/remote-download/durable-object.ts`. The production surface remains routed by `apps/web/src/router.tsx` and the corresponding API handlers; no unreleased behavior is described. Revised on 2026-12-18 for the plan-based remote-download limits in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -57,7 +57,7 @@ Keep the failed row visible and record its filename, start time, byte progress, 
 
 The corrected request either creates a new queued job or exposes the remaining limit with its exact message. Failed rows do not resume; the new submission is the recovery unit.
 
-Dosya permits three active downloads per workspace and 20 created jobs in a rolling 24 hours. Dismissing a terminal row hides it but does not remove it from the daily count.
+The limits follow the workspace owner's plan. On Free, or on a paid plan whose payment has lapsed, a workspace can run three downloads at once and create 20 jobs in a rolling 24 hours. Paid plans and trials can run 30 at once per workspace and have no per-workspace daily count. On every plan, one account can create up to 1,000 jobs in a rolling 24 hours across all the workspaces it owns, and we can agree a different figure with you if you need more. The strip under the link box shows which count applies and how much of it is used. Dismissing a terminal row hides it but does not remove it from these counts.
 
 ## Related guides
 

@@ -2,14 +2,14 @@
 {
   "articleId": "hc-remote-download-monitor",
   "locale": "it",
-  "revision": 1,
+  "revision": 2,
   "title": "Monitorare l’avanzamento di un download remoto",
   "summary": "Leggi stati, byte trasferiti, errori e aggiornamenti del download remoto; annulla un’attività o rimuovi una riga conclusa senza eliminarne il file.",
   "category": "integrations",
   "articleSlug": "remote-download-monitor",
   "status": "published",
-  "lastReviewed": "2026-11-10",
-  "verification": "Fonti verificate localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts e apps/api/src/lib/remote-download/durable-object.ts. Nessuna attività di produzione è stata avviata o annullata.",
+  "lastReviewed": "2026-12-18",
+  "verification": "Fonti verificate localmente il 2026-10-14 rispetto a apps/web/src/pages/integrations/remote-download.tsx, apps/web/src/stores/remote-downloads.ts, apps/web/src/components/layout/remote-download-indicator.tsx, apps/api/src/pages/api/remote-downloads/[id].ts e apps/api/src/lib/remote-download/durable-object.ts. Nessuna attività di produzione è stata avviata o annullata. Revisione del 2026-12-18 per i limiti del download remoto basati sul piano, in apps/api/src/lib/remote-download/daily-cap.ts.",
   "related": [
     "hc-remote-download",
     "hc-storage-usage"
@@ -20,8 +20,8 @@
     "annullare trasferimento file remoto",
     "errori trasferimento cloud"
   ],
-  "sourceRevision": 5,
-  "sourceHash": "3948eb1d7e80733608fec991fcead869cdc7b5c9d4745804a9fee303595de1f8"
+  "sourceRevision": 6,
+  "sourceHash": "892f603d8948029a9ceee8187e06c9abbd1dd395c2a481eb1a2238e7fc425a36"
 }
 ---
 La tabella Download remoti mostra le attività sul server per lo spazio di lavoro attivo. Le righe attive passano da `queued`, `downloading` e `finalizing`; quelle finali mostrano **Completato**, **Operazione non riuscita.** o **Annullato**. Un file riuscito viene creato solo dopo la finalizzazione.
@@ -53,7 +53,7 @@ La pagina Download remoti aperta aggiorna i dati ogni **3 secondi** finché una
 
 Per un’attività attiva la X è etichettata **Annulla il download**. Può usarla solo chi ha avviato l’attività; un altro membro riceve **Only the person who started this download can remove it**. L’annullamento può coincidere con il completamento. Se prevale la registrazione finale, la risposta lascia l’attività completata e il file rimane.
 
-Per **Completato**, **Operazione non riuscita.** o **Annullato**, la stessa X è etichettata **Rimuovi dall’elenco**. Nasconde solo la riga. Non elimina un file completato, non cancella il registro conservato e non restituisce uno dei 20 avvii giornalieri su finestra mobile dello spazio di lavoro. Elimina separatamente un file completato indesiderato in File con i normali controlli.
+Per **Completato**, **Operazione non riuscita.** o **Annullato**, la stessa X è etichettata **Rimuovi dall’elenco**. Nasconde solo la riga. Non elimina un file completato, non cancella il registro conservato e non restituisce l’avvio che ha occupato nel conteggio dei download remoti sulle 24 ore. Elimina separatamente un file completato indesiderato in File con i normali controlli.
 
 L’elenco restituisce le **50** attività più recenti non nascoste dello spazio di lavoro. Rimuovere una riga dalla vista è irreversibile nell’interfaccia attuale perché non esiste un controllo per ripristinarla.
 
